@@ -90,6 +90,12 @@
     const x = nextUp(ix), b = x && btnOf(box, x.v.id); if (b) open(box, ix, x.v, b, x.m, { play: true });
   }
 
+  // open one video by its id (a link such as course/airspace/#video-as-1-v2). False when the list does not have it
+  async function openId(box, id) {
+    const ix = await index().catch(() => null), x = ix && flat(ix).find((y) => y.v.id === id), b = x && btnOf(box, id); if (!b) return false;
+    open(box, ix, x.v, b, x.m); return true;
+  }
+
   function toTop(pl) { pl.scrollIntoView({ block: 'start', behavior: reduce() ? 'auto' : 'smooth' }); }
 
   function open(box, ix, v, btn, mod, { play = false } = {}) {
@@ -173,9 +179,10 @@
   }
   addEventListener('pagehide', () => { document.querySelectorAll('.bv-player video').forEach((x) => x.pause()); });
 
-  return { mount, resume, get index() { return IX; } };
+  return { mount, resume, openId, get index() { return IX; } };
  }
   const sec = (id, name, tryHref, tryText = 'Try it in Study', more = {}) => player({ base: `content/${more.folder || id}/videos/`, key: `aviation-academy-${id}-videos-v1`, name, tryHref, tryText, ...more });
+  window.AABecomingVideos = sec('becoming', 'Section 1', 'becoming/#study');
   window.AABasicsVideos = sec('basics', 'Airplane Basics', 'basics/', 'Try it on the 3D Cessna');
   window.AAFlightVideos = sec('flight', 'How Airplanes Fly', 'aero/');
   window.AASystemsVideos = sec('systems', 'The systems section', 'systems/#study', 'Try it on the 3D Cessna');

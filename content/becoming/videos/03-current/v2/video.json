@@ -1,0 +1,662 @@
+{
+ "id": "bc-3-v2",
+ "module": 3,
+ "n": 2,
+ "type": "The key idea",
+ "title": "How to count 24 months",
+ "music": 0,
+ "poster": 40,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Calendar months",
+   "about": "Lee points up; the words calendar months",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "pointup",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@a1>In flying, you often read the words-0.06",
+       "@end"
+      ],
+      "text": "Calendar months",
+      "xy": [
+       1330,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>In flying, you often read the words calendar months. That is a special way to count. If you know it once, you can use it-0.06",
+       "@end"
+      ],
+      "text": "For the pilot",
+      "xy": [
+       1330,
+       540
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>In flying, you often read the words calendar months. That is a special way to count. If you know it once, you can use it for the pilot, and later also-0.06",
+       "@end"
+      ],
+      "text": "For the airplane",
+      "xy": [
+       1330,
+       660
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "In flying, you often read the words calendar months. That is a special way to count. If you know it once, you can use it for the pilot, and later also for the airplane.",
+     "cite": [
+      "cfr-61-56",
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Counting",
+   "about": "A calendar of three years fills up month by month",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "months",
+      "box": [
+       190,
+       270,
+       1540
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "rows": 3,
+      "start": [
+       0,
+       2
+      ],
+      "t0": "@b1>Jordan has a flight review on-0.16",
+      "run": [
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count.-0.06",
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count. So we begin with April. Rule {2|two}: we count {24|twenty-four} full months. April, May, June, and so on.-0.06"
+      ],
+      "end": [
+       2,
+       2
+      ],
+      "te": "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count. So we begin with April. Rule {2|two}: we count {24|twenty-four} full months. April, May, June, and so on.-0.06",
+      "now": [],
+      "ch": 120
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Jordan has a flight review on-0.06",
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}.-0.06"
+      ],
+      "text": "Flight review: March 15",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}.-0.06",
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count. So we begin with April.-0.06"
+      ],
+      "text": "1: This month does not count",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count. So we begin with April.-0.06",
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count. So we begin with April. Rule {2|two}: we count {24|twenty-four} full months. April, May, June, and so on. The last one is March, {2028|two thousand twenty-eight}.-0.06"
+      ],
+      "text": "2: Count 24 full months",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count. So we begin with April. Rule {2|two}: we count {24|twenty-four} full months. April, May, June, and so on. The last one is March, {2028|two thousand twenty-eight}.-0.06",
+       "@end"
+      ],
+      "text": "3: To the end: March 31, 2028",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Jordan has a flight review on March {15|fifteen}, {2026|two thousand twenty-six}. Rule {1|one}: the month of the review does not count. So we begin with April. Rule {2|two}: we count {24|twenty-four} full months. April, May, June, and so on. The last one is March, {2028|two thousand twenty-eight}. Rule {3|three}: the last month counts to its end. So, March {31|thirty-one}.",
+     "cite": [
+      "cfr-61-56"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The day does not matter",
+   "about": "Two reviews in March, one end",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@c1>So the day does not matter. A review on March {1|one}, or on March {30|thirty}: both end on the same day.+0.04",
+        "pose": "thumbs",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       280,
+       960
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Review on March 1, 2026",
+        "t": "@c1>So the day does not matter. A review-0.06",
+        "q": "good until March 31, 2028"
+       },
+       {
+        "k": "30",
+        "name": "Review on March 30, 2026",
+        "t": "@c1>So the day does not matter. A review on March {1|one}, or on-0.06",
+        "q": "good until March 31, 2028"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So the day does not matter. A review on March {1|one}, or on March {30|thirty}: both end on the same day. A smart pilot does it early in the month, and gets a few extra weeks.",
+     "cite": [
+      "cfr-61-56"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Practice once",
+   "about": "A calendar from July 2027 to July 2029",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "months",
+      "box": [
+       190,
+       270,
+       1540
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "rows": 3,
+      "start": [
+       0,
+       6
+      ],
+      "t0": "@p1>Let us practice once. A review on-0.16",
+      "run": [
+       "@p1>Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July.-0.06",
+       "@p1>Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July. We count {24|twenty-four} months from August.-0.06"
+      ],
+      "end": [
+       2,
+       6
+      ],
+      "te": "@p1>Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July. We count {24|twenty-four} months from August.-0.06",
+      "now": [],
+      "ch": 120,
+      "y0": 2027
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@p1>Let us practice once. A review on-0.06",
+       "@p1>Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July. We count {24|twenty-four} months from August.-0.06"
+      ],
+      "text": "Review: July 2, 2027",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@p1>Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July. We count {24|twenty-four} months from August.-0.06",
+       "@p1>Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July. We count {24|twenty-four} months from August. The end is July {31|thirty-one}, {2029|two thousand twenty-nine}. Do you see the trick?-0.06"
+      ],
+      "text": "End: July 31, 2029",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@p1>Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July. We count {24|twenty-four} months from August. The end is July {31|thirty-one}, {2029|two thousand twenty-nine}. Do you see the trick?-0.06",
+       "@end"
+      ],
+      "text": "Same month, 2 years later, last day",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "p1",
+     "text": "Let us practice once. A review on July {2|two}, {2027|two thousand twenty-seven}. We do not count July. We count {24|twenty-four} months from August. The end is July {31|thirty-one}, {2029|two thousand twenty-nine}. Do you see the trick? The same month, {2|two} years later, the last day.",
+     "cite": [
+      "cfr-61-56"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three things instead",
+   "about": "Lee beside three lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       240,
+       960
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "A test with an examiner",
+        "t": "@d1>Three things can take the place of the review. First,-0.06",
+        "q": "for example your checkride"
+       },
+       {
+        "k": "2",
+        "name": "A new certificate or rating",
+        "t": "@d1>Three things can take the place of the review. First, a big test with an examiner. So after your checkride, your first {24|twenty-four} months begin by themselves. Second,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "The FAA program WINGS",
+        "t": "@d1>Three things can take the place of the review. First, a big test with an examiner. So after your checkride, your first {24|twenty-four} months begin by themselves. Second, a new certificate or a new rating. And third,-0.06",
+        "q": "learn and fly, all year"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Three things can take the place of the review. First, a big test with an examiner. So after your checkride, your first {24|twenty-four} months begin by themselves. Second, a new certificate or a new rating. And third, a program of the FAA with the name WINGS. There, you learn a little, and fly a little, all year long.",
+     "cite": [
+      "cfr-61-56"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: October 3, 2027; October 31, 2028; Never. The answer: October 31, 2028",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "October 3, 2027"
+       },
+       {
+        "t": 0.1,
+        "text": "October 31, 2028"
+       },
+       {
+        "t": 0.1,
+        "text": "Never"
+       }
+      ],
+      "q": "Checkride: October 3, 2026",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You pass your checkride on October {3|three}, {2026|two thousand twenty-six}. When do you need your first flight review, at the latest?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "By the end of October, {2028|two thousand twenty-eight}.",
+     "cite": [
+      "cfr-61-56"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

@@ -113,8 +113,6 @@ const F = 'https://www.faa.gov/', DOCS = [
   ['Non-Towered Airport Flight Operations', 'AC 90-66C', `${F}documentLibrary/media/Advisory_Circular/AC_90-66C.pdf`, 'Traffic patterns and calls where there is no tower.', 'Section 7'],
   ['Pilot’s Guide to a Preflight Briefing', 'AC 91-92', `${F}documentLibrary/media/Advisory_Circular/AC_91-92.pdf`, 'How to brief yourself before a flight.', 'Section 10'],
 ];
-// Section 1 writes its sources under each activity
-const own = { becoming: ['<b>Every rule</b> comes from 14 CFR part 61 and is linked under the question that uses it.', '<b>The two tests</b> are described from the FAA’s Knowledge Testing Matrix and the Private Pilot Airplane ACS (FAA-S-ACS-6C), Appendix 1.'] };
 make('sources/', { title: `Sources | ${NAME}`, desc: 'The FAA documents and the airplane handbook behind every section of the course, with links.', pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text"',
   main: `<article class="page text-page src-page">
 <nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>Sources</span></nav>
@@ -124,7 +122,7 @@ make('sources/', { title: `Sources | ${NAME}`, desc: 'The FAA documents and the 
 <ul class="doc-list">${DOCS.map(([t, id, u, what, where]) => `<li><b>${link(u, esc(t))}</b> <span class="doc-id">${esc(id)}</span><p>${esc(what)} <span class="doc-where">${esc(where)}</span></p></li>`).join('')}
 <li><b>Cessna Model 172S Information Manual</b> <span class="doc-id">revision 5, 2004</span><p>Speeds, limits, checklists and systems of the course’s airplane. It is Cessna’s own book, so we can name it but not link a copy. Your own airplane’s handbook is the one that counts. <span class="doc-where">Sections 2 to 6, 9 and 10</span></p></li></ul>
 <h2>Section by section</h2>
-${SECTIONS.map((s) => `<details class="src-sec"><summary><span class="wp">${s.n}</span>${esc(s.title)}</summary><ul>${(PAGES[s.id].sources || own[s.id] || []).map((x) => `<li>${x}</li>`).join('')}</ul><p><a href="course/${s.id}/">Open Section ${s.n}</a></p></details>`).join('\n')}
+${SECTIONS.map((s) => `<details class="src-sec"><summary><span class="wp">${s.n}</span>${esc(s.title)}</summary><ul>${PAGES[s.id].sources.map((x) => `<li>${x}</li>`).join('')}</ul><p><a href="course/${s.id}/">Open Section ${s.n}</a></p></details>`).join('\n')}
 <p class="src-note">The FAA changes its publications and rules. Before a real flight, use the current ones.</p>
 </article>` });
 
@@ -139,7 +137,7 @@ make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', a
 </article>` });
 
 // ---------- site map ----------
-const APPS = ['walkaround/', 'test-yourself/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'cockpit/', 'planning/'];
+const APPS = ['walkaround/', 'test-yourself/', 'becoming/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'cockpit/', 'planning/'];
 const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), 'how-it-works/', 'sources/', ...APPS];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${SECTIONS.length} sections, ${total} videos`);

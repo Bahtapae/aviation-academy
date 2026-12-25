@@ -1,0 +1,892 @@
+{
+ "id": "as-14-v5",
+ "module": 14,
+ "n": 5,
+ "type": "Your turn",
+ "title": "What you must do, step by step",
+ "music": 1,
+ "poster": 36,
+ "verify": [
+  "The region, the airports and the flights are fictional training places. The jet and the helicopter are our own models, not a real type; in the pictures they are much closer than in a real interception.",
+  "Signals from AIM Tables 5-6-1 and 5-6-2. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "Step 1",
+   "about": "3D: the jet rocks its wings, the Cessna answers and turns",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.00324,
+      -0.01674,
+      10.7
+     ],
+     "t": [
+      -0.00432,
+      0.01296,
+      7.5
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888,
+       "turns": [
+        {
+         "t": "@a1>Now you know the signals. But what exactly must you do? There are {4|four} steps, and you do them without waiting. Step {1|one}: do what they show you.+0.64",
+         "dur": 8,
+         "deg": -50
+        }
+       ]
+      },
+      "rock": [
+       [
+        "@a1>Now you know the signals. But what exactly must you do? There are {4|four} steps, and you do them without waiting.+0.44",
+        "@a1>Now you know the signals. But what exactly must you do? There are {4|four} steps, and you do them without waiting. Step {1|one}: do what they show you.+0.84"
+       ]
+      ]
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -24,
+         26,
+         7
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -24,
+         28,
+         7
+        ],
+        "hdg": 0
+       }
+      ],
+      "rock": [
+       [
+        0.4,
+        5.5
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@a1>Now you know the signals. But what exactly must you do? There are {4|four} steps, and you do them without waiting.-0.06",
+       "@end"
+      ],
+      "text": "1: Do what they show you",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now you know the signals. But what exactly must you do? There are {4|four} steps, and you do them without waiting. Step {1|one}: do what they show you. Follow the signals, at once.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 2",
+   "about": "The radio: 121.50",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "com",
+      "box": [
+       420,
+       260,
+       1080
+      ],
+      "t": 0.2,
+      "fs": 32,
+      "radios": 1,
+      "audio": false,
+      "st": {
+       "com1": {
+        "act": "124.10",
+        "sby": "121.50"
+       }
+      },
+      "keys": [
+       {
+        "t": "@b1>Step {2|two}: talk. Are you with a controller already? Then tell this controller. If not, call on the emergency frequency,+0.04",
+        "flip": 1
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Step {2|two}: talk. Are you with a controller already? Then tell this controller. If not, call on the emergency frequency,+0.04",
+         "@end"
+        ],
+        "k": "act1"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Step {2|two}:-0.06",
+       "@end"
+      ],
+      "text": "2: Talk on the radio",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Step {2|two}: talk. Are you with a controller already? Then tell this controller. If not, call on the emergency frequency, {121|one two one}.5. Say-0.06",
+       "@end"
+      ],
+      "text": "Who",
+      "xy": [
+       560,
+       640
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Step {2|two}: talk. Are you with a controller already? Then tell this controller. If not, call on the emergency frequency, {121|one two one}.5. Say who you are,-0.06",
+       "@end"
+      ],
+      "text": "Where",
+      "xy": [
+       960,
+       640
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Step {2|two}: talk. Are you with a controller already? Then tell this controller. If not, call on the emergency frequency, {121|one two one}.5. Say who you are, where you are,-0.06",
+       "@end"
+      ],
+      "text": "What kind of flight",
+      "xy": [
+       1430,
+       640
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step {2|two}: talk. Are you with a controller already? Then tell this controller. If not, call on the emergency frequency, {121|one two one}.5. Say who you are, where you are, and what kind of flight this is. Listen.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The call",
+   "about": "Maya calls on the emergency frequency",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ],
+      "look": "cam"
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "c",
+        "s": "Any station on guard,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,",
+        "t": "@y1>Any station on guard,"
+       },
+       {
+        "k": "p",
+        "s": "five miles east of Cedar Flats, four thousand feet,",
+        "t": "@y1>Any station on guard, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "k",
+        "s": "training flight from Aviationary, one person on board.",
+        "t": "@y1>Any station on guard, Cessna One Seven Two Alpha Victor, five miles east of Cedar Flats, four thousand feet,"
+       },
+       {
+        "k": "i",
+        "s": "I am being intercepted. I follow the jet.",
+        "t": "@y1>Any station on guard, Cessna One Seven Two Alpha Victor, five miles east of Cedar Flats, four thousand feet, training flight from Aviationary, one person on board."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "y1",
+     "text": "Any station on guard, Cessna One Seven Two Alpha Victor, five miles east of Cedar Flats, four thousand feet, training flight from Aviationary, one person on board. I am being intercepted. I follow the jet.",
+     "cite": [
+      "aim-5-6-13"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 3",
+   "about": "The transponder changes from 1200 to 7700",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "xpdr",
+      "box": [
+       420,
+       330,
+       1080
+      ],
+      "t": 0.1,
+      "fs": 32,
+      "st": {
+       "code": "1200",
+       "mode": "ALT"
+      },
+      "keys": [
+       {
+        "t": "@c1>Step {3|three}: the transponder. Set+0.04",
+        "code": "7700",
+        "dt": 0.4
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@c1>Step {3|three}: the transponder. Set+0.04",
+         "@end"
+        ],
+        "k": "code"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Step {3|three}:-0.06",
+       "@end"
+      ],
+      "text": "3: Set 7700",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>Step {3|three}: the transponder. Set {7|seven} {7|seven} {0|zero} {0|zero}, the code for an emergency, so that every radar sees you.-0.06",
+       "@end"
+      ],
+      "text": "Or the code that a controller gives you",
+      "xy": [
+       960,
+       760
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Step {3|three}: the transponder. Set {7|seven} {7|seven} {0|zero} {0|zero}, the code for an emergency, so that every radar sees you. Only when a controller tells you another code, you set that one.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step 4",
+   "about": "3D: your Cessna follows the jet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.01134,
+      -0.01944,
+      14.8
+     ],
+     "t": [
+      -0.00324,
+      0.01296,
+      6.6
+     ],
+     "hfov": 54,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 20,
+       "v": 0.028888888888888888
+      }
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -24,
+         28,
+         7
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -23,
+         30,
+         7
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@d1>Step {4|four}:-0.06",
+       "@d1>Step {4|four}: keep doing what the jet shows you, until it lets you go.+0.04"
+      ],
+      "text": "4: Follow, until they let you go",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>Step {4|four}: keep doing what the jet shows you, until it lets you go.-0.06",
+       "@d1>Step {4|four}: keep doing what the jet shows you, until it lets you go. What if a controller tells you something else? Ask at once, what is right.+0.04"
+      ],
+      "text": "Somebody says something else? Ask",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Step {4|four}: keep doing what the jet shows you, until it lets you go. What if a controller tells you something else? Ask at once, what is right.-0.06",
+       "@end"
+      ],
+      "text": "Still follow the jet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Step {4|four}: keep doing what the jet shows you, until it lets you go. What if a controller tells you something else? Ask at once, what is right. But while you ask, you still follow the jet.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "The warning",
+   "about": "3D: the jet crosses in front of the Cessna from right to left with rocking wings; then again with flares",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.00324,
+      -0.0216,
+      19.7
+     ],
+     "t": [
+      -0.00324,
+      0.0324,
+      3.3
+     ],
+     "hfov": 58,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 100,
+       "v": 0.028888888888888888
+      }
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": "@e1>And if you do nothing?-0.16",
+        "p": [
+         74,
+         26,
+         -7
+        ],
+        "hdg": -58
+       },
+       {
+        "t": "@e1>And if you do nothing?+1.94",
+        "p": [
+         14,
+         62,
+         -1
+        ],
+        "hdg": -56,
+        "bank": -14
+       },
+       {
+        "t": "@e1>And if you do nothing?+4.24",
+        "p": [
+         -86,
+         138,
+         9
+        ],
+        "hdg": -54,
+        "bank": -10
+       },
+       {
+        "t": "@e1>And if you do nothing?+5.44",
+        "p": [
+         -240,
+         260,
+         20
+        ],
+        "hdg": -54,
+        "bank": -10
+       }
+      ],
+      "t": [
+       "@e1>And if you do nothing?-0.16",
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once.-0.26"
+      ],
+      "rock": [
+       [
+        "@e1>And if you do nothing?+0.34",
+        "@e1>And if you do nothing?+3.44"
+       ]
+      ]
+     },
+     "g": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once.-0.06",
+        "p": [
+         74,
+         26,
+         -7
+        ],
+        "hdg": -58
+       },
+       {
+        "t": "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once.+1.94",
+        "p": [
+         14,
+         62,
+         0
+        ],
+        "hdg": -56,
+        "bank": -16,
+        "pitch": 4
+       },
+       {
+        "t": "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once.+4.44",
+        "p": [
+         -78,
+         132,
+         20
+        ],
+        "hdg": -54,
+        "bank": -20,
+        "pitch": 8
+       },
+       {
+        "t": "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once.+6.04",
+        "p": [
+         -260,
+         270,
+         60
+        ],
+        "hdg": -54,
+        "bank": -20,
+        "pitch": 8
+       }
+      ],
+      "t": [
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once.-0.06",
+       null
+      ],
+      "flares": [
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time,+0.04",
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time,+0.34",
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time,+0.64",
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time,+0.94",
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time,+1.24",
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time,+1.54"
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@e1>And if you do nothing? Then a jet crosses in front of you,-0.06",
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once.+0.04"
+      ],
+      "text": "Turn there, at once",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time, it throws bright flares.-0.06",
+       "@end"
+      ],
+      "text": "The last warning",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if you do nothing? Then a jet crosses in front of you, and shows you where to turn. Turn there at once. The next time, it throws bright flares. That is the last warning. They may use force.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RECAP",
+   "chapter": "Four steps",
+   "about": "Four lines: do it, talk, 7700, follow",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       460,
+       190,
+       1000
+      ],
+      "t": 0.2,
+      "fs": 58,
+      "items": [
+       {
+        "t": "@z1>So:-0.06",
+        "name": "Do what they show",
+        "ok": true,
+        "vt": "@z1>So:-0.06"
+       },
+       {
+        "t": "@z1>So: do it,-0.06",
+        "name": "Talk: 121.5",
+        "ok": true,
+        "vt": "@z1>So: do it,-0.06"
+       },
+       {
+        "t": "@z1>So: do it, talk,-0.06",
+        "name": "Set 7700",
+        "ok": true,
+        "vt": "@z1>So: do it, talk,-0.06"
+       },
+       {
+        "t": "@z1>So: do it, talk, {7|seven} {7|seven} {0|zero} {0|zero},-0.06",
+        "name": "Follow, until they let you go",
+        "ok": true,
+        "vt": "@z1>So: do it, talk, {7|seven} {7|seven} {0|zero} {0|zero},-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@z1>So: do it, talk, {7|seven} {7|seven} {0|zero} {0|zero}, and follow. You will probably never need it. But if it happens, you are ready.-0.06",
+       "@end"
+      ],
+      "text": "Now: Study",
+      "xy": [
+       960,
+       965
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "z1",
+     "text": "So: do it, talk, {7|seven} {7|seven} {0|zero} {0|zero}, and follow. You will probably never need it. But if it happens, you are ready. Now click Study. There, a jet comes to your wing, and you answer it yourself.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, Cessna, jet and helicopter (no AI footage). The other aircraft are shown closer than in real life, and heights are stretched 2 times. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,797 @@
+{
+ "id": "bc-1-v3",
+ "module": 1,
+ "n": 3,
+ "type": "Key steps",
+ "title": "What you may do, and what not",
+ "music": 4,
+ "poster": 16,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Four flights",
+   "about": "Maya in front of the Cessna holds up her certificate",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.2,
+       -3.4,
+       0
+      ],
+      "face": 190,
+      "pose": "hold",
+      "mood": "happy",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "tag"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Now you have the certificate in your pocket. What may you do with it? Let us look at-0.06",
+       "@end"
+      ],
+      "text": "May you do that?",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now you have the certificate in your pocket. What may you do with it? Let us look at four flights. Try to answer before I do.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A friend comes along",
+   "about": "In the air: Maya flies, Sam enjoys the view",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "happy",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@b1>Flight {1|one}. It is Saturday. Maya flies to the lake, and her friend Sam comes along.+0.04",
+        "look": "maya",
+        "mood": "think"
+       },
+       {
+        "t": "@b1>Flight {1|one}. It is Saturday. Maya flies to the lake, and her friend Sam comes along. Is that okay?+0.04",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>Flight {1|one}. It is Saturday. Maya flies to the lake, and her friend Sam comes along. Is that okay?-0.06"
+      ],
+      "text": "Flight 1: a friend",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Flight {1|one}. It is Saturday. Maya flies to the lake, and her friend Sam comes along. Is that okay?-0.06",
+       "@end"
+      ],
+      "text": "Yes: passengers",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Flight {1|one}. It is Saturday. Maya flies to the lake, and her friend Sam comes along. Is that okay? Yes! A private pilot may take passengers.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A paid job",
+   "about": "Maya reads a message on the phone and shakes her head",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 168,
+      "pose": "phone",
+      "mood": "wow",
+      "hold": {
+       "R": {
+        "kind": "phone",
+        "screen": "chat"
+       }
+      },
+      "keys": [
+       {
+        "t": "@c1>Flight {2|two}. A travel company calls. Fly our guests over the city, and we give you {300|three hundred} dollars a day. Tempting!+0.04",
+        "pose": "stop",
+        "mood": "firm",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "phone",
+      "box": [
+       1010,
+       170,
+       720
+      ],
+      "t": 0.05,
+      "fs": 42,
+      "who": "City Tours",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@c1>Flight {2|two}. A travel company calls.-0.06",
+        "text": "Can you fly our guests?"
+       },
+       {
+        "t": "@c1>Flight {2|two}. A travel company calls. Fly our guests over the city, and we give you-0.06",
+        "text": "300 dollars a day!"
+       },
+       {
+        "t": "@c1>Flight {2|two}. A travel company calls. Fly our guests over the city, and we give you {300|three hundred} dollars a day. Tempting!+0.14",
+        "text": "Sorry, no. I am a private pilot.",
+        "me": 1
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Flight {2|two}. A travel company calls. Fly our guests over the city, and we give you {300|three hundred} dollars a day. Tempting! But no. A private pilot-0.06",
+       "@end"
+      ],
+      "text": "Never for money",
+      "xy": [
+       1370,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Flight {2|two}. A travel company calls. Fly our guests over the city, and we give you {300|three hundred} dollars a day. Tempting! But no. A private pilot never flies people or things for money. For that, you need a commercial certificate.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "To a meeting",
+   "about": "Maya in the cockpit alone; then she stands with a roll of plans at a small airport",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@d1>Flight {3|three}. Maya is an architect. She builds houses. She flies alone to a meeting in the next town, and her boss pays her normal salary.+0.04",
+        "look": "cam",
+        "mood": "happy"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Flight {3|three}. Maya is an architect. She builds houses. She flies alone to a meeting in the next town, and her boss pays her normal salary.-0.06"
+      ],
+      "text": "Flight 3: to a meeting",
+      "xy": [
+       620,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d1>Flight {3|three}. Maya is an architect. She builds houses. She flies alone to a meeting in the next town, and her boss pays her normal salary.-0.06",
+       "@end"
+      ],
+      "text": "Yes: for your own work",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Flight {3|three}. Maya is an architect. She builds houses. She flies alone to a meeting in the next town, and her boss pays her normal salary. That is okay. Her work is the house. The airplane is only the way to get there, like a car. Nobody pays her for the flying.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Through the clouds",
+   "about": "The Cessna flies towards a wall of cloud and turns away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4,
+         -9,
+         3300
+        ],
+        "hdg": 282
+       },
+       {
+        "t": "@e1>Flight {4|four}. The sky is full of clouds, and Maya wants to fly through them.+0.04",
+        "p": [
+         -4.9,
+         -8.8,
+         3300
+        ],
+        "hdg": 282
+       },
+       {
+        "t": "@end",
+        "p": [
+         -5.0,
+         -8.5,
+         3300
+        ],
+        "hdg": 335,
+        "bank": 24
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "wx": {
+     "ceil": {
+      "ft": [
+       3650,
+       3350
+      ],
+      "along": [
+       [
+        0,
+        -9
+       ],
+       [
+        -9,
+        -8
+       ]
+      ],
+      "dk": 0.35,
+      "o": 0.95
+     }
+    },
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@e1>Flight {4|four}. The sky is full of clouds, and Maya wants to fly through them.-0.06"
+      ],
+      "text": "Flight 4: into the clouds",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Flight {4|four}. The sky is full of clouds, and Maya wants to fly through them.-0.06",
+       "@e1>Flight {4|four}. The sky is full of clouds, and Maya wants to fly through them. No. In a cloud, you see nothing outside. You fly only with the instruments. For that, you need one more thing on your certificate:-0.06"
+      ],
+      "text": "No: you must see outside",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Flight {4|four}. The sky is full of clouds, and Maya wants to fly through them. No. In a cloud, you see nothing outside. You fly only with the instruments. For that, you need one more thing on your certificate:-0.06",
+       "@end"
+      ],
+      "text": "Needs an instrument rating",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Flight {4|four}. The sky is full of clouds, and Maya wants to fly through them. No. In a cloud, you see nothing outside. You fly only with the instruments. For that, you need one more thing on your certificate: an instrument rating.",
+     "cite": [
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three short lines",
+   "about": "Three lines with a green mark and two red ones",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       870,
+       270,
+       920
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Friends",
+        "t": "@f1>So remember three short lines.-0.06",
+        "ok": "@f1>So remember three short lines. Friends:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Money",
+        "t": "@f1>So remember three short lines. Friends: yes.-0.06",
+        "no": "@f1>So remember three short lines. Friends: yes.+0.74"
+       },
+       {
+        "k": "3",
+        "name": "Clouds",
+        "t": "@f1>So remember three short lines. Friends: yes. Money: no.-0.06",
+        "no": "@f1>So remember three short lines. Friends: yes. Money: no.+0.74"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So remember three short lines. Friends: yes. Money: no. Clouds: no. And what if your friends want to give you money for the fuel? That is a special case. It comes in the next video.",
+     "cite": [
+      "cfr-61-113",
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, cakes are not people; No. The answer: No",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "cake",
+      "at": [
+       -0.75,
+       -0.2,
+       0
+      ],
+      "face": 180,
+      "s": 1.4
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. A bakery wants to pay you, if you fly its cakes to the next town. No passengers,-0.06",
+        "text": "Yes, cakes are not people"
+       },
+       {
+        "t": "@g1>Your turn. A bakery wants to pay you, if you fly its cakes to the next town. No passengers, only cakes.-0.06",
+        "text": "No"
+       }
+      ],
+      "q": "Cakes for money?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A bakery wants to pay you, if you fly its cakes to the next town. No passengers, only cakes. May you?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. Things for money are not allowed either.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

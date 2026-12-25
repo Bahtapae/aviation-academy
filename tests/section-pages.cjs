@@ -5,7 +5,7 @@ const { open, OUT } = require('./guided-lib.cjs'); const path = require('path'),
 const res = [], ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
 // the button (id and link) each built section must still have, and what its title says
 const PAGES = {
-  1: { h1: 'Becoming a private pilot', ids: { 's1-go': null, 's1-test': null } },
+  1: { h1: 'Becoming a private pilot', ids: { 'study-becoming': 'becoming/#study', 'test-becoming': 'becoming/#test' } },
   2: { h1: 'Airplane basics', ids: { 'start-basics': 'basics/#study', 'test-basics': 'basics/#test' } },
   3: { h1: 'How airplanes fly', ids: { 'start-flight-aero': 'aero/#study', 'test-flight-aero': 'aero/#test' } },
   4: { h1: 'Aircraft systems and manuals', ids: { 'start-systems': 'systems/#study', 'test-systems': 'systems/#test' } },
@@ -53,14 +53,8 @@ const COVER = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weathe
     }
     // the old links still work: they go on to the new address
     await p.goto('http://site.test/index.html#/course/3'); await p.waitForURL('**/course/flight/'); await p.waitForSelector('.sec-top h1'); ok(true, `${size} an old link (#/course/3) leads to the new page`);
-    // Section 1: "Start part 1" takes you to the parts, and changing part scrolls to the parts (not back up to the cover)
-    await p.goto('http://site.test/course/becoming/'); await p.waitForSelector('#s1-go');
-    await p.click('#s1-go'); await p.waitForTimeout(1200);
-    const top = await p.evaluate(() => document.getElementById('s1-parts').getBoundingClientRect().top);
-    ok(top > 40 && top < 140, `${size} Section 1: “Start part 1” scrolls the parts to the top (${Math.round(top)} px)`);
-    await p.click('#parts [data-part="2"]'); await p.waitForTimeout(1200);
-    const r2 = await p.evaluate(() => ({ top: document.getElementById('s1-parts').getBoundingClientRect().top, h: location.hash, h2: document.querySelector('#stage h2')?.textContent, end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 }));
-    ok(r2.h === '#part-3' && r2.top > 40 && (r2.top < 140 || (r2.end && r2.top < h)), `${size} Section 1: part 3 opens (${r2.h}, “${r2.h2}”) with the parts in view (${Math.round(r2.top)} px${r2.end ? ', page scrolled to its end' : ''})`);
+    // the parts of the first Section 1 had places of their own; the links to them lead to Study and the test
+    await p.goto('http://site.test/index.html#/course/1/2'); await p.waitForURL('**/becoming/#study/1'); await p.goto('http://site.test/course/becoming/#part-4'); await p.waitForURL('**/becoming/#test'); ok(true, `${size} old links into Section 1 lead to its Study and its test`);
     errsAll.push(...errs.map((e) => size + ' ' + e)); await b.close();
   }
   // every link on every section page leads to a file of the site

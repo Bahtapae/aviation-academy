@@ -1,0 +1,794 @@
+{
+ "id": "bc-2-v1",
+ "module": 2,
+ "n": 1,
+ "type": "Start here",
+ "title": "Three papers in your pocket",
+ "music": 3,
+ "poster": 44,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Ready to fly?",
+   "about": "On the ramp: Maya comes with a bag",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.3,
+       -3.3,
+       0
+      ],
+      "face": 190,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@a1>Maya is ready to fly. The airplane is ready, too.+0.04",
+        "pose": "clip",
+        "mood": "think",
+        "look": null
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "bag",
+      "at": [
+       -2.6,
+       -3.7,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Maya is ready to fly. The airplane is ready, too. But there is something in her bag that she needs even more than the fuel:-0.06",
+       "@end"
+      ],
+      "text": "Three papers",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Maya is ready to fly. The airplane is ready, too. But there is something in her bag that she needs even more than the fuel: three papers.",
+     "cite": [
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Certificate and photo ID",
+   "about": "The pilot certificate and the driver license lie side by side",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       90,
+       300,
+       820
+      ],
+      "t": [
+       "@b1>Paper {1|one}:-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "pilot",
+      "hi": [
+       {
+        "t": [
+         "@b1>Paper {1|one}: your pilot certificate.-0.06",
+         "@b1>Paper {1|one}: your pilot certificate. It says what you may fly. For us: an airplane with one engine, that lands on land, and not on water.-0.06"
+        ],
+        "p": "rating"
+       }
+      ]
+     },
+     {
+      "type": "doc",
+      "box": [
+       1010,
+       300,
+       820
+      ],
+      "t": [
+       "@b1>Paper {1|one}: your pilot certificate. It says what you may fly. For us: an airplane with one engine, that lands on land, and not on water. Paper {2|two}:-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "license",
+      "hi": [
+       {
+        "t": [
+         "@b1>Paper {1|one}: your pilot certificate. It says what you may fly. For us: an airplane with one engine, that lands on land, and not on water. Paper {2|two}: an ID with your photo, for example, your driver’s license.-0.06",
+         "@end"
+        ],
+        "p": "photo"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@b1>Paper {1|one}: your pilot certificate. It says what you may fly. For us: an airplane with one engine, that lands on land, and not on water. Paper {2|two}:-0.11"
+      ],
+      "text": "1: Pilot certificate",
+      "xy": [
+       500,
+       170
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Paper {1|one}: your pilot certificate. It says what you may fly. For us: an airplane with one engine, that lands on land, and not on water. Paper {2|two}:-0.06",
+       "@end"
+      ],
+      "text": "1: Pilot certificate",
+      "xy": [
+       500,
+       170
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Paper {1|one}: your pilot certificate. It says what you may fly. For us: an airplane with one engine, that lands on land, and not on water. Paper {2|two}:-0.06",
+       "@end"
+      ],
+      "text": "2: Photo ID",
+      "xy": [
+       1420,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Paper {1|one}: your pilot certificate. It says what you may fly. For us: an airplane with one engine, that lands on land, and not on water. Paper {2|two}: an ID with your photo, for example, your driver’s license. It shows that this is really you.",
+     "cite": [
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The medical certificate",
+   "about": "The medical certificate appears beside a doctor",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "doc",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 170,
+      "pose": "clip",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       850,
+       230,
+       960
+      ],
+      "t": [
+       "@c1>Paper {3|three}:-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "medical",
+      "put": [
+       {
+        "t": 0.1,
+        "p": "date",
+        "text": "May 12, 2026"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Paper {3|three}:-0.06",
+       "@end"
+      ],
+      "text": "3: Medical certificate",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "train": "Training only. The papers are samples"
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Paper {3|three}: your medical certificate. It says that a doctor has checked you, and that you are healthy enough to fly. There is also a second way, called BasicMed. We come to that later.",
+     "cite": [
+      "cfr-61-3",
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Where the papers must be",
+   "about": "Two boxes: with you, or at home",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "pointup",
+      "mood": "smile",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@d1>Where must they be? With you, or in the airplane, where you can reach them quickly.+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       260,
+       980
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "In your pocket",
+        "t": "@d1>Where must they be?-0.06",
+        "ok": "@d1>Where must they be?+0.54"
+       },
+       {
+        "k": "2",
+        "name": "In the airplane, close to you",
+        "t": "@d1>Where must they be? With you,-0.06",
+        "ok": "@d1>Where must they be? With you, or in the airplane,+0.34"
+       },
+       {
+        "k": "3",
+        "name": "At home",
+        "t": "@d1>Where must they be? With you, or in the airplane, where you can reach them quickly.-0.06",
+        "no": "@d1>Where must they be? With you, or in the airplane, where you can reach them quickly.+0.54"
+       },
+       {
+        "k": "4",
+        "name": "A photo on the phone",
+        "t": "@d1>Where must they be? With you, or in the airplane, where you can reach them quickly. Not at home.-0.06",
+        "no": "@d1>Where must they be? With you, or in the airplane, where you can reach them quickly. Not at home. A photo on your phone-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Where must they be? With you, or in the airplane, where you can reach them quickly. Not at home. A photo on your phone is not the paper. So make it a habit: papers first, then the keys.",
+     "cite": [
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Who may ask?",
+   "about": "Four lines: FAA, NTSB, police, TSA",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "hold",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "tag"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       210,
+       980
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "FAA",
+        "t": "@e1>And who may ask you to show them?-0.06",
+        "q": "the flying office"
+       },
+       {
+        "k": "2",
+        "name": "NTSB",
+        "t": "@e1>And who may ask you to show them? The FAA.-0.06",
+        "q": "looks into accidents"
+       },
+       {
+        "k": "3",
+        "name": "Police",
+        "t": "@e1>And who may ask you to show them? The FAA. The NTSB, the people who look into accidents.-0.06",
+        "q": "federal, state or local"
+       },
+       {
+        "k": "4",
+        "name": "TSA",
+        "t": "@e1>And who may ask you to show them? The FAA. The NTSB, the people who look into accidents. The police.-0.06",
+        "q": "guards the airports"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And who may ask you to show them? The FAA. The NTSB, the people who look into accidents. The police. And the TSA, the people who guard the airports. You do not have to give the papers away.-0.06",
+       "@end"
+      ],
+      "text": "Show them",
+      "xy": [
+       1330,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And who may ask you to show them? The FAA. The NTSB, the people who look into accidents. The police. And the TSA, the people who guard the airports. You do not have to give the papers away. But you must show them.",
+     "cite": [
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Students carry the logbook, too",
+   "about": "Sam in the airplane alone; the logbook appears",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "sam",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       150,
+       300,
+       640
+      ],
+      "t": [
+       "@f1>One more, for students. When you fly alone to another airport, you also carry-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "logbook",
+      "stamp": {
+       "t": "@f1>One more, for students. When you fly alone to another airport, you also carry your logbook. In it is-0.06",
+       "text": "SIGNED",
+       "ok": true
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>One more, for students. When you fly alone to another airport, you also carry-0.06",
+       "@end"
+      ],
+      "text": "Student: and the logbook",
+      "xy": [
+       560,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ],
+    "train": "Training only. The papers are samples"
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "One more, for students. When you fly alone to another airport, you also carry your logbook. In it is the signature of your instructor for this flight.",
+     "cite": [
+      "cfr-61-51",
+      "cfr-61-93"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Fly, it is short; Get it first. The answer: Get it first",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You sit in the airplane, and you see: your certificate is on the kitchen table.-0.06",
+        "text": "Fly, it is short"
+       },
+       {
+        "t": "@g1>Your turn. You sit in the airplane, and you see: your certificate is on the kitchen table. The flight is only {10|ten} minutes.-0.06",
+        "text": "Get it first"
+       }
+      ],
+      "q": "The certificate is at home",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You sit in the airplane, and you see: your certificate is on the kitchen table. The flight is only {10|ten} minutes. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "You do not fly. First, you get the certificate.",
+     "cite": [
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

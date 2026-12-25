@@ -1,0 +1,991 @@
+{
+ "id": "bc-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "The key idea",
+ "title": "Two roads to the certificate",
+ "music": 3,
+ "poster": 60,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two roads",
+   "about": "Maya on the ramp with a tablet, the Cessna behind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -2.4,
+       1.9,
+       0
+      ],
+      "face": 225,
+      "pose": "tablet",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "both": {
+        "kind": "tablet",
+        "screen": "map"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>How do you become a private pilot? There are two roads, and you walk on both. One is in your head.+0.04",
+        "look": [
+         0,
+         0,
+         1.7
+        ]
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>How do you become a private pilot? There are two roads, and you walk on both.-0.06",
+       "@end"
+      ],
+      "text": "Road 1: knowledge",
+      "xy": [
+       560,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>How do you become a private pilot? There are two roads, and you walk on both. One is in your head.-0.06",
+       "@end"
+      ],
+      "text": "Road 2: flying",
+      "xy": [
+       1400,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "How do you become a private pilot? There are two roads, and you walk on both. One is in your head. The other one is in the air.",
+     "cite": [
+      "cfr-61-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ground school",
+   "about": "At home: Maya at the desk with a laptop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "desk",
+      "mood": "smile",
+      "keys": [
+       {
+        "t": "@b1>The first road is called ground school. Ground, because you learn it on the ground: the weather, the charts, the rules, the radio. You can do it in a classroom, or at home. This website is made for it.+0.04",
+        "pose": "deskchin",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "laptop",
+      "at": [
+       -1.0,
+       -0.45,
+       0.75
+      ],
+      "face": 0,
+      "screen": "map"
+     },
+     {
+      "kind": "mug",
+      "at": [
+       -1.55,
+       -0.42,
+       0.75
+      ],
+      "face": 180
+     },
+     {
+      "kind": "lamp",
+      "at": [
+       -0.4,
+       -0.35,
+       0.74
+      ],
+      "face": 180
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.2,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "day",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       300,
+       830
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Weather",
+        "t": "@b1>The first road is called ground school. Ground, because you learn it on the ground:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Charts",
+        "t": "@b1>The first road is called ground school. Ground, because you learn it on the ground: the weather,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Rules",
+        "t": "@b1>The first road is called ground school. Ground, because you learn it on the ground: the weather, the charts,-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Radio",
+        "t": "@b1>The first road is called ground school. Ground, because you learn it on the ground: the weather, the charts, the rules,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The first road is called-0.06",
+       "@end"
+      ],
+      "text": "Ground school",
+      "xy": [
+       1420,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The first road is called ground school. Ground, because you learn it on the ground: the weather, the charts, the rules, the radio. You can do it in a classroom, or at home. This website is made for it. At the end of this road, there is a test on a computer.",
+     "cite": [
+      "cfr-61-105",
+      "cfr-61-35"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "With an instructor",
+   "about": "In the air: Maya flies, Lee sits beside and points",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ]
+     },
+     {
+      "id": "lee",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@c1>The second road is in the airplane, with a flight instructor. That is a teacher for pilots.+0.04",
+        "pose": "yoke"
+       },
+       {
+        "t": "@c1>The second road is in the airplane, with a flight instructor. That is a teacher for pilots. You sit side by side, and both of you have a control wheel. First you take off together.+0.04",
+        "pose": "ride",
+        "look": "maya"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>The second road is in the airplane, with-0.06",
+       "@c1>The second road is in the airplane, with a flight instructor. That is a teacher for pilots.+0.04"
+      ],
+      "text": "A flight instructor",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>The second road is in the airplane, with a flight instructor. That is a teacher for pilots. You sit side by side, and-0.06",
+       "@end"
+      ],
+      "text": "Two control wheels",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The second road is in the airplane, with a flight instructor. That is a teacher for pilots. You sit side by side, and both of you have a control wheel. First you take off together. Then you practice, until you can do it alone.",
+     "cite": [
+      "cfr-61-87",
+      "phak-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The first solo",
+   "about": "In the air: the right seat is empty, Maya flies alone",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "happy",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d0>Then comes a big day: the first solo.-0.06"
+      ],
+      "text": "The first solo",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d0>Then comes a big day: the first solo.-0.06",
+       "@end"
+      ],
+      "text": "Solo = alone",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d0",
+     "text": "Then comes a big day: the first solo. Solo means alone.",
+     "cite": [
+      "cfr-61-87"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Before the first solo",
+   "about": "Two papers appear: student pilot certificate and medical certificate; then a logbook with a signature",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       90,
+       300,
+       600
+      ],
+      "t": [
+       "@d1>Before it, you need two papers:-0.06",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "pilot",
+      "q": {
+       "title": "STUDENT PILOT",
+       "rating": "Solo with endorsement"
+      }
+     },
+     {
+      "type": "doc",
+      "box": [
+       760,
+       300,
+       560
+      ],
+      "t": [
+       "@d1>Before it, you need two papers: a student pilot certificate, and usually-0.06",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "medical"
+     },
+     {
+      "type": "doc",
+      "box": [
+       1390,
+       330,
+       450
+      ],
+      "t": [
+       "@d1>Before it, you need two papers: a student pilot certificate, and usually a medical certificate, from a doctor for pilots. You also pass a small test from your instructor. And then the instructor signs-0.56",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "logbook",
+      "stamp": {
+       "t": "@d1>Before it, you need two papers: a student pilot certificate, and usually a medical certificate, from a doctor for pilots. You also pass a small test from your instructor. And then the instructor signs in your logbook:-0.06",
+       "text": "READY",
+       "ok": true
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Before the first solo",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Before it, you need two papers: a student pilot certificate, and usually a medical certificate, from a doctor for pilots. You also pass a small test from your instructor. And then the instructor signs in your logbook: ready.",
+     "cite": [
+      "cfr-61-87",
+      "cfr-61-3",
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "At least 40 hours",
+   "about": "A bar of 40 hours: 20 with the instructor, 10 alone; then it grows longer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tankbar",
+      "box": [
+       140,
+       420,
+       1640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1640,
+      "total": 80,
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": "@e1>How much do you have to fly? The law says: at least-0.06",
+        "v": 40,
+        "d": 1.2
+       },
+       {
+        "t": "@e1>How much do you have to fly? The law says: at least {40|forty} hours. {20|twenty} of them with your instructor, and {10|ten} alone. Most people need more, about-0.06",
+        "v": 68,
+        "d": 1.2
+       }
+      ],
+      "parts": [
+       {
+        "t": [
+         "@e1>How much do you have to fly? The law says: at least {40|forty} hours.-0.06",
+         null
+        ],
+        "a": 0,
+        "b": 20,
+        "text": "with the instructor",
+        "tone": "blue"
+       },
+       {
+        "t": [
+         "@e1>How much do you have to fly? The law says: at least {40|forty} hours. {20|twenty} of them with your instructor, and-0.06",
+         null
+        ],
+        "a": 20,
+        "b": 30,
+        "text": "alone",
+        "tone": "hot"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>How much do you have to fly? The law says: at least-0.06",
+       "@e1>How much do you have to fly? The law says: at least {40|forty} hours. {20|twenty} of them with your instructor, and {10|ten} alone. Most people need more, about-0.06"
+      ],
+      "text": "At least 40 hours",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@e1>How much do you have to fly? The law says: at least {40|forty} hours. {20|twenty} of them with your instructor, and {10|ten} alone. Most people need more, about-0.06",
+       "@end"
+      ],
+      "text": "Most people: 60 to 75",
+      "xy": [
+       960,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>How much do you have to fly? The law says: at least {40|forty} hours.-0.06",
+       "@end"
+      ],
+      "text": "20",
+      "xy": [
+       390,
+       810
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>How much do you have to fly? The law says: at least {40|forty} hours. {20|twenty} of them with your instructor, and-0.06",
+       "@end"
+      ],
+      "text": "10",
+      "xy": [
+       690,
+       810
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "How much do you have to fly? The law says: at least {40|forty} hours. {20|twenty} of them with your instructor, and {10|ten} alone. Most people need more, about {60|sixty} to {75|seventy-five}. That is normal. You are not slow. Good things need time.",
+     "cite": [
+      "cfr-61-109",
+      "phak-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The last test",
+   "about": "On the ramp: an examiner shakes heads together with Maya; she is happy",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       -1.6,
+       -3.3,
+       0
+      ],
+      "face": 170,
+      "pose": "clip",
+      "mood": "smile",
+      "look": "maya",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      }
+     },
+     {
+      "id": "maya",
+      "at": [
+       -3.3,
+       -3.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "max",
+      "keys": [
+       {
+        "t": "@f1>At the end, both roads meet, at the last test, with an examiner. First you talk, and then you fly. If it goes well,+0.04",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>At the end, both roads meet, at the last test,-0.06",
+       "@f1>At the end, both roads meet, at the last test, with an examiner. First you talk, and then you fly. If it goes well,+0.04"
+      ],
+      "text": "First talk, then fly",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f1>At the end, both roads meet, at the last test, with an examiner. First you talk, and then you fly. If it goes well,-0.06",
+       "@end"
+      ],
+      "text": "You are a pilot!",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "At the end, both roads meet, at the last test, with an examiner. First you talk, and then you fly. If it goes well, you go home as a pilot.",
+     "cite": [
+      "cfr-61-103"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, before the solo; No, later is fine. The answer: No, later is fine",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The test on the computer:-0.06",
+        "text": "Yes, before the solo"
+       },
+       {
+        "t": "@g1>Your turn. The test on the computer: must you pass it-0.06",
+        "text": "No, later is fine"
+       }
+      ],
+      "q": "The computer test before the solo?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The test on the computer: must you pass it before your first solo?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. Before the solo, your instructor tests you. The computer test must only be done before the last test.",
+     "cite": [
+      "cfr-61-87",
+      "cfr-61-39"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

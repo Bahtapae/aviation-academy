@@ -6,7 +6,7 @@ const res = [], ok = (c, m, x = '') => { res.push(!!c); if (!c || process.env.V)
 const k = (id) => `aviation-academy-${id}-v1`, caps = (right) => Object.fromEntries([1, 2, 3, 4].map((n) => ['cap-' + n, { best: { score: right, total: 20 } }]));
 // each section's test at a share of the questions, saved the way its lesson saves it
 const TEST = {
-  becoming: (r) => [k('course'), { s1: { part: 3, scen: {}, seen: [], tf: {}, sorted: {}, check: {}, words: {}, best: Math.round(5 * r) } }],
+  becoming: (r) => [k('becoming'), { v: 1, study: {}, testBest: Math.round(50 * r) }],
   basics: (r) => [k('basics'), { best: { right: Math.round(55 * r), of: 55 } }], flight: (r) => [k('flight'), { best: { right: Math.round(12 * r), of: 12 } }], systems: (r) => [k('systems'), { best: { right: Math.round(16 * r), of: 16 } }],
   performance: (r) => [k('performance'), { best: { full: r } }], weather: (r) => [k('weather'), { best: r }], airports: (r) => [k('airports'), { testBest: Math.round(50 * r) }], airspace: (r) => [k('airspace'), { v: 1, study: {}, testBest: Math.round(30 * r) }],
   navigation: (r) => [k('navigation'), { v: 1, study: {}, testBest: Math.round(40 * r) }], judgment: (r) => [k('judgment'), { v: 1, answers: {}, testBest: { right: Math.round(40 * r), of: 40 } }], planning: (r) => [k('planning'), { v: 1, scenarios: {}, caps: caps(Math.round(20 * r)) }],
@@ -25,15 +25,20 @@ const IDS = Object.keys(TEST), all = (r, but = []) => Object.fromEntries(IDS.fil
     // a new student
     await as({}, ''); await has('.start-btn', /^Start section 1$/, 'a new student starts with Section 1'); ok(await p.locator('.watch-band #home-video').count() === 1, `${T} a video on the front page`); ok(await p.locator('.sec-card.done').count() === 0, `${T} nothing is finished yet`);
     // Section 1 half done; then videos of Section 2 only
-    await as(Object.fromEntries([TEST.becoming(1)]), ''); await has('.start-card', /Your next section: Section 2 of 11.*Start section 2/, 'after Section 1 comes Section 2'); await has('[data-sec=becoming]', /Complete: best test 5 of 5/, 'Section 1 shows as complete');
+    await as(Object.fromEntries([TEST.becoming(1)]), ''); await has('.start-card', /Your next section: Section 2 of 11.*Start section 2/, 'after Section 1 comes Section 2'); await has('[data-sec=becoming]', /Complete: best test 50 of 50/, 'Section 1 shows as complete');
     await as({ 'aviation-academy-weather-videos-v1': { watched: { 'wx-1-v1': 1, 'wx-1-v2': 1 }, last: 'wx-1-v2' } }, ''); await has('[data-sec=weather]', /2 of 25 videos/, 'watched videos show on the front page');
     await p.goto('http://site.test/course/weather/'); await p.waitForSelector('.step3'); await has('.step3[data-step=watch]', /2 of 25 videos watched.*Continue watching/, 'and on the section page');
     // failed, just failed, just passed
     for (const id of IDS) {
       await as(Object.fromEntries([TEST[id](0.4)]), `course/${id}/`); await has('.step3[data-step=test]', /(Try again|try again|Not passed|You need|Each needs 70)/, `${id}: 40 percent is not a pass`); ok(await p.locator('.sec-done, .sec-st.done').count() === 0, `${T} ${id}: not shown as finished after 40 percent`);
-      await as(Object.fromEntries([TEST[id](id === 'becoming' ? 0.8 : 0.75)]), `course/${id}/`); ok(await p.locator('.sec-st.done').count() === 1 && await p.locator('.sec-done').count() === 1, `${T} ${id}: finished with 75 percent`, await txt('.crumbs')); const n = IDS.indexOf(id) + 1; await has('.sec-done', new RegExp(`Section ${n} is finished`), `${id}: says that Section ${n} is finished`);
+      await as(Object.fromEntries([TEST[id](0.75)]), `course/${id}/`); ok(await p.locator('.sec-st.done').count() === 1 && await p.locator('.sec-done').count() === 1, `${T} ${id}: finished with 75 percent`, await txt('.crumbs')); const n = IDS.indexOf(id) + 1; await has('.sec-done', new RegExp(`Section ${n} is finished`), `${id}: says that Section ${n} is finished`);
       if (n < 11) await has('.sec-done', new RegExp(`Section ${n + 1}`), `${id}: leads on to Section ${n + 1}`);
     }
+    // Section 1 had five questions until December 2026: who passed them stays finished, who did not takes the new test
+    const old = (best) => ({ [k('course')]: { s1: { part: 3, scen: { lunch: 'yes', job: 'no', clouds: 'no', business: 'yes' }, seen: ['gs'], tf: {}, sorted: {}, check: {}, words: {}, best } } });
+    await as(old(4), 'course/becoming/'); ok(await p.locator('.sec-st.done').count() === 1, `${T} the old Section 1 test, 4 of 5, keeps the section finished`); await has('.step3[data-step=study]', /1 of 47 exercises/, 'and what was done in Study counts');
+    await as(old(3), 'course/becoming/'); ok(await p.locator('.sec-st.done').count() === 0, `${T} the old test with 3 of 5 does not`);
+    await as({ ...old(5), [k('becoming')]: { v: 1, study: {}, testBest: 20 } }, 'course/becoming/'); ok(await p.locator('.sec-st.done').count() === 1, `${T} a weak new test does not take a finished Section 1 away`);
     // exactly at the line
     await as(Object.fromEntries([[k('airports'), { testBest: 35 }]]), 'course/airports/'); ok(await p.locator('.sec-st.done').count() === 1, `${T} 35 of 50 (70 percent) passes`);
     await as(Object.fromEntries([[k('airports'), { testBest: 34 }]]), 'course/airports/'); ok(await p.locator('.sec-st.done').count() === 0, `${T} 34 of 50 does not`); await has('.step3[data-step=test]', /35/, 'and the page says that 35 are needed');

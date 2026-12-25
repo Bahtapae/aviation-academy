@@ -1,0 +1,694 @@
+{
+ "id": "bc-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Your turn",
+ "title": "BasicMed has limits, and so have you",
+ "music": 2,
+ "poster": 20,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Does the Cessna fit?",
+   "about": "Jordan walks along the Cessna with a clipboard",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -3.4,
+       -3.2,
+       0
+      ],
+      "face": 200,
+      "pose": "clip",
+      "mood": "think",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>With BasicMed, you may not fly everything, and not everywhere. There are limits. Do they matter for our small Cessna?+0.04",
+        "look": "cam",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>With BasicMed, you may not fly everything, and not everywhere.-0.06",
+       "@end"
+      ],
+      "text": "Limits of BasicMed",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "With BasicMed, you may not fly everything, and not everywhere. There are limits. Do they matter for our small Cessna? Let us check them, one by one.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The airplane",
+   "about": "The Cessna; two limits and two green marks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      0.8,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -4.4,
+       -3.4,
+       0
+      ],
+      "face": 205,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1020,
+       90,
+       820
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "7",
+        "name": "people, at most",
+        "t": "@b1>The airplane: not more than-0.06",
+        "ok": "@b1>The airplane: not more than {7|seven} people, with you, and not heavier than {12,500|twelve thousand five hundred} pounds. Our Cessna has+0.34"
+       },
+       {
+        "k": "lb",
+        "name": "12,500 pounds, at most",
+        "t": "@b1>The airplane: not more than {7|seven} people, with you, and not heavier than-0.06",
+        "ok": "@b1>The airplane: not more than {7|seven} people, with you, and not heavier than {12,500|twelve thousand five hundred} pounds. Our Cessna has {4|four} seats, and weighs+0.64"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The airplane: not more than {7|seven} people, with you, and not heavier than {12,500|twelve thousand five hundred} pounds. Our Cessna has {4|four} seats, and weighs {2,550|two thousand five hundred fifty}.-0.06",
+       "@end"
+      ],
+      "text": "It fits",
+      "xy": [
+       1430,
+       480
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The airplane: not more than {7|seven} people, with you, and not heavier than {12,500|twelve thousand five hundred} pounds. Our Cessna has {4|four} seats, and weighs {2,550|two thousand five hundred fifty}. That fits easily.",
+     "cite": [
+      "cfr-61-113",
+      "tcds-3a12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The flight",
+   "about": "The Cessna in the air; four limits",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4,
+         -9,
+         4500
+        ],
+        "hdg": 90
+       },
+       {
+        "t": "@end",
+        "p": [
+         -3.2,
+         -9,
+         4500
+        ],
+        "hdg": 90
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       150,
+       830
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Up to 18,000 feet",
+        "t": "@c1>The flight:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Up to 250 knots",
+        "t": "@c1>The flight: not above {18,000|eighteen thousand} feet.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "In the United States",
+        "t": "@c1>The flight: not above {18,000|eighteen thousand} feet. Not faster than {250|two hundred fifty} knots.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Not for money",
+        "t": "@c1>The flight: not above {18,000|eighteen thousand} feet. Not faster than {250|two hundred fifty} knots. Not outside the United States.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The flight: not above {18,000|eighteen thousand} feet. Not faster than {250|two hundred fifty} knots. Not outside the United States. And never for money. For another country, you need the medical certificate, or that country says yes to BasicMed. For a normal trip in a Cessna, all that is no problem.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "And today?",
+   "about": "Jordan in the morning, not well",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -0.4,
+       -0.1,
+       0
+      ],
+      "face": 170,
+      "pose": "head",
+      "mood": "sad"
+     }
+    ],
+    "things": [
+     {
+      "kind": "bed",
+      "at": [
+       1.9,
+       0.9,
+       0
+      ],
+      "face": 90
+     },
+     {
+      "kind": "nightstand",
+      "at": [
+       0.6,
+       1.5,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "plant",
+      "at": [
+       -2.3,
+       1.3,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>But now comes the most important part. It is for everybody, with a medical certificate, or with BasicMed.-0.06",
+       "@d1>But now comes the most important part. It is for everybody, with a medical certificate, or with BasicMed. The paper says: you were healthy on that day.-0.06"
+      ],
+      "text": "The paper: healthy that day",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>But now comes the most important part. It is for everybody, with a medical certificate, or with BasicMed. The paper says: you were healthy on that day.-0.06",
+       "@end"
+      ],
+      "text": "And today?",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But now comes the most important part. It is for everybody, with a medical certificate, or with BasicMed. The paper says: you were healthy on that day. It does not know how you are today.",
+     "cite": [
+      "cfr-61-53"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "When something is wrong, you do not fly",
+   "about": "Jordan sneezes; three examples appear",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "tissue",
+      "mood": "sick",
+      "look": "cam",
+      "wear": [
+       "rednose"
+      ],
+      "hold": {
+       "R": {
+        "kind": "tissue"
+       }
+      },
+      "keys": [
+       {
+        "t": "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm. A new medicine that makes you tired. The paper is still good.+0.04",
+        "pose": "stop",
+        "mood": "firm",
+        "look": "cam",
+        "hold": {}
+       },
+       {
+        "t": "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm. A new medicine that makes you tired. The paper is still good. But you stay on the ground, until you are well.+0.04",
+        "pose": "chin",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       250,
+       960
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "A strong cold",
+        "t": "@e1>So there is a law: when you know that something is wrong with you, you do not fly.-0.06",
+        "no": "@e1>So there is a law: when you know that something is wrong with you, you do not fly.+0.54"
+       },
+       {
+        "k": "2",
+        "name": "A broken arm",
+        "t": "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold.-0.06",
+        "no": "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold.+0.54"
+       },
+       {
+        "k": "3",
+        "name": "A medicine that makes you tired",
+        "t": "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm.-0.06",
+        "no": "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm. A new medicine that+0.34"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm. A new medicine that makes you tired. The paper is still good.-0.06",
+       "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm. A new medicine that makes you tired. The paper is still good. But you stay on the ground, until you are well.-0.06"
+      ],
+      "text": "Stay on the ground",
+      "xy": [
+       1330,
+       880
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm. A new medicine that makes you tired. The paper is still good. But you stay on the ground, until you are well.-0.06",
+       "@end"
+      ],
+      "text": "Am I well today?",
+      "xy": [
+       1330,
+       880
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So there is a law: when you know that something is wrong with you, you do not fly. A strong cold. A broken arm. A new medicine that makes you tired. The paper is still good. But you stay on the ground, until you are well. So ask yourself before every flight: am I well today? Section {10|ten} gives you a checklist for this question.",
+     "cite": [
+      "cfr-61-53"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Jordan thinks about a question; the choices: Yes, the paper is good; No, not today. The answer: No, not today",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Your medical certificate is good-0.06",
+        "text": "Yes, the paper is good"
+       },
+       {
+        "t": "@g1>Your turn. Your medical certificate is good for one more year. But since yesterday, your back hurts so much that you can hardly turn.-0.06",
+        "text": "No, not today"
+       }
+      ],
+      "q": "Good paper, bad back",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Your medical certificate is good for one more year. But since yesterday, your back hurts so much that you can hardly turn. May you fly?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. You know that something is wrong. So today, you do not fly.",
+     "cite": [
+      "cfr-61-53"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

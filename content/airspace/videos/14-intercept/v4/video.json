@@ -1,0 +1,799 @@
+{
+ "id": "as-14-v4",
+ "module": 14,
+ "n": 4,
+ "type": "Key steps",
+ "title": "You may go. Land here. I cannot.",
+ "music": 0,
+ "poster": 12,
+ "verify": [
+  "The region, the airports and the flights are fictional training places. The jet and the helicopter are our own models, not a real type; in the pictures they are much closer than in a real interception.",
+  "Signals from AIM Tables 5-6-1 and 5-6-2. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "You may go on",
+   "about": "3D: the jet breaks away to the left and climbs; the Cessna rocks its wings",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.00324,
+      -0.01674,
+      10.7
+     ],
+     "t": [
+      -0.00432,
+      0.01296,
+      7.5
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      },
+      "rock": [
+       [
+        "@a1>Signal number {2|two} is the nice one. The jet turns away from you, hard, and climbs. It does not cross in front of you. No rocking this time. This means: you may go on.-0.06",
+        "@a1>Signal number {2|two} is the nice one. The jet turns away from you, hard, and climbs. It does not cross in front of you. No rocking this time. This means: you may go on. Rock your wings to say: understood.+0.24"
+       ]
+      ]
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -24,
+         26,
+         5
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@a1>Signal number {2|two} is the nice one.-0.06",
+        "p": [
+         -24,
+         28,
+         5
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@a1>Signal number {2|two} is the nice one.+0.94",
+        "p": [
+         -32,
+         62,
+         8
+        ],
+        "hdg": -22,
+        "bank": -58,
+        "pitch": 6
+       },
+       {
+        "t": "@a1>Signal number {2|two} is the nice one. The jet turns away from you, hard,+0.94",
+        "p": [
+         -62,
+         150,
+         26
+        ],
+        "hdg": -40,
+        "bank": -58,
+        "pitch": 14
+       },
+       {
+        "t": "@a1>Signal number {2|two} is the nice one. The jet turns away from you, hard,+3.24",
+        "p": [
+         -190,
+         330,
+         74
+        ],
+        "hdg": -70,
+        "bank": -40,
+        "pitch": 16
+       },
+       {
+        "t": "@a1>Signal number {2|two} is the nice one. The jet turns away from you, hard,+8.04",
+        "p": [
+         -900,
+         700,
+         330
+        ],
+        "hdg": -100,
+        "bank": -8,
+        "pitch": 14
+       }
+      ],
+      "burner": [
+       [
+        "@a1>Signal number {2|two} is the nice one.+0.34",
+        null
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@a1>Signal number {2|two} is the nice one. The jet turns away from you, hard, and climbs. It does not cross in front of you. No rocking this time. This means:-0.06",
+       "@end"
+      ],
+      "text": "“You may go on”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Signal number {2|two} is the nice one. The jet turns away from you, hard, and climbs. It does not cross in front of you. No rocking this time. This means: you may go on. Rock your wings to say: understood. And it is over.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Land here",
+   "about": "3D: the jet, wheels down, flies over the runway of an airport",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -0.42,
+      -0.62,
+      2050
+     ],
+     "t": [
+      0.02,
+      0.5,
+      1560
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "f": {
+      "kind": "fighter",
+      "k": 0.13,
+      "drop": "soft",
+      "curve": true,
+      "gear": [
+       [
+        "@b1>Signal number {3|three}: land here. The jet leads you to an airport. It circles,-0.06",
+        null
+       ]
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.42,
+         0.95,
+         2150
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@b1>Signal number {3|three}: land here. The jet leads you to an airport.+0.44",
+        "p": [
+         0.4,
+         0.2,
+         2050
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@b1>Signal number {3|three}: land here. The jet leads you to an airport. It circles,+0.94",
+        "p": [
+         0.22,
+         -0.16,
+         1930
+        ],
+        "hdg": 262,
+        "bank": 30
+       },
+       {
+        "t": "@b1>Signal number {3|three}: land here. The jet leads you to an airport. It circles, it puts its wheels down,+0.54",
+        "p": [
+         0,
+         0.06,
+         1780
+        ],
+        "hdg": 360,
+        "bank": 6
+       },
+       {
+        "t": "@b1>Signal number {3|three}: land here. The jet leads you to an airport. It circles, it puts its wheels down, and it flies over the runway,+1.24",
+        "p": [
+         0,
+         0.5,
+         1700
+        ],
+        "hdg": 360
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         1.5,
+         1760
+        ],
+        "hdg": 360
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "words": [
+     {
+      "t": [
+       "@b1>Signal number {3|three}: land here. The jet leads you to an airport. It circles,-0.06",
+       "@b1>Signal number {3|three}: land here. The jet leads you to an airport. It circles, it puts its wheels down,+0.04"
+      ],
+      "text": "Wheels down",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>Signal number {3|three}: land here. The jet leads you to an airport. It circles, it puts its wheels down,-0.06",
+       "@end"
+      ],
+      "text": "“Land here”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Signal number {3|three}: land here. The jet leads you to an airport. It circles, it puts its wheels down, and it flies over the runway, in the direction of the landing. At night, its landing lights stay on, too.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Follow and land",
+   "about": "3D: your Cessna comes down to the same runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -7,
+      -19,
+      5.5
+     ],
+     "t": [
+      1.5,
+      12,
+      -0.5
+     ],
+     "hfov": 50,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -595
+       ],
+       "up": 47.17,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -115
+       ],
+       "up": 22.01,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Then you follow it, all the way down. If your airplane can pull its wheels in, you put them down now.-0.06",
+       "@c1>Then you follow it, all the way down. If your airplane can pull its wheels in, you put them down now. Look at the runway. Is it safe for you?+0.04"
+      ],
+      "text": "Is it safe?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>Then you follow it, all the way down. If your airplane can pull its wheels in, you put them down now. Look at the runway. Is it safe for you?-0.06",
+       "@end"
+      ],
+      "text": "Then land",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Then you follow it, all the way down. If your airplane can pull its wheels in, you put them down now. Look at the runway. Is it safe for you? Then land. At night, switch your landing light on.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "This airport is no good",
+   "about": "3D: your Cessna over the runway with a flashing landing light",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -0.52,
+      -0.78,
+      2560
+     ],
+     "t": [
+      0,
+      0.3,
+      2080
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 0.13,
+      "drop": "soft",
+      "curve": true,
+      "blink": [
+       [
+        "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}.-0.06",
+        "@end",
+        "reg"
+       ]
+      ],
+      "landing": [
+       [
+        "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}.-0.06",
+        "@end"
+       ]
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.04,
+         -0.2,
+         2700
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}. Flash your landing light,-0.16",
+        "p": [
+         0,
+         0.42,
+         2700
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}. Flash your landing light,+4.04",
+        "p": [
+         -0.12,
+         0.72,
+         2700
+        ],
+        "hdg": -70,
+        "bank": -24
+       },
+       {
+        "t": "@end",
+        "p": [
+         -0.36,
+         0.5,
+         2700
+        ],
+        "hdg": -170,
+        "bank": -24
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "words": [
+     {
+      "t": [
+       "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it,-0.06",
+       "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}.+0.04"
+      ],
+      "text": "Between 1,000 and 2,000 feet",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}.-0.06",
+       "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}. Flash your landing light, and keep circling.+0.04"
+      ],
+      "text": "Flash the landing light",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}. Flash your landing light, and keep circling. This means:-0.06",
+       "@end"
+      ],
+      "text": "“This airport is no good for me”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But what, if this runway is too short, or not safe for you? Then do not land, only because a jet is there. Pull your wheels in, if you can. Fly over it, more than {1,000|one thousand} feet high, but not more than {2,000|two thousand}. Flash your landing light, and keep circling. This means: this airport is no good for me. Then the jet understands. It pulls its wheels in, too, and leads you to another airport. Or it lets you go.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your lamps can talk",
+   "about": "3D at night: all lamps of the Cessna on and off evenly; then without a rhythm",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.0108,
+      0.01836,
+      8.2
+     ],
+     "t": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hfov": 46,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      },
+      "landing": [
+       [
+        -1,
+        null
+       ]
+      ],
+      "blink": [
+       [
+        "@e1>Two more, with your lamps.-0.06",
+        "@e1>Two more, with your lamps. All lamps on, off, on, off, slowly and evenly: I cannot do that.-0.16",
+        "reg"
+       ],
+       [
+        "@e1>Two more, with your lamps. All lamps on, off, on, off, slowly and evenly: I cannot do that.-0.06",
+        "@e1>Two more, with your lamps. All lamps on, off, on, off, slowly and evenly: I cannot do that. All lamps flashing wildly, with no rhythm: I need help.+0.04",
+        "irr"
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@e1>Two more, with your lamps. All lamps on, off, on, off, slowly and evenly:-0.06",
+       "@e1>Two more, with your lamps. All lamps on, off, on, off, slowly and evenly: I cannot do that.+0.04"
+      ],
+      "text": "Evenly: “I cannot do that”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Two more, with your lamps. All lamps on, off, on, off, slowly and evenly: I cannot do that. All lamps flashing wildly, with no rhythm:-0.06",
+       "@end"
+      ],
+      "text": "Wildly: “I need help”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Two more, with your lamps. All lamps on, off, on, off, slowly and evenly: I cannot do that. All lamps flashing wildly, with no rhythm: I need help. In both cases, the jet understands. It turns away, and lets you go.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Follow me; You may go on. The answer: You may go on",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn.-0.06",
+        "text": "Follow me"
+       },
+       {
+        "t": "@g1>Your turn. The jet turns away hard, and climbs.-0.06",
+        "text": "You may go on"
+       }
+      ],
+      "q": "It turns away and climbs",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The jet turns away hard, and climbs. What does it say?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "You may go on.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, Cessna, jet and helicopter (no AI footage). The other aircraft are shown closer than in real life, and heights are stretched 2 times. The voices are computer voices (Kokoro)."
+}

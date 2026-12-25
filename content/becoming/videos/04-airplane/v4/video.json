@@ -1,0 +1,658 @@
+{
+ "id": "bc-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "Watch it",
+ "title": "The two big checkups",
+ "music": 3,
+ "poster": 30,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A checkup for the airplane",
+   "about": "Rosa works at the open engine",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       -2.75,
+       -0.75,
+       0
+      ],
+      "face": 75,
+      "pose": "point",
+      "mood": "firm",
+      "look": [
+       -1.6,
+       -0.2,
+       1.35
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "oilcan",
+      "at": [
+       -3.4,
+       1.5,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {
+      "cowl_lift": 1
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>People go to the doctor. Airplanes, too. There are-0.06",
+       "@end"
+      ],
+      "text": "Two big checkups",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "People go to the doctor. Airplanes, too. There are two big checkups. In both, the mechanic opens the airplane and looks at everything: engine, wheels, cables, wings. So small problems are found, before they get big.",
+     "cite": [
+      "cfr-91-409",
+      "phak-9-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1: the annual inspection",
+   "about": "A calendar: 12 months from one annual to the next",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "months",
+      "box": [
+       190,
+       330,
+       1540
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "rows": 2,
+      "start": [
+       0,
+       7
+      ],
+      "t0": 0.1,
+      "run": [
+       "@b1>Number {1|one} is the annual inspection. Annual means:-0.06",
+       "@b1>Number {1|one} is the annual inspection. Annual means: once a year.+0.64"
+      ],
+      "end": [
+       1,
+       7
+      ],
+      "te": "@b1>Number {1|one} is the annual inspection. Annual means: once a year. Every airplane needs it.-0.06",
+      "now": [],
+      "ch": 130
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Number {1|one} is the-0.06",
+       "@b1>Number {1|one} is the annual inspection. Annual means: once a year.-0.06"
+      ],
+      "text": "1: Annual inspection",
+      "xy": [
+       960,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Number {1|one} is the annual inspection. Annual means: once a year.-0.06",
+       "@end"
+      ],
+      "text": "Every airplane, every 12 months",
+      "xy": [
+       960,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Number {1|one} is the annual inspection. Annual means: once a year. Every airplane needs it. It does not matter whether it flies every day, or stands in the hangar all summer. Without it, nobody may fly the airplane.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Who signs it",
+   "about": "A page of the airplane logbook with the annual inspection",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "logp",
+      "box": [
+       260,
+       270,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "head": [
+       "Date",
+       "Work",
+       "Hours",
+       "Signed"
+      ],
+      "cols": [
+       1.5,
+       2.3,
+       1,
+       1.5
+      ],
+      "rows": [
+       {
+        "t": 0.1,
+        "c": [
+         "Aug 5, 2026",
+         "Annual inspection",
+         "2,310.0",
+         "R. Diaz, IA"
+        ],
+        "tone": "hot",
+        "hi": [
+         "@c1>And we count like before, in calendar months. Annual on August {5|five}, {2026|two thousand twenty-six}: it is good until August {31|thirty-one}, {2027|two thousand twenty-seven}. The same trick as with your flight review.-0.06",
+         "@end"
+        ]
+       }
+      ],
+      "name": "Airframe logbook, N172AV"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And we count like before, in calendar months. Annual on August {5|five}, {2026|two thousand twenty-six}: it is good until-0.06",
+       "@c1>And we count like before, in calendar months. Annual on August {5|five}, {2026|two thousand twenty-six}: it is good until August {31|thirty-one}, {2027|two thousand twenty-seven}. The same trick as with your flight review.-0.06"
+      ],
+      "text": "Good until August 31, 2027",
+      "xy": [
+       960,
+       180
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>And we count like before, in calendar months. Annual on August {5|five}, {2026|two thousand twenty-six}: it is good until August {31|thirty-one}, {2027|two thousand twenty-seven}. The same trick as with your flight review. The mechanic who signs it needs a special permission, the inspection authorization. In short:-0.06",
+       "@end"
+      ],
+      "text": "IA = inspection authorization",
+      "xy": [
+       960,
+       180
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And we count like before, in calendar months. Annual on August {5|five}, {2026|two thousand twenty-six}: it is good until August {31|thirty-one}, {2027|two thousand twenty-seven}. The same trick as with your flight review. The mechanic who signs it needs a special permission, the inspection authorization. In short: I, A.",
+     "cite": [
+      "cfr-91-409",
+      "cfr-43-7",
+      "phak-9-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "2: the 100-hour inspection",
+   "about": "Lee beside two lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       320,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Passengers pay",
+        "t": "@d1>Number {2|two} is the {100|one hundred}-hour inspection. This one counts flying hours, not months. But not every airplane needs it. It is needed-0.06",
+        "q": "for example, a tour"
+       },
+       {
+        "k": "2",
+        "name": "Paid lessons",
+        "t": "@d1>Number {2|two} is the {100|one hundred}-hour inspection. This one counts flying hours, not months. But not every airplane needs it. It is needed when passengers pay for the flight,-0.06",
+        "q": "the teacher or the school brings the airplane",
+        "tq": "@d1>Number {2|two} is the {100|one hundred}-hour inspection. This one counts flying hours, not months. But not every airplane needs it. It is needed when passengers pay for the flight, or when a teacher gives lessons for money,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Number {2|two} is the-0.06",
+       "@end"
+      ],
+      "text": "2: 100-hour inspection",
+      "xy": [
+       1330,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Number {2|two} is the {100|one hundred}-hour inspection. This one counts flying hours, not months. But not every airplane needs it. It is needed when passengers pay for the flight, or when a teacher gives lessons for money, and brings the airplane.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "School or private",
+   "about": "Two columns: flight school and private airplane",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       140,
+       330,
+       780
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Annual",
+        "t": "@e1>So the airplane of a flight school-0.06",
+        "ok": "@e1>So the airplane of a flight school+0.24"
+       },
+       {
+        "k": "2",
+        "name": "100-hour",
+        "t": "@e1>So the airplane of a flight school+0.14",
+        "ok": "@e1>So the airplane of a flight school+0.44"
+       }
+      ]
+     },
+     {
+      "type": "letters",
+      "box": [
+       1000,
+       330,
+       780
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Annual",
+        "t": "@e1>So the airplane of a flight school needs both. Your own airplane, only for you and your friends,-0.06",
+        "ok": "@e1>So the airplane of a flight school needs both. Your own airplane, only for you and your friends,+0.24"
+       },
+       {
+        "k": "2",
+        "name": "100-hour",
+        "t": "@e1>So the airplane of a flight school needs both. Your own airplane, only for you and your friends,+0.14",
+        "no": "@e1>So the airplane of a flight school needs both. Your own airplane, only for you and your friends,+0.44"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Flight school",
+      "xy": [
+       530,
+       210
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>So the airplane of a flight school needs both.-0.06",
+       "@end"
+      ],
+      "text": "Only for you",
+      "xy": [
+       1390,
+       210
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So the airplane of a flight school needs both. Your own airplane, only for you and your friends, needs only the annual. And that is a question that examiners love.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, more than 100 hours; No, only the annual. The answer: No, only the annual",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Maya owns a small airplane.-0.06",
+        "text": "Yes, more than 100 hours"
+       },
+       {
+        "t": "@g1>Your turn. Maya owns a small airplane. She flies {140|one hundred forty} hours a year, only for fun, with friends.-0.06",
+        "text": "No, only the annual"
+       }
+      ],
+      "q": "140 hours a year, for fun",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Maya owns a small airplane. She flies {140|one hundred forty} hours a year, only for fun, with friends. Does it need the {100|one hundred}-hour inspection?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. Nobody pays, so the annual is enough.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

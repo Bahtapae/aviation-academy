@@ -1,0 +1,637 @@
+{
+ "id": "bc-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Watch it",
+ "title": "One flight to the workshop",
+ "music": 4,
+ "poster": 52,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Stuck at a small airport",
+   "about": "The Cessna on the grass of a small airport; Maya and Lee think",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.7,
+       -3.0,
+       0
+      ],
+      "face": 165,
+      "pose": "shrug",
+      "mood": "worry",
+      "look": "lee"
+     },
+     {
+      "id": "lee",
+      "at": [
+       -2.2,
+       -3.3,
+       0
+      ],
+      "face": 205,
+      "pose": "chin",
+      "mood": "think",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Here is a problem. The annual inspection of the club’s airplane-0.06",
+       "@a1>Here is a problem. The annual inspection of the club’s airplane ended yesterday. But the airplane stands at Cedar Flats, and there is no workshop. The workshop is {40|forty} miles away. The airplane may not fly there.-0.06"
+      ],
+      "text": "Annual: ended yesterday",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>Here is a problem. The annual inspection of the club’s airplane ended yesterday. But the airplane stands at Cedar Flats, and there is no workshop. The workshop is {40|forty} miles away. The airplane may not fly there.-0.06",
+       "@end"
+      ],
+      "text": "So what now?",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Here is a problem. The annual inspection of the club’s airplane ended yesterday. But the airplane stands at Cedar Flats, and there is no workshop. The workshop is {40|forty} miles away. The airplane may not fly there. So what now?",
+     "cite": [
+      "cfr-21-197",
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Special flight permit",
+   "about": "The special flight permit",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       460,
+       220,
+       1000
+      ],
+      "t": "@b1>For this, there is a special paper:-0.26",
+      "fs": 32,
+      "k": "permit",
+      "put": [
+       {
+        "t": "@b1>For this, there is a special paper: the special flight permit. Many pilots call it a ferry permit.-0.06",
+        "p": "purpose",
+        "text": "Fly to the workshop"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>For this, there is a special paper:-0.06",
+       "@b1>For this, there is a special paper: the special flight permit.-0.06"
+      ],
+      "text": "Special flight permit",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>For this, there is a special paper: the special flight permit.-0.06",
+       "@end"
+      ],
+      "text": "“Ferry permit”",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "For this, there is a special paper: the special flight permit. Many pilots call it a ferry permit. It says: this airplane does not meet all the rules, but it can make this one flight safely.",
+     "cite": [
+      "cfr-21-197",
+      "phak-9-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A mechanic looks first",
+   "about": "Rosa checks the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       -2.4,
+       1.9,
+       0
+      ],
+      "face": 225,
+      "pose": "clip",
+      "mood": "firm",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@c1>Where do you get it? From the FAA office in your area. You tell them what is wrong, where you want to fly, and who must be on board. Often a mechanic looks at the airplane first, and writes into the logbook+0.04",
+        "look": "cam",
+        "mood": "smile",
+        "pose": "thumbs"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Where do you get it?-0.06",
+       "@c1>Where do you get it? From the FAA office in your area. You tell them what is wrong, where you want to fly, and who must be on board.-0.06"
+      ],
+      "text": "From the FAA office",
+      "xy": [
+       600,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@c1>Where do you get it? From the FAA office in your area. You tell them what is wrong, where you want to fly, and who must be on board.-0.06",
+       "@end"
+      ],
+      "text": "A mechanic looks first",
+      "xy": [
+       620,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Where do you get it? From the FAA office in your area. You tell them what is wrong, where you want to fly, and who must be on board. Often a mechanic looks at the airplane first, and writes into the logbook that it is safe for this flight.",
+     "cite": [
+      "phak-9-12",
+      "cfr-21-197"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "With limits",
+   "about": "The permit: the limits are filled in",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       460,
+       220,
+       1000
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "permit",
+      "put": [
+       {
+        "t": 0.1,
+        "p": "purpose",
+        "text": "Fly to the workshop"
+       },
+       {
+        "t": "@d1>The paper comes with limits. For example:-0.06",
+        "p": "l1",
+        "text": "Pilot only"
+       },
+       {
+        "t": "@d1>The paper comes with limits. For example: only the pilot on board,-0.06",
+        "p": "l2",
+        "text": "Day, good weather"
+       },
+       {
+        "t": "@d1>The paper comes with limits. For example: only the pilot on board, only by day, only in good weather,-0.06",
+        "p": "l3",
+        "text": "No stops"
+       },
+       {
+        "t": "@d1>The paper comes with limits. For example: only the pilot on board, only by day, only in good weather, no stop on the way.-0.06",
+        "p": "exp",
+        "text": "one flight"
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@d1>The paper comes with-0.06",
+         "@d1>The paper comes with limits. For example: only the pilot on board, only by day, only in good weather, no stop on the way.-0.06"
+        ],
+        "p": "limits"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The paper comes with-0.06",
+       "@end"
+      ],
+      "text": "Limits, for example",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The paper comes with limits. For example: only the pilot on board, only by day, only in good weather, no stop on the way. And only for this one flight. Then its work is done.",
+     "cite": [
+      "cfr-21-197",
+      "cfr-21-199"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What it is for",
+   "about": "Lee beside three lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       270,
+       960
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "To a repair",
+        "t": "@e1>It is not only for an old annual. It is also for-0.06",
+        "q": "or an inspection"
+       },
+       {
+        "k": "2",
+        "name": "To a place of storage",
+        "t": "@e1>It is not only for an old annual. It is also for an airplane with damage that must be repaired somewhere else,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Away from a danger",
+        "t": "@e1>It is not only for an old annual. It is also for an airplane with damage that must be repaired somewhere else, for a move to a place of storage,-0.06",
+        "q": "a storm, a flood"
+       },
+       {
+        "k": "4",
+        "name": "Too heavy, with extra fuel",
+        "t": "@e1>It is not only for an old annual. It is also for an airplane with damage that must be repaired somewhere else, for a move to a place of storage, or to save the airplane from a storm or a flood that is coming.-0.06",
+        "q": "for a very long way"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "It is not only for an old annual. It is also for an airplane with damage that must be repaired somewhere else, for a move to a place of storage, or to save the airplane from a storm or a flood that is coming. Even for an airplane that is too heavy, because it needs extra fuel for a very long way.",
+     "cite": [
+      "cfr-21-197"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, it is only 40 miles; No, pilot only. The answer: No, pilot only",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You have the permit, and you fly to the workshop.-0.06",
+        "text": "Yes, it is only 40 miles"
+       },
+       {
+        "t": "@g1>Your turn. You have the permit, and you fly to the workshop. A friend lives there. The permit says: pilot only.-0.06",
+        "text": "No, pilot only"
+       }
+      ],
+      "q": "The permit says: pilot only",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You have the permit, and you fly to the workshop. A friend lives there. The permit says: pilot only. May your friend come along?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. The limits on the permit are the rule for this flight.",
+     "cite": [
+      "cfr-21-197"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

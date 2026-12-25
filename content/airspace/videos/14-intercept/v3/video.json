@@ -1,0 +1,932 @@
+{
+ "id": "as-14-v3",
+ "module": 14,
+ "n": 3,
+ "type": "The key idea",
+ "title": "Rocking wings: follow me",
+ "music": 4,
+ "poster": 22,
+ "verify": [
+  "The region, the airports and the flights are fictional training places. The jet and the helicopter are our own models, not a real type; in the pictures they are much closer than in a real interception.",
+  "Signals from AIM Tables 5-6-1 and 5-6-2. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "No radio, but wings",
+   "about": "Maya in the cockpit listens; no voice in the headset",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@a1>Your radio is on the wrong frequency. So how can a jet talk to you?+0.04",
+        "mood": "calm",
+        "look": [
+         -2.366,
+         -2.098,
+         1.6
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Your radio is on the wrong frequency. So how can a jet talk to you?-0.06",
+       "@end"
+      ],
+      "text": "They talk with their wings",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Your radio is on the wrong frequency. So how can a jet talk to you? With its wings. All over the world, pilots use the same signals. Learn the first one today. It is the most important one.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The signal",
+   "about": "3D: the jet ahead at the left, a little higher; it rocks its wings",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.00324,
+      -0.01674,
+      10.7
+     ],
+     "t": [
+      -0.00432,
+      0.01296,
+      7.5
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      }
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -24,
+         26,
+         7
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -23,
+         28,
+         7
+        ],
+        "hdg": 0
+       }
+      ],
+      "rock": [
+       [
+        "@b1>The jet flies ahead of you, a little higher, and mostly at your left. Now look:-0.06",
+        "@b1$+1.2"
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@b1-0.1",
+       "@b1>The jet flies ahead of you, a little higher, and mostly at your left.+0.04"
+      ],
+      "text": "Ahead, higher, at the left",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>The jet flies ahead of you, a little higher, and mostly at your left. Now look: it rocks its wings. Left, right, left, right. This means:-0.06",
+       "@end"
+      ],
+      "text": "“You are intercepted. Follow me.”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The jet flies ahead of you, a little higher, and mostly at your left. Now look: it rocks its wings. Left, right, left, right. This means: you have been intercepted. Follow me.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Your answer",
+   "about": "3D: your Cessna rocks its wings; the jet turns to the left, and you follow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.01134,
+      -0.01944,
+      14.8
+     ],
+     "t": [
+      -0.00324,
+      0.01296,
+      6.6
+     ],
+     "hfov": 54,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888,
+       "turns": [
+        {
+         "t": "@c1>You must answer, or they think that you did not see it. Answer at once. Your answer is the same movement: rock your wings, too. It means: I understand, and I will do it.+0.34",
+         "dur": 9,
+         "deg": -75
+        }
+       ]
+      },
+      "rock": [
+       [
+        "@c1>You must answer, or they think that you did not see it. Answer at once. Your answer is the same movement:-0.06",
+        "@c1>You must answer, or they think that you did not see it. Answer at once. Your answer is the same movement: rock your wings, too. It means: I understand, and I will do it.-0.36"
+       ]
+      ]
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -24,
+         28,
+         7
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -24,
+         28,
+         7
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@c1>You must answer, or they think that you did not see it. Answer at once. Your answer is the same movement:-0.06",
+       "@c1>You must answer, or they think that you did not see it. Answer at once. Your answer is the same movement: rock your wings, too. It means: I understand, and I will do it.+0.04"
+      ],
+      "text": "“I understand”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>You must answer, or they think that you did not see it. Answer at once. Your answer is the same movement: rock your wings, too. It means: I understand, and I will do it. Then the jet turns slowly, mostly to the left.-0.06",
+       "@end"
+      ],
+      "text": "Follow it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You must answer, or they think that you did not see it. Answer at once. Your answer is the same movement: rock your wings, too. It means: I understand, and I will do it. Then the jet turns slowly, mostly to the left. And you follow it, onto its heading.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The other side",
+   "about": "3D: the jet at the right side of the Cessna, both turn to the right",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.01134,
+      -0.01944,
+      14.8
+     ],
+     "t": [
+      0.00324,
+      0.01296,
+      6.6
+     ],
+     "hfov": 54,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -15,
+        -3,
+        5600
+       ],
+       "hdg": 335,
+       "v": 0.028888888888888888,
+       "turns": [
+        {
+         "t": "@f1>Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right. Everything else stays the same: it rocks, you rock,-0.16",
+         "dur": 8,
+         "deg": 60
+        }
+       ]
+      },
+      "rock": [
+       [
+        "@f1>Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right. Everything else stays the same: it rocks,-0.06",
+        "@f1>Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right. Everything else stays the same: it rocks, you rock,-0.06"
+       ]
+      ]
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         24,
+         26,
+         7
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         24,
+         28,
+         7
+        ],
+        "hdg": 0
+       }
+      ],
+      "rock": [
+       [
+        "@f1>Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right. Everything else stays the same:-0.26",
+        "@f1>Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right. Everything else stays the same: it rocks,+0.54"
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@f1>Sometimes, there is a mountain or a cloud at the left side. Then-0.06",
+       "@f1>Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right.+0.04"
+      ],
+      "text": "At the right: the same signal",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f1>Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right. Everything else stays the same:-0.06",
+       "@end"
+      ],
+      "text": "It rocks, you rock, you follow",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Sometimes, there is a mountain or a cloud at the left side. Then the jet flies at your right, and turns to the right. Everything else stays the same: it rocks, you rock, you follow.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "At night",
+   "about": "3D at night: the lamps of the jet flash without a rhythm; the lamps of the Cessna answer",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.00324,
+      -0.01674,
+      10.7
+     ],
+     "t": [
+      -0.00432,
+      0.01296,
+      7.5
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      },
+      "rock": [
+       [
+        "@d1>At night, wings are hard to see. So the jet also flashes its small lamps, on and off, without a rhythm. You do the same:-0.06",
+        "@end"
+       ]
+      ],
+      "blink": [
+       [
+        "@d1>At night, wings are hard to see. So the jet also flashes its small lamps, on and off, without a rhythm. You do the same: rock your wings,-0.06",
+        null,
+        "irr"
+       ]
+      ]
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -24,
+         26,
+         7
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -24,
+         28,
+         7
+        ],
+        "hdg": 0
+       }
+      ],
+      "rock": [
+       [
+        "@d1>At night, wings are hard to see.-0.06",
+        "@d1>At night, wings are hard to see. So the jet also flashes its small lamps, on and off, without a rhythm.+0.04"
+       ]
+      ],
+      "blink": [
+       [
+        "@d1>At night, wings are hard to see. So the jet-0.06",
+        "@d1>At night, wings are hard to see. So the jet also flashes its small lamps, on and off, without a rhythm.+0.04",
+        "irr"
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@d1>At night, wings are hard to see.-0.06",
+       "@d1>At night, wings are hard to see. So the jet also flashes its small lamps, on and off, without a rhythm.+0.04"
+      ],
+      "text": "Wings and flashing lamps",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>At night, wings are hard to see. So the jet also flashes its small lamps, on and off, without a rhythm.-0.06",
+       "@end"
+      ],
+      "text": "You do the same",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "At night, wings are hard to see. So the jet also flashes its small lamps, on and off, without a rhythm. You do the same: rock your wings, and switch your navigation lights on and off.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Too slow for a jet",
+   "about": "3D from above: the jet flies an oval around the way of the Cessna and rocks its wings when it passes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.0,
+      -0.10259,
+      278.8
+     ],
+     "t": [
+      -0.0108,
+      0.0216,
+      0.0
+     ],
+     "hfov": 56,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 330,
+       "v": 0.028888888888888888
+      }
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.011049999999999999,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -40,
+         -20,
+         8
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 3.2,
+        "p": [
+         -38,
+         120,
+         8
+        ],
+        "hdg": 0
+       },
+       {
+        "t": 4.6,
+        "p": [
+         -90,
+         175,
+         10
+        ],
+        "hdg": -90,
+        "bank": -45
+       },
+       {
+        "t": 6.0,
+        "p": [
+         -150,
+         110,
+         10
+        ],
+        "hdg": -180,
+        "bank": -30
+       },
+       {
+        "t": 8.0,
+        "p": [
+         -155,
+         -70,
+         10
+        ],
+        "hdg": -180
+       },
+       {
+        "t": 9.4,
+        "p": [
+         -95,
+         -130,
+         10
+        ],
+        "hdg": -270,
+        "bank": -45
+       },
+       {
+        "t": 10.8,
+        "p": [
+         -38,
+         -60,
+         8
+        ],
+        "hdg": -360,
+        "bank": -15
+       },
+       {
+        "t": 13.4,
+        "p": [
+         -36,
+         130,
+         8
+        ],
+        "hdg": -360
+       }
+      ],
+      "rock": [
+       [
+        "@e1>And if you are too slow for the jet? It knows that. It flies big ovals, like on a race track. Each time it passes you,-0.06",
+        "@end"
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@e1>And if you are too slow for the jet? It knows that.-0.06",
+       "@e1>And if you are too slow for the jet? It knows that. It flies big ovals, like on a race track.+0.04"
+      ],
+      "text": "Ovals, like a race track",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>And if you are too slow for the jet? It knows that. It flies big ovals, like on a race track. Each time it passes you, it rocks its wings again.-0.06",
+       "@end"
+      ],
+      "text": "Keep going",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if you are too slow for the jet? It knows that. It flies big ovals, like on a race track. Each time it passes you, it rocks its wings again. Just keep going the way it showed you.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Wave, and fly on; Rock my wings, and follow. The answer: Rock my wings, and follow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "Wave, and fly on"
+       },
+       {
+        "t": 0.1,
+        "text": "Rock my wings, and follow"
+       }
+      ],
+      "q": "It rocks its wings",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The jet rocks its wings, at your left. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Rock your wings, and follow it.",
+     "cite": [
+      "aim-5-6-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, Cessna, jet and helicopter (no AI footage). The other aircraft are shown closer than in real life, and heights are stretched 2 times. The voices are computer voices (Kokoro)."
+}

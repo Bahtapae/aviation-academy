@@ -1,0 +1,680 @@
+{
+ "id": "bc-6-v3",
+ "module": 6,
+ "n": 3,
+ "type": "Key steps",
+ "title": "What you say on the phone",
+ "music": 4,
+ "poster": 36,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "First the people",
+   "about": "Three steps beside Maya",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "phone",
+      "mood": "firm",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "phone",
+        "screen": "chat"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       270,
+       960
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Everybody out and away",
+        "t": "@a1>First things first. People come before papers.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Help for the people: 911",
+        "t": "@a1>First things first. People come before papers. Get everybody out, and away from the airplane.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Then the NTSB",
+        "t": "@a1>First things first. People come before papers. Get everybody out, and away from the airplane. Call {9|nine} {1|one} {1|one}, when somebody needs help.-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "First things first. People come before papers. Get everybody out, and away from the airplane. Call {9|nine} {1|one} {1|one}, when somebody needs help. And only then comes the call to the NTSB.",
+     "cite": [
+      "ntsb-830-5",
+      "ntsb-830-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The number",
+   "about": "A phone with the number of the NTSB",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "phone",
+      "box": [
+       560,
+       230,
+       800
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "who": "NTSB Response Operations Center",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@b1>The NTSB has a phone number only for this.-0.06",
+        "text": "844-373-9922"
+       },
+       {
+        "t": "@b1>The NTSB has a phone number only for this.+0.54",
+        "text": "202-314-6290"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The NTSB has a phone number only for this. You see it here.-0.06",
+       "@b1>The NTSB has a phone number only for this. You see it here. Put it into your phone today, not after the crash.-0.06"
+      ],
+      "text": "Save it today",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>The NTSB has a phone number only for this. You see it here. Put it into your phone today, not after the crash. And who must call?-0.06",
+       "@end"
+      ],
+      "text": "The operator calls",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The NTSB has a phone number only for this. You see it here. Put it into your phone today, not after the crash. And who must call? The operator. That is the person who flies the airplane, or who lets it fly.",
+     "cite": [
+      "ntsb-830-5",
+      "ntsb-830-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Five questions",
+   "about": "Five lines beside Maya on the phone",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "phone",
+      "mood": "calm",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "phone",
+        "screen": "chat"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       180,
+       960
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Which airplane?",
+        "t": "@c1>And what do you say? Think of five questions.-0.06",
+        "q": "type and number"
+       },
+       {
+        "k": "2",
+        "name": "Who?",
+        "t": "@c1>And what do you say? Think of five questions. Which airplane? The type, and the number on the tail.-0.06",
+        "q": "owner and pilot"
+       },
+       {
+        "k": "3",
+        "name": "When and where?",
+        "t": "@c1>And what do you say? Think of five questions. Which airplane? The type, and the number on the tail. Who? The owner, and the pilot.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "How many people? Hurt?",
+        "t": "@c1>And what do you say? Think of five questions. Which airplane? The type, and the number on the tail. Who? The owner, and the pilot. When, and where?-0.06"
+       },
+       {
+        "k": "5",
+        "name": "What happened?",
+        "t": "@c1>And what do you say? Think of five questions. Which airplane? The type, and the number on the tail. Who? The owner, and the pilot. When, and where? How many people, and is anybody hurt?-0.06",
+        "q": "weather and damage",
+        "tq": "@c1>And what do you say? Think of five questions. Which airplane? The type, and the number on the tail. Who? The owner, and the pilot. When, and where? How many people, and is anybody hurt? And what happened?-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And what do you say? Think of five questions. Which airplane? The type, and the number on the tail. Who? The owner, and the pilot. When, and where? How many people, and is anybody hurt? And what happened? With the weather, and the damage.",
+     "cite": [
+      "ntsb-830-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Maya calls",
+   "about": "Maya on the phone in front of the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.2,
+       -3.3,
+       0
+      ],
+      "face": 185,
+      "pose": "phone",
+      "mood": "firm",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "phone",
+        "screen": "chat"
+       }
+      },
+      "say": [
+       [
+        "@d2",
+        "@d2$-0.05"
+       ]
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@d2-0.1",
+       "@d2>This is Maya Lane, the pilot of Cessna {172|one hundred seventy-two}, number N172AV. The airplane belongs to the Cedar Flats Flying Club.-0.06"
+      ],
+      "text": "Which airplane, and who",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d2>This is Maya Lane, the pilot of Cessna {172|one hundred seventy-two}, number N172AV. The airplane belongs to the Cedar Flats Flying Club.-0.06",
+       "@d2>This is Maya Lane, the pilot of Cessna {172|one hundred seventy-two}, number N172AV. The airplane belongs to the Cedar Flats Flying Club. At {2|two} in the afternoon, we landed too hard at Cedar Flats.-0.06"
+      ],
+      "text": "When and where",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d2>This is Maya Lane, the pilot of Cessna {172|one hundred seventy-two}, number N172AV. The airplane belongs to the Cedar Flats Flying Club. At {2|two} in the afternoon, we landed too hard at Cedar Flats.-0.06",
+       "@d2>This is Maya Lane, the pilot of Cessna {172|one hundred seventy-two}, number N172AV. The airplane belongs to the Cedar Flats Flying Club. At {2|two} in the afternoon, we landed too hard at Cedar Flats. {2|two} people on board, nobody is hurt.-0.06"
+      ],
+      "text": "How many people",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@d2>This is Maya Lane, the pilot of Cessna {172|one hundred seventy-two}, number N172AV. The airplane belongs to the Cedar Flats Flying Club. At {2|two} in the afternoon, we landed too hard at Cedar Flats. {2|two} people on board, nobody is hurt.-0.06",
+       "@end"
+      ],
+      "text": "What happened",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Let us listen to Maya. She is calm, and she only says what she knows.",
+     "cite": [
+      "ntsb-830-6"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "This is Maya Lane, the pilot of Cessna {172|one hundred seventy-two}, number N172AV. The airplane belongs to the Cedar Flats Flying Club. At {2|two} in the afternoon, we landed too hard at Cedar Flats. {2|two} people on board, nobody is hurt. The left wing is broken.",
+     "cite": [
+      "ntsb-830-6"
+     ],
+     "voice": "af_nova",
+     "speed": 0.92,
+     "who": "Maya"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Do not wait",
+   "about": "Lee nods; Maya puts the phone away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.75,
+       0,
+       0
+      ],
+      "face": 165,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "lee"
+     },
+     {
+      "id": "lee",
+      "at": [
+       0.75,
+       0.1,
+       0
+      ],
+      "face": 200,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@e1>Did you hear it? Which airplane, who, when, where, how many, and what.-0.06",
+       "@e1>Did you hear it? Which airplane, who, when, where, how many, and what. It takes less than a minute.-0.06"
+      ],
+      "text": "Less than a minute",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Did you hear it? Which airplane, who, when, where, how many, and what. It takes less than a minute.-0.06",
+       "@end"
+      ],
+      "text": "Do not wait",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Did you hear it? Which airplane, who, when, where, how many, and what. It takes less than a minute. And do not wait because you are afraid. A call is not a confession. But no call at all: that breaks the rule.",
+     "cite": [
+      "ntsb-830-5",
+      "ntsb-830-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, I guess a reason; No, only what I know. The answer: No, only what I know",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You are on the phone.-0.06",
+        "text": "Yes, I guess a reason"
+       },
+       {
+        "t": "@g1>Your turn. You are on the phone. You are not sure why it happened.-0.06",
+        "text": "No, only what I know"
+       }
+      ],
+      "q": "You do not know why",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You are on the phone. You are not sure why it happened. Do you tell them what you guess?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. Say what you know. Finding the reason is the work of the NTSB.",
+     "cite": [
+      "ntsb-830-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

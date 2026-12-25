@@ -1,0 +1,662 @@
+{
+ "id": "bc-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Counting 100 hours",
+ "music": 4,
+ "poster": 36,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The hour counter",
+   "about": "The counter runs, Lee stands beside it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 168,
+      "pose": "tablet",
+      "mood": "smile",
+      "hold": {
+       "both": {
+        "kind": "tablet",
+        "screen": "list"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "tach",
+      "box": [
+       860,
+       300,
+       940
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "keys": [
+       {
+        "t": 0.1,
+        "v": 2309.6
+       },
+       {
+        "t": 0.2,
+        "v": 2310.0,
+        "d": 4
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>In the cockpit is a small counter.-0.06",
+       "@a1>In the cockpit is a small counter. It counts the hours that the engine has worked. The flight school looks at it every day, because-0.06"
+      ],
+      "text": "Hours of the engine",
+      "xy": [
+       1330,
+       170
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a1>In the cockpit is a small counter. It counts the hours that the engine has worked. The flight school looks at it every day, because-0.06",
+       "@end"
+      ],
+      "text": "Every 100 hours",
+      "xy": [
+       1330,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "train": "Training only. The examples are made up"
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "In the cockpit is a small counter. It counts the hours that the engine has worked. The flight school looks at it every day, because every {100|one hundred} hours, the airplane must go to the workshop.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Add 100",
+   "about": "The bar runs from 2,310 to 2,410",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tach",
+      "box": [
+       260,
+       260,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "keys": [
+       {
+        "t": 0.1,
+        "v": 2310
+       },
+       {
+        "t": "@b1>The last inspection was at {2,310|two thousand three hundred ten}.-0.06",
+        "v": 2410,
+        "d": 2.0
+       }
+      ],
+      "bar": {
+       "a": 2300,
+       "b": 2430,
+       "lim": {
+        "t": "@b1>The last inspection was at {2,310|two thousand three hundred ten}. Add {100|one hundred}. So the next one is at-0.06",
+        "v": 2410,
+        "text": "2,410"
+       },
+       "pts": [
+        {
+         "t": 0.1,
+         "v": 2310,
+         "text": "2,310"
+        }
+       ]
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The last inspection was at {2,310|two thousand three hundred ten}.-0.06",
+       "@end"
+      ],
+      "text": "2,310 + 100 = 2,410",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The last inspection was at {2,310|two thousand three hundred ten}. Add {100|one hundred}. So the next one is at {2,410|two thousand four hundred ten}. That is easy.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Up to 10 hours more",
+   "about": "The bar goes over the limit into the 10 extra hours",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tach",
+      "box": [
+       260,
+       260,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "keys": [
+       {
+        "t": 0.1,
+        "v": 2410
+       },
+       {
+        "t": "@c1>But what if the airplane is far away from the workshop, when the counter reaches this number? There is one small exception.-0.06",
+        "v": 2416,
+        "d": 2.2
+       }
+      ],
+      "bar": {
+       "a": 2380,
+       "b": 2430,
+       "lim": {
+        "t": 0.1,
+        "v": 2410,
+        "text": "2,410"
+       },
+       "more": {
+        "t": "@c1>But what if the airplane is far away from the workshop, when the counter reaches this number? There is one small exception. You may go over by-0.06",
+        "v": 2420,
+        "text": "+ 10"
+       }
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But what if the airplane is far away from the workshop, when the counter reaches this number? There is one small exception. You may go over by-0.06",
+       "@c1>But what if the airplane is far away from the workshop, when the counter reaches this number? There is one small exception. You may go over by up to {10|ten} hours. But only for one reason: to fly to the place of the inspection.-0.06"
+      ],
+      "text": "Up to 10 hours, to get there",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>But what if the airplane is far away from the workshop, when the counter reaches this number? There is one small exception. You may go over by up to {10|ten} hours. But only for one reason: to fly to the place of the inspection.-0.06",
+       "@end"
+      ],
+      "text": "Not for lessons",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But what if the airplane is far away from the workshop, when the counter reaches this number? There is one small exception. You may go over by up to {10|ten} hours. But only for one reason: to fly to the place of the inspection. Not for one more lesson.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The trap",
+   "about": "The next inspection is at 2,510 and not at 2,516",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tach",
+      "box": [
+       260,
+       260,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "keys": [
+       {
+        "t": 0.1,
+        "v": 2416
+       },
+       {
+        "t": "@d1>And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection. When is the next one? Not at {2,516|two thousand five hundred sixteen}. These {6|six} hours are not a present. We count from the old number: {2,410|two thousand four hundred ten}, plus {100|one hundred}.-0.06",
+        "v": 2510,
+        "d": 1.6
+       }
+      ],
+      "bar": {
+       "a": 2380,
+       "b": 2540,
+       "lim": {
+        "t": "@d1>And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection. When is the next one? Not at {2,516|two thousand five hundred sixteen}. These {6|six} hours are not a present. We count from the old number: {2,410|two thousand four hundred ten}, plus {100|one hundred}. The next one is at-0.06",
+        "v": 2510,
+        "text": "2,510"
+       },
+       "pts": [
+        {
+         "t": 0.1,
+         "v": 2410,
+         "text": "2,410"
+        }
+       ]
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection.-0.06",
+       "@d1>And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection. When is the next one?-0.06"
+      ],
+      "text": "The next one?",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection. When is the next one?-0.06",
+       "@d1>And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection. When is the next one? Not at {2,516|two thousand five hundred sixteen}. These {6|six} hours are not a present.-0.06"
+      ],
+      "text": "Not 2,516",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection. When is the next one? Not at {2,516|two thousand five hundred sixteen}. These {6|six} hours are not a present.-0.06",
+       "@end"
+      ],
+      "text": "2,410 + 100 = 2,510",
+      "xy": [
+       960,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And now the trap. The airplane flew {6|six} hours over, to {2,416|two thousand four hundred sixteen}. There, it had its inspection. When is the next one? Not at {2,516|two thousand five hundred sixteen}. These {6|six} hours are not a present. We count from the old number: {2,410|two thousand four hundred ten}, plus {100|one hundred}. The next one is at {2,510|two thousand five hundred ten}.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Which one can replace the other?",
+   "about": "Rosa beside two lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       300,
+       960
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Annual instead of 100-hour",
+        "t": "@e1>One last thing.-0.06",
+        "ok": "@e1>One last thing. An annual can take the place of a {100|one hundred}-hour.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "100-hour instead of annual",
+        "t": "@e1>One last thing. An annual can take the place of a {100|one hundred}-hour. The annual is the bigger one.-0.06",
+        "no": "@e1>One last thing. An annual can take the place of a {100|one hundred}-hour. The annual is the bigger one. But a {100|one hundred}-hour can not take the place of an annual,-0.26"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One last thing. An annual can take the place of a {100|one hundred}-hour. The annual is the bigger one. But a {100|one hundred}-hour can not take the place of an annual, because the person who signs it often does not have the special permission.",
+     "cite": [
+      "cfr-91-409",
+      "phak-9-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Lee thinks about a question; the choices: At 1,600; At 1,604; At 1,614. The answer: At 1,600",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "At 1,600"
+       },
+       {
+        "t": 0.1,
+        "text": "At 1,604"
+       },
+       {
+        "t": 0.1,
+        "text": "At 1,614"
+       }
+      ],
+      "q": "Due 1,500, done at 1,504",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The last inspection was due at {1,500|one thousand five hundred}. The airplane needed {4|four} hours more to get to the workshop. It was done at {1,504|one thousand five hundred four}. When is the next one?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "At {1,600|one thousand six hundred}. The {4|four} extra hours are part of the next {100|one hundred}.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

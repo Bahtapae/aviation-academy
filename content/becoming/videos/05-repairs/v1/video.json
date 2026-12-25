@@ -1,0 +1,628 @@
+{
+ "id": "bc-5-v1",
+ "module": 5,
+ "n": 1,
+ "type": "Start here",
+ "title": "Three small clocks",
+ "music": 1,
+ "poster": 26,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three small clocks",
+   "about": "Rosa explains in the workshop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       -3.4,
+       -3.2,
+       0
+      ],
+      "face": 190,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {
+      "cowl_lift": 1
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>The annual inspection is the big clock of the airplane. But there are-0.06",
+       "@end"
+      ],
+      "text": "Three small clocks",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The annual inspection is the big clock of the airplane. But there are three small clocks, too. Each one belongs to a box that helps you, or helps others to find you.",
+     "cite": [
+      "cfr-91-207",
+      "cfr-91-413",
+      "cfr-91-411"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "1: the ELT",
+   "about": "The ELT box, large, with a check mark",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0.55,
+      -4.3,
+      1.5
+     ],
+     "t": [
+      0.55,
+      0,
+      1.08
+     ],
+     "hfov": 42
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "open",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [
+     {
+      "kind": "table",
+      "at": [
+       1.25,
+       0.1,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "elt",
+      "at": [
+       1.25,
+       0.1,
+       0.74
+      ],
+      "face": 200,
+      "s": 1.8
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Box {1|one} sits in the tail. Its name is-0.06",
+       "@b1>Box {1|one} sits in the tail. Its name is E, L, T: emergency locator transmitter. After a crash, it calls for help on the radio, all alone.-0.06"
+      ],
+      "text": "ELT",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@b1>Box {1|one} sits in the tail. Its name is E, L, T: emergency locator transmitter. After a crash, it calls for help on the radio, all alone.-0.06",
+       "@end"
+      ],
+      "text": "ELT: every 12 months",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Box {1|one} sits in the tail. Its name is E, L, T: emergency locator transmitter. After a crash, it calls for help on the radio, all alone. So somebody must check it every {12|twelve} months.",
+     "cite": [
+      "cfr-91-207"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The battery",
+   "about": "A battery bar goes down to one half",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tankbar",
+      "box": [
+       260,
+       460,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "w": 1400,
+      "total": 100,
+      "keys": [
+       {
+        "t": 0,
+        "v": 100
+       },
+       {
+        "t": "@c1>Its battery has a rule, too. A new battery is needed after {1|one} hour of use, all together,-0.06",
+        "v": 50,
+        "d": 2.0
+       }
+      ],
+      "parts": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Its battery has a rule, too. A new battery is needed after-0.06",
+       "@c1>Its battery has a rule, too. A new battery is needed after {1|one} hour of use, all together,-0.06"
+      ],
+      "text": "1 hour of use: new battery",
+      "xy": [
+       960,
+       230
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Its battery has a rule, too. A new battery is needed after {1|one} hour of use, all together,-0.06",
+       "@end"
+      ],
+      "text": "Half of its life: new battery",
+      "xy": [
+       960,
+       230
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Its battery has a rule, too. A new battery is needed after {1|one} hour of use, all together, or when half of its life is over. The date stands on the box. And one exception, for students:-0.06",
+       "@end"
+      ],
+      "text": "Exception: lessons within 50 miles",
+      "xy": [
+       960,
+       800
+      ],
+      "kind": "big",
+      "fs": 60
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Its battery has a rule, too. A new battery is needed after {1|one} hour of use, all together, or when half of its life is over. The date stands on the box. And one exception, for students: for lessons close to home, within {50|fifty} miles of the airport, the law does not ask for an E, L, T. But it is good to have one.",
+     "cite": [
+      "cfr-91-207"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "2: the transponder",
+   "about": "In the cockpit: the instrument panel with the transponder",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0.06,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0.26,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "point",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -1.832,
+       0.827,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Box {2|two} is-0.06",
+       "@d1>Box {2|two} is the transponder. It tells the radar who you are and how high you fly. It must be tested every-0.06"
+      ],
+      "text": "Transponder",
+      "xy": [
+       560,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Box {2|two} is the transponder. It tells the radar who you are and how high you fly. It must be tested every-0.06",
+       "@end"
+      ],
+      "text": "Transponder: 24 months",
+      "xy": [
+       600,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Box {2|two} is the transponder. It tells the radar who you are and how high you fly. It must be tested every {24|twenty-four} months. If the test is too old, you may not use it. And without it, some airspace is closed for you.",
+     "cite": [
+      "cfr-91-413",
+      "cfr-91-215"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "All three clocks",
+   "about": "Three lines with their numbers",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       260,
+       960
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "12",
+        "name": "ELT",
+        "t": 0.1,
+        "q": "months"
+       },
+       {
+        "k": "24",
+        "name": "Transponder",
+        "t": 0.2,
+        "q": "months"
+       },
+       {
+        "k": "24",
+        "name": "Altimeter",
+        "t": "@e1>Box {3|three} is-0.06",
+        "q": "months, only for flying by instruments",
+        "tq": "@e1>Box {3|three} is the altimeter, with its small pipes. It, too, has a test every {24|twenty-four} months. But the law asks for it-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Box {3|three} is the altimeter, with its small pipes. It, too, has a test every {24|twenty-four} months. But the law asks for it only when you fly by instruments, in the clouds. For our flights in good weather, it is not needed. Still, a good idea.",
+     "cite": [
+      "cfr-91-411"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, until August; No, it ended in May. The answer: No, it ended in May",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "Yes, until August"
+       },
+       {
+        "t": 0.1,
+        "text": "No, it ended in May"
+       }
+      ],
+      "q": "Tested in May 2024",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The transponder was tested in May, {2024|two thousand twenty-four}. Today is August, {2026|two thousand twenty-six}. May you use it?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. The test was good until the end of May, {2026|two thousand twenty-six}.",
+     "cite": [
+      "cfr-91-413"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

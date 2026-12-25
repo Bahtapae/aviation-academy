@@ -1,0 +1,655 @@
+{
+ "id": "bc-6-v5",
+ "module": 6,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Can we fly today?",
+ "music": 1,
+ "poster": 20,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "To the lake?",
+   "about": "Maya and Sam in front of the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.6,
+       -3.1,
+       0
+      ],
+      "face": 175,
+      "pose": "clip",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      }
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.2,
+       -3.4,
+       0
+      ],
+      "face": 195,
+      "pose": "stand",
+      "mood": "happy",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>December {26|twenty-six}, a clear winter day. Maya wants to take Sam to the lake. Now you know everything that you need, to answer one question:-0.06",
+       "@end"
+      ],
+      "text": "Can we fly today?",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "December {26|twenty-six}, a clear winter day. Maya wants to take Sam to the lake. Now you know everything that you need, to answer one question: are they allowed to go? Check it with me.",
+     "cite": [
+      "cfr-61-3",
+      "cfr-91-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The pilot",
+   "about": "Four lines with green marks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       200,
+       960
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Three papers in the pocket",
+        "t": "@b1>First, the pilot.-0.06",
+        "ok": "@b1>First, the pilot. In her pocket: the certificate, the photo ID,+0.44"
+       },
+       {
+        "k": "2",
+        "name": "Medical: 7 months old",
+        "t": "@b1>First, the pilot. In her pocket: the certificate, the photo ID, the medical.-0.06",
+        "ok": "@b1>First, the pilot. In her pocket: the certificate, the photo ID, the medical. She was {28|twenty-eight} at the examination, and that was {7|seven} months ago.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Flight review: March, last year",
+        "t": "@b1>First, the pilot. In her pocket: the certificate, the photo ID, the medical. She was {28|twenty-eight} at the examination, and that was {7|seven} months ago. Good.-0.06",
+        "ok": "@b1>First, the pilot. In her pocket: the certificate, the photo ID, the medical. She was {28|twenty-eight} at the examination, and that was {7|seven} months ago. Good. The last flight review: March, last year. That is less than {24|twenty-four} months ago.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "5 landings in 90 days",
+        "t": "@b1>First, the pilot. In her pocket: the certificate, the photo ID, the medical. She was {28|twenty-eight} at the examination, and that was {7|seven} months ago. Good. The last flight review: March, last year. That is less than {24|twenty-four} months ago. Good. And in {90|ninety} days,-0.06",
+        "ok": "@b1>First, the pilot. In her pocket: the certificate, the photo ID, the medical. She was {28|twenty-eight} at the examination, and that was {7|seven} months ago. Good. The last flight review: March, last year. That is less than {24|twenty-four} months ago. Good. And in {90|ninety} days, she landed {5|five} times.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "First, the pilot. In her pocket: the certificate, the photo ID, the medical. She was {28|twenty-eight} at the examination, and that was {7|seven} months ago. Good. The last flight review: March, last year. That is less than {24|twenty-four} months ago. Good. And in {90|ninety} days, she landed {5|five} times. So Sam may come along.",
+     "cite": [
+      "cfr-61-3",
+      "cfr-61-23",
+      "cfr-61-56",
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The airplane",
+   "about": "Five lines with green marks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      0.8,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -4.4,
+       -3.4,
+       0
+      ],
+      "face": 205,
+      "pose": "clip",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       80,
+       780
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "rows": [
+       {
+        "k": "1",
+        "name": "A, R, O, W on board",
+        "t": "@c1>Now the airplane. On board:-0.06",
+        "ok": "@c1>Now the airplane. On board:+1.64"
+       },
+       {
+        "k": "2",
+        "name": "Annual: March, this year",
+        "t": "@c1>Now the airplane. On board: A, R, O, W. In the logbook:-0.06",
+        "ok": "@c1>Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "ADs done",
+        "t": "@c1>Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year. Good until the end of next March.-0.06",
+        "ok": "@c1>Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year. Good until the end of next March. The A, D’s:-0.06"
+       },
+       {
+        "k": "4",
+        "name": "ELT, transponder",
+        "t": "@c1>Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year. Good until the end of next March. The A, D’s: all done.-0.06",
+        "ok": "@c1>Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year. Good until the end of next March. The A, D’s: all done. ELT, and+0.84"
+       },
+       {
+        "k": "5",
+        "name": "No leak, nothing loose",
+        "t": "@c1>Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year. Good until the end of next March. The A, D’s: all done. ELT, and transponder: good. And with her own eyes:-0.06",
+        "ok": "@c1>Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year. Good until the end of next March. The A, D’s: all done. ELT, and transponder: good. And with her own eyes: no leak,+0.34"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the airplane. On board: A, R, O, W. In the logbook: annual in March, this year. Good until the end of next March. The A, D’s: all done. ELT, and transponder: good. And with her own eyes: no leak, nothing loose.",
+     "cite": [
+      "cfr-91-203",
+      "cfr-91-409",
+      "cfr-91-207",
+      "cfr-91-413",
+      "cfr-91-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Yes, they may go",
+   "about": "In the air: Maya and Sam fly to the lake",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "happy",
+      "wear": [
+       "headset"
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "happy",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@d1>And the last question is the oldest one: how do I feel today? Maya slept well. She has no cold, and no pills. So the answer is yes.+0.04",
+        "pose": "thumbs",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And the last question is the oldest one:-0.06",
+       "@d1>And the last question is the oldest one: how do I feel today? Maya slept well. She has no cold, and no pills.-0.06"
+      ],
+      "text": "How do I feel today?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>And the last question is the oldest one: how do I feel today? Maya slept well. She has no cold, and no pills.-0.06",
+       "@end"
+      ],
+      "text": "Yes: they may go",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And the last question is the oldest one: how do I feel today? Maya slept well. She has no cold, and no pills. So the answer is yes. They may go.",
+     "cite": [
+      "cfr-61-53"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Now it is your turn",
+   "about": "Maya and three lines: Study, Test, Section 2",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "thumbs",
+      "mood": "happy",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       290,
+       960
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Study",
+        "t": "@e1>Now-0.06",
+        "q": "sort, count, decide",
+        "tq": "@e1>Now open Study below this video. There, you do it yourself:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Test",
+        "t": "@e1>Now open Study below this video. There, you do it yourself: you sort the papers, count the months, and decide who may fly. After the videos, you will know every word.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Section 2: Airplane basics",
+        "t": "@e1>Now open Study below this video. There, you do it yourself: you sort the papers, count the months, and decide who may fly. After the videos, you will know every word. Then comes the test.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now open Study below this video. There, you do it yourself: you sort the papers, count the months, and decide who may fly. After the videos, you will know every word. Then comes the test. And then, Section {2|two}.",
+     "cite": [
+      "acs-qual",
+      "acs-airw"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, the weather is good; No, the annual is over. The answer: No, the annual is over",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>One last question. Everything is as before, but the annual was in November, last year.-0.06",
+        "text": "Yes, the weather is good"
+       },
+       {
+        "t": "@g1>One last question. Everything is as before, but the annual was in November, last year. Today is December {26|twenty-six}.-0.06",
+        "text": "No, the annual is over"
+       }
+      ],
+      "q": "The annual: November, last year",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "One last question. Everything is as before, but the annual was in November, last year. Today is December {26|twenty-six}. May they go?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. The annual ended on November {30|thirty}.",
+     "cite": [
+      "cfr-91-409"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

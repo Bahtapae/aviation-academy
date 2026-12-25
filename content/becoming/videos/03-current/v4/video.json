@@ -1,0 +1,768 @@
+{
+ "id": "bc-3-v4",
+ "module": 3,
+ "n": 4,
+ "type": "Watch it",
+ "title": "At night, count again",
+ "music": 2,
+ "poster": 16,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The lights of the city",
+   "about": "Evening: the Cessna, Maya and Sam",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      -900,
+      75
+     ],
+     "t": [
+      0,
+      260,
+      0
+     ],
+     "hfov": 36
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big",
+     "lights": 1,
+     "town": 1
+    },
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@a1>Maya has landed-0.06",
+       "@a1>Maya has landed {20|twenty} times this month. Always in the sunshine. This evening, she wants to show Sam the lights of the city. She is a good pilot.-0.06"
+      ],
+      "text": "20 landings by day",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Maya has landed {20|twenty} times this month. Always in the sunshine. This evening, she wants to show Sam the lights of the city. She is a good pilot. May she take Sam along?-0.06",
+       "@end"
+      ],
+      "text": "Not yet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Maya has landed {20|twenty} times this month. Always in the sunshine. This evening, she wants to show Sam the lights of the city. She is a good pilot. May she take Sam along? Not yet.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The night has its own rule",
+   "about": "The Cessna on final approach at night",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      -17,
+      4.6
+     ],
+     "t": [
+      0,
+      30,
+      -4
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1195
+       ],
+       "up": 78.61,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -395
+       ],
+       "up": 36.69,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big",
+     "lights": 1,
+     "town": 1
+    },
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@b1>At night, a landing looks quite different. The ground is black, and you see only lights. So-0.06",
+       "@b1>At night, a landing looks quite different. The ground is black, and you see only lights. So the night has its own rule for passengers. In the last {90|ninety} days:-0.06"
+      ],
+      "text": "Its own rule",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>At night, a landing looks quite different. The ground is black, and you see only lights. So the night has its own rule for passengers. In the last {90|ninety} days:-0.06",
+       "@end"
+      ],
+      "text": "3 takeoffs and 3 landings at night",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "At night, a landing looks quite different. The ground is black, and you see only lights. So the night has its own rule for passengers. In the last {90|ninety} days: {3|three} takeoffs and {3|three} landings, at night.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "When is night?",
+   "about": "A line from the evening to the morning; the dark part begins one hour after sunset",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "dusk",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#2B3D6B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"560\" y=\"400\" width=\"800\" height=\"480\" rx=\"30\" fill=\"#0C1530\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M160 640H1760\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"400\" cy=\"640\" r=\"24\" fill=\"#FF9A3D\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"1520\" cy=\"640\" r=\"24\" fill=\"#FF9A3D\" stroke=\"#fff\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down.-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"560\" cy=\"640\" r=\"24\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down. It begins {1|one} hour later. So when the sun goes down at {8|eight}, it counts from {9|nine}.-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1360\" cy=\"640\" r=\"24\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin-0.06",
+       "@end"
+      ],
+      "text": "Sunset",
+      "xy": [
+       400,
+       740
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down. It begins-0.06",
+       "@end"
+      ],
+      "text": "+ 1 hour",
+      "xy": [
+       560,
+       530
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down. It begins {1|one} hour later. So when the sun goes down at {8|eight}, it counts from {9|nine}. And it ends {1|one} hour-0.06",
+       "@end"
+      ],
+      "text": "Sunrise",
+      "xy": [
+       1520,
+       740
+      ],
+      "kind": "big",
+      "fs": 44
+     },
+     {
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down. It begins {1|one} hour later. So when the sun goes down at {8|eight}, it counts from {9|nine}. And it ends-0.06",
+       "@end"
+      ],
+      "text": "- 1 hour",
+      "xy": [
+       1360,
+       530
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       0.1,
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down. It begins {1|one} hour later. So when the sun goes down at {8|eight}, it counts from {9|nine}. And it ends {1|one} hour before the sun comes up.-0.06"
+      ],
+      "text": "When is night?",
+      "xy": [
+       960,
+       180
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>But when is night? For this rule, it does not begin when the sun goes down. It begins {1|one} hour later. So when the sun goes down at {8|eight}, it counts from {9|nine}. And it ends {1|one} hour before the sun comes up.-0.06",
+       "@end"
+      ],
+      "text": "Here it counts",
+      "xy": [
+       960,
+       440
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But when is night? For this rule, it does not begin when the sun goes down. It begins {1|one} hour later. So when the sun goes down at {8|eight}, it counts from {9|nine}. And it ends {1|one} hour before the sun comes up. In between, a landing counts for the night.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "To a full stop",
+   "about": "The Cessna lands at night and rolls to a stop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -19,
+      -5,
+      2.4
+     ],
+     "t": [
+      2,
+      3,
+      0
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -160
+       ],
+       "up": 33,
+       "pitch": 1
+      },
+      {
+       "t": 3.6,
+       "at": [
+        0,
+        215
+       ],
+       "up": 2.4,
+       "pitch": 3
+      },
+      {
+       "t": 5.0,
+       "at": [
+        0,
+        268
+       ],
+       "up": 0.15,
+       "pitch": 4
+      },
+      {
+       "t": 6.6,
+       "at": [
+        0,
+        330
+       ],
+       "up": 0,
+       "pitch": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        480
+       ],
+       "up": 0,
+       "pitch": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big",
+     "lights": 1,
+     "town": 1
+    },
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@d1>And one thing more.-0.06",
+       "@d1>And one thing more. By day, you may touch the runway and take off again.-0.06"
+      ],
+      "text": "Day: touch and go is fine",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>And one thing more. By day, you may touch the runway and take off again.-0.06",
+       "@end"
+      ],
+      "text": "Night: a full stop",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And one thing more. By day, you may touch the runway and take off again. At night, you must stop. A full stop on the runway, every time. Only then it counts. So take your time. Land, stop, breathe, roll back, and take off again.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Day and night in one calendar",
+   "about": "The calendar of days with orange and blue airplanes",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "days",
+      "box": [
+       170,
+       250,
+       1580
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "n": 126,
+      "win": {
+       "len": 90,
+       "keys": [
+        {
+         "t": 0.1,
+         "v": 112
+        }
+       ]
+      },
+      "marks": [
+       {
+        "d": 47,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 58,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 66,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 80,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 87,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 101,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 74,
+        "t": "@e1>Now look at Maya’s calendar again. The orange ones are landings by day.-0.06",
+        "k": "night"
+       },
+       {
+        "d": 95,
+        "t": "@e1>Now look at Maya’s calendar again. The orange ones are landings by day.+0.44",
+        "k": "night"
+       }
+      ],
+      "labels": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@e1>Now look at Maya’s calendar again. The orange ones are landings by day. Blue, with a moon: at night. In the green window are many orange ones, and {2|two} blue ones.-0.06"
+      ],
+      "text": "Orange: day. Blue: night",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>Now look at Maya’s calendar again. The orange ones are landings by day. Blue, with a moon: at night. In the green window are many orange ones, and {2|two} blue ones.-0.06",
+       "@e1>Now look at Maya’s calendar again. The orange ones are landings by day. Blue, with a moon: at night. In the green window are many orange ones, and {2|two} blue ones. So: passengers by day, yes.-0.06"
+      ],
+      "text": "By day: yes",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Now look at Maya’s calendar again. The orange ones are landings by day. Blue, with a moon: at night. In the green window are many orange ones, and {2|two} blue ones. So: passengers by day, yes.-0.06",
+       "@end"
+      ],
+      "text": "At night: one is missing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now look at Maya’s calendar again. The orange ones are landings by day. Blue, with a moon: at night. In the green window are many orange ones, and {2|two} blue ones. So: passengers by day, yes. At night, not yet. She needs one more, alone.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, the sun is down; No, too early. The answer: No, too early",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The sun goes down at {6|six} in the evening.-0.06",
+        "text": "Yes, the sun is down"
+       },
+       {
+        "t": "@g1>Your turn. The sun goes down at {6|six} in the evening. You land at {6|six}:{30|thirty}, to a full stop.-0.06",
+        "text": "No, too early"
+       }
+      ],
+      "q": "Sunset 6:00, landing 6:30",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The sun goes down at {6|six} in the evening. You land at {6|six}:{30|thirty}, to a full stop. Does this landing count for the night?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. For this rule, the night begins at {7|seven}.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

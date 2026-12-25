@@ -1,0 +1,759 @@
+{
+ "id": "bc-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "Key steps",
+ "title": "How long the medical lasts",
+ "music": 0,
+ "poster": 48,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "How old were you?",
+   "about": "Maya and Lee, a younger and an older pilot, side by side",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.75,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "lee",
+      "at": [
+       0.75,
+       0,
+       0
+      ],
+      "face": 188,
+      "pose": "cross",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@a1>A medical certificate does not last forever. How long it lasts depends on one question:-0.06",
+       "@end"
+      ],
+      "text": "How old on that day?",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A medical certificate does not last forever. How long it lasts depends on one question: how old were you, on the day of the examination?",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Under 40, or 40 and older",
+   "about": "Maya with 60 months, Lee with 24 months",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.6,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -1.2,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "lee",
+      "at": [
+       1.2,
+       0,
+       0
+      ],
+      "face": 188,
+      "pose": "cross",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@b1>The line is at {40|forty}.-0.06",
+       "@end"
+      ],
+      "text": "Under 40",
+      "xy": [
+       540,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>The line is at {40|forty}. Not yet {40|forty}: the certificate lasts-0.06",
+       "@end"
+      ],
+      "text": "60 months",
+      "xy": [
+       540,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>The line is at {40|forty}. Not yet {40|forty}: the certificate lasts {60|sixty} months. That is {5|five} years.-0.06",
+       "@end"
+      ],
+      "text": "40 or older",
+      "xy": [
+       1390,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>The line is at {40|forty}. Not yet {40|forty}: the certificate lasts {60|sixty} months. That is {5|five} years. {40|forty}, or older: it lasts-0.06",
+       "@end"
+      ],
+      "text": "24 months",
+      "xy": [
+       1390,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The line is at {40|forty}. Not yet {40|forty}: the certificate lasts {60|sixty} months. That is {5|five} years. {40|forty}, or older: it lasts {24|twenty-four} months. That is {2|two} years.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Counting 60 months",
+   "about": "A calendar of six years: the months fill up from June 2026 to May 2031",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "months",
+      "box": [
+       190,
+       250,
+       1540
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "rows": 6,
+      "start": [
+       0,
+       4
+      ],
+      "t0": "@c1>Now we count. Maya is {28|twenty-eight}. Her examination was on-0.16",
+      "run": [
+       "@c1>Now we count. Maya is {28|twenty-eight}. Her examination was on May {12|twelve}, {2026|two thousand twenty-six}. We do not count May.-0.06",
+       "@c1>Now we count. Maya is {28|twenty-eight}. Her examination was on May {12|twelve}, {2026|two thousand twenty-six}. We do not count May. We begin with June, and we count {60|sixty} months.-0.06"
+      ],
+      "end": [
+       5,
+       4
+      ],
+      "te": "@c1>Now we count. Maya is {28|twenty-eight}. Her examination was on May {12|twelve}, {2026|two thousand twenty-six}. We do not count May. We begin with June, and we count {60|sixty} months.-0.06",
+      "now": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>Now we count. Maya is {28|twenty-eight}. Her examination was on May {12|twelve}, {2026|two thousand twenty-six}. We do not count May. We begin with June, and we count {60|sixty} months.-0.06"
+      ],
+      "text": "Maya, 28 years old",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Now we count. Maya is {28|twenty-eight}. Her examination was on May {12|twelve}, {2026|two thousand twenty-six}. We do not count May. We begin with June, and we count {60|sixty} months.-0.06",
+       "@end"
+      ],
+      "text": "Ends on the last day of May",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now we count. Maya is {28|twenty-eight}. Her examination was on May {12|twelve}, {2026|two thousand twenty-six}. We do not count May. We begin with June, and we count {60|sixty} months. So it ends in May, {2031|two thousand thirty-one}. And not on May {12|twelve}, but on the last day of May. On June {1|one}, it is over.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Counting 24 months",
+   "about": "The same calendar: only 24 months fill up",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "months",
+      "box": [
+       190,
+       250,
+       1540
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "rows": 6,
+      "start": [
+       0,
+       4
+      ],
+      "t0": 0.1,
+      "run": [
+       "@d1>Lee is {61|sixty-one}. His examination was on the same day. For him,-0.06",
+       "@d1>Lee is {61|sixty-one}. His examination was on the same day. For him, we count {24|twenty-four} months.-0.06"
+      ],
+      "end": [
+       2,
+       4
+      ],
+      "te": "@d1>Lee is {61|sixty-one}. His examination was on the same day. For him, we count {24|twenty-four} months.-0.06",
+      "now": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Lee is {61|sixty-one}. His examination was on the same day. For him, we count {24|twenty-four} months.-0.06"
+      ],
+      "text": "Lee, 61 years old",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Lee is {61|sixty-one}. His examination was on the same day. For him, we count {24|twenty-four} months.-0.06",
+       "@end"
+      ],
+      "text": "Ends on the last day of May",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Lee is {61|sixty-one}. His examination was on the same day. For him, we count {24|twenty-four} months. His certificate ends in May, {2028|two thousand twenty-eight}. If he wants to fly after that, he goes to the doctor again.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A birthday",
+   "about": "Jordan with a cake",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0.5,
+      -4.4,
+      1.5
+     ],
+     "t": [
+      0.5,
+      0,
+      1.12
+     ],
+     "hfov": 42
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 170,
+      "pose": "open",
+      "mood": "happy",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@e1>And a small trap. Maya’s friend is {39|thirty-nine} at the examination. One week later is the birthday: {40|forty}!+0.04",
+        "pose": "chin",
+        "mood": "think"
+       },
+       {
+        "t": "@e1>And a small trap. Maya’s friend is {39|thirty-nine} at the examination. One week later is the birthday: {40|forty}! Does the certificate get shorter?+0.04",
+        "pose": "thumbs",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "table",
+      "at": [
+       1.15,
+       0.1,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "cake",
+      "at": [
+       1.15,
+       0.1,
+       0.74
+      ],
+      "face": 180,
+      "s": 1.5
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And a small trap. Maya’s friend is-0.06",
+       "@e1>And a small trap. Maya’s friend is {39|thirty-nine} at the examination. One week later is the birthday: {40|forty}! Does the certificate get shorter?-0.06"
+      ],
+      "text": "Examined at 39",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>And a small trap. Maya’s friend is {39|thirty-nine} at the examination. One week later is the birthday: {40|forty}! Does the certificate get shorter?-0.06",
+       "@end"
+      ],
+      "text": "The day of the exam counts",
+      "xy": [
+       1290,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And a small trap. Maya’s friend is {39|thirty-nine} at the examination. One week later is the birthday: {40|forty}! Does the certificate get shorter? No. Only the day of the examination counts. It still lasts {60|sixty} months.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Remember",
+   "about": "Three lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       270,
+       960
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "60",
+        "name": "Under 40",
+        "t": "@f1>Remember it like this:-0.06",
+        "q": "months"
+       },
+       {
+        "k": "24",
+        "name": "From 40 on",
+        "t": "@f1>Remember it like this: under {40|forty}, {60|sixty}.-0.06",
+        "q": "months"
+       },
+       {
+        "k": "31",
+        "name": "To the end of the month",
+        "t": "@f1>Remember it like this: under {40|forty}, {60|sixty}. From {40|forty}, {24|twenty-four}.-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Remember it like this: under {40|forty}, {60|sixty}. From {40|forty}, {24|twenty-four}. And always to the end of the month.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Lee thinks about a question; the choices: End of March, 2027; End of March, 2028; End of March, 2031. The answer: End of March, 2028",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "End of March, 2027"
+       },
+       {
+        "t": 0.1,
+        "text": "End of March, 2028"
+       },
+       {
+        "t": 0.1,
+        "text": "End of March, 2031"
+       }
+      ],
+      "q": "52 years old, March 2026",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A pilot is {52|fifty-two}. The examination was in March, {2026|two thousand twenty-six}. Until when is the certificate good?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Until the last day of March, {2028|two thousand twenty-eight}. {24|twenty-four} months.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

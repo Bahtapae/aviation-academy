@@ -1,0 +1,755 @@
+{
+ "id": "bc-2-v4",
+ "module": 2,
+ "n": 4,
+ "type": "The other way",
+ "title": "BasicMed: the second way",
+ "music": 1,
+ "poster": 58,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "BasicMed",
+   "about": "In a doctor’s office: a doctor and Jordan",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "clinic"
+    },
+    "folk": [
+     {
+      "id": "doc",
+      "at": [
+       -0.9,
+       0.1,
+       0
+      ],
+      "face": 165,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "jordan"
+     },
+     {
+      "id": "jordan",
+      "at": [
+       0.7,
+       0.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "doc"
+     }
+    ],
+    "things": [
+     {
+      "kind": "eyechart",
+      "at": [
+       1.9,
+       2.0,
+       1.5
+      ],
+      "face": 180
+     },
+     {
+      "kind": "examtable",
+      "at": [
+       -2.3,
+       1.2,
+       0
+      ],
+      "face": 90
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>There is a second way to be healthy on paper. It is called-0.06",
+       "@end"
+      ],
+      "text": "BasicMed",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "There is a second way to be healthy on paper. It is called BasicMed. With it, you do not need a new medical certificate each time. Your own doctor can do the examination.",
+     "cite": [
+      "faa-basicmed",
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two things you have",
+   "about": "A driver license and an old medical certificate",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       110,
+       270,
+       800
+      ],
+      "t": [
+       "@b1>You need four things. First:-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "license",
+      "q": {
+       "name": "Jordan Reed",
+       "face": {
+        "sk": "#8A5A3C",
+        "sk2": "#75492F",
+        "hair": "#17110F",
+        "top": "#3F9A78",
+        "short": 1
+       }
+      }
+     },
+     {
+      "type": "doc",
+      "box": [
+       1010,
+       250,
+       800
+      ],
+      "t": [
+       "@b1>You need four things. First: a driver’s license from the United States. Second:-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "medical",
+      "q": {
+       "name": "Jordan Reed"
+      },
+      "put": [
+       {
+        "t": 0.1,
+        "p": "date",
+        "text": "June 8, 2019"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>You need four things. First:-0.06",
+       "@end"
+      ],
+      "text": "1: Driver license",
+      "xy": [
+       510,
+       160
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>You need four things. First: a driver’s license from the United States. Second:-0.06",
+       "@end"
+      ],
+      "text": "2: One medical before",
+      "xy": [
+       1410,
+       160
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You need four things. First: a driver’s license from the United States. Second: you have had an FAA medical certificate before, at any time after July {14|fourteen}, {2006|two thousand six}. It may be an old one. But it was never taken away from you.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two things you do again and again",
+   "about": "The checklist of the doctor and the course certificate",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       300,
+       240,
+       480
+      ],
+      "t": [
+       "@c1>Third: an examination by a doctor with a state license.-0.26",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "basic"
+     },
+     {
+      "type": "doc",
+      "box": [
+       1010,
+       290,
+       760
+      ],
+      "t": [
+       "@c1>Third: an examination by a doctor with a state license. The doctor uses a checklist from the FAA, and signs it. That counts for {48|forty-eight} months. Fourth:-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "course",
+      "q": {
+       "name": "Jordan Reed"
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Third:-0.06",
+       "@c1>Third: an examination by a doctor with a state license. The doctor uses a checklist from the FAA, and signs it. That counts for-0.06"
+      ],
+      "text": "3: Doctor and checklist",
+      "xy": [
+       540,
+       150
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Third: an examination by a doctor with a state license. The doctor uses a checklist from the FAA, and signs it. That counts for-0.06",
+       "@end"
+      ],
+      "text": "3: every 48 months",
+      "xy": [
+       540,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Third: an examination by a doctor with a state license. The doctor uses a checklist from the FAA, and signs it. That counts for {48|forty-eight} months. Fourth:-0.06",
+       "@c1>Third: an examination by a doctor with a state license. The doctor uses a checklist from the FAA, and signs it. That counts for {48|forty-eight} months. Fourth: a course on the internet. It is free. That one counts for-0.06"
+      ],
+      "text": "4: Course",
+      "xy": [
+       1390,
+       150
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>Third: an examination by a doctor with a state license. The doctor uses a checklist from the FAA, and signs it. That counts for {48|forty-eight} months. Fourth: a course on the internet. It is free. That one counts for-0.06",
+       "@end"
+      ],
+      "text": "4: every 24 months",
+      "xy": [
+       1390,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Third: an examination by a doctor with a state license. The doctor uses a checklist from the FAA, and signs it. That counts for {48|forty-eight} months. Fourth: a course on the internet. It is free. That one counts for {24|twenty-four} months.",
+     "cite": [
+      "cfr-61-23",
+      "cfr-68-3",
+      "cfr-68-7",
+      "faa-basicmed"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The two clocks",
+   "about": "Two calendars: 24 months and 48 months",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "months",
+      "box": [
+       230,
+       250,
+       1460
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "rows": 5,
+      "start": [
+       0,
+       5
+      ],
+      "t0": 0.1,
+      "run": [
+       "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}.-0.06",
+       "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}.-0.16"
+      ],
+      "end": [
+       2,
+       5
+      ],
+      "te": "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}.-0.06",
+      "now": [],
+      "more": {
+       "run": [
+        "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}.-0.06",
+        "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}. The doctor, until June, {2030|two thousand thirty}.-0.16"
+       ],
+       "end": [
+        4,
+        5
+       ],
+       "te": "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}. The doctor, until June, {2030|two thousand thirty}.-0.16"
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}.-0.06"
+      ],
+      "text": "Both in June 2026",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}.-0.06",
+       "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}.-0.06"
+      ],
+      "text": "Course: 24 months",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}.-0.06",
+       "@end"
+      ],
+      "text": "Doctor: 48 months",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Look at it in a calendar. Doctor and course in June, {2026|two thousand twenty-six}. The course is good until June, {2028|two thousand twenty-eight}. The doctor, until June, {2030|two thousand thirty}. So in between, you do only the course again. And if you forget one of the two? Then you do not fly with BasicMed, until it is done.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where the papers go",
+   "about": "Checklist and course paper beside the logbook; the driver license stays in the pocket",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "hold",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "tag"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       850,
+       250,
+       460
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "logbook"
+     },
+     {
+      "type": "doc",
+      "box": [
+       1400,
+       200,
+       290
+      ],
+      "t": [
+       "@e1>Where do these papers go? Into your logbook:-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "basic"
+     },
+     {
+      "type": "doc",
+      "box": [
+       1040,
+       640,
+       520
+      ],
+      "t": [
+       "@e1>Where do these papers go? Into your logbook: the checklist, and the paper from the course. And in your pocket, you have-0.11",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "license",
+      "q": {
+       "name": "Jordan Reed",
+       "face": {
+        "sk": "#8A5A3C",
+        "sk2": "#75492F",
+        "hair": "#17110F",
+        "top": "#3F9A78",
+        "short": 1
+       }
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Where do these papers go?-0.06",
+       "@e1>Where do these papers go? Into your logbook: the checklist, and the paper from the course.-0.06"
+      ],
+      "text": "Into the logbook",
+      "xy": [
+       1280,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@e1>Where do these papers go? Into your logbook: the checklist, and the paper from the course.-0.06",
+       "@end"
+      ],
+      "text": "Driver license in the pocket",
+      "xy": [
+       1280,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 56
+     }
+    ],
+    "train": "Training only. The papers are samples"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Where do these papers go? Into your logbook: the checklist, and the paper from the course. And in your pocket, you have your driver’s license, instead of the medical certificate.",
+     "cite": [
+      "cfr-68-3",
+      "faa-basicmed",
+      "cfr-61-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Yes, with a good doctor; No, first one medical. The answer: No, first one medical",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Sam is new.-0.06",
+        "text": "Yes, with a good doctor"
+       },
+       {
+        "t": "@g1>Your turn. Sam is new. Sam has never had an FAA medical certificate.-0.06",
+        "text": "No, first one medical"
+       }
+      ],
+      "q": "BasicMed right away?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Sam is new. Sam has never had an FAA medical certificate. Can Sam start with BasicMed right away?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. First, one time, Sam needs a real medical certificate. After that, BasicMed is possible.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

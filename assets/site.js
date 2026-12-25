@@ -28,7 +28,9 @@
   }
   function show() {
     if (page === 'home') home();
-    else if (page === 'section') { const m = /^#part-(\d)$/.exec(location.hash); C.renderSection($main, section, m ? Number(m[1]) : null); if (notice) $main.insertAdjacentHTML('afterbegin', notice); }
+    else if (page === 'section') { // the parts of the first Section 1 had places of their own on its page; they are in Study now
+      if (section === 'becoming' && /^#part-\d$/.test(location.hash)) return location.replace(location.hash === '#part-4' ? 'becoming/#test' : 'becoming/#study/1');
+      C.renderSection($main, section); if (notice) $main.insertAdjacentHTML('afterbegin', notice); }
     // a text page is already written in its HTML
   }
 

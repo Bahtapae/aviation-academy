@@ -1,0 +1,867 @@
+{
+ "id": "bc-2-v2",
+ "module": 2,
+ "n": 2,
+ "type": "The key idea",
+ "title": "The doctor for pilots",
+ "music": 4,
+ "poster": 30,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "No side of the road",
+   "about": "In the cockpit: Sam looks worried at Maya, who holds the head",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@a1>In the air, you cannot stop at the side of the road. If the pilot+0.04",
+        "pose": "head",
+        "mood": "worry"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@a1>In the air, you cannot stop at the side of the road. If the pilot gets very sick up there,+0.04",
+        "look": "maya",
+        "mood": "worry"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>In the air, you cannot stop at the side of the road. If the pilot gets very sick up there,-0.06",
+       "@end"
+      ],
+      "text": "Nobody else can land",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "In the air, you cannot stop at the side of the road. If the pilot gets very sick up there, nobody else can land the airplane. That is why a doctor looks at pilots, before they fly.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The aviation medical examiner",
+   "about": "In the practice: the doctor waits for Maya",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "clinic"
+    },
+    "folk": [
+     {
+      "id": "doc",
+      "at": [
+       -1.0,
+       0.1,
+       0
+      ],
+      "face": 165,
+      "pose": "clip",
+      "mood": "smile",
+      "look": "cam",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      }
+     },
+     {
+      "id": "maya",
+      "at": [
+       0.6,
+       0.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "doc"
+     }
+    ],
+    "things": [
+     {
+      "kind": "eyechart",
+      "at": [
+       1.9,
+       2.0,
+       1.5
+      ],
+      "face": 180
+     },
+     {
+      "kind": "examtable",
+      "at": [
+       -2.3,
+       1.2,
+       0
+      ],
+      "face": 90
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>It is not every doctor. The FAA has its own list:-0.06",
+       "@end"
+      ],
+      "text": "Aviation Medical Examiner",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>It is not every doctor. The FAA has its own list: aviation medical examiners. In short:-0.06",
+       "@end"
+      ],
+      "text": "AME",
+      "xy": [
+       960,
+       965
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It is not every doctor. The FAA has its own list: aviation medical examiners. In short: A, M, E. You find them on the internet page of the FAA.",
+     "cite": [
+      "faa-med"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "How it goes",
+   "about": "Four steps appear beside Maya at the computer",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "desk",
+      "mood": "smile"
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "laptop",
+      "at": [
+       -1.0,
+       -0.45,
+       0.75
+      ],
+      "face": 0,
+      "screen": "list"
+     },
+     {
+      "kind": "mug",
+      "at": [
+       -1.55,
+       -0.42,
+       0.75
+      ],
+      "face": 180
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.2,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "day",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       950,
+       190,
+       890
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Questions at home",
+        "t": "@c1>It goes like this. At home,-0.06",
+        "q": "on the page MedXPress"
+       },
+       {
+        "k": "2",
+        "name": "Keep the number",
+        "t": "@c1>It goes like this. At home, you answer questions about your health, on a computer. The page is called MedXPress. At the end,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Number and ID to the doctor",
+        "t": "@c1>It goes like this. At home, you answer questions about your health, on a computer. The page is called MedXPress. At the end, you get a number.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "The examination",
+        "t": "@c1>It goes like this. At home, you answer questions about your health, on a computer. The page is called MedXPress. At the end, you get a number. Bring this number to the doctor, together with your ID.-0.06",
+        "q": "eyes, ears, heart, blood pressure"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "It goes like this. At home, you answer questions about your health, on a computer. The page is called MedXPress. At the end, you get a number. Bring this number to the doctor, together with your ID. Then come the eyes, the ears, the heart, and the blood pressure.",
+     "cite": [
+      "faa-med"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three classes",
+   "about": "Max, Ana and Maya with the numbers 1, 2, 3",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.6,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       -1.5,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "cross",
+      "mood": "smug",
+      "look": "cam",
+      "t": [
+       "@d1>There are three classes.-0.16",
+       999
+      ]
+     },
+     {
+      "id": "ana",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "hips",
+      "mood": "smile",
+      "look": "cam",
+      "t": [
+       "@d1>There are three classes. First class: for the captain of an airliner.-0.16",
+       999
+      ]
+     },
+     {
+      "id": "maya",
+      "at": [
+       1.5,
+       0,
+       0
+      ],
+      "face": 188,
+      "pose": "hips",
+      "mood": "smile",
+      "look": "cam",
+      "t": [
+       "@d1>There are three classes. First class: for the captain of an airliner. Second class: for a commercial pilot.-0.16",
+       999
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>There are three classes.-0.06"
+      ],
+      "text": "Three classes",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>There are three classes.-0.06",
+       "@end"
+      ],
+      "text": "1: Airline captain",
+      "xy": [
+       420,
+       140
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@d1>There are three classes. First class: for the captain of an airliner.-0.06",
+       "@end"
+      ],
+      "text": "2: Commercial",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@d1>There are three classes. First class: for the captain of an airliner. Second class: for a commercial pilot.-0.06",
+       "@end"
+      ],
+      "text": "3: Private, student",
+      "xy": [
+       1500,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "There are three classes. First class: for the captain of an airliner. Second class: for a commercial pilot. Third class: for private pilots and students. For us, the third class is enough.",
+     "cite": [
+      "cfr-61-23"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Limitations",
+   "about": "The medical certificate; a ring around the line with the limitation",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       420,
+       190,
+       1080
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "medical",
+      "q": {},
+      "put": [
+       {
+        "t": 0.1,
+        "p": "date",
+        "text": "May 12, 2026"
+       },
+       {
+        "t": "@e1>Look at this line: limitations. Here it says:-0.16",
+        "p": "limits",
+        "text": "Must wear corrective lenses."
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@e1>Look at this line:-0.16",
+         "@end"
+        ],
+        "p": "limits"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Look at this line: limitations. Here it says: must wear corrective lenses.-0.06",
+       "@end"
+      ],
+      "text": "Glasses on, every flight",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Look at this line: limitations. Here it says: must wear corrective lenses. That means glasses, or contact lenses. So Maya must wear them on every flight. It is a part of the certificate.",
+     "cite": [
+      "cfr-67-303"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Special issuance",
+   "about": "The doctor explains; Maya listens, then smiles",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "clinic"
+    },
+    "folk": [
+     {
+      "id": "doc",
+      "at": [
+       -0.9,
+       0.1,
+       0
+      ],
+      "face": 160,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "maya"
+     },
+     {
+      "id": "maya",
+      "at": [
+       0.7,
+       0.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "worry",
+      "look": "doc",
+      "keys": [
+       {
+        "t": "@f1>And what if the doctor finds something? That is not always the end. With more papers from your doctor,+0.04",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "eyechart",
+      "at": [
+       1.9,
+       2.0,
+       1.5
+      ],
+      "face": 180
+     },
+     {
+      "kind": "examtable",
+      "at": [
+       -2.3,
+       1.2,
+       0
+      ],
+      "face": 90
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>And what if the doctor finds something? That is-0.06",
+       "@f1>And what if the doctor finds something? That is not always the end. With more papers from your doctor, the FAA can still say yes. That is called-0.06"
+      ],
+      "text": "Not always the end",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>And what if the doctor finds something? That is not always the end. With more papers from your doctor, the FAA can still say yes. That is called-0.06",
+       "@end"
+      ],
+      "text": "Special issuance",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And what if the doctor finds something? That is not always the end. With more papers from your doctor, the FAA can still say yes. That is called a special issuance. Many pilots fly with one. So say the truth, always.",
+     "cite": [
+      "cfr-67-401"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Yes, I see well enough; No, get them first. The answer: No, get them first",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Your certificate says: must wear corrective lenses.-0.06",
+        "text": "Yes, I see well enough"
+       },
+       {
+        "t": "@g1>Your turn. Your certificate says: must wear corrective lenses. Your glasses are in the car.-0.06",
+        "text": "No, get them first"
+       }
+      ],
+      "q": "The glasses are in the car",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Your certificate says: must wear corrective lenses. Your glasses are in the car. May you fly?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. First you get the glasses.",
+     "cite": [
+      "cfr-67-303"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

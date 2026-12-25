@@ -1,0 +1,730 @@
+{
+ "id": "bc-3-v5",
+ "module": 3,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Three letters to the FAA",
+ "music": 3,
+ "poster": 12,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three things to tell",
+   "about": "Maya at the desk with the laptop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "desk",
+      "mood": "think"
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "laptop",
+      "at": [
+       -1.0,
+       -0.45,
+       0.75
+      ],
+      "face": 0,
+      "screen": "list"
+     },
+     {
+      "kind": "mug",
+      "at": [
+       -1.55,
+       -0.42,
+       0.75
+      ],
+      "face": 180
+     },
+     {
+      "kind": "lamp",
+      "at": [
+       -0.4,
+       -0.35,
+       0.74
+      ],
+      "face": 180
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.2,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "day",
+    "words": [
+     {
+      "t": [
+       "@a1>There are-0.06",
+       "@end"
+      ],
+      "text": "Tell the FAA",
+      "xy": [
+       1420,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "There are three things that you must tell the FAA yourself. They are easy to forget. And if you forget them, you may lose the right to fly. Here they are, with the days that you have.",
+     "cite": [
+      "cfr-61-60",
+      "cfr-61-15",
+      "cfr-61-29"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "1: a new address",
+   "about": "Maya with a suitcase in an empty new home",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.9,
+       0,
+       0
+      ],
+      "face": 170,
+      "pose": "open",
+      "mood": "happy",
+      "look": "cam",
+      "keys": [
+       {
+        "t": "@b1>Number {1|one}: you move to a new home. The FAA must know your new address.+0.04",
+        "pose": "pointup",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "suitcase",
+      "at": [
+       -0.1,
+       0.2,
+       0
+      ],
+      "face": 200
+     },
+     {
+      "kind": "suitcase",
+      "at": [
+       0.45,
+       0.5,
+       0
+      ],
+      "face": 160
+     },
+     {
+      "kind": "lamp",
+      "at": [
+       1.6,
+       1.2,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "chair",
+      "at": [
+       2.3,
+       0.9,
+       0
+      ],
+      "face": 210
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Number {1|one}: you move to a new home. The FAA must know-0.06",
+       "@b1>Number {1|one}: you move to a new home. The FAA must know your new address. You have-0.06"
+      ],
+      "text": "New address",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>Number {1|one}: you move to a new home. The FAA must know your new address. You have-0.06",
+       "@end"
+      ],
+      "text": "New address: 30 days",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Number {1|one}: you move to a new home. The FAA must know your new address. You have {30|thirty} days. If you do not tell them, you may not fly after these {30|thirty} days, until you do. You can write to them on the internet page of the FAA.",
+     "cite": [
+      "cfr-61-60"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "2: alcohol and the car",
+   "about": "Max in a room, worried, with a phone",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 170,
+      "pose": "head",
+      "mood": "sad",
+      "keys": [
+       {
+        "t": "@c1>Number {2|two} is serious. You drive a car after drinking alcohol, and you lose your driver’s license, or a judge says that you are guilty.+0.04",
+        "pose": "chin",
+        "mood": "worry",
+        "look": "cam"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       270,
+       960
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Alcohol or drugs, in a car",
+        "t": "@c1>Number {2|two} is serious.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "License gone, or guilty",
+        "t": "@c1>Number {2|two} is serious. You drive a car after drinking alcohol, and-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Write to the FAA",
+        "t": "@c1>Number {2|two} is serious. You drive a car after drinking alcohol, and you lose your driver’s license, or a judge says that you are guilty.-0.06",
+        "q": "within 60 days",
+        "tq": "@c1>Number {2|two} is serious. You drive a car after drinking alcohol, and you lose your driver’s license, or a judge says that you are guilty. Then you must also write to the FAA,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Number {2|two} is serious. You drive a car after drinking alcohol, and you lose your driver’s license, or a judge says that you are guilty. Then you must also write to the FAA, within {60|sixty} days.-0.06",
+       "@end"
+      ],
+      "text": "Even for a car",
+      "xy": [
+       1330,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Number {2|two} is serious. You drive a car after drinking alcohol, and you lose your driver’s license, or a judge says that you are guilty. Then you must also write to the FAA, within {60|sixty} days. Yes, for a car! With drugs, it is the same.",
+     "cite": [
+      "cfr-61-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "3: the certificate is lost",
+   "about": "The pilot certificate, then a paper for the time in between",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "doc",
+      "box": [
+       130,
+       300,
+       780
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "pilot",
+      "dim": [
+       "@d1>Number {3|three}: your certificate is gone.-0.06",
+       null
+      ]
+     },
+     {
+      "type": "doc",
+      "box": [
+       1010,
+       300,
+       780
+      ],
+      "t": [
+       "@d1>Number {3|three}: your certificate is gone. It was in the washing machine, or somebody stole it. Ask the FAA for a new one.-0.06",
+       "@end"
+      ],
+      "fs": 32,
+      "k": "pilot",
+      "q": {
+       "title": "TEMPORARY"
+      },
+      "stamp": {
+       "t": "@d1>Number {3|three}: your certificate is gone. It was in the washing machine, or somebody stole it. Ask the FAA for a new one. You can also get a paper for the time in between. With it, you may fly for up to-0.06",
+       "text": "60 DAYS",
+       "ok": true,
+       "x": 0.74,
+       "y": 0.7
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Number {3|three}: your certificate is gone. It was in the washing machine, or somebody stole it. Ask the FAA for a new one.-0.06"
+      ],
+      "text": "Lost: ask for a new one",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Number {3|three}: your certificate is gone. It was in the washing machine, or somebody stole it. Ask the FAA for a new one.-0.06",
+       "@end"
+      ],
+      "text": "Until then: a paper for 60 days",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Number {3|three}: your certificate is gone. It was in the washing machine, or somebody stole it. Ask the FAA for a new one. You can also get a paper for the time in between. With it, you may fly for up to {60|sixty} days, until the new card comes.",
+     "cite": [
+      "cfr-61-29"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Current is not always good",
+   "about": "In the air: Maya flies with Lee",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@e1>Now you know what the law wants: the review, the landings, the letters. Pilots call that current. But current is not always good. After a long winter, {3|three} landings are not much. If you feel unsure, fly with an instructor first.+0.04",
+        "mood": "happy"
+       }
+      ]
+     },
+     {
+      "id": "lee",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "smile",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now you know what the law wants: the review, the landings, the letters. Pilots call that-0.06",
+       "@e1>Now you know what the law wants: the review, the landings, the letters. Pilots call that current. But current is not always good. After a long winter, {3|three} landings are not much.-0.06"
+      ],
+      "text": "Current: the law is happy",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Now you know what the law wants: the review, the landings, the letters. Pilots call that current. But current is not always good. After a long winter, {3|three} landings are not much.-0.06",
+       "@end"
+      ],
+      "text": "Unsure? Take an instructor",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now you know what the law wants: the review, the landings, the letters. Pilots call that current. But current is not always good. After a long winter, {3|three} landings are not much. If you feel unsure, fly with an instructor first. That is smart, not weak. Your friends trust you with their life.",
+     "cite": [
+      "cfr-61-57",
+      "cfr-61-56"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Yes, it is only an address; No, first the address. The answer: No, first the address",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Sam moved {2|two} months ago, and told nobody at the FAA.-0.06",
+        "text": "Yes, it is only an address"
+       },
+       {
+        "t": "@g1>Your turn. Sam moved {2|two} months ago, and told nobody at the FAA. Everything else is fine.-0.06",
+        "text": "No, first the address"
+       }
+      ],
+      "q": "Moved 2 months ago",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Sam moved {2|two} months ago, and told nobody at the FAA. Everything else is fine. May Sam fly today?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. First, Sam sends the new address.",
+     "cite": [
+      "cfr-61-60"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

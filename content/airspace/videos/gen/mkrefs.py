@@ -19,4 +19,5 @@ R.update({'pcg': 'Pilot/Controller Glossary (FAA, faa.gov online edition, read D
           'fly-first': "Airplane Flying Handbook, FAA-H-8083-3C, chapter 1: aviate, navigate, communicate"})
 R.update({k: v for k, v in json.load(open(os.path.join(HERE, '../../../airports/videos/refs.json'))).items() if k in ('aim-4-4-1', 'aim-4-4-7')})   # read on Dec 22 for the radio videos
 R.update({k: v for k, v in json.load(open(os.path.join(HERE, '../../../weather/videos/refs.json'))).items() if k in ('awh-24-15', 'awh-24-16', 'awh-18-3')})   # read on Dec 22 for the weather videos
+R.update({'aim-5-6-13': 'Aeronautical Information Manual (FAA, faa.gov online edition, read Dec 25, 2026), 5-6-13, Interception Procedures', 'aim-5-6-16': 'Aeronautical Information Manual (FAA, faa.gov online edition, read Dec 25, 2026), 5-6-16, Visual Warning System (VWS)', 'aim-5-6-14': 'Aeronautical Information Manual (FAA, faa.gov online edition, read Dec 25, 2026), 5-6-14, Interception Signals, Tables 5-6-1 and 5-6-2'})
 json.dump(R, open(os.path.join(HERE, '../refs.json'), 'w'), indent=1, ensure_ascii=False); print(len(R), 'sources')

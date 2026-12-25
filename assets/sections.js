@@ -2,10 +2,16 @@
    assets/course.js draws every page from this table; the numbers of videos come from assets/video-counts.js. */
 window.AA_PAGES = {
   becoming: {
-    lead: 'What the certificate lets you do, and how you earn it',
-    watch: { none: 'The videos for this section are being made. Start with Study for now.' },
-    study: { text: 'Three short parts: which flights a private pilot may make, the two tracks from the first lesson to the checkride, and what each of the two tests covers.', id: 's1-go', label: 'Study' },
-    test: { text: 'Five questions on new examples. A missed one links back to the idea it tests.', id: 's1-test', label: 'Test' },
+    lead: 'What you may do, and which papers and dates keep you allowed to fly',
+    videos: { mount: 'AABecomingVideos', id: 'bc-videos', h: 'Videos: becoming a private pilot, from zero' },
+    watch: { text: 'What a private pilot may do, your papers, your dates, the airplane’s papers and inspections, small repairs, and what to do after an accident.', none: 'The videos of this section are being added now, one part after the other.' },
+    study: { text: 'Six parts with 47 short exercises. You sort papers, count months, read a logbook, and decide if a flight may go.', id: 'study-becoming', href: 'becoming/#study', label: 'Study' },
+    test: { text: '50 questions with three answers each, in a new order every time. Every answer shows the reason and the rule.', id: 'test-becoming', href: 'becoming/#test', label: 'Test' },
+    sources: ['<b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I: Task A (pilot qualifications), Task B (airworthiness requirements), and the accident reporting part of Area III, Task A.',
+      '<b>The pilot’s rules</b> come from 14 CFR part 61 (certificates, medical certificates and BasicMed, flight review, recent experience, privileges and cost sharing) and part 68 (BasicMed).',
+      '<b>The airplane’s rules</b> come from 14 CFR part 91 (papers on board, inspections), part 21 (special flight permits), part 39 (airworthiness directives), part 43 (who may do which work, and what goes into the logbook) and part 47 (registration).',
+      '<b>Accidents</b> are in 49 CFR part 830, the rules of the National Transportation Safety Board.',
+      '<b>The two tests</b> are described from the FAA’s Knowledge Testing Matrix and the Private Pilot Airplane ACS. All papers, names and dates in the pictures are made up.'],
   },
   basics: {
     lead: 'Learn the airplane on the airplane',

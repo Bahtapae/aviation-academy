@@ -1,0 +1,959 @@
+{
+ "id": "bc-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "Watch it",
+ "title": "Who pays for the fuel?",
+ "music": 0,
+ "poster": 62,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "400 dollars",
+   "about": "At the ramp: Maya with three friends and a bag",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.4,
+      -10.2,
+      1.75
+     ],
+     "t": [
+      -0.6,
+      -1.2,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.9,
+       -2.9,
+       0
+      ],
+      "face": 200,
+      "pose": "clip",
+      "mood": "think",
+      "look": "sam",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      }
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.6,
+       -3.3,
+       0
+      ],
+      "face": 195,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     },
+     {
+      "id": "ana",
+      "at": [
+       -1.5,
+       -3.5,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "maya"
+     },
+     {
+      "id": "jordan",
+      "at": [
+       -0.4,
+       -3.6,
+       0
+      ],
+      "face": 205,
+      "pose": "hips",
+      "mood": "smile",
+      "look": "maya"
+     }
+    ],
+    "things": [
+     {
+      "kind": "bag",
+      "at": [
+       -3.2,
+       -3.9,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Flying costs money. Maya flies to the sea with three friends. The fuel, and the rent for the airplane, cost-0.06",
+       "@end"
+      ],
+      "text": "Fuel and rent: 400 dollars",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Flying costs money. Maya flies to the sea with three friends. The fuel, and the rent for the airplane, cost {400|four hundred} dollars. Who pays what? And may Maya earn something?",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Pro rata",
+   "about": "Maya explains; the words pro rata appear",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "pointup",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@b1>There is a rule for that. The pilot-0.06",
+       "@b1>There is a rule for that. The pilot may not pay less than an equal part. The law uses Latin words:-0.06"
+      ],
+      "text": "Not less than an equal part",
+      "xy": [
+       1330,
+       330
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@b1>There is a rule for that. The pilot may not pay less than an equal part. The law uses Latin words:-0.06",
+       "@end"
+      ],
+      "text": "Pro rata",
+      "xy": [
+       1330,
+       330
+      ],
+      "kind": "big hot",
+      "fs": 100
+     },
+     {
+      "t": [
+       "@b1>There is a rule for that. The pilot may not pay less than an equal part. The law uses Latin words: pro rata. It only means:-0.06",
+       "@end"
+      ],
+      "text": "Everybody the same",
+      "xy": [
+       1330,
+       520
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "There is a rule for that. The pilot may not pay less than an equal part. The law uses Latin words: pro rata. It only means: everybody the same.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Count the people",
+   "about": "Four people side by side; under each one 100 dollars",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -6.2,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.1
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -1.95,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "sam",
+      "at": [
+       -0.65,
+       0,
+       0
+      ],
+      "face": 176,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "ana",
+      "at": [
+       0.65,
+       0,
+       0
+      ],
+      "face": 184,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam"
+     },
+     {
+      "id": "jordan",
+      "at": [
+       1.95,
+       0,
+       0
+      ],
+      "face": 188,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is-0.06",
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people.-0.06"
+      ],
+      "text": "4 people",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people.-0.06",
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people. {400|four hundred}, divided by {4|four}, is {100|one hundred}. Maya pays {100|one hundred} dollars, or more.-0.06"
+      ],
+      "text": "400 ÷ 4 = 100",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people. {400|four hundred}, divided by {4|four}, is {100|one hundred}. Maya pays {100|one hundred} dollars, or more.-0.06",
+       "@end"
+      ],
+      "text": "Maya: 100, or more",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people. {400|four hundred}, divided by {4|four},+0.14",
+       "@end"
+      ],
+      "text": "100",
+      "xy": [
+       212,
+       965
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people. {400|four hundred}, divided by {4|four},+0.39",
+       "@end"
+      ],
+      "text": "100",
+      "xy": [
+       712,
+       965
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people. {400|four hundred}, divided by {4|four},+0.64",
+       "@end"
+      ],
+      "text": "100",
+      "xy": [
+       1212,
+       965
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people. {400|four hundred}, divided by {4|four},+0.89",
+       "@end"
+      ],
+      "text": "100",
+      "xy": [
+       1712,
+       965
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is {4|four} people. {400|four hundred}, divided by {4|four}, is {100|one hundred}. Maya pays {100|one hundred} dollars, or more. But never less.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Only four things",
+   "about": "Four lines beside the airplane: fuel, oil, airport, rent",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      0.8,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -4.4,
+       -3.4,
+       0
+      ],
+      "face": 205,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [
+     {
+      "kind": "oilcan",
+      "at": [
+       -3.6,
+       -3.9,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1080,
+       90,
+       760
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Fuel",
+        "t": "@d1>And what may you share? Only four things.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Oil",
+        "t": "@d1>And what may you share? Only four things. The fuel.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Airport fees",
+        "t": "@d1>And what may you share? Only four things. The fuel. The oil.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Rent for the airplane",
+        "t": "@d1>And what may you share? Only four things. The fuel. The oil. What the airport asks, for example, for landing or parking.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And what may you share? Only four things. The fuel. The oil. What the airport asks, for example, for landing or parking. And the rent for the airplane. Not your lunch, and not your time.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A free flight for the pilot?",
+   "about": "Sam and Ana offer to pay for everything; Maya says no",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -0.95,
+       0,
+       0
+      ],
+      "face": 158,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "sam",
+      "say": [
+       [
+        "@e2",
+        "@e2$-0.05"
+       ]
+      ],
+      "keys": [
+       {
+        "t": "@e2-0.1",
+        "pose": "talk",
+        "mood": "smile"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       0.35,
+       0.1,
+       0
+      ],
+      "face": 205,
+      "pose": "open",
+      "mood": "happy",
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@e2>Thank you! But I pay my part.+0.04",
+        "pose": "thumbs",
+        "mood": "smile"
+       }
+      ]
+     },
+     {
+      "id": "ana",
+      "at": [
+       1.25,
+       0.3,
+       0
+      ],
+      "face": 212,
+      "pose": "stand",
+      "mood": "happy",
+      "look": "maya"
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@e1>Now her friends want to be nice. You do all the work, so today,-0.06",
+       "@e1>Now her friends want to be nice. You do all the work, so today, you pay nothing! That sounds fair.-0.06"
+      ],
+      "text": "“You pay nothing!”",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Now her friends want to be nice. You do all the work, so today, you pay nothing! That sounds fair.-0.06",
+       "@end"
+      ],
+      "text": "Less than her part: no",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now her friends want to be nice. You do all the work, so today, you pay nothing! That sounds fair. But then Maya pays less than her part, and that is against the rule.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    },
+    {
+     "id": "e2",
+     "text": "Thank you! But I pay my part. That is the rule.",
+     "cite": [
+      "cfr-61-113"
+     ],
+     "voice": "af_nova",
+     "speed": 0.92,
+     "who": "Maya"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your own reason",
+   "about": "Ana asks for a flight to the city; Maya shakes her head",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "ana",
+      "at": [
+       0.8,
+       0.1,
+       0
+      ],
+      "face": 205,
+      "pose": "open",
+      "mood": "smile",
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@f1>One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half.+0.04",
+        "pose": "stand",
+        "mood": "think"
+       }
+      ]
+     },
+     {
+      "id": "maya",
+      "at": [
+       -0.8,
+       0,
+       0
+      ],
+      "face": 160,
+      "pose": "stand",
+      "mood": "think",
+      "look": "ana",
+      "keys": [
+       {
+        "t": "@f1>One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there.+0.04",
+        "pose": "stop",
+        "mood": "firm",
+        "look": "cam"
+       },
+       {
+        "t": "@f1>One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there. Then she is only a taxi, and that is not allowed.+0.04",
+        "pose": "talk",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "suitcase",
+      "at": [
+       1.45,
+       0.2,
+       0
+      ],
+      "face": 200
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>One more thing. You must have-0.06",
+       "@f1>One more thing. You must have your own reason to go there.-0.06"
+      ],
+      "text": "Your own reason to go",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there. Then she is-0.06",
+       "@f1>One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there. Then she is only a taxi, and that is not allowed.-0.06"
+      ],
+      "text": "Not a taxi",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@f1>One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there. Then she is only a taxi, and that is not allowed.-0.06",
+       "@end"
+      ],
+      "text": "It must be your trip, too",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there. Then she is only a taxi, and that is not allowed. The trip must be her trip, too. And never put an offer on the internet: seats for sale!",
+     "cite": [
+      "ac-61-142"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Nothing; 60 dollars; 120 dollars. The answer: 120 dollars",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "Nothing"
+       },
+       {
+        "t": 0.1,
+        "text": "60 dollars"
+       },
+       {
+        "t": 0.1,
+        "text": "120 dollars"
+       }
+      ],
+      "q": "240 dollars, 2 people",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Two people: you, and Sam. Fuel and rent cost {240|two hundred forty} dollars. How much do you pay, at least?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{120|one hundred twenty} dollars. {240|two hundred forty}, divided by {2|two}.",
+     "cite": [
+      "cfr-61-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

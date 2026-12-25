@@ -1,0 +1,623 @@
+{
+ "id": "bc-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Your turn",
+ "title": "What you may repair yourself",
+ "music": 0,
+ "poster": 36,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Small jobs",
+   "about": "Maya with an oil can at the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.0,
+       -3.2,
+       0
+      ],
+      "face": 200,
+      "pose": "hold",
+      "mood": "happy",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "oilcan"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>Must a mechanic do everything? No. Some small jobs are allowed for pilots. The FAA calls them-0.06",
+       "@end"
+      ],
+      "text": "Preventive maintenance",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Must a mechanic do everything? No. Some small jobs are allowed for pilots. The FAA calls them preventive maintenance. Preventive means: you do it before something breaks. That saves money, and you get to know the airplane.",
+     "cite": [
+      "cfr-43-3",
+      "phak-9-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Who may do it?",
+   "about": "Two conditions beside Maya",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       290,
+       960
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "At least a private pilot",
+        "t": "@b1>Who may do that?-0.06"
+       },
+       {
+        "k": "2",
+        "name": "You own or operate it",
+        "t": "@b1>Who may do that? You need a pilot certificate.-0.06",
+        "q": "not a stranger’s airplane",
+        "tq": "@b1>Who may do that? You need a pilot certificate. And it must be an airplane that you own or operate.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Who may do that? You need a pilot certificate. And it must be an airplane that you own or operate. Not the airplane of a stranger. To say afterwards, it is ready to fly again, you must be at least a private pilot. A student may not do that alone.",
+     "cite": [
+      "cfr-43-3",
+      "cfr-43-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "On the list",
+   "about": "Five jobs with green marks",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       160,
+       250,
+       1600
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Change a tire",
+        "t": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are:-0.06",
+        "ok": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are:+0.34"
+       },
+       {
+        "k": "2",
+        "name": "Clean spark plugs",
+        "t": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire.-0.06",
+        "ok": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire.+0.34"
+       },
+       {
+        "k": "3",
+        "name": "Oil and oil filter",
+        "t": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs.-0.06",
+        "ok": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs.+0.34"
+       },
+       {
+        "k": "4",
+        "name": "Change a lamp",
+        "t": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs. Put in new oil, and a new oil filter.-0.06",
+        "ok": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs. Put in new oil, and a new oil filter.+0.34"
+       },
+       {
+        "k": "5",
+        "name": "Battery",
+        "t": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs. Put in new oil, and a new oil filter. Change a lamp,-0.06",
+        "ok": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs. Put in new oil, and a new oil filter. Change a lamp,+0.34"
+       },
+       {
+        "k": "!",
+        "name": "Nothing big or difficult",
+        "t": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs. Put in new oil, and a new oil filter. Change a lamp, or the battery. The simple rule behind it:-0.06",
+        "no": "@c1>And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs. Put in new oil, and a new oil filter. Change a lamp, or the battery. The simple rule behind it:+0.34"
+       }
+      ],
+      "cols": 2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And what are small jobs? The FAA-0.06",
+       "@end"
+      ],
+      "text": "The list of the FAA",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And what are small jobs? The FAA has a list with about {30|thirty} jobs. On it are: change a tire. Clean the spark plugs. Put in new oil, and a new oil filter. Change a lamp, or the battery. The simple rule behind it: you never take apart anything big or difficult.",
+     "cite": [
+      "cfr-43-a"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Write it down",
+   "about": "A logbook entry is filled in step by step",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "logp",
+      "box": [
+       140,
+       270,
+       1640
+      ],
+      "t": 0.05,
+      "fs": 40,
+      "head": [
+       "Work",
+       "Date",
+       "Signed",
+       "Certificate"
+      ],
+      "cols": [
+       2,
+       1.2,
+       1.1,
+       1.7
+      ],
+      "rows": [
+       {
+        "t": 0.1,
+        "c": [
+         "Oil and filter changed",
+         "Aug 2, 2026",
+         "Maya Lane",
+         "Private pilot, no. 1234567"
+        ],
+        "tc": [
+         "@d1>The job is only done when it is in the logbook. Four things:-0.06",
+         "@d1>The job is only done when it is in the logbook. Four things: what you did.-0.06",
+         "@d1>The job is only done when it is in the logbook. Four things: what you did. The date.-0.06",
+         "@d1>The job is only done when it is in the logbook. Four things: what you did. The date. Your signature.-0.06"
+        ]
+       }
+      ],
+      "name": "Engine logbook, N172AV"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The job is only done when it is in the logbook.-0.06",
+       "@d1>The job is only done when it is in the logbook. Four things: what you did. The date. Your signature. And the number and the kind of your certificate.-0.06"
+      ],
+      "text": "Four things",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>The job is only done when it is in the logbook. Four things: what you did. The date. Your signature. And the number and the kind of your certificate.-0.06",
+       "@end"
+      ],
+      "text": "It may fly again",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The job is only done when it is in the logbook. Four things: what you did. The date. Your signature. And the number and the kind of your certificate. With this signature, you say: this work is good, and the airplane may fly again.",
+     "cite": [
+      "cfr-43-9",
+      "cfr-43-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Let somebody show you",
+   "about": "Rosa shows Maya",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -5.0,
+      1.5
+     ],
+     "t": [
+      0,
+      0,
+      1.15
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       -0.75,
+       0,
+       0
+      ],
+      "face": 160,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "maya"
+     },
+     {
+      "id": "maya",
+      "at": [
+       0.75,
+       0.1,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "smile",
+      "look": "rosa",
+      "keys": [
+       {
+        "t": "@e1>And please, be honest with yourself. Have you never changed a tire on an airplane? Then let a mechanic show you, the first time.+0.04",
+        "mood": "wow"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "words": [
+     {
+      "t": [
+       "@e1>And please, be honest with yourself. Have you never changed a tire on an airplane? Then-0.06",
+       "@end"
+      ],
+      "text": "First time: with a mechanic",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And please, be honest with yourself. Have you never changed a tire on an airplane? Then let a mechanic show you, the first time. A wheel that comes off is a very expensive lesson.",
+     "cite": [
+      "cfr-43-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Change the battery; Change a cylinder of the engine; Change a landing light. The answer: Change a cylinder of the engine",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "Change the battery"
+       },
+       {
+        "t": 0.1,
+        "text": "Change a cylinder of the engine"
+       },
+       {
+        "t": 0.1,
+        "text": "Change a landing light"
+       }
+      ],
+      "q": "Which one is not for you?",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. One of these jobs is not for pilots. Which one?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The cylinder of the engine. That is big and difficult, a job for a mechanic.",
+     "cite": [
+      "cfr-43-a"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

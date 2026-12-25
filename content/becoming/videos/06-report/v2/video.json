@@ -1,0 +1,705 @@
+{
+ "id": "bc-6-v2",
+ "module": 6,
+ "n": 2,
+ "type": "The key idea",
+ "title": "When you must call at once",
+ "music": 3,
+ "poster": 60,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "At once",
+   "about": "Maya with a phone at the airport",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.2,
+       -3.3,
+       0
+      ],
+      "face": 185,
+      "pose": "phone",
+      "mood": "firm",
+      "look": "cam",
+      "hold": {
+       "R": {
+        "kind": "phone",
+        "screen": "chat"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>After an accident, you must call the NTSB-0.06",
+       "@end"
+      ],
+      "text": "Call at once",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "After an accident, you must call the NTSB at once. Not tomorrow, and not after the weekend. But some smaller events are on the list, too, even if everybody walks away. Let us look at that list.",
+     "cite": [
+      "ntsb-830-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "1: the controls fail",
+   "about": "Maya fights with the control wheel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": "maya"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Number {1|one}:-0.06",
+       "@end"
+      ],
+      "text": "1: The controls fail",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Number {1|one}: the controls fail. You turn the wheel, and the airplane does not do what it should. Even if you land well, this one is on the list.",
+     "cite": [
+      "ntsb-830-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "2, 3, 4",
+   "about": "Three lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       280,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "2",
+        "name": "A fire in the air",
+        "t": "@c1>Number {2|two}:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Two airplanes touch in the air",
+        "t": "@c1>Number {2|two}: a fire in the air. Number {3|three}:-0.06"
+       },
+       {
+        "k": "4",
+        "name": "The pilot cannot fly any more",
+        "t": "@c1>Number {2|two}: a fire in the air. Number {3|three}: two airplanes touch each other in the air. Number {4|four}:-0.06",
+        "q": "sick or hurt"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Number {2|two}: a fire in the air. Number {3|three}: two airplanes touch each other in the air. Number {4|four}: the pilot gets so sick, or so hurt, that the pilot cannot do the work any more.",
+     "cite": [
+      "ntsb-830-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "5, 6, 7",
+   "about": "Three lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#f6c5bd",
+     "#fdefeb",
+     "#f4d9d3"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       280,
+       960
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "rows": [
+       {
+        "k": "5",
+        "name": "A piece of the propeller is gone",
+        "t": "@d1>Number {5|five}:-0.06"
+       },
+       {
+        "k": "6",
+        "name": "More than half of the screens dark",
+        "t": "@d1>Number {5|five}: a piece of the propeller flies away. Number {6|six}:-0.06"
+       },
+       {
+        "k": "7",
+        "name": "Things of others: over 25,000 dollars",
+        "t": "@d1>Number {5|five}: a piece of the propeller flies away. Number {6|six}: more than half of the screens in the cockpit go dark. Number {7|seven}:-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Number {5|five}: a piece of the propeller flies away. Number {6|six}: more than half of the screens in the cockpit go dark. Number {7|seven}: you break something that belongs to others, and it costs more than {25,000|twenty-five thousand} dollars.",
+     "cite": [
+      "ntsb-830-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "8: an airplane does not arrive",
+   "about": "Lee waits at the window, looks at the clock",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "fbo"
+    },
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       -0.6,
+       0.2,
+       0
+      ],
+      "face": 150,
+      "pose": "phone",
+      "mood": "worry",
+      "hold": {
+       "R": {
+        "kind": "phone",
+        "screen": "chat"
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "clock",
+      "at": [
+       0.9,
+       2.0,
+       2.05
+      ],
+      "face": 180
+     },
+     {
+      "kind": "desk",
+      "at": [
+       2.1,
+       1.3,
+       0
+      ],
+      "face": 180,
+      "w": 1.4
+     },
+     {
+      "kind": "plant",
+      "at": [
+       -2.3,
+       0.9,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And number {8|eight}:-0.06",
+       "@end"
+      ],
+      "text": "8: An airplane is missing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And number {8|eight}: an airplane does not arrive, and you believe that it had an accident. Then you call, too. There are a few more on the list, for jets and for helicopters. But these eight are for us.",
+     "cite": [
+      "ntsb-830-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Not on the list",
+   "about": "Two lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "rosa",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       330,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Engine stops, a good landing",
+        "t": "@f1>And what is not on the list? For example,-0.06",
+        "q": "nothing big is broken",
+        "tq": "@f1>And what is not on the list? For example, an engine that stops, when you land well in a field,-0.06"
+       },
+       {
+        "k": "2",
+        "name": "A flat tire",
+        "t": "@f1>And what is not on the list? For example, an engine that stops, when you land well in a field, and nothing big is broken.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>And what is-0.06",
+       "@end"
+      ],
+      "text": "Not on the list",
+      "xy": [
+       1330,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And what is not on the list? For example, an engine that stops, when you land well in a field, and nothing big is broken. Or a flat tire at the landing. Then nobody waits for your call. But the mechanic does.",
+     "cite": [
+      "ntsb-830-5",
+      "ntsb-830-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: No, it all went well; Yes, at once. The answer: Yes, at once",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. In the air, there is smoke and a small fire.-0.06",
+        "text": "No, it all went well"
+       },
+       {
+        "t": "@g1>Your turn. In the air, there is smoke and a small fire. You put it out, and you land safely. Nobody is hurt.-0.06",
+        "text": "Yes, at once"
+       }
+      ],
+      "q": "A small fire in the air",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. In the air, there is smoke and a small fire. You put it out, and you land safely. Nobody is hurt. Must you call the NTSB?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Yes, at once. A fire in the air is on the list.",
+     "cite": [
+      "ntsb-830-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

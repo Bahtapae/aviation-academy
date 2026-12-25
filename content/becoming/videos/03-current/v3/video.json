@@ -1,0 +1,820 @@
+{
+ "id": "bc-3-v3",
+ "module": 3,
+ "n": 3,
+ "type": "Key steps",
+ "title": "Three landings for your friends",
+ "music": 1,
+ "poster": 50,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Do you take me with you?",
+   "about": "On the ramp: Sam asks, Maya looks into the logbook",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.5,
+       -3.0,
+       0
+      ],
+      "face": 160,
+      "pose": "clip",
+      "mood": "smile",
+      "look": "sam",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@a1>A sunny Saturday. Sam asks Maya: do you take me with you? Before Maya says yes,+0.04",
+        "look": null,
+        "mood": "think"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "at": [
+       -2.1,
+       -3.4,
+       0
+      ],
+      "face": 215,
+      "pose": "open",
+      "mood": "happy",
+      "look": "maya",
+      "keys": [
+       {
+        "t": "@a1>A sunny Saturday. Sam asks Maya: do you take me with you? Before Maya says yes,+0.04",
+        "pose": "stand",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A sunny Saturday. Sam asks Maya: do you take me with you? Before Maya says yes, she opens her logbook and counts. What does she count?-0.06",
+       "@end"
+      ],
+      "text": "Count your landings",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A sunny Saturday. Sam asks Maya: do you take me with you? Before Maya says yes, she opens her logbook and counts. What does she count? Landings.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "3 in 90 days",
+   "about": "The Cessna lands on the home runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -19,
+      -5,
+      2.4
+     ],
+     "t": [
+      2,
+      3,
+      0
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -330
+       ],
+       "up": 33,
+       "pitch": 1
+      },
+      {
+       "t": 4.1,
+       "at": [
+        0,
+        215
+       ],
+       "up": 2.4,
+       "pitch": 3
+      },
+      {
+       "t": 5.5,
+       "at": [
+        0,
+        268
+       ],
+       "up": 0.15,
+       "pitch": 4
+      },
+      {
+       "t": 7.1,
+       "at": [
+        0,
+        330
+       ],
+       "up": 0,
+       "pitch": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        480
+       ],
+       "up": 0,
+       "pitch": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": {
+      "w": 45.7,
+      "len": 1830,
+      "no": "27",
+      "far": "9"
+     },
+     "papi": true,
+     "apt": "big"
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>The rule for passengers is this.-0.06",
+       "@b1>The rule for passengers is this. In the last {90|ninety} days, you did at least {3|three} takeoffs, and-0.06"
+      ],
+      "text": "The last 90 days",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>The rule for passengers is this. In the last {90|ninety} days, you did at least {3|three} takeoffs, and-0.06",
+       "@end"
+      ],
+      "text": "3 takeoffs and 3 landings",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>The rule for passengers is this. In the last {90|ninety} days, you did at least {3|three} takeoffs, and {3|three} landings.-0.06",
+       "@end"
+      ],
+      "text": "Done by yourself",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The rule for passengers is this. In the last {90|ninety} days, you did at least {3|three} takeoffs, and {3|three} landings. And you did them yourself. If the instructor helped on the wheel, it does not count.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Maya’s calendar",
+   "about": "A calendar of days: a window of 90 days, three small airplanes inside",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "days",
+      "box": [
+       170,
+       250,
+       1580
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "n": 126,
+      "win": {
+       "len": 90,
+       "keys": [
+        {
+         "t": "@c1>Here is Maya’s calendar. Every box is a day.-0.06",
+         "v": 112
+        }
+       ]
+      },
+      "marks": [
+       {
+        "d": 38,
+        "t": "@c1>Here is Maya’s calendar. Every box is a day. Today is here. Now we go back {90|ninety} days: the green part. In it, we see-0.06",
+        "k": "land"
+       },
+       {
+        "d": 71,
+        "t": "@c1>Here is Maya’s calendar. Every box is a day. Today is here. Now we go back {90|ninety} days: the green part. In it, we see+0.44",
+        "k": "land"
+       },
+       {
+        "d": 98,
+        "t": "@c1>Here is Maya’s calendar. Every box is a day. Today is here. Now we go back {90|ninety} days: the green part. In it, we see+0.94",
+        "k": "land"
+       }
+      ],
+      "labels": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>Here is Maya’s calendar. Every box is a day.-0.06"
+      ],
+      "text": "Every box is a day",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Here is Maya’s calendar. Every box is a day. Today is here. Now we go back-0.06",
+       "@c1>Here is Maya’s calendar. Every box is a day. Today is here. Now we go back {90|ninety} days: the green part. In it, we see {1|one}, {2|two}, {3|three} landings.-0.06"
+      ],
+      "text": "Green: the last 90 days",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Here is Maya’s calendar. Every box is a day. Today is here. Now we go back {90|ninety} days: the green part. In it, we see {1|one}, {2|two}, {3|three} landings.-0.06",
+       "@end"
+      ],
+      "text": "3 landings: yes",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Here is Maya’s calendar. Every box is a day. Today is here. Now we go back {90|ninety} days: the green part. In it, we see {1|one}, {2|two}, {3|three} landings. Good! Sam can come along.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The window moves",
+   "about": "The green window moves on; one airplane turns grey",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "days",
+      "box": [
+       170,
+       250,
+       1580
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "n": 140,
+      "win": {
+       "len": 90,
+       "keys": [
+        {
+         "t": 0.1,
+         "v": 112
+        },
+        {
+         "t": "@d1>Three weeks later.-0.06",
+         "v": 133,
+         "d": 2.2
+        }
+       ]
+      },
+      "marks": [
+       {
+        "d": 38,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 71,
+        "t": 0.05,
+        "k": "land"
+       },
+       {
+        "d": 98,
+        "t": 0.05,
+        "k": "land"
+       }
+      ],
+      "labels": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Three weeks later. The green window moves with the day of today. And look: the first landing falls out.-0.06"
+      ],
+      "text": "Three weeks later",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Three weeks later. The green window moves with the day of today. And look: the first landing falls out.-0.06",
+       "@end"
+      ],
+      "text": "Only 2 inside: no passengers",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Three weeks later. The green window moves with the day of today. And look: the first landing falls out. Now there are only {2|two} inside. So today, no passengers. The question is never: how many landings have you done in your life? Only: how many in the last {90|ninety} days?",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Alone, once around",
+   "about": "Maya alone in the cockpit, then Sam sits beside",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "firm",
+      "wear": [
+       "headset"
+      ],
+      "keys": [
+       {
+        "t": "@e1>What can Maya do? Something very simple. She flies alone, once around the airport, and lands. Alone is allowed.+0.04",
+        "mood": "happy"
+       }
+      ]
+     },
+     {
+      "id": "sam",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "happy",
+      "wear": [
+       "headset"
+      ],
+      "t": [
+       "@e1>What can Maya do? Something very simple. She flies alone, once around the airport, and lands. Alone is allowed. Now she has {3|three} again,-0.16",
+       999
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>What can Maya do? Something very simple.-0.06",
+       "@e1>What can Maya do? Something very simple. She flies alone, once around the airport, and lands. Alone is allowed.-0.06"
+      ],
+      "text": "Alone: once around",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>What can Maya do? Something very simple. She flies alone, once around the airport, and lands. Alone is allowed.-0.06",
+       "@end"
+      ],
+      "text": "3 again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "What can Maya do? Something very simple. She flies alone, once around the airport, and lands. Alone is allowed. Now she has {3|three} again, and Sam gets in.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The same kind of airplane",
+   "about": "Maya and the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -8.5,
+      -1.5,
+      1.7
+     ],
+     "t": [
+      0.4,
+      1.9,
+      1.2
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -2.4,
+       1.9,
+       0
+      ],
+      "face": 225,
+      "pose": "talk",
+      "mood": "smile",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>And they must be with-0.06",
+       "@end"
+      ],
+      "text": "The same kind of airplane",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And they must be with the same kind of airplane. Landings in a helicopter, or in a seaplane, do not count for our Cessna. And some airplanes have their small wheel at the tail. For them, you must stop fully after each landing.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Take the friend, 2 is enough; Land one more time, alone; Wait 90 days. The answer: Land one more time, alone",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "Take the friend, 2 is enough"
+       },
+       {
+        "t": 0.1,
+        "text": "Land one more time, alone"
+       },
+       {
+        "t": 0.1,
+        "text": "Wait 90 days"
+       }
+      ],
+      "q": "2 landings in 90 days",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. In the last {90|ninety} days, you did {2|two} landings. A friend wants to come along. What do you do first?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "One landing more, alone. Then your friend may come.",
+     "cite": [
+      "cfr-61-57"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

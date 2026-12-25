@@ -1,0 +1,1100 @@
+{
+ "id": "as-14-v2",
+ "module": 14,
+ "n": 2,
+ "type": "How it works",
+ "title": "How they come, and what you see",
+ "music": 3,
+ "poster": 30,
+ "verify": [
+  "The region, the airports and the flights are fictional training places. The jet and the helicopter are our own models, not a real type; in the pictures they are much closer than in a real interception.",
+  "Signals from AIM Tables 5-6-1 and 5-6-2. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Three parts",
+   "about": "3D: your Cessna; words: they come, they look, they tell you something",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.00324,
+      -0.01674,
+      10.7
+     ],
+     "t": [
+      -0.00432,
+      0.01296,
+      7.5
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      }
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@a1>An interception has {3|three} parts.-0.06",
+       "@end"
+      ],
+      "text": "1: They come",
+      "xy": [
+       420,
+       120
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>An interception has {3|three} parts. They come.-0.06",
+       "@end"
+      ],
+      "text": "2: They look",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@a1>An interception has {3|three} parts. They come. They look.-0.06",
+       "@end"
+      ],
+      "text": "3: They tell you",
+      "xy": [
+       1500,
+       120
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "An interception has {3|three} parts. They come. They look. And then, they tell you something. If you know these parts, nothing will scare you. Let us watch it slowly.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Part 1: from behind",
+   "about": "3D from ahead: two jets come from behind; one closes in at the left, the other stays back",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.01836,
+      0.02376,
+      14.8
+     ],
+     "t": [
+      -0.00486,
+      -0.01512,
+      3.3
+     ],
+     "hfov": 54,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      }
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -46,
+         -420,
+         6
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you.+0.04",
+        "p": [
+         -38,
+         -150,
+         6
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you. The first jet comes closer, slowly.+0.04",
+        "p": [
+         -32,
+         -20,
+         6
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -28,
+         2,
+         6
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "g": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -10,
+         -520,
+         16
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you.+0.04",
+        "p": [
+         0,
+         -230,
+         16
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you. The first jet comes closer, slowly.+0.04",
+        "p": [
+         2,
+         -120,
+         16
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         2,
+         -104,
+         16
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@b1>Part {1|one}:-0.06",
+       "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you.+0.04"
+      ],
+      "text": "From behind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you.-0.06",
+       "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you. The first jet comes closer, slowly. The second one stays back and watches. At night, or in clouds, they come from below.+0.04"
+      ],
+      "text": "One comes, one stays back",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>Part {1|one}: they come from behind. So you do not see them, until they are next to you. The first jet comes closer, slowly. The second one stays back and watches. At night, or in clouds, they come from below.-0.06",
+       "@end"
+      ],
+      "text": "They keep the distance",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Part {1|one}: they come from behind. So you do not see them, until they are next to you. The first jet comes closer, slowly. The second one stays back and watches. At night, or in clouds, they come from below. Keeping apart is their job. They keep a safe distance.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Part 2: they look",
+   "about": "From your seat, out of the left window: the jet, it flies past and away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "seat": true,
+     "follow": "you",
+     "yaw": -58,
+     "pitch": -3,
+     "hfov": 74
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      }
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -29,
+         15,
+         -2.5
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@c1>Part {2|two}: they look at you. The pilot reads the number on your tail.+0.04",
+        "p": [
+         -30,
+         21,
+         -2
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@c1>Part {2|two}: they look at you. The pilot reads the number on your tail. Maybe the jet flies past you, turns,+0.04",
+        "p": [
+         -85,
+         150,
+         4
+        ],
+        "hdg": -14,
+        "bank": -20
+       },
+       {
+        "t": "@end",
+        "p": [
+         -210,
+         330,
+         16
+        ],
+        "hdg": -50,
+        "bank": -40
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Part {2|two}: they look at you.-0.06",
+       "@c1>Part {2|two}: they look at you. The pilot reads the number on your tail.+0.04"
+      ],
+      "text": "It reads your number",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Part {2|two}: they look at you. The pilot reads the number on your tail. Maybe the jet flies past you, turns, and comes back. A jet cannot fly as slowly as a Cessna. So what do you do now?-0.06",
+       "@end"
+      ],
+      "text": "Heading, height, speed: the same",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Part {2|two}: they look at you. The pilot reads the number on your tail. Maybe the jet flies past you, turns, and comes back. A jet cannot fly as slowly as a Cessna. So what do you do now? You keep your heading, your height, and your speed. No sudden turns.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A helicopter",
+   "about": "3D: the helicopter at the left, a little ahead of the wing, with a board of lamps",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.00702,
+      -0.00918,
+      9.8
+     ],
+     "t": [
+      -0.0081,
+      0.00702,
+      1.6
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        3600
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      }
+     },
+     "h": {
+      "kind": "heli",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -34,
+         -20,
+         3
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@d1>With a helicopter, it is almost the same. But here you see it better.+1.84",
+        "p": [
+         -19,
+         11,
+         2
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -18,
+         12,
+         2
+        ],
+        "hdg": 0
+       }
+      ],
+      "sign": [
+       [
+        "@d1>With a helicopter, it is almost the same. But here you see it better. It comes to your left side, and flies a little ahead of your wing.-0.06",
+        null,
+        "CALL 121.5"
+       ]
+      ],
+      "blue": [
+       [
+        "@d1>With a helicopter, it is almost the same. But here you see it better. It comes to your left side, and flies a little ahead of your wing. It may show you words on a board of lamps.-0.06",
+        null
+       ]
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@d1>With a helicopter, it is almost the same. But here you see it better.-0.06",
+       "@d1>With a helicopter, it is almost the same. But here you see it better. It comes to your left side, and flies a little ahead of your wing.+0.04"
+      ],
+      "text": "At the left, a little ahead",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>With a helicopter, it is almost the same. But here you see it better. It comes to your left side, and flies a little ahead of your wing.-0.06",
+       "@d1>With a helicopter, it is almost the same. But here you see it better. It comes to your left side, and flies a little ahead of your wing. It may show you words on a board of lamps.+0.04"
+      ],
+      "text": "Words on a board",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>With a helicopter, it is almost the same. But here you see it better. It comes to your left side, and flies a little ahead of your wing. It may show you words on a board of lamps.-0.06",
+       "@end"
+      ],
+      "text": "Blue flashing lights",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "With a helicopter, it is almost the same. But here you see it better. It comes to your left side, and flies a little ahead of your wing. It may show you words on a board of lamps. Or it flashes blue lights.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Not behind it",
+   "about": "3D from above: a red cross behind the helicopter; your Cessna moves to the side",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      0.0,
+      -0.03348,
+      78.7
+     ],
+     "t": [
+      0.0,
+      0.00864,
+      0.0
+     ],
+     "hfov": 54,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        3600
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      }
+     },
+     "h": {
+      "kind": "heli",
+      "rel": "you",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         40,
+         3
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@e1>One warning, if you must follow a helicopter: never fly directly behind it.+0.64",
+        "p": [
+         0,
+         40,
+         3
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@e1>One warning, if you must follow a helicopter: never fly directly behind it. There, its pilot cannot see you.+1.44",
+        "p": [
+         -24,
+         34,
+         3
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -24,
+         34,
+         3
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "words": [
+     {
+      "t": [
+       "@e1>One warning, if you must follow a helicopter:-0.06",
+       "@e1>One warning, if you must follow a helicopter: never fly directly behind it. There, its pilot cannot see you.+0.04"
+      ],
+      "text": "Not directly behind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>One warning, if you must follow a helicopter: never fly directly behind it. There, its pilot cannot see you.-0.06",
+       "@end"
+      ],
+      "text": "A little to the side",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One warning, if you must follow a helicopter: never fly directly behind it. There, its pilot cannot see you. Stay a little to the side.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Rough air",
+   "about": "From your seat: the jet flies ahead at the left; the airplane shakes for a moment",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "seat": true,
+     "follow": "you",
+     "yaw": -6,
+     "pitch": -3,
+     "hfov": 72
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "drop": false,
+      "rel": "base",
+      "hold": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         0,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane-0.06",
+        "p": [
+         0,
+         0,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+0.2",
+        "p": [
+         0,
+         0,
+         -0.5
+        ],
+        "hdg": -0.5,
+        "bank": -4.444444444444445,
+        "pitch": -1.0666666666666667
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+0.36",
+        "p": [
+         0,
+         0,
+         0.5
+        ],
+        "hdg": 0.5,
+        "bank": 3.888888888888889,
+        "pitch": 0.9333333333333333
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+0.52",
+        "p": [
+         0,
+         0,
+         -0.5
+        ],
+        "hdg": -0.5,
+        "bank": -3.333333333333334,
+        "pitch": -0.8
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+0.68",
+        "p": [
+         0,
+         0,
+         0.5
+        ],
+        "hdg": 0.5,
+        "bank": 2.7777777777777777,
+        "pitch": 0.6666666666666666
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+0.84",
+        "p": [
+         0,
+         0,
+         -0.5
+        ],
+        "hdg": -0.5,
+        "bank": -2.2222222222222223,
+        "pitch": -0.5333333333333333
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+1.0",
+        "p": [
+         0,
+         0,
+         0.5
+        ],
+        "hdg": 0.5,
+        "bank": 1.666666666666667,
+        "pitch": 0.4
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+1.16",
+        "p": [
+         0,
+         0,
+         -0.5
+        ],
+        "hdg": -0.5,
+        "bank": -1.1111111111111112,
+        "pitch": -0.26666666666666666
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+1.32",
+        "p": [
+         0,
+         0,
+         0.5
+        ],
+        "hdg": 0.5,
+        "bank": 0.5555555555555558,
+        "pitch": 0.1333333333333334
+       },
+       {
+        "t": "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane+1.74",
+        "p": [
+         0,
+         0,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "base": {
+      "k": 0.0065,
+      "drop": false,
+      "keys": [],
+      "cruise": {
+       "p": [
+        -9,
+        -9,
+        4300
+       ],
+       "hdg": 60,
+       "v": 0.028888888888888888
+      },
+      "t": [
+       -3,
+       -2
+      ]
+     },
+     "f": {
+      "kind": "fighter",
+      "rel": "base",
+      "k": 0.0065,
+      "drop": false,
+      "curve": true,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9,
+         60,
+         5
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -26,
+         210,
+         14
+        ],
+        "hdg": -3
+       }
+      ]
+     }
+    },
+    "train": "Training only. Shown much closer than in real life",
+    "housesR": 3,
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>And one thing can surprise you. A jet makes-0.06",
+       "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you.+0.04"
+      ],
+      "text": "Rough air behind a jet",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@f1>And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane-0.06",
+       "@end"
+      ],
+      "text": "It shakes for a moment",
+      "xy": [
+       1240,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And one thing can surprise you. A jet makes rough air behind it. The military pilots do everything to keep this air away from you. But it can happen, and your airplane shakes for a moment. Then you know why.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Turn away fast; Fly on, the same; Go down. The answer: Fly on, the same",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "Turn away fast"
+       },
+       {
+        "t": 0.1,
+        "text": "Fly on, the same"
+       },
+       {
+        "t": 0.1,
+        "text": "Go down"
+       }
+      ],
+      "q": "It only looks",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The jet is next to you, and it only looks. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Fly on: the same heading, height and speed.",
+     "cite": [
+      "aim-5-6-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land, Cessna, jet and helicopter (no AI footage). The other aircraft are shown closer than in real life, and heights are stretched 2 times. The voices are computer voices (Kokoro)."
+}

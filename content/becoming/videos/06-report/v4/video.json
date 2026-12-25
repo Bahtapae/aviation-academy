@@ -1,0 +1,675 @@
+{
+ "id": "bc-6-v4",
+ "module": 6,
+ "n": 4,
+ "type": "Watch it",
+ "title": "Do not touch the wreck",
+ "music": 0,
+ "poster": 30,
+ "verify": [
+  "The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.",
+  "Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Stop!",
+   "about": "Lee with a towbar; Maya says stop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       -3.8,
+       -2.9,
+       0
+      ],
+      "face": 150,
+      "pose": "stand",
+      "mood": "calm",
+      "keys": [
+       {
+        "t": "@a1>The people are safe, and the call is done. The broken airplane lies in the grass. Lee wants to tidy up. He takes the towbar.+0.04",
+        "look": "maya",
+        "mood": "worry"
+       }
+      ]
+     },
+     {
+      "id": "maya",
+      "at": [
+       -2.2,
+       -3.3,
+       0
+      ],
+      "face": 200,
+      "pose": "stand",
+      "mood": "calm",
+      "look": "lee",
+      "keys": [
+       {
+        "t": "@a1>The people are safe, and the call is done. The broken airplane lies in the grass. Lee wants to tidy up. He takes the towbar.+0.04",
+        "pose": "stop",
+        "mood": "firm"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "towbar",
+      "at": [
+       -4.6,
+       -3.5,
+       0
+      ],
+      "face": 60
+     }
+    ],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>The people are safe, and the call is done. The broken airplane lies in the grass. Lee wants to tidy up. He takes the towbar. Stop!-0.06",
+       "@end"
+      ],
+      "text": "Leave it as it is",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The people are safe, and the call is done. The broken airplane lies in the grass. Lee wants to tidy up. He takes the towbar. Stop! Leave everything as it is.",
+     "cite": [
+      "ntsb-830-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The ground is a book",
+   "about": "Max looks at the ground with a flashlight",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "look",
+      "mood": "think",
+      "hold": {
+       "R": {
+        "kind": "flashlight"
+       }
+      },
+      "keys": [
+       {
+        "t": "@b1>Why? The NTSB wants to read the ground like a book. Where did the wheel touch first? In which position is the flap handle? If somebody moves things, the answer is gone.+0.04",
+        "pose": "talk",
+        "mood": "calm",
+        "look": "cam",
+        "hold": {}
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       300,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "?",
+        "name": "Where did it touch first?",
+        "t": "@b1>Why? The NTSB wants to read the ground like a book.-0.06"
+       },
+       {
+        "k": "?",
+        "name": "Where was the flap handle?",
+        "t": "@b1>Why? The NTSB wants to read the ground like a book. Where did the wheel touch first?-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Why? The NTSB wants to read the ground like a book. Where did the wheel touch first? In which position is the flap handle? If somebody moves things, the answer is gone.-0.06",
+       "@end"
+      ],
+      "text": "Nobody moves the wreck",
+      "xy": [
+       1330,
+       700
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Why? The NTSB wants to read the ground like a book. Where did the wheel touch first? In which position is the flap handle? If somebody moves things, the answer is gone. So nobody moves the wreck, or anything from it, until the NTSB takes over.",
+     "cite": [
+      "ntsb-830-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three good reasons",
+   "about": "Three lines with green marks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       270,
+       960
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "People are hurt or trapped",
+        "t": "@c1>But there are three good reasons to move something. One:-0.06",
+        "ok": "@c1>But there are three good reasons to move something. One:+0.44"
+       },
+       {
+        "k": "2",
+        "name": "More damage is coming",
+        "t": "@c1>But there are three good reasons to move something. One: to get people out who are hurt, or trapped. Two:-0.06",
+        "ok": "@c1>But there are three good reasons to move something. One: to get people out who are hurt, or trapped. Two:+0.44"
+       },
+       {
+        "k": "3",
+        "name": "It is a danger for others",
+        "t": "@c1>But there are three good reasons to move something. One: to get people out who are hurt, or trapped. Two: to save the wreck from more damage. Three:-0.06",
+        "ok": "@c1>But there are three good reasons to move something. One: to get people out who are hurt, or trapped. Two: to save the wreck from more damage. Three:+0.44"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But there are three good reasons to move something. One: to get people out who are hurt, or trapped. Two: to save the wreck from more damage. Three: to protect others. For example, when it lies on a road. In all other cases: hands off.",
+     "cite": [
+      "ntsb-830-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Photos first",
+   "about": "Maya takes a photo with the phone",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       -3.4,
+       -3.2,
+       0
+      ],
+      "face": 200,
+      "pose": "open",
+      "mood": "firm",
+      "look": [
+       0,
+       0,
+       1
+      ],
+      "hold": {
+       "R": {
+        "kind": "phone",
+        "screen": "map"
+       }
+      }
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>And if you must move it, then first-0.06",
+       "@d1>And if you must move it, then first take photos. Draw a small map, and write down how everything was.-0.06"
+      ],
+      "text": "Photos, a map, notes",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>And if you must move it, then first take photos. Draw a small map, and write down how everything was.-0.06",
+       "@end"
+      ],
+      "text": "Keep all papers",
+      "xy": [
+       1330,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And if you must move it, then first take photos. Draw a small map, and write down how everything was. Keep all papers, too: the logbooks of the airplane, and your own. Do not throw anything away, until the NTSB says that you may.",
+     "cite": [
+      "ntsb-830-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The report",
+   "about": "Three lines: 10 days, 7 days, only when asked",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "max",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       300,
+       960
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "10",
+        "name": "Accident",
+        "t": "@e1>Last step: the written report.-0.06",
+        "q": "days"
+       },
+       {
+        "k": "7",
+        "name": "Missing airplane",
+        "t": "@e1>Last step: the written report. After an accident, you have {10|ten} days. In it, you write in your own words what you saw.-0.06",
+        "q": "days, and it is still missing"
+       },
+       {
+        "k": "?",
+        "name": "Incident",
+        "t": "@e1>Last step: the written report. After an accident, you have {10|ten} days. In it, you write in your own words what you saw. For a missing airplane, you write it when it is still missing after {7|seven} days.-0.06",
+        "q": "only when the NTSB asks",
+        "tq": "@e1>Last step: the written report. After an accident, you have {10|ten} days. In it, you write in your own words what you saw. For a missing airplane, you write it when it is still missing after {7|seven} days. And after an incident?-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "The written report",
+      "xy": [
+       1330,
+       190
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Last step: the written report. After an accident, you have {10|ten} days. In it, you write in your own words what you saw. For a missing airplane, you write it when it is still missing after {7|seven} days. And after an incident? Only when the NTSB asks you for it.",
+     "cite": [
+      "ntsb-830-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: June 3; June 11; June 30. The answer: June 11",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": 0.1,
+        "text": "June 3"
+       },
+       {
+        "t": 0.1,
+        "text": "June 11"
+       },
+       {
+        "t": 0.1,
+        "text": "June 30"
+       }
+      ],
+      "q": "Accident on June 1",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. An accident happened today, on June {1|one}. The call is done. Until which day must the written report be there?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Until June {11|eleven}. You have {10|ten} days.",
+     "cite": [
+      "ntsb-830-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Becoming a Private Pilot",
+ "enddemo": "wend",
+ "course": "becoming",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro)."
+}

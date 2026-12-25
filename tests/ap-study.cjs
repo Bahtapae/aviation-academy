@@ -91,7 +91,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       } else if (st.kind === 'radio') {
         const nd = st.need; if (!nd) continue;
         if (nd.hear && !nd.mic) await hearOn(nd.hear); if (nd.mic) await micOn(nd.mic);
-        if (nd.keys) { await micOn(nd.freq); for (let i = 0; i < nd.keys; i++) { await p.keyboard.press('k'); await sleep(40); } }
+        if (nd.keys) { await micOn(nd.freq); await p.keyboard.press('k'); await p.evaluate((n) => { for (let i = 0; i < n; i++) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', bubbles: true })); }, nd.keys); }   // in one go: on a busy computer, seven real key presses take longer than the 5 seconds
       } else if (st.kind === 'tx') {
         if (MIST) { await p.click('#acts button.primary'); mistSeen++; await p.waitForFunction(() => /\bno\b/.test((document.querySelector('#fb') || {}).className || ''), null, { timeout: 20000 }).then(() => { mistExplained++; }).catch(() => ok(false, `${tag}: a call on the wrong radio got no explanation`)); }
         await micOn(st.need.mic); await p.click('#acts button.primary');

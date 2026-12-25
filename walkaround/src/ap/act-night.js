@@ -25,9 +25,11 @@ export default {
   keep: ['<b>Blue edges: taxiway. White edges: runway.</b> If the edge lights are white and you did not expect a runway, you are on one.',
     '<b>Green row:</b> where the landing runway starts. <b>Red row:</b> where it ends.',
     '<b>Flashing yellow pairs:</b> a runway holding position.',
+    '<b>Red lights in the pavement before a runway: stop.</b> Never cross them, even with a clearance. Tell the tower. At some airports they come on by themselves when the runway is not safe.',
+    '<b>In fog, the tower may not see you.</b> While you roll, do nothing else: no checklist, no talk. And say it at once if you are not sure where you are.',
     '<b>PAPI:</b> two white and two red is on the path. More red, you are low. More white, you are high.',
     'When the tower is closed, the runway lights may be off. To switch them on, <b>press the microphone button 7 times within 5 seconds</b> on the airport’s published frequency.'],
-  src: 'AIM 2-1-4 (runway edge, threshold and end lights), 2-1-8 (pilot control of airport lighting), 2-1-9 (beacons), 2-1-10 (taxiway and runway guard lights), 2-1-2 (visual glideslope indicators), 2-1-3 (runway end identifier lights), 2-3-3 (displaced threshold); FAA AC 150/5340-30J 2.3.2 (threshold lights, red edge lights before a displaced threshold); FAA Order JO 6850.2C figure 5-2 (PAPI light combinations). The airport is fictional and the lights are illustrative.',
+  src: 'AIM 2-1-4 (runway edge, threshold and end lights), 2-1-6 (runway status lights), 4-3-19 (taxi during low visibility), 2-1-8 (pilot control of airport lighting), 2-1-9 (beacons), 2-1-10 (taxiway and runway guard lights), 2-1-2 (visual glideslope indicators), 2-1-3 (runway end identifier lights), 2-3-3 (displaced threshold); FAA AC 150/5340-30J 2.3.2 (threshold lights, red edge lights before a displaced threshold); FAA Order JO 6850.2C figure 5-2 (PAPI light combinations). The airport is fictional and the lights are illustrative.',
   parts: [
     { k: 'look', done: 'You toured the lights of the airport from the ramp to final approach.', async run(L) {
       const { c, S, dg } = L; parked(S); L.pose({ x: -195, y: 315, hdg: 90 });

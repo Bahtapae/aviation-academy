@@ -80,11 +80,20 @@ export async function createScene({ stage, lookFilter = null, makeRenderer = nul
       if (/^(SignRed|SignYellow|LegendWhite|LegendYellow)$/.test(nm)) { m.emissive = c.clone(); if (nm === 'LegendWhite') m.emissive.setRGB(1, 1, 1); m.emissiveIntensity = 0; m.userData.gk = { SignRed: 0.5, SignYellow: 0.5, LegendWhite: 1.0, LegendYellow: 0.8 }[nm]; glow.push(m); }
       // pavement: lighter, with slabs, grain and wear (land.js)
       if (nm === 'Concrete') { m.color.set('#c4c3bd').convertSRGBToLinear(); pave(m, 'concrete', id === 'KXYW' ? -60 * D2R : 0); }
-      if (nm === 'Asphalt' || nm === 'AsphaltTwy') { m.color.set(nm === 'Asphalt' ? '#4d4f52' : '#55575a').convertSRGBToLinear(); pave(m, 'asphalt'); }
+      if (nm === 'Asphalt' || nm === 'AsphaltTwy') { m.color.set(nm === 'Asphalt' ? '#6f7377' : '#7f8388'); pave(m, 'asphalt'); }   // grey, not black: set() already turns the colour into linear light
       if (/^Grass/.test(nm) && /^Ground/.test(o.name)) grass = c.clone();
       o.material = m; o.layers.set(0);
     });
     const grp = new THREE.Group(); grp.add(ap); void grass;
+    // the models have a number only at one end of each runway (36, 9 and 15): paint the ones at the other ends
+    for (const [text, x, y, hdg, wide = 15] of { KXYZ: [['18', 0, 1262, 180], ['27', 386, 1000, 270]], KXYW: [['33', 252.1, -436.7, 330, 12]] }[id] || []) {
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 320; const g = cv.getContext('2d');
+      g.fillStyle = '#e4e1d8'; g.font = '700 330px "Liberation Sans Narrow", "Arial Narrow", Archivo, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      const w = g.measureText(text).width; g.translate(128, 292); g.scale(Math.min(1, 230 / w), 1.12); g.fillText(text, 0, 0);
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, 18.3).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: tx, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+      m.position.copy(B(x, y, 0.05)); m.rotation.y = -hdg * D2R; m.renderOrder = 2; grp.add(m);
+    }
     // the land (land.js): a flat disc under the airport and the country out to the horizon, which replace the model's
     // own square of grass and its ring of hills
     ap.traverse((o) => { if (/^(Ground|Hills)/.test(o.name)) o.visible = false; });

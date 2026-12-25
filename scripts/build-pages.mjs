@@ -103,8 +103,8 @@ const F = 'https://www.faa.gov/', DOCS = [
   ['Aeronautical Information Manual', 'AIM', `${F}air_traffic/publications/atpubs/aim_html/`, 'Airports, radio, airspace, procedures.', 'Sections 3, 4 and 7 to 11'],
   ['Pilot/Controller Glossary', 'P/CG', `${F}air_traffic/publications/atpubs/pcg_html/`, 'What the words on the radio mean.', 'Sections 7 to 10'],
   ['Air Traffic Control', 'FAA Order JO 7110.65', `${F}air_traffic/publications/atpubs/atc_html/`, 'What controllers say, and how.', 'Sections 7 and 8'],
-  ['Federal Aviation Regulations', '14 CFR parts 1, 61, 71, 73 and 91', 'https://www.ecfr.gov/current/title-14', 'The rules.', 'Sections 1, 2 and 4 to 11'],
-  ['Notification and reporting of aircraft accidents', '49 CFR part 830', 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-VIII/part-830', 'When to report an accident or incident.', 'Section 10'],
+  ['Federal Aviation Regulations', '14 CFR parts 1, 21, 39, 43, 47, 61, 67, 68, 71, 73 and 91', 'https://www.ecfr.gov/current/title-14', 'The rules for the pilot, the airplane and the airspace.', 'Sections 1, 2 and 4 to 11'],
+  ['Notification and reporting of aircraft accidents', '49 CFR part 830', 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-VIII/part-830', 'When to report an accident or incident.', 'Sections 1 and 10'],
   ['Aeronautical Chart Users’ Guide', 'FAA', `${F}air_traffic/flight_info/aeronav/digital_products/aero_guide/`, 'What every symbol on a chart means.', 'Sections 7 to 9 and 11'],
   ['Airman Knowledge Testing Supplement', 'FAA-CT-8080-2H', `${F}sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf`, 'The figures a student gets in the real test.', 'Sections 9 and 11'],
   ['Sample questions, Private Pilot Airplane', 'FAA, 8/10/2021', `${F}sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf`, 'The FAA publishes samples, without answers. It does not publish its real test questions.', 'Sections 6, 8, 9 and 10'],
@@ -112,6 +112,7 @@ const F = 'https://www.faa.gov/', DOCS = [
   ['Instrument Flying Handbook', 'FAA-H-8083-15B', `${F}sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf`, 'How VOR and GPS work.', 'Section 9'],
   ['Non-Towered Airport Flight Operations', 'AC 90-66C', `${F}documentLibrary/media/Advisory_Circular/AC_90-66C.pdf`, 'Traffic patterns and calls where there is no tower.', 'Section 7'],
   ['Pilot’s Guide to a Preflight Briefing', 'AC 91-92', `${F}documentLibrary/media/Advisory_Circular/AC_91-92.pdf`, 'How to brief yourself before a flight.', 'Section 10'],
+  ['Use of Electronic Flight Bags', 'AC 91-78A', `${F}documentLibrary/media/Advisory_Circular/AC_91-78A.pdf`, 'When a tablet may take the place of paper charts.', 'Section 10'],
 ];
 make('sources/', { title: `Sources | ${NAME}`, desc: 'The FAA documents and the airplane handbook behind every section of the course, with links.', pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text"',
   main: `<article class="page text-page src-page">
@@ -137,7 +138,7 @@ make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', a
 </article>` });
 
 // ---------- site map ----------
-const APPS = ['walkaround/', 'test-yourself/', 'becoming/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'cockpit/', 'planning/'];
+const APPS = ['walkaround/', 'test-yourself/', 'becoming/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'emergencies/', 'cockpit/', 'planning/'];
 const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), 'how-it-works/', 'sources/', ...APPS];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${SECTIONS.length} sections, ${total} videos`);

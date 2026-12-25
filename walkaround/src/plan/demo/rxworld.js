@@ -40,12 +40,6 @@ export async function makeWorld(cfg, root) {
   // asphalt a little lighter than in the lesson, so a runway seen from far above is grey and not black
   A.grp.traverse((o) => { if (o.isMesh && o.material && /^Asphalt/.test(o.material.name || '')) o.material.color.set(o.material.name === 'Asphalt' ? '#7d8186' : '#8d9196'); });
 
-  // the airport model has the numbers 36 and 9 painted, but not the ones at the other two ends: paint them
-  if (A.id === 'KXYZ') for (const [text, x, y, turn] of [['18', 0, 1262, Math.PI], ['27', 386, 1000, Math.PI / 2]]) {
-    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 320; const g = cv.getContext('2d'); g.fillStyle = '#e4e1d8'; g.font = '700 330px "Liberation Sans Narrow", "Arial Narrow", Archivo, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const w = g.measureText(text).width; g.translate(128, 292); g.scale(Math.min(1, 230 / w), 1.12); g.fillText(text, 0, 0);
-    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(15, 18.3), new THREE.MeshLambertMaterial({ map: tx, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.geometry.rotateX(-Math.PI / 2); m.position.copy(B(x, y, .05)); m.rotation.y = turn; m.renderOrder = 2; A.grp.add(m);
-  }
-
   // ---- the airplanes: their own scene, with the same light
   const fs = new THREE.Scene(), fsun = sun.clone(), fhemi = hemi.clone(); fsun.layers.enableAll(); fhemi.layers.enableAll(); fs.add(fsun, fsun.target, fhemi); fs.environment = sc.environment;
   // what can stand in front of an airplane: buildings, the tower, signs and trees (shape only, no colour)

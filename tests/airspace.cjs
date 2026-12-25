@@ -200,7 +200,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/#test' });
     await ready(p); await settled(p);
     const N = await p.evaluate(() => __as.test.state().total);
-    ok(N === 30 && await p.evaluate(() => __as.content.PARTS.length === 5 && [1, 2, 3, 4, 5].every((n) => __as.content.BANK.some((q) => q.part === n))), `exactly 30 questions (${N}), 5 Study parts, every part tested`);
+    ok(N === 30 && await p.evaluate(() => __as.content.PARTS.length === 6 && [1, 2, 3, 4, 5].every((n) => __as.content.BANK.some((q) => q.part === n))), `exactly 30 questions (${N}), 6 Study parts, parts 1 to 5 tested`);
     ok(await p.evaluate(() => /Check yourself/.test(document.querySelector('#panel h2').textContent) && !!document.querySelector('#panel [data-act="start"]')), `Test start screen (${N} questions)`);
     await p.click('#panel [data-act="start"]'); await settled(p);
     let t = await tst(p);

@@ -8,7 +8,7 @@
 const { open, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 const res = []; const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); console.log((c ? 'ok   ' : 'FAIL ') + m); };
-const SHOTS = !!process.env.SHOTS, MIST = !!process.env.MISTAKES;
+const SLOW = +(process.env.SLOW || 1), SHOTS = !!process.env.SHOTS, MIST = !!process.env.MISTAKES;
 
 (async () => {
   const { p, b, errs } = await open({ w: 1440, h: 900, url: 'airports/#preview' }).then(async (o) => o);
@@ -17,7 +17,7 @@ const SHOTS = !!process.env.SHOTS, MIST = !!process.env.MISTAKES;
   await p.reload();
   await p.waitForFunction(() => window.__ap && __ap.S, null, { timeout: 300000 });
   const title = () => p.locator('#task h2').textContent();
-  const waitTitle = async (re, t = 240000) => { await p.waitForFunction((s) => new RegExp(s).test((document.querySelector('#task h2') || {}).textContent || ''), re.source, { timeout: t, polling: 100 }); };
+  const waitTitle = async (re, t = 240000) => { await p.waitForFunction((s) => new RegExp(s).test((document.querySelector('#task h2') || {}).textContent || ''), re.source, { timeout: t * SLOW, polling: 100 }); };
   const piece = (id) => p.click(`#task [data-pc="${id}"]`);
   const tx = () => p.click('#ptt');
   const setSby = async (com, f) => { await p.click('#tabs [data-tab=radio]'); await p.fill(`[data-com=${com}] .sby`, f); await p.press(`[data-com=${com}] .sby`, 'Enter'); await p.$eval(`[data-com=${com}] .sby`, (e) => e.dispatchEvent(new Event('change', { bubbles: true }))); };

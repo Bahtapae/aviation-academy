@@ -33,5 +33,5 @@ function form(c, body) {
 }
 
 export const FPCARDS = { photo, form };
-export const FPCSS = `.wc-photo{padding:0;border:6px solid #fff;border-radius:20px;box-shadow:0 14px 30px rgba(20,40,60,.22);background:#fff;overflow:hidden}
+export const FPCSS = `.wc-photo.bare{background:#CFE6F5}.wc-photo{padding:0;border:6px solid #fff;border-radius:20px;box-shadow:0 14px 30px rgba(20,40,60,.22);background:#fff;overflow:hidden}
 .fpf{display:grid;gap:12px}.fr{display:grid;gap:12px}.fc{border:3px solid #C3CDD4;border-radius:10px;padding:.32em .5em .3em;min-height:2.35em}.fc i{display:block;font:650 .52em/1.2 Archivo;color:#56616A;margin-bottom:.22em}.fc i b{display:inline-block;background:#14181B;color:#fff;border-radius:6px;padding:.05em .4em;margin-right:.45em}.fc span{font:800 1em/1.1 "IBM Plex Mono",monospace;color:#14181B;white-space:nowrap}`;

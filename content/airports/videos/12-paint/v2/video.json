@@ -1,0 +1,799 @@
+{
+ "id": "ap-12-v2",
+ "module": 12,
+ "n": 2,
+ "type": "How it works",
+ "title": "The big numbers",
+ "music": 4,
+ "poster": 12,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A giant number",
+   "about": "3D: on the approach to a runway with the number 36",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      -26,
+      7
+     ],
+     "t": [
+      0,
+      60,
+      -8
+     ],
+     "hfov": 52
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -395
+       ],
+       "up": 36.69,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -25
+       ],
+       "up": 17.29,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@a1>At the beginning of the runway, there is a giant number. Here: ~{36|thirty-six}. No, this airport does not have {36|thirty-six} runways.-0.06",
+       "@end"
+      ],
+      "text": "The number is a direction",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "At the beginning of the runway, there is a giant number. Here: ~{36|thirty-six}. No, this airport does not have {36|thirty-six} runways. The number is a direction. It says where your nose points when you land here.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Degrees without the last zero",
+   "about": "3D from above: a compass on the runway; the direction 360 becomes 36, the direction 090 becomes 9",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      74,
+      190
+     ],
+     "t": [
+      0,
+      76,
+      0
+     ],
+     "hfov": 50
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}.-0.06",
+      "t1": "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}.-0.01",
+      "p": [
+       -385,
+       998,
+       190
+      ],
+      "t": [
+       -385,
+       1000,
+       0
+      ],
+      "lin": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>How does it work? Hold-0.06",
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}.+0.04"
+      ],
+      "svg": "<g transform=\"translate(960 560) rotate(0)\"><circle r=\"330\" fill=\"#fff\" fill-opacity=\".82\" stroke=\"#14181B\" stroke-width=\"8\"/><line x1=\"0\" y1=\"-324\" x2=\"0\" y2=\"-290\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"56\" y1=\"-319\" x2=\"53\" y2=\"-301\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"111\" y1=\"-304\" x2=\"105\" y2=\"-288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"162\" y1=\"-281\" x2=\"145\" y2=\"-251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"208\" y1=\"-248\" x2=\"197\" y2=\"-234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"248\" y1=\"-208\" x2=\"234\" y2=\"-197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"281\" y1=\"-162\" x2=\"251\" y2=\"-145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"304\" y1=\"-111\" x2=\"288\" y2=\"-105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"319\" y1=\"-56\" x2=\"301\" y2=\"-53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"324\" y1=\"-0\" x2=\"290\" y2=\"-0\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"319\" y1=\"56\" x2=\"301\" y2=\"53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"304\" y1=\"111\" x2=\"288\" y2=\"105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"281\" y1=\"162\" x2=\"251\" y2=\"145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"248\" y1=\"208\" x2=\"234\" y2=\"197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"208\" y1=\"248\" x2=\"197\" y2=\"234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"162\" y1=\"281\" x2=\"145\" y2=\"251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"111\" y1=\"304\" x2=\"105\" y2=\"288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"56\" y1=\"319\" x2=\"53\" y2=\"301\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"0\" y1=\"324\" x2=\"0\" y2=\"290\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-56\" y1=\"319\" x2=\"-53\" y2=\"301\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-111\" y1=\"304\" x2=\"-105\" y2=\"288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-162\" y1=\"281\" x2=\"-145\" y2=\"251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-208\" y1=\"248\" x2=\"-197\" y2=\"234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-248\" y1=\"208\" x2=\"-234\" y2=\"197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-281\" y1=\"162\" x2=\"-251\" y2=\"145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-304\" y1=\"111\" x2=\"-288\" y2=\"105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-319\" y1=\"56\" x2=\"-301\" y2=\"53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-324\" y1=\"0\" x2=\"-290\" y2=\"0\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-319\" y1=\"-56\" x2=\"-301\" y2=\"-53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-304\" y1=\"-111\" x2=\"-288\" y2=\"-105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-281\" y1=\"-162\" x2=\"-251\" y2=\"-145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-248\" y1=\"-208\" x2=\"-234\" y2=\"-197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-208\" y1=\"-248\" x2=\"-197\" y2=\"-234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-162\" y1=\"-281\" x2=\"-145\" y2=\"-251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-111\" y1=\"-304\" x2=\"-105\" y2=\"-288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-56\" y1=\"-319\" x2=\"-53\" y2=\"-301\" stroke=\"#14181B\" stroke-width=\"3\"/><text x=\"0\" y=\"-222\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#E04A0C\">360</text><text x=\"242\" y=\"20\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#14181B\">90</text><text x=\"0\" y=\"262\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#14181B\">180</text><text x=\"-242\" y=\"20\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#14181B\">270</text><path d=\"M-0.0 110.0L0.0 -129.7\" stroke=\"#fff\" stroke-width=\"36\" /><path d=\"M0.0 -190.0L46.7 -114.6L-46.7 -114.6Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M-0.0 110.0L0.0 -129.7\" stroke=\"#FF5E1A\" stroke-width=\"26\" /></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}.-0.01",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 560) rotate(0)\"><circle r=\"330\" fill=\"#fff\" fill-opacity=\".82\" stroke=\"#14181B\" stroke-width=\"8\"/><line x1=\"0\" y1=\"-324\" x2=\"0\" y2=\"-290\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"56\" y1=\"-319\" x2=\"53\" y2=\"-301\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"111\" y1=\"-304\" x2=\"105\" y2=\"-288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"162\" y1=\"-281\" x2=\"145\" y2=\"-251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"208\" y1=\"-248\" x2=\"197\" y2=\"-234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"248\" y1=\"-208\" x2=\"234\" y2=\"-197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"281\" y1=\"-162\" x2=\"251\" y2=\"-145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"304\" y1=\"-111\" x2=\"288\" y2=\"-105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"319\" y1=\"-56\" x2=\"301\" y2=\"-53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"324\" y1=\"-0\" x2=\"290\" y2=\"-0\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"319\" y1=\"56\" x2=\"301\" y2=\"53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"304\" y1=\"111\" x2=\"288\" y2=\"105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"281\" y1=\"162\" x2=\"251\" y2=\"145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"248\" y1=\"208\" x2=\"234\" y2=\"197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"208\" y1=\"248\" x2=\"197\" y2=\"234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"162\" y1=\"281\" x2=\"145\" y2=\"251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"111\" y1=\"304\" x2=\"105\" y2=\"288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"56\" y1=\"319\" x2=\"53\" y2=\"301\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"0\" y1=\"324\" x2=\"0\" y2=\"290\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-56\" y1=\"319\" x2=\"-53\" y2=\"301\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-111\" y1=\"304\" x2=\"-105\" y2=\"288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-162\" y1=\"281\" x2=\"-145\" y2=\"251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-208\" y1=\"248\" x2=\"-197\" y2=\"234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-248\" y1=\"208\" x2=\"-234\" y2=\"197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-281\" y1=\"162\" x2=\"-251\" y2=\"145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-304\" y1=\"111\" x2=\"-288\" y2=\"105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-319\" y1=\"56\" x2=\"-301\" y2=\"53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-324\" y1=\"0\" x2=\"-290\" y2=\"0\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-319\" y1=\"-56\" x2=\"-301\" y2=\"-53\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-304\" y1=\"-111\" x2=\"-288\" y2=\"-105\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-281\" y1=\"-162\" x2=\"-251\" y2=\"-145\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-248\" y1=\"-208\" x2=\"-234\" y2=\"-197\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-208\" y1=\"-248\" x2=\"-197\" y2=\"-234\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-162\" y1=\"-281\" x2=\"-145\" y2=\"-251\" stroke=\"#14181B\" stroke-width=\"6\"/><line x1=\"-111\" y1=\"-304\" x2=\"-105\" y2=\"-288\" stroke=\"#14181B\" stroke-width=\"3\"/><line x1=\"-56\" y1=\"-319\" x2=\"-53\" y2=\"-301\" stroke=\"#14181B\" stroke-width=\"3\"/><text x=\"0\" y=\"-222\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#14181B\">360</text><text x=\"242\" y=\"20\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#E04A0C\">90</text><text x=\"0\" y=\"262\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#14181B\">180</text><text x=\"-242\" y=\"20\" text-anchor=\"middle\" style=\"font:800 60px Archivo;fill:#14181B\">270</text><path d=\"M-110.0 0.0L129.7 -0.0\" stroke=\"#fff\" stroke-width=\"36\" /><path d=\"M190.0 -0.0L114.6 46.7L114.6 -46.7Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M-110.0 0.0L129.7 -0.0\" stroke=\"#FF5E1A\" stroke-width=\"26\" /></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>How does it work? Hold a compass along the runway. It shows-0.06",
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north.+0.04"
+      ],
+      "text": "360 degrees",
+      "xy": [
+       1530,
+       420
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and+0.24",
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}.+0.04"
+      ],
+      "text": "Runway 36",
+      "xy": [
+       1530,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}. And if a runway points to the east,-0.06",
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}. And if a runway points to the east, to {90|ninety} degrees? Then-0.06"
+      ],
+      "text": "90 degrees",
+      "xy": [
+       1530,
+       420
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}. And if a runway points to the east, to {90|ninety} degrees? Then-0.06",
+       "@end"
+      ],
+      "text": "Runway 9",
+      "xy": [
+       1530,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "How does it work? Hold a compass along the runway. It shows {360|three hundred sixty} degrees. That is north. Take away the last zero, and you have it: ~{36|thirty-six}. And if a runway points to the east, to {90|ninety} degrees? Then its number is {9|nine}.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The nearest ten",
+   "about": "Numbers: 273 becomes 270, and 270 becomes runway 27",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "words": [
+     {
+      "t": [
+       "@c1>Most runways do not point exactly to a ten. Then the nearest ten counts. Example:-0.06",
+       "@end"
+      ],
+      "text": "273",
+      "xy": [
+       430,
+       520
+      ],
+      "kind": "big",
+      "fs": 130
+     },
+     {
+      "t": [
+       "@c1>Most runways do not point exactly to a ten. Then the nearest ten counts. Example: {273|two hundred seventy-three} degrees. The nearest ten-0.06",
+       "@end"
+      ],
+      "text": "270",
+      "xy": [
+       930,
+       520
+      ],
+      "kind": "big",
+      "fs": 130
+     },
+     {
+      "t": [
+       "@c1>Most runways do not point exactly to a ten. Then the nearest ten counts. Example: {273|two hundred seventy-three} degrees. The nearest ten is {270|two hundred seventy}. So-0.06",
+       "@end"
+      ],
+      "text": "Runway 27",
+      "xy": [
+       1490,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 104
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"190\" y=\"370\" width=\"1560\" height=\"300\" rx=\"28\" fill=\"#fff\" fill-opacity=\".75\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Most runways do not point exactly to a ten. Then the nearest ten counts. Example: {273|two hundred seventy-three} degrees. The nearest ten-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M575.0 520.0L742.9 520.0\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M780.0 520.0L733.6 548.8L733.6 491.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M575.0 520.0L742.9 520.0\" stroke=\"#FF5E1A\" stroke-width=\"16\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Most runways do not point exactly to a ten. Then the nearest ten counts. Example: {273|two hundred seventy-three} degrees. The nearest ten is {270|two hundred seventy}. So-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M1075.0 520.0L1162.9 520.0\" stroke=\"#fff\" stroke-width=\"26\" /><path d=\"M1200.0 520.0L1153.6 548.8L1153.6 491.2Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1075.0 520.0L1162.9 520.0\" stroke=\"#FF5E1A\" stroke-width=\"16\" />"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Most runways do not point exactly to a ten. Then the nearest ten counts. Example: {273|two hundred seventy-three} degrees. The nearest ten is {270|two hundred seventy}. So this is runway ~{27|twenty-seven}.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two ends, two names",
+   "about": "3D: the runway from the south with 36, then from the north with 18",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      -90,
+      52
+     ],
+     "t": [
+      0,
+      120,
+      0
+     ],
+     "hfov": 52
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": "@d1>Every runway has {2|two} ends, so it has {2|two} names. From the south, this is runway ~{36|thirty-six}.-0.36",
+      "t1": "@d1>Every runway has {2|two} ends, so it has {2|two} names. From the south, this is runway ~{36|thirty-six}.-0.31",
+      "p": [
+       0,
+       1590,
+       52
+      ],
+      "t": [
+       0,
+       1380,
+       0
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Every runway has {2|two} ends, so it has {2|two} names. From the south, this is-0.06",
+       "@d1>Every runway has {2|two} ends, so it has {2|two} names. From the south, this is runway ~{36|thirty-six}.-0.36"
+      ],
+      "text": "From the south: 36",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Every runway has {2|two} ends, so it has {2|two} names. From the south, this is runway ~{36|thirty-six}. From the north, the same runway is-0.06",
+       "@d1>Every runway has {2|two} ends, so it has {2|two} names. From the south, this is runway ~{36|thirty-six}. From the north, the same runway is called ~{18|eighteen}. You look the other way, half a circle.+0.04"
+      ],
+      "text": "From the north: 18",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Every runway has {2|two} ends, so it has {2|two} names. From the south, this is runway ~{36|thirty-six}. From the north, the same runway is called ~{18|eighteen}. You look the other way, half a circle. So the {2|two} numbers are-0.06",
+       "@end"
+      ],
+      "text": "Always 18 apart",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Every runway has {2|two} ends, so it has {2|two} names. From the south, this is runway ~{36|thirty-six}. From the north, the same runway is called ~{18|eighteen}. You look the other way, half a circle. So the {2|two} numbers are always {18|eighteen} apart.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Left, center, right",
+   "about": "Drawing from above: three parallel runways 36L, 36C and 36R",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A9C27C\"/><rect x=\"370\" y=\"210\" width=\"260\" height=\"900\" fill=\"#666C70\"/><rect x=\"378\" y=\"210\" width=\"7\" height=\"900\" fill=\"#fff\"/><rect x=\"615\" y=\"210\" width=\"7\" height=\"900\" fill=\"#fff\"/><rect x=\"395\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"421\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"447\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"473\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"513\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"539\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"565\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"591\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><text x=\"500\" y=\"700\" text-anchor=\"middle\" style=\"font:800 150px Archivo;fill:#fff\">36</text><text x=\"500\" y=\"835\" text-anchor=\"middle\" style=\"font:800 120px Archivo;fill:#fff\">L</text><rect x=\"495\" y=\"230\" width=\"10\" height=\"90\" fill=\"#fff\"/><rect x=\"495\" y=\"390\" width=\"10\" height=\"90\" fill=\"#fff\"/><rect x=\"1290\" y=\"210\" width=\"260\" height=\"900\" fill=\"#666C70\"/><rect x=\"1298\" y=\"210\" width=\"7\" height=\"900\" fill=\"#fff\"/><rect x=\"1535\" y=\"210\" width=\"7\" height=\"900\" fill=\"#fff\"/><rect x=\"1315\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1341\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1367\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1393\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1433\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1459\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1485\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1511\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><text x=\"1420\" y=\"700\" text-anchor=\"middle\" style=\"font:800 150px Archivo;fill:#fff\">36</text><text x=\"1420\" y=\"835\" text-anchor=\"middle\" style=\"font:800 120px Archivo;fill:#fff\">R</text><rect x=\"1415\" y=\"230\" width=\"10\" height=\"90\" fill=\"#fff\"/><rect x=\"1415\" y=\"390\" width=\"10\" height=\"90\" fill=\"#fff\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>Some airports have {2|two} runways side by side, with the same number. Then they get a letter. L is the left one, R is the right one.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"830\" y=\"210\" width=\"260\" height=\"900\" fill=\"#666C70\"/><rect x=\"838\" y=\"210\" width=\"7\" height=\"900\" fill=\"#fff\"/><rect x=\"1075\" y=\"210\" width=\"7\" height=\"900\" fill=\"#fff\"/><rect x=\"855\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"881\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"907\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"933\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"973\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"999\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1025\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><rect x=\"1051\" y=\"880\" width=\"15\" height=\"180\" fill=\"#fff\"/><text x=\"960\" y=\"700\" text-anchor=\"middle\" style=\"font:800 150px Archivo;fill:#fff\">36</text><text x=\"960\" y=\"835\" text-anchor=\"middle\" style=\"font:800 120px Archivo;fill:#fff\">C</text><rect x=\"955\" y=\"230\" width=\"10\" height=\"90\" fill=\"#fff\"/><rect x=\"955\" y=\"390\" width=\"10\" height=\"90\" fill=\"#fff\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Some airports have {2|two} runways side by side, with the same number. Then they get a letter.-0.06",
+       "@e1>Some airports have {2|two} runways side by side, with the same number. Then they get a letter. L is the left one,+0.04"
+      ],
+      "text": "L: left",
+      "xy": [
+       500,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Some airports have {2|two} runways side by side, with the same number. Then they get a letter. L is the left one,-0.06",
+       "@e1>Some airports have {2|two} runways side by side, with the same number. Then they get a letter. L is the left one, R is the right one.+0.04"
+      ],
+      "text": "R: right",
+      "xy": [
+       1420,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Some airports have {2|two} runways side by side, with the same number. Then they get a letter. L is the left one, R is the right one. If there are {3|three}, the one-0.06",
+       "@end"
+      ],
+      "text": "C: center",
+      "xy": [
+       960,
+       120
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Some airports have {2|two} runways side by side, with the same number. Then they get a letter. L is the left one, R is the right one. If there are {3|three}, the one in the middle is C, for center.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The check before takeoff",
+   "about": "3D: the Cessna stands on the runway at the number 36",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -15,
+      26,
+      9
+     ],
+     "t": [
+      8,
+      92,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        50
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        50.5
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1080,
+       150,
+       780
+      ],
+      "t": 0.2,
+      "fs": 54,
+      "items": [
+       {
+        "t": "@f1>Why do you need this? Before every takeoff, you compare:-0.06",
+        "name": "On the ground: 36",
+        "ok": true,
+        "vt": "@f1>Why do you need this? Before every takeoff, you compare:-0.06"
+       },
+       {
+        "t": "@f1>Why do you need this? Before every takeoff, you compare: the number on the ground, and your compass. Runway ~{36|thirty-six},-0.06",
+        "name": "Compass: 360",
+        "ok": true,
+        "vt": "@f1>Why do you need this? Before every takeoff, you compare: the number on the ground, and your compass. Runway ~{36|thirty-six},-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>Why do you need this? Before every takeoff, you compare: the number on the ground, and your compass. Runway ~{36|thirty-six}, and the compass shows about {360|three hundred sixty}? Then it is-0.06",
+       "@end"
+      ],
+      "text": "The correct runway",
+      "xy": [
+       1440,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Why do you need this? Before every takeoff, you compare: the number on the ground, and your compass. Runway ~{36|thirty-six}, and the compass shows about {360|three hundred sixty}? Then it is the correct runway. Only now, power.",
+     "cite": [
+      "aim-2-3-3",
+      "acs-takeoff"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: 40; 4; 22. The answer: 4",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You land, and your compass shows {40|forty} degrees.-0.06",
+        "text": "40"
+       },
+       {
+        "t": "@g1>Your turn. You land, and your compass shows {40|forty} degrees. Which-0.06",
+        "text": "4"
+       },
+       {
+        "t": "@g1>Your turn. You land, and your compass shows {40|forty} degrees. Which number is-0.06",
+        "text": "22"
+       }
+      ],
+      "q": "The compass shows 40 degrees",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You land, and your compass shows {40|forty} degrees. Which number is on the ground?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{4|four}. And at the other end of this runway: ~{22|twenty-two}.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

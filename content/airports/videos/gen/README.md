@@ -1,6 +1,8 @@
 # Section 7 (Airports and Radio Communication) videos
 
-Radio communication from zero, 11 parts of 5 videos, each 1:55 to 2:05.
+The airport first (parts 12 to 14: paint, signs, lights, 12 videos), then radio communication from zero (parts 1 to 11, 55 videos), each 1:55 to 2:05.
+
+- Parts 12 to 14 (December 25, 2026): `pf.py` helpers, `ap12.py` .. `ap14.py` scripts, `mkrefs_pf.py` their sources. The airport is `walkaround/src/plan/demo/jdfield.js`: every line, sign and light can be switched on and off. They stand first in `../index.py`, because the radio calls name these lines and signs.
 
 - `rx.py` helpers, `rx1.py` .. `rx11.py` the scripts of each part. `python3 rx3.py v2` writes `03-call/v2/video.json`.
 - Pictures: the demo `rxf` in `walkaround/src/plan/demo/` (`rxf.js` shot player, `rxworld.js` the airports and airplanes, `rxcards.js` cards, `rxenv.js` sky and land, `rxart.js` small art). After a change: `cd walkaround && node build-plan-demo.mjs`.

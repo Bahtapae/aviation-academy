@@ -1,0 +1,769 @@
+{
+ "id": "fp-10-v5",
+ "module": 10,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "File and fly: five mistakes, and the whole plan",
+ "music": 0,
+ "poster": 60,
+ "verify": [
+  "The practice flight, its weather, NOTAMs, TFR, times and people are made up for training. The airplane of the performance numbers is the sample airplane of the FAA testing supplement, not the Cessna in the pictures.",
+  "Written from FAA texts read in December 2026 (see the sources of each line). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "Mistake 1: filed, not opened",
+   "about": "Jordan in front of a card: filed yes, opened no",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#b4e2cd",
+     "#eefaf4",
+     "#d6eee2"
+    ],
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "phone",
+      "mood": "smile",
+      "keys": [
+       {
+        "t": "@a1>{5|five} mistakes on the last step. Mistake {1|one}: you file the plan,+0.04",
+        "pose": "chin",
+        "mood": "think"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       300,
+       960
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Filed",
+        "t": "@a1>{5|five} mistakes on the last step. Mistake {1|one}:-0.06"
+       },
+       {
+        "k": "?",
+        "name": "Opened: never",
+        "t": "@a1>{5|five} mistakes on the last step. Mistake {1|one}: you file the plan,-0.06",
+        "q": "nobody waits for you"
+       },
+       {
+        "k": "!",
+        "name": "Open it after takeoff",
+        "t": "@a1>{5|five} mistakes on the last step. Mistake {1|one}: you file the plan, but you never open it. Then nobody waits for you, and nobody looks for you.-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "{5|five} mistakes on the last step. Mistake {1|one}: you file the plan, but you never open it. Then nobody waits for you, and nobody looks for you. So open it on the radio, right after the takeoff. Or give an assumed time: then it opens by itself.",
+     "cite": [
+      "aim-5-1-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Mistake 2: not closed",
+   "about": "Jordan and Maya sit in a lounge with mugs, happy; then Jordan is startled",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "lounge"
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -0.95,
+       0.25,
+       0
+      ],
+      "face": 165,
+      "pose": "sit+mug",
+      "mood": "happy",
+      "look": "maya",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      },
+      "keys": [
+       {
+        "t": "@b1>Mistake {2|two}: you never close it. You sit in the café with a pancake. And half an hour after your arrival time,+0.04",
+        "mood": "wow",
+        "look": "cam"
+       }
+      ]
+     },
+     {
+      "id": "maya",
+      "at": [
+       0.45,
+       0.25,
+       0
+      ],
+      "face": 195,
+      "pose": "sit+mug",
+      "mood": "smile",
+      "look": "jordan",
+      "hold": {
+       "R": {
+        "kind": "mug"
+       }
+      }
+     }
+    ],
+    "things": [
+     {
+      "kind": "armchair",
+      "at": [
+       -0.95,
+       0.3,
+       0
+      ],
+      "face": 165
+     },
+     {
+      "kind": "armchair",
+      "at": [
+       0.45,
+       0.3,
+       0
+      ],
+      "face": 195,
+      "c": "#c0703a"
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.0,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "day",
+    "words": [
+     {
+      "t": [
+       "@b1>Mistake {2|two}:-0.06",
+       "@b1>Mistake {2|two}: you never close it. You sit in the café with a pancake. And half an hour after your arrival time,+0.04"
+      ],
+      "text": "2 Not closed",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Mistake {2|two}: you never close it. You sit in the café with a pancake. And half an hour after your arrival time,-0.06",
+       "@end"
+      ],
+      "text": "They look for you!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake {2|two}: you never close it. You sit in the café with a pancake. And half an hour after your arrival time, the search begins. For you!",
+     "cite": [
+      "aim-5-1-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Mistake 3: too late",
+   "about": "3D: the Cessna flies toward a dark storm with lightning",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -1.6,
+      -2.6,
+      900
+     ],
+     "t": [
+      0.8,
+      1.4,
+      -250
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6,
+         -4,
+         5000
+        ],
+        "hdg": 280
+       },
+       {
+        "t": "@end",
+        "p": [
+         -7.6,
+         -3.7,
+         5000
+        ],
+        "hdg": 280
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "storm",
+    "wx": {
+     "cells": [
+      {
+       "p": [
+        -29,
+        1,
+        3300
+       ],
+       "w": 17,
+       "u": [
+        [
+         0,
+         2.0
+        ]
+       ]
+      }
+     ],
+     "rain": [
+      {
+       "p": [
+        -28.5,
+        1,
+        5200
+       ],
+       "w": 8,
+       "o": 0.8
+      }
+     ],
+     "bolts": [
+      {
+       "t": "@c1>Mistake {3|three}: you turn too late. Maybe it is not so bad.+0.14",
+       "p": [
+        -28,
+        1
+       ]
+      },
+      {
+       "t": "@c1>Mistake {3|three}: you turn too late. Maybe it is not so bad. Just {5|five} more miles.+0.24",
+       "p": [
+        -28.4,
+        2
+       ]
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Mistake {3|three}:-0.06",
+       "@c1>Mistake {3|three}: you turn too late. Maybe it is not so bad. Just {5|five} more miles.+0.04"
+      ],
+      "text": "3 “Just 5 more miles”",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: you turn too late. Maybe it is not so bad. Just {5|five} more miles. No!-0.06",
+       "@end"
+      ],
+      "text": "Turn at the first dark cloud",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake {3|three}: you turn too late. Maybe it is not so bad. Just {5|five} more miles. No! The best moment is the first dark cloud, when all ways are still open.",
+     "cite": [
+      "aim-7-1-27",
+      "phak-16-34"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Mistakes 4 and 5",
+   "about": "Two cards",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       260,
+       250,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 68,
+      "rows": [
+       {
+        "k": "4",
+        "name": "Calculate first",
+        "t": "@d1>Mistake {4|four}:-0.06",
+        "q": "no: turn first"
+       },
+       {
+        "k": "5",
+        "name": "No time on the paper",
+        "t": "@d1>Mistake {4|four}: first you calculate, with the nose on the storm. Turn first. Mistake {5|five}:-0.06",
+        "q": "no speed, no fuel plan"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Mistake {4|four}: first you calculate, with the nose on the storm. Turn first. Mistake {5|five}: no time on the paper. Without a time, you have no speed, and no fuel plan. So a pencil belongs in every cockpit.",
+     "cite": [
+      "phak-16-35",
+      "phak-16-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The ten steps",
+   "about": "Ten steps in two columns appear one after the other",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       180,
+       130,
+       760
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "The mission",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "You, the pilot",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Weather",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Route",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather.-0.06"
+       },
+       {
+        "k": "5",
+        "name": "Navigation log",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route.-0.06"
+       }
+      ]
+     },
+     {
+      "type": "letters",
+      "box": [
+       980,
+       130,
+       760
+      ],
+      "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route. The log.-0.16",
+      "fs": 52,
+      "rows": [
+       {
+        "k": "6",
+        "name": "Performance",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route. The log.-0.06"
+       },
+       {
+        "k": "7",
+        "name": "Weight and balance",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route. The log. The performance.-0.06"
+       },
+       {
+        "k": "8",
+        "name": "Fuel",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route. The log. The performance. The weight.-0.06"
+       },
+       {
+        "k": "9",
+        "name": "Airports, NOTAMs",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route. The log. The performance. The weight. The fuel.-0.06"
+       },
+       {
+        "k": "10",
+        "name": "File and fly",
+        "t": "@e1>And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route. The log. The performance. The weight. The fuel. The airports. And:-0.06"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And now you have the whole plan. {10|ten} steps: the mission. You, the pilot. The weather. The route. The log. The performance. The weight. The fuel. The airports. And: file, and fly.",
+     "cite": [
+      "cfr-91-103",
+      "acs-plan"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Your turn",
+   "about": "3D: the Cessna flies away over the fields",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -1.6,
+      -2.6,
+      900
+     ],
+     "t": [
+      0.8,
+      1.4,
+      -250
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3,
+         -9,
+         4500
+        ],
+        "hdg": 290
+       },
+       {
+        "t": "@end",
+        "p": [
+         -4.4,
+         -8.5,
+         4500
+        ],
+        "hdg": 290
+       }
+      ],
+      "drop": false
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>Every flight that you plan goes this way, for the rest of your life.-0.06",
+       "@end"
+      ],
+      "text": "Study, step 10",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Every flight that you plan goes this way, for the rest of your life. Now click Study, step {10|ten}. The storm is waiting. And after that, there are {4|four} flights that you plan alone.",
+     "cite": [
+      "acs-plan"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Nothing, 20 minutes are fine; Tell Flight Service the new time. The answer: Tell Flight Service the new time",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You land {20|twenty} minutes later than planned,-0.06",
+        "text": "Nothing, 20 minutes are fine"
+       },
+       {
+        "t": "@g1>Your turn. You land {20|twenty} minutes later than planned, because of the wind. Your plan is still open.-0.06",
+        "text": "Tell Flight Service the new time"
+       }
+      ],
+      "q": "20 minutes late",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You land {20|twenty} minutes later than planned, because of the wind. Your plan is still open. What should you have done on the way?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Tell Flight Service the new time.",
+     "cite": [
+      "aim-5-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Plan a Complete Flight",
+ "enddemo": "wend",
+ "course": "planning",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D people, land, airport and Cessna (no AI footage), and from the FAA chart, graphs and form of the practice flight. The voices are computer voices (Kokoro)."
+}

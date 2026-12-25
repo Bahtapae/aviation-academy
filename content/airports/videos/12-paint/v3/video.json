@@ -1,0 +1,866 @@
+{
+ "id": "ap-12-v3",
+ "module": 12,
+ "n": 3,
+ "type": "How it works",
+ "title": "Where the runway begins",
+ "music": 0,
+ "poster": 22,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where does it begin?",
+   "about": "3D: behind the Cessna on the approach",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -9,
+      -30,
+      9
+     ],
+     "t": [
+      3,
+      40,
+      -6
+     ],
+     "hfov": 54,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -595
+       ],
+       "up": 47.17,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -215
+       ],
+       "up": 27.25,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@a1>You come down to a runway. It is long, and there is paint everywhere.-0.06",
+       "@a1>You come down to a runway. It is long, and there is paint everywhere. Where does it begin? And where do you want to touch down?+0.04"
+      ],
+      "text": "Where does it begin?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>You come down to a runway. It is long, and there is paint everywhere. Where does it begin? And where do you want to touch down?-0.06",
+       "@end"
+      ],
+      "text": "The white paint tells you",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You come down to a runway. It is long, and there is paint everywhere. Where does it begin? And where do you want to touch down? The white paint tells you, one piece after the other.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The threshold",
+   "about": "3D: the threshold stripes of the runway from close; then a drawing of three runways with 4, 8 and 12 stripes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      -46,
+      26
+     ],
+     "t": [
+      0,
+      46,
+      0
+     ],
+     "hfov": 56
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "w": 30
+      },
+      "cross": false,
+      "twy": false,
+      "ramp": false,
+      "std": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is.-0.21",
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A9C27C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is.-0.16",
+       "@end"
+      ],
+      "svg": "<rect x=\"315.0\" y=\"230\" width=\"170\" height=\"900\" fill=\"#666C70\"/><rect x=\"316\" y=\"230\" width=\"8\" height=\"900\" fill=\"#fff\"/><rect x=\"476\" y=\"230\" width=\"8\" height=\"900\" fill=\"#fff\"/><rect x=\"325.4\" y=\"660\" width=\"20.2\" height=\"330\" fill=\"#fff\"/><rect x=\"360.3\" y=\"660\" width=\"20.2\" height=\"330\" fill=\"#fff\"/><rect x=\"419.5\" y=\"660\" width=\"20.2\" height=\"330\" fill=\"#fff\"/><rect x=\"454.4\" y=\"660\" width=\"20.2\" height=\"330\" fill=\"#fff\"/><text x=\"400\" y=\"590\" text-anchor=\"middle\" style=\"font:800 105px Archivo;fill:#fff\">36</text><rect x=\"394\" y=\"250\" width=\"12\" height=\"150\" fill=\"#fff\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is. {4|four} stripes: {60|sixty} feet.-0.11",
+       "@end"
+      ],
+      "svg": "<rect x=\"818.0\" y=\"230\" width=\"284\" height=\"900\" fill=\"#666C70\"/><rect x=\"819\" y=\"230\" width=\"8\" height=\"900\" fill=\"#fff\"/><rect x=\"1093\" y=\"230\" width=\"8\" height=\"900\" fill=\"#fff\"/><rect x=\"839.5\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"868.6\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"897.7\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"926.8\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"976.3\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1005.4\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1034.5\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1063.6\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><text x=\"960\" y=\"590\" text-anchor=\"middle\" style=\"font:800 170px Archivo;fill:#fff\">36</text><rect x=\"954\" y=\"250\" width=\"12\" height=\"150\" fill=\"#fff\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is. {4|four} stripes: {60|sixty} feet. {8|eight} stripes: {100|one hundred} feet.-0.11",
+       "@end"
+      ],
+      "svg": "<rect x=\"1307.0\" y=\"230\" width=\"426\" height=\"900\" fill=\"#666C70\"/><rect x=\"1308\" y=\"230\" width=\"8\" height=\"900\" fill=\"#fff\"/><rect x=\"1724\" y=\"230\" width=\"8\" height=\"900\" fill=\"#fff\"/><rect x=\"1341.3\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1370.4\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1399.5\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1428.6\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1457.7\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1486.8\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1536.3\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1565.4\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1594.5\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1623.6\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1652.7\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><rect x=\"1681.9\" y=\"660\" width=\"16.9\" height=\"330\" fill=\"#fff\"/><text x=\"1520\" y=\"590\" text-anchor=\"middle\" style=\"font:800 170px Archivo;fill:#fff\">36</text><rect x=\"1514\" y=\"250\" width=\"12\" height=\"150\" fill=\"#fff\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is-0.06",
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins.+0.04"
+      ],
+      "text": "Threshold: here it begins",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is.-0.06",
+       "@end"
+      ],
+      "text": "4 stripes: 60 feet",
+      "xy": [
+       400,
+       130
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is. {4|four} stripes: {60|sixty} feet.-0.06",
+       "@end"
+      ],
+      "text": "8 stripes: 100 feet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@b1>First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is. {4|four} stripes: {60|sixty} feet. {8|eight} stripes: {100|one hundred} feet.-0.06",
+       "@end"
+      ],
+      "text": "12 stripes: 150 feet",
+      "xy": [
+       1520,
+       130
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "First come wide white stripes, like the keys of a piano. This is the threshold. The word means: here, the part for landing begins. Often, the number of stripes even tells you how wide the runway is. {4|four} stripes: {60|sixty} feet. {8|eight} stripes: {100|one hundred} feet. {12|twelve} stripes: {150|one hundred fifty} feet.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The aiming point",
+   "about": "3D: along the runway from the number to the two thick blocks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      20,
+      26
+     ],
+     "t": [
+      0,
+      130,
+      0
+     ],
+     "hfov": 56
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": "@c1>Then comes the number.-0.16",
+      "t1": "@c1>Then comes the number. And farther on, about {1,000|one thousand} feet from the beginning,+0.34",
+      "p": [
+       0,
+       210,
+       30
+      ],
+      "t": [
+       0,
+       330,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Then comes the number. And farther on, about-0.06",
+       "@c1>Then comes the number. And farther on, about {1,000|one thousand} feet from the beginning, you see {2|two} thick white blocks, one left, one right.+0.04"
+      ],
+      "text": "1,000 feet from the beginning",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Then comes the number. And farther on, about {1,000|one thousand} feet from the beginning, you see {2|two} thick white blocks, one left, one right. This is-0.06",
+       "@end"
+      ],
+      "text": "Aiming point: your target",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Then comes the number. And farther on, about {1,000|one thousand} feet from the beginning, you see {2|two} thick white blocks, one left, one right. This is the aiming point. On the way down, you look at it. It is your target.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The touchdown zone",
+   "about": "3D: a wide runway from above; groups of three, two and one stripes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -40,
+      40,
+      64
+     ],
+     "t": [
+      0,
+      185,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "w": 45.7,
+       "kind": "precision",
+       "len": 2400
+      },
+      "cross": false,
+      "ramp": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": "@d1>On runways for airliners, in bad weather, there are even more stripes:+0.54",
+      "t1": "@d1>On runways for airliners, in bad weather, there are even more stripes: {3|three} and {3|three}, then+0.34",
+      "p": [
+       -40,
+       330,
+       64
+      ],
+      "t": [
+       0,
+       482,
+       0
+      ]
+     },
+     {
+      "t0": "@d1>On runways for airliners, in bad weather, there are even more stripes: {3|three} and {3|three}, then+0.74",
+      "t1": "@d1>On runways for airliners, in bad weather, there are even more stripes: {3|three} and {3|three}, then {2|two} and {2|two}, then+0.54",
+      "p": [
+       -40,
+       480,
+       64
+      ],
+      "t": [
+       0,
+       635,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>On runways for airliners, in bad weather, there are even more stripes:-0.06",
+       "@end"
+      ],
+      "text": "3 and 3",
+      "p": [
+       0,
+       163,
+       0
+      ],
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>On runways for airliners, in bad weather, there are even more stripes: {3|three} and {3|three}, then-0.06",
+       "@end"
+      ],
+      "text": "2 and 2",
+      "p": [
+       0,
+       468,
+       0
+      ],
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>On runways for airliners, in bad weather, there are even more stripes: {3|three} and {3|three}, then {2|two} and {2|two}, then-0.06",
+       "@end"
+      ],
+      "text": "1 and 1",
+      "p": [
+       0,
+       621,
+       0
+      ],
+      "fs": 54
+     },
+     {
+      "t": [
+       "@d1>On runways for airliners, in bad weather, there are even more stripes: {3|three} and {3|three}, then {2|two} and {2|two}, then {1|one} and {1|one}. They count the way for you: one group every {500|five hundred} feet. The place where they are has a name:-0.06",
+       "@end"
+      ],
+      "text": "Touchdown zone",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "On runways for airliners, in bad weather, there are even more stripes: {3|three} and {3|three}, then {2|two} and {2|two}, then {1|one} and {1|one}. They count the way for you: one group every {500|five hundred} feet. The place where they are has a name: the touchdown zone.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The middle and the edges",
+   "about": "3D: the Cessna rolls along the centerline between the side lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -11,
+      470,
+      7
+     ],
+     "t": [
+      2,
+      520,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "lin": true,
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        500
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        550
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": 0,
+      "t1": "@end",
+      "p": [
+       -11,
+       520,
+       7
+      ],
+      "t": [
+       2,
+       570,
+       0
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>In the middle, there is a dashed white line,-0.06",
+       "@e1>In the middle, there is a dashed white line, the centerline. Stay on it when you roll.+0.04"
+      ],
+      "text": "Centerline: stay on it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>In the middle, there is a dashed white line, the centerline. Stay on it when you roll. And the long white lines left and right-0.06",
+       "@end"
+      ],
+      "text": "Side lines: the edges",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "In the middle, there is a dashed white line, the centerline. Stay on it when you roll. And the long white lines left and right are the edges.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A simple runway",
+   "about": "3D: a small runway with only a number and a centerline",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -12,
+      -40,
+      20
+     ],
+     "t": [
+      0,
+      60,
+      0
+     ],
+     "hfov": 54
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        60
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        120
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "rw": {
+       "w": 18.3,
+       "kind": "basic",
+       "len": 900
+      },
+      "ramp": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@e2>Some small runways have only {2|two} things:-0.06",
+       "@end"
+      ],
+      "text": "A number, a centerline",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e2",
+     "text": "Some small runways have only {2|two} things: a number, and a centerline. They are good runways, too. They are just simple.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: The taxiway; The part for landing; The parking. The answer: The part for landing",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You see-0.06",
+        "text": "The taxiway"
+       },
+       {
+        "t": "@g1>Your turn. You see wide white stripes,-0.06",
+        "text": "The part for landing"
+       },
+       {
+        "t": "@g1>Your turn. You see wide white stripes, side by side.-0.06",
+        "text": "The parking"
+       }
+      ],
+      "q": "Wide white stripes",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You see wide white stripes, side by side. What begins here?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The part of the runway for landing. These stripes are the threshold.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

@@ -12,7 +12,7 @@ Section 8: the 3D "airspace cake" and the matching sectional-style chart of one 
   and both emit `pick` with an element id.
 - `info.js`: what the card says about each kind of airspace (rules from the checked fact sheet, with FAA source links).
 - `main.js`: the page (template `walkaround/airspace.html`, built by `node build-airspace.mjs` into `airspace/index.html`): joins the chart and the 3D, the piece buttons, the 10 AM / 11 PM switch, the TFR. `window.__as` for tests (`tests/airspace.cjs`).
-- Study and Test: `content.js` exports `BANK` (`bank.js`, the 30 Test questions) and `PARTS` (`lessons.js`, the five Study parts),
+- Study and Test: `content.js` exports `BANK` (`bank.js`, the 30 Test questions) and `PARTS` (`lessons.js`, the six Study parts),
   in the shape `BANK-FORMAT.md` describes. `study.js` and `test.js` draw the card on the right; `ui-common.js` holds the shared
   pieces and the saved progress (localStorage `aviation-academy-airspace-v1`). Each scene moves the airplane and frames both views;
   `scene3d-sky.js` adds clouds, visibility haze, the course line and cloud distances, `scene3d-dress.js` the trees, buildings and runways.

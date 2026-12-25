@@ -1,0 +1,842 @@
+{
+ "id": "fp-10-v3",
+ "module": 10,
+ "n": 3,
+ "type": "How it works",
+ "title": "Open, check, divert: how it works",
+ "music": 3,
+ "poster": 62,
+ "verify": [
+  "The practice flight, its weather, NOTAMs, TFR, times and people are made up for training. The airplane of the performance numbers is the sample airplane of the FAA testing supplement, not the Cessna in the pictures.",
+  "Written from FAA texts read in December 2026 (see the sources of each line). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "File, open, close",
+   "about": "Three steps along a flight: file, open, close",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M300 740C620 330 1300 330 1620 740\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\"/><path d=\"M300 740C620 330 1300 330 1620 740\" fill=\"none\" stroke=\"#1565A8\" stroke-width=\"11\" stroke-dasharray=\"34 20\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "",
+      "keys": [
+       {
+        "t": 0,
+        "x": 300,
+        "y": 730
+       },
+       {
+        "t": "@a1>A flight plan has {3|three} moments. You file it before the flight.+0.04",
+        "x": 300,
+        "y": 730
+       },
+       {
+        "t": "@a1>A flight plan has {3|three} moments. You file it before the flight. You open it+0.04",
+        "x": 520,
+        "y": 530,
+        "rot": -22
+       },
+       {
+        "t": "@a1>A flight plan has {3|three} moments. You file it before the flight. You open it when you take off.+0.04",
+        "x": 1400,
+        "y": 520,
+        "rot": 16
+       },
+       {
+        "t": "@a1>A flight plan has {3|three} moments. You file it before the flight. You open it when you take off. And you close it+0.64",
+        "x": 1620,
+        "y": 720,
+        "rot": 0
+       }
+      ],
+      "side": 250,
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>A flight plan has {3|three} moments.-0.06",
+       "@end"
+      ],
+      "text": "1 File",
+      "xy": [
+       300,
+       900
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>A flight plan has {3|three} moments. You file it before the flight.-0.06",
+       "@end"
+      ],
+      "text": "2 Open",
+      "xy": [
+       520,
+       330
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>A flight plan has {3|three} moments. You file it before the flight. You open it when you take off.-0.06",
+       "@end"
+      ],
+      "text": "3 Close",
+      "xy": [
+       1620,
+       900
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@a1>A flight plan has {3|three} moments. You file it before the flight. You open it when you take off. And you close it after the landing.-0.06",
+       "@end"
+      ],
+      "text": "All three: you",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A flight plan has {3|three} moments. You file it before the flight. You open it when you take off. And you close it after the landing. You do all {3|three} yourself. The tower does not do it for you.",
+     "cite": [
+      "aim-5-1-5",
+      "aim-5-1-14"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ask for flight following",
+   "about": "In the Cessna: a call to Approach, and the answer with a code",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ]
+     },
+     {
+      "id": "maya",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "p",
+        "s": "one zero miles north of Tekamah,",
+        "t": "@y1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "a",
+        "s": "four thousand five hundred,",
+        "t": "@y1>Cessna One Seven Two Alpha Victor, one zero miles north of Tekamah,"
+       },
+       {
+        "k": "w",
+        "s": "request flight following.",
+        "t": "@y1>Cessna One Seven Two Alpha Victor, one zero miles north of Tekamah, four thousand five hundred,"
+       }
+      ]
+     },
+     {
+      "id": "q1",
+      "who": "app",
+      "t0": "@q1+0.08",
+      "t1": "@q1$-0.15",
+      "env": "@env:q1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "s",
+        "s": "squawk four three two one.",
+        "t": "@q1>Cessna One Seven Two Alpha Victor,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "y1",
+     "text": "Cessna One Seven Two Alpha Victor, one zero miles north of Tekamah, four thousand five hundred, request flight following.",
+     "cite": [
+      "aim-4-1-15"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "q1",
+     "text": "Cessna One Seven Two Alpha Victor, squawk four three two one.",
+     "cite": [
+      "aim-4-1-20"
+     ],
+     "voice": "af_kore",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Approach"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "At every checkpoint",
+   "about": "A small log: planned 6 minutes, needed 8",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       330,
+       180,
+       1260
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Look out",
+        "t": "@b1>On the way, at every checkpoint:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Look at the clock",
+        "t": "@b1>On the way, at every checkpoint: look out,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Write it down",
+        "t": "@b1>On the way, at every checkpoint: look out, look at the clock,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>On the way, at every checkpoint: look out, look at the clock, write it down.-0.06",
+       "@end"
+      ],
+      "text": "Planned: 6 minutes",
+      "xy": [
+       620,
+       760
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>On the way, at every checkpoint: look out, look at the clock, write it down. Planned were {6|six} minutes,-0.06",
+       "@end"
+      ],
+      "text": "Needed: 8",
+      "xy": [
+       1290,
+       760
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>On the way, at every checkpoint: look out, look at the clock, write it down. Planned were {6|six} minutes, and you needed {8|eight}? Then the wind is stronger. Every leg that comes will take longer, too.-0.06",
+       "@end"
+      ],
+      "text": "New time, new fuel",
+      "xy": [
+       960,
+       900
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "On the way, at every checkpoint: look out, look at the clock, write it down. Planned were {6|six} minutes, and you needed {8|eight}? Then the wind is stronger. Every leg that comes will take longer, too. So calculate the new time and the new fuel.",
+     "cite": [
+      "phak-16-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How many degrees?",
+   "about": "A triangle: 30 miles flown, 2 miles off; the calculation gives 4 degrees",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><path d=\"M220 300H1700\" stroke=\"#fff\" stroke-width=\"20\"/><path d=\"M220 300H1700\" stroke=\"#1565A8\" stroke-width=\"10\"/><path d=\"M220 300L1180 440\" stroke=\"#FF5E1A\" stroke-width=\"10\" stroke-dasharray=\"28 18\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.2)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1180,
+        "y": 440,
+        "rot": 98
+       },
+       {
+        "t": "@c1>And off your line? {30|thirty} miles are behind you, and you are {2|two} miles to the right. The rule: miles off, times {60|sixty}, divided by the miles flown. {2|two} times {60|sixty}, by {30|thirty}: {4|four} degrees.+0.04",
+        "x": 1180,
+        "y": 440,
+        "rot": 98
+       },
+       {
+        "t": "@end",
+        "x": 1560,
+        "y": 440,
+        "rot": 90
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And off your line?-0.06",
+       "@end"
+      ],
+      "text": "30 miles",
+      "xy": [
+       640,
+       210
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>And off your line? {30|thirty} miles are behind you, and-0.06",
+       "@end"
+      ],
+      "text": "2 miles",
+      "xy": [
+       1330,
+       205
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       420,
+       590,
+       1080
+      ],
+      "t": "@c1>And off your line? {30|thirty} miles are behind you, and you are {2|two} miles to the right. The rule: miles off, times {60|sixty}, divided by the miles flown.-0.26",
+      "fs": 92,
+      "lines": [
+       [
+        [
+         "@c1>And off your line? {30|thirty} miles are behind you, and you are {2|two} miles to the right. The rule: miles off, times {60|sixty}, divided by the miles flown.-0.06",
+         "2 × 60 ÷ 30",
+         "ink"
+        ],
+        [
+         "@c1>And off your line? {30|thirty} miles are behind you, and you are {2|two} miles to the right. The rule: miles off, times {60|sixty}, divided by the miles flown. {2|two} times {60|sixty}, by {30|thirty}:-0.06",
+         "= 4°",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And off your line? {30|thirty} miles are behind you, and you are {2|two} miles to the right. The rule: miles off, times {60|sixty}, divided by the miles flown. {2|two} times {60|sixty}, by {30|thirty}: {4|four} degrees. So {4|four} degrees to the left, and you fly beside your line. A bit more, and you come back to it.",
+     "cite": [
+      "phak-16-28"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The order of a diversion",
+   "about": "3D: the Cessna turns away; a card shows turn, clock, numbers, tell",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -1.6,
+      -2.6,
+      900
+     ],
+     "t": [
+      0.8,
+      1.4,
+      -250
+     ],
+     "hfov": 52
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -6,
+         -6,
+         4600
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@d1>A diversion has an order.+0.04",
+        "p": [
+         -6.6,
+         -5.65,
+         4600
+        ],
+        "hdg": 300,
+        "bank": -2
+       },
+       {
+        "t": "@d1>A diversion has an order.+1.24",
+        "p": [
+         -6.8,
+         -5.6,
+         4600
+        ],
+        "hdg": 290,
+        "bank": -20
+       },
+       {
+        "t": "@d1>A diversion has an order. First, turn, about in the direction of the new airport. Second, the clock: write down the time.+0.04",
+        "p": [
+         -7.6,
+         -6.6,
+         4600
+        ],
+        "hdg": 205,
+        "bank": -20
+       },
+       {
+        "t": "@d1>A diversion has an order. First, turn, about in the direction of the new airport. Second, the clock: write down the time.+2.04",
+        "p": [
+         -7.9,
+         -7.4,
+         4600
+        ],
+        "hdg": 192,
+        "bank": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         -8.3,
+         -9.2,
+         4500
+        ],
+        "hdg": 192,
+        "bank": 0
+       }
+      ],
+      "drop": false
+     }
+    },
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       80,
+       60,
+       700
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Turn",
+        "t": "@d1>A diversion has an order.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Clock",
+        "t": "@d1>A diversion has an order. First, turn, about in the direction of the new airport.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Heading, time, fuel",
+        "t": "@d1>A diversion has an order. First, turn, about in the direction of the new airport. Second, the clock: write down the time.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Tell somebody",
+        "t": "@d1>A diversion has an order. First, turn, about in the direction of the new airport. Second, the clock: write down the time. Third, the numbers: heading, distance, time, fuel.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A diversion has an order. First, turn, about in the direction of the new airport. Second, the clock: write down the time. Third, the numbers: heading, distance, time, fuel. And then tell somebody.",
+     "cite": [
+      "phak-16-34",
+      "phak-16-35"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Lost: climb, use everything, talk",
+   "about": "Three steps with check marks",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       330,
+       210,
+       1260
+      ],
+      "t": 0.05,
+      "fs": 68,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Climb",
+        "t": "@e1>And if you are lost:-0.06",
+        "q": "see more, reach farther"
+       },
+       {
+        "k": "2",
+        "name": "Use everything",
+        "t": "@e1>And if you are lost: climb. From higher up, you see more, and radio and radar reach farther.-0.06",
+        "q": "GPS, VOR, a big town"
+       },
+       {
+        "k": "3",
+        "name": "Talk",
+        "t": "@e1>And if you are lost: climb. From higher up, you see more, and radio and radar reach farther. Then use everything: GPS, VOR, a big town.-0.06",
+        "q": "a controller can find you"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if you are lost: climb. From higher up, you see more, and radio and radar reach farther. Then use everything: GPS, VOR, a big town. And talk. A controller can find you on the radar.",
+     "cite": [
+      "phak-16-34",
+      "acs-lost"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Turn; Calculate the exact heading. The answer: Turn",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You must land-0.06",
+        "text": "Turn"
+       },
+       {
+        "t": "@g1>Your turn. You must land somewhere else.-0.06",
+        "text": "Calculate the exact heading"
+       }
+      ],
+      "q": "Somewhere else",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You must land somewhere else. What do you do first?",
+     "cite": [],
+     "wait": 1.4
+    },
+    {
+     "id": "h1",
+     "text": "Turn. The exact numbers come after that.",
+     "cite": [
+      "phak-16-35"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Plan a Complete Flight",
+ "enddemo": "wend",
+ "course": "planning",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D people, land, airport and Cessna (no AI footage), and from the FAA chart, graphs and form of the practice flight. The voices are computer voices (Kokoro)."
+}

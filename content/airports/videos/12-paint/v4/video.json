@@ -1,0 +1,726 @@
+{
+ "id": "ap-12-v4",
+ "module": 12,
+ "n": 4,
+ "type": "Watch out",
+ "title": "Paint that says no",
+ "music": 1,
+ "poster": 24,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Looks like a runway",
+   "about": "3D: a runway whose first part has white arrows and, before it, yellow chevrons",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -96,
+      -210,
+      74
+     ],
+     "t": [
+      0,
+      90,
+      0
+     ],
+     "hfov": 54
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "disp": 150,
+       "pad": 70
+      },
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": 0,
+      "t1": "@end",
+      "p": [
+       -60,
+       -170,
+       60
+      ],
+      "t": [
+       0,
+       90,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Not every gray strip is for landing. Some parts look like a runway, but-0.06",
+       "@end"
+      ],
+      "text": "Not here!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Not every gray strip is for landing. Some parts look like a runway, but your wheels may not touch down there. There are {3|three} signs for this. Learn them, and you never land in the wrong place.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "White arrows",
+   "about": "3D: white arrows lead to a thick white line, behind it the threshold stripes and the number",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -30,
+      -26,
+      34
+     ],
+     "t": [
+      0,
+      110,
+      0
+     ],
+     "hfov": 56
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "disp": 150,
+       "pad": 70
+      },
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@b1>Number one:-0.06",
+       "@end"
+      ],
+      "text": "Arrows",
+      "p": [
+       0,
+       24,
+       0
+      ],
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>Number one: white arrows. They point to-0.06",
+       "@end"
+      ],
+      "text": "Landing begins here",
+      "p": [
+       0,
+       149,
+       0
+      ],
+      "fs": 58
+     },
+     {
+      "t": [
+       "@b1>Number one: white arrows. They point to a thick white line across the runway. Only behind this line, the part for landing begins. This is called-0.06",
+       "@end"
+      ],
+      "text": "Displaced threshold",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Number one: white arrows. They point to a thick white line across the runway. Only behind this line, the part for landing begins. This is called a displaced threshold. That means: the beginning was moved. So you have-0.06",
+       "@end"
+      ],
+      "text": "Less runway for landing",
+      "xy": [
+       960,
+       250
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Number one: white arrows. They point to a thick white line across the runway. Only behind this line, the part for landing begins. This is called a displaced threshold. That means: the beginning was moved. So you have less runway for landing than you think. Count only what is behind the line.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "What is allowed",
+   "about": "3D: the Cessna rolls and starts its takeoff on the arrows; then it lands from the other side and rolls out on them",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -26,
+      -12,
+      9
+     ],
+     "t": [
+      4,
+      60,
+      1
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "lin": true,
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        8
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@c1>What may you do on the arrows? You may taxi there.+0.04",
+       "at": [
+        0,
+        22
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@c1>What may you do on the arrows? You may taxi there.+1.24",
+       "at": [
+        0,
+        34
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@c1>What may you do on the arrows? You may taxi there. You may start your takeoff there.-0.06",
+       "at": [
+        0,
+        120
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@c1>What may you do on the arrows? You may taxi there. You may start your takeoff there.-0.01",
+       "at": [
+        0,
+        300
+       ],
+       "up": 0,
+       "hdg": 180
+      },
+      {
+       "t": "@c1>What may you do on the arrows? You may taxi there. You may start your takeoff there. And when you land from the other side, you may roll out there.+0.04",
+       "at": [
+        0,
+        84
+       ],
+       "up": 0,
+       "hdg": 180
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        56
+       ],
+       "up": 0,
+       "hdg": 180
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "disp": 150,
+       "pad": 70
+      },
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1160,
+       90,
+       690
+      ],
+      "t": 0.2,
+      "fs": 54,
+      "items": [
+       {
+        "t": "@c1>What may you do on the arrows?-0.06",
+        "name": "Taxi",
+        "ok": true,
+        "vt": "@c1>What may you do on the arrows?-0.06"
+       },
+       {
+        "t": "@c1>What may you do on the arrows? You may taxi there.-0.06",
+        "name": "Take off",
+        "ok": true,
+        "vt": "@c1>What may you do on the arrows? You may taxi there.-0.06"
+       },
+       {
+        "t": "@c1>What may you do on the arrows? You may taxi there. You may start your takeoff there. And when you land from the other side,-0.06",
+        "name": "Roll out",
+        "ok": true,
+        "vt": "@c1>What may you do on the arrows? You may taxi there. You may start your takeoff there. And when you land from the other side,-0.06"
+       },
+       {
+        "t": "@c1>What may you do on the arrows? You may taxi there. You may start your takeoff there. And when you land from the other side, you may roll out there. Only one thing is not allowed:-0.06",
+        "name": "Touch down",
+        "ok": false,
+        "vt": "@c1>What may you do on the arrows? You may taxi there. You may start your takeoff there. And when you land from the other side, you may roll out there. Only one thing is not allowed:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "What may you do on the arrows? You may taxi there. You may start your takeoff there. And when you land from the other side, you may roll out there. Only one thing is not allowed: touching down on the arrows.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Yellow chevrons",
+   "about": "3D: yellow chevrons on the pavement before the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -28,
+      -96,
+      24
+     ],
+     "t": [
+      0,
+      -20,
+      0
+     ],
+     "hfov": 56
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "disp": 0,
+       "pad": 70
+      },
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@d1>Number two:-0.06",
+       "@d1>Number two: yellow chevrons. These are big yellow arrowheads before the runway. Yellow is not white, so this is no runway.+0.04"
+      ],
+      "text": "Yellow chevrons",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Number two: yellow chevrons. These are big yellow arrowheads before the runway. Yellow is not white, so this is no runway.-0.06",
+       "@end"
+      ],
+      "text": "No landing",
+      "xy": [
+       430,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Number two: yellow chevrons. These are big yellow arrowheads before the runway. Yellow is not white, so this is no runway. No landing here,-0.06",
+       "@end"
+      ],
+      "text": "No takeoff",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>Number two: yellow chevrons. These are big yellow arrowheads before the runway. Yellow is not white, so this is no runway. No landing here, no takeoff,-0.06",
+       "@end"
+      ],
+      "text": "No taxiing",
+      "xy": [
+       1490,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Number two: yellow chevrons. These are big yellow arrowheads before the runway. Yellow is not white, so this is no runway. No landing here, no takeoff, and no taxiing. Stay away from it.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The yellow X",
+   "about": "3D from the approach: a yellow X on the runway; then the same runway without the X",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -34,
+      -150,
+      62
+     ],
+     "t": [
+      0,
+      40,
+      0
+     ],
+     "hfov": 48
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "closed": [
+        0,
+        "@e1>Number three: a big yellow X, at each end of the runway. The runway is closed. Do not land. Go somewhere else. But be careful: sometimes a runway is closed,-0.06"
+       ]
+      },
+      "cross": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@e1>Number three: a big yellow X, at each end of the runway.-0.06",
+       "@e1>Number three: a big yellow X, at each end of the runway. The runway is closed. Do not land. Go somewhere else.+0.04"
+      ],
+      "text": "X: closed",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@e1>Number three: a big yellow X, at each end of the runway. The runway is closed. Do not land. Go somewhere else. But be careful: sometimes a runway is closed,-0.06",
+       "@e1>Number three: a big yellow X, at each end of the runway. The runway is closed. Do not land. Go somewhere else. But be careful: sometimes a runway is closed, and nobody has put an X there.+0.04"
+      ],
+      "text": "Closed, but no X",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Number three: a big yellow X, at each end of the runway. The runway is closed. Do not land. Go somewhere else. But be careful: sometimes a runway is closed, and nobody has put an X there. So, before every flight,-0.06",
+       "@end"
+      ],
+      "text": "NOTAMs and ATIS",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Number three: a big yellow X, at each end of the runway. The runway is closed. Do not land. Go somewhere else. But be careful: sometimes a runway is closed, and nobody has put an X there. So, before every flight, read the NOTAMs, and listen to the ATIS.",
+     "cite": [
+      "aim-2-3-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Lee thinks about a question; the choices: Yes, it is runway; No, only behind the line. The answer: No, only behind the line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You come in to land.-0.06",
+        "text": "Yes, it is runway"
+       },
+       {
+        "t": "@g1>Your turn. You come in to land. First you see white arrows, then a thick white line.-0.06",
+        "text": "No, only behind the line"
+       }
+      ],
+      "q": "White arrows, then a thick line",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You come in to land. First you see white arrows, then a thick white line. May your wheels touch down on the arrows?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. You fly over the arrows, and touch down behind the thick white line.",
+     "cite": [
+      "aim-2-3-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

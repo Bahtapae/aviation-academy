@@ -1,0 +1,957 @@
+{
+ "id": "fp-06-v4",
+ "module": 6,
+ "n": 4,
+ "type": "Watch it done",
+ "title": "Is the runway long enough?",
+ "music": 0,
+ "poster": 64,
+ "verify": [
+  "The practice flight, its weather, NOTAMs, TFR, times and people are made up for training. The airplane of the performance numbers is the sample airplane of the FAA testing supplement, not the Cessna in the pictures.",
+  "Written from FAA texts read in December 2026 (see the sources of each line). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The question",
+   "about": "3D: the Cessna stands at the beginning of the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -16,
+      -24,
+      5.5
+     ],
+     "t": [
+      3,
+      30,
+      1.5
+     ],
+     "hfov": 54
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        8
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        8
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "len": 1219,
+       "a": "33",
+       "b": "15"
+      },
+      "cross": false,
+      "twy": false,
+      "ramp": false,
+      "std": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@a1>Tekamah, runway ~{33|thirty-three}. It is-0.06",
+       "@a1>Tekamah, runway ~{33|thirty-three}. It is {4,000|four thousand} feet long. Our airplane weighs {2,844|two thousand eight hundred forty-four} pounds.+0.04"
+      ],
+      "text": "4,000 feet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>Tekamah, runway ~{33|thirty-three}. It is {4,000|four thousand} feet long. Our airplane weighs-0.06",
+       "@a1>Tekamah, runway ~{33|thirty-three}. It is {4,000|four thousand} feet long. Our airplane weighs {2,844|two thousand eight hundred forty-four} pounds.+0.04"
+      ],
+      "text": "2,844 pounds",
+      "xy": [
+       960,
+       270
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>Tekamah, runway ~{33|thirty-three}. It is {4,000|four thousand} feet long. Our airplane weighs {2,844|two thousand eight hundred forty-four} pounds.-0.06",
+       "@end"
+      ],
+      "text": "Long enough?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Tekamah, runway ~{33|thirty-three}. It is {4,000|four thousand} feet long. Our airplane weighs {2,844|two thousand eight hundred forty-four} pounds. Is it long enough?",
+     "cite": [
+      "scenario"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Pressure altitude",
+   "about": "The calculation, line by line: 1,027 minus 120 is 907",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       330,
+       260,
+       1260
+      ],
+      "t": 0.05,
+      "fs": 88,
+      "lines": [
+       [
+        [
+         "@b1>The altimeter setting is-0.06",
+         "30.04 − 29.92"
+        ],
+        [
+         "@b1>The altimeter setting is {30.04|thirty point zero four}. That is-0.06",
+         "= 0.12",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@b1>The altimeter setting is {30.04|thirty point zero four}. That is {0.12|zero point one two} more than {29.92|twenty-nine point nine two}. So we take {120|one hundred twenty} feet away from the-0.06",
+         "1,027 ft"
+        ],
+        [
+         "@b1>The altimeter setting is {30.04|thirty point zero four}. That is {0.12|zero point one two} more than {29.92|twenty-nine point nine two}. So we take {120|one hundred twenty} feet away from the+0.34",
+         "− 120 ft",
+         "hot"
+        ],
+        [
+         "@b1>The altimeter setting is {30.04|thirty point zero four}. That is {0.12|zero point one two} more than {29.92|twenty-nine point nine two}. So we take {120|one hundred twenty} feet away from the {1,027|one thousand twenty-seven} of the field. Pressure altitude:-0.06",
+         "= 907 ft",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Pressure altitude",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The altimeter setting is {30.04|thirty point zero four}. That is {0.12|zero point one two} more than {29.92|twenty-nine point nine two}. So we take {120|one hundred twenty} feet away from the {1,027|one thousand twenty-seven} of the field. Pressure altitude: {907|nine hundred seven}.",
+     "cite": [
+      "phak-11-3",
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Density altitude",
+   "about": "The calculation: 7.8 degrees too warm times 120 feet; 907 plus 940 is about 1,850",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "calc",
+      "box": [
+       330,
+       260,
+       1260
+      ],
+      "t": 0.05,
+      "fs": 80,
+      "lines": [
+       [
+        [
+         "@c1>Normal here is {13.2|thirteen point two} degrees.-0.06",
+         "21° − 13.2°"
+        ],
+        [
+         "@c1>Normal here is {13.2|thirteen point two} degrees. We have {21|twenty-one}: that is-0.06",
+         "= 7.8° too warm",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@c1>Normal here is {13.2|thirteen point two} degrees. We have {21|twenty-one}: that is {7.8|seven point eight} too warm.-0.06",
+         "7.8 × 120 ft"
+        ],
+        [
+         "@c1>Normal here is {13.2|thirteen point two} degrees. We have {21|twenty-one}: that is {7.8|seven point eight} too warm. Times {120|one hundred twenty} feet:-0.06",
+         "≈ 940 ft",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@c1>Normal here is {13.2|thirteen point two} degrees. We have {21|twenty-one}: that is {7.8|seven point eight} too warm. Times {120|one hundred twenty} feet: about {940|nine hundred forty} more.-0.06",
+         "907 + 940"
+        ],
+        [
+         "@c1>Normal here is {13.2|thirteen point two} degrees. We have {21|twenty-one}: that is {7.8|seven point eight} too warm. Times {120|one hundred twenty} feet: about {940|nine hundred forty} more. So the airplane feels-0.06",
+         "≈ 1,850 ft",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Density altitude",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Normal here is {13.2|thirteen point two} degrees. We have {21|twenty-one}: that is {7.8|seven point eight} too warm. Times {120|one hundred twenty} feet: about {940|nine hundred forty} more. So the airplane feels {1,850|one thousand eight hundred fifty} feet.",
+     "cite": [
+      "phak-11-4",
+      "da-rule",
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "The wind",
+   "about": "Runway 33 from above; the wind from 297 magnetic, split into a front part and a side part",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(620 620) rotate(-30)\"><rect x=\"-60.0\" y=\"-360.0\" width=\"120\" height=\"720\" rx=\"5\" fill=\"#5E666B\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M0 270.0V-270.0\" stroke=\"#fff\" stroke-width=\"6\" stroke-dasharray=\"34 26\"/><text x=\"0\" y=\"334.0\" text-anchor=\"middle\" style=\"font:850 74px Archivo;fill:#fff\">33</text><text x=\"0\" y=\"-334.0\" text-anchor=\"middle\" transform=\"rotate(180 0 -334.0)\" style=\"font:850 74px Archivo;fill:#fff\">15</text></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"scale(1.4)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 760,
+        "y": 862,
+        "rot": -30
+       }
+      ]
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>The wind:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M270.3 372.0L546.3 512.6\" stroke=\"#fff\" stroke-width=\"36\" /><path d=\"M600.0 540.0L511.6 547.4L554.0 464.1Z\" fill=\"#1565A8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M270.3 372.0L546.3 512.6\" stroke=\"#1565A8\" stroke-width=\"26\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The wind: {300|three hundred}, true. Minus {3|three} east:-0.06",
+       "@end"
+      ],
+      "text": "300° − 3° = 297°",
+      "xy": [
+       1360,
+       300
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>The wind: {300|three hundred}, true. Minus {3|three} east: {297|two hundred ninety-seven}, magnetic. The runway points to {330|three hundred thirty}. So the wind comes-0.06",
+       "@end"
+      ],
+      "text": "33° from the left",
+      "xy": [
+       1360,
+       440
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>The wind: {300|three hundred}, true. Minus {3|three} east: {297|two hundred ninety-seven}, magnetic. The runway points to {330|three hundred thirty}. So the wind comes {33|thirty-three} degrees from the left:-0.06",
+       "@end"
+      ],
+      "text": "Front: 6.7 knots",
+      "xy": [
+       1360,
+       620
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@d1>The wind: {300|three hundred}, true. Minus {3|three} east: {297|two hundred ninety-seven}, magnetic. The runway points to {330|three hundred thirty}. So the wind comes {33|thirty-three} degrees from the left: {6.7|six point seven} knots from the front,-0.06",
+       "@end"
+      ],
+      "text": "Side: 4.4 knots",
+      "xy": [
+       1360,
+       770
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The wind: {300|three hundred}, true. Minus {3|three} east: {297|two hundred ninety-seven}, magnetic. The runway points to {330|three hundred thirty}. So the wind comes {33|thirty-three} degrees from the left: {6.7|six point seven} knots from the front, {4.4|four point four} from the side.",
+     "cite": [
+      "phak-11-14",
+      "phak-16-8",
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "The takeoff chart",
+   "about": "Our own line is drawn on the FAA takeoff graph, part by part",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "cards": [
+     {
+      "type": "photo",
+      "box": [
+       190,
+       120,
+       1540
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "src": "../img/fig40.jpg",
+      "iw": 634,
+      "ih": 379,
+      "h": 921,
+      "marks": [
+       {
+        "t": [
+         "@e1>Now the chart.-0.06",
+         null
+        ],
+        "line": [
+         [
+          276.9,
+          451.2
+         ],
+         [
+          276.9,
+          412.3
+         ]
+        ],
+        "color": "#1565A8",
+        "w": 4.5,
+        "dur": 1.2
+       },
+       {
+        "t": [
+         "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet.-0.06",
+         null
+        ],
+        "line": [
+         [
+          276.9,
+          412.3
+         ],
+         [
+          361.8,
+          412.3
+         ]
+        ],
+        "color": "#1565A8",
+        "w": 4.5,
+        "dur": 1.2
+       },
+       {
+        "t": [
+         "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line.-0.06",
+         null
+        ],
+        "line": [
+         [
+          361.8,
+          412.3
+         ],
+         [
+          363.3,
+          412.5
+         ],
+         [
+          364.7,
+          412.7
+         ],
+         [
+          366.2,
+          412.9
+         ],
+         [
+          367.7,
+          413.1
+         ],
+         [
+          369.1,
+          413.3
+         ],
+         [
+          370.6,
+          413.5
+         ],
+         [
+          372,
+          413.7
+         ],
+         [
+          373.5,
+          413.9
+         ],
+         [
+          375,
+          414.1
+         ],
+         [
+          376.4,
+          414.3
+         ],
+         [
+          377.9,
+          414.5
+         ],
+         [
+          379.4,
+          414.7
+         ],
+         [
+          380.8,
+          414.9
+         ],
+         [
+          382.3,
+          415.1
+         ],
+         [
+          542.4,
+          415.1
+         ]
+        ],
+        "color": "#1565A8",
+        "w": 4.5,
+        "dur": 1.2
+       },
+       {
+        "t": [
+         "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line. Along the curve to {2,844|two thousand eight hundred forty-four} pounds.-0.06",
+         null
+        ],
+        "line": [
+         [
+          542.4,
+          415.1
+         ],
+         [
+          555.2,
+          417.9
+         ],
+         [
+          618.7,
+          417.9
+         ]
+        ],
+        "color": "#1565A8",
+        "w": 4.5,
+        "dur": 1.2
+       },
+       {
+        "t": [
+         "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line. Along the curve to {2,844|two thousand eight hundred forty-four} pounds. Then the headwind. To roll: about {865|eight hundred sixty-five} feet.-0.06",
+         null
+        ],
+        "line": [
+         [
+          618.7,
+          417.9
+         ],
+         [
+          676.1,
+          396.7
+         ]
+        ],
+        "color": "#FF5E1A",
+        "w": 4.5,
+        "dur": 1.2
+       }
+      ],
+      "views": [
+       {
+        "t": 0,
+        "x": 84,
+        "y": 124,
+        "w": 634
+       },
+       {
+        "t": "@e1>Now the chart.-0.36",
+        "x": 190,
+        "y": 335,
+        "w": 250
+       },
+       {
+        "t": "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line.-0.36",
+        "x": 340,
+        "y": 335,
+        "w": 250
+       },
+       {
+        "t": "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line. Along the curve to {2,844|two thousand eight hundred forty-four} pounds.-0.36",
+        "x": 465,
+        "y": 330,
+        "w": 250
+       }
+      ],
+      "ix": 84,
+      "iy": 124
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line. Along the curve to {2,844|two thousand eight hundred forty-four} pounds. Then the headwind. To roll: about-0.06",
+       "@end"
+      ],
+      "text": "Roll: 865 feet",
+      "xy": [
+       480,
+       75
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line. Along the curve to {2,844|two thousand eight hundred forty-four} pounds. Then the headwind. To roll: about {865|eight hundred sixty-five} feet. And over the trees: about-0.06",
+       "@end"
+      ],
+      "text": "Total: 1,415 feet",
+      "xy": [
+       1090,
+       75
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "train": "Training only. FAA practice chart, not current"
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the chart. Up from {21|twenty-one} degrees to {907|nine hundred seven} feet. Across to the line. Along the curve to {2,844|two thousand eight hundred forty-four} pounds. Then the headwind. To roll: about {865|eight hundred sixty-five} feet. And over the trees: about {1,415|one thousand four hundred fifteen}.",
+     "cite": [
+      "akts-40",
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Does it fit?",
+   "about": "Two runways to scale: 1,415 of 4,000 feet, and 1,535 of 9,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"330\" width=\"688\" height=\"70\" rx=\"6\" fill=\"#5E666B\"/><text x=\"170\" y=\"300\" text-anchor=\"start\"  style=\"font:800 48px Archivo;fill:#14181B\">Tekamah, runway 33</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"330\" width=\"243\" height=\"70\" rx=\"6\" fill=\"#FF5E1A\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>The runway has {4,000|four thousand}. So it fits, with a big margin.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"640\" width=\"1548\" height=\"70\" rx=\"6\" fill=\"#5E666B\"/><text x=\"170\" y=\"610\" text-anchor=\"start\"  style=\"font:800 48px Archivo;fill:#14181B\">Sioux City, runway 31</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>The runway has {4,000|four thousand}. So it fits, with a big margin. And landing in Sioux City, runway ~{31|thirty-one}:-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"640\" width=\"264\" height=\"70\" rx=\"6\" fill=\"#FF5E1A\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "1,415",
+      "xy": [
+       290.4,
+       470
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@f1>The runway has-0.06",
+       "@end"
+      ],
+      "text": "4,000",
+      "xy": [
+       858.0,
+       470
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@f1>The runway has {4,000|four thousand}. So it fits, with a big margin. And landing in Sioux City, runway ~{31|thirty-one}:-0.06",
+       "@end"
+      ],
+      "text": "1,535",
+      "xy": [
+       300.7,
+       780
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@f1>The runway has {4,000|four thousand}. So it fits, with a big margin. And landing in Sioux City, runway ~{31|thirty-one}: {1,535|one thousand five hundred thirty-five} of-0.06",
+       "@end"
+      ],
+      "text": "9,000",
+      "xy": [
+       1718.0,
+       780
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@f1>The runway has {4,000|four thousand}.-0.06",
+       "@f1>The runway has {4,000|four thousand}. So it fits, with a big margin.+0.04"
+      ],
+      "text": "It fits",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@f1>The runway has {4,000|four thousand}. So it fits, with a big margin. And landing in Sioux City, runway ~{31|thirty-one}: {1,535|one thousand five hundred thirty-five} of {9,000|nine thousand} feet.-0.06",
+       "@end"
+      ],
+      "text": "Remember runway 31",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "The runway has {4,000|four thousand}. So it fits, with a big margin. And landing in Sioux City, runway ~{31|thirty-one}: {1,535|one thousand five hundred thirty-five} of {9,000|nine thousand} feet. But remember runway ~{31|thirty-one}. In step {9|nine}, there is news.",
+     "cite": [
+      "akts-37",
+      "scenario"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: They get shorter; They get longer. The answer: They get longer",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Now {5|five} knots come from behind.-0.06",
+        "text": "They get shorter"
+       },
+       {
+        "t": "@g1>Your turn. Now {5|five} knots come from behind. What-0.06",
+        "text": "They get longer"
+       }
+      ],
+      "q": "5 knots from behind",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Now {5|five} knots come from behind. What happens to the {1,415|one thousand four hundred fifteen} feet?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "They get longer: about {1,800|one thousand eight hundred}.",
+     "cite": [
+      "akts-40",
+      "phak-11-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Plan a Complete Flight",
+ "enddemo": "wend",
+ "course": "planning",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D people, land, airport and Cessna (no AI footage), and from the FAA chart, graphs and form of the practice flight. The voices are computer voices (Kokoro)."
+}

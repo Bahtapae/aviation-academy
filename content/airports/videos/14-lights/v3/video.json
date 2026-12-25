@@ -1,0 +1,873 @@
+{
+ "id": "ap-14-v3",
+ "module": 14,
+ "n": 3,
+ "type": "How it works",
+ "title": "Too high or too low? Ask the lights",
+ "music": 2,
+ "poster": 20,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Four lights",
+   "about": "3D from the seat of the pilot: the runway, and four lights at its left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -2.6
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1395
+       ],
+       "up": 89.09,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -945
+       ],
+       "up": 65.51,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "papi": 1,
+       "big": 26
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@a1>You come down to land. Are you too high?-0.06",
+       "@a1>You come down to land. Are you too high? Too low? Your eyes can be wrong.+0.04"
+      ],
+      "text": "Too high? Too low?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>You come down to land. Are you too high? Too low? Your eyes can be wrong. But beside many runways, there are {4|four} lights that know it. They are-0.06",
+       "@end"
+      ],
+      "text": "PAPI",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 110
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You come down to land. Are you too high? Too low? Your eyes can be wrong. But beside many runways, there are {4|four} lights that know it. They are called PAPI. Look to the left of the runway.",
+     "cite": [
+      "aim-2-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two and two",
+   "about": "3D from the seat: two white and two red lights; the same large",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -2.6
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1195
+       ],
+       "up": 78.61,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -695
+       ],
+       "up": 52.41,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "papi": 1,
+       "big": 26
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@b1>Each light is white from above, and red from below. Now look.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Each light is white from above, and red from below. Now look. {2|two} white, {2|two} red: you are-0.06",
+       "@end"
+      ],
+      "text": "Exactly right",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Each light is white from above, and red from below. Now look. {2|two} white, {2|two} red: you are exactly right. You come down on a path of about {3|three} degrees. That is what you want to see, all the way. By day, you see these lights from about {5|five} miles away, and at night from up to {20|twenty}.",
+     "cite": [
+      "aim-2-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "More white, more red",
+   "about": "3D from the seat: the airplane gets too high, then too low; the lights change with it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -2.6
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "hide": ".",
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1095
+       ],
+       "up": 73.4,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high.-0.26",
+       "at": [
+        0,
+        -1025
+       ],
+       "up": 77.4,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high.+1.04",
+       "at": [
+        0,
+        -985
+       ],
+       "up": 75.1,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high. {3|three} white: a little.-0.16",
+       "at": [
+        0,
+        -955
+       ],
+       "up": 82.6,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high. {3|three} white: a little.+1.64",
+       "at": [
+        0,
+        -895
+       ],
+       "up": 78.7,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low.-0.26",
+       "at": [
+        0,
+        -795
+       ],
+       "up": 51.1,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low.+1.24",
+       "at": [
+        0,
+        -755
+       ],
+       "up": 49.2,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low.-0.16",
+       "at": [
+        0,
+        -695
+       ],
+       "up": 39.3,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red: danger! You are much too low.+0.04",
+       "at": [
+        0,
+        -555
+       ],
+       "up": 33.8,
+       "pitch": 0
+      },
+      {
+       "t": "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red: danger! You are much too low. Stop going down, until you see+0.04",
+       "at": [
+        0,
+        -335
+       ],
+       "up": 33.5,
+       "pitch": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -295
+       ],
+       "up": 31.4,
+       "pitch": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "papi": 1,
+       "big": 26
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@c1>More white? Then you are too high.-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little.-0.06"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little.-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high.-0.06"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low.-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low.-0.06"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low.-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red: danger! You are much too low. Stop going down, until you see-0.06"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red: danger! You are much too low. Stop going down, until you see-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>More white? Then you are too high.-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little.-0.06"
+      ],
+      "text": "A little too high",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little.-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high.-0.06"
+      ],
+      "text": "Much too high",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low.-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low.-0.06"
+      ],
+      "text": "A little too low",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red:-0.06",
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red: danger! You are much too low. Stop going down, until you see-0.06"
+      ],
+      "text": "Danger: too low",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red: danger! You are much too low. Stop going down, until you see-0.06",
+       "@end"
+      ],
+      "text": "Right again",
+      "xy": [
+       430,
+       430
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "More white? Then you are too high. {3|three} white: a little. {4|four} white: much too high. More red? Too low. {3|three} red: a little too low. And {4|four} red: danger! You are much too low. Stop going down, until you see {2|two} and {2|two} again.",
+     "cite": [
+      "aim-2-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The older kind: VASI",
+   "about": "Drawing: two rows of lights: red over white, red over red, white over white",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Some runways have an older kind. It is called VASI,-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"730\" y=\"330\" width=\"460\" height=\"380\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"880\" cy=\"430\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"880\" cy=\"430\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"1040\" cy=\"430\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"1040\" cy=\"430\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"880\" cy=\"610\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"880\" cy=\"610\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"1040\" cy=\"610\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"1040\" cy=\"610\" r=\"54\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Some runways have an older kind. It is called VASI, with {2|two} rows, one behind the other. Here, the right picture is red over white.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"330\" width=\"460\" height=\"380\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"320\" cy=\"430\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"320\" cy=\"430\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"480\" cy=\"430\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"480\" cy=\"430\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"320\" cy=\"610\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"320\" cy=\"610\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"480\" cy=\"610\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"480\" cy=\"610\" r=\"54\" fill=\"#E0332B\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Some runways have an older kind. It is called VASI, with {2|two} rows, one behind the other. Here, the right picture is red over white. Red over red? Too low.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"1290\" y=\"330\" width=\"460\" height=\"380\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"1440\" cy=\"430\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"1440\" cy=\"430\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"1600\" cy=\"430\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"1600\" cy=\"430\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"1440\" cy=\"610\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"1440\" cy=\"610\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"1600\" cy=\"610\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"1600\" cy=\"610\" r=\"54\" fill=\"#FFFFFF\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Some runways have an older kind. It is-0.06",
+       "@end"
+      ],
+      "text": "VASI",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 100
+     },
+     {
+      "t": [
+       "@d1>Some runways have an older kind. It is called VASI, with {2|two} rows, one behind the other. Here, the right picture is-0.06",
+       "@end"
+      ],
+      "text": "Right",
+      "xy": [
+       960,
+       810
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Some runways have an older kind. It is called VASI, with {2|two} rows, one behind the other. Here, the right picture is red over white. Red over red?-0.06",
+       "@end"
+      ],
+      "text": "Too low",
+      "xy": [
+       400,
+       810
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Some runways have an older kind. It is called VASI, with {2|two} rows, one behind the other. Here, the right picture is red over white. Red over red? Too low. White over white?-0.06",
+       "@end"
+      ],
+      "text": "Too high",
+      "xy": [
+       1520,
+       810
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Some runways have an older kind. It is called VASI, with {2|two} rows, one behind the other. Here, the right picture is red over white. Red over red? Too low. White over white? Too high.",
+     "cite": [
+      "aim-2-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two rules",
+   "about": "3D: behind the Cessna: first in line with the runway, then down with the lights",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -2.9,
+      -17,
+      4.6
+     ],
+     "t": [
+      -2.9,
+      30,
+      -4
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1795
+       ],
+       "up": 110.06,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -1195
+       ],
+       "up": 78.61,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "papi": 1,
+       "big": 26
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       70,
+       90,
+       760
+      ],
+      "t": 0.2,
+      "fs": 58,
+      "items": [
+       {
+        "t": "@e1>Two rules. First,-0.06",
+        "name": "1: Line up first",
+        "ok": true,
+        "vt": "@e1>Two rules. First,-0.06"
+       },
+       {
+        "t": "@e1>Two rules. First, line up with the runway. Only then go down with the lights, because they protect you from hills and towers only straight before the runway, and only for the last {3|three} miles or so. And second: at an airport with a tower,-0.06",
+        "name": "2: Not below the path",
+        "ok": true,
+        "vt": "@e1>Two rules. First, line up with the runway. Only then go down with the lights, because they protect you from hills and towers only straight before the runway, and only for the last {3|three} miles or so. And second: at an airport with a tower,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Two rules. First, line up with the runway. Only then go down with the lights, because they protect you from hills and towers only straight before the runway, and only for the last {3|three} miles or so. And second: at an airport with a tower, you must stay on this path or above it, until you are ready to land.",
+     "cite": [
+      "aim-2-1-2",
+      "cfr-91-129e"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "3D from the seat: one white light, three red lights; a pause to think, then the answer",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -2.6
+     ],
+     "hfov": 40
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -995
+       ],
+       "up": 60.4,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -705
+       ],
+       "up": 46.92,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "papi": 1,
+       "big": 26
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@f1>Your turn. Look at the lights:-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"130\" y=\"158\" width=\"600\" height=\"184\" rx=\"30\" fill=\"#22282D\"/><circle cx=\"226\" cy=\"250\" r=\"66\" fill=\"#FFFFFF\" opacity=\".25\"/><circle cx=\"226\" cy=\"250\" r=\"54\" fill=\"#FFFFFF\"/><circle cx=\"362\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"362\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"498\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"498\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/><circle cx=\"634\" cy=\"250\" r=\"66\" fill=\"#E0332B\" opacity=\".25\"/><circle cx=\"634\" cy=\"250\" r=\"54\" fill=\"#E0332B\"/>"
+     }
+    ],
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       150,
+       640
+      ],
+      "t": [
+       "@f1$+0.1",
+       "@f2-0.1"
+      ],
+      "fs": 32,
+      "a": "@f1$+0.1",
+      "b": "@f2-0.1",
+      "text": "Your turn: say it out loud"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f2>I am a little-0.06",
+       "@end"
+      ],
+      "text": "A little too low: go down less",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Your turn. Look at the lights: {1|one} white, {3|three} red. What do you do?",
+     "cite": [],
+     "wait": 2.6
+    },
+    {
+     "id": "f2",
+     "text": "I am a little too low. I go down less, until I see {2|two} white and {2|two} red.",
+     "cite": [
+      "aim-2-1-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

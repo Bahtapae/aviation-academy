@@ -1,0 +1,802 @@
+{
+ "id": "ap-14-v1",
+ "module": 14,
+ "n": 1,
+ "type": "How it works",
+ "title": "The colors at night",
+ "music": 0,
+ "poster": 8,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "An airport at night",
+   "about": "3D: the airport from above at night with all its lights",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -330,
+      -420,
+      190
+     ],
+     "t": [
+      -30,
+      480,
+      0
+     ],
+     "hfov": 52
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "cams": [
+     {
+      "t0": 0,
+      "t1": "@end",
+      "p": [
+       -240,
+       -330,
+       150
+      ],
+      "t": [
+       -30,
+       480,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>It is night. The paint has disappeared. But look: the airport is full of lights. And-0.06",
+       "@a1>It is night. The paint has disappeared. But look: the airport is full of lights. And every color has one meaning, always the same.+0.04"
+      ],
+      "text": "Every color has one meaning",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>It is night. The paint has disappeared. But look: the airport is full of lights. And every color has one meaning, always the same. There are {5|five} colors:-0.06",
+       "@end"
+      ],
+      "text": "White",
+      "xy": [
+       290,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>It is night. The paint has disappeared. But look: the airport is full of lights. And every color has one meaning, always the same. There are {5|five} colors: white,-0.06",
+       "@end"
+      ],
+      "text": "Yellow",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>It is night. The paint has disappeared. But look: the airport is full of lights. And every color has one meaning, always the same. There are {5|five} colors: white, yellow,-0.06",
+       "@end"
+      ],
+      "text": "Green",
+      "xy": [
+       985,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>It is night. The paint has disappeared. But look: the airport is full of lights. And every color has one meaning, always the same. There are {5|five} colors: white, yellow, green,-0.06",
+       "@end"
+      ],
+      "text": "Red",
+      "xy": [
+       1290,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>It is night. The paint has disappeared. But look: the airport is full of lights. And every color has one meaning, always the same. There are {5|five} colors: white, yellow, green, red,-0.06",
+       "@end"
+      ],
+      "text": "Blue",
+      "xy": [
+       1590,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It is night. The paint has disappeared. But look: the airport is full of lights. And every color has one meaning, always the same. There are {5|five} colors: white, yellow, green, red, and blue. Learn them, and the dark airport is easy.",
+     "cite": [
+      "aim-2-1-4",
+      "aim-2-1-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "White, then yellow",
+   "about": "3D: along the runway at night: white lights left and right, farther on yellow lights",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      260,
+      12
+     ],
+     "t": [
+      0,
+      420,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "rw": {
+       "aim": false
+      },
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "cams": [
+     {
+      "t0": "@b1>White: the edges of the runway. The white lights stand left and right, all the way down. You land between them.-0.56",
+      "t1": "@b1>White: the edges of the runway. The white lights stand left and right, all the way down. You land between them. Near the end, they often turn yellow.+0.44",
+      "p": [
+       0,
+       780,
+       12
+      ],
+      "t": [
+       0,
+       940,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>White:-0.06",
+       "@b1>White: the edges of the runway. The white lights stand left and right, all the way down. You land between them.+0.04"
+      ],
+      "text": "White: the edges",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>White: the edges of the runway. The white lights stand left and right, all the way down. You land between them. Near the end,-0.06",
+       "@end"
+      ],
+      "text": "Yellow: the end is near",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "White: the edges of the runway. The white lights stand left and right, all the way down. You land between them. Near the end, they often turn yellow. Yellow says: careful, the runway ends soon. Only {2,000|two thousand} feet are left. On a short runway, it is the last half.",
+     "cite": [
+      "aim-2-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Green begins, red ends",
+   "about": "3D: a row of green lights at the beginning of the runway; then the row of red lights at the end",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      -120,
+      20
+     ],
+     "t": [
+      0,
+      60,
+      0
+     ],
+     "hfov": 50
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "cams": [
+     {
+      "t0": "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins.-0.16",
+      "t1": "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins.-0.11",
+      "p": [
+       0,
+       1392,
+       9
+      ],
+      "t": [
+       0,
+       1500,
+       0
+      ],
+      "lin": true
+     },
+     {
+      "t0": "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins. At the other end, you see red: here, it ends. It is the same row of lights.-0.16",
+      "t1": "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins. At the other end, you see red: here, it ends. It is the same row of lights.-0.11",
+      "p": [
+       0,
+       -120,
+       20
+      ],
+      "t": [
+       0,
+       60,
+       0
+      ],
+      "lin": true
+     },
+     {
+      "t0": "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins. At the other end, you see red: here, it ends. It is the same row of lights. From outside, it is green.-0.16",
+      "t1": "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins. At the other end, you see red: here, it ends. It is the same row of lights. From outside, it is green.-0.11",
+      "p": [
+       0,
+       1392,
+       9
+      ],
+      "t": [
+       0,
+       1500,
+       0
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Green and red stand across the runway. You come in to land, and you see green:-0.06",
+       "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins.+0.04"
+      ],
+      "text": "Green: here it begins",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins. At the other end, you see red:-0.06",
+       "@c1>Green and red stand across the runway. You come in to land, and you see green: here, it begins. At the other end, you see red: here, it ends.+0.04"
+      ],
+      "text": "Red: here it ends",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Green and red stand across the runway. You come in to land, and you see green: here, it begins. At the other end, you see red: here, it ends. It is the same row of lights. From outside, it is green. From the runway, it is red.",
+     "cite": [
+      "aim-2-1-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Blue: the taxiway",
+   "about": "3D: the Cessna on the taxiway between blue lights; then green lights in the middle",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -8,
+      -22,
+      9
+     ],
+     "t": [
+      1,
+      22,
+      -1
+     ],
+     "hfov": 56,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "lin": true,
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        60
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        112
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1,
+       "green": [
+        "@d1>Blue: the edges of the taxiway. And at some airports,-0.06",
+        1000000.0
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@d1-0.1",
+       "@d1>Blue: the edges of the taxiway.+0.04"
+      ],
+      "text": "Blue: the taxiway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Blue: the edges of the taxiway. And at some airports, there is a line of green lights in the middle of the taxiway. Easy:-0.06",
+       "@end"
+      ],
+      "text": "Follow the green",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Blue: the edges of the taxiway. And at some airports, there is a line of green lights in the middle of the taxiway. Easy: you follow the green. So where you see blue and green, you roll slowly.",
+     "cite": [
+      "aim-2-1-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Lights that count down",
+   "about": "3D: the middle lights of a long runway: white, then red and white, then only red",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      0,
+      240,
+      8
+     ],
+     "t": [
+      0,
+      360,
+      0
+     ],
+     "hfov": 56
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "ramp": false,
+      "rw": {
+       "len": 2400,
+       "w": 45.7,
+       "aim": false
+      },
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1,
+       "center": 1
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "cams": [
+     {
+      "t0": "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white.-0.76",
+      "t1": "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white. When {3,000|three thousand} feet are left:+0.24",
+      "p": [
+       0,
+       1500,
+       8
+      ],
+      "t": [
+       0,
+       1620,
+       0
+      ]
+     },
+     {
+      "t0": "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white. When {3,000|three thousand} feet are left: white and red, one after the other.-0.56",
+      "t1": "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white. When {3,000|three thousand} feet are left: white and red, one after the other. And the last {1,000|one thousand} feet:+0.24",
+      "p": [
+       0,
+       2060,
+       8
+      ],
+      "t": [
+       0,
+       2180,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Big runways have lights in the middle, too, and they count down for you. First:-0.06",
+       "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white.+0.04"
+      ],
+      "text": "All white",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white. When {3,000|three thousand} feet are left:-0.06",
+       "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white. When {3,000|three thousand} feet are left: white and red, one after the other.+0.04"
+      ],
+      "text": "3,000 feet left",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Big runways have lights in the middle, too, and they count down for you. First: all white. When {3,000|three thousand} feet are left: white and red, one after the other. And the last {1,000|one thousand} feet:-0.06",
+       "@end"
+      ],
+      "text": "The last 1,000 feet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Big runways have lights in the middle, too, and they count down for you. First: all white. When {3,000|three thousand} feet are left: white and red, one after the other. And the last {1,000|one thousand} feet: only red. So without one word, you know where you are.",
+     "cite": [
+      "aim-2-1-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: On a runway; On a taxiway. The answer: On a taxiway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. It is night, and you roll.-0.06",
+        "text": "On a runway"
+       },
+       {
+        "t": "@g1>Your turn. It is night, and you roll. Left and right of you,-0.06",
+        "text": "On a taxiway"
+       }
+      ],
+      "q": "Blue lights left and right",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. It is night, and you roll. Left and right of you, there are blue lights. Where are you?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "On a taxiway. A runway has white lights at its edges.",
+     "cite": [
+      "aim-2-1-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

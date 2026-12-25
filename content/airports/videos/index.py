@@ -3,26 +3,32 @@
 
     python3 content/airports/videos/index.py
 
-Eleven parts of five videos about the radio, in teaching order. As in Sections 4 to 6 the video files are not in the repo: they
+Fourteen parts in teaching order: three about the airport itself (paint, signs and lights, 12 videos), then eleven of five videos about
+the radio. The number of a part is its place in the list; the folder numbers and video ids are older and stay, because students' progress
+is saved under the ids. As in Sections 4 to 6 the video files are not in the repo: they
 are on Bunny Stream, and bunny.json (gen/upload.py) maps each video id to its MP4 address. Captions, posters and transcripts
-stay here. A part is listed once its five videos are finished (their meta.json) and playable (an address in bunny.json for
+stay here. A part is listed once all its videos are finished (their meta.json) and playable (an address in bunny.json for
 that same render); until then it is under "coming". DRAFT=1 lists the unfinished parts too, with their scripts as
 placeholders. "try" opens the matching Study activity on the Section 7 page.
 """
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODULES = [(1, '01-radio', 'How an airplane radio works', '#study/call/1'),
-           (2, '02-language', 'The language', '#study/call/1'),
-           (3, '03-call', 'Building a call', '#study/call/1'),
-           (4, '04-who', 'Who you talk to', '#study/call/1'),
-           (5, '05-ground', 'Taxi with Ground', '#study/clearance/1'),
-           (6, '06-tower', 'Tower: from takeoff to landing', '#study/authorized/1'),
-           (7, '07-approach', 'Transponder, Approach and traffic', '#study/traffic/1'),
-           (8, '08-no-tower', 'Airports with no tower', '#study/nontowered/1'),
-           (9, '09-trouble', 'When something goes wrong', '#study/unclear/1'),
-           (10, '10-more', 'What else you will hear', '#study/traffic/1'),
-           (11, '11-flights', 'Whole flights by radio', '#flight')]
+MODULES = [(1, '12-paint', 'Paint on the ground', '#study/windshield/1'),
+           (2, '13-signs', 'Signs beside the taxiway', '#study/locate/1'),
+           (3, '14-lights', 'Lights', '#study/night/1'),
+           (4, '01-radio', 'How an airplane radio works', '#study/call/1'),
+           (5, '02-language', 'The language', '#study/call/1'),
+           (6, '03-call', 'Building a call', '#study/call/1'),
+           (7, '04-who', 'Who you talk to', '#study/call/1'),
+           (8, '05-ground', 'Taxi with Ground', '#study/clearance/1'),
+           (9, '06-tower', 'Tower: from takeoff to landing', '#study/authorized/1'),
+           (10, '07-approach', 'Transponder, Approach and traffic', '#study/traffic/1'),
+           (11, '08-no-tower', 'Airports with no tower', '#study/nontowered/1'),
+           (12, '09-trouble', 'When something goes wrong', '#study/unclear/1'),
+           (13, '10-more', 'What else you will hear', '#study/traffic/1'),
+           (14, '11-flights', 'Whole flights by radio', '#flight')]
+COUNT = lambda folder: len([k for k in range(1, 6) if os.path.exists(os.path.join(HERE, folder, f'v{k}', 'video.json'))])
 shown = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
 
 
@@ -33,7 +39,7 @@ def main():
         if not os.path.exists(os.path.join(HERE, folder, 'v1', 'video.json')):
             coming.append({'n': n, 'name': name}); continue
         vids = []
-        for k in range(1, 6):
+        for k in range(1, COUNT(folder) + 1):
             d = os.path.join(HERE, folder, f'v{k}'); rel = f'{folder}/v{k}'
             meta, vj = os.path.join(d, 'meta.json'), os.path.join(d, 'video.json')
             if os.path.exists(meta) :
@@ -49,8 +55,8 @@ def main():
             coming.append({'n': n, 'name': name}); continue
         mods.append({'n': n, 'folder': folder, 'name': name, 'try': f'airports/{step}', 'videos': vids})
     out = os.path.join(HERE, 'index.json')
-    json.dump({'v': 1, 'about': 'The videos of Section 7, Airports and radio communication: the radio. Built by content/airports/videos/index.py; video files on Bunny Stream; every script is pending CFI review.',
-               'total': 5 * len(MODULES), 'modules': mods, 'coming': coming}, open(out, 'w'), indent=1, ensure_ascii=False)
+    json.dump({'v': 1, 'about': 'The videos of Section 7, Airports and radio communication: the airport itself, then the radio. Built by content/airports/videos/index.py; video files on Bunny Stream; every script is pending CFI review.',
+               'total': sum(COUNT(m[1]) for m in MODULES), 'modules': mods, 'coming': coming}, open(out, 'w'), indent=1, ensure_ascii=False)
     print(out, {s: sum(v['status'] == s for m in mods for v in m['videos']) for s in ('ready', 'scripted')}, 'coming', [m['n'] for m in coming])
 
 

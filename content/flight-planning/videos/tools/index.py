@@ -6,6 +6,10 @@ For each of the 10 modules and 5 videos:
   ready     the finished video (its meta.json): file names, length, chapters, transcript
   scripted  a script exists (video.json) but no video yet: the player shows the script as its placeholder
   planned   neither yet: the placeholder shows what the brief says the video will cover
+
+The 30 videos of December 15 are MP4 files in the repo. The 20 of December 25 (parts 3, 6, 9, 10) are on Bunny Stream, because the
+site is near its 1 GB limit: ../bunny.json (gen/upload.py) maps each video id to its address, and "url" tells the players to use it.
+A video counts as ready only when the hosted copy is that same render (same length).
 """
 import json, os, re
 
@@ -15,6 +19,7 @@ MODULES = [(1, '01-mission-briefing', 'Mission briefing'), (2, '02-pilot-and-ris
            (4, '04-route', 'Route on the sectional'), (5, '05-navlog', 'Navigation log and E6B'), (6, '06-performance', 'Performance'),
            (7, '07-weight-and-balance', 'Weight and balance'), (8, '08-fuel', 'Fuel planning'), (9, '09-airports', 'Airports, NOTAMs and airspace'),
            (10, '10-file-and-fly', 'File and fly')]
+IN_REPO = (1, 2, 4, 5, 7, 8)   # the parts whose MP4 files are in the repo
 TYPES = ['Why it matters', 'Key terms', 'How it works', 'Watch it done', 'Mistakes and recap']
 shown = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
 
@@ -34,15 +39,16 @@ def planned_about():
 
 def main():
     about = planned_about(); mods = []
+    bj = os.path.join(VID, 'bunny.json'); bunny = json.load(open(bj)) if os.path.exists(bj) else {}
     for n, folder, name in MODULES:
         vids = []
         for k in range(1, 6):
             d = os.path.join(VID, folder, f'v{k}'); rel = f'{folder}/v{k}'
             meta, vj = os.path.join(d, 'meta.json'), os.path.join(d, 'video.json')
             if os.path.exists(meta):
-                M = json.load(open(meta))
-                if os.path.exists(os.path.join(d, M['mp4'])):
-                    vids.append({'id': M['id'], 'n': k, 'type': M['type'], 'title': M['title'], 'status': 'ready', 'dir': rel, 'mp4': M['mp4'], 'vtt': M['vtt'],
+                M = json.load(open(meta)); B = bunny.get(M['id'], {}); hosted = B.get('url') and B.get('encoded') and abs(B.get('length', 0) - M['length']) < 0.05
+                if hosted or (n in IN_REPO and os.path.exists(os.path.join(d, M['mp4']))):
+                    vids.append({'id': M['id'], 'n': k, 'type': M['type'], 'title': M['title'], 'status': 'ready', 'dir': rel, 'mp4': M['mp4'], **({'url': B['url']} if hosted else {}), 'vtt': M['vtt'],
                                  'length': M['length'], 'chapters': M['chapters'], 'transcript': M['transcript']}); continue
             if os.path.exists(vj):
                 V = json.load(open(vj))

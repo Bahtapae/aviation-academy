@@ -1,0 +1,843 @@
+{
+ "id": "fp-03-v1",
+ "module": 3,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "The gray wall ahead",
+ "music": 4,
+ "poster": 26,
+ "verify": [
+  "The practice flight, its weather, NOTAMs, TFR, times and people are made up for training. The airplane of the performance numbers is the sample airplane of the FAA testing supplement, not the Cessna in the pictures.",
+  "Written from FAA texts read in December 2026 (see the sources of each line). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A perfect morning",
+   "about": "3D: the Cessna climbs away from the airport under a blue sky",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -1,
+         -9.4,
+         2300
+        ],
+        "hdg": 290
+       },
+       {
+        "t": "@end",
+        "p": [
+         -2.6,
+         -8.8,
+         2900
+        ],
+        "hdg": 290
+       }
+      ],
+      "drop": false
+     }
+    },
+    "wx": {
+     "clouds": [
+      {
+       "id": "cu3",
+       "p": [
+        -16,
+        2,
+        6500
+       ],
+       "w": 3
+      },
+      {
+       "id": "cu1",
+       "p": [
+        -20,
+        -9,
+        6500
+       ],
+       "w": 3.2
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A beautiful morning. Blue sky over the airport, no wind, and everybody is in a good mood. The pilot looks up and says:-0.06",
+       "@end"
+      ],
+      "text": "“Perfect!”",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A beautiful morning. Blue sky over the airport, no wind, and everybody is in a good mood. The pilot looks up and says: perfect. And off they go.",
+     "cite": [
+      "awh-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Half an hour later",
+   "about": "3D: the Cessna flies toward hills under gray clouds that get lower and lower",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9,
+         -9,
+         4000
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@b1>Half an hour later, the picture is different. The clouds in front get lower and lower. The hills are gone, and everything is gray.+0.04",
+        "p": [
+         -10.6,
+         -8.0,
+         3900
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@end",
+        "p": [
+         -11.6,
+         -7.4,
+         3500
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     }
+    },
+    "mood": "grey",
+    "haze": 0.35,
+    "wx": {
+     "ceil": {
+      "ft": [
+       5200,
+       4000
+      ],
+      "along": [
+       [
+        -9,
+        -9
+       ],
+       [
+        -16,
+        -5
+       ]
+      ],
+      "dk": 0.4,
+      "o": 0.95
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Half an hour later, the picture is different. The clouds in front get-0.06",
+       "@b1>Half an hour later, the picture is different. The clouds in front get lower and lower. The hills are gone, and everything is gray.+0.04"
+      ],
+      "text": "Lower and lower",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Half an hour later, the picture is different. The clouds in front get lower and lower. The hills are gone, and everything is gray.-0.06",
+       "@end"
+      ],
+      "text": "No more room",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Half an hour later, the picture is different. The clouds in front get lower and lower. The hills are gone, and everything is gray. From below, the ground comes up. From above, the clouds come down.",
+     "cite": [
+      "phak-2-22"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "In the cloud",
+   "about": "In the cockpit: only gray in the windows; Jordan is frightened",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "air",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.5,
+      0,
+      1.62
+     ],
+     "t": [
+      3.2,
+      0,
+      1.64
+     ],
+     "hfov": 66,
+     "near": 0.55
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 300,
+     "props": {},
+     "spin": true
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "worry",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.748,
+       1.24,
+       1.7
+      ],
+      "keys": [
+       {
+        "t": "@c1>This is how many bad accidents begin. A pilot who needs to see the ground flies into a cloud.+0.04",
+        "mood": "fear"
+       }
+      ]
+     },
+     {
+      "id": "maya",
+      "seat": "R",
+      "pose": "ride",
+      "mood": "fear",
+      "wear": [
+       "headset"
+      ],
+      "look": [
+       -2.298,
+       2.02,
+       1.6
+      ]
+     }
+    ],
+    "mood": "cloud",
+    "words": [
+     {
+      "t": [
+       "@c1>This is how many bad accidents begin. A pilot who needs to see the ground-0.06",
+       "@c1>This is how many bad accidents begin. A pilot who needs to see the ground flies into a cloud.+0.04"
+      ],
+      "text": "Into a cloud",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>This is how many bad accidents begin. A pilot who needs to see the ground flies into a cloud.-0.06",
+       "@end"
+      ],
+      "text": "No horizon",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "This is how many bad accidents begin. A pilot who needs to see the ground flies into a cloud. Without the horizon, your body cannot tell any more what is up, and what is down.",
+     "cite": [
+      "afh-18-18",
+      "phak-17-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It was in the forecast",
+   "about": "A forecast with two lines: first good weather, then from 1500Z two miles, light rain, overcast at 800 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lines",
+      "box": [
+       210,
+       190,
+       1500
+      ],
+      "t": 0.1,
+      "fs": 80,
+      "rows": [
+       [
+        [
+         "t",
+         "TAF KXYZ"
+        ],
+        [
+         "p",
+         "101130Z 1012/1112"
+        ]
+       ],
+       [
+        [
+         "w1",
+         "30005KT"
+        ],
+        [
+         "v1",
+         "P6SM"
+        ],
+        [
+         "s1",
+         "SKC"
+        ]
+       ],
+       [
+        [
+         "f",
+         "FM101500"
+        ],
+        [
+         "w2",
+         "32012KT"
+        ],
+        [
+         "v2",
+         "2SM"
+        ],
+        [
+         "r2",
+         "-RA"
+        ],
+        [
+         "s2",
+         "OVC008"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": 0.1,
+        "k": [
+         "t",
+         "p",
+         "w1",
+         "v1",
+         "s1",
+         "w2"
+        ]
+       },
+       {
+        "t": "@d1>And the sad part: it was no surprise. It was all in the forecast.-0.06",
+        "k": [
+         "f"
+        ],
+        "head": "From 1500Z"
+       },
+       {
+        "t": "@d1>And the sad part: it was no surprise. It was all in the forecast. From {15|fifteen} hundred Zulu:-0.06",
+        "k": [
+         "v2"
+        ],
+        "head": "2 miles"
+       },
+       {
+        "t": "@d1>And the sad part: it was no surprise. It was all in the forecast. From {15|fifteen} hundred Zulu: visibility {2|two} miles,-0.06",
+        "k": [
+         "r2"
+        ],
+        "head": "Light rain"
+       },
+       {
+        "t": "@d1>And the sad part: it was no surprise. It was all in the forecast. From {15|fifteen} hundred Zulu: visibility {2|two} miles, light rain, and-0.06",
+        "k": [
+         "s2"
+        ],
+        "head": "Overcast, 800 feet"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And the sad part: it was no surprise. It was all in the forecast. From {15|fifteen} hundred Zulu: visibility {2|two} miles, light rain, and clouds everywhere at {800|eight hundred} feet. The forecast was there.-0.06",
+       "@end"
+      ],
+      "text": "Nobody read it",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And the sad part: it was no surprise. It was all in the forecast. From {15|fifteen} hundred Zulu: visibility {2|two} miles, light rain, and clouds everywhere at {800|eight hundred} feet. The forecast was there. But nobody read it.",
+     "cite": [
+      "awh-27-6",
+      "awh-27-15"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Here and now, there and later",
+   "about": "Two airports: blue sky over the first, gray cloud and rain over the second; a Cessna flies from one to the other",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"960\" width=\"960\" height=\"1080\" fill=\"#8E9BA6\"/><rect width=\"1920\" height=\"1080\" fill=\"#C5DAA3\"/><rect x=\"-20\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"-20\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"-20\" y=\"540\" width=\"322\" height=\"272\" fill=\"#C7DBA0\"/><rect x=\"-20\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"540\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"310\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"640\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"640\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"640\" y=\"540\" width=\"322\" height=\"272\" fill=\"#B4D197\"/><rect x=\"640\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"970\" y=\"260\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"970\" y=\"540\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"970\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"260\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1300\" y=\"540\" width=\"322\" height=\"272\" fill=\"#BFD9A2\"/><rect x=\"1300\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"-20\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><rect x=\"1630\" y=\"260\" width=\"322\" height=\"272\" fill=\"#CFE0A9\"/><rect x=\"1630\" y=\"540\" width=\"322\" height=\"272\" fill=\"#E4DFB4\"/><rect x=\"1630\" y=\"820\" width=\"322\" height=\"272\" fill=\"#DCE3B0\"/><ellipse cx=\"1180\" cy=\"330\" rx=\"210\" ry=\"88.2\" fill=\"#6E7B86\"/><ellipse cx=\"1420\" cy=\"300\" rx=\"260\" ry=\"109.2\" fill=\"#6E7B86\"/><ellipse cx=\"1700\" cy=\"340\" rx=\"230\" ry=\"96.6\" fill=\"#6E7B86\"/><path d=\"M1060 470l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1130 480l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1200 430l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1270 440l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1340 450l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1410 460l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1480 470l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1550 480l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1620 430l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1690 440l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1760 450l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1830 460l-22 80\" stroke=\"#DCE6EE\" stroke-width=\"7\" stroke-linecap=\"round\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "",
+      "keys": [
+       {
+        "t": 0,
+        "x": 260,
+        "y": 640
+       },
+       {
+        "t": "@e1>Remember this. The sky over your head tells you about here, and now. The forecast tells you about+0.04",
+        "x": 420,
+        "y": 560
+       },
+       {
+        "t": "@end",
+        "x": 1240,
+        "y": 610
+       }
+      ],
+      "side": 330,
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Remember this. The sky over your head tells you about-0.06",
+       "@end"
+      ],
+      "text": "Here and now",
+      "xy": [
+       430,
+       200
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Remember this. The sky over your head tells you about here, and now. The forecast tells you about-0.06",
+       "@end"
+      ],
+      "text": "There and later",
+      "xy": [
+       1440,
+       200
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Remember this. The sky over your head tells you about here, and now. The forecast tells you about there, and later. And there and later is where you will land.",
+     "cite": [
+      "awh-3-2",
+      "awh-27-6"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Four times the same question",
+   "about": "A flight as a line: start, on the way, landing, and the way home",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M260 640C560 400 1360 400 1660 640\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\"/><path d=\"M260 640C560 400 1360 400 1660 640\" fill=\"none\" stroke=\"#1565A8\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@f1>So the weather step asks one question, four times. Is it good enough at the start? On the way? Where you land? And-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M1660 720C1360 900 560 900 260 720\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\"/><path d=\"M1660 720C1360 900 560 900 260 720\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(180 700) scale(0.9)\"><rect x=\"-200\" y=\"-150\" width=\"400\" height=\"300\" rx=\"34\" fill=\"#D9CDB0\"/><path d=\"M-200 0H200M0 -150V150\" stroke=\"#8B9298\" stroke-width=\"20\"/><path d=\"M-200 0H200M0 -150V150\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"12 10\"/><rect x=\"-151.0\" y=\"-90.0\" width=\"62\" height=\"40\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-156.0\" y=\"-96.0\" width=\"62\" height=\"40\" fill=\"#B9553A\"/><rect x=\"-156.0\" y=\"-96.0\" width=\"62\" height=\"20.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-61.0\" y=\"-96.0\" width=\"50\" height=\"44\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-66.0\" y=\"-102.0\" width=\"50\" height=\"44\" fill=\"#8C5A44\"/><rect x=\"-66.0\" y=\"-102.0\" width=\"50\" height=\"22.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"29.0\" y=\"-92.0\" width=\"70\" height=\"40\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"24.0\" y=\"-98.0\" width=\"70\" height=\"40\" fill=\"#6F7F8A\"/><rect x=\"24.0\" y=\"-98.0\" width=\"70\" height=\"20.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"133.0\" y=\"-93.0\" width=\"46\" height=\"46\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"128.0\" y=\"-99.0\" width=\"46\" height=\"46\" fill=\"#A8483A\"/><rect x=\"128.0\" y=\"-99.0\" width=\"46\" height=\"23.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-147.0\" y=\"44.0\" width=\"54\" height=\"44\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-152.0\" y=\"38.0\" width=\"54\" height=\"44\" fill=\"#7A6A5C\"/><rect x=\"-152.0\" y=\"38.0\" width=\"54\" height=\"22.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-69.0\" y=\"52.0\" width=\"58\" height=\"36\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-74.0\" y=\"46.0\" width=\"58\" height=\"36\" fill=\"#B9553A\"/><rect x=\"-74.0\" y=\"46.0\" width=\"58\" height=\"18.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"43.0\" y=\"45.0\" width=\"50\" height=\"46\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"38.0\" y=\"39.0\" width=\"50\" height=\"46\" fill=\"#5E7486\"/><rect x=\"38.0\" y=\"39.0\" width=\"50\" height=\"23.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"118.0\" y=\"51.0\" width=\"64\" height=\"38\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"113.0\" y=\"45.0\" width=\"64\" height=\"38\" fill=\"#9A5B3F\"/><rect x=\"113.0\" y=\"45.0\" width=\"64\" height=\"19.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-103.0\" y=\"113.0\" width=\"50\" height=\"34\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-108.0\" y=\"107.0\" width=\"50\" height=\"34\" fill=\"#B9553A\"/><rect x=\"-108.0\" y=\"107.0\" width=\"50\" height=\"17.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"57.0\" y=\"115.0\" width=\"66\" height=\"34\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"52.0\" y=\"109.0\" width=\"66\" height=\"34\" fill=\"#6F7F8A\"/><rect x=\"52.0\" y=\"109.0\" width=\"66\" height=\"17.0\" fill=\"#fff\" opacity=\".16\"/><circle cx=\"-178\" cy=\"-20\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"-181\" cy=\"-23\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"-90\" cy=\"-28\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-93\" cy=\"-31\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"90\" cy=\"24\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"87\" cy=\"21\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"176\" cy=\"22\" r=\"14\" fill=\"#4A8A3E\"/><circle cx=\"173\" cy=\"19\" r=\"8.4\" fill=\"#63A552\"/><circle cx=\"-28\" cy=\"118\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-31\" cy=\"115\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"150\" cy=\"112\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"147\" cy=\"109\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"-176\" cy=\"122\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-179\" cy=\"119\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"12\" cy=\"-128\" r=\"11\" fill=\"#4A8A3E\"/><circle cx=\"9\" cy=\"-131\" r=\"6.6\" fill=\"#63A552\"/></g><g transform=\"translate(1660 700) scale(0.9)\"><rect x=\"-200\" y=\"-150\" width=\"400\" height=\"300\" rx=\"34\" fill=\"#D9CDB0\"/><path d=\"M-200 0H200M0 -150V150\" stroke=\"#8B9298\" stroke-width=\"20\"/><path d=\"M-200 0H200M0 -150V150\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"12 10\"/><rect x=\"-151.0\" y=\"-90.0\" width=\"62\" height=\"40\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-156.0\" y=\"-96.0\" width=\"62\" height=\"40\" fill=\"#B9553A\"/><rect x=\"-156.0\" y=\"-96.0\" width=\"62\" height=\"20.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-61.0\" y=\"-96.0\" width=\"50\" height=\"44\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-66.0\" y=\"-102.0\" width=\"50\" height=\"44\" fill=\"#8C5A44\"/><rect x=\"-66.0\" y=\"-102.0\" width=\"50\" height=\"22.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"29.0\" y=\"-92.0\" width=\"70\" height=\"40\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"24.0\" y=\"-98.0\" width=\"70\" height=\"40\" fill=\"#6F7F8A\"/><rect x=\"24.0\" y=\"-98.0\" width=\"70\" height=\"20.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"133.0\" y=\"-93.0\" width=\"46\" height=\"46\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"128.0\" y=\"-99.0\" width=\"46\" height=\"46\" fill=\"#A8483A\"/><rect x=\"128.0\" y=\"-99.0\" width=\"46\" height=\"23.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-147.0\" y=\"44.0\" width=\"54\" height=\"44\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-152.0\" y=\"38.0\" width=\"54\" height=\"44\" fill=\"#7A6A5C\"/><rect x=\"-152.0\" y=\"38.0\" width=\"54\" height=\"22.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-69.0\" y=\"52.0\" width=\"58\" height=\"36\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-74.0\" y=\"46.0\" width=\"58\" height=\"36\" fill=\"#B9553A\"/><rect x=\"-74.0\" y=\"46.0\" width=\"58\" height=\"18.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"43.0\" y=\"45.0\" width=\"50\" height=\"46\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"38.0\" y=\"39.0\" width=\"50\" height=\"46\" fill=\"#5E7486\"/><rect x=\"38.0\" y=\"39.0\" width=\"50\" height=\"23.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"118.0\" y=\"51.0\" width=\"64\" height=\"38\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"113.0\" y=\"45.0\" width=\"64\" height=\"38\" fill=\"#9A5B3F\"/><rect x=\"113.0\" y=\"45.0\" width=\"64\" height=\"19.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"-103.0\" y=\"113.0\" width=\"50\" height=\"34\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"-108.0\" y=\"107.0\" width=\"50\" height=\"34\" fill=\"#B9553A\"/><rect x=\"-108.0\" y=\"107.0\" width=\"50\" height=\"17.0\" fill=\"#fff\" opacity=\".16\"/><rect x=\"57.0\" y=\"115.0\" width=\"66\" height=\"34\" fill=\"#14181B\" opacity=\".25\"/><rect x=\"52.0\" y=\"109.0\" width=\"66\" height=\"34\" fill=\"#6F7F8A\"/><rect x=\"52.0\" y=\"109.0\" width=\"66\" height=\"17.0\" fill=\"#fff\" opacity=\".16\"/><circle cx=\"-178\" cy=\"-20\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"-181\" cy=\"-23\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"-90\" cy=\"-28\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-93\" cy=\"-31\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"90\" cy=\"24\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"87\" cy=\"21\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"176\" cy=\"22\" r=\"14\" fill=\"#4A8A3E\"/><circle cx=\"173\" cy=\"19\" r=\"8.4\" fill=\"#63A552\"/><circle cx=\"-28\" cy=\"118\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-31\" cy=\"115\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"150\" cy=\"112\" r=\"13\" fill=\"#4A8A3E\"/><circle cx=\"147\" cy=\"109\" r=\"7.8\" fill=\"#63A552\"/><circle cx=\"-176\" cy=\"122\" r=\"12\" fill=\"#4A8A3E\"/><circle cx=\"-179\" cy=\"119\" r=\"7.199999999999999\" fill=\"#63A552\"/><circle cx=\"12\" cy=\"-128\" r=\"11\" fill=\"#4A8A3E\"/><circle cx=\"9\" cy=\"-131\" r=\"6.6\" fill=\"#63A552\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>So the weather step asks one question, four times. Is it good enough-0.06",
+       "@end"
+      ],
+      "text": "1 At the start",
+      "xy": [
+       330,
+       560
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@f1>So the weather step asks one question, four times. Is it good enough at the start?-0.06",
+       "@end"
+      ],
+      "text": "2 On the way",
+      "xy": [
+       960,
+       390
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@f1>So the weather step asks one question, four times. Is it good enough at the start? On the way?-0.06",
+       "@end"
+      ],
+      "text": "3 Where I land",
+      "xy": [
+       1580,
+       560
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@f1>So the weather step asks one question, four times. Is it good enough at the start? On the way? Where you land? And-0.06",
+       "@end"
+      ],
+      "text": "4 On the way home",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big hot",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@f1>So the weather step asks one question, four times. Is it good enough at the start? On the way? Where you land? And on the way home?-0.06",
+       "@end"
+      ],
+      "text": "The law wants it, too",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So the weather step asks one question, four times. Is it good enough at the start? On the way? Where you land? And on the way home? The law wants it, too: away from your airport, you must know the reports and the forecasts.",
+     "cite": [
+      "cfr-91-103",
+      "acs-wx"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: The sky over my head; The forecast for there, at 11. The answer: The forecast for there, at 11",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. It is {8|eight} in the morning, and the sky over you is blue. At {11|eleven}, you land {100|one hundred} miles away.-0.06",
+        "text": "The sky over my head"
+       },
+       {
+        "t": "@g1>Your turn. It is {8|eight} in the morning, and the sky over you is blue. At {11|eleven}, you land {100|one hundred} miles away. What do-0.06",
+        "text": "The forecast for there, at 11"
+       }
+      ],
+      "q": "Landing at 11, 100 miles away",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. It is {8|eight} in the morning, and the sky over you is blue. At {11|eleven}, you land {100|one hundred} miles away. What do you check?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The forecast for there, at {11|eleven}. Not the sky over your head.",
+     "cite": [
+      "awh-27-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Plan a Complete Flight",
+ "enddemo": "wend",
+ "course": "planning",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D people, land, airport and Cessna (no AI footage), and from the FAA chart, graphs and form of the practice flight. The voices are computer voices (Kokoro)."
+}

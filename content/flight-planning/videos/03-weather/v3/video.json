@@ -1,0 +1,842 @@
+{
+ "id": "fp-03-v3",
+ "module": 3,
+ "n": 3,
+ "type": "How it works",
+ "title": "How to read the reports",
+ "music": 1,
+ "poster": 30,
+ "verify": [
+  "The practice flight, its weather, NOTAMs, TFR, times and people are made up for training. The airplane of the performance numbers is the sample airplane of the FAA testing supplement, not the Cessna in the pictures.",
+  "Written from FAA texts read in December 2026 (see the sources of each line). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Always the same order",
+   "about": "The METAR of Tekamah, group by group",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "metar",
+      "box": [
+       80,
+       330,
+       1760
+      ],
+      "t": 0.1,
+      "fs": 62,
+      "rep": [
+       [
+        "stn",
+        "KTQE"
+       ],
+       [
+        "time",
+        "161415Z"
+       ],
+       [
+        "auto",
+        "AUTO"
+       ],
+       [
+        "wind",
+        "30008KT"
+       ],
+       [
+        "vis",
+        "10SM"
+       ],
+       [
+        "sky",
+        "CLR"
+       ],
+       [
+        "temp",
+        "21/11"
+       ],
+       [
+        "alt",
+        "A3004"
+       ]
+      ],
+      "say": [
+       {
+        "t": "@a1>A METAR is like a sentence that always has the same order.-0.06",
+        "k": [
+         "stn"
+        ],
+        "head": "Which airport"
+       },
+       {
+        "t": "@a1>A METAR is like a sentence that always has the same order. Which airport,-0.06",
+        "k": [
+         "time"
+        ],
+        "head": "When",
+        "body": "the day and the Zulu time"
+       },
+       {
+        "t": "@a1>A METAR is like a sentence that always has the same order. Which airport, and when.-0.06",
+        "k": [
+         "wind"
+        ],
+        "head": "The wind"
+       },
+       {
+        "t": "@a1>A METAR is like a sentence that always has the same order. Which airport, and when. The wind.-0.06",
+        "k": [
+         "vis"
+        ],
+        "head": "How far you see"
+       },
+       {
+        "t": "@a1>A METAR is like a sentence that always has the same order. Which airport, and when. The wind. How far you see.-0.06",
+        "k": [
+         "sky"
+        ],
+        "head": "The clouds"
+       },
+       {
+        "t": "@a1>A METAR is like a sentence that always has the same order. Which airport, and when. The wind. How far you see. The clouds.-0.06",
+        "k": [
+         "temp"
+        ],
+        "head": "Temperature and dewpoint"
+       },
+       {
+        "t": "@a1>A METAR is like a sentence that always has the same order. Which airport, and when. The wind. How far you see. The clouds. Temperature and dewpoint.-0.06",
+        "k": [
+         "alt"
+        ],
+        "head": "The pressure"
+       }
+      ],
+      "hide": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A METAR is like a sentence that always has the same order. Which airport, and when. The wind. How far you see. The clouds. Temperature and dewpoint. And the pressure. If you know the order, you can read every one of them.",
+     "cite": [
+      "awh-24-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The words of a forecast",
+   "about": "A clock line: FM starts a new bar, TEMPO shows short blocks, PROB30 a pale block",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tline",
+      "box": [
+       110,
+       250,
+       1700
+      ],
+      "t": 0.1,
+      "fs": 40,
+      "from": 12,
+      "to": 27,
+      "off": -5,
+      "rows": 3,
+      "rh": 96,
+      "bars": [
+       {
+        "t": 0.2,
+        "a": 12,
+        "b": 18,
+        "row": 0,
+        "text": "Good weather",
+        "tone": "blue"
+       },
+       {
+        "t": "@b1>A TAF {uses|yoozes} the same words, with times. FM means from:-0.06",
+        "a": 18,
+        "b": 27,
+        "row": 0,
+        "text": "FM: everything is new",
+        "tone": "hot"
+       },
+       {
+        "t": "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new. TEMPO means:-0.06",
+        "a": 19,
+        "b": 19.7,
+        "row": 1,
+        "text": "",
+        "tone": "hot"
+       },
+       {
+        "t": "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new. TEMPO means:-0.06",
+        "a": 21,
+        "b": 21.7,
+        "row": 1,
+        "text": "",
+        "tone": "hot"
+       },
+       {
+        "t": "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new. TEMPO means:-0.06",
+        "a": 22.4,
+        "b": 23.099999999999998,
+        "row": 1,
+        "text": "",
+        "tone": "hot"
+       },
+       {
+        "t": "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new. TEMPO means: now and then, less than an hour each time. And PROB {30|thirty}:-0.06",
+        "a": 23,
+        "b": 26,
+        "row": 2,
+        "text": "30 %",
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>A TAF {uses|yoozes} the same words, with times.-0.06",
+       "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new.+0.04"
+      ],
+      "text": "FM: from now on",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new.-0.06",
+       "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new. TEMPO means: now and then, less than an hour each time.+0.04"
+      ],
+      "text": "TEMPO: now and then",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new. TEMPO means: now and then, less than an hour each time.-0.06",
+       "@end"
+      ],
+      "text": "PROB30: a chance",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "A TAF {uses|yoozes} the same words, with times. FM means from: from this minute on, everything is new. TEMPO means: now and then, less than an hour each time. And PROB {30|thirty}: a chance of {30|thirty} percent.",
+     "cite": [
+      "awh-27-15",
+      "awh-27-17"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Text: true. Voice: magnetic",
+   "about": "Left a report on paper with a T, right a loudspeaker with an M",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Careful with the wind.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"250\" y=\"300\" width=\"560\" height=\"440\" rx=\"18\" fill=\"#fff\" stroke=\"#14181B\" stroke-width=\"7\"/><text x=\"530\" y=\"430\" text-anchor=\"middle\"  style=\"font:800 74px Archivo;fill:#14181B\">METAR</text><text x=\"530\" y=\"530\" text-anchor=\"middle\"  style=\"font:800 74px Archivo;fill:#14181B\">TAF</text><text x=\"530\" y=\"630\" text-anchor=\"middle\"  style=\"font:800 60px Archivo;fill:#14181B\">WINDS ALOFT</text>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Careful with the wind. In every text, it is measured from true north.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1230 440h90l130-110v380l-130-110h-90z\" fill=\"#14181B\"/><path d=\"M1500 430q60 90 0 180\" fill=\"none\" stroke=\"#1565A8\" stroke-width=\"18\" stroke-linecap=\"round\"/><path d=\"M1556 396q78 124 0 248\" fill=\"none\" stroke=\"#1565A8\" stroke-width=\"18\" stroke-linecap=\"round\"/><path d=\"M1612 362q96 158 0 316\" fill=\"none\" stroke=\"#1565A8\" stroke-width=\"18\" stroke-linecap=\"round\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Careful with the wind. In every text, it is measured from-0.06",
+       "@end"
+      ],
+      "text": "True north",
+      "xy": [
+       530,
+       840
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Careful with the wind. In every text, it is measured from true north. But what you hear, on A T I S or from the tower, is measured from-0.06",
+       "@end"
+      ],
+      "text": "Magnetic north",
+      "xy": [
+       1440,
+       840
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Careful with the wind. In every text, it is measured from true north. But what you hear, on A T I S or from the tower, is measured from magnetic north.-0.06",
+       "@end"
+      ],
+      "text": "Like the runway numbers",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Careful with the wind. In every text, it is measured from true north. But what you hear, on A T I S or from the tower, is measured from magnetic north. Just like the runway numbers.",
+     "cite": [
+      "awh-3-15",
+      "aim-4-3-6"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Winds aloft",
+   "about": "The group 3116+12, part by part",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "lines",
+      "box": [
+       290,
+       300,
+       1340
+      ],
+      "t": 0.1,
+      "fs": 92,
+      "rows": [
+       [
+        [
+         "h",
+         "6,000 ft"
+        ],
+        [
+         "d",
+         "31"
+        ],
+        [
+         "s",
+         "16"
+        ],
+        [
+         "t",
+         "+12"
+        ]
+       ]
+      ],
+      "say": [
+       {
+        "t": 0.1,
+        "k": [
+         "h"
+        ]
+       },
+       {
+        "t": "@d1>High up, you read the winds aloft. Look:-0.06",
+        "k": [
+         "d",
+         "s"
+        ]
+       },
+       {
+        "t": "@d1>High up, you read the winds aloft. Look: {3|three} {1|one} {1|one} {6|six}. The first {2|two} numbers are the direction:-0.06",
+        "k": [
+         "d"
+        ],
+        "head": "From 310 degrees",
+        "body": "true"
+       },
+       {
+        "t": "@d1>High up, you read the winds aloft. Look: {3|three} {1|one} {1|one} {6|six}. The first {2|two} numbers are the direction: {310|three hundred ten} degrees, true. The next {2|two} are the speed:-0.06",
+        "k": [
+         "s"
+        ],
+        "head": "16 knots"
+       },
+       {
+        "t": "@d1>High up, you read the winds aloft. Look: {3|three} {1|one} {1|one} {6|six}. The first {2|two} numbers are the direction: {310|three hundred ten} degrees, true. The next {2|two} are the speed: {16|sixteen} knots. And-0.06",
+        "k": [
+         "t"
+        ],
+        "head": "12 degrees"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "High up, you read the winds aloft. Look: {3|three} {1|one} {1|one} {6|six}. The first {2|two} numbers are the direction: {310|three hundred ten} degrees, true. The next {2|two} are the speed: {16|sixteen} knots. And plus {12|twelve} is the temperature.",
+     "cite": [
+      "awh-27-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Sierra, Tango, Zulu",
+   "about": "Three warnings appear with their meaning, then two questions",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       170,
+       190,
+       900
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "rows": [
+       {
+        "k": "S",
+        "name": "Sierra",
+        "t": "@e1>Then the warnings.-0.06",
+        "q": "mountains in cloud, IFR"
+       },
+       {
+        "k": "T",
+        "name": "Tango",
+        "t": "@e1>Then the warnings. Sierra: clouds on the mountains, and bad visibility.-0.06",
+        "q": "turbulence, strong wind"
+       },
+       {
+        "k": "Z",
+        "name": "Zulu",
+        "t": "@e1>Then the warnings. Sierra: clouds on the mountains, and bad visibility. Tango: turbulence, and strong wind.-0.06",
+        "q": "ice"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Then the warnings. Sierra: clouds on the mountains, and bad visibility. Tango: turbulence, and strong wind. Zulu: ice. You see them as areas on a map, with times. So ask {2|two} things:-0.06",
+       "@end"
+      ],
+      "text": "On my way?",
+      "xy": [
+       1500,
+       360
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Then the warnings. Sierra: clouds on the mountains, and bad visibility. Tango: turbulence, and strong wind. Zulu: ice. You see them as areas on a map, with times. So ask {2|two} things: is it on my way?-0.06",
+       "@end"
+      ],
+      "text": "When I am there?",
+      "xy": [
+       1500,
+       500
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Then the warnings. Sierra: clouds on the mountains, and bad visibility. Tango: turbulence, and strong wind. Zulu: ice. You see them as areas on a map, with times. So ask {2|two} things: is it on my way? And is it there when I am?",
+     "cite": [
+      "awh-26-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Why so far from a cloud",
+   "about": "3D: an airliner comes out of a cloud in front of the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "p": [
+      -3.4,
+      -9.9,
+      4650
+     ],
+     "t": [
+      -4.4,
+      -8.4,
+      4850
+     ],
+     "hfov": 36
+    },
+    "planes": {
+     "you": {
+      "k": 0.16,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3.75,
+         -9.25,
+         4620
+        ],
+        "hdg": 300
+       },
+       {
+        "t": "@end",
+        "p": [
+         -4.2,
+         -8.99,
+         4620
+        ],
+        "hdg": 300
+       }
+      ],
+      "drop": false
+     },
+     "jet": {
+      "k": 0.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.6,
+         -6.6,
+         5200
+        ],
+        "hdg": 150
+       },
+       {
+        "t": "@f1>And why must you stay away from clouds at all? Because another airplane+0.04",
+        "p": [
+         -5.3,
+         -7.1,
+         5150
+        ],
+        "hdg": 150
+       },
+       {
+        "t": "@end",
+        "p": [
+         -4.7,
+         -8.2,
+         5000
+        ],
+        "hdg": 150
+       }
+      ],
+      "jet": true,
+      "drop": false
+     }
+    },
+    "wx": {
+     "clouds": [
+      {
+       "id": "cu3",
+       "p": [
+        -5.6,
+        -6.9,
+        4500
+       ],
+       "w": 2.2
+      },
+      {
+       "id": "cu1",
+       "p": [
+        -7.4,
+        -7.2,
+        4400
+       ],
+       "w": 2.4
+      }
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@f1>And why must you stay away from clouds at all? Because another airplane-0.06",
+       "@f1>And why must you stay away from clouds at all? Because another airplane can come out of that cloud, flown on instruments, and fast.+0.04"
+      ],
+      "text": "Out of the cloud",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>And why must you stay away from clouds at all? Because another airplane can come out of that cloud, flown on instruments, and fast.-0.06",
+       "@end"
+      ],
+      "text": "Time to see each other",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And why must you stay away from clouds at all? Because another airplane can come out of that cloud, flown on instruments, and fast. You both need time to see each other.",
+     "cite": [
+      "aim-3-2-6",
+      "cfr-91-155"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: True; Magnetic. The answer: True",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You read in a METAR: wind from {330|three hundred thirty}.-0.06",
+        "text": "True"
+       },
+       {
+        "t": "@g1>Your turn. You read in a METAR: wind from {330|three hundred thirty}. True-0.06",
+        "text": "Magnetic"
+       }
+      ],
+      "q": "A METAR says: 330",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You read in a METAR: wind from {330|three hundred thirty}. True or magnetic?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "True. It is a text, not a voice.",
+     "cite": [
+      "awh-3-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Plan a Complete Flight",
+ "enddemo": "wend",
+ "course": "planning",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D people, land, airport and Cessna (no AI footage), and from the FAA chart, graphs and form of the practice flight. The voices are computer voices (Kokoro)."
+}

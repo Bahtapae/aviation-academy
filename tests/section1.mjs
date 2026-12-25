@@ -16,14 +16,14 @@ const run = async (name, opt) => {
   ok(/start section 1/i.test(await txt('.start-card')) && (opt.hasTouch || /No experience needed/.test(await txt('.start-card'))), `${name}: it says where to start`);
   await press(p.locator('.start-btn')); await p.waitForURL(/course\/becoming\//); await p.waitForSelector('.step3');
   ok(await p.locator('.step3 h3').allInnerTexts().then((t) => t.map((x) => x.trim()).join() === 'Watch,Study,Test'), `${name}: three steps: Watch, Study, Test`);
-  ok(/47 exercises/.test(await txt('[data-step=study]')) && /70 percent to pass/.test(await txt('[data-step=test]')), `${name}: how much there is, and what passes`);
+  ok(/50 exercises/.test(await txt('[data-step=study]')) && /70 percent to pass/.test(await txt('[data-step=test]')), `${name}: how much there is, and what passes`);
   await press(p.locator('#study-becoming')); await p.waitForURL(/becoming\/#study/); await p.waitForSelector('.pc'); ok(await p.locator('.pc.next').count() === 1 && /Part 1/.test(await txt('.pc.next')), `${name}: Study shows part 1 as the next one`);
   await press(p.locator('.pc').first()); await p.waitForSelector('.st'); ok(await p.locator('.item').count() === 1, `${name}: the first exercise is open`);
   // the first exercise, by the keyboard on a computer and by touch on a phone
   for (let i = 0; i < 6; i++) { if (opt.hasTouch) await press(p.locator('.bin').nth(i % 2)); else await p.keyboard.press(String(1 + (i % 2))); ok(/(Right|Not quite)/.test(await txt('.fb .verdict')), `${name}: thing ${i + 1} gets its answer and a reason`); if (i < 5) { if (opt.hasTouch) await press(p.locator('[data-next]')); else await p.keyboard.press('Enter'); } }
   await press(p.locator('.nx [data-primary]')); await p.waitForFunction(() => document.querySelector('.st')?.dataset.step === 'share'); ok(true, `${name}: "Next exercise" opens the next one`);
   // back on the section page, Study has begun
-  await press(p.locator('.bar .back')); await p.waitForURL(/course\/becoming\//); await p.waitForSelector('.step3'); ok(/1 of 47 exercises done/.test(await txt('[data-step=study]')) && /Continue Study/.test(await txt('[data-step=study]')), `${name}: the section page counts the exercise`);
+  await press(p.locator('.bar .back')); await p.waitForURL(/course\/becoming\//); await p.waitForSelector('.step3'); ok(/1 of 50 exercises done/.test(await txt('[data-step=study]')) && /Continue Study/.test(await txt('[data-step=study]')), `${name}: the section page counts the exercise`);
   // the test: 40 right of 50
   await press(p.locator('#test-becoming')); await p.waitForSelector('[data-act=start]'); await press(p.locator('[data-act=start]'));
   for (let i = 0; i < 50; i++) { const a = await p.evaluate(() => __bc.test.state().a); await press(p.locator(`.choices [data-c="${i < 40 ? a : (a + 1) % 3}"]`)); if (i === 3) { await p.goto(BASE + 'course/becoming/'); await p.waitForSelector('.step3'); ok(/4 of 50 answered/.test(await txt('[data-step=test]')), `${name}: a paused test shows on the section page`); await press(p.locator('#test-becoming')); await p.waitForSelector('.tq'); } await press(p.locator('[data-act=next]')); }

@@ -1,0 +1,953 @@
+{
+ "id": "fp-03-v2",
+ "module": 3,
+ "n": 2,
+ "type": "Key terms",
+ "title": "Weather: the key terms",
+ "music": 0,
+ "poster": 36,
+ "verify": [
+  "The practice flight, its weather, NOTAMs, TFR, times and people are made up for training. The airplane of the performance numbers is the sample airplane of the FAA testing supplement, not the Cessna in the pictures.",
+  "Written from FAA texts read in December 2026 (see the sources of each line). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The weather briefing",
+   "about": "Jordan sits at a desk with a laptop and a phone",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "room",
+    "cam": {
+     "p": [
+      0.2,
+      -5.2,
+      1.55
+     ],
+     "t": [
+      0,
+      0.4,
+      1.05
+     ],
+     "hfov": 46
+    },
+    "room": {
+     "style": "home"
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -1.0,
+       0,
+       0
+      ],
+      "face": 180,
+      "pose": "desk",
+      "mood": "calm",
+      "keys": [
+       {
+        "t": "@a1>{14|fourteen} words, and the weather is no secret any more. Word one: the weather briefing. That is all the weather for your flight, in one place. You get it online,+0.04",
+        "pose": "deskphone",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [
+     {
+      "kind": "desk",
+      "at": [
+       -1.0,
+       -0.45,
+       0
+      ],
+      "face": 0
+     },
+     {
+      "kind": "chair",
+      "at": [
+       -1.0,
+       0.05,
+       0
+      ],
+      "face": 180
+     },
+     {
+      "kind": "laptop",
+      "at": [
+       -1.0,
+       -0.45,
+       0.75
+      ],
+      "face": 0,
+      "screen": "wx"
+     },
+     {
+      "kind": "mug",
+      "at": [
+       -1.55,
+       -0.42,
+       0.75
+      ],
+      "face": 180
+     },
+     {
+      "kind": "plant",
+      "at": [
+       2.2,
+       1.1,
+       0
+      ],
+      "face": 180
+     }
+    ],
+    "mood": "day",
+    "words": [
+     {
+      "t": [
+       "@a1>{14|fourteen} words, and the weather is no secret any more. Word one:-0.06",
+       "@end"
+      ],
+      "text": "Weather briefing",
+      "xy": [
+       1240,
+       190
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>{14|fourteen} words, and the weather is no secret any more. Word one: the weather briefing. That is all the weather for your flight, in one place. You get it-0.06",
+       "@end"
+      ],
+      "text": "Online",
+      "xy": [
+       1240,
+       330
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@a1>{14|fourteen} words, and the weather is no secret any more. Word one: the weather briefing. That is all the weather for your flight, in one place. You get it online,-0.06",
+       "@end"
+      ],
+      "text": "1-800-WX-BRIEF",
+      "xy": [
+       1240,
+       440
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "{14|fourteen} words, and the weather is no secret any more. Word one: the weather briefing. That is all the weather for your flight, in one place. You get it online, or from Flight Service on the phone.",
+     "cite": [
+      "awh-3-3",
+      "aim-7-1-2"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "METAR, TAF, Zulu",
+   "about": "A clock line: one point is the report, a long bar is the forecast; the local time appears under it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "tline",
+      "box": [
+       110,
+       250,
+       1700
+      ],
+      "t": 0.1,
+      "fs": 40,
+      "from": 12,
+      "to": 27,
+      "off": -5,
+      "rows": 2,
+      "step": 3,
+      "local": "@b1>METAR: the weather at one airport, now. It is a report. TAF: the weather there later, within {5|five} miles of the airport. It is a forecast. And Zulu: one clock for the whole world. In summer, {14|fourteen} {30|thirty} Zulu is-0.16",
+      "bars": [
+       {
+        "t": "@b1-0.1",
+        "a": 14,
+        "b": 15,
+        "row": 0,
+        "text": "",
+        "tone": "hot"
+       },
+       {
+        "t": "@b1>METAR: the weather at one airport, now. It is a report.-0.06",
+        "a": 12,
+        "b": 27,
+        "row": 1,
+        "text": "TAF: the forecast",
+        "tone": "blue"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1-0.1",
+       "@b1>METAR: the weather at one airport, now. It is a report.+0.04"
+      ],
+      "text": "METAR: now",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>METAR: the weather at one airport, now. It is a report.-0.06",
+       "@b1>METAR: the weather at one airport, now. It is a report. TAF: the weather there later, within {5|five} miles of the airport. It is a forecast.+0.04"
+      ],
+      "text": "TAF: later",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>METAR: the weather at one airport, now. It is a report. TAF: the weather there later, within {5|five} miles of the airport. It is a forecast. And-0.06",
+       "@end"
+      ],
+      "text": "1430Z = 9:30 AM",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "METAR: the weather at one airport, now. It is a report. TAF: the weather there later, within {5|five} miles of the airport. It is a forecast. And Zulu: one clock for the whole world. In summer, {14|fourteen} {30|thirty} Zulu is {9|nine}:{30|thirty} in the morning in Nebraska.",
+     "cite": [
+      "awh-24-5",
+      "awh-27-6",
+      "awh-24-9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Visibility, sky cover, ceiling",
+   "about": "A disc of sky fills with cloud: few, scattered, broken, overcast",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "sky8",
+      "box": [
+       150,
+       250,
+       620
+      ],
+      "t": "@c1>Visibility: how far you can see, in miles.-0.16",
+      "fs": 40,
+      "steps": [
+       {
+        "t": "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud.-0.06",
+        "n": 2
+       },
+       {
+        "t": "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few,-0.06",
+        "n": 4
+       },
+       {
+        "t": "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few, scattered,-0.06",
+        "n": 7
+       },
+       {
+        "t": "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few, scattered, broken,-0.06",
+        "n": 8
+       }
+      ],
+      "bare": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1-0.1",
+       "@c1>Visibility: how far you can see, in miles.+0.04"
+      ],
+      "text": "Visibility: how far you see",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud.-0.06",
+       "@end"
+      ],
+      "text": "FEW",
+      "xy": [
+       1120,
+       330
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few,-0.06",
+       "@end"
+      ],
+      "text": "SCT",
+      "xy": [
+       1120,
+       460
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few, scattered,-0.06",
+       "@end"
+      ],
+      "text": "BKN",
+      "xy": [
+       1120,
+       590
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few, scattered, broken,-0.06",
+       "@end"
+      ],
+      "text": "OVC",
+      "xy": [
+       1120,
+       720
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few, scattered, broken, overcast. And the ceiling:-0.06",
+       "@end"
+      ],
+      "text": "Ceiling",
+      "xy": [
+       1480,
+       655
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few, scattered, broken, overcast. And the ceiling: the lowest layer that is broken or overcast.",
+     "cite": [
+      "awh-24-11",
+      "awh-24-16"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Dewpoint",
+   "about": "Two thermometers: the temperature falls to the dewpoint, and fog comes",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "thermo",
+      "box": [
+       240,
+       200,
+       560
+      ],
+      "t": 0.1,
+      "fs": 40,
+      "temp": [
+       [
+        0,
+        24
+       ],
+       [
+        "@d1>Dewpoint: cool the air down to it, and water drops come out.+0.04",
+        24
+       ],
+       [
+        "@d1>Dewpoint: cool the air down to it, and water drops come out. Temperature and dewpoint+0.04",
+        12
+       ]
+      ],
+      "dew": [
+       [
+        0,
+        11
+       ]
+      ],
+      "gap": "@d1>Dewpoint: cool the air down to it, and water drops come out. Temperature and dewpoint-0.06",
+      "range": [
+       0,
+       30
+      ],
+      "h": 520
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Dewpoint: cool the air down to it, and-0.06",
+       "@d1>Dewpoint: cool the air down to it, and water drops come out.+0.04"
+      ],
+      "text": "Water comes out",
+      "xy": [
+       1330,
+       420
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Dewpoint: cool the air down to it, and water drops come out. Temperature and dewpoint-0.06",
+       "@end"
+      ],
+      "text": "Close together?",
+      "xy": [
+       1330,
+       400
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>Dewpoint: cool the air down to it, and water drops come out. Temperature and dewpoint close together?-0.06",
+       "@end"
+      ],
+      "text": "Fog, low clouds",
+      "xy": [
+       1330,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Dewpoint: cool the air down to it, and water drops come out. Temperature and dewpoint close together? Expect fog, or low clouds.",
+     "cite": [
+      "awh-18-2",
+      "awh-12-3"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Winds aloft and PIREP",
+   "about": "3D: the Cessna over the land with wind arrows; a report from another airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "nav",
+    "cam": {
+     "follow": "you",
+     "p": [
+      -0.011,
+      -0.033,
+      14
+     ],
+     "t": [
+      0.004,
+      0.06,
+      -4
+     ],
+     "hfov": 52,
+     "turn": true
+    },
+    "planes": {
+     "you": {
+      "k": 0.0065,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -3,
+         -9,
+         4500
+        ],
+        "hdg": 290
+       },
+       {
+        "t": "@end",
+        "p": [
+         -4.2,
+         -8.6,
+         4500
+        ],
+        "hdg": 290
+       }
+      ],
+      "drop": false
+     }
+    },
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@e1-0.1",
+       "@e1>Winds aloft: the forecast of wind and temperature up where you fly.+0.04"
+      ],
+      "svg": "<path d=\"M1500.0 250.0L1181.0 250.0\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M1130.0 250.0L1193.8 210.4L1193.8 289.6Z\" fill=\"#1565A8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1500.0 250.0L1181.0 250.0\" stroke=\"#1565A8\" stroke-width=\"22\" /><path d=\"M1440.0 360.0L1121.0 360.0\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M1070.0 360.0L1133.8 320.4L1133.8 399.6Z\" fill=\"#1565A8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1440.0 360.0L1121.0 360.0\" stroke=\"#1565A8\" stroke-width=\"22\" /><path d=\"M1380.0 470.0L1061.0 470.0\" stroke=\"#fff\" stroke-width=\"32\" /><path d=\"M1010.0 470.0L1073.8 430.4L1073.8 509.6Z\" fill=\"#1565A8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1380.0 470.0L1061.0 470.0\" stroke=\"#1565A8\" stroke-width=\"22\" />"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1-0.1",
+       "@e1>Winds aloft: the forecast of wind and temperature up where you fly.+0.04"
+      ],
+      "text": "Winds aloft",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Winds aloft: the forecast of wind and temperature up where you fly.-0.06",
+       "@end"
+      ],
+      "text": "PIREP: a pilot reports",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "cards": [
+     {
+      "type": "phone",
+      "box": [
+       1230,
+       200,
+       620
+      ],
+      "t": "@e1>Winds aloft: the forecast of wind and temperature up where you fly.-0.06",
+      "fs": 42,
+      "who": "A pilot ahead",
+      "sub": null,
+      "msgs": [
+       {
+        "t": "@e1>Winds aloft: the forecast of wind and temperature up where you fly. And a PIREP:-0.06",
+        "text": "Light bumps at 4,500 feet. Clouds higher up."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Winds aloft: the forecast of wind and temperature up where you fly. And a PIREP: a report from a pilot who is up there.",
+     "cite": [
+      "awh-27-4",
+      "awh-24-26"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three warnings",
+   "about": "Three steps: AIRMET, SIGMET, Convective SIGMET",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       260,
+       220,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "AIRMET: small airplanes, watch out",
+        "t": "@f1>Now the warnings.-0.06",
+        "q": "moderate turbulence, moderate ice"
+       },
+       {
+        "k": "2",
+        "name": "SIGMET: every airplane, watch out",
+        "t": "@f1>Now the warnings. AIRMET: dangerous for small airplanes, like moderate turbulence.-0.06",
+        "q": "severe turbulence, severe ice"
+       },
+       {
+        "k": "3",
+        "name": "Convective SIGMET: thunderstorms",
+        "t": "@f1>Now the warnings. AIRMET: dangerous for small airplanes, like moderate turbulence. SIGMET: dangerous for every airplane, like severe turbulence.-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Now the warnings. AIRMET: dangerous for small airplanes, like moderate turbulence. SIGMET: dangerous for every airplane, like severe turbulence. And Convective SIGMET: thunderstorms.",
+     "cite": [
+      "awh-26-15",
+      "awh-26-16",
+      "awh-26-5",
+      "awh-26-7"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "VFR weather minimums",
+   "about": "A cloud with three distances: 500 feet below, 1,000 above, 2,000 beside",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g fill=\"#fff\" stroke=\"#B9C6CF\" stroke-width=\"5\"><ellipse cx=\"960\" cy=\"520\" rx=\"300\" ry=\"95\"/><circle cx=\"850\" cy=\"460\" r=\"95\"/><circle cx=\"1020\" cy=\"435\" r=\"125\"/><circle cx=\"1150\" cy=\"490\" r=\"80\"/></g><ellipse cx=\"960\" cy=\"540\" rx=\"292\" ry=\"70\" fill=\"#fff\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@m1>And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace: {3|three} miles.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M960.0 620.0L960.0 737.5\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M960.0 770.0L934.8 729.4L985.2 729.4Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 620.0L960.0 737.5\" stroke=\"#FF5E1A\" stroke-width=\"14\" /><g transform=\"translate(960 770)\"></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@m1>And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace: {3|three} miles. {500|five hundred} feet below the cloud,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M960.0 305.0L960.0 222.5\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M960.0 190.0L985.2 230.6L934.8 230.6Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M960.0 305.0L960.0 222.5\" stroke=\"#FF5E1A\" stroke-width=\"14\" /><g transform=\"translate(960 190)\"></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@m1>And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace: {3|three} miles. {500|five hundred} feet below the cloud, {1,000|one thousand} above,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1270.0 520.0L1567.5 520.0\" stroke=\"#fff\" stroke-width=\"24\" /><path d=\"M1600.0 520.0L1559.4 545.2L1559.4 494.8Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1270.0 520.0L1567.5 520.0\" stroke=\"#FF5E1A\" stroke-width=\"14\" /><g transform=\"translate(1600 520)\"></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@m1>And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace:-0.06",
+       "@end"
+      ],
+      "text": "3 miles",
+      "xy": [
+       330,
+       420
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@m1>And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace: {3|three} miles.-0.06",
+       "@end"
+      ],
+      "text": "500 feet",
+      "xy": [
+       960,
+       835
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@m1>And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace: {3|three} miles. {500|five hundred} feet below the cloud,-0.06",
+       "@end"
+      ],
+      "text": "1,000 feet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@m1>And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace: {3|three} miles. {500|five hundred} feet below the cloud, {1,000|one thousand} above,-0.06",
+       "@end"
+      ],
+      "text": "2,000 feet",
+      "xy": [
+       1690,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "m1",
+     "text": "And the VFR weather minimums: so much you must see, and so far you stay away from clouds. In most of our airspace: {3|three} miles. {500|five hundred} feet below the cloud, {1,000|one thousand} above, {2,000|two thousand} beside it.",
+     "cite": [
+      "cfr-91-155"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: 2,000 feet; 4,000 feet. The answer: 4,000 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. Few clouds at {2,000|two thousand}, broken at {4,000|four thousand}.-0.06",
+        "text": "2,000 feet"
+       },
+       {
+        "t": "@g1>Your turn. Few clouds at {2,000|two thousand}, broken at {4,000|four thousand}. What is-0.06",
+        "text": "4,000 feet"
+       }
+      ],
+      "q": "FEW020 BKN040",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. Few clouds at {2,000|two thousand}, broken at {4,000|four thousand}. What is the ceiling?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "{4,000|four thousand}. Few is never a ceiling.",
+     "cite": [
+      "awh-24-16"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Plan a Complete Flight",
+ "enddemo": "wend",
+ "course": "planning",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D people, land, airport and Cessna (no AI footage), and from the FAA chart, graphs and form of the practice flight. The voices are computer voices (Kokoro)."
+}

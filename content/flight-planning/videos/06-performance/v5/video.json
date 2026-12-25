@@ -1,0 +1,647 @@
+{
+ "id": "fp-06-v5",
+ "module": 6,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Performance: five mistakes and a recap",
+ "music": 1,
+ "poster": 12,
+ "verify": [
+  "The practice flight, its weather, NOTAMs, TFR, times and people are made up for training. The airplane of the performance numbers is the sample airplane of the FAA testing supplement, not the Cessna in the pictures.",
+  "Written from FAA texts read in December 2026 (see the sources of each line). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "LIST",
+   "chapter": "Mistake 1: only the roll",
+   "about": "A takeoff from the side: the wheels leave the ground at 865 feet, the tree is cleared at 1,415",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"800\" width=\"1920\" height=\"280\" fill=\"#7DB56B\"/><rect x=\"120\" y=\"790\" width=\"1720\" height=\"30\" fill=\"#5E666B\"/><path d=\"M1560 790v-190\" stroke=\"#6B4A2B\" stroke-width=\"20\"/><circle cx=\"1560\" cy=\"560\" r=\"96\" fill=\"#2F7D3B\"/>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "",
+      "keys": [
+       {
+        "t": 0,
+        "x": 220,
+        "y": 735
+       },
+       {
+        "t": "@a1>{5|five} mistakes with performance. Mistake {1|one}: only the ground roll.+0.04",
+        "x": 1040,
+        "y": 735
+       },
+       {
+        "t": "@a1>{5|five} mistakes with performance. Mistake {1|one}: only the ground roll. {865|eight hundred sixty-five} feet sounds great. But at {865|eight hundred sixty-five} feet, you are not over the trees.+0.04",
+        "x": 1040,
+        "y": 735
+       },
+       {
+        "t": "@a1>{5|five} mistakes with performance. Mistake {1|one}: only the ground roll. {865|eight hundred sixty-five} feet sounds great. But at {865|eight hundred sixty-five} feet, you are not over the trees. Your number is the total:+0.34",
+        "x": 1540,
+        "y": 400,
+        "rot": -14
+       }
+      ],
+      "side": 300
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>{5|five} mistakes with performance. Mistake {1|one}:-0.06",
+       "@end"
+      ],
+      "text": "1 Only the ground roll",
+      "xy": [
+       960,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@a1>{5|five} mistakes with performance. Mistake {1|one}: only the ground roll.-0.06",
+       "@end"
+      ],
+      "text": "865",
+      "xy": [
+       1040,
+       890
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>{5|five} mistakes with performance. Mistake {1|one}: only the ground roll. {865|eight hundred sixty-five} feet sounds great. But at {865|eight hundred sixty-five} feet, you are not over the trees. Your number is the total:-0.06",
+       "@end"
+      ],
+      "text": "1,415",
+      "xy": [
+       1560,
+       890
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "{5|five} mistakes with performance. Mistake {1|one}: only the ground roll. {865|eight hundred sixty-five} feet sounds great. But at {865|eight hundred sixty-five} feet, you are not over the trees. Your number is the total: {1,415|one thousand four hundred fifteen}.",
+     "cite": [
+      "akts-40",
+      "phak-11-14"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Mistake 2: the notes",
+   "about": "Jordan reads the handbook beside the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "p": [
+      -7.6,
+      -9.6,
+      1.7
+     ],
+     "t": [
+      1.9,
+      -0.3,
+      1.15
+     ],
+     "hfov": 46
+    },
+    "folk": [
+     {
+      "id": "jordan",
+      "at": [
+       -2.6,
+       -2.4,
+       0
+      ],
+      "face": 195,
+      "pose": "clip",
+      "mood": "think",
+      "hold": {
+       "L": {
+        "kind": "clipboard"
+       }
+      },
+      "keys": [
+       {
+        "t": "@b1>Mistake {2|two}: the notes are not read. Full throttle, flaps up, mixture leaned: that is how the numbers were made. And on grass, or on a wet runway, you need more. How much?+0.04",
+        "look": "cam",
+        "mood": "smile"
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>Mistake {2|two}:-0.06",
+       "@b1>Mistake {2|two}: the notes are not read. Full throttle, flaps up, mixture leaned: that is how the numbers were made.+0.04"
+      ],
+      "text": "2 The notes are not read",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Mistake {2|two}: the notes are not read. Full throttle, flaps up, mixture leaned: that is how the numbers were made.-0.06",
+       "@end"
+      ],
+      "text": "Grass, wet: more runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Mistake {2|two}: the notes are not read. Full throttle, flaps up, mixture leaned: that is how the numbers were made. And on grass, or on a wet runway, you need more. How much? That is in the book of your airplane.",
+     "cite": [
+      "akts-40",
+      "phak-11-21",
+      "phak-11-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Mistakes 3 and 4",
+   "about": "Two cards: true wind to magnetic; below 29.92 add, above take away",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       260,
+       230,
+       1400
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "3",
+        "name": "True wind, magnetic runway",
+        "t": "@c1>Mistake {3|three}:-0.06",
+        "q": "first change the wind"
+       },
+       {
+        "k": "4",
+        "name": "Pressure altitude, wrong way round",
+        "t": "@c1>Mistake {3|three}: a true wind, and a magnetic runway. Change the wind first, then compare. Mistake {4|four}:-0.06"
+       }
+      ],
+      "tone": "hot"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Mistake {3|three}: a true wind, and a magnetic runway. Change the wind first, then compare. Mistake {4|four}: the pressure altitude, the wrong way round.-0.06",
+       "@end"
+      ],
+      "text": "Below 29.92: add",
+      "xy": [
+       620,
+       800
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@c1>Mistake {3|three}: a true wind, and a magnetic runway. Change the wind first, then compare. Mistake {4|four}: the pressure altitude, the wrong way round. Below {29.92|twenty-nine point nine two}, you add.-0.06",
+       "@end"
+      ],
+      "text": "Above: take away",
+      "xy": [
+       1330,
+       800
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Mistake {3|three}: a true wind, and a magnetic runway. Change the wind first, then compare. Mistake {4|four}: the pressure altitude, the wrong way round. Below {29.92|twenty-nine point nine two}, you add. Above, you take away.",
+     "cite": [
+      "phak-11-3",
+      "awh-3-15"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Mistake 5: no margin",
+   "about": "3D: the Cessna gets off the ground late, close to the end of the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -34,
+      1262,
+      7
+     ],
+     "t": [
+      0,
+      1160,
+      4
+     ],
+     "hfov": 48
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        820
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": 9.5,
+       "at": [
+        0,
+        1165
+       ],
+       "up": 0,
+       "pitch": 3
+      },
+      {
+       "t": 11,
+       "at": [
+        0,
+        1212
+       ],
+       "up": 0.8,
+       "pitch": 7
+      },
+      {
+       "t": 13.5,
+       "at": [
+        0,
+        1296
+       ],
+       "up": 9,
+       "pitch": 8
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        1500
+       ],
+       "up": 34,
+       "pitch": 8
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "rw": {
+       "len": 1219
+      },
+      "cross": false,
+      "twy": false,
+      "ramp": false,
+      "std": false
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@d1>Mistake {5|five}:-0.06",
+       "@d1>Mistake {5|five}: no margin. The numbers in the book come from a new airplane, on a test flight. Yours is older, and you are not a test pilot.+0.04"
+      ],
+      "text": "5 No margin",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Mistake {5|five}: no margin. The numbers in the book come from a new airplane, on a test flight. Yours is older, and you are not a test pilot.-0.06",
+       "@end"
+      ],
+      "text": "Warmer, heavier, less wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Mistake {5|five}: no margin. The numbers in the book come from a new airplane, on a test flight. Yours is older, and you are not a test pilot. So calculate a bit warmer, a bit heavier, and with less headwind.",
+     "cite": [
+      "phak-11-20",
+      "phak-11-new"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -18,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Recap",
+   "about": "Five points with check marks",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       420,
+       200,
+       1080
+      ],
+      "t": 0.2,
+      "fs": 62,
+      "items": [
+       {
+        "t": "@e1>The recap.-0.06",
+        "name": "Pressure altitude",
+        "ok": true,
+        "vt": "@e1>The recap.-0.06"
+       },
+       {
+        "t": "@e1>The recap. Pressure altitude.-0.06",
+        "name": "Temperature",
+        "ok": true,
+        "vt": "@e1>The recap. Pressure altitude.-0.06"
+       },
+       {
+        "t": "@e1>The recap. Pressure altitude. Temperature.-0.06",
+        "name": "Weight",
+        "ok": true,
+        "vt": "@e1>The recap. Pressure altitude. Temperature.-0.06"
+       },
+       {
+        "t": "@e1>The recap. Pressure altitude. Temperature. Weight.-0.06",
+        "name": "Wind from the front",
+        "ok": true,
+        "vt": "@e1>The recap. Pressure altitude. Temperature. Weight.-0.06"
+       },
+       {
+        "t": "@e1>The recap. Pressure altitude. Temperature. Weight. The wind from the front.-0.06",
+        "name": "Total distance, with a margin",
+        "ok": true,
+        "vt": "@e1>The recap. Pressure altitude. Temperature. Weight. The wind from the front.-0.06"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The recap. Pressure altitude. Temperature. Weight. The wind from the front. Then the total distance, and the runway must be longer, with a margin. Now click Study, step {6|six}. The FAA chart is waiting, and you draw the line.",
+     "cite": [
+      "cfr-91-103",
+      "akts-40"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Yes, it fits; No, there is no margin. The answer: No, there is no margin",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. A runway of {1,600|one thousand six hundred} feet, with trees at the end. Your chart says:-0.06",
+        "text": "Yes, it fits"
+       },
+       {
+        "t": "@g1>Your turn. A runway of {1,600|one thousand six hundred} feet, with trees at the end. Your chart says: roll {900|nine hundred}, total {1,550|one thousand five hundred fifty}.-0.06",
+        "text": "No, there is no margin"
+       }
+      ],
+      "q": "1,550 of 1,600 feet",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. A runway of {1,600|one thousand six hundred} feet, with trees at the end. Your chart says: roll {900|nine hundred}, total {1,550|one thousand five hundred fifty}. Do you go?",
+     "cite": [],
+     "wait": 2
+    },
+    {
+     "id": "h1",
+     "text": "No. Only {50|fifty} feet are left. That is no margin.",
+     "cite": [
+      "phak-11-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Plan a Complete Flight",
+ "enddemo": "wend",
+ "course": "planning",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D people, land, airport and Cessna (no AI footage), and from the FAA chart, graphs and form of the practice flight. The voices are computer voices (Kokoro)."
+}

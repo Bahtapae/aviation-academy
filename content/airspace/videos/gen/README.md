@@ -15,3 +15,4 @@ Airspace from zero, in parts of 5 videos, each 1:55 to 2:05.
 - `scanas.py CFGS VIDEO` lists numbers that show before a voice says them; `emptyas.py CFGS` lists drawn shots that stay empty for a while. CFGS comes from `make.py --plan --cfgs out.json`.
 - The region, its airports, frequencies and hours are fictional (Section 8's own chart). Rules are from the AIM and 14 CFR (`../refs.json`). `VERIFY` notes in each SCRIPT.md are for the flight instructor who reviews them.
 - The voice says the verb "use" like the noun: write `{use|yooz}`. The verb "close" the other way round: `{close|cloze}`.
+- Part 14 (`air14.py`, December 25, 2026) is about interceptions: the jet and the helicopter are `walkaround/src/plan/demo/military.js`, flown in `nvworld.js`. Facts: AIM 5-6-13, 5-6-14 and 5-6-16. The same jet flies beside the student in Study, part 6 (`walkaround/src/airspace/scene3d-jet.js`).

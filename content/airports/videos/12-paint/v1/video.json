@@ -1,0 +1,778 @@
+{
+ "id": "ap-12-v1",
+ "module": 12,
+ "n": 1,
+ "type": "Start here",
+ "title": "The colors on the ground",
+ "music": 3,
+ "poster": 20,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "An airport from above",
+   "about": "3D: over a small airport with a runway, a taxiway and a ramp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -560,
+      -420,
+      330
+     ],
+     "t": [
+      -60,
+      560,
+      0
+     ],
+     "hfov": 54
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        60
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        190
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": 0,
+      "t1": "@end",
+      "p": [
+       -430,
+       -260,
+       250
+      ],
+      "t": [
+       -70,
+       520,
+       0
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Look at an airport from above. Gray strips, lines, big numbers, white stripes. It looks like a secret language. But it is easy, because-0.06",
+       "@end"
+      ],
+      "text": "The paint talks to you",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Look at an airport from above. Gray strips, lines, big numbers, white stripes. It looks like a secret language. But it is easy, because the paint talks to you. After these videos, you can read it.",
+     "cite": [
+      "aim-2-3-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Ramp, taxiway, runway",
+   "about": "3D from above: the ramp, then the taxiway, then the runway light up one after the other",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -420,
+      40,
+      250
+     ],
+     "t": [
+      -120,
+      420,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "paint": [
+       {
+        "k": "box",
+        "at": [
+         -238,
+         400
+        ],
+        "w": 176,
+        "l": 330,
+        "c": "#FF5E1A",
+        "o": 0.42,
+        "t": [
+         "@b1>First, the {3|three} places. One:-0.06",
+         "@b1>First, the {3|three} places. One: the ramp. Here, airplanes park, and people get in and out.-0.06"
+        ]
+       },
+       {
+        "k": "box",
+        "at": [
+         -108,
+         750
+        ],
+        "w": 15,
+        "l": 1500,
+        "c": "#FF5E1A",
+        "o": 0.72,
+        "t": [
+         "@b1>First, the {3|three} places. One: the ramp. Here, airplanes park, and people get in and out. Two:-0.06",
+         "@b1>First, the {3|three} places. One: the ramp. Here, airplanes park, and people get in and out. Two: the taxiway. This is the road for airplanes. It leads from the ramp to the runway.-0.06"
+        ]
+       },
+       {
+        "k": "box",
+        "at": [
+         0,
+         750
+        ],
+        "w": 30,
+        "l": 1500,
+        "c": "#FF5E1A",
+        "o": 0.62,
+        "t": [
+         "@b1>First, the {3|three} places. One: the ramp. Here, airplanes park, and people get in and out. Two: the taxiway. This is the road for airplanes. It leads from the ramp to the runway. Three:-0.06",
+         null
+        ]
+       }
+      ]
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@b1>First, the {3|three} places. One:-0.06",
+       "@end"
+      ],
+      "text": "Ramp",
+      "p": [
+       -238,
+       400,
+       0
+      ],
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>First, the {3|three} places. One: the ramp. Here, airplanes park, and people get in and out. Two:-0.06",
+       "@end"
+      ],
+      "text": "Taxiway",
+      "p": [
+       -108,
+       330,
+       0
+      ],
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>First, the {3|three} places. One: the ramp. Here, airplanes park, and people get in and out. Two: the taxiway. This is the road for airplanes. It leads from the ramp to the runway. Three:-0.06",
+       "@end"
+      ],
+      "text": "Runway",
+      "p": [
+       0,
+       330,
+       0
+      ],
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "First, the {3|three} places. One: the ramp. Here, airplanes park, and people get in and out. Two: the taxiway. This is the road for airplanes. It leads from the ramp to the runway. Three: the runway. Here, airplanes take off and land.",
+     "cite": [
+      "aim-2-3-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "White or yellow",
+   "about": "3D: the white paint of the runway at the right, the yellow paint of the taxiway at the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -66,
+      -44,
+      30
+     ],
+     "t": [
+      -34,
+      60,
+      0
+     ],
+     "hfov": 62
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        24
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        26
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@c1>Now the most important rule of all: look at the color.-0.06",
+       "@end"
+      ],
+      "text": "White: runway",
+      "p": [
+       0,
+       60,
+       0
+      ],
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>Now the most important rule of all: look at the color. White paint belongs to the runway.-0.06",
+       "@end"
+      ],
+      "text": "Yellow: taxiway",
+      "p": [
+       -78,
+       3,
+       0
+      ],
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>Now the most important rule of all: look at the color. White paint belongs to the runway. Yellow paint belongs to the taxiway. Yellow is also every line-0.06",
+       "@end"
+      ],
+      "text": "And stop lines, and closed places",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the most important rule of all: look at the color. White paint belongs to the runway. Yellow paint belongs to the taxiway. Yellow is also every line where you must stop, and every place that is closed or dangerous.",
+     "cite": [
+      "aim-2-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A quick check",
+   "about": "3D: the Cessna rolls on the taxiway over the yellow line; then a Cessna on the runway over white lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -126,
+      150,
+      7
+     ],
+     "t": [
+      -105,
+      185,
+      0
+     ],
+     "hfov": 60
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "lin": true,
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        160
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway.-0.06",
+       "at": [
+        -108,
+        182
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway.-0.01",
+       "at": [
+        0,
+        190
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        246
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "cams": [
+     {
+      "t0": "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway.-0.04",
+      "t1": "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway.-0.01",
+      "p": [
+       -17,
+       172,
+       7
+      ],
+      "t": [
+       4,
+       214,
+       0
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>So here is a quick check while you roll.-0.06",
+       "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway.-0.06"
+      ],
+      "text": "Yellow: taxiway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway.-0.06",
+       "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway. White lines? You are on a runway!+0.04"
+      ],
+      "text": "White: runway!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>So here is a quick check while you roll. Yellow lines around you? You are on a taxiway. White lines? You are on a runway! Is that what you wanted? Then good.-0.06",
+       "@end"
+      ],
+      "text": "Lost? Tell the controller",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So here is a quick check while you roll. Yellow lines around you? You are on a taxiway. White lines? You are on a runway! Is that what you wanted? Then good. If not, or if you are lost, tell the controller at once. That is no shame. It is what good pilots do.",
+     "cite": [
+      "aim-2-3-2",
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where the tower begins",
+   "about": "3D: the edge of the ramp with a solid and a dashed yellow line; the Cessna waits before it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -176,
+      282,
+      13
+     ],
+     "t": [
+      -148,
+      303,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -170,
+        300
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@end",
+       "at": [
+        -166,
+        300
+       ],
+       "up": 0,
+       "hdg": 90
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@e1>Between the ramp and the taxiway, there is a special line. One yellow line is solid, and beside it, one is dashed. On the solid side,-0.06",
+       "@end"
+      ],
+      "text": "Solid side: you",
+      "p": [
+       -166,
+       311,
+       0
+      ],
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Between the ramp and the taxiway, there is a special line. One yellow line is solid, and beside it, one is dashed. On the solid side, on the ramp, you move on your own.-0.06",
+       "@end"
+      ],
+      "text": "Dashed side: the tower",
+      "p": [
+       -138,
+       306,
+       0
+      ],
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>Between the ramp and the taxiway, there is a special line. One yellow line is solid, and beside it, one is dashed. On the solid side, on the ramp, you move on your own. On the dashed side, the tower is the boss. So, at an airport with a tower:-0.06",
+       "@end"
+      ],
+      "text": "First call Ground",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Between the ramp and the taxiway, there is a special line. One yellow line is solid, and beside it, one is dashed. On the solid side, on the ramp, you move on your own. On the dashed side, the tower is the boss. So, at an airport with a tower: first call Ground, and only then cross this line.",
+     "cite": [
+      "aim-2-3-6",
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: A taxiway; A runway; The ramp. The answer: A runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You roll, and-0.06",
+        "text": "A taxiway"
+       },
+       {
+        "t": "@g1>Your turn. You roll, and the big stripes in front of you-0.06",
+        "text": "A runway"
+       },
+       {
+        "t": "@g1>Your turn. You roll, and the big stripes in front of you are white.-0.06",
+        "text": "The ramp"
+       }
+      ],
+      "q": "White stripes in front of you",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You roll, and the big stripes in front of you are white. What is in front of you?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "A runway. White paint belongs to runways.",
+     "cite": [
+      "aim-2-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

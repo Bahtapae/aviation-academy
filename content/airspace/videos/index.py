@@ -3,7 +3,7 @@
 
     python3 content/airspace/videos/index.py
 
-Thirteen parts of five videos, from zero, in teaching order. As in Sections 4 to 6 the video files are not in the repo: they
+Fourteen parts of five videos, from zero, in teaching order. As in Sections 4 to 6 the video files are not in the repo: they
 are on Bunny Stream, and bunny.json (gen/upload.py) maps each video id to its MP4 address. Captions, posters and transcripts
 stay here. A part is listed once its five videos are finished (their meta.json) and playable (an address in bunny.json for
 that same render); until then it is under "coming". DRAFT=1 lists the unfinished parts too, with their scripts as
@@ -24,7 +24,8 @@ MODULES = [(1, '01-start', 'Start here: rooms you cannot see', '#study/1'),
            (10, '10-special', 'Special places: restricted, prohibited, military', '#study/3'),
            (11, '11-notams', 'News of the day: NOTAMs and TFRs', '#study/3'),
            (12, '12-rules', 'Rules of the air: how high, how low, who goes first', '#study/4'),
-           (13, '13-flights', 'Your flight: go, ask first, or stay out', '#study/5')]
+           (13, '13-flights', 'Your flight: go, ask first, or stay out', '#study/5'),
+           (14, '14-intercept', 'A military airplane beside you', '#study/6')]
 shown = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
 
 

@@ -13,16 +13,18 @@ A static site: GitHub Pages serves this folder as it is, there is no server and 
 | `/` (`index.html`) | The front page. It is also the master for every other course page |
 | `course/<id>/` | One page for each of the eleven sections, always in three steps: 1 Watch (videos), 2 Study, 3 Test. **Made by `node scripts/build-pages.mjs`, never by hand.** Ids: `becoming basics flight systems performance weather airports airspace navigation judgment planning` |
 | `how-it-works/`, `sources/`, `404.html` | The text pages, made by the same script |
-| `basics/ aero/ systems/ performance/ weather/ airports/ airspace/ navigation/ flight/ cockpit/ planning/` | The lesson apps of Sections 2 to 11. Study is `#study`, the test is `#test` (Section 10: `flight/?start=study`, `cockpit/#test`) |
+| `becoming/ basics/ aero/ systems/ performance/ weather/ airports/ airspace/ navigation/ flight/ cockpit/ planning/` | The lesson apps of Sections 1 to 11. Study is `#study`, the test is `#test` (Section 10: `flight/?start=study`, `cockpit/#test`) |
+| `emergencies/` | "When something goes wrong", 30 more exercises of Section 10. The same engine as Section 1 (`walkaround/src/becoming/`), with its own lessons in `walkaround/src/emergency/`; built by `node walkaround/build-emergencies.mjs` (run it inside `walkaround/`) |
 | `walkaround/`, `test-yourself/` | Explore the Cessna, and the whole flight on your own |
 | `#/course/3` and other old addresses | Sent on to the new ones by `assets/site.js` |
 | `#/drafts` | The first ten lesson drafts (built from `vault/` into `data/curriculum.json`). Only the owner sees them, with developer mode on in Settings |
 
 Where things are:
 
-- `assets/course.js`: the list of sections, a student's progress (`placeOf`), the front page, the section pages, and Section 1. `assets/sections.js`: what each section page says. `assets/site.js`: the router, the outline and Settings. `assets/basics-videos.js`: the video list and player of every section. `assets/drafts.js`: the old drafts.
+- `assets/course.js`: the list of sections, a student's progress (`placeOf`), the front page and the section pages. `assets/sections.js`: what each section page says. `assets/site.js`: the router, the outline and Settings. `assets/basics-videos.js`: the video list and player of every section. `assets/drafts.js`: the old drafts.
 - A section is finished when its test is passed with 70 percent (`PASS` in `assets/course.js`; the lesson apps use `walkaround/src/passline.js`).
-- `content/<section>/videos/`: scripts, captions and covers of the videos (Section 11: `content/flight-planning/videos`). Most video files are on Bunny Stream, not in this repo.
+- `content/<section>/videos/`: scripts, captions and covers of the videos (Section 11: `content/flight-planning/videos`). Most video files are on Bunny Stream, not in this repo. `python3 content/key-points.py <part>` writes the page for the flight instructor: every sentence of a part with its source.
+- `docs/acs-coverage.md`: the course compared with every knowledge and risk point of the FAA's private pilot standards: taught, in part, missing. Written by `python3 content/acs/build.py`; change the lists there when a lesson is added.
 - After a change to `index.html`, `assets/sections.js`, the list of sections or a videos `index.json`, run `node scripts/build-pages.mjs`. When the site moves to another address, change `SITE` in `scripts/site.mjs`, run it again and build every lesson app again.
 - Share pictures (`assets/share/`) come from `node walkaround/capture-share.cjs`.
 
@@ -65,7 +67,10 @@ Where things are:
 | `node tests/videos.cjs [ids]` | The video player in every section: next video, going on where the student stopped, watched marks, progress |
 | `node scripts/verify-numbers.mjs` | Recomputes every number in worked examples and answer keys (density altitude, load factor, chart interpolation, margins) and checks the notes state them |
 | `python3 scripts/diagrams.py` | Regenerates the SVG diagrams from computed geometry |
-| `node tests/section1.mjs [url]` | A brand-new student's journey through the new home page and Section 1: mouse, keyboard-only sorting, phone with bottom sheet, reduced motion, dark theme |
+| `node tests/section1.mjs [url]` | A brand-new student's way from the front page through Section 1 |
+| `node tests/becoming.cjs` | Section 1: every exercise of Study and the test of 50 questions |
+| `node tests/emergencies.cjs` | Section 10, "When something goes wrong": every exercise, on a computer and a phone |
+| `node tests/airspace.cjs`, `node tests/airspace-jet.cjs [computer\|phone]` | Section 8: Study and the test; the part with the military jet |
 | `node tests/journey.mjs [url]` | End-to-end browser test of the learner journey. Needs Playwright and a static server on the repo root (e.g. `python3 -m http.server 8765`). |
 | `node walkaround/validate-bank.mjs [--report]` | Validates the Pilot Judgment and Risk question bank (run from `walkaround/`) |
 | `node walkaround/check-basics.mjs [--doc]` | Checks Section 2's 55 parts (views, Study text, sources, a Test question that never names its part, and that every model part they use exists); `--doc` writes `docs/airplane-basics.md` |

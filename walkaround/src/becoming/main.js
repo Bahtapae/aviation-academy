@@ -1,4 +1,4 @@
-// Section 1, Becoming a pilot: Study (six parts, 47 exercises) and the Test (50 questions). The videos are on the section's own page.
+// Section 1, Becoming a pilot: Study (six parts, 50 exercises) and the Test (50 questions). The videos are on the section's own page.
 //   #study, #study/2, #study/2/months    the parts, a part, one exercise
 //   #test, #test/results                 the test, the last result
 import { createStore, focus } from './ui.js';

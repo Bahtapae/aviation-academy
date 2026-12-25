@@ -39,6 +39,7 @@ import { buildAirspace, RO, sayFt } from './scene3d-shells.js';
 import { lineMat, makeLine, setLinePoints } from './scene3d-mat.js';
 import { buildDress } from './scene3d-dress.js';
 import { buildSky } from './scene3d-sky.js';
+import { createJet } from './scene3d-jet.js';
 
 const [X0, Y0, X1, Y1] = BOUNDS;
 const U = (ft) => ftToUnits(ft);
@@ -97,7 +98,8 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   lt = performance.now(); const A = buildAirspace(T, { towerOpen }); scene.add(A.root); lap('airspace');
   const layers = { b: true, c: true, d: true, esfc: true, e: true, g: true, a: true, veil: true, sua: true, tfr: false };
   const groupVisible = (grp) => { for (const [k, gs] of Object.entries(GROUP_OF_LAYER)) if (gs.includes(grp)) return layers[k]; return true; };
-  const applyLayers = () => { for (const el of A.els.values()) { el.visible = groupVisible(el.group); el.obj.visible = el.visible; } dirty(); };
+  let quiet = false;                                                    // while a jet is beside the airplane, no airspace is drawn
+  const applyLayers = () => { for (const el of A.els.values()) { el.visible = groupVisible(el.group) && !quiet; el.obj.visible = el.visible; } dirty(); };
   applyLayers();
   // line widths are in device pixels: scale them with the pixel ratio so lines look the same on every screen
   const PR = renderer.getPixelRatio();
@@ -225,10 +227,19 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
       plane.add(inner); npLoaded = true; placePlane(); scalePlane(); prog(1, 'ready'); dirty();   // a view set before the model arrived shows it now
     } catch (e) { console.warn('Section 8: the airplane model did not load', e); prog(1, 'ready'); }
   })();
+  // an interception (Study part 6): setJet({ act, you } | null), see scene3d-jet.js. The clock runs only while a jet is there
+  const jet = createJet({ scene, plane, addTag, U, yaw: () => Math.atan2(Math.cos(P.hdg * D2R), Math.sin(P.hdg * D2R)) });
+  function setJet(s) { jet.set(s || null, performance.now() / 1000); if (quiet !== !!s) { quiet = !!s; lights.daySky(quiet); applyLayers(); buildAlt(hiSet); }
+    if (P.bank0 || P.turn0) { P.bank0 = P.turn0 = 0; } placePlane(); dirty(); }
+  function jetStep() {
+    const me = jet.step(performance.now() / 1000, reduced); if (!me) return false;
+    if (me.bank !== (P.bank0 || 0) || me.turn !== (P.turn0 || 0)) { P.bank0 = me.bank; P.turn0 = me.turn; placePlane(); jet.step(performance.now() / 1000, reduced); }
+    return !reduced;
+  }
   function placePlane() {
     if (!P.set) { plane.visible = planeDrop.visible = planeRing.visible = planeBlob.visible = false; planeTag.show = false; sky && sky.follow(); return; }
     const y = U(P.alt), g = U(T.ft(P.x, P.y)); plane.position.set(P.x, y, -P.y);
-    const h = P.hdg * D2R; plane.rotation.set(0, Math.atan2(Math.cos(h), Math.sin(h)), (P.bank || 0) * D2R, 'YXZ');
+    const h = (P.hdg - (P.turn0 || 0)) * D2R; plane.rotation.set(0, Math.atan2(Math.cos(h), Math.sin(h)), 0, 'YXZ'); plane.rotation.x = ((P.bank || 0) + (P.bank0 || 0)) * D2R;
     plane.visible = npLoaded; planeDrop.visible = planeRing.visible = true; planeTag.show = true;
     setLinePoints(planeDrop, [[P.x, y - 0.25, -P.y], [P.x, g + 0.04, -P.y]]);
     const rr = clamp(planeSpan * 0.16, 0.12, 0.6), ring = Array.from({ length: 49 }, (_, i) => { const a = i / 48 * Math.PI * 2, x = P.x + Math.cos(a) * rr, yy = P.y + Math.sin(a) * rr; return [x, U(T.ft(x, yy)) + 0.05, -yy]; });
@@ -240,7 +251,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   }
   function scalePlane() {
     if (!plane.visible) return;
-    const d = camera.position.distanceTo(plane.position), span = clamp(d * (sky && sky.small() ? 0.03 : 0.055), 0.16, 7);   // wingspan in NM: about the same size on screen at every distance
+    const d = camera.position.distanceTo(plane.position), span = clamp(d * (jet.on ? (camera.aspect < 1 ? 0.15 : 0.3) : sky && sky.small() ? 0.03 : 0.055), 0.16, 7);   // wingspan in NM: about the same size on screen at every distance
     if (Math.abs(span - planeSpan) > planeSpan * 0.02) { planeSpan = span; placePlane(); }
     plane.scale.setScalar(span / 11.0);                                                          // the model is in metres, 11 m span
   }
@@ -398,12 +409,12 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     let best = 0, bd = 1e18; A.corners.forEach(([x, y], i) => { const d = (x - camera.position.x) ** 2 + (y + camera.position.z) ** 2; if (d < bd) { bd = d; best = i; } });
     if (best !== corner) { corner = best; }
     rulers.forEach((r, i) => { r.visible = i === corner && !lights.dayOn; });   // Section 9: no height ruler out the windshield
-    scalePlane();
+    scalePlane(); const flying = jet.on && jetStep();
     sky.update();
     const t0 = performance.now(); renderer.render(scene, camera); renderMs = performance.now() - t0; frames++;
     placeTags();
     settled = !active;
-    if (active) kick(); else if (tfr && tfr.visible && (tfr.level === 'hi' || tfr.level === 'hover') && !reduced) { lastT = 0; clearTimeout(pulseT); pulseT = setTimeout(kick, 60); } else lastT = 0;
+    if (active || flying) kick(); else if (tfr && tfr.visible && (tfr.level === 'hi' || tfr.level === 'hover') && !reduced) { lastT = 0; clearTimeout(pulseT); pulseT = setTimeout(kick, 60); } else lastT = 0;
   }
   let settled = false, pulseT = 0;
   // is a point behind the land, seen from the camera? (march the line of sight over the terrain)
@@ -498,7 +509,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); }); });
     feat.dispose(); renderer.dispose(); for (const t of tags.slice()) removeTag(t); if (!labels) host.remove();
   }
-  const state = () => ({ busy: !settled || tweens.length > 0, view: viewId, highlight: hiId, hover: hoverId, tower: towerOpen, tfr: tfrOn, layers: { ...layers }, plane: P.set ? { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg } : null, planeLoaded: npLoaded, renderMs, frames, camera: camState(), mood, ...sky.state(), dress: dress.counts, loadMs });
+  const state = () => ({ busy: !settled || tweens.length > 0, view: viewId, highlight: hiId, hover: hoverId, tower: towerOpen, tfr: tfrOn, layers: { ...layers }, plane: P.set ? { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg } : null, planeLoaded: npLoaded, renderMs, frames, camera: camState(), mood, ...sky.state(), dress: dress.counts, loadMs, jet: jet.state(), shells: [...A.els.values()].filter((e) => e.obj.visible).length });
 
   // first picture: the whole region, the airplane over the valley
   resize();
@@ -507,7 +518,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   { const d0 = REGION.pieces.find((p) => p.id === 'd'); if (d0 && d0.plane) setPlane(d0.plane, { animate: false }); }
   renderer.shadowMap.needsUpdate = true;
   kick();
-  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els,
+  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, setJet, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els,
     // Section 9 (additive): its own tags, objects and redraws on the same scene
     addTag, removeTag, kick, terrain: T, isHidden: hidden, get settled() { return settled; },
     setDaySky: (on) => { lights.daySky(on); for (const t of rulerTags) t.show = !on; dirty(); }, get daySky() { return lights.dayOn; } };

@@ -1,0 +1,754 @@
+{
+ "id": "ap-14-v4",
+ "module": 14,
+ "n": 4,
+ "type": "Watch out",
+ "title": "Red lights: do not cross",
+ "music": 3,
+ "poster": 30,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Behind this line",
+   "about": "3D at night: the holding line; an airplane takes off behind it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -93,
+      509,
+      6.5
+     ],
+     "t": [
+      -52,
+      522,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        200
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": 4,
+       "at": [
+        0,
+        330
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": 8,
+       "at": [
+        0,
+        720
+       ],
+       "up": 6,
+       "hdg": 0,
+       "pitch": 8
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        1500
+       ],
+       "up": 60,
+       "hdg": 0,
+       "pitch": 8
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@a1>The most dangerous place on the ground is the holding line, because behind it,-0.06",
+       "@a1>The most dangerous place on the ground is the holding line, because behind it, airplanes are fast.+0.04"
+      ],
+      "text": "Behind it, airplanes are fast",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The most dangerous place on the ground is the holding line, because behind it, airplanes are fast. So, at some airports, there are extra lights, just before the runway. One kind only warns you. The others say: stop! We look at them, one by one.",
+     "cite": [
+      "aim-2-1-10",
+      "aim-2-1-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Yellow flashes: wake up",
+   "about": "3D at night: the Cessna at the holding line, yellow lights flash left and right",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -93,
+      509,
+      6.5
+     ],
+     "t": [
+      -52,
+      522,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -92,
+        520
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": 3.5,
+       "at": [
+        -70,
+        520
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@end",
+       "at": [
+        -69,
+        520
+       ],
+       "up": 0,
+       "hdg": 90
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1,
+       "guard": [
+        [
+         -66,
+         520,
+         90
+        ]
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@b1>Yellow lights that flash, left and right of the taxiway. Those are runway guard lights. They say:-0.06",
+       "@b1>Yellow lights that flash, left and right of the taxiway. Those are runway guard lights. They say: wake up! Here comes a runway.+0.04"
+      ],
+      "text": "Wake up: a runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>Yellow lights that flash, left and right of the taxiway. Those are runway guard lights. They say: wake up! Here comes a runway. They do not say stop, and they do not say go.-0.06",
+       "@end"
+      ],
+      "text": "You still need the clearance",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Yellow lights that flash, left and right of the taxiway. Those are runway guard lights. They say: wake up! Here comes a runway. They do not say stop, and they do not say go. You still need your clearance.",
+     "cite": [
+      "aim-2-1-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The stop bar",
+   "about": "3D at night: a row of red lights across the taxiway; at the end they go off",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -93,
+      509,
+      6.5
+     ],
+     "t": [
+      -52,
+      522,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -69,
+        520
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@end",
+       "at": [
+        -69,
+        520
+       ],
+       "up": 0,
+       "hdg": 90
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1,
+       "guard": [
+        [
+         -66,
+         520,
+         90
+        ]
+       ],
+       "stop": [
+        [
+         -63,
+         520,
+         90
+        ]
+       ],
+       "stopOn": [
+        0,
+        "@c1>A row of red lights across the taxiway: the stop bar. Red means stop, always. And now listen well. Even if the controller says cross the runway, you never cross a red stop bar. You stay, and you tell the controller. When it is right,+0.34"
+       ],
+       "green": [
+        "@c1>A row of red lights across the taxiway: the stop bar. Red means stop, always. And now listen well. Even if the controller says cross the runway, you never cross a red stop bar. You stay, and you tell the controller. When it is right,+0.54",
+        1000000.0
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@c1>A row of red lights across the taxiway:-0.06",
+       "@c1>A row of red lights across the taxiway: the stop bar. Red means stop, always. And now listen well.+0.04"
+      ],
+      "text": "Stop bar: red is stop",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>A row of red lights across the taxiway: the stop bar. Red means stop, always. And now listen well. Even if the controller says cross the runway,-0.06",
+       "@c1>A row of red lights across the taxiway: the stop bar. Red means stop, always. And now listen well. Even if the controller says cross the runway, you never cross a red stop bar. You stay, and you tell the controller.+0.04"
+      ],
+      "text": "Never cross red",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A row of red lights across the taxiway: the stop bar. Red means stop, always. And now listen well. Even if the controller says cross the runway, you never cross a red stop bar. You stay, and you tell the controller. When it is right, the red lights go off.",
+     "cite": [
+      "aim-2-1-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Red lights along the way",
+   "about": "3D at night: a line of red lights from the holding line to the runway; an airplane races past",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -93,
+      509,
+      6.5
+     ],
+     "t": [
+      -52,
+      522,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        60
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@d1>Red lights in a line, along the middle of your taxiway? They come on by themselves,-0.46",
+       "at": [
+        0,
+        120
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@d1>Red lights in a line, along the middle of your taxiway? They come on by themselves, when somebody is fast on the runway, or about to land.+0.44",
+       "at": [
+        0,
+        620
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        1500
+       ],
+       "up": 40,
+       "hdg": 0,
+       "pitch": 6
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1,
+       "rel": [
+        "@d1-0.1",
+        1000000.0
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@d1>Red lights in a line, along the middle of your taxiway? They come on-0.06",
+       "@d1>Red lights in a line, along the middle of your taxiway? They come on by themselves, when somebody is fast on the runway, or about to land. No person pushes a button. It is a computer that watches.+0.04"
+      ],
+      "text": "They come on by themselves",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Red lights in a line, along the middle of your taxiway? They come on by themselves, when somebody is fast on the runway, or about to land. No person pushes a button. It is a computer that watches.-0.06",
+       "@end"
+      ],
+      "text": "Stay where you are",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Red lights in a line, along the middle of your taxiway? They come on by themselves, when somebody is fast on the runway, or about to land. No person pushes a button. It is a computer that watches. Red: stay where you are.",
+     "cite": [
+      "aim-2-1-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Red lights on the runway",
+   "about": "3D at night: the Cessna on the runway, two long rows of red lights before it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -9,
+      30,
+      6
+     ],
+     "t": [
+      3,
+      130,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        58
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        58.2
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1,
+       "thl": [
+        "@e1>The same system watches on the runway. You stand there, ready for takeoff. In front of you,-0.06",
+        1000000.0
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@e1>The same system watches on the runway. You stand there, ready for takeoff. In front of you, {2|two} long rows of red lights come on. Somebody is on your runway, or will cross it.-0.06",
+       "@end"
+      ],
+      "text": "Do not take off",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The same system watches on the runway. You stand there, ready for takeoff. In front of you, {2|two} long rows of red lights come on. Somebody is on your runway, or will cross it. Do not take off. Tell the tower.",
+     "cite": [
+      "aim-2-1-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Lee thinks about a question; the choices: Yes, it is dark now; No, I wait for the words. The answer: No, I wait for the words",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "lee",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The red lights before you go off.-0.06",
+        "text": "Yes, it is dark now"
+       },
+       {
+        "t": "@g1>Your turn. The red lights before you go off. The controller has said nothing yet.-0.06",
+        "text": "No, I wait for the words"
+       }
+      ],
+      "q": "The red lights go off",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The red lights before you go off. The controller has said nothing yet. May you go?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "No. Lights that go off are not a clearance. Only the controller can say go.",
+     "cite": [
+      "aim-2-1-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

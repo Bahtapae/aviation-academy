@@ -65,7 +65,7 @@ function open(box, mod, v, btn) {
   pl.innerHTML = `<div class="vp">
     <div class="vp-hd"><h4 tabindex="-1">${v.n}. ${esc(v.type)}: ${esc(v.title)}</h4><span class="small">${mmss(v.length)} · ${esc(v.id)} · Pending CFI review</span></div>
     <div class="vp-stage"><video controls playsinline preload="none" poster="${src}poster.jpg" width="1920" height="1080">
-      <source src="${src + esc(v.mp4)}" type="video/mp4"><track kind="captions" src="${src + esc(v.vtt)}" srclang="en" label="English captions" default></video></div>
+      <source src="${v.url ? esc(v.url) : src + esc(v.mp4)}" type="video/mp4"><track kind="captions" src="${src + esc(v.vtt)}" srclang="en" label="English captions" default></video></div>
     <div class="vp-marks" aria-hidden="true">${v.chapters.map((c) => `<i style="left:${(100 * c.at / v.length).toFixed(2)}%"></i>`).join('')}<b class="vp-prog"></b></div>
     <div class="vp-bar">
       <div class="vp-speed" role="group" aria-label="Playback speed">${SPEEDS.map((s) => `<button type="button" data-s="${s}" aria-pressed="${s === (store.videoPrefs().speed || 1)}">${s}x</button>`).join('')}</div>

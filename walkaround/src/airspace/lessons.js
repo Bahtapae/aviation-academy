@@ -1,4 +1,4 @@
-// Section 8, Airspace and the rules of the air: the five Study parts (BANK-FORMAT.md). Each part has a few looks round
+// Section 8, Airspace and the rules of the air: the six Study parts (BANK-FORMAT.md). Each part has a few looks round
 // the 3D airspace and the chart, a worked example (one sentence per step), a try with two clues and a try on your own.
 // Every rule here was read on the FAA page named in `src` (the AIM, or 14 CFR on eCFR) in December 2026; the numbers of
 // the region (floors, ceilings, hours) are fictional and come from region.json. Positions: NM east (x) and north (y)
@@ -14,6 +14,9 @@ const P71 = 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-7
 const P73 = 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-73';
 const S = (label, url) => ({ label, url });
 // the Northfork close-up (no piece of region.json frames it)
+// an interception, close up: 11 miles south of Cedar Flats at 4,000 ft, seen from behind the right wing (Part 6; the jet is scene3d-jet.js)
+const JETAT = { x: -25, y: -8.6, alt: 4000, hdg: 350 };
+const beside = (jet, more = {}) => ({ piece: 'all', view: [-36, -15, -14, 6], plane: { ...JETAT }, pose: { target: [-25.25, -8.25, 4300], az: 142, el: 12, dist: 5.2 }, show: [], jet, ...more });
 const NORTHFORK = { view: [-14, 12, 8, 30], pose: { target: [-3, 21, 2000], az: 200, el: 22, dist: 38 } };
 
 export const PARTS = [
@@ -335,4 +338,66 @@ export const PARTS = [
       answer: 0,
       ev: { hi: 'moa-coyote', text: 'MOAs separate military training from IFR traffic. VFR pilots should use extreme caution in an active MOA, and can get its status from any flight service station within 100 miles.' },
       src: 'AIM 3-4-5; AIM 3-1-1', srcUrl: [AIM(3, 4), AIM(3, 1)] } },
+  // ================================================================ 6
+  { id: 6, title: 'If a military airplane intercepts you',
+    goal: 'Know the signals of the jet beside you, answer them, and do the four steps without waiting.',
+    skills: ['intercept-signals', 'intercept-steps'],
+    srcs: [S('AIM 5-6-13 (Interception Procedures)', AIM(5, 6)), S('AIM 5-6-14 (Interception Signals)', AIM(5, 6)), S('AIM 3-5-3 (Temporary Flight Restrictions)', AIM(3, 5)), S('AIM 3-5-7 and 3-5-8 (Special Flight Rules Areas)', AIM(3, 5)), S('14 CFR 91.161 (course for flights around Washington, DC)', 'https://www.ecfr.gov/current/title-14/section-91.161')],
+    intro: [
+      { scene: beside({ act: 'look' }), hi: null,
+        say: 'A military airplane beside your wing is called an interception. It is rare. It may want to see who you are, to follow you, to look at your airplane, to lead you somewhere else, or to talk with you. It came from behind, and keeping apart is its job. So fly on calmly, with no sudden turns, and watch it.',
+        src: 'AIM 5-6-13' },
+      { scene: beside({ act: 'rock' }), hi: null,
+        say: 'The first signal: it flies slightly above and ahead of you, normally at your left, and rocks its wings. That means: “You have been intercepted. Follow me.” You answer with the same movement: rock your wings, and follow it. At night, both also flash their navigation lights.',
+        src: 'AIM 5-6-14, table 5-6-1, series 1' },
+      { scene: beside({ act: 'away' }), hi: null,
+        say: 'The second signal: it turns away from you suddenly, in a climb, by 90 degrees or more, and does not cross in front of you. That means: “You may proceed.” Rock your wings to say that you understood. Then it is over.',
+        src: 'AIM 5-6-14, table 5-6-1, series 2' },
+      { scene: beside({ act: 'land' }), hi: null,
+        say: 'The third signal: it circles an airport, lowers its landing gear and flies over the runway in the direction of landing. That means: “Land at this airport.” Follow it, and land if the runway is safe for you. If it is not: fly over the runway between 1,000 and 2,000 feet up, flash your landing light and keep circling. That means: this airport is no good for me.',
+        src: 'AIM 5-6-14, tables 5-6-1 (series 3) and 5-6-2 (series 4)' },
+      { scene: beside({ act: 'cross' }), hi: null,
+        say: 'If you do nothing, the jet may fly across your path to show you where to turn. Turn there at once. Not following the signals can end in the use of force.',
+        src: 'AIM 5-6-13' },
+      { scene: beside({ act: 'away' }), hi: null,
+        say: 'The best interception is the one that never happens. Before every flight, read the NOTAMs for closed areas. And look on the chart for a special flight rules area, SFRA for short: it has rules of its own. The best known one is around Washington, DC. To fly there by eye, within 60 nautical miles of the Washington VOR, you first need a free FAA course on the internet, and its certificate.',
+        src: 'AIM 3-5-7 and 3-5-8; 14 CFR 91.161' },
+    ],
+    worked: {
+      scene: beside({ act: 'rock' }, { time: 'Saturday, 3:00 PM' }),
+      facts: [['You', '11 miles south of Cedar Flats, 4,000 ft MSL, alone'], ['Radio', 'On the Cedar Flats frequency, 122.8'], ['Transponder', '1200'], ['Beside you', 'A military jet that rocks its wings']],
+      ask: 'What do you do now, and in which order?',
+      steps: [
+        { hi: null, say: 'Do what it shows you: rock your wings, and follow it. The signals of the jet come first.', src: 'AIM 5-6-13; 5-6-14' },
+        { hi: null, say: 'Talk: you are not with a controller, so call on the emergency frequency, 121.5. Say who you are, where you are, and what kind of flight this is.', src: 'AIM 5-6-13' },
+        { hi: null, say: 'Transponder: set 7700, unless a controller gives you another code.', src: 'AIM 5-6-13' },
+        { hi: null, say: 'Keep doing what the jet shows you until it lets you go. If a controller says something else, ask at once what is right, and follow the jet while you ask.', src: 'AIM 5-6-13' },
+      ],
+      answer: 'Rock your wings and follow. Call on 121.5: who, where, what kind of flight. Set 7700. And keep following until the jet lets you go.',
+      src: 'AIM 5-6-13; 5-6-14' },
+    guided: {
+      scene: beside({ act: 'rock' }, { time: 'Sunday, 11:00 AM' }),
+      facts: [['Beside you', 'Look at the jet, in the 3D view'], ['Your radio', 'Nobody answers']],
+      ask: 'The jet gives you a signal. What is your answer?',
+      choices: [
+        ['Rock my wings, and follow it.', 'Right. It rocks its wings: “You have been intercepted. Follow me.” The same movement from you means: understood, I will comply. Now look at the two airplanes: you rock, and you turn with it.'],
+        ['Fly on straight. It only wants to say hello.', 'Rocking wings beside you is not a greeting. It means: you have been intercepted, follow me. Without an answer it must think that you did not see it.'],
+        ['Turn away from it, to make room.', 'A sudden turn away is the wrong answer. Keeping a safe distance is the job of the jet. You rock your wings, and you follow.'],
+      ],
+      answer: 0,
+      clues: ['What do its wings do? Watch it for a few seconds.', 'Your answer to this signal is the same movement, and then one thing more.'],
+      ev: { hi: null, you: 'follow', text: 'Signal: rocking wings from slightly above, ahead, and normally to the left, then a slow level turn onto the new heading. Answer: rock your wings, and follow.' },
+      src: 'AIM 5-6-14, table 5-6-1, series 1', srcUrl: [AIM(5, 6)] },
+    own: {
+      scene: beside({ act: 'away' }, { time: 'Sunday, 11:20 AM' }),
+      facts: [['Until now', 'You followed the jet for 20 minutes'], ['Now', 'Look at the jet, in the 3D view'], ['Transponder', '7700']],
+      ask: 'What does the jet tell you now, and what do you do?',
+      choices: [
+        ['“You may proceed.” I rock my wings: understood.', 'Right. A sudden climbing turn away from you, by 90 degrees or more, without crossing in front of you, means that you may go on. Rock your wings, and tell the controller on the radio.'],
+        ['“Follow me.” I turn hard after it.', 'For “follow me” it rocks its wings and turns slowly and level. This was a hard, climbing turn away: you may proceed.'],
+        ['“Land here.” I look for a runway.', 'For “land here” it circles an airport with its wheels down and flies over the runway. This one turned away and climbed: you may proceed.'],
+      ],
+      answer: 0,
+      ev: { hi: null, you: 'rock', text: 'Signal: a sudden break away, a climbing turn of 90 degrees or more that does not cross your path. It means “You may proceed.” Answer: rock your wings.' },
+      src: 'AIM 5-6-14, table 5-6-1, series 2', srcUrl: [AIM(5, 6)] } },
 ];

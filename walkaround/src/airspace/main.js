@@ -102,7 +102,7 @@ function clearExtras() {
   st.show = null; st.cur = null; hover(null);
   chart.setRoute?.(null); chart.setMark?.(null);
   const S = st.scene; if (!S) return;
-  S.setClouds?.([]); S.setVis?.(null); S.setRoute?.(null); S.setClearance?.(null); S.setMood?.('day');
+  S.setClouds?.([]); S.setVis?.(null); S.setRoute?.(null); S.setClearance?.(null); S.setMood?.('day'); S.setJet?.(null);
 }
 // night look for a scene: its own `mood`, or from its clock time (8 PM to 6 AM)
 function moodOf(sc) {
@@ -133,7 +133,7 @@ function applyScene(sc = {}, { animate = true, hi = null, ev = null } = {}) {
     S.resize?.(); S.setSafe?.(safeTop());
     S.setView(sc.pose || piece.id, { animate: anim });
     S.setPlane(plane, { animate: anim });   // after setView, which would fly the piece's own airplane
-    S.setClouds?.(sc.clouds || []); S.setVis?.(sc.vis ?? null); S.setRoute?.(sc.route || null); S.setMood?.(moodOf(sc), { animate: anim });
+    S.setClouds?.(sc.clouds || []); S.setVis?.(sc.vis ?? null); S.setRoute?.(sc.route || null); S.setMood?.(moodOf(sc), { animate: anim }); S.setJet?.(sc.jet || null);
   }
   st.show = (sc.show && sc.show[0]) || null;
   if (ev) evidence(ev); else { select(hi); S?.setClearance?.(null); }
@@ -141,7 +141,7 @@ function applyScene(sc = {}, { animate = true, hi = null, ev = null } = {}) {
 }
 const light = (id) => select(id || null);
 // after Check: the airspace the answer is about, and in 3D the cloud distances when the question has them
-function evidence(ev) { if (st.cur) st.cur.ev = ev || null; select(ev?.hi || null); st.scene?.setClearance?.(ev?.clear || null); }
+function evidence(ev) { if (st.cur) st.cur.ev = ev || null; select(ev?.hi || null); st.scene?.setClearance?.(ev?.clear || null); const j = st.cur?.sc.jet; if (j) st.scene?.setJet?.({ ...j, you: ev?.you || null }); }
 
 // ---------------------------------------------------------------- modes and the address
 const store = createStore();

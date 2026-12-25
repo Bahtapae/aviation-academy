@@ -2,7 +2,7 @@
 // X.done(right, of) when the student has finished it. The answers of a step are free to give in any order, and wrong is allowed:
 // the student sees at once why, and goes on. Every one returns state() and solve() for the page's own tests.
 import { esc, h, pop, shuffle, focus, phone, show } from './ui.js';
-import { paper, PARTNAMES, DOCS, MN, SCENES, tach, bill, ninety } from './pictures.js';
+import { paper, PARTNAMES, DOCS, MN, SCENES, SLIDE, ninety } from './pictures.js';
 import { pathStep } from './path.js';
 const verdict = (ok, text, right) => `<div class="verdict ${ok ? 'ok' : 'no'}" tabindex="-1"><b>${ok ? 'Right.' : 'Not quite.'}</b> ${right ? `<span>${esc(right)}</span> ` : ''}${esc(text)}</div>`;
 const say = (X, html, go) => { X.fb.innerHTML = html; pop(X.fb.firstElementChild); X.live(X.fb.textContent); if (go) focus(X.fb.querySelector('[data-primary]')); if (phone()) show(X.fb); };
@@ -80,8 +80,8 @@ function slider(X, { min, max, step, start, pic, fmt, judge, label }) {
   return { state: () => ({ v, fin, tries }), solve(wrong) { if (wrong) { for (let i = 0; i < 3; i++) { set(min); check(); } } else { set(s.a ?? s.last); check(); } }, set, check };
 }
 function num(X) {
-  const { s } = X, f = (v) => (s.fmt || '') + v.toLocaleString('en-US') + (s.pic === 'tach' ? ' hours' : '');
-  return slider(X, { min: s.min, max: s.max, step: s.step, start: s.start, label: s.title, fmt: f, pic: (v) => (s.pic === 'bill' ? bill(v) : tach(v, s.from)), judge: (v) => (v === s.a ? true : v < s.a ? s.low : s.high) });
+  const { s } = X, f = (v) => (s.fmt || '') + v.toLocaleString('en-US') + (s.pic === 'tach' ? ' hours' : s.unit || '');
+  return slider(X, { min: s.min, max: s.max, step: s.step, start: s.start, label: s.title, fmt: f, pic: (v) => SLIDE[s.pic](v, s), judge: (v) => (v === s.a ? true : v < s.a ? s.low : s.high) });
 }
 function days(X) {
   const { s } = X; return slider(X, { min: s.from, max: s.n - 1, step: 1, start: s.from, label: 'The day of today', fmt: (v) => `Day ${v + 1}`, pic: (v) => ninety({ n: s.n, marks: s.marks, today: v }),

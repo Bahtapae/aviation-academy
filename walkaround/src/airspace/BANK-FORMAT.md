@@ -32,7 +32,7 @@ facts: [ ['Altitude', '4,500 ft MSL'], ['Transponder', 'Mode C on'], ['ADS-B Out
   answer: 0,                        // index into choices (the page shuffles the order it shows)
   ev: { hi: 'b-shelf1', text: 'Evidence shown after the answer: the shell and the chart line, and one sentence with the rule.' } }
 ```
-## A Study part (lessons.js: export const PARTS = [ 5 parts ])
+## A Study part (lessons.js: export const PARTS = [ 6 parts ])
 ```js
 { id: 1, title: 'Airspace classes', goal: 'One sentence', skills: ['b-entry', ...],
   intro: [ { scene, say: 'Short paragraph', hi: 'b' }, ... ],         // a few looks round the 3D and chart, explained
@@ -41,5 +41,6 @@ facts: [ ['Altitude', '4,500 ft MSL'], ['Transponder', 'Mode C on'], ['ADS-B Out
   own:    { scene, facts, ask, choices, answer, ev } }
 ```
 Parts: 1 classes A B C D E G (limits, chart, entry); 2 VFR weather minimums; 3 special use airspace and TFRs;
-4 rules: speed limits, VFR cruising altitudes, NOTAMs; 5 boundary decisions: go, ask first, stay out.
+4 rules: speed limits, VFR cruising altitudes, NOTAMs; 5 boundary decisions: go, ask first, stay out; 6 interception
+(no Test questions of its own; a scene's `jet: { act }` puts a military jet beside the airplane, `ev.you: 'rock' | 'follow'` is what the Cessna answers: scene3d-jet.js).
 Progress key: localStorage 'aviation-academy-airspace-v1' = { v: 1, study: { '1': { worked, guided, own } }, test: { order, at, answers }, testBest }.

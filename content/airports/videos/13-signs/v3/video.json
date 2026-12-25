@@ -1,0 +1,960 @@
+{
+ "id": "ap-13-v3",
+ "module": 13,
+ "n": 3,
+ "type": "Practice",
+ "title": "From the ramp to the runway",
+ "music": 1,
+ "poster": 24,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The plan",
+   "about": "3D from above: the way from the ramp along Taxiway Alpha to runway 18",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -420,
+      330,
+      330
+     ],
+     "t": [
+      -90,
+      830,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -200,
+        470
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -200,
+        474
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "paint": [
+       {
+        "k": "box",
+        "at": [
+         -154,
+         480
+        ],
+        "w": 92,
+        "l": 7,
+        "c": "#FF5E1A",
+        "o": 0.85,
+        "t": [
+         "@a1>Now we use everything. We sit in the Cessna on the ramp, and-0.06",
+         null
+        ]
+       },
+       {
+        "k": "box",
+        "at": [
+         -108,
+         990
+        ],
+        "w": 7,
+        "l": 1020,
+        "c": "#FF5E1A",
+        "o": 0.85,
+        "t": [
+         "@a1>Now we use everything. We sit in the Cessna on the ramp, and+0.44",
+         null
+        ]
+       },
+       {
+        "k": "box",
+        "at": [
+         -62,
+         1495
+        ],
+        "w": 92,
+        "l": 7,
+        "c": "#FF5E1A",
+        "o": 0.85,
+        "t": [
+         "@a1>Now we use everything. We sit in the Cessna on the ramp, and+0.84",
+         null
+        ]
+       }
+      ]
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "We are here",
+      "p": [
+       -200,
+       470,
+       0
+      ],
+      "fs": 54
+     },
+     {
+      "t": [
+       "@a1>Now we use everything. We sit in the Cessna on the ramp, and we want to take off on-0.06",
+       "@end"
+      ],
+      "text": "Runway 18",
+      "p": [
+       0,
+       1470,
+       0
+      ],
+      "fs": 54
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now we use everything. We sit in the Cessna on the ramp, and we want to take off on runway ~{18|eighteen}. That is the other end of the airport. You read the signs with me. Ready?",
+     "cite": [
+      "aim-2-3-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Ground gives the way",
+   "about": "In the Cessna: Ground gives the way, Maya reads it back",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "calm",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "gnd",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway one eight,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "t",
+        "s": "taxi via Alpha,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, runway one eight,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway niner.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha,"
+       }
+      ]
+     },
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "r",
+        "s": "Runway one eight via Alpha,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway niner,",
+        "t": "@y1>Runway one eight via Alpha,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Runway one eight via Alpha, hold short of runway niner,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, runway one eight, taxi via Alpha, hold short of runway niner.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "y1",
+     "text": "Runway one eight via Alpha, hold short of runway niner, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Out of the ramp",
+   "about": "3D: the Cessna rolls over the edge of the ramp to a yellow sign with A and two arrows and turns left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -162,
+      470,
+      9
+     ],
+     "t": [
+      -124,
+      486,
+      0
+     ],
+     "hfov": 62
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -176,
+        480
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@b1>We leave the ramp. First over the solid line, then over the dashed one. Now we are in the area of the tower.+0.04",
+       "at": [
+        -138,
+        480
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@b1>We leave the ramp. First over the solid line, then over the dashed one. Now we are in the area of the tower. At the end, there is a yellow sign: A, with {2|two} arrows. We want to go north.+0.04",
+       "at": [
+        -119,
+        480.5
+       ],
+       "up": 0,
+       "hdg": 84
+      },
+      {
+       "t": "@end",
+       "at": [
+        -109,
+        492
+       ],
+       "up": 0,
+       "hdg": 20
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "signs": [
+       {
+        "at": [
+         -95,
+         482
+        ],
+        "face": 90,
+        "parts": [
+         [
+          "D",
+          "A",
+          -90
+         ],
+         [
+          "D",
+          "A",
+          90
+         ]
+        ],
+        "s": 2.6
+       }
+      ]
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@b1>We leave the ramp.-0.06",
+       "@b1>We leave the ramp. First over the solid line, then over the dashed one. Now we are in the area of the tower.+0.04"
+      ],
+      "text": "Solid, then dashed: go",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>We leave the ramp. First over the solid line, then over the dashed one. Now we are in the area of the tower. At the end, there is a yellow sign: A, with {2|two} arrows. We want to go north.-0.06",
+       "@end"
+      ],
+      "text": "Left",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "We leave the ramp. First over the solid line, then over the dashed one. Now we are in the area of the tower. At the end, there is a yellow sign: A, with {2|two} arrows. We want to go north. So, left.",
+     "cite": [
+      "aim-2-3-6",
+      "aim-2-3-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "On Alpha",
+   "about": "3D: a sign with a black A and a yellow B with an arrow to the right; the Cessna goes straight on",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -119,
+      464,
+      4.8
+     ],
+     "t": [
+      -114,
+      504,
+      1.4
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        484
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@c1>A black sign: A. Good, we are on Alpha. And there, yellow: B, to the right. That is not our way.+0.04",
+       "at": [
+        -108,
+        503
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        520
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "signs": [
+       {
+        "at": [
+         -122.5,
+         502
+        ],
+        "face": 0,
+        "parts": [
+         [
+          "L",
+          "A"
+         ],
+         [
+          "D",
+          "B",
+          90
+         ]
+        ],
+        "s": 2.2
+       }
+      ]
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@c1>A black sign: A. Good,-0.06",
+       "@c1>A black sign: A. Good, we are on Alpha.+0.04"
+      ],
+      "text": "We are on Alpha",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>A black sign: A. Good, we are on Alpha. And there, yellow: B, to the right. That is not our way.-0.06",
+       "@end"
+      ],
+      "text": "Straight on",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A black sign: A. Good, we are on Alpha. And there, yellow: B, to the right. That is not our way. We go straight on.",
+     "cite": [
+      "aim-2-3-9",
+      "aim-2-3-10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Red",
+   "about": "3D: the red sign 9-27 and the holding line; a pause to think; then the Cessna stops",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -122,
+      903,
+      5
+     ],
+     "t": [
+      -111.5,
+      942,
+      1.4
+     ],
+     "hfov": 56
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        900
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@d2>A runway: {9|nine}, dash, ~{27|twenty-seven}. Here is the holding line, and the solid side is ours. Ground said: hold short.+0.04",
+       "at": [
+        -108,
+        931.5
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        931.5
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       150,
+       640
+      ],
+      "t": [
+       "@d1$+0.1",
+       "@d2-0.1"
+      ],
+      "fs": 32,
+      "a": "@d1$+0.1",
+      "b": "@d2-0.1",
+      "text": "Your turn: say it out loud"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d2>A runway: {9|nine}, dash, ~{27|twenty-seven}. Here is the holding line, and the solid side is ours. Ground said:-0.06",
+       "@end"
+      ],
+      "text": "Hold short: stop",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And now? Red! What does this sign tell you?",
+     "cite": [
+      "aim-2-3-8"
+     ],
+     "wait": 2.6
+    },
+    {
+     "id": "d2",
+     "text": "A runway: {9|nine}, dash, ~{27|twenty-seven}. Here is the holding line, and the solid side is ours. Ground said: hold short. So we stop.",
+     "cite": [
+      "aim-2-3-8",
+      "aim-2-3-5",
+      "aim-4-3-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Across the runway",
+   "about": "3D: the Cessna rolls across runway 9-27",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -152,
+      914,
+      13
+     ],
+     "t": [
+      -104,
+      992,
+      0
+     ],
+     "hfov": 62
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        931.5
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@e1>Now we may go. But first, we look: along the whole runway, and up to the sky where airplanes come in. Nobody there?+0.04",
+       "at": [
+        -108,
+        933
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        1012
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@e1>Now we may go. But first,-0.06",
+       "@e1>Now we may go. But first, we look: along the whole runway, and up to the sky where airplanes come in. Nobody there?+0.04"
+      ],
+      "text": "Look at the whole runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Now we may go. But first, we look: along the whole runway, and up to the sky where airplanes come in. Nobody there?-0.06",
+       "@end"
+      ],
+      "text": "Across, without stopping",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "talk": [
+     {
+      "id": "g2",
+      "who": "gnd",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "c",
+        "s": "cross runway niner at Alpha.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, cross runway niner at Alpha.",
+     "cite": [
+      "aim-4-3-18"
+     ],
+     "voice": "am_michael",
+     "speed": 0.9,
+     "radio": "atc",
+     "who": "Ground"
+    },
+    {
+     "id": "e1",
+     "text": "Now we may go. But first, we look: along the whole runway, and up to the sky where airplanes come in. Nobody there? Then we roll across, and we do not stop on the runway.",
+     "cite": [
+      "aim-4-3-18",
+      "phak-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RECAP",
+   "chapter": "We are there",
+   "about": "3D: the red sign with only 18 at the north end; the Cessna stops at the holding line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -104,
+      1490,
+      5.4
+     ],
+     "t": [
+      -52,
+      1504,
+      1
+     ],
+     "hfov": 54
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -96,
+        1495.5
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@f1>At the end of Alpha, the last red sign. Only one number: ~{18|eighteen}. We are at the beginning of our runway.+0.04",
+       "at": [
+        -68.5,
+        1495.5
+       ],
+       "up": 0,
+       "hdg": 90
+      },
+      {
+       "t": "@end",
+       "at": [
+        -68.5,
+        1495.5
+       ],
+       "up": 0,
+       "hdg": 90
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@f1>At the end of Alpha, the last red sign.-0.06",
+       "@f1>At the end of Alpha, the last red sign. Only one number: ~{18|eighteen}. We are at the beginning of our runway.+0.04"
+      ],
+      "text": "Runway 18 begins here",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>At the end of Alpha, the last red sign. Only one number: ~{18|eighteen}. We are at the beginning of our runway.-0.06",
+       "@end"
+      ],
+      "text": "Stop, and call the tower",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "At the end of Alpha, the last red sign. Only one number: ~{18|eighteen}. We are at the beginning of our runway. Stop again, and call the tower. That was it. You can find your way at an airport!",
+     "cite": [
+      "aim-2-3-8",
+      "aim-2-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

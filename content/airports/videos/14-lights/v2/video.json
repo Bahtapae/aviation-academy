@@ -1,0 +1,1251 @@
+{
+ "id": "ap-14-v2",
+ "module": 14,
+ "n": 2,
+ "type": "How it works",
+ "title": "Find the airport, and switch it on",
+ "music": 1,
+ "poster": 16,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A thousand lights",
+   "about": "3D: a dark land with the lights of houses; far away, one light changes between white and green",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -500,
+      -3000,
+      420
+     ],
+     "t": [
+      -300,
+      300,
+      0
+     ],
+     "hfov": 46
+    },
+    "plane": {
+     "at": [
+      -262,
+      470
+     ],
+     "hdg": 60,
+     "props": {}
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 0,
+       "end": 0,
+       "taxi": 0,
+       "beacon": [
+        -350,
+        330
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@a1>You fly at night, and you look for the airport. Below you, there are a thousand lights: houses, streets, cars.-0.06",
+       "@end"
+      ],
+      "text": "Where is the airport?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You fly at night, and you look for the airport. Below you, there are a thousand lights: houses, streets, cars. Which of them is the airport?",
+     "cite": [
+      "aim-2-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The beacon",
+   "about": "Flashes on a night sky: white and green; two white and green; white and yellow; green, yellow and white",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.02,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#13203F\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+0.04",
+       "@b1>Look for a light that changes its color:+0.38"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+0.66",
+       "@b1>Look for a light that changes its color:+1.0"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+1.28",
+       "@b1>Look for a light that changes its color:+1.62"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+1.9",
+       "@b1>Look for a light that changes its color:+2.24"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+2.52",
+       "@b1>Look for a light that changes its color:+2.86"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+3.14",
+       "@b1>Look for a light that changes its color:+3.48"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+3.76",
+       "@b1>Look for a light that changes its color:+4.1"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+4.38",
+       "@b1>Look for a light that changes its color:+4.72"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+5.0",
+       "@b1>Look for a light that changes its color:+5.34"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+5.62",
+       "@b1>Look for a light that changes its color:+5.96"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+6.24",
+       "@b1>Look for a light that changes its color:+6.58"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+6.86",
+       "@b1>Look for a light that changes its color:+7.2"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+7.48",
+       "@b1>Look for a light that changes its color:+7.82"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+8.1",
+       "@b1>Look for a light that changes its color:+8.44"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+8.72",
+       "@b1>Look for a light that changes its color:+9.06"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+9.34",
+       "@b1>Look for a light that changes its color:+9.68"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+9.96",
+       "@b1>Look for a light that changes its color:+10.3"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+10.58",
+       "@b1>Look for a light that changes its color:+10.92"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+11.2",
+       "@b1>Look for a light that changes its color:+11.54"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+11.82",
+       "@b1>Look for a light that changes its color:+12.16"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+12.44",
+       "@b1>Look for a light that changes its color:+12.78"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+13.06",
+       "@b1>Look for a light that changes its color:+13.4"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+13.68",
+       "@b1>Look for a light that changes its color:+14.02"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+14.3",
+       "@b1>Look for a light that changes its color:+14.64"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+14.92",
+       "@b1>Look for a light that changes its color:+15.26"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color:+15.54",
+       "@b1>Look for a light that changes its color:+15.88"
+      ],
+      "svg": "<circle cx=\"420\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"420\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+0.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+0.26"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+0.42",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+0.64"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+1.24",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+1.64"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+2.44",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+2.66"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+2.82",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+3.04"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+3.64",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+4.04"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+4.84",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+5.06"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+5.22",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+5.44"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+6.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+6.44"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+7.24",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+7.46"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+7.62",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+7.84"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+8.44",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+8.84"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+9.64",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+9.86"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+10.02",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+10.24"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+10.84",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport.+11.24"
+      ],
+      "svg": "<circle cx=\"1000\" cy=\"330\" r=\"122\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"1000\" cy=\"330\" r=\"90\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+0.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+0.38"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+0.66",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+1.0"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+1.28",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+1.62"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+1.9",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+2.24"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+2.52",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+2.86"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+3.14",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+3.48"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+3.76",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+4.1"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+4.38",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+4.72"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+5.0",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+5.34"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+5.62",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+5.96"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+6.24",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+6.58"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+6.86",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+7.2"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+7.48",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+7.82"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+8.1",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport.+8.44"
+      ],
+      "svg": "<circle cx=\"1560\" cy=\"330\" r=\"122\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"1560\" cy=\"330\" r=\"90\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+0.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+0.34"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+0.54",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+0.84"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+1.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+1.34"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+1.54",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+1.84"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+2.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+2.34"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+2.54",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+2.84"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+3.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+3.34"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+3.54",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+3.84"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+4.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+4.34"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+4.54",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+4.84"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+5.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+5.34"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFC62E\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+5.54",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+5.84"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFFFFF\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFFFFF\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+6.04",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+6.34"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#22E36C\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#22E36C\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+6.54",
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water.+6.84"
+      ],
+      "svg": "<circle cx=\"960\" cy=\"760\" r=\"108\" fill=\"#FFC62E\" opacity=\".3\"/><circle cx=\"960\" cy=\"760\" r=\"80\" fill=\"#FFC62E\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is-0.06",
+       "@end"
+      ],
+      "text": "Airport",
+      "xy": [
+       420,
+       540
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is-0.06",
+       "@end"
+      ],
+      "text": "Military",
+      "xy": [
+       1000,
+       540
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is-0.06",
+       "@end"
+      ],
+      "text": "Water",
+      "xy": [
+       1560,
+       540
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water. And green, yellow, white:-0.06",
+       "@end"
+      ],
+      "text": "Helicopters",
+      "xy": [
+       960,
+       940
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look for a light that changes its color: white, green, white, green. That is the beacon of an airport. {2|two} quick whites, and then green? That is a military airport. White and yellow is an airport on water. And green, yellow, white: only for helicopters.",
+     "cite": [
+      "aim-2-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two flashes",
+   "about": "3D: on the approach at night; two white lights flash left and right of the beginning of the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -3.0
+     ],
+     "hfov": 44
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1195
+       ],
+       "up": 78.61,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -745
+       ],
+       "up": 55.03,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": 1,
+       "end": 1,
+       "taxi": 1,
+       "reil": [
+        "@c1>You come closer. Where does the runway begin? At many airports, {2|two} bright white lights-0.26",
+        1000000.0
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@c1>You come closer. Where does the runway begin? At many airports, {2|two} bright white lights flash together, one left and one right of the beginning. They say:-0.06",
+       "@end"
+      ],
+      "text": "Here I am!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You come closer. Where does the runway begin? At many airports, {2|two} bright white lights flash together, one left and one right of the beginning. They say: here I am! So you find the runway, even between many other lights. Their short name is R E I L.",
+     "cite": [
+      "aim-2-1-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Click, click, click",
+   "about": "3D: a dark runway from the air; seven clicks, and its lights come on",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      40,
+      -3.0
+     ],
+     "hfov": 44
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        -1595
+       ],
+       "up": 99.57,
+       "pitch": 1.0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        0,
+        -1145
+       ],
+       "up": 75.99,
+       "pitch": 1.0,
+       "hdg": 0
+      }
+     ],
+     "hide": "."
+    },
+    "ground": {
+     "rwy": false,
+     "field": {
+      "cross": false,
+      "lights": {
+       "edge": [
+        "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button {7|seven} times,+0.59",
+        1000000.0
+       ],
+       "end": [
+        "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button {7|seven} times,+0.59",
+        1000000.0
+       ],
+       "taxi": [
+        "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button {7|seven} times,+0.59",
+        1000000.0
+       ]
+      }
+     }
+    },
+    "train": "Training only. A made-up airport",
+    "mood": "night",
+    "words": [
+     {
+      "t": [
+       "@d1>And if all is dark? At many airports without a tower,-0.06",
+       "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement.+0.04"
+      ],
+      "text": "The lights sleep",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement.-0.06",
+       "@end"
+      ],
+      "text": "7 clicks in 5 seconds",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button {7|seven} times, within {5|five} seconds. And there it is, your runway!",
+     "cite": [
+      "aim-2-1-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    },
+    {
+     "name": "click",
+     "at": "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button+0.14",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button+0.36",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button+0.58",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button+0.8",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button+1.02",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button+1.24",
+     "gain_db": -12
+    },
+    {
+     "name": "click",
+     "at": "@d1>And if all is dark? At many airports without a tower, the lights sleep, and you wake them up yourself. With your radio! Set the frequency that you find in the Chart Supplement. Then press the microphone button+1.46",
+     "gain_db": -12
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "7, 5, 3",
+   "about": "Three lines: 7 bright, 5 medium, 3 low; then 15 minutes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#a9d6f3",
+     "#e8f4fb",
+     "#d3e7f2"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "talk",
+      "mood": "calm",
+      "look": "cam"
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       850,
+       200,
+       960
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "7",
+        "name": "As bright as possible",
+        "t": "@e1-0.1"
+       },
+       {
+        "k": "5",
+        "name": "Medium",
+        "t": "@e1>{7|seven} clicks: as bright as possible.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Low",
+        "t": "@e1>{7|seven} clicks: as bright as possible. {5|five} clicks: medium.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>{7|seven} clicks: as bright as possible. {5|five} clicks: medium. {3|three} clicks: low. After that, the lights stay on-0.06",
+       "@e1>{7|seven} clicks: as bright as possible. {5|five} clicks: medium. {3|three} clicks: low. After that, the lights stay on for {15|fifteen} minutes.+0.04"
+      ],
+      "text": "15 minutes",
+      "xy": [
+       1330,
+       800
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>{7|seven} clicks: as bright as possible. {5|five} clicks: medium. {3|three} clicks: low. After that, the lights stay on for {15|fifteen} minutes. So, just before your final approach,-0.06",
+       "@end"
+      ],
+      "text": "Click again before you land",
+      "xy": [
+       1330,
+       800
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "{7|seven} clicks: as bright as possible. {5|five} clicks: medium. {3|three} clicks: low. After that, the lights stay on for {15|fifteen} minutes. So, just before your final approach, click again, even if the lights are on. Then you have the full {15|fifteen} minutes.",
+     "cite": [
+      "aim-2-1-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: 3 clicks; 5 clicks; 7 clicks. The answer: 7 clicks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. It is dark,-0.06",
+        "text": "3 clicks"
+       },
+       {
+        "t": "@g1>Your turn. It is dark, there is no tower,-0.06",
+        "text": "5 clicks"
+       },
+       {
+        "t": "@g1>Your turn. It is dark, there is no tower, and you want all the light you can get.-0.06",
+        "text": "7 clicks"
+       }
+      ],
+      "q": "All the light you can get",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. It is dark, there is no tower, and you want all the light you can get. How many clicks?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "{7|seven} clicks, within {5|five} seconds.",
+     "cite": [
+      "aim-2-1-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

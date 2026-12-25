@@ -881,7 +881,7 @@ ${d([D.station,...D.levels.map(m=>m.raw)].map(m=>m.padEnd(8)).join(""))}</pre>
       <span class="vtype">${o.n}. ${d(o.type)}</span><b class="vtitle">${d(o.title)}</b></button></li>`}).join(""),n.querySelectorAll(".vcard").forEach(o=>o.addEventListener("click",()=>Pl(e,s,s.videos.find(i=>i.id===o.dataset.v),o)))}function bo(e){let a=e.querySelector("video");a&&a.pause()}function Pl(e,a,t,s){let n=e.querySelector(".vplayer");if(bo(e),e.querySelectorAll(".vcard").forEach(u=>u.classList.toggle("on",u===s)),n.hidden=!1,t.status!=="ready"){n.innerHTML=Hl(t),Oi(n,e),n.querySelector("h4")?.focus({preventScroll:!0}),n.scrollIntoView({block:"nearest",behavior:fo()?"auto":"smooth"});return}let o=go+t.dir+"/";n.innerHTML=`<div class="vp">
     <div class="vp-hd"><h4 tabindex="-1">${t.n}. ${d(t.type)}: ${d(t.title)}</h4><span class="small">${nn(t.length)} \xB7 ${d(t.id)} \xB7 Pending CFI review</span></div>
     <div class="vp-stage"><video controls playsinline preload="none" poster="${o}poster.jpg" width="1920" height="1080">
-      <source src="${o+d(t.mp4)}" type="video/mp4"><track kind="captions" src="${o+d(t.vtt)}" srclang="en" label="English captions" default></video></div>
+      <source src="${t.url?d(t.url):o+d(t.mp4)}" type="video/mp4"><track kind="captions" src="${o+d(t.vtt)}" srclang="en" label="English captions" default></video></div>
     <div class="vp-marks" aria-hidden="true">${t.chapters.map(u=>`<i style="left:${(100*u.at/t.length).toFixed(2)}%"></i>`).join("")}<b class="vp-prog"></b></div>
     <div class="vp-bar">
       <div class="vp-speed" role="group" aria-label="Playback speed">${Rl.map(u=>`<button type="button" data-s="${u}" aria-pressed="${u===(ea().speed||1)}">${u}x</button>`).join("")}</div>

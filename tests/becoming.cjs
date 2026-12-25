@@ -11,7 +11,7 @@ let ok = 0, bad = 0; const t = (c, m) => { if (c) ok++; else { bad++; console.lo
     await p.goto(BASE + '/becoming/#study'); await p.waitForFunction(() => window.__bc);
     const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth), st = () => p.evaluate(() => __bc.study.state()), ts = () => p.evaluate(() => __bc.test.state());
     t(await p.locator('.pc').count() === 6, name + ' six parts'); t(await wide() <= 0, name + ' home too wide');
-    const all = await p.evaluate(() => __bc.PARTS.flatMap((P) => P.steps.map((s) => [P.id, s.id, s.kind]))); t(all.length === 47, name + ' 47 exercises, got ' + all.length);
+    const all = await p.evaluate(() => __bc.PARTS.flatMap((P) => P.steps.map((s) => [P.id, s.id, s.kind]))); t(all.length === 50, name + ' 50 exercises, got ' + all.length);
     // every exercise: wrong first, then again and right. What is said is never empty, nothing is wider than the page, a way on is there
     for (const [P, id, kind] of all) {
       for (const w of [1, 0]) {
@@ -24,7 +24,7 @@ let ok = 0, bad = 0; const t = (c, m) => { if (c) ok++; else { bad++; console.lo
       }
       const s = await p.evaluate((i) => __bc.store.data.study[i], id); t(s && (['tell'].includes(kind) || s.ok === s.of), `${name} ${id} best kept ${JSON.stringify(s)}`);
     }
-    await p.evaluate(() => { location.hash = 'study'; }); await p.waitForFunction(() => __bc.study.state().home); t((await st()).done === 47, name + ' all done'); t(await p.locator('.fin a').count() === 1, name + ' the way to the test');
+    await p.evaluate(() => { location.hash = 'study'; }); await p.waitForFunction(() => __bc.study.state().home); t((await st()).done === 50, name + ' all done'); t(await p.locator('.fin a').count() === 1, name + ' the way to the test');
     // real fingers: one exercise of each touchable kind
     const go = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(40); };
     await go('study/1/may'); await p.locator('.bin').first().click(); t(await p.locator('.verdict').count() === 1, name + ' sort by click'); await p.locator('[data-next]').click(); t((await st()).x.i === 1, name + ' next thing');

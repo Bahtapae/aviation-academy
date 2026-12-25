@@ -1,0 +1,704 @@
+{
+ "id": "ap-12-v5",
+ "module": 12,
+ "n": 5,
+ "type": "The most important line",
+ "title": "The line where you stop",
+ "music": 2,
+ "poster": 52,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Follow the yellow line",
+   "about": "3D: the Cessna rolls along the yellow line of Taxiway Alpha",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -6,
+      -17,
+      6
+     ],
+     "t": [
+      1,
+      14,
+      -1
+     ],
+     "hfov": 56,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "lin": true,
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        660
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        735
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@a1>Now the yellow paint. The way is easy:-0.06",
+       "@a1>Now the yellow paint. The way is easy: one solid yellow line in the middle of the taxiway. Keep your nose wheel on it.+0.04"
+      ],
+      "text": "Nose wheel on the line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Now the yellow paint. The way is easy: one solid yellow line in the middle of the taxiway. Keep your nose wheel on it.-0.06",
+       "@end"
+      ],
+      "text": "Look at your wings, too",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now the yellow paint. The way is easy: one solid yellow line in the middle of the taxiway. Keep your nose wheel on it. But look at your wings, too. The line does not promise that they fit past other airplanes.",
+     "cite": [
+      "aim-2-3-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "A runway is near",
+   "about": "3D: dashes beside the yellow line, then the holding line and the red sign",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "follow": true,
+     "p": [
+      -3.4,
+      -13,
+      5
+     ],
+     "t": [
+      1,
+      14,
+      0
+     ],
+     "hfov": 58,
+     "turn": true
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "lin": false,
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        866
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        926
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@b1>At some airports, the line suddenly gets-0.06",
+       "@b1>At some airports, the line suddenly gets dashes, left and right. That is a warning: a runway is near!+0.04"
+      ],
+      "text": "Dashes: a runway is near",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>At some airports, the line suddenly gets dashes, left and right. That is a warning: a runway is near! And then you see it, across your way. The most important line of the whole airport:-0.06",
+       "@end"
+      ],
+      "text": "The holding line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "At some airports, the line suddenly gets dashes, left and right. That is a warning: a runway is near! And then you see it, across your way. The most important line of the whole airport: the holding line.",
+     "cite": [
+      "aim-2-3-4",
+      "aim-2-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Solid is a wall",
+   "about": "3D: the Cessna stands before the holding line; the solid lines are on its side",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -122,
+      925,
+      4.6
+     ],
+     "t": [
+      -106,
+      940,
+      0.4
+     ],
+     "hfov": 56
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        926
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": 2.5,
+       "at": [
+        -108,
+        931.5
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        931.5
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@c1>It has {4|four} lines:-0.06",
+       "@end"
+      ],
+      "text": "2 solid: wall",
+      "p": [
+       -101.5,
+       938.4,
+       0
+      ],
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>It has {4|four} lines: {2|two} solid,-0.06",
+       "@end"
+      ],
+      "text": "2 dashed: door",
+      "p": [
+       -112,
+       941.5,
+       0
+      ],
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>It has {4|four} lines: {2|two} solid, and {2|two} dashed. Think of it like this: solid is a wall, dashed is a door. Are the solid lines on your side? Then stop.-0.06",
+       "@end"
+      ],
+      "text": "No part over the line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "It has {4|four} lines: {2|two} solid, and {2|two} dashed. Think of it like this: solid is a wall, dashed is a door. Are the solid lines on your side? Then stop. And no part of your airplane may be over the line. Not the wheels, not the nose, not the propeller.",
+     "cite": [
+      "aim-2-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "When may you go?",
+   "about": "3D: the Cessna waits at the holding line while another airplane lands",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -126,
+      912,
+      8
+     ],
+     "t": [
+      -92,
+      975,
+      0
+     ],
+     "hfov": 62
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -108,
+        931.5
+       ],
+       "up": 0,
+       "hdg": 0
+      },
+      {
+       "t": "@end",
+       "at": [
+        -108,
+        931.5
+       ],
+       "up": 0,
+       "hdg": 0
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1080,
+       90,
+       760
+      ],
+      "t": 0.2,
+      "fs": 50,
+      "items": [
+       {
+        "t": "@d1>When may you go? With a tower:-0.06",
+        "name": "Tower: wait for the words",
+        "ok": true,
+        "vt": "@d1>When may you go? With a tower:-0.06"
+       },
+       {
+        "t": "@d1>When may you go? With a tower: only when the controller says so. For example: cross runway niner. Or: cleared for takeoff. Without a tower, it is your job.-0.06",
+        "name": "No tower: look",
+        "ok": true,
+        "vt": "@d1>When may you go? With a tower: only when the controller says so. For example: cross runway niner. Or: cleared for takeoff. Without a tower, it is your job.-0.06"
+       },
+       {
+        "t": "@d1>When may you go? With a tower: only when the controller says so. For example: cross runway niner. Or: cleared for takeoff. Without a tower, it is your job. Look left and right, look up to where airplanes come in,-0.06",
+        "name": "Say it on the radio",
+        "ok": true,
+        "vt": "@d1>When may you go? With a tower: only when the controller says so. For example: cross runway niner. Or: cleared for takeoff. Without a tower, it is your job. Look left and right, look up to where airplanes come in,-0.06"
+       },
+       {
+        "t": "@d1>When may you go? With a tower: only when the controller says so. For example: cross runway niner. Or: cleared for takeoff. Without a tower, it is your job. Look left and right, look up to where airplanes come in, say it on the radio,-0.06",
+        "name": "Go when it is free",
+        "ok": true,
+        "vt": "@d1>When may you go? With a tower: only when the controller says so. For example: cross runway niner. Or: cleared for takeoff. Without a tower, it is your job. Look left and right, look up to where airplanes come in, say it on the radio,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "When may you go? With a tower: only when the controller says so. For example: cross runway niner. Or: cleared for takeoff. Without a tower, it is your job. Look left and right, look up to where airplanes come in, say it on the radio, and go only when it is free.",
+     "cite": [
+      "aim-2-3-5",
+      "aim-4-1-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "After landing",
+   "about": "3D: the Cessna leaves the runway on Taxiway Bravo and rolls over the holding line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "final",
+    "cam": {
+     "p": [
+      -84,
+      502,
+      9
+     ],
+     "t": [
+      -52,
+      522,
+      0
+     ],
+     "hfov": 58
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "spin": true,
+     "hdg": 0,
+     "props": {},
+     "track": [
+      {
+       "t": 0,
+       "at": [
+        -20,
+        520
+       ],
+       "up": 0,
+       "hdg": 270
+      },
+      {
+       "t": "@e1>After landing, it is the other way around. You leave the runway, and the dashed lines come first: the door. Go through it, and roll on,+0.04",
+       "at": [
+        -58,
+        520
+       ],
+       "up": 0,
+       "hdg": 270
+      },
+      {
+       "t": "@end",
+       "at": [
+        -72,
+        520
+       ],
+       "up": 0,
+       "hdg": 270
+      }
+     ]
+    },
+    "ground": {
+     "rwy": false,
+     "field": {}
+    },
+    "train": "Training only. A made-up airport",
+    "words": [
+     {
+      "t": [
+       "@e1>After landing, it is the other way around. You leave the runway, and-0.06",
+       "@e1>After landing, it is the other way around. You leave the runway, and the dashed lines come first: the door. Go through it, and roll on,+0.04"
+      ],
+      "text": "Dashed first: go",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>After landing, it is the other way around. You leave the runway, and the dashed lines come first: the door. Go through it, and roll on,-0.06",
+       "@end"
+      ],
+      "text": "The whole airplane past the line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "After landing, it is the other way around. You leave the runway, and the dashed lines come first: the door. Go through it, and roll on, until the whole airplane is past the line. Only then are you off the runway.",
+     "cite": [
+      "aim-2-3-5",
+      "aim-4-3-21"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Sam thinks about a question; the choices: Roll slowly across; Stop before the line. The answer: Stop before the line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "sam",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. You come to the holding line.-0.06",
+        "text": "Roll slowly across"
+       },
+       {
+        "t": "@g1>Your turn. You come to the holding line. The solid lines are on your side,-0.06",
+        "text": "Stop before the line"
+       }
+      ],
+      "q": "Solid lines on your side",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. You come to the holding line. The solid lines are on your side, and the tower has said nothing. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "I stop before the line, and I wait for the clearance.",
+     "cite": [
+      "aim-2-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

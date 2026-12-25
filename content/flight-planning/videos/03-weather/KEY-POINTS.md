@@ -20,7 +20,7 @@ To verify: The practice flight, its weather, NOTAMs, TFR, times and people are m
 
 | What the voice says | Sources |
 |---|---|
-| 13 words, and the weather is no secret any more. Word one: the weather briefing. That is all the weather for your flight, in one place. You get it online, or from Flight Service on the phone. | awh-3-3, aim-7-1-2 |
+| 14 words, and the weather is no secret any more. Word one: the weather briefing. That is all the weather for your flight, in one place. You get it online, or from Flight Service on the phone. | awh-3-3, aim-7-1-2 |
 | METAR: the weather at one airport, now. It is a report. TAF: the weather there later, within 5 miles of the airport. It is a forecast. And Zulu: one clock for the whole world. In summer, 14 30 Zulu is 9:30 in the morning in Nebraska. | awh-24-5, awh-27-6, awh-24-9 |
 | Visibility: how far you can see, in miles. Sky cover: how much of the sky is cloud. Few, scattered, broken, overcast. And the ceiling: the lowest layer that is broken or overcast. | awh-24-11, awh-24-16 |
 | Dewpoint: cool the air down to it, and water drops come out. Temperature and dewpoint close together? Expect fog, or low clouds. | awh-18-2, awh-12-3 |

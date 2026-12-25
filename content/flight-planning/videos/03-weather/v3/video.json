@@ -314,6 +314,19 @@
     "words": [
      {
       "t": [
+       0.1,
+       "@c1>Careful with the wind.-0.06"
+      ],
+      "text": "Careful with the wind",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
        "@c1>Careful with the wind. In every text, it is measured from-0.06",
        "@end"
       ],
@@ -421,8 +434,7 @@
         "k": [
          "d"
         ],
-        "head": "From 310 degrees",
-        "body": "true"
+        "head": "From 310° true"
        },
        {
         "t": "@d1>High up, you read the winds aloft. Look: {3|three} {1|one} {1|one} {6|six}. The first {2|two} numbers are the direction: {310|three hundred ten} degrees, true. The next {2|two} are the speed:-0.06",
@@ -562,7 +574,7 @@
   {
    "kind": "SCENE",
    "chapter": "Why so far from a cloud",
-   "about": "3D: an airliner comes out of a cloud in front of the Cessna",
+   "about": "3D: another airplane comes out of a cloud in front of the Cessna",
    "demo": "rxf",
    "cfg": {
     "world": "nav",
@@ -577,65 +589,64 @@
       -8.4,
       4850
      ],
-     "hfov": 36
+     "hfov": 40
     },
     "planes": {
      "you": {
-      "k": 0.16,
+      "k": 0.13,
       "keys": [
        {
         "t": 0,
         "p": [
-         -3.75,
-         -9.25,
-         4620
+         -3.95,
+         -9.42,
+         4560
         ],
-        "hdg": 300
+        "hdg": 322
        },
        {
         "t": "@end",
         "p": [
-         -4.2,
-         -8.99,
-         4620
+         -4.15,
+         -9.16,
+         4560
         ],
-        "hdg": 300
+        "hdg": 322
        }
       ],
       "drop": false
      },
-     "jet": {
-      "k": 0.5,
+     "ifr": {
+      "k": 0.17,
       "keys": [
        {
         "t": 0,
         "p": [
-         -5.6,
-         -6.6,
-         5200
+         -4.66,
+         -6.1,
+         5380
         ],
-        "hdg": 150
+        "hdg": 170
        },
        {
-        "t": "@f1>And why must you stay away from clouds at all? Because another airplane+0.04",
+        "t": "@f1>And why must you stay away from clouds at all? Because another airplane-0.56",
         "p": [
-         -5.3,
-         -7.1,
-         5150
+         -4.58,
+         -6.6,
+         5330
         ],
-        "hdg": 150
+        "hdg": 170
        },
        {
         "t": "@end",
         "p": [
-         -4.7,
-         -8.2,
-         5000
+         -4.38,
+         -7.9,
+         5180
         ],
-        "hdg": 150
+        "hdg": 170
        }
       ],
-      "jet": true,
       "drop": false
      }
     },
@@ -644,11 +655,11 @@
       {
        "id": "cu3",
        "p": [
-        -5.6,
-        -6.9,
-        4500
+        -4.52,
+        -6.5,
+        4650
        ],
-       "w": 2.2
+       "w": 1.8
       },
       {
        "id": "cu1",

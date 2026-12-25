@@ -63,7 +63,7 @@
     box.querySelector('.bv-count').textContent = count(ix);
     const cur = nextUp(ix);
     // a part with no video yet is only named at the end of the list
-    const has = (m) => m.videos.some((v) => v.status !== 'planned'), coming = [...ix.modules.filter((m) => !has(m)), ...(ix.coming || [])];
+    const has = (m) => m.videos.some((v) => isReady(v)), coming = [...ix.modules.filter((m) => !has(m)), ...(ix.coming || [])];
     body.innerHTML = ix.modules.filter(has).map((m) => `<details class="bv-mod" data-m="${m.n}" ${m === cur?.m ? 'open' : ''}><summary><h3 id="bv-m${m.n}"><span>Part ${m.n}</span> ${esc(m.name)}</h3><span class="bv-mn">${dots(m)}<span class="bv-ms">${partNote(m)}</span></span></summary>
       <ol class="bv-list" aria-labelledby="bv-m${m.n}">${m.videos.map((v) => card(v)).join('')}</ol></details>`).join('')
       + (coming.length ? `<p class="small bv-coming">Still being made: ${coming.map((m) => `Part ${m.n}, ${esc(m.name)}`).join('; ')}.</p>` : '') + '<div class="bv-player" hidden></div>';

@@ -121,7 +121,7 @@ export function render(host, ctx) {
     return `<svg class="rwsvg" viewBox="0 0 ${S} ${S}" role="img" aria-label="Runway ${c.runway} pointing up; the wind from ${f0(c.wdM)}° magnetic, from the ${c.xFrom}.">
       <rect class="rw-r" x="${O.x - 13}" y="22" width="26" height="${S - 44}" rx="2"/><text class="rw-n" x="${O.x}" y="${S - 30}" text-anchor="middle">${esc(c.runway)}</text><line class="rw-cl" x1="${O.x}" x2="${O.x}" y1="34" y2="${S - 52}"/>
       <line class="rw-w" x1="${(O.x + wv.x * L).toFixed(1)}" y1="${(O.y + wv.y * L).toFixed(1)}" x2="${(O.x + wv.x * 18).toFixed(1)}" y2="${(O.y + wv.y * 18).toFixed(1)}" marker-end="url(#rw-ah)"/>
-      <defs><marker id="rw-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F7D98A"/></marker></defs>
+      <defs><marker id="rw-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A5600"/></marker></defs>
       <text class="rw-wl" x="${(O.x + wv.x * (L + 14)).toFixed(1)}" y="${(O.y + wv.y * (L + 14) + 4).toFixed(1)}" text-anchor="middle">${C.hdg3(c.wdM)}°M</text></svg>`;
   }
 

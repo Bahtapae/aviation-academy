@@ -135,7 +135,7 @@ export function render(host, ctx) {
         <line x1="${cx + 22}" y1="${cy}" x2="${bx - 2}" y2="${cy}"/><text x="${(cx + bx) / 2}" y="${cy - 8}" text-anchor="middle">${r.horizSM ? `${r.horizSM} SM` : `${f0(r.horizFt)} ft`} horizontal</text></g>`;
     }
     return `<svg class="minbox" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`Class ${r.cls}, ${r.band}${r.time ? ', ' + r.time : ''}: ${r.vis} statute miles visibility, ${r.clear ? 'clear of clouds' : `${r.below} ft below, ${r.above} ft above, ${r.horizSM ? r.horizSM + ' statute mile' : r.horizFt + ' ft'} horizontal`}`)}">
-      <defs><linearGradient id="mbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4f7a"/><stop offset="1" stop-color="#2f6f9c"/></linearGradient></defs>
+      <defs><linearGradient id="mbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D0EC"/><stop offset="1" stop-color="#DCEDF8"/></linearGradient></defs>
       <rect x="0" y="0" width="${w}" height="${h}" fill="url(#mbsky)" rx="12"/>
       ${body}
       <path class="mb-plane" transform="translate(${cx} ${cy})" d="M-24 0 L18 -3 L24 0 L18 3 Z M-4 -2 L4 -16 L9 -16 L5 -2 Z M-4 2 L4 16 L9 16 L5 2 Z M-21 -1 L-24 -9 L-19 -9 L-16 -1 Z"/>
@@ -146,10 +146,10 @@ export function render(host, ctx) {
   // ---------------------------------------------------------------- the winds aloft picture
   function aloftSvg() {
     const L = Wx.windsAloft.levels, w = 520, h = 300, Y = (ft) => h - 28 - (ft / 10000) * (h - 50), cx = 150;
-    const arrow = (y, dir, kt, cls) => { const len = 6 + kt * 4, a = ((dir + 180) * Math.PI) / 180, dx = Math.sin(a) * len, dy = -Math.cos(a) * len; return `<g class="al-ar ${cls}"><line x1="${cx - dx / 2}" y1="${y - dy / 2}" x2="${cx + dx / 2}" y2="${y + dy / 2}" marker-end="url(#alh)"/></g>`; };
+    const arrow = (y, dir, kt, cls) => { const len = 6 + kt * 4, a = ((dir + 180) * Math.PI) / 180, dx = Math.sin(a) * len, dy = -Math.cos(a) * len; return `<g class="al-ar ${cls}"><line x1="${cx - dx / 2}" y1="${y - dy / 2}" x2="${cx + dx / 2}" y2="${y + dy / 2}" marker-end="url(#alh${cls === 'you' ? '-you' : ''})"/></g>`; };
     const i = interpolateAloft(L, view.alt);
     return `<svg class="aloft" viewBox="0 0 ${w} ${h}" role="img" aria-label="Wind at each forecast level, and interpolated at ${f0(view.alt)} ft: ${Math.round(i.dir)}° at ${Math.round(i.kt)} knots, ${Math.round(i.tempC)} °C">
-      <defs><marker id="alh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+      <defs><marker id="alh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1565A8"/></marker><marker id="alh-you" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#A8236E"/></marker></defs>
       <line class="al-ax" x1="60" y1="${Y(0)}" x2="60" y2="${Y(10000)}"/>
       ${[0, 3000, 6000, 9000].map((ft) => `<text class="al-t" x="52" y="${Y(ft) + 4}" text-anchor="end">${f0(ft)}</text><line class="al-g" x1="60" y1="${Y(ft)}" x2="${w - 10}" y2="${Y(ft)}"/>`).join('')}
       ${L.map((l) => { const g = decodeFbGroup(l.raw, l.ft), v = interpolateAloft(L, l.ft); return `${arrow(Y(l.ft), v.dir, v.kt, 'lv')}<text class="al-v" x="${cx + 60}" y="${Y(l.ft) + 4}"><tspan class="raw">${esc(l.raw)}</tspan>  ${String(Math.round(v.dir)).padStart(3, '0')}° ${Math.round(v.kt)} kt${/[+-]\d\d$/.test(l.raw) ? `, ${l.raw.slice(-3).replace('+', '+')} °C` : ', no temp.'}</text>`; }).join('')}

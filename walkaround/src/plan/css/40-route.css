@@ -19,45 +19,45 @@
 .cv-date{position:absolute;left:10px;top:10px;z-index:2;pointer-events:none;max-width:calc(100% - 76px)}
 /* overlays: lines keep their width on screen at any zoom */
 .cv-grid line,.cv-over line,.cv-over circle,.cv-over rect,.cv-over path{vector-effect:non-scaling-stroke}
-.ov-mer{stroke:#2A2F8F;stroke-width:1.8;stroke-dasharray:10 6;opacity:.85}
-.ov-merl{fill:#2A2F8F;font-family:var(--display);font-weight:700;paint-order:stroke;stroke:var(--ink)}
+.ov-mer{stroke:#2a2f8f;stroke-width:1.8;stroke-dasharray:10 6;opacity:.85}
+.ov-merl{fill:#2a2f8f;font-family:var(--display);font-weight:700;paint-order:stroke;stroke:#FFFFFF}
 .ov-apt{fill:transparent;stroke:none}
-.ov-apt.pick{fill:rgba(168,35,110,0.14);stroke:#A8236E;stroke-width:3;cursor:pointer;animation:aptpulse 1.4s ease-in-out infinite}
-.ov-apt.on{fill:rgba(168,35,110,0.38)}
+.ov-apt.pick{fill:rgba(224,85,159,.14);stroke:#C93A86;stroke-width:3;cursor:pointer;animation:aptpulse 1.4s ease-in-out infinite}
+.ov-apt.on{fill:rgba(224,85,159,.38)}
 @keyframes aptpulse{50%{stroke-width:6}}
-.ov-rubber{stroke:#A8236E;stroke-width:3;stroke-dasharray:9 7}
-.ov-course{stroke:#A8236E;stroke-width:3.5;stroke-linecap:round}
-.ov-arrow{fill:#A8236E;stroke:var(--ink);stroke-width:1.2}
-.ov-tick{stroke:#A8236E;stroke-width:2.5}
+.ov-rubber{stroke:#C93A86;stroke-width:3;stroke-dasharray:9 7}
+.ov-course{stroke:#C93A86;stroke-width:3.5;stroke-linecap:round}
+.ov-arrow{fill:#C93A86;stroke:#fff;stroke-width:1.2}
+.ov-tick{stroke:#C93A86;stroke-width:2.5}
 .ov-seg{stroke-width:9;stroke-linecap:butt;opacity:.82}
-.ov-seg.c-G{stroke:#5D8A63}.ov-seg.c-G.v700{stroke:#A8236E}.ov-seg.c-E{stroke:#A8236E}.ov-seg.c-D{stroke:#1D5FA8}
+.ov-seg.c-G{stroke:#5d8a63}.ov-seg.c-G.v700{stroke:#D86FAE}.ov-seg.c-E{stroke:#A8236E}.ov-seg.c-D{stroke:#1D5FA8}
 .ov-seg.hot{stroke-width:15;opacity:1}
-.ov-bnd{fill:var(--ink);stroke:#22272A;stroke-width:2}
+.ov-bnd{fill:#fff;stroke:#22272A;stroke-width:2}
 .ov-cand{cursor:pointer}
-.ov-cand circle{fill:var(--ink);stroke:#1D5FA8;stroke-width:2.5}
+.ov-cand circle{fill:#fff;stroke:#1D5FA8;stroke-width:2.5}
 .ov-cand text{font:700 12.5px var(--display);fill:#1D5FA8;text-anchor:middle}
-.ov-cand.on circle{fill:#1D5FA8;stroke:var(--ink)}.ov-cand.on text{fill:var(--ink)}
-.ov-cand.good circle{stroke:#1F8A55;stroke-width:3.5}.ov-cand.bad circle{stroke:#C0392B;stroke-width:3.5}
-.ov-obs circle{fill:rgba(192,57,43,0.12);stroke:#C0392B;stroke-width:2.5}
-.ov-obs text{font:700 11px var(--display);fill:#C0392B;text-anchor:middle;paint-order:stroke;stroke:var(--ink);stroke-width:3px}
-.ov-mef{fill:none;stroke:#6A3FA0;stroke-width:3;stroke-dasharray:6 4}
+.ov-cand.on circle{fill:#1D5FA8;stroke:#fff}.ov-cand.on text{fill:#fff}
+.ov-cand.good circle{stroke:#1f8a55;stroke-width:3.5}.ov-cand.bad circle{stroke:#c0392b;stroke-width:3.5}
+.ov-obs circle{fill:rgba(192,57,43,.12);stroke:#c0392b;stroke-width:2.5}
+.ov-obs text{font:700 11px var(--display);fill:#c0392b;text-anchor:middle;paint-order:stroke;stroke:#FFFFFF;stroke-width:3px}
+.ov-mef{fill:none;stroke:#7A4DB3;stroke-width:3;stroke-dasharray:6 4}
 /* the plotter (plotter.js): drawn at chart scale, like the real tool on the paper */
 .plotter{cursor:grab;outline:none}
 .plotter.drag{cursor:grabbing}
 .plotter:focus-visible .pl-ruler{stroke:#1D5FA8;stroke-width:8}
-.pl-ruler{fill:var(--muted);stroke:var(--muted);stroke-width:3}
+.pl-ruler{fill:rgba(236,244,250,.62);stroke:#3F484E;stroke-width:3}
 .pl-t{stroke:#23282C;stroke-width:2.2}.pl-t.b{stroke-width:3.4}
 .pl-n{font:700 26px var(--display);fill:#23282C}.pl-n.b{font-size:32px}
-.pl-cap{font:700 19px var(--display);fill:var(--muted);letter-spacing:.06em}
-.pl-rose{fill:var(--muted);stroke:var(--muted);stroke-width:3}
-.pl-rose-in{fill:none;stroke:var(--muted);stroke-width:2}
+.pl-cap{font:700 19px var(--display);fill:#3F484E;letter-spacing:.06em}
+.pl-rose{fill:rgba(236,244,250,.42);stroke:#3F484E;stroke-width:3}
+.pl-rose-in{fill:none;stroke:rgba(63,72,78,.4);stroke-width:2}
 .pl-d{stroke:#23282C;stroke-width:1.6}.pl-d.b{stroke-width:2.6}
 .pl-deg{font:700 21px var(--display);fill:#23282C;text-anchor:middle;dominant-baseline:middle}.pl-deg.b{font-size:25px;fill:#9A3200}
-.pl-fwd{stroke:#BF3E00;stroke-width:4}
-.pl-hole{fill:var(--muted);stroke:#23282C;stroke-width:3}.pl-hole-in{fill:#BF3E00}
+.pl-fwd{stroke:#FF5E1A;stroke-width:4}
+.pl-hole{fill:rgba(255,255,255,.35);stroke:#23282C;stroke-width:3}.pl-hole-in{fill:#FF5E1A}
 .pl-knob{cursor:grab}
-.pl-knob circle{fill:#BF3E00;stroke:var(--ink);stroke-width:5}
-.pl-knob path{stroke:var(--ink)}.pl-knob .ar{fill:var(--ink);stroke:none}
+.pl-knob circle{fill:#FF5E1A;stroke:#fff;stroke-width:5}
+.pl-knob path{stroke:#fff}.pl-knob .ar{fill:#fff;stroke:none}
 /* ---------------------------------------------------------------- part 1: draw and measure */
 .drawbox{margin:8px 0 4px;padding:10px 12px;border-radius:8px;border:1px dashed var(--line2);background:rgba(16,44,68,0.024)}
 .drawbox p{margin:0 0 6px}
@@ -118,7 +118,7 @@
 /* ---------------------------------------------------------------- part 4: the side view and the altitude */
 .prof{margin:8px 0;padding:10px 10px 6px;border-radius:10px;border:1px solid var(--line);background:#FFFFFF}
 svg.profile{display:block;width:100%;height:auto}
-.profile .pg{stroke:var(--muted)}
+.profile .pg{stroke:rgba(20,36,52,0.11)}
 .profile .pax{font:600 12px var(--display);font-variant-numeric:tabular-nums;fill:var(--muted)}
 .profile .pclsd{fill:rgba(29,95,168,0.18);stroke:#1565A8;stroke-width:1.5;stroke-dasharray:6 4}
 .profile .pmef{stroke:#6A3FA0;stroke-width:2.5}
@@ -129,7 +129,7 @@ svg.profile{display:block;width:100%;height:auto}
 .profile .plead{stroke:#B3261E;stroke-width:1;opacity:.55}
 .profile .pobsT{fill:none;stroke:#B3261E;stroke-width:2}
 .profile .pcruise{fill:none;stroke:#A8236E;stroke-width:3;stroke-linejoin:round}
-.profile .plab{font:700 12px var(--display);paint-order:stroke;stroke:#14171A;stroke-width:3px}
+.profile .plab{font:700 12px var(--display);paint-order:stroke;stroke:#fff;stroke-width:3px}
 .plab.d{fill:#1565A8}.plab.mef{fill:#6A3FA0}.plab.k3{fill:#7A5600}.plab.obs{fill:#B3261E}.plab.cr{fill:#A8236E;font-size:13.5px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:6px 2px 0}.legend>span{display:inline-flex;align-items:center;gap:6px}
 .lg{display:inline-block;flex:none;width:18px;height:0;border-top:3px solid}

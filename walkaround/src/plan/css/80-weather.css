@@ -21,7 +21,7 @@
 .ttlbox{overflow-x:auto;margin:8px 0}
 svg.ttl{display:block;width:100%;min-width:520px;height:auto}
 .ttl .tt-p{stroke:rgba(0,0,0,0.25)}.ttl .tt-p.vfr{fill:#1F8A55}.ttl .tt-p.mvfr{fill:#2B6FC2}.ttl .tt-p.ifr{fill:#C0392B}.ttl .tt-p.lifr{fill:#A43A9A}
-.ttl .tt-l{font:600 10px "IBM Plex Mono",monospace;fill:var(--ink)}.ttl .tt-ax{font:600 10px var(--display);font-variant-numeric:tabular-nums;fill:var(--muted)}
+.ttl .tt-l{font:600 10px "IBM Plex Mono",monospace;fill:#fff}.ttl .tt-ax{font:600 10px var(--display);font-variant-numeric:tabular-nums;fill:var(--muted)}
 .ttl .tt-m line{stroke:#7A5600;stroke-width:2}.ttl .tt-m text{font:700 10.5px var(--display);fill:#7A5600}.ttl .tt-m.ret line{stroke:#A8236E}.ttl .tt-m.ret text{fill:#A8236E}
 /* the seat */
 .seatbar{gap:8px}
@@ -30,11 +30,11 @@ svg.ttl{display:block;width:100%;min-width:520px;height:auto}
 #seat{display:block;width:100%;aspect-ratio:16/9;height:auto}
 .seatlbl{position:absolute;left:10px;bottom:8px;font:600 10.5px var(--display);color:var(--muted);background:rgba(255,255,255,0.82);border-radius:6px;padding:2px 7px}
 svg.wxside{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
-.wxside .sv-sky{fill:#1F4C72}.wxside .sv-gnd{fill:#3E5A2C}
-.wxside .sv-deck ellipse,.wxside .sv-deck rect{fill:var(--muted)}.wxside .sv-deck.bkn ellipse,.wxside .sv-deck.ovc ellipse,.wxside .sv-deck.ovc rect{fill:var(--muted)}
-.wxside .sv-l{font:600 10.5px var(--display);font-variant-numeric:tabular-nums;fill:var(--ink);paint-order:stroke;stroke:#183650;stroke-width:3px;stroke-linejoin:round}.wxside .sv-l.ok{fill:#157A43}.wxside .sv-l.no{fill:#B3261E}
+.wxside .sv-sky{fill:#CFE4F4}.wxside .sv-gnd{fill:#A9C48A}
+.wxside .sv-deck ellipse,.wxside .sv-deck rect{fill:#fff}.wxside .sv-deck.bkn ellipse,.wxside .sv-deck.ovc ellipse,.wxside .sv-deck.ovc rect{fill:#A7B2BB}
+.wxside .sv-l{font:600 10.5px var(--display);font-variant-numeric:tabular-nums;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.wxside .sv-l.ok{fill:#157A43}.wxside .sv-l.no{fill:#B3261E}
 .wxside .sv-need{stroke-width:3;stroke-dasharray:4 3}.wxside .sv-need.ok{stroke:#157A43}.wxside .sv-need.no{stroke:#B3261E}
-.wxside .sv-plane{fill:var(--ink);stroke:#161A1C;stroke-width:.6}.wxside .sv-ax{font:600 9px var(--display);fill:var(--ink);paint-order:stroke;stroke:#183650;stroke-width:3px;stroke-linejoin:round}.wxside .sv-tk{stroke:var(--muted)}
+.wxside .sv-plane{fill:var(--ink);stroke:#161A1C;stroke-width:.6}.wxside .sv-ax{font:600 9px var(--display);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.wxside .sv-tk{stroke:var(--muted)}
 .seatctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 18px;align-items:center}
 .wx .sl,.ap .sl{display:block;font-size:13px;margin:6px 0}.wx .sl b,.ap .sl b{float:right;font:700 13px var(--display);font-variant-numeric:tabular-nums}
 .wx .sl input,.ap .sl input{display:block;width:100%;margin-top:4px;accent-color:#FF6B2C}
@@ -45,7 +45,7 @@ svg.wxside{display:block;width:100%;height:auto;border-radius:8px;border:1px sol
 .minwrap{max-width:620px;margin:8px 0}
 svg.minbox{display:block;width:100%;height:auto}
 .minbox .mb-box{fill:rgba(11,107,122,0.12);stroke:#0B6B7A;stroke-width:2;stroke-dasharray:7 4}
-.minbox .mb-cloud ellipse{fill:var(--ink)}
+.minbox .mb-cloud ellipse{fill:#fff}
 .minbox .mb-dim line{stroke:#7A5600;stroke-width:2}.minbox .mb-dim text{font:700 12.5px var(--display);font-variant-numeric:tabular-nums;fill:#7A5600}
 .minbox .mb-plane{fill:var(--ink);stroke:#161A1C;stroke-width:.8}.minbox .mb-big{font:700 16px var(--display);fill:var(--ink)}
 .minbox .mb-vis text{font:700 13px var(--display);fill:var(--ink)}
@@ -57,7 +57,7 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
 .alwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start;margin:10px 0}
 .albox{border-radius:10px;border:1px solid var(--line);background:#FFFFFF;overflow:hidden}
 svg.aloft{display:block;width:100%;height:auto}
-.aloft .al-ax{stroke:var(--muted)}.aloft .al-g{stroke:var(--muted)}.aloft .al-t{font:600 10.5px var(--display);font-variant-numeric:tabular-nums;fill:var(--muted)}
+.aloft .al-ax{stroke:var(--muted)}.aloft .al-g{stroke:rgba(20,36,52,0.11)}.aloft .al-t{font:600 10.5px var(--display);font-variant-numeric:tabular-nums;fill:var(--muted)}
 .aloft .al-ar{color:#1565A8}.aloft .al-ar line{stroke:currentColor;stroke-width:3}.aloft .al-ar.you{color:#A8236E}
 .aloft .al-v{font:600 12px var(--display);font-variant-numeric:tabular-nums;fill:var(--ink)}.aloft .al-v .raw{font-family:"IBM Plex Mono",monospace;fill:#7A5600}
 .aloft .al-you line:first-child{stroke:#A8236E;stroke-dasharray:5 4}.aloft .al-you text{font:700 12.5px var(--display);font-variant-numeric:tabular-nums;fill:#A8236E}
@@ -66,10 +66,10 @@ svg.aloft{display:block;width:100%;height:auto}
 .hzmap{position:relative;height:min(68vh,560px);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .hzmap .cv-box{position:absolute;inset:0}
 .cv-over .hz-airmet{stroke:#D98A1E}
-.cv-over .hz-al{font-family:system-ui,sans-serif;font-weight:800;fill:#6B3A00;paint-order:stroke;stroke:var(--ink);stroke-linejoin:round}
+.cv-over .hz-al{font-family:system-ui,sans-serif;font-weight:800;fill:#6b3a00;paint-order:stroke;stroke:#fff5e0;stroke-linejoin:round}
 .cv-over .hz-route{stroke:#C2185B;stroke-linecap:round}
-.cv-over .hz-pirep path{fill:#2B6FC2;stroke:var(--ink);stroke-width:2}.cv-over .hz-pirep text{font:700 13px system-ui,sans-serif;fill:var(--ink)}
-.cv-over .ap-tfr{fill:rgba(192,57,43,0.18);stroke:#C0392B;stroke-width:6}.cv-over .ap-tfrl{font-family:system-ui,sans-serif;font-weight:700;fill:#8B1D12}
+.cv-over .hz-pirep path{fill:#2b6fc2;stroke:#fff;stroke-width:2}.cv-over .hz-pirep text{font:700 13px system-ui,sans-serif;fill:#fff}
+.cv-over .ap-tfr{fill:rgba(192,57,43,.18);stroke:#c0392b;stroke-width:6}.cv-over .ap-tfrl{font-family:system-ui,sans-serif;font-weight:700;fill:#8b1d12}
 /* worksheet choices */
 .ws .wsc{margin:14px 0 4px;font:700 12.5px var(--display);color:var(--muted)}
 .yn.mc{flex-direction:column;align-items:stretch}.yn.mc legend{float:none;margin:0 0 6px}

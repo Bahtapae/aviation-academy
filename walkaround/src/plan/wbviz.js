@@ -47,7 +47,7 @@ export function envelopeSVG(ac, { pts = [], burn = null, band = null, w = 380, h
   }
   return `<svg class="env" id="${id}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-t ${id}-d">
     <title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>
-    <defs><marker id="${id}-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2B65A"/></marker></defs>
+    <defs><marker id="${id}-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A5600"/></marker></defs>
     <rect x="${M.l}" y="${M.t}" width="${w - M.l - M.r}" height="${h - M.t - M.b}" class="plot"/>
     ${g}
     <path d="${path}" class="envp"/>

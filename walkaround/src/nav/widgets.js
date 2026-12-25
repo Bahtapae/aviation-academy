@@ -39,7 +39,7 @@ export function triangle(state = {}) {
   const side = W ? (W.wca > 0.5 ? 'right' : W.wca < -0.5 ? 'left' : 'none') : '';
   return `<div class="tri" data-widget="triangle">
     <svg viewBox="0 0 340 230" class="tri-svg" aria-hidden="true">
-      <defs>${[['g', '#66D69B'], ['p', '#FFB347'], ['b', '#8BBDF2']].map(([k, c]) => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>
+      <defs>${[['g', '#157A43'], ['p', '#7A5600'], ['b', '#1565A8']].map(([k, c]) => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>
       ${rose}<g>${tri}</g>
       <text x="336" y="16" class="t-n">↑ true north</text>
     </svg>
@@ -93,9 +93,9 @@ export function north(state = {}) {
       <line x1="${C[0]}" y1="${C[1]}" x2="${tx}" y2="${ty}" class="n-tn"/><text x="${tx}" y="${ty - 8}" class="n-lt">TN</text>
       <line x1="${C[0]}" y1="${C[1]}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" class="n-mn"/><text x="${(mx + (ex === 'W' ? -10 : 10)).toFixed(1)}" y="${(my - 6).toFixed(1)}" class="n-lm">MN</text>
       <line x1="${C[0]}" y1="${C[1]}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" class="n-course" marker-end="url(#ah-c)"/>
-      <defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <defs><marker id="ah-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#161A1C"/></marker></defs>
       <text x="${C[0]}" y="${C[1] + R + 20}" class="n-cap">Course ${d3(tc)} from TN · ${d3(mc)} from MN</text>
-      <text x="${(p(mnAt / 2, R * 0.42 + 12)[0]).toFixed(1)}" y="${(p(mnAt / 2, R * 0.42 + 12)[1]).toFixed(1)}" class="n-vt">${varDeg}°</text>
+      <text x="${C[0] + (ex === 'W' ? 16 : -16)}" y="${(C[1] - R * 0.42).toFixed(1)}" class="n-vt">${varDeg}°</text>
     </svg>
     <p class="say">${ex === 'W'
       ? `Here magnetic north is 10° <b>west</b> of true north. Measured from it, every direction is 10° bigger: ${chipT(tc)} is ${chipM(mc)}. <b>West is best: add.</b>`
@@ -119,7 +119,7 @@ const AGONIC = [[-90.3, 48.6], [-89.9, 46.6], [-89.6, 44.5], [-89.2, 41.8], [-88
 export function usa() {
   const k = 6.6, P = ([lo, la]) => [((lo + 125) * Math.cos(38 * D2R) * k + 8).toFixed(1), ((49.6 - la) * k + 8).toFixed(1)];
   const path = (pts, close) => 'M' + pts.map((q) => P(q).join(' ')).join('L') + (close ? 'Z' : '');
-  const [ax, ay] = P(AGONIC[0]), [wx, wy] = P([-114, 41]), [ex, ey] = P([-79, 37.5]);
+  const [ax, ay] = P(AGONIC[0]), [wx, wy] = P([-114, 41]), [ex, ey] = P([-83.5, 37.5]);
   return `<figure class="usa" data-widget="usa">
     <svg viewBox="0 0 320 185" role="img" aria-label="Sketch of the lower 48 states with the agonic line running from west of the Great Lakes south to the Gulf coast at the Mississippi and Alabama border">
       <path d="${path(US, true)}" class="us-land"/>

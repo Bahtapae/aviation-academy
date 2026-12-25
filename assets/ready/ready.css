@@ -10,7 +10,9 @@
 .rd-tabs a:hover { background: var(--surface-2); }
 .rd-tabs a[aria-current] { background: var(--ink); color: #fff; }
 .btn.big { font-size: 1.12rem; padding: 16px 26px; }
-html.in-test .rd-page > :is(.crumbs, h1, .lead, .rd-tabs) { display: none; }
+html.in-test .rd-page > :is(.crumbs, .lead, .rd-tabs) { display: none; }
+/* the page keeps its title for a screen reader */
+html.in-test .rd-page > h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* start page of the test */
 .pt-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; background: var(--blue-bg); padding: 18px 20px; border-radius: var(--radius); margin-bottom: 24px; }

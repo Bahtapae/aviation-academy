@@ -1,6 +1,6 @@
 export default { id: 'flight', q: [
   { q: 'What is a stall, and at what speed does it happen?', v: 'hf-3-v3', acs: 'VII.B.K1',
-    p: [['The angle of attack is too large: past the critical angle', 'angle of attack|angle|aoa|critical'], ['The smooth air leaves the wing, and lift gets much smaller', 'lift|airflow|air flow|separat|smooth air'], ['It can happen at any speed', 'any speed|every speed|any airspeed|no fixed|not at one|not one speed|no speed'], ['And in any attitude', 'attitude|any position|nose down|nose up|turn']],
+    p: [['The angle of attack is too large: past the critical angle', 'angle of attack|angle|aoa|critical'], ['The smooth air leaves the wing, and lift gets much smaller', 'lift|airflow|air flow|separat|smooth air'], ['It can happen at any speed', 'any speed|every speed|all speeds|any airspeed|every airspeed|no fixed|not at one|not one speed|no speed'], ['And in any attitude', 'attitude|any position|nose down|nose up|turn']],
     g: 'The wing stalls when its angle of attack gets larger than the critical angle. The smooth air breaks away from the top of the wing, and there is much less lift. It always happens at the same angle, but it can happen at any speed and in any attitude. The stall speed in the handbook is only true for level flight at one weight.',
     s: 'phak5', e: ['An airplane can stall at any speed', 'at the same AOA regardless of airspeed, weight, load factor, or density altitude'] },
   { q: 'The stall horn sounds, the airplane shakes, and one wing drops. Talk me through what you do.', v: 'hf-3-v4', acs: 'VII.B.K4',

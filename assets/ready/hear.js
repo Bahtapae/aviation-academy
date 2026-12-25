@@ -23,9 +23,13 @@ function numbers(words) {
   }
   return out;
 }
+// other words for the same thing, so that a student does not have to use ours (used for the points too, so both sides agree)
+const SAME = [[/\b(aero)?planes?\b/g, 'airplane'], [/\baircraft\b/g, 'airplane'], [/\bthunderstorm/g, 'storm'], [/\bicing\b/g, 'ice'], [/\bsectionals?\b/g, 'chart'], [/\btail number/g, 'call sign'], [/\bi m safe\b/g, 'imsafe'], [/\bgas\b/g, 'fuel'],
+  [/\b3 months\b/g, '90 days'], [/\b(keep|keep on|continue|just|first) (flying|fly)( the airplane)?\b/g, 'fly the airplane'], [/\blook (out|down)( of)?( the)? (window|ground)s?\b/g, 'look outside'], [/\b(pills?|meds|drugs|tablets?)\b/g, 'medicine'], [/\bwhatever\b/g, 'any'], [/\bclosest\b/g, 'nearest'], [/\bthe book\b/g, 'the handbook'], [/\b(quits?|dies|died)\b/g, 'stops'], [/\b2 way\b/g, 'contact'],
+  [/\ba thousand\b/g, '1000'], [/\ba hundred\b/g, '100'], [/\ban hour\b/g, '1 hour'], [/\bnever (turn|fly|take|cross|go)\b/g, 'not $1']];
 export function norm(t) {
   const s = String(t).toLowerCase().replace(/[‘’`´]/g, '\'').replace(/(\d)[, ](?=\d{3}\b)/g, '$1').replace(/half an hour|half hour/g, 'half hour').replace(/per cent/g, 'percent').replace(/([a-z])-([a-z])/g, '$1 $2').replace(/[^a-z0-9.' ]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/(^|\D)\./g, '$1 ').replace(/\s+/g, ' ').trim();
-  return ` ${numbers(s.split(' ')).join(' ')} `;
+  return ` ${SAME.reduce((x, [a, b]) => x.replace(a, b), numbers(s.split(' ')).join(' '))} `;
 }
 // a point has its words: 'a|b&c' means a, or b together with c; a word counts from its beginning ("land" finds "landing")
 export const hit = (said, words) => words.split('|').some((g) => g.split('&').every((w) => said.includes(' ' + norm(w).trim())));

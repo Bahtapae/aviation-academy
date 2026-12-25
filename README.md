@@ -71,6 +71,7 @@ Where things are:
 | `node tests/progress.cjs [computer\|phone]` | Many made-up students: what the front page and the section pages say for each of them |
 | `node tests/videos.cjs [ids]` | The video player in every section: next video, going on where the student stopped, watched marks, progress |
 | `node tests/ready.cjs [test mistakes oral words search links] [computer\|phone]` | The practice test (five in a row, no question twice), the list of mistakes over 21 days, the oral exam, the word list, the search, and that every link of a question leads somewhere |
+| `node tests/oral-answers.mjs` | Does the oral exam find the points in answers that use other words than ours |
 | `node tests/mistakes.cjs` | A wrong answer in the test of every section reaches the one list of mistakes |
 | `node scripts/verify-numbers.mjs` | Recomputes every number in worked examples and answer keys (density altitude, load factor, chart interpolation, margins) and checks the notes state them |
 | `python3 scripts/diagrams.py` | Regenerates the SVG diagrams from computed geometry |

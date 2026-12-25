@@ -1,0 +1,587 @@
+{
+ "id": "mn-2-v5",
+ "module": 2,
+ "n": 5,
+ "type": "Your turn",
+ "title": "The nose that rises by itself, and the second stall",
+ "music": 2,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Go around!",
+   "about": "3D: the Cessna slow, then full power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "trim",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "go-3"
+     ],
+     [
+      "@a1>You are on final. You glide slowly, and you have set the trim for that. Trim is the small wheel that takes the pressure off your hand. So now, the trim holds the nose up for you. Now something is wrong, and you must go around.+0.04",
+      "go"
+     ],
+     [
+      "@end",
+      "go+1.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You are on final. You glide slowly, and you have set the trim for that. Trim is the small wheel that takes the pressure off your hand. So-0.06",
+       "@a1>You are on final. You glide slowly, and you have set the trim for that. Trim is the small wheel that takes the pressure off your hand. So now, the trim holds the nose up for you.+0.04"
+      ],
+      "text": "The trim holds the nose up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>You are on final. You glide slowly, and you have set the trim for that. Trim is the small wheel that takes the pressure off your hand. So now, the trim holds the nose up for you. Now something is wrong, and you must go around.-0.06",
+       "@end"
+      ],
+      "text": "Full power!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are on final. You glide slowly, and you have set the trim for that. Trim is the small wheel that takes the pressure off your hand. So now, the trim holds the nose up for you. Now something is wrong, and you must go around. Full power!",
+     "cite": [
+      "afh5",
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The nose rises by itself",
+   "about": "3D: the nose rises, the speed falls",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "trim",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "go+1"
+     ],
+     [
+      "@b1>Do you see it? Nobody pulls. But the power and the trim lift the nose, by themselves. Higher and higher. The speed falls,+0.04",
+      "horn"
+     ],
+     [
+      "@end",
+      "horn+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.15,
+      "sx": 0.13
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       150,
+       450
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "cols": 1,
+      "items": [
+       "pitch",
+       "ias"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Do you see it? Nobody pulls. But the power and the trim lift the nose, by themselves.+0.04",
+         "@b1>Do you see it? Nobody pulls. But the power and the trim lift the nose, by themselves. Higher and higher.+0.04"
+        ],
+        "k": "pitch"
+       },
+       {
+        "t": [
+         "@b1>Do you see it? Nobody pulls. But the power and the trim lift the nose, by themselves. Higher and higher.+0.04",
+         null
+        ],
+        "k": "ias"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Do you see it? Nobody pulls. But the power and the trim lift the nose, by themselves. Higher and higher. The speed falls, and the horn comes. This is-0.06",
+       "@end"
+      ],
+      "text": "Trim stall",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Do you see it? Nobody pulls. But the power and the trim lift the nose, by themselves. Higher and higher. The speed falls, and the horn comes. This is the trim stall. It comes when you are low and very busy.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Push, then trim",
+   "about": "3D: the Cessna climbs safely; the hands",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "strip",
+    "play": [
+     [
+      0,
+      "off+3"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1010,
+       190,
+       840
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "power",
+        "t": "@c1>So you must be stronger than the trim.-0.06",
+        "text": "Full power"
+       },
+       {
+        "k": "yoke",
+        "t": "@c1>So you must be stronger than the trim. Give power,-0.06",
+        "text": "Push the nose down, firmly"
+       },
+       {
+        "k": "trim",
+        "t": "@c1>So you must be stronger than the trim. Give power, and push the nose down at the same time. Push firmly. It can be heavy. When the airplane climbs safely,-0.06",
+        "text": "Then trim"
+       },
+       {
+        "k": "flaps",
+        "t": "@c1>So you must be stronger than the trim. Give power, and push the nose down at the same time. Push firmly. It can be heavy. When the airplane climbs safely, take the pressure away with the trim.-0.06",
+        "text": "Flaps up, step by step"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So you must be stronger than the trim. Give power, and push the nose down at the same time. Push firmly. It can be heavy. When the airplane climbs safely, take the pressure away with the trim. And the flaps come up step by step.",
+     "cite": [
+      "afh5",
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The second stall",
+   "about": "3D: a stall, the nose down, a pull too early, the second stall",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "second",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "stall-1"
+     ],
+     [
+      "@d1>And the second stall? You had a stall. You pushed the nose down, the horn is quiet, good.+0.04",
+      "early-.8"
+     ],
+     [
+      "@d1>And the second stall? You had a stall. You pushed the nose down, the horn is quiet, good. But now, the ground looks big in the window. Everything in you wants to pull. And you pull, too early. The wing has no speed yet.+0.04",
+      "again"
+     ],
+     [
+      "@end",
+      "climb"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       150,
+       430
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "ias",
+       "alt"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And the second stall? You had a stall. You pushed the nose down, the horn is quiet, good. But now, the ground looks big in the window. Everything in you wants to pull. And you pull,-0.06",
+       "@d1>And the second stall? You had a stall. You pushed the nose down, the horn is quiet, good. But now, the ground looks big in the window. Everything in you wants to pull. And you pull, too early. The wing has no speed yet.+0.04"
+      ],
+      "text": "Too early",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>And the second stall? You had a stall. You pushed the nose down, the horn is quiet, good. But now, the ground looks big in the window. Everything in you wants to pull. And you pull, too early. The wing has no speed yet.-0.06",
+       "@end"
+      ],
+      "text": "Secondary stall",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And the second stall? You had a stall. You pushed the nose down, the horn is quiet, good. But now, the ground looks big in the window. Everything in you wants to pull. And you pull, too early. The wing has no speed yet. It stalls a second time, and lower.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Wait for the speed",
+   "about": "3D: the speed comes back, then the nose comes up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "down+.5"
+     ],
+     [
+      "@end",
+      "climb+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": 0.12
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       150,
+       450
+      ],
+      "t": 0.05,
+      "fs": 72,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@e1>So wait.+0.04",
+         null
+        ],
+        "k": "ias"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1-0.1",
+       "@e1>So wait. Look at the speed.+0.04"
+      ],
+      "text": "Wait for the speed",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>So wait. Look at the speed. When it has come back,-0.06",
+       "@end"
+      ],
+      "text": "Then gently up",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So wait. Look at the speed. When it has come back, raise the nose gently. Yes, that costs you a few feet more. But a second stall costs much more, and you start it from lower down.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Up; Down. The answer: Up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "trim",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "go-2"
+     ],
+     [
+      "@h1",
+      "go"
+     ],
+     [
+      "@end",
+      "horn"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Full power for a go-around. Which way will the nose go, all by itself?-0.06",
+        "text": "Up"
+       },
+       {
+        "t": "@g1>Full power for a go-around. Which way will the nose go, all by itself? Up?-0.06",
+        "text": "Down"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Full power for a go-around. Which way will the nose go, all by itself? Up? Or down?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Up. So push it down, and then trim. Now press Study. There, you stop a power-on stall with your own hands.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

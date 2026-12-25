@@ -479,6 +479,8 @@ html .ordr button b{background:rgba(16,44,68,0.08)}
 html .ordr button.set b{background:var(--blue);color:#FFFFFF}
 html #fb3d.sys-fb[style=""]{background:#FFFFFF}
 html .sys-fb .fbpic figcaption{background:rgba(255,255,255,0.9);color:var(--ink)}
+/* a question without a row of buttons below it does not end at the very edge of the panel */
+#panel:not(:has(.foot:not([hidden])))::after{content:"";display:block;height:16px}
 </style>
 <div id="stage" role="region" aria-label="The Cessna 172S parked on the ramp"></div>
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>

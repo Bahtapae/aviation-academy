@@ -22,16 +22,20 @@ const SPEEDS = [1, 1.25, 1.5];
 /** Put the strip on a step page (once per render; the step may redraw its own HTML, so this is called again after) */
 export function mount(view, n) {
   const page = view.querySelector('.page');
-  if (!page || page.querySelector(':scope > .vids')) return;
+  if (!page) return;
+  const have = page.querySelector('.vids');
   // only on the step's first page: no sub-route, or the sub-route of its first tab
   const sub = (location.hash.match(/^#\/\d+\/([\w-]+)/) || [])[1];
-  if (sub) { const first = page.querySelector('nav.tabs a'); if (!first || !first.getAttribute('href')?.endsWith('/' + sub)) return; }
+  if (sub) { const first = page.querySelector('nav.tabs a'); if (!first || !first.getAttribute('href')?.endsWith('/' + sub)) { if (have) { stop(have); have.hidden = true; } return; } }
+  if (have) { have.hidden = false; return; }
   const box = document.createElement('section');
   box.className = 'vids'; box.setAttribute('aria-labelledby', `vids-h-${n}`);
   box.innerHTML = `<div class="vids-hd"><h3 id="vids-h-${n}">Videos for this step</h3><span class="small vids-sub">Five short videos, about 2 minutes each. Pending CFI review.</span>
     <button type="button" class="vids-fold" aria-expanded="${store.videoPrefs().folded ? 'false' : 'true'}">${store.videoPrefs().folded ? 'Show' : 'Hide'}</button></div>
     <div class="vids-body" ${store.videoPrefs().folded ? 'hidden' : ''}><ol class="vlist" aria-label="Videos"><li class="vload small">Loading the video list…</li></ol><div class="vplayer" hidden></div></div>`;
-  const anchor = page.querySelector(':scope > nav.tabs') || page.querySelector(':scope > p.lede') || page.querySelector(':scope > h2.step');
+  // Step 4 on a narrow screen: under its title, not above it (there the title stands inside the side column)
+  const side = matchMedia('(max-width:900px)').matches && page.querySelector('.rside > p.lede');
+  const anchor = side || page.querySelector(':scope > nav.tabs') || page.querySelector(':scope > p.lede') || page.querySelector(':scope > h2.step');
   if (anchor) anchor.after(box); else page.prepend(box);
   box.querySelector('.vids-fold').addEventListener('click', (e) => {
     const body = box.querySelector('.vids-body'), open = body.hidden; body.hidden = !open; e.currentTarget.setAttribute('aria-expanded', String(open)); e.currentTarget.textContent = open ? 'Hide' : 'Show';

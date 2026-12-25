@@ -37,7 +37,7 @@ svg.wxside{display:block;width:100%;height:auto;border-radius:8px;border:1px sol
 .wxside .sv-plane{fill:var(--ink);stroke:#161A1C;stroke-width:.6}.wxside .sv-ax{font:600 9px var(--display);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.wxside .sv-tk{stroke:var(--muted)}
 .seatctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 18px;align-items:center}
 .wx .sl,.ap .sl{display:block;font-size:13px;margin:6px 0}.wx .sl b,.ap .sl b{float:right;font:700 13px var(--display);font-variant-numeric:tabular-nums}
-.wx .sl input,.ap .sl input{display:block;width:100%;margin-top:4px;accent-color:#FF6B2C}
+.wx .sl input,.ap .sl input{display:block;width:100%;margin-top:4px;accent-color:#D2450A}
 .wx .row,.ap .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .wx code,.ap code{font:12.5px "IBM Plex Mono",monospace;color:#7A5600;background:rgba(16,44,68,0.04);border-radius:6px;padding:1px 5px;word-break:break-word}
 #seatsay p{margin:6px 0}
@@ -80,3 +80,5 @@ svg.aloft{display:block;width:100%;height:auto}
 .hb-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.hb-t{font:700 12.5px var(--display);color:#1565A8}.hb-c{font:600 11.5px var(--display);color:var(--muted)}
 .hb-l{margin:8px 0;padding-left:20px;font-size:13.5px}.hb-l li{margin:4px 0}.hb-l li:focus{outline:2px solid #1565A8;outline-offset:2px;border-radius:4px}
 @media (max-width:860px){.seatgrid,.alwrap,.hzgrid{grid-template-columns:1fr}.hzmap{height:420px}}
+/* on a phone the drawings are small: larger words inside them */
+@media (max-width:560px){.aloft .al-v,.aloft .al-you text{font-size:19px}.aloft .al-t{font-size:17px}.minbox .mb-dim text{font-size:14.5px}}

@@ -76,7 +76,7 @@ function capPage(host, ctx) {
     <ol class="capcards">${CAPS.caps.map((c) => {
       const r = capRec(c.id), st = r.best ? `Best: ${r.best.score} of ${r.best.total} (${pct(r.best.score, r.best.total)}%)` : r.seed ? 'In progress' : 'Not started';
       return `<li class="card capcard ${c.night ? 'nightcard' : ''}"><p class="lvl">${esc(c.level)}${c.night ? ' · <span class="moon" aria-hidden="true">☾</span> Night' : ''}</p>
-        <h3>${esc(c.title.replace(/^Capstone \d: /, ''))}</h3><p class="rt">${esc(c.short)} · ${icao(c.from)} to ${icao(c.to)}</p>
+        <h3>${esc(c.title.replace(/^Capstone \d: /, '').replace(/^./, (x) => x.toUpperCase()))}</h3><p class="rt">${esc(c.short)} · ${icao(c.from)} to ${icao(c.to)}</p>
         <p class="tk">${c.tasks.map((t) => esc(TASKS[t].name)).join(' · ')}</p>
         <p class="st ${r.best ? 'ok' : ''}">${st}</p>
         <a class="btn ${r.best ? 'ghost' : ''}" href="#/cap/${c.n}">${r.best ? 'Open again' : r.seed ? 'Continue' : 'Start'}<span class="sr"> capstone ${c.n}</span></a>${r.result ? ` <a class="btn ghost" href="#/cap/${c.n}/results">Results<span class="sr"> of capstone ${c.n}</span></a>` : ''}</li>`;

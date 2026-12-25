@@ -1,0 +1,908 @@
+{
+ "id": "mn-2-v3",
+ "module": 2,
+ "n": 3,
+ "type": "The why",
+ "title": "A stall at 68 knots",
+ "music": 0,
+ "poster": 4,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "CUES",
+   "chapter": "A wrong idea",
+   "about": "The airspeed indicator, and the sentence with a cross",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "fifty+3"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1010,
+       330,
+       830
+      ],
+      "t": "@a1>The handbook of the Cessna {172S|one seventy two ess} says: with the flaps up, it stalls at {48|forty-eight} knots. So many pilots think:-0.16",
+      "fs": 60,
+      "items": [
+       {
+        "t": "@a1>The handbook of the Cessna {172S|one seventy two ess} says: with the flaps up, it stalls at {48|forty-eight} knots. So many pilots think:-0.06",
+        "name": "Over 48 knots, I am safe",
+        "ok": false,
+        "vt": "@a1>The handbook of the Cessna {172S|one seventy two ess} says: with the flaps up, it stalls at {48|forty-eight} knots. So many pilots think: over {48|forty-eight} knots, I am safe.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The handbook of the Cessna {172S|one seventy two ess} says: with the flaps up,-0.06",
+       "@end"
+      ],
+      "text": "Flaps up: stalls at 48 knots",
+      "xy": [
+       1425,
+       200
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The handbook of the Cessna {172S|one seventy two ess} says: with the flaps up, it stalls at {48|forty-eight} knots. So many pilots think: over {48|forty-eight} knots, I am safe. That is wrong. And it can kill you.",
+     "cite": [
+      "poh-4",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "More load, more stall speed",
+   "about": "A line: the load on the bottom, the stall speed on the side",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 95,
+     "up": 928,
+     "hdg": 180
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 95,
+      "up": 928,
+      "hdg": 180
+     },
+     {
+      "t": "@b1>The {48|forty-eight} knots are true for one case only. The wings are level, and you pull very gently. Then the wing carries only the normal weight: {1|one} g.+0.14",
+      "bank": 45,
+      "d": 1.6
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.21
+     }
+    ],
+    "cards": [
+     {
+      "type": "curve",
+      "box": [
+       1010,
+       130,
+       840
+      ],
+      "t": 0.1,
+      "fs": 44,
+      "title": "Stall speed, flaps up",
+      "h": 640,
+      "x": [
+       1,
+       3.3
+      ],
+      "y": [
+       40,
+       90
+      ],
+      "xt": [
+       {
+        "v": 1,
+        "s": "1 g"
+       },
+       {
+        "v": 2,
+        "s": "2 g"
+       },
+       {
+        "v": 3,
+        "s": "3 g"
+       }
+      ],
+      "yt": [
+       {
+        "v": 48,
+        "s": "48"
+       },
+       {
+        "v": 60,
+        "s": "60"
+       },
+       {
+        "v": 70,
+        "s": "70"
+       },
+       {
+        "v": 80,
+        "s": "80"
+       }
+      ],
+      "xl": "Load",
+      "pts": [
+       [
+        1.0,
+        48.0
+       ],
+       [
+        1.1,
+        50.34
+       ],
+       [
+        1.2,
+        52.58
+       ],
+       [
+        1.3,
+        54.73
+       ],
+       [
+        1.4,
+        56.79
+       ],
+       [
+        1.5,
+        58.79
+       ],
+       [
+        1.6,
+        60.72
+       ],
+       [
+        1.7000000000000002,
+        62.58
+       ],
+       [
+        1.8,
+        64.4
+       ],
+       [
+        1.9,
+        66.16
+       ],
+       [
+        2.0,
+        67.88
+       ],
+       [
+        2.1,
+        69.56
+       ],
+       [
+        2.2,
+        71.2
+       ],
+       [
+        2.3,
+        72.8
+       ],
+       [
+        2.4000000000000004,
+        74.36
+       ],
+       [
+        2.5,
+        75.89
+       ],
+       [
+        2.6,
+        77.4
+       ],
+       [
+        2.7,
+        78.87
+       ],
+       [
+        2.8,
+        80.32
+       ],
+       [
+        2.9000000000000004,
+        81.74
+       ],
+       [
+        3.0,
+        83.14
+       ],
+       [
+        3.1,
+        84.51
+       ],
+       [
+        3.2,
+        85.87
+       ],
+       [
+        3.3000000000000003,
+        87.2
+       ]
+      ],
+      "line": [
+       "@b1>The {48|forty-eight} knots are true for one case only. The wings are level, and you pull very gently. Then the wing carries only the normal weight: {1|one} g.-0.26",
+       "@b1>The {48|forty-eight} knots are true for one case only. The wings are level, and you pull very gently. Then the wing carries only the normal weight: {1|one} g. But in a turn, or with a hard pull, it carries more.+0.34"
+      ],
+      "dots": [
+       {
+        "t": [
+         "@b1-0.1",
+         null
+        ],
+        "keys": [
+         {
+          "t": 0,
+          "x": 1
+         },
+         {
+          "t": "@b1>The {48|forty-eight} knots are true for one case only. The wings are level, and you pull very gently. Then the wing carries only the normal weight: {1|one} g.+0.14",
+          "x": 1.41,
+          "d": 1.6
+         }
+        ],
+        "text": [
+         [
+          "@b1-0.1",
+          "48 knots"
+         ],
+         [
+          "@b1>The {48|forty-eight} knots are true for one case only. The wings are level, and you pull very gently. Then the wing carries only the normal weight: {1|one} g. But in a turn, or with a hard pull,-0.06",
+          "57 knots"
+         ]
+        ],
+        "anchor": "start",
+        "dx": 30,
+        "dy": 60
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The {48|forty-eight} knots are true for one case only. The wings are level, and you pull very gently. Then the wing carries only the normal weight: {1|one} g. But in a turn, or with a hard pull, it carries more. And then it stalls earlier, at a higher speed.",
+     "cite": [
+      "afh5",
+      "phak5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "2 g: 68 knots",
+   "about": "The same line; the point moves to 2 g and 68 knots",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 95,
+     "up": 928,
+     "hdg": 180,
+     "bank": 45
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 95,
+      "up": 928,
+      "hdg": 180,
+      "bank": 45
+     },
+     {
+      "t": "@c1>In a level turn with-0.16",
+      "bank": 60,
+      "d": 1.2
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.21
+     }
+    ],
+    "cards": [
+     {
+      "type": "curve",
+      "box": [
+       1010,
+       130,
+       840
+      ],
+      "t": -1,
+      "fs": 44,
+      "title": "Stall speed, flaps up",
+      "h": 640,
+      "x": [
+       1,
+       3.3
+      ],
+      "y": [
+       40,
+       90
+      ],
+      "xt": [
+       {
+        "v": 1,
+        "s": "1 g"
+       },
+       {
+        "v": 2,
+        "s": "2 g"
+       },
+       {
+        "v": 3,
+        "s": "3 g"
+       }
+      ],
+      "yt": [
+       {
+        "v": 48,
+        "s": "48"
+       },
+       {
+        "v": 60,
+        "s": "60"
+       },
+       {
+        "v": 70,
+        "s": "70"
+       },
+       {
+        "v": 80,
+        "s": "80"
+       }
+      ],
+      "xl": "Load",
+      "pts": [
+       [
+        1.0,
+        48.0
+       ],
+       [
+        1.1,
+        50.34
+       ],
+       [
+        1.2,
+        52.58
+       ],
+       [
+        1.3,
+        54.73
+       ],
+       [
+        1.4,
+        56.79
+       ],
+       [
+        1.5,
+        58.79
+       ],
+       [
+        1.6,
+        60.72
+       ],
+       [
+        1.7000000000000002,
+        62.58
+       ],
+       [
+        1.8,
+        64.4
+       ],
+       [
+        1.9,
+        66.16
+       ],
+       [
+        2.0,
+        67.88
+       ],
+       [
+        2.1,
+        69.56
+       ],
+       [
+        2.2,
+        71.2
+       ],
+       [
+        2.3,
+        72.8
+       ],
+       [
+        2.4000000000000004,
+        74.36
+       ],
+       [
+        2.5,
+        75.89
+       ],
+       [
+        2.6,
+        77.4
+       ],
+       [
+        2.7,
+        78.87
+       ],
+       [
+        2.8,
+        80.32
+       ],
+       [
+        2.9000000000000004,
+        81.74
+       ],
+       [
+        3.0,
+        83.14
+       ],
+       [
+        3.1,
+        84.51
+       ],
+       [
+        3.2,
+        85.87
+       ],
+       [
+        3.3000000000000003,
+        87.2
+       ]
+      ],
+      "dots": [
+       {
+        "t": [
+         -1,
+         null
+        ],
+        "keys": [
+         {
+          "t": 0,
+          "x": 1.41
+         },
+         {
+          "t": "@c1>In a level turn with-0.06",
+          "x": 2,
+          "d": 1.4
+         },
+         {
+          "t": "@c1>In a level turn with {60|sixty} degrees of bank, everything weighs twice as much: {2|two} g. The same wing now stalls at about {68|sixty-eight} knots. That is {20|twenty} knots more.+0.24",
+          "x": 2.7,
+          "d": 2
+         }
+        ],
+        "text": [
+         [
+          "@c1>In a level turn with {60|sixty} degrees of bank, everything weighs twice as much: {2|two} g. The same wing now stalls at about-0.16",
+          "68 knots"
+         ],
+         [
+          "@c1>In a level turn with {60|sixty} degrees of bank, everything weighs twice as much: {2|two} g. The same wing now stalls at about {68|sixty-eight} knots. That is {20|twenty} knots more.+0.14",
+          ""
+         ]
+        ],
+        "anchor": "start",
+        "dx": 30,
+        "dy": 60
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "In a level turn with {60|sixty} degrees of bank, everything weighs twice as much: {2|two} g. The same wing now stalls at about {68|sixty-eight} knots. That is {20|twenty} knots more. If you pull even harder, the number grows even more.",
+     "cite": [
+      "afh10",
+      "phak5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "The hard pull",
+   "about": "3D: a steep turn, a hard pull, and the stall at 67 knots",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "accel",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in+2"
+     ],
+     [
+      "@d1>Watch it happen. A steep turn, at more than {80|eighty} knots. The pilot wants to turn faster,+0.04",
+      "pull"
+     ],
+     [
+      "@d1>Watch it happen. A steep turn, at more than {80|eighty} knots. The pilot wants to turn faster, and pulls. The load grows. The horn comes, the airplane shakes,+0.04",
+      "stall-.09"
+     ],
+     [
+      "@end",
+      "stall-.03"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.2,
+      "sx": 0.13,
+      "drift": {
+       "yaw": 1.5
+      }
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       150,
+       450
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "ias",
+       "bank"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>Watch it happen. A steep turn, at more than {80|eighty} knots. The pilot wants to turn faster, and pulls. The load grows. The horn comes, the airplane shakes, and it stalls.+0.04",
+         null
+        ],
+        "k": "ias"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Watch it happen. A steep turn, at more than {80|eighty} knots. The pilot wants to turn faster, and pulls.-0.06",
+       "@d1>Watch it happen. A steep turn, at more than {80|eighty} knots. The pilot wants to turn faster, and pulls. The load grows.+0.04"
+      ],
+      "text": "The load grows",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Watch it happen. A steep turn, at more than {80|eighty} knots. The pilot wants to turn faster, and pulls. The load grows. The horn comes, the airplane shakes, and it stalls. The speed: {67|sixty-seven} knots. This is the-0.06",
+       "@end"
+      ],
+      "text": "Accelerated stall",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Watch it happen. A steep turn, at more than {80|eighty} knots. The pilot wants to turn faster, and pulls. The load grows. The horn comes, the airplane shakes, and it stalls. The speed: {67|sixty-seven} knots. This is the accelerated stall.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Let go of the pull",
+   "about": "3D: the pull is gone, the airplane flies on, wings level",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "accel",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "stall"
+     ],
+     [
+      "@e1>The cure is quick. Let go of the pull. The angle gets small, the load goes away, and the wing flies again, at once.+0.04",
+      "level-.5"
+     ],
+     [
+      "@end",
+      "level+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.2,
+      "sx": 0.0
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>The cure is quick.-0.06",
+       "@e1>The cure is quick. Let go of the pull. The angle gets small, the load goes away, and the wing flies again, at once.+0.04"
+      ],
+      "text": "1: Let go of the pull",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>The cure is quick. Let go of the pull. The angle gets small, the load goes away, and the wing flies again, at once.-0.06",
+       "@e1>The cure is quick. Let go of the pull. The angle gets small, the load goes away, and the wing flies again, at once. Then roll the wings level.+0.04"
+      ],
+      "text": "2: Wings level",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>The cure is quick. Let go of the pull. The angle gets small, the load goes away, and the wing flies again, at once. Then roll the wings level. So remember this sentence.-0.06",
+       "@end"
+      ],
+      "text": "A wing can stall at any speed",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The cure is quick. Let go of the pull. The angle gets small, the load goes away, and the wing flies again, at once. Then roll the wings level. So remember this sentence. A wing can stall at any speed, and with the nose anywhere.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Pull harder; Let go of the pull. The answer: Let go of the pull",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "accel",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "pull-.5"
+     ],
+     [
+      "@g1$",
+      "horn"
+     ],
+     [
+      "@h1>Let go of the pull.+0.04",
+      "level"
+     ],
+     [
+      "@end",
+      "level+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>In a steep turn at {70|seventy} knots, the horn comes on. You are far above {48|forty-eight} knots. What do you do?-0.06",
+        "text": "Pull harder"
+       },
+       {
+        "t": "@g1>In a steep turn at {70|seventy} knots, the horn comes on. You are far above {48|forty-eight} knots. What do you do? Pull harder?-0.06",
+        "text": "Let go of the pull"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "In a steep turn at {70|seventy} knots, the horn comes on. You are far above {48|forty-eight} knots. What do you do? Pull harder? Or let go of the pull?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Let go of the pull. The horn is always right, the number is not. Next: the stall that waits in the last turn before the runway.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

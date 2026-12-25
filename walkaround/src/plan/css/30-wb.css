@@ -5,7 +5,7 @@
 .learn2 p{margin:0 0 10px}
 .beamcard{display:grid;gap:8px;margin-top:8px}
 .slide{font:600 13.5px var(--display);color:var(--ink)}.slide output{font-family:"IBM Plex Mono",monospace;color:#BF3E00}
-.beamcard input[type=range],.fuelcard input[type=range]{width:100%;accent-color:#FF6B2C;height:30px}
+.beamcard input[type=range],.fuelcard input[type=range]{width:100%;accent-color:#D2450A;height:30px}
 .readout{margin:0;font-size:14px;color:var(--ink)}.readout b{color:var(--ink);font-family:"IBM Plex Mono",monospace}
 .toggles{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .toggles legend{font:600 12.5px var(--display);color:var(--muted);margin-bottom:6px;padding:0}
@@ -197,6 +197,7 @@ html.fb3d-on .viewbtns,html.fb3d-on .stagetag,html.fb3d-on .loading3d{display:no
   html.fb3d-on #panel{position:static;max-height:none}
   .wbhead{margin:6px 8px 0;padding:6px;max-width:calc(100% - 16px)}
   .fuelcard{grid-template-columns:48px minmax(0,1fr)}
-  .wst td.in{width:34%}.wst th,.wst td{padding:5px 4px}.wst{font-size:12.5px}
+  .wst{table-layout:fixed}.wst td.in{width:auto}.wst :is(th,td):nth-child(1){width:29%}.wst :is(th,td):nth-child(2){width:23%}.wst :is(th,td):nth-child(3){width:22%}.wst td.in input{font-size:12.5px;padding:6px 16px 6px 4px}.wst td .mk{right:4px;font-size:12px}.wst th,.wst td{padding:5px 3px}.wst{font-size:12.5px}
 }
 @media (max-width:760px){#labels .lbl.who,#labels .lbl.bags,#labels .lbl.fuel{display:flex;align-items:baseline;gap:5px;font-size:11px;padding:3px 7px}#labels .lbl.who b,#labels .lbl.bags b,#labels .lbl.fuel b{display:inline;margin-left:0}}
+@media (max-width:560px){.beam .ax{font-size:15px}.beam .bw{font-size:12.5px}.beam .cgt{font-size:16px}.beam .limt{font-size:12px}}

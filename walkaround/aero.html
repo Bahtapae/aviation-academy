@@ -221,6 +221,8 @@ html .aero-fb .fbpic figcaption{background:rgba(255,255,255,0.9);color:var(--ink
 html #start h2{font-size:26px}
 html #start .choices button{border-radius:8px}
 html .app-cover img{object-position:50% 0}
+/* a question without a row of buttons below it does not end at the very edge of the panel */
+#panel:not(:has(.foot:not([hidden])))::after{content:"";display:block;height:16px}
 </style>
 <div id="stage" role="region" aria-label="The Cessna 172S in flight"></div>
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>

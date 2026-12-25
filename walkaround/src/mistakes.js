@@ -9,7 +9,7 @@ export const plain = (h) => (h == null ? '' : new DOMParser().parseFromString(St
 const text = (x) => (Array.isArray(x) ? x.map(plain) : x ? plain(x) : undefined);
 const lines = (x) => (x ? String(x).split('\n').map(plain).filter(Boolean).join('\n') : undefined);
 export function marker(sec, bank, make) {
-  (window.__mistakes ||= {})[sec] = { bank, item: (q) => item(make(q)) };   // for tests/mistakes.cjs
+  (globalThis.__mistakes ||= {})[sec] = { bank, item: (q) => item(make(q)) };   // for tests/mistakes.cjs
   return (ok, q) => { try { return ok ? right(sec, q.id) : wrong({ sec, id: q.id, ...item(make(q)) }); } catch (e) { console.error(e); return null; } };   // the list must never stop a test
 }
 function item(m) {

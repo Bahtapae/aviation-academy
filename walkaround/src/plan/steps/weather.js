@@ -120,6 +120,7 @@ export function render(host, ctx) {
     return VFR.rows.find((r) => r.id === cls);
   }
   function boxSvg(r) {
+    const phone = matchMedia('(max-width:560px)').matches;
     const w = 560, h = 300, cx = 250, cy = 160, sc2 = 0.07;   // px per ft (vertical); horizontal compressed
     const below = r.below || 0, above = r.above || 0, hz = r.horizSM ? r.horizSM * 5280 : (r.horizFt || 0);
     const vy = (ft) => Math.min(120, ft * sc2), hx = (ft) => Math.min(190, ft * 0.06);
@@ -132,14 +133,14 @@ export function render(host, ctx) {
         ${cloud(cx, by - 22, 0.9)}${cloud(cx, bb + 22, 0.9)}${cloud(Math.min(w - 50, bx + 52), cy, 0.85)}
         <g class="mb-dim"><line x1="${cx}" y1="${cy - 10}" x2="${cx}" y2="${by + 2}"/><text x="${cx + 8}" y="${(cy + by) / 2}">${f0(above)} ft above</text>
         <line x1="${cx}" y1="${cy + 10}" x2="${cx}" y2="${bb - 2}"/><text x="${cx + 8}" y="${(cy + bb) / 2 + 8}">${f0(below)} ft below</text>
-        <line x1="${cx + 22}" y1="${cy}" x2="${bx - 2}" y2="${cy}"/><text x="${(cx + bx) / 2}" y="${cy - 8}" text-anchor="middle">${r.horizSM ? `${r.horizSM} SM` : `${f0(r.horizFt)} ft`} horizontal</text></g>`;
+        <line x1="${cx + 22}" y1="${cy}" x2="${bx - 2}" y2="${cy}"/><text x="${(cx + bx) / 2 + (phone ? 14 : 0)}" y="${cy - 8}" text-anchor="middle">${r.horizSM ? `${r.horizSM} SM` : `${f0(r.horizFt)} ft`}${phone ? '' : ' horizontal'}</text></g>`;
     }
-    return `<svg class="minbox" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`Class ${r.cls}, ${r.band}${r.time ? ', ' + r.time : ''}: ${r.vis} statute miles visibility, ${r.clear ? 'clear of clouds' : `${r.below} ft below, ${r.above} ft above, ${r.horizSM ? r.horizSM + ' statute mile' : r.horizFt + ' ft'} horizontal`}`)}">
+    return `<svg class="minbox" viewBox="${phone ? `80 10 400 ${h - 10}` : `0 0 ${w} ${h}`}" role="img" aria-label="${esc(`Class ${r.cls}, ${r.band}${r.time ? ', ' + r.time : ''}: ${r.vis} statute miles visibility, ${r.clear ? 'clear of clouds' : `${r.below} ft below, ${r.above} ft above, ${r.horizSM ? r.horizSM + ' statute mile' : r.horizFt + ' ft'} horizontal`}`)}">
       <defs><linearGradient id="mbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D0EC"/><stop offset="1" stop-color="#DCEDF8"/></linearGradient></defs>
       <rect x="0" y="0" width="${w}" height="${h}" fill="url(#mbsky)" rx="12"/>
       ${body}
       <path class="mb-plane" transform="translate(${cx} ${cy})" d="M-24 0 L18 -3 L24 0 L18 3 Z M-4 -2 L4 -16 L9 -16 L5 -2 Z M-4 2 L4 16 L9 16 L5 2 Z M-21 -1 L-24 -9 L-19 -9 L-16 -1 Z"/>
-      <g class="mb-vis"><text x="16" y="${h - 16}">Flight visibility: ${r.vis} SM</text></g>
+      <g class="mb-vis"><text x="${phone ? 96 : 16}" y="${h - 16}">Flight visibility: ${r.vis} SM</text></g>
     </svg>`;
   }
 

@@ -74,7 +74,7 @@ export function playBurn(svg, ac, from, to, ms = 1600, onEnd) {
  * items: [{ name, weight, arm, cls }]; the fulcrum sits at the CG (where the beam balances); the limits at this weight
  * are a band on the ruler. Arms run 60 to 150 in.
  */
-export function beamSVG(ac, items, { w = 720, h = 210, lo = 60, hi = 150, id = 'beam', bare = false } = {}) {
+export function beamSVG(ac, items, { w = matchMedia('(max-width:560px)').matches ? 420 : 720, h = 210, lo = 60, hi = 150, id = 'beam', bare = false } = {}) {
   const X = (a) => 30 + ((a - lo) / (hi - lo)) * (w - 60), by = 120;
   const W = items.reduce((s, i) => s + i.weight, 0), Mo = items.reduce((s, i) => s + i.weight * i.arm, 0), cg = W ? Mo / W : NaN;
   const lim = cgLimits(ac.envelope, W), over = W > ac.envelope.maxWeight, ok = !over && cg >= lim.fwd - 1e-9 && cg <= lim.aft + 1e-9;
@@ -90,7 +90,7 @@ export function beamSVG(ac, items, { w = 720, h = 210, lo = 60, hi = 150, id = '
     ${ticks}
     ${balls.map((b) => `<g class="ball ${b.cls || ''}"><circle cx="${X(b.arm)}" cy="${b.cy}" r="${b.r}"/><line x1="${X(b.arm)}" x2="${X(b.arm)}" y1="${b.cy + b.r}" y2="${by - 1}" class="stem"/>${b.r > 15 ? `<text x="${X(b.arm)}" y="${b.cy + 4}" text-anchor="middle" class="bw">${fmt(b.weight)}</text>` : ''}</g>`).join('')}
     ${Number.isFinite(cg) ? `<g class="fulc ${ok ? 'in' : 'out'}" transform="translate(${X(Math.max(lo, Math.min(hi, cg)))},${by + 8})"><path d="M0,0 L-12,22 L12,22 Z"/><text y="38" text-anchor="middle" class="cgt">CG ${fmt(cg, 2)} in</text></g>` : ''}
-    <text x="${X(lim.fwd)}" y="${by - 8}" class="limt" text-anchor="end">${fmt(lim.fwd, 1)}</text><text x="${X(lim.aft)}" y="${by - 8}" class="limt">${fmt(lim.aft, 1)}</text>
+    <text x="${X((lim.fwd + lim.aft) / 2)}" y="${by + 64}" class="limt" text-anchor="middle">limits ${fmt(lim.fwd, 2)} to ${fmt(lim.aft, 2)}</text>
   </svg>`;
 }
 

@@ -578,6 +578,9 @@ html .fb3d-on #stage{background:#FFFFFF}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 /* a short laptop window: no picture, so the start panel stays clear of the title and its views */
 @media (min-width:761px) and (max-height:720px){html .app-cover{display:none}}
+/* a question without a row of buttons below it does not end at the very edge of the panel */
+#panel:not(:has(.foot:not([hidden])))::after{content:"";display:block;height:16px}
+@media (min-width:761px){html body #title a.crs{top:8px}}
 </style>
 <div id="stage" role="region" aria-label="The Cessna 172S parked on the ramp, with its loads"></div>
 <div id="labels"></div>

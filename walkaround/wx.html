@@ -225,6 +225,9 @@ html body[data-mode=test].reading #veil{background:#FFFFFF}
 html #fb3d.wx-fb{background:#FFFFFF}
 html .wx-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);border:1px solid var(--line)}
 @media (max-width:760px){html #dock{background:none;border:0;box-shadow:none}}
+/* a question without a row of buttons below it does not end at the very edge of the panel */
+#panel:not(:has(.foot:not([hidden])))::after{content:"";display:block;height:16px}
+@media (min-width:761px){html body #title a.crs{top:7px}}
 </style>
 <div id="stage" role="region" aria-label="The view from the Cessna 172S and the atmosphere beside it"></div>
 <div id="over"><div id="vlabs"></div><div id="illus" hidden></div></div>

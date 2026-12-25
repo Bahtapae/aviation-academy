@@ -864,6 +864,8 @@ a:hover .sc-pic img { transform: scale(1.035); }
 .sn-pic { position: absolute; inset: 0; } .sn-pic img { height: 100%; object-fit: cover; object-position: 100% 100%; transform-origin: 70% 100%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .sec-nav a:hover .sn-pic img { transform: scale(1.035); }
 .sn-t { display: grid; gap: 4px; position: relative; z-index: 1; padding: 18px 20px; max-width: 58%; }
+/* on a phone the words stand above the picture, not on it */
+@media (max-width: 700px) { .sec-nav > a, .sec-nav > .later { aspect-ratio: auto; min-height: 178px; } .sn-pic { top: auto; } .sn-pic img { height: auto; } .sn-t { max-width: 76%; padding: 14px 18px; } }
 .sec-nav small, .sec-nav i { color: inherit; font-size: .92rem; font-weight: 600; font-style: normal; }
 .sec-nav b { font-size: clamp(1.1rem, .8rem + 1vw, 1.7rem); line-height: 1.02; text-wrap: balance; }
 .sec-nav .sec-nav-next { text-align: left; }

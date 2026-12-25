@@ -67,6 +67,7 @@ export function render(host, ctx) {
   // the same airplane on two days, side by side, to scale: roll to lift-off, then the climb to 50 ft
   function daysSvg(t = 1) {
     const W = 640, H = 270, pad = 16, colW = (W - pad * 3) / 2, maxD = 2700, k = (colW - 20) / maxD;
+    const tall = matchMedia('(max-width:560px)').matches;   // a phone: the two days one under the other
     const one = (d, x0, hot) => {
       const g = d.read, gr = g.groundRoll, tot = g.total, run = Math.min(t, 1) * tot, y0 = 205;
       const p = run <= gr ? { x: run, h: 0 } : { x: run, h: (50 * (run - gr)) / (tot - gr) };
@@ -89,7 +90,7 @@ export function render(host, ctx) {
       return s + '</g>';
     };
     const c = DAYS.cool, h = DAYS.hot;
-    return `<svg class="daysvg" viewBox="0 0 ${W} ${H + 8}" role="img" aria-label="The same airplane at ${f0(c.weight)} lb, no wind. ${esc(c.name)}: ground roll ${f0(r5(c.read.groundRoll))} ft, ${f0(r5(c.read.total))} ft over a 50 ft obstacle. ${esc(h.name)}: ground roll ${f0(r5(h.read.groundRoll))} ft, ${f0(r5(h.read.total))} ft.">${one(c, pad, false)}${one(h, pad * 2 + colW, true)}</svg>`;
+    return `<svg class="daysvg" viewBox="0 0 ${tall ? colW + pad * 2 : W} ${tall ? H * 2 : H + 8}" role="img" aria-label="The same airplane at ${f0(c.weight)} lb, no wind. ${esc(c.name)}: ground roll ${f0(r5(c.read.groundRoll))} ft, ${f0(r5(c.read.total))} ft over a 50 ft obstacle. ${esc(h.name)}: ground roll ${f0(r5(h.read.groundRoll))} ft, ${f0(r5(h.read.total))} ft.">${one(c, pad, false)}${tall ? `<g transform="translate(0 ${H})">${one(h, pad, true)}</g>` : one(h, pad * 2 + colW, true)}</svg>`;
   }
   function playDays() {
     const el = host.querySelector('#dvbox'); if (!el) return;

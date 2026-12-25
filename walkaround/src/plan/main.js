@@ -82,6 +82,16 @@ function taxi() {
 }
 addEventListener('resize', () => taxi());
 
+/** on a phone the row of steps and the row of tabs scroll sideways: bring the place you are at into view */
+function showPlace() {
+  for (const a of document.querySelectorAll('#rail a[aria-current], nav.tabs a[aria-current]')) {
+    let box = a.parentElement; while (box && box !== document.body && (box.scrollWidth <= box.clientWidth + 1 || !/auto|scroll/.test(getComputedStyle(box).overflowX))) box = box.parentElement;
+    if (!box || box === document.body) continue;
+    const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+    box.scrollLeft += r.left + r.width / 2 - (b.left + b.width / 2);
+  }
+}
+
 function show() {
   const r = route();
   if (r.n === 0) return showExtra(r);
@@ -98,7 +108,7 @@ function show() {
     const mod = s.mod || later;
     cur = { n: r.n, api: mod.render(view, ctx) || {} };
   }
-  videos.mount(view, r.n);
+  videos.mount(view, r.n); showPlace();
   if (r.l) requestAnimationFrame(() => setTimeout(() => highlightLesson(r.l, r.s), 60));
   else if (api.ready) { const h = view.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
@@ -115,6 +125,7 @@ function showExtra(r) {
     view.scrollTop = 0;
     cur = { n: 0, page: key, api: extra.render(view, ctx) || {} };
   }
+  showPlace();
   document.title = `${extra.title(r)} | Plan a Complete Flight | Section 11`;
   if (api.ready) { const h = view.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }

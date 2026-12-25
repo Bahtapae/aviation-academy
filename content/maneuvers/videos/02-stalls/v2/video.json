@@ -1,0 +1,607 @@
+{
+ "id": "mn-2-v2",
+ "module": 2,
+ "n": 2,
+ "type": "How to",
+ "title": "Stop the stall: nose, wings, power",
+ "music": 4,
+ "poster": 1,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Too slow",
+   "about": "3D: the Cessna climbs too steeply, the speed falls",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "power-3"
+     ],
+     [
+      "@a1>Full power, and the nose goes up, and up. Look at the speed. {60|sixty} knots, {55|fifty-five}, {50|fifty}.+0.04",
+      "horn+3"
+     ],
+     [
+      "@end",
+      "stall"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.15,
+      "sx": 0.13
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       150,
+       450
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "cols": 1,
+      "items": [
+       "ias",
+       "pitch"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@a1>Full power, and the nose goes up, and up.+0.04",
+         null
+        ],
+        "k": "ias"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Full power, and the nose goes up, and up. Look at the speed. {60|sixty} knots, {55|fifty-five}, {50|fifty}. Now the horn. The airplane shakes.-0.06",
+       "@end"
+      ],
+      "text": "What now?",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Full power, and the nose goes up, and up. Look at the speed. {60|sixty} knots, {55|fifty-five}, {50|fifty}. Now the horn. The airplane shakes. What do your hands do?",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "1: Nose down",
+   "about": "The wing in the air: its angle gets small, the air follows again; the nose of the Cessna comes down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "stall-.8"
+     ],
+     [
+      "@b1>One: the nose.+0.04",
+      "stall"
+     ],
+     [
+      "@b1>One: the nose. Push the wheel forward,+0.84",
+      "climb"
+     ],
+     [
+      "@end",
+      "climb+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.4,
+      "sx": 0.27
+     }
+    ],
+    "cards": [
+     {
+      "type": "wing",
+      "box": [
+       930,
+       210,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "keys": [
+       {
+        "t": 0,
+        "a": 21
+       },
+       {
+        "t": "@b1>One: the nose. Push the wheel forward,-0.36",
+        "a": 6,
+        "d": 1.6
+       }
+      ],
+      "h": 560,
+      "ang": 0,
+      "text": [
+       [
+        0,
+        "Angle too big"
+       ],
+       [
+        "@b1>One: the nose. Push the wheel forward,+0.54",
+        "Small angle again"
+       ],
+       [
+        "@b1>One: the nose. Push the wheel forward, until the horn is quiet. This is always first. Why? The stall came from the angle. And only a lower nose makes the angle small again.-0.06",
+        "It flies again"
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>One:-0.06",
+       "@end"
+      ],
+      "text": "1: Nose down",
+      "xy": [
+       1380,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "One: the nose. Push the wheel forward, until the horn is quiet. This is always first. Why? The stall came from the angle. And only a lower nose makes the angle small again. Then the air follows the wing, and the wing flies.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "2: Wings, 3: Power",
+   "about": "3D: the Cessna gets faster, then climbs; the steps as a list",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "down+2"
+     ],
+     [
+      "@end",
+      "end-2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       200,
+       830
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Nose down",
+        "t": -1
+       },
+       {
+        "k": "2",
+        "name": "Wings level",
+        "t": "@c1>Two:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Full power",
+        "t": "@c1>Two: the wings. Now that the wing flies, make them level. Three:-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Climb gently",
+        "t": "@c1>Two: the wings. Now that the wing flies, make them level. Three: the power. Full power. In this stall, it is already in, so check it.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Two: the wings. Now that the wing flies, make them level. Three: the power. Full power. In this stall, it is already in, so check it. And then climb gently, back to your altitude.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Step on the ball",
+   "about": "The turn coordinator: the ball goes out to the right, and back to the middle",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 55,
+     "up": 928,
+     "pitch": 14,
+     "thr": 1,
+     "slip": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 55,
+      "up": 928,
+      "pitch": 14,
+      "thr": 1,
+      "slip": 0
+     },
+     {
+      "t": "@d1>Now look at the ball. With full power and a slow airplane, the propeller turns you to the left.+0.04",
+      "slip": 0.13,
+      "d": 1.2
+     },
+     {
+      "t": "@d1>Now look at the ball. With full power and a slow airplane, the propeller turns you to the left. The ball slides out to the right.+0.34",
+      "slip": 0,
+      "d": 1.6
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1080,
+       200,
+       640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "tc"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now look at the ball. With full power and a slow airplane, the propeller turns you to the left. The ball slides out to the right.-0.06",
+       "@d1>Now look at the ball. With full power and a slow airplane, the propeller turns you to the left. The ball slides out to the right. So press the right rudder, until the ball is in the middle.+0.04"
+      ],
+      "text": "Right foot",
+      "xy": [
+       1400,
+       930
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Now look at the ball. With full power and a slow airplane, the propeller turns you to the left. The ball slides out to the right. So press the right rudder, until the ball is in the middle. Pilots say:-0.06",
+       "@end"
+      ],
+      "text": "Step on the ball",
+      "xy": [
+       1400,
+       930
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now look at the ball. With full power and a slow airplane, the propeller turns you to the left. The ball slides out to the right. So press the right rudder, until the ball is in the middle. Pilots say: step on the ball.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Without the foot",
+   "about": "3D: the ball is out, the left wing drops, the airplane rolls over",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOnSkid",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "power+.4"
+     ],
+     [
+      "@e1>Why is that so important? Look what happens when the foot is asleep.+0.04",
+      "drop-.4"
+     ],
+     [
+      "@e1>Why is that so important? Look what happens when the foot is asleep. One wing stalls first. It falls, and the airplane rolls over.+0.04",
+      "save"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.5
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Why is that so important? Look what happens-0.06",
+       "@e1>Why is that so important? Look what happens when the foot is asleep.+0.04"
+      ],
+      "text": "No right foot",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Why is that so important? Look what happens when the foot is asleep.-0.06",
+       "@e1>Why is that so important? Look what happens when the foot is asleep. One wing stalls first. It falls, and the airplane rolls over. If you do nothing, a spin begins.+0.04"
+      ],
+      "text": "One wing falls",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@e1>Why is that so important? Look what happens when the foot is asleep. One wing stalls first. It falls, and the airplane rolls over. If you do nothing, a spin begins.-0.06",
+       "@end"
+      ],
+      "text": "Ball in the middle: only the nose drops",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Why is that so important? Look what happens when the foot is asleep. One wing stalls first. It falls, and the airplane rolls over. If you do nothing, a spin begins. With the ball in the middle, both wings stall together, and only the nose drops.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: More power is enough; First: nose down. The answer: First: nose down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "horn"
+     ],
+     [
+      "@h1",
+      "stall"
+     ],
+     [
+      "@end",
+      "climb+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The horn is on, and the airplane shakes. A friend says:-0.06",
+        "text": "More power is enough"
+       },
+       {
+        "t": "@g1>The horn is on, and the airplane shakes. A friend says: more power, that helps! Is that enough?-0.06",
+        "text": "First: nose down"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The horn is on, and the airplane shakes. A friend says: more power, that helps! Is that enough? Or does something else come first?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "The nose comes first. Power alone does not stop the stall, because the angle stays too big. Nose, wings, power. Next: a stall at a speed where nobody expects it.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

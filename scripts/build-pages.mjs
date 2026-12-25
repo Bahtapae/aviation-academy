@@ -87,7 +87,7 @@ make('how-it-works/', { title: `How it works | ${NAME}`, desc: `How the course w
 <h2>Ready for the real test</h2>
 <p>Five pages belong to the whole course, not to one section:</p>
 <ul>
-  <li>The <a href="practice-test/">practice test</a> is like the FAA’s own: 60 questions, 2 hours, 70 percent. The questions are ours, because the FAA does not publish its real ones.</li>
+  <li>The <a href="practice-test/">practice test</a> is like the FAA’s own: 60 questions, 2 hours, 70 percent. The FAA does not publish its real questions. Some of ours are its own samples, the others are written for this course.</li>
   <li>In the <a href="oral-exam/">oral exam</a>, an examiner asks and you answer out loud.</li>
   <li><a href="mistakes/">My mistakes</a> keeps every question that you had wrong. It comes back after a few days, until you know it.</li>
   <li>The <a href="words/">word list</a> explains the words, and the <a href="search/">search</a> finds the lesson or the moment in a video.</li>

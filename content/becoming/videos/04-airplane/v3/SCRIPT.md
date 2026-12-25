@@ -1,0 +1,87 @@
+# bc-4-v3: How long the papers last
+
+**Pending CFI review.** This script has not been checked by a certificated flight instructor yet.
+
+- ID: bc-4-v3
+- Module 4, video 3 of 5: Key steps
+- Title: How long the papers last
+- Target length: 2:00
+- Made: 1:59.967 (119.967 s), 261 words of narration as spoken (261 as captioned, numbers as numerals), mix -16.1 LUFS, true peak -1.7 dBTP
+
+## VERIFY
+
+- VERIFY: The people, the airplane’s owner, the workshop, the dates and the amounts of money in these videos are made up for training. All papers are samples.
+- VERIFY: Written from FAA and NTSB texts read in December 2026. Rules change: look up the current rule. A flight instructor should check these scripts.
+
+## Narration
+
+Each line with its sources. Words in captions match the voice word for word.
+
+- Two of the four papers have a clock. Rosa, the mechanic, shows Maya what to look at. Do not only ask: is the paper there? Ask also: is it still good? A passport that is too old does not help you at the border, either.  
+  _Source: 14 CFR Part 21 (eCFR, read Dec 25, 2026), 21.181 Duration of airworthiness certificates; 14 CFR Part 47 (eCFR, read Dec 25, 2026), 47.40 Registration expiration and renewal_
+- First, the airworthiness certificate. It has no end date. But read the small text: it counts only as long as the maintenance is done as the rules say, and as long as the airplane is registered. So one missed checkup, and the paper on the wall means nothing.  
+  _Source: 14 CFR Part 21 (eCFR, read Dec 25, 2026), 21.181 Duration of airworthiness certificates; Pilot's Handbook of Aeronautical Knowledge, FAA-H-8083-25C, chapter 9, Flight Manuals and Other Documents, pp. 9-6 to 9-8 (registration and airworthiness certificates)_
+- The registration does have a date. It is good for 7 years. In the last 6 months, the owner asks for the next one. Forget it, and the airplane stays on the ground, even if it is brand new.  
+  _Source: 14 CFR Part 47 (eCFR, read Dec 25, 2026), 47.40 Registration expiration and renewal_
+- And if the airplane is sold? Then the old registration ends at once. The new owner sends a request to the FAA, and puts a copy of it into the airplane. With this copy, it may fly for a while, but only inside the United States.  
+  _Source: 14 CFR Part 47 (eCFR, read Dec 25, 2026), 47.41 Duration and return of the registration certificate; 14 CFR Part 47 (eCFR, read Dec 25, 2026), 47.31 Application for aircraft registration_
+- O and W have no date. But they must fit. The handbook must be the one for this airplane. And when a new radio goes in, the empty weight changes a little. Then the mechanic writes a new weight and balance sheet. With the old one, your calculation would be wrong.  
+  _Source: 14 CFR Part 91 (eCFR, read Dec 25, 2026), 91.9 Civil aircraft flight manual, marking, and placard requirements; Airplane Flying Handbook, FAA-H-8083-3C, chapter 2, Ground Operations (the documents to check before a flight)_
+- Your turn. You look at the registration. It ended last month. The airplane is new, clean, and full of fuel. May you fly it?
+- No. First, the owner needs a new registration.  
+  _Source: 14 CFR Part 47 (eCFR, read Dec 25, 2026), 47.40 Registration expiration and renewal; 14 CFR Part 91 (eCFR, read Dec 25, 2026), 91.203 Civil aircraft: certifications required_
+
+## Shot list
+
+The pictures are drawn frame by frame from the site's own 3D people, rooms and Cessna (no AI footage); the papers are our own samples. The voices are computer voices (Kokoro).
+
+| # | Kind | Starts | Length | Shows | Narration |
+|---|---|---|---|---|---|
+| 1 | SCENE | 0.00 s | 18.83 s | Rosa and Maya at the table with papers | "Two of the four papers have a clock. Rosa, the mechanic, shows Maya what to look at. Do not only ask: is the paper there? Ask also: is it still good? A passport that is too old does not help you at the border, either." |
+| 2 | TEACH | 18.33 s | 22.81 s | The airworthiness certificate; a ring around the conditions | "First, the airworthiness certificate. It has no end date. But read the small text: it counts only as long as the maintenance is done as the rules say, and as long as the airplane is registered. So one missed checkup, and the paper on the wall means nothing." |
+| 3 | TEACH | 40.65 s | 17.31 s | The registration certificate; a ring around the date | "The registration does have a date. It is good for 7 years. In the last 6 months, the owner asks for the next one. Forget it, and the airplane stays on the ground, even if it is brand new." |
+| 4 | SCENE | 57.46 s | 20.89 s | Two people shake on a deal in front of the Cessna | "And if the airplane is sold? Then the old registration ends at once. The new owner sends a request to the FAA, and puts a copy of it into the airplane. With this copy, it may fly for a while, but only inside the United States." |
+| 5 | TEACH | 77.85 s | 22.33 s | The handbook and the weight and balance sheet | "O and W have no date. But they must fit. The handbook must be the one for this airplane. And when a new radio goes in, the empty weight changes a little. Then the mechanic writes a new weight and balance sheet. With the old one, your calculation would be wrong." |
+| 6 | LIST | 99.69 s | 18.53 s | Maya thinks about a question; the choices: Yes, it is a new airplane; No, the paper is too old. The answer: No, the paper is too old | "Your turn. You look at the registration. It ended last month. The airplane is new, clean, and full of fuel. May you fly it?" "No. First, the owner needs a new registration." |
+| 7 | END | 117.71 s | 2.25 s | The Aviationary end card | (none) |
+
+## Demo-mode sequences
+
+Each shot's settings as recorded (times in seconds into the shot). Open planning/demo/?demo=<demo> to see a demo live.
+
+### Shot 1: SCENE, demo `rxf`
+
+```json
+{"world": "stage", "set": "room", "cam": {"p": [0.2, -5.2, 1.55], "t": [0, 0.4, 1.05], "hfov": 46}, "room": {"style": "fbo"}, "folk": [{"id": "rosa", "at": [-0.9, 0.1, 0], "face": 160, "pose": "clip", "mood": "smile", "look": "maya", "hold": {"L": {"kind": "clipboard"}}}, {"id": "maya", "at": [0.7, 0.1, 0], "face": 205, "pose": "chin", "mood": "think", "look": "rosa"}], "things": [{"kind": "desk", "at": [2.1, 1.3, 0], "face": 180, "w": 1.4}, {"kind": "plant", "at": [-2.3, 0.9, 0], "face": 180}], "words": [{"t": [9.281, 12.081], "text": "Is the paper there?", "xy": [960, 130], "kind": "big", "fs": 76}, {"t": [12.081, 18.833], "text": "Is it still good?", "xy": [960, 130], "kind": "big hot", "fs": 84}], "duration": 19.183}
+```
+
+### Shot 2: TEACH, demo `rxf`
+
+```json
+{"flat": "sky", "train": "Training only", "cards": [{"type": "doc", "box": [460, 210, 1000], "t": 0.05, "fs": 32, "k": "airw", "hi": [{"t": [6.646, 22.813], "p": "terms"}]}], "words": [{"t": [4.746, 16.996], "text": "No end date, but", "xy": [960, 120], "kind": "big", "fs": 80}, {"t": [16.996, 22.813], "text": "Checkup missed: not good", "xy": [960, 120], "kind": "big hot", "fs": 76}], "marks": [{"type": "html", "t": [0, 22.813], "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"}], "duration": 23.163}
+```
+
+### Shot 3: TEACH, demo `rxf`
+
+```json
+{"flat": "sky", "train": "Training only", "cards": [{"type": "doc", "box": [460, 230, 1000], "t": 0.05, "fs": 32, "k": "regis", "hi": [{"t": [2.721, 17.313], "p": "exp"}], "put": [{"t": 0.05, "p": "exp", "text": "June 30, 2032"}]}], "words": [{"t": [4.746, 10.521], "text": "7 years", "xy": [960, 120], "kind": "big hot", "fs": 92}, {"t": [10.521, 17.313], "text": "Too old: on the ground", "xy": [960, 120], "kind": "big hot", "fs": 80}], "marks": [{"type": "html", "t": [0, 17.313], "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"}], "duration": 17.663}
+```
+
+### Shot 4: SCENE, demo `rxf`
+
+```json
+{"world": "stage", "set": "ramp", "cam": {"p": [-7.6, -9.6, 1.7], "t": [1.9, -0.3, 1.15], "hfov": 46}, "folk": [{"id": "lee", "at": [-3.7, -3.0, 0], "face": 165, "pose": "open", "mood": "smile", "look": "jordan"}, {"id": "jordan", "at": [-2.2, -3.3, 0], "face": 205, "pose": "thumbs", "mood": "happy", "look": "lee"}], "things": [], "plane": {"at": [0, 0], "hdg": 235, "props": {}}, "words": [{"t": [3.832, 7.082], "text": "Old registration: over", "xy": [1330, 140], "kind": "big", "fs": 64}, {"t": [11.107, 20.893], "text": "Copy of the new request", "xy": [1330, 140], "kind": "big hot", "fs": 60}], "duration": 21.243}
+```
+
+### Shot 5: TEACH, demo `rxf`
+
+```json
+{"flat": "sky", "train": "Training only", "cards": [{"type": "doc", "box": [380, 250, 500], "t": 0.05, "fs": 32, "k": "handbook", "hi": [{"t": [5.402, 8.702], "p": "title"}]}, {"type": "doc", "box": [1060, 250, 500], "t": 0.05, "fs": 32, "k": "loading", "hi": [{"t": [13.577, 22.333], "p": "all"}]}], "words": [{"t": [3.752, 8.702], "text": "For this airplane", "xy": [960, 130], "kind": "big", "fs": 80}, {"t": [8.702, 22.333], "text": "New radio: new sheet", "xy": [960, 130], "kind": "big hot", "fs": 80}], "marks": [{"type": "html", "t": [0, 22.333], "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"}], "duration": 22.683}
+```
+
+### Shot 6: LIST, demo `rxf`
+
+```json
+{"world": "stage", "set": "studio", "cam": {"p": [0, -3.9, 1.45], "t": [0.78, 0, 1.12], "hfov": 44}, "bg": ["#ffdcae", "#fff3e2", "#f6e2c6"], "folk": [{"id": "maya", "at": [0, 0, 0], "face": 172, "pose": "chin", "mood": "think", "keys": [{"t": 13.882, "pose": "thumbs", "mood": "happy", "look": "cam", "d": 0.4}]}], "things": [], "cards": [{"type": "opts", "box": [850, 190, 980], "t": 0.05, "fs": 46, "opts": [{"t": 5.827, "text": "Yes, it is a new airplane"}, {"t": 9.377, "text": "No, the paper is too old"}], "q": "Registration ended last month", "pick": {"t": 13.882, "i": 1}}, {"type": "turn", "box": [910, 800, 640], "t": [10.868, 13.682], "fs": 32, "a": 10.868, "b": 13.682, "text": "Your turn"}], "duration": 18.877}
+```
+

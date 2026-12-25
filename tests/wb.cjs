@@ -77,7 +77,7 @@ function helpers(p) {
       await p.click('#start [data-go=study]');
       await p.waitForSelector('#panel .lessons');
       ok((await p.$$('#panel .lessons li')).length === 8, 'Study lists 8 skills');
-      await p.click('#panel [data-open=arm]'); await h.settle();
+      await p.click(`#panel [data-open=${process.env.FROM || 'arm'}]`); await h.settle();   // FROM=landing: only from that skill on
       const stepFails = [], worked = { lines: 0, lit: 0 }, firsts = {};
       let walked = 0, typedKept = null, solo = { fresh: 0, n: 0 };
       for (;;) {

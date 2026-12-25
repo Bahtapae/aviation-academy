@@ -6,7 +6,7 @@
 - Module 1, video 4 of 5: Watch it
 - Title: Who pays for the fuel?
 - Target length: 2:00
-- Made: 2:00.010 (120.01 s), 270 words of narration as spoken (261 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
+- Made: 2:00.000 (120.0 s), 270 words of narration as spoken (261 as captioned, numbers as numerals), mix -16.0 LUFS, true peak -2.0 dBTP
 
 ## VERIFY
 
@@ -42,13 +42,13 @@ The pictures are drawn frame by frame from the site's own 3D people, rooms and C
 | # | Kind | Starts | Length | Shows | Narration |
 |---|---|---|---|---|---|
 | 1 | SCENE | 0.00 s | 15.07 s | At the ramp: Maya with three friends and a bag | "Flying costs money. Maya flies to the sea with three friends. The fuel, and the rent for the airplane, cost 400 dollars. Who pays what? And may Maya earn something?" |
-| 2 | LIST | 14.57 s | 13.43 s | Maya explains; the words pro rata appear | "There is a rule for that. The pilot may not pay less than an equal part. The law uses Latin words: pro rata. It only means: everybody the same." |
-| 3 | TEACH | 27.51 s | 18.49 s | Four people side by side; under each one 100 dollars | "So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is 4 people. 400, divided by 4, is 100. Maya pays 100 dollars, or more. But never less." |
-| 4 | LIST | 45.50 s | 16.13 s | Four lines beside the airplane: fuel, oil, airport, rent | "And what may you share? Only four things. The fuel. The oil. What the airport asks, for example, for landing or parking. And the rent for the airplane. Not your lunch, and not your time." |
-| 5 | SCENE | 61.14 s | 17.14 s | Sam and Ana offer to pay for everything; Maya says no | "Now her friends want to be nice. You do all the work, so today, you pay nothing! That sounds fair. But then Maya pays less than her part, and that is against the rule." "Maya: Thank you! But I pay my part. That is the rule." |
-| 6 | SCENE | 77.77 s | 22.83 s | Ana asks for a flight to the city; Maya shakes her head | "One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there. Then she is only a taxi, and that is not allowed. The trip must be her trip, too. And never put an offer on the internet: seats for sale!" |
-| 7 | LIST | 100.11 s | 18.16 s | Maya thinks about a question; the choices: Nothing; 60 dollars; 120 dollars. The answer: 120 dollars | "Your turn. Two people: you, and Sam. Fuel and rent cost 240 dollars. How much do you pay, at least?" "120 dollars. 240, divided by 2." |
-| 8 | END | 117.76 s | 2.25 s | The Aviationary end card | (none) |
+| 2 | LIST | 14.57 s | 13.41 s | Maya explains; the words pro rata appear | "There is a rule for that. The pilot may not pay less than an equal part. The law uses Latin words: pro rata. It only means: everybody the same." |
+| 3 | TEACH | 27.49 s | 18.49 s | Four people side by side; under each one 100 dollars | "So we count the people in the airplane. The pilot counts, too. Maya, and three friends: that is 4 people. 400, divided by 4, is 100. Maya pays 100 dollars, or more. But never less." |
+| 4 | LIST | 45.48 s | 16.13 s | Four lines beside the airplane: fuel, oil, airport, rent | "And what may you share? Only four things. The fuel. The oil. What the airport asks, for example, for landing or parking. And the rent for the airplane. Not your lunch, and not your time." |
+| 5 | SCENE | 61.12 s | 17.14 s | Sam and Ana offer to pay for everything; Maya says no | "Now her friends want to be nice. You do all the work, so today, you pay nothing! That sounds fair. But then Maya pays less than her part, and that is against the rule." "Maya: Thank you! But I pay my part. That is the rule." |
+| 6 | SCENE | 77.75 s | 22.83 s | Ana asks for a flight to the city; Maya shakes her head | "One more thing. You must have your own reason to go there. Ana asks: can you fly me to the city? I pay half. But Maya has nothing to do there. Then she is only a taxi, and that is not allowed. The trip must be her trip, too. And never put an offer on the internet: seats for sale!" |
+| 7 | LIST | 100.08 s | 18.16 s | Maya thinks about a question; the choices: Nothing; 60 dollars; 120 dollars. The answer: 120 dollars | "Your turn. Two people: you, and Sam. Fuel and rent cost 240 dollars. How much do you pay, at least?" "120 dollars. 240, divided by 2." |
+| 8 | END | 117.74 s | 2.25 s | The Aviationary end card | (none) |
 
 ## Demo-mode sequences
 
@@ -63,7 +63,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 2: LIST, demo `rxf`
 
 ```json
-{"world": "stage", "set": "studio", "cam": {"p": [0, -3.9, 1.45], "t": [0.78, 0, 1.12], "hfov": 44}, "bg": ["#a9d6f3", "#e8f4fb", "#d3e7f2"], "folk": [{"id": "maya", "at": [0, 0, 0], "face": 172, "pose": "pointup", "mood": "smile", "look": "cam"}], "things": [], "words": [{"t": [3.313, 8.513], "text": "Not less than an equal part", "xy": [1330, 330], "kind": "big", "fs": 56}, {"t": [8.513, 13.434], "text": "Pro rata", "xy": [1330, 330], "kind": "big hot", "fs": 100}, {"t": [10.938, 13.434], "text": "Everybody the same", "xy": [1330, 520], "kind": "big", "fs": 64}], "duration": 13.784}
+{"world": "stage", "set": "studio", "cam": {"p": [0, -3.9, 1.45], "t": [0.78, 0, 1.12], "hfov": 44}, "bg": ["#a9d6f3", "#e8f4fb", "#d3e7f2"], "folk": [{"id": "maya", "at": [0, 0, 0], "face": 172, "pose": "pointup", "mood": "smile", "look": "cam"}], "things": [], "words": [{"t": [3.338, 8.488], "text": "Not less than an equal part", "xy": [1330, 330], "kind": "big", "fs": 56}, {"t": [8.488, 13.414], "text": "Pro rata", "xy": [1330, 330], "kind": "big hot", "fs": 100}, {"t": [10.913, 13.414], "text": "Everybody the same", "xy": [1330, 520], "kind": "big", "fs": 64}], "duration": 13.764}
 ```
 
 ### Shot 3: TEACH, demo `rxf`

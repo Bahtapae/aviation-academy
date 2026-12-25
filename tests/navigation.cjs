@@ -607,11 +607,11 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     const lum = await p.evaluate(() => { const L = (c) => { const m = c.match(/\d+(\.\d+)?/g).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }; return { bg: L(getComputedStyle(document.body).backgroundColor), fg: L(getComputedStyle(document.querySelector('#panel h2')).color) }; });
     ok(lum.bg < 0.12 && lum.fg > 0.7, `panel colors: dark page, light text (${lum.bg.toFixed(2)} / ${lum.fg.toFixed(2)})`);
     await p.goto('http://site.test/#/course/9'); await p.waitForSelector('.step3');
-    const cp = await p.evaluate(() => ({ s: document.querySelector('#study-navigation')?.getAttribute('href'), t: document.querySelector('#test-navigation')?.getAttribute('href'), x: document.querySelector('#explore-navigation')?.getAttribute('href'), st: document.querySelector('.step3[data-step=test]')?.textContent, real: /What’s real and what’s made up/.test(document.body.textContent), later: /coming later/.test(document.querySelector('main').textContent) }));
-    ok(cp.s === 'navigation/#study' && cp.t === 'navigation/#test' && cp.x === 'navigation/#explore' && cp.real && !cp.later, 'course page: Section 9 is open, with Study, Test and Explore and "What’s real and what’s made up"');
+    const cp = await p.evaluate(() => ({ s: document.querySelector('#study-navigation')?.getAttribute('href'), t: document.querySelector('#test-navigation')?.getAttribute('href'), x: document.querySelector('#explore-navigation')?.getAttribute('href'), st: document.querySelector('.step3[data-step=test]')?.textContent, real: /Made up for practice/.test(document.body.textContent), later: /coming later/.test(document.querySelector('main').textContent) }));
+    ok(cp.s === 'navigation/#study' && cp.t === 'navigation/#test' && cp.x === 'navigation/#explore' && cp.real && !cp.later, 'course page: Section 9 is open, with Study, Test and Explore and what is real and what is made up');
     ok(/30 of 40/.test(cp.st), `course page: it shows the saved best Test (${cp.st})`);
     await p.goto('http://site.test/#/'); await p.waitForTimeout(800);
-    ok(/Best test 30 of 40/.test(await p.evaluate(() => [...document.querySelectorAll('li')].find((l) => /Charts and navigation/.test(l.textContent))?.textContent || '')), 'home: the Section 9 card shows "Best test 30 of 40"');
+    ok(/best test 30 of 40/.test(await p.evaluate(() => [...document.querySelectorAll('li')].find((l) => /Charts and navigation/.test(l.textContent))?.textContent || '')), 'home: the Section 9 card shows the best test, 30 of 40');
     await b.close(); errs.push(...e);
   }
 

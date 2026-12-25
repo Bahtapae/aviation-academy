@@ -249,14 +249,15 @@ html a.btn.primary:hover{background:var(--mag-btn-h)}
 html #fb3d.ap-fb{background:#161A1C}
 html .fb-top #fb3d.ap-fb{background:transparent}
 html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);border:1px solid var(--line)}
-@media (max-width:760px){html .ap-cover{aspect-ratio:16/8;border-radius:10px}html #home h1,html #page h1{font-size:24px}}
+@media (max-width:760px){html #topleft #title:has(a.crs){flex-wrap:wrap}html .ap-cover{aspect-ratio:16/8;border-radius:10px}html #home h1,html #page h1{font-size:24px}}
 </style>
-<div id="stage" aria-label="3D view from the pilot's seat"></div>
+<div id="stage" role="region" aria-label="3D view from the pilot's seat"></div>
 <div id="veil" hidden><div><b>Loading the airport…</b>Aviationary Field (fictional) and the Cessna 172S.</div></div>
 <div id="over" aria-hidden="true"></div><div id="ring" hidden aria-hidden="true"></div>
 <div id="topleft">
 <header id="title" class="placard">
-  <div><h1>Section 7 · Airports and Radio</h1><p><a href="#study">All activities</a> · <a href="../#/course/7">Course</a> · fictional airports</p></div>
+  <a class="crs" href="../course/airports/" aria-label="Back to the course">Course</a>
+  <div><h1>Section 7 · Airports and Radio</h1><p><a href="#study">All activities</a> · <a href="../course/airports/">Course</a> · fictional airports</p></div>
   <div class="seg" id="vw" role="group" aria-label="View"><button data-vw="seat" aria-pressed="true">Seat</button><button data-vw="chase" aria-pressed="false">Outside</button></div>
   <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-tod="day" aria-pressed="true">Day</button><button data-tod="dusk" aria-pressed="false">Dusk</button><button data-tod="night" aria-pressed="false">Night</button></div>
   <button id="zoom" aria-pressed="false" title="Binoculars: a closer look from the seat (Z)">🔍 Zoom <kbd>Z</kbd></button>
@@ -266,12 +267,12 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
 <div id="hud" hidden></div>
 <button id="ff" hidden aria-pressed="false" title="Taxi faster">⏩ Faster</button>
 <div id="cap" class="placard" hidden aria-live="polite"></div>
-<div id="illus">Fictional airport · illustrative model</div>
+<div id="illus" role="note">Fictional airport · illustrative model</div>
 <aside id="panel">
   <section id="task" aria-live="polite"></section>
   <div id="mini" title="Radios (open the Radio tab)"></div>
-  <nav id="tabs" role="tablist"><button data-tab="radio" aria-selected="true">Radio</button><button data-tab="diagram" aria-selected="false">Diagram</button><button data-tab="log" aria-selected="false">Transcript (<span id="logcount">0</span>)</button><button data-tab="info" aria-selected="false">Airport</button></nav>
-  <section class="tabp" id="tab-radio">
+  <div id="tabs" role="tablist" aria-label="Radio, diagram, transcript and airport data"><button type="button" role="tab" id="tb-radio" data-tab="radio" aria-controls="tab-radio" aria-selected="true" tabindex="0">Radio</button><button type="button" role="tab" id="tb-diagram" data-tab="diagram" aria-controls="tab-diagram" aria-selected="false" tabindex="-1">Diagram</button><button type="button" role="tab" id="tb-log" data-tab="log" aria-controls="tab-log" aria-selected="false" tabindex="-1">Transcript (<span id="logcount">0</span>)</button><button type="button" role="tab" id="tb-info" data-tab="info" aria-controls="tab-info" aria-selected="false" tabindex="-1">Airport</button></div>
+  <section class="tabp" id="tab-radio" role="tabpanel" aria-labelledby="tb-radio">
     <div id="radio">
       <div class="com" data-com="com1"><div class="hd"><span>COM 1 (NAV/COM 1)</span><span>VOL <input class="vol" type="range" min="0" max="100" aria-label="COM1 volume"></span></div>
         <div class="win"><div><span class="lab">ACTIVE</span><span class="act"></span></div><button data-flip="1" title="Swap active and standby">⇄</button><div><span class="lab">STANDBY</span><input class="sby" aria-label="COM1 standby frequency" inputmode="decimal"></div></div>
@@ -289,17 +290,17 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
     <p class="small">Type a frequency into a standby window, or use the knobs (25 kHz steps). The airplane's own radio faces in the 3D cockpit show the same numbers.</p>
     <p id="voices"></p>
   </section>
-  <section class="tabp" id="tab-diagram" hidden>
+  <section class="tabp" id="tab-diagram" role="tabpanel" aria-labelledby="tb-diagram" hidden>
     <div class="dgbar"><span id="dgname">Airport diagram (north up)</span><button id="dgzoom" aria-pressed="false">Zoom to me</button></div>
     <div id="dgwrap"></div><div id="bdwrap" hidden></div>
     <div class="key" id="bdkey" hidden><span><i style="background:#FF5E1A"></i>You (N172AV)</span><span><i style="background:#0B6B7A"></i><i style="background:#9A5B00"></i><i style="background:#5B3FA8"></i>Other airplanes</span><span>Dashed line: the traffic pattern, when it is shown</span></div>
     <div class="key" id="dgkey"><span><i style="background:#FF5E1A"></i>You (N172AV)</span><span><i style="background:#0B6B7A"></i>N127AV</span><span><i style="background:#B3261E"></i>Runway holding position</span><span><i style="background:#1D5FA8"></i>Your traced route</span></div>
   </section>
-  <section class="tabp" id="tab-log" hidden><p class="small">Every transmission you heard, word for word as spoken, with the written short form under it. Replay plays it again.</p><ol id="log"></ol></section>
-  <section class="tabp" id="tab-info" hidden><div id="info"></div></section>
+  <section class="tabp" id="tab-log" role="tabpanel" aria-labelledby="tb-log" hidden><p class="small">Every transmission you heard, word for word as spoken, with the written short form under it. Replay plays it again.</p><ol id="log"></ol></section>
+  <section class="tabp" id="tab-info" role="tabpanel" aria-labelledby="tb-info" hidden><div id="info"></div></section>
 </aside>
 <main id="home" hidden><div class="hwrap">
-  <p class="crumb"><a href="../#/course/7">‹ Course</a></p>
+  <p class="crumb"><a href="../course/airports/">‹ Course</a></p>
   <figure class="ap-cover"><img src="../assets/home/sec-airports.webp" srcset="../assets/home/sec-airports-s.webp 560w, ../assets/home/sec-airports.webp 1120w, ../assets/home/sec-airports-l.webp 1600w" sizes="(max-width: 900px) 100vw, 860px" width="1120" height="700" alt="The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short"></figure>
   <span class="app-kick">Section 7</span>
   <h1>Airports and Radio Communication</h1>

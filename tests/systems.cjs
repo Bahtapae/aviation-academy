@@ -20,16 +20,16 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ n: l.querySelector('.wp')?.textContent, t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
     ok(rows[3].t === 'Aircraft systems and manuals' && rows[3].open, `Section 4 is listed and open (“${rows[3].t}”)`);
-    ok(rows[3].s === '1 of 10 lessons done', `Section 4 shows saved progress, not counting the final challenge as a lesson (“${rows[3].s}”)`);
+    ok(rows[3].s === '1 of 10 Study lessons', `Section 4 shows saved progress, not counting the final challenge as a lesson (“${rows[3].s}”)`);
     await p.goto('http://site.test/index.html#/course/4'); await p.waitForSelector('#start-systems');
-    ok((await p.getAttribute('#start-systems', 'href')) === 'systems/', 'Section 4 page links to systems/');
+    ok((await p.getAttribute('#start-systems', 'href')) === 'systems/#study', 'Section 4 page links to systems/');
     ok(/Section 4/.test(await p.textContent('.crumbs')), 'Section 4 page is numbered 4');
-    ok((await p.getAttribute('.sec-nav-prev', 'href')) === '#/course/3', 'Section 4 “Previous” goes to Section 3');
+    ok((await p.getAttribute('.sec-nav-prev', 'href')) === 'course/flight/', 'Section 4 “Previous” goes to Section 3');
     const nx = await p.textContent('.sec-nav-next');
-    ok(/Section 5/.test(nx) && /Weight, balance/.test(nx) && !/Coming later/.test(nx) && (await p.getAttribute('.sec-nav-next', 'href')) === '#/course/5', `Section 4 “Next” opens Section 5, now built: “${nx.replace(/\s+/g, ' ')}”`);
+    ok(/Section 5/.test(nx) && /Weight, balance/.test(nx) && !/Coming later/.test(nx) && (await p.getAttribute('.sec-nav-next', 'href')) === 'course/performance/', `Section 4 “Next” opens Section 5, now built: “${nx.replace(/\s+/g, ' ')}”`);
     await shot(p, 'course');
-    await p.goto('http://site.test/index.html#/course/3'); await p.waitForTimeout(500);
-    ok((await p.getAttribute('.sec-nav-next', 'href')) === '#/course/4', 'Section 3 “Next” now opens Section 4');
+    await p.goto('http://site.test/index.html#/course/3'); await p.waitForSelector('.sec-top h1');
+    ok((await p.getAttribute('.sec-nav-next', 'href')) === 'course/systems/', 'Section 3 “Next” now opens Section 4');
     errsAll.push(...errs); await b.close();
   }
 
@@ -243,6 +243,7 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     }
     const saved2 = await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-systems-v1')));
     ok(saved2.best && saved2.best.of === 16 && saved2.best.right === 16, `a finished test saves its score (${saved2.best && saved2.best.right} of ${saved2.best && saved2.best.of})`);
+    { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim(), e.querySelector('a[href^="../course/"]')?.getAttribute('href')] : null; }); ok(l && l[0] === '1' && /Section 4 is finished/.test(l[1]), `16 of 16 finishes Section 4 (${l})`); }
     await shot(p, 'test-results');
     await p.goto('http://site.test/systems/'); await p.waitForFunction(() => window.__sys && __sys.ui, null, { timeout: 300000 }); await settle(300);
     ok(/16 of 16/.test(await p.textContent('#start')), 'after a reload the start card still shows the saved score');

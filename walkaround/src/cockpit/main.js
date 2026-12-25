@@ -181,7 +181,7 @@ soundBtn.addEventListener('click', () => { if (drone.on) { drone.stop(); storm.a
 const fade = $('#fade');
 $('#exit').addEventListener('click', () => {
   storm.clear(); drone.stop(); fade.classList.remove('out'); fade.classList.add('in');
-  setTimeout(() => { location.href = '../#/course/judgment'; }, 650);
+  setTimeout(() => { location.href = '../course/judgment/'; }, 650);
 });
 addEventListener('pagehide', () => { storm.clear(); drone.stop(); });
 

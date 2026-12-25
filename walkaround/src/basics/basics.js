@@ -11,6 +11,7 @@
 // After a test, "Study the N you missed" goes over just those parts, then offers a short test on them (which never
 // changes the best score). The start remembers the parts the last test missed.
 import { PARTS, CATEGORIES, SRC } from './parts.js';
+import { passLine } from '../passline.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const KEY = 'aviation-academy-basics-v1';
@@ -76,6 +77,8 @@ export function createBasics(ctx) {
     const b = startEl.querySelector('.best'); b.hidden = !store.best; b.textContent = store.best ? `Best test so far: ${store.best.right} of ${store.best.of}` : '';
   }
   placard();
+  // links from the course: basics/#study and basics/#test open that right away (a paused test goes on)
+  const want = { '#study': 'study', '#test': 'test' }[location.hash]; if (want) setTimeout(() => start(want));
 
   // model state a card changes (a demonstration, an open door, the cowling off) is put back when the card is left
   function touch(props) { for (const k of Object.keys(props)) if (!touched.has(k)) touched.set(k, np.T[k]); for (const [k, v] of Object.entries(props)) np.set(k, v); }
@@ -172,7 +175,7 @@ export function createBasics(ctx) {
     const p = showPanel(`<div class="bhead"><span class="bprog">${full ? 'Test complete' : 'Review test complete'}</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
       <h2 id="ptitle" tabindex="-1">${score.right} of ${L} right</h2>
       <p class="lede">${!n ? (full ? 'Every part, right first time.' : `All ${L} right this time.`) : `Parts to go over again: ${missed.map((m) => esc(m.name)).join(', ')}.`}</p>
-      ${full ? '' : '<p class="src">A review test does not change your best score.</p>'}
+      ${full ? passLine('basics', score.right, L) : '<p class="src">A review test does not change your best score.</p>'}
       <div class="bnext">${n ? `<button type="button" class="primary" data-review>Study the ${n === 1 ? 'one' : n} you missed</button><button type="button" data-sw="test">${full ? 'Test again, new order' : 'Take the full test'}</button>` : `<button type="button" data-sw="study">Study</button><button type="button" class="primary" data-sw="test">${full ? 'Test again, new order' : 'Take the full test'}</button>`}</div>`, 'basics');
     p.querySelector('[data-exit]').addEventListener('click', exit);
     p.querySelector('[data-review]')?.addEventListener('click', () => start('study', false, ids));

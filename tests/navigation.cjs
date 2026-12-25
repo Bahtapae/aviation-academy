@@ -513,6 +513,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await p.waitForFunction(() => location.hash === '#test/results', null, { timeout: 5000 }).catch(() => {});
     s = await ts(); const sv = await saved(p);
     ok(/30 of 40 right/.test(await p.textContent('#panel h2')) && s.done && s.score === 30 && sv.testBest === 30 && sv.test.done, `Test results: 30 of 40, best 30 saved (${sv.testBest})`);
+    { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim(), e.querySelector('a[href^="../course/"]')?.getAttribute('href')] : null; }); ok(l && l[0] === '1' && /Section 9 is finished/.test(l[1]), `30 of 40 finishes Section 9 (${l})`); }
     const parts = await p.$$eval('table.byskill tbody tr', (rows) => rows.map((r) => r.textContent.replace(/\s+/g, ' ').trim()));
     const want4 = [1, 2, 3, 4, 5, 6].map((n) => { const all = BANK.filter((q) => q.part === n); return `${all.length - all.filter((q) => wrongIds.has(q.id)).length} of ${all.length}`; });
     ok(parts.length === 6 && parts.every((t, i) => t.includes(want4[i])), `Test results: the score by part (${want4.join(', ')})`);
@@ -605,10 +606,10 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await p.emulateMedia({ colorScheme: 'dark' }); await p.evaluate(() => { location.hash = 'test'; }); await p.waitForTimeout(300);
     const lum = await p.evaluate(() => { const L = (c) => { const m = c.match(/\d+(\.\d+)?/g).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }; return { bg: L(getComputedStyle(document.body).backgroundColor), fg: L(getComputedStyle(document.querySelector('#panel h2')).color) }; });
     ok(lum.bg < 0.12 && lum.fg > 0.7, `panel colors: dark page, light text (${lum.bg.toFixed(2)} / ${lum.fg.toFixed(2)})`);
-    await p.goto('http://site.test/#/course/9'); await p.waitForTimeout(600);
-    const cp = await p.evaluate(() => ({ s: document.querySelector('#study-navigation')?.getAttribute('href'), t: document.querySelector('#test-navigation')?.getAttribute('href'), x: document.querySelector('#explore-navigation')?.getAttribute('href'), st: document.querySelector('#nv-status')?.textContent, real: /What’s real and what’s made up/.test(document.body.textContent), later: /coming later/.test(document.querySelector('main').textContent) }));
+    await p.goto('http://site.test/#/course/9'); await p.waitForSelector('.step3');
+    const cp = await p.evaluate(() => ({ s: document.querySelector('#study-navigation')?.getAttribute('href'), t: document.querySelector('#test-navigation')?.getAttribute('href'), x: document.querySelector('#explore-navigation')?.getAttribute('href'), st: document.querySelector('.step3[data-step=test]')?.textContent, real: /What’s real and what’s made up/.test(document.body.textContent), later: /coming later/.test(document.querySelector('main').textContent) }));
     ok(cp.s === 'navigation/#study' && cp.t === 'navigation/#test' && cp.x === 'navigation/#explore' && cp.real && !cp.later, 'course page: Section 9 is open, with Study, Test and Explore and "What’s real and what’s made up"');
-    ok(/best Test: 30 of 40/.test(cp.st), `course page: it shows the saved best Test (${cp.st})`);
+    ok(/30 of 40/.test(cp.st), `course page: it shows the saved best Test (${cp.st})`);
     await p.goto('http://site.test/#/'); await p.waitForTimeout(800);
     ok(/Best test 30 of 40/.test(await p.evaluate(() => [...document.querySelectorAll('li')].find((l) => /Charts and navigation/.test(l.textContent))?.textContent || '')), 'home: the Section 9 card shows "Best test 30 of 40"');
     await b.close(); errs.push(...e);

@@ -1,5 +1,6 @@
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
+import { withShare } from '../scripts/site.mjs';
 // Builds Section 9, Charts and navigation (src/nav/, nav.html) into ../navigation/index.html: one file with three.js
 // bundled in. It imports Section 8's region, chart and 3D modules (src/airspace/) rather than copying them, and takes
 // Section 8's card styles (the Study panel: choices, results, steps) from airspace.html, so the two sections match.
@@ -18,5 +19,5 @@ let html = tpl.replace('<script>/*BUNDLE*/</script>', () => `<script>window.__AA
 const cut = html.indexOf('</style>') + '</style>'.length;
 html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="description" content="${desc}">\n${html.slice(0, cut)}\n</head>\n<body>\n${html.slice(cut)}\n</body>\n</html>\n`;
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(out + '/index.html', html);
+fs.writeFileSync(out + '/index.html', withShare(html, 'navigation', 'navigation'));
 console.log('built ' + out + '/index.html,', (js.length / 1024).toFixed(0) + ' KB of script');

@@ -233,6 +233,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     const sv = await saved(p);
     let r = await p.evaluate(() => ({ h2: document.querySelector('#panel h2').textContent, missed: [...document.querySelectorAll('#panel .missed a')].map((a) => a.getAttribute('href')), n: document.querySelectorAll('#panel .missed li').length }));
     ok(r.h2 === `${N - 1} of ${N} right`, `results: "${r.h2}"`);
+    { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim(), e.querySelector('a[href^="../course/"]')?.getAttribute('href')] : null; }); ok(l && l[0] === '1' && /Section 8 is finished/.test(l[1]), `the result finishes Section 8 (${l})`); }
     ok(r.n === 1 && /^#study\/\d$/.test(r.missed[0] || ''), `results: the missed skill links to its Study part (${r.missed[0]})`);
     ok(sv.testBest === N - 1 && sv.test.done === true, `best saved (${sv.testBest})`);
     const perms = Object.values(sv.test.choices);

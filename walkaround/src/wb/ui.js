@@ -11,6 +11,7 @@ import { tableHTML, envelopeSVG, loadingGraphSVG, climbTableHTML, tfdTableHTML, 
 import { renderPane, PANES, paneOf } from './panes.js';
 import { initFallback, isFallback, refreshFallback, fail as fail3d } from '../fallback3d.js';
 import SIDE from '../../../assets/wb/side.json';
+import { passLine } from '../passline.js';
 
 const KEY = 'aviation-academy-performance-v1';
 const $ = (s) => document.querySelector(s);
@@ -812,6 +813,7 @@ export function createUI() {
     const byG = Object.keys(COUNTS).map((g) => { const qs = ids.filter((id) => id.startsWith(g)); return qs.length ? `<li><b class="${qs.every((id) => run.ans[id]?.ok) ? 'y' : 'n'}">${qs.filter((id) => run.ans[id]?.ok).length}/${qs.length}</b> ${esc(GROUPS[g])}</li>` : ''; }).join('');
     setPanel(`<div class="phead"><p class="eyebrow">Test · Results</p><div class="pbtns"><button type="button" data-act="home">Home</button></div></div>
       <p class="score">${right} of ${ids.length}</p><p>${right === ids.length ? 'Every question right.' : `${miss.length} to review. Each one links to the Study step that teaches it.`}</p>
+      ${run.kind === 'full' ? passLine('performance', right, ids.length) : ''}
       <h3>By group</h3><ul class="result-list">${byG}</ul>
       ${miss.length ? `<h3>To review</h3><ul class="result-list">${miss.map((id) => { const q = question(id), [lid, n] = q.study.split('/'), L = lesson(lid); return `<li><b class="n">${id}</b> ${esc(q.q)}<br><button type="button" class="link" data-ref="${q.study}">Study: ${esc(L.title)}, step ${+n + 1}</button></li>`; }).join('')}</ul>` : ''}
       <div class="foot"><button type="button" data-act="menu">Study</button><button type="button" class="primary" data-act="tfull">Test again</button></div>`);

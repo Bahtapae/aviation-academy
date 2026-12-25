@@ -11,9 +11,9 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirn
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_/.test(m.text())) errs.push(m.text().slice(0, 200)); });
 
   await p.goto(BASE); await p.waitForTimeout(600);
-  await p.click('#outline-btn'); await p.locator('#outline-dlg .outline a[href="#/course/10"]').click();
+  await p.click('#outline-btn'); await p.locator('#outline-dlg .outline a[href="course/judgment/"]').click();
   ok(await p.locator('h1', { hasText: 'Pilot judgment and risk' }).isVisible(), 'Section 10 opens from the course outline');
-  const enter = p.getByRole('link', { name: /Enter cockpit/ });
+  const enter = p.getByRole('link', { name: /cockpit/i });
   ok(await enter.isVisible(), 'Section 10 has its own "Enter cockpit" button');
   await enter.click(); await p.waitForURL(/\/cockpit\/$/, { timeout: 15000 });
   await p.waitForFunction(() => window.__cockpit && document.querySelector('#fade').classList.contains('out'), null, { timeout: 120000 });

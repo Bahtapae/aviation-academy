@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Test Yourself: fly our Cessna 172S yourself at a towered airport. Taxi, take off, fly the traffic pattern and land, with a flight model checked against the Cessna 172S POH. Keyboard, mouse, gamepad or touch.">
+<link rel="canonical" href="https://bahtapae.github.io/aviation-academy/test-yourself/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aviation Academy">
+<meta property="og:title" content="Test Yourself: fly a whole flight in the Cessna 172S | Aviation Academy">
+<meta property="og:description" content="Test Yourself: fly our Cessna 172S yourself at a towered airport. Taxi, take off, fly the traffic pattern and land, with a flight model checked against the Cessna 172S POH. Keyboard, mouse, gamepad or touch.">
+<meta property="og:url" content="https://bahtapae.github.io/aviation-academy/test-yourself/">
+<meta property="og:image" content="https://bahtapae.github.io/aviation-academy/assets/share/test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Test Yourself: fly a whole flight in the Cessna 172S | Aviation Academy">
+<meta name="twitter:card" content="summary_large_image">
 <title>Test Yourself: fly a whole flight in the Cessna 172S | Aviation Academy</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
@@ -211,11 +222,12 @@ svg.side,svg.pmap{display:block;width:100%;height:auto;border-radius:8px}svg.pma
 .card h1{font-weight:780;font-stretch:114%;letter-spacing:-.02em;font-size:26px;line-height:1.1;color:#fff}
 .ov{background:rgba(16,18,20,.62)}
 @media (max-width:760px){.ty-cover{aspect-ratio:16/7}.card h1{font-size:22px}}
+.ty-back{margin:0 0 10px}.ty-back a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:6px;background:rgba(255,255,255,.1);color:inherit;font-weight:700;font-size:14px;text-decoration:none}.ty-back a:hover{background:rgba(255,255,255,.18)}
 </style>
 </head>
 <body>
 
-<div id="stage" aria-label="The view from the left seat of the Cessna 172S"></div>
+<div id="stage" role="region" aria-label="The view from the left seat of the Cessna 172S"></div>
 <div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
 <div id="top"><a class="panel tag" href="../#/" title="Back to the course">← Course</a><span class="panel tag ttl">Test Yourself<small><span id="ttlsub"></span></small></span><button id="bstart" class="panel">Start over</button><button id="bdisp" class="panel">Flight</button><button id="bdeb" class="panel" hidden>Debrief</button><button id="bdg" class="panel" aria-pressed="false">Diagram <kbd>B</kbd></button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
 <section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="ckl"></div><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
@@ -246,6 +258,7 @@ svg.side,svg.pmap{display:block;width:100%;height:auto;border-radius:8px}svg.pma
 <div id="touch" hidden><div id="tpad"><span>Yoke</span><i></i></div><div id="tright"><div id="tbtns"><button data-t="rudL">◀ Rud</button><button data-t="rudR">Rud ▶</button><button data-t="flapsUp">Flaps −</button><button data-t="flapsDown">Flaps +</button><button data-t="trimDown">Trim ▼</button><button data-t="trimUp">Trim ▲</button><button data-t="brake">Brake</button><button data-t="park">Park</button></div><div id="tthr"><span>Power</span><i></i></div></div></div>
 <div id="ovStart" class="ov" hidden><div class="card panel" role="dialog" aria-labelledby="st-h">
   <figure class="ty-cover"><img src="../assets/home/sec-test.webp" srcset="../assets/home/sec-test-s.webp 560w, ../assets/home/sec-test.webp 1120w, ../assets/home/sec-test-l.webp 1600w" sizes="(max-width: 790px) 100vw, 760px" width="1120" height="700" alt="The Cessna on short final for runway 36, flaps down"></figure>
+  <p class="ty-back"><a href="../#/">‹ Course</a></p>
   <span class="ty-kick">Test Yourself</span>
   <h1 id="st-h">Test Yourself: fly a whole flight</h1>
   <div id="resume"></div>

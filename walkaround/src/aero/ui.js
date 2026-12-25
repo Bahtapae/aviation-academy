@@ -5,6 +5,7 @@
 import { LESSONS, CONCEPTS } from './lessons.js';
 import { BANK } from './bank.js';
 import { srcHTML } from './sources.js';
+import { passLine } from '../passline.js';
 
 const KEY = 'aviation-academy-flight-v1';
 const TEST_LEN = 12;
@@ -315,10 +316,10 @@ export function createUI(A) {
   }
   function showResults() {
     mode = 'results'; cur = null;
-    const res = test?.results || [], right = res.filter((r) => r.ok).length, of = res.length;
+    const res = test?.results || [], right = res.filter((r) => r.ok).length, of = res.length, full = of >= 12 && of >= test.queue.length;
     if (of && !test.saved) {
-      test.saved = true; const p = load(); const better = !p.best || right / of > p.best.right / p.best.of || (right / of === p.best.right / p.best.of && of > p.best.of);
-      if (better && of >= 6) p.best = { right, of };
+      test.saved = true; const p = load(); const old = p.best?.of >= 12 ? p.best : null, better = !old || right / of > old.right / old.of || (right / of === old.right / old.of && of > old.of);
+      if (full && better) p.best = { right, of };   // only a test done to the end counts, and it replaces an old short one
       p.last = { right, of, missed: [...new Set(res.filter((r) => !r.ok).map((r) => r.concept))] };
       p.recent = res.map((r) => r.id); save(p);
     }
@@ -329,6 +330,7 @@ export function createUI(A) {
     start.hidden = true; panel.hidden = false;
     panel.innerHTML = `<div class="phead"><p class="eyebrow">Test results</p><div class="pbtns"><button data-act="home">Exit</button></div></div>
       <p class="score">${right} of ${of}</p><p>${of ? (missed.length ? 'Practise the ideas below, then test again: you will get different situations.' : 'Every idea in this test was right.') : 'No questions answered.'}</p>
+      ${full ? passLine('flight', right, of) : of ? '<p class="passline no">You stopped before the end. Only a finished test counts.</p>' : ''}
       ${missed.length ? `<h3>Concepts to practise</h3><div class="result-list">${missed.map((c) => `<button data-practise="${c}"><b>${esc(CONCEPTS[c]?.title || c)}</b><br><small>Practise: ${esc(find(CONCEPTS[c]?.step)?.s.title || '')}</small></button>`).join('')}</div>` : ''}
       ${good.length ? `<h3>Right</h3><ul>${good.map((c) => `<li>${esc(CONCEPTS[c]?.title || c)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><button data-act="menu">Study</button><button class="primary" data-act="again">Take another test</button></div>`;

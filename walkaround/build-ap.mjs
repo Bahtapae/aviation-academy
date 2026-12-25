@@ -1,5 +1,6 @@
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
+import { withShare } from '../scripts/site.mjs';
 // Builds Section 7, Airports and Radio (src/ap/, ap.html) into ../airports/index.html: one file with three.js bundled in.
 // The airport (models/ap/) and the Cessna 172S are loaded from walkaround/models/. DEBUG=1 node build-ap.mjs keeps the code readable.
 const r = await esbuild.build({ entryPoints: [process.env.ENTRY || 'src/ap/main.js'], bundle: true, format: 'iife', minify: !process.env.DEBUG, target: 'es2020', write: false, legalComments: 'none', loader: { '.json': 'json' } });
@@ -11,5 +12,5 @@ const cut = html.indexOf('</style>') + '</style>'.length;
 html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="description" content="${desc}">\n${html.slice(0, cut)}\n</head>\n<body>\n${html.slice(cut)}\n</body>\n</html>\n`;
 const out = process.env.OUT || '../airports';
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(out + '/index.html', html);
+fs.writeFileSync(out + '/index.html', withShare(html, 'airports', 'airports'));
 console.log('built ' + out + '/index.html,', (js.length / 1024).toFixed(0) + ' KB of script');

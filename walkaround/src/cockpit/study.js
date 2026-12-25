@@ -1,15 +1,18 @@
 // The study panel for Pilot Judgment and Risk: a side panel on wide screens, a bottom sheet on phones.
 // One question at a time. The choice can change until "Check answer"; then the question stays put, the best answer is
 // marked, every choice gets its explanation, and the source sits right below. The student moves on when ready.
-// Progress (answers, the current session, the source filter) is saved in this browser's localStorage.
-import { QUESTIONS, SUBTOPICS, PHASES, SOURCE_LABELS, BOOKS, OBJECTIVES, LESSONS, GUIDED } from './bank/index.js';
+// The section's test (cockpit/#test) is 40 questions from all the topics. It has a place of its own, apart from the practice
+// session, so a student can leave it and come back; 70 percent passes it and finishes Section 10.
+// Progress (answers, the current session, the test and its best score, the source filter) is saved in this browser's localStorage.
+import { QUESTIONS, SUBTOPICS, PHASES, SOURCE_LABELS, OBJECTIVES, LESSONS, GUIDED } from './bank/index.js';
+import { passLine, need } from '../passline.js';
 
-const KEY = 'aviation-academy-judgment-v1', SHORT = 10;
+const KEY = 'aviation-academy-judgment-v1', SHORT = 10, TEST_LEN = 40;
 const BY = new Map(QUESTIONS.map((q) => [q.id, q]));
 const OBJ = new Map(OBJECTIVES.map((o) => [o.code, o.text]));
 const SUB = new Map(SUBTOPICS.map((s) => [s.id, s.name]));
 const LESSON = new Map(LESSONS.map((l) => [l.id, l]));
-const FILTERS = [['all', 'All'], ['official', 'FAA samples'], ['published', 'Study books'], ['original', 'Original']];
+const FILTERS = [['all', 'All'], ['official', 'FAA samples'], ['original', 'Original']];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,8 +32,11 @@ function load() {
 export function createStudy({ root, onEnv, onLayout }) {
   const st = load();
   if (st.session && !st.session.ids.every((id) => BY.has(id))) st.session = null;   // bank changed since last visit
+  if (st.exam && !st.exam.ids.every((id) => BY.has(id))) st.exam = null;
+  if (!FILTERS.some(([v]) => v === st.filter)) st.filter = 'all';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* private window: progress lasts this visit only */ } };
-  let screen = 'menu', checked = false;
+  let screen = 'menu', checked = false, inTest = false;
+  const run = () => (inTest ? st.exam : st.session);   // what is on the screen: the test, or a practice session
 
   root.innerHTML = `
     <button type="button" class="sheet-handle" id="sheet-handle" aria-expanded="true" aria-controls="study-body">
@@ -50,8 +56,8 @@ export function createStudy({ root, onEnv, onLayout }) {
   }
   // the handle names the question only where the question heading itself may be out of view (sheet, or tucked away)
   function label() {
-    const q = screen === 'q' && st.session && (isSheet() || st.ui.open === false);
-    root.querySelector('#sheet-label').textContent = q ? `Question ${st.session.i + 1} of ${st.session.ids.length}` : 'Questions';
+    const s = run(), q = screen === 'q' && s && (isSheet() || st.ui.open === false);
+    root.querySelector('#sheet-label').textContent = q ? `Question ${s.i + 1} of ${s.ids.length}` : 'Questions';
   }
   function layout() {
     root.dataset.mode = isSheet() ? 'sheet' : 'side'; label();
@@ -76,7 +82,31 @@ export function createStudy({ root, onEnv, onLayout }) {
   const unitsFor = (keep) => UNITS.map((u) => ({ ...u, ids: u.ids.filter(pass) })).filter((u) => u.ids.length && keep(u));
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+  // ---------- the section's test ----------
+  // 40 questions, every topic in it, the bigger topics with more. Questions the student has not seen come first, then the ones
+  // missed, then the ones answered longest ago; the questions of one scenario stay together.
+  function drawTest() {
+    const rank = (u) => { const a = u.ids.map((id) => st.answers[id]); return a.some((x) => !x) ? 0 : a.some((x) => !x.ok) ? 1 : 2 + Math.min(...a.map((x) => x.t)) / 1e14; };
+    const left = new Map(SUBTOPICS.map((t) => [t.id, shuffle(UNITS.filter((u) => u.sub === t.id)).sort((x, y) => rank(x) - rank(y))]));
+    const units = []; let n = 0, scenes = 0;
+    const take = (sub, max) => {
+      const list = left.get(sub), k = list.findIndex((u) => u.ids.length <= max && (u.ids.length === 1 || scenes < 2)); if (k < 0) return 0;
+      const [u] = list.splice(k, 1); units.push(u); n += u.ids.length; if (u.ids.length > 1) scenes++; return u.ids.length;
+    };
+    for (const t of shuffle([...SUBTOPICS])) { const want = Math.max(2, Math.floor((TEST_LEN * QUESTIONS.filter((q) => q.sub === t.id).length) / QUESTIONS.length)); for (let k = 0; k < want;) { const got = take(t.id, TEST_LEN - n); if (!got) break; k += got; } }
+    const big = [...SUBTOPICS].sort((a, b) => left.get(b.id).length - left.get(a.id).length);
+    for (let k = 0, dry = 0; n < TEST_LEN && dry < big.length; k++) dry = take(big[k % big.length].id, TEST_LEN - n) ? 0 : dry + 1;
+    return shuffle(units).flatMap((u) => u.ids);
+  }
+  function startTest({ fresh = false } = {}) {
+    inTest = true;
+    if (fresh || !st.exam || st.exam.done) { st.exam = { kind: 'exam', label: 'Section 10 test', ids: drawTest(), i: 0, pick: {}, result: {}, done: false }; save(); }
+    showQuestion();
+  }
+  const leave = () => { if (!inTest) st.session = null; inTest = false; save(); showMenu(); };
+
   function start(kind, arg) {
+    inTest = false;
     if (kind === 'guided') {
       st.session = { kind, arg: null, label: GUIDED.title, ids: GUIDED.ids.filter((id) => BY.has(id)), i: 0, pick: {}, result: {}, seen: {} }; save();
       return showQuestion();
@@ -109,10 +139,10 @@ export function createStudy({ root, onEnv, onLayout }) {
   }
 
   function showMenu() {
-    screen = 'menu'; checked = false; onEnv('clear', null);
+    screen = 'menu'; checked = false; inTest = false; onEnv('clear', null);
     const P = pool(), answered = P.filter((q) => st.answers[q.id]).length, right = P.filter((q) => st.answers[q.id]?.ok).length, miss = missedIds().length;
     const count = (f) => QUESTIONS.filter((q) => f === 'all' || q.source === f).length;
-    const s = st.session, resumable = s && s.i < s.ids.length;
+    const s = st.session, resumable = s && s.i < s.ids.length, ex = st.exam && !st.exam.done ? st.exam : null, best = st.testBest;
     const none = !P.length;
     render(`
       <figure class="app-cover ck-cover" style="--sky:#B7C2CB"><img src="../assets/home/sec-judgment-s.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w" sizes="420px" width="560" height="350" alt="The Cessna on the ramp facing a building thunderstorm"></figure>
@@ -123,8 +153,8 @@ export function createStudy({ root, onEnv, onLayout }) {
       <fieldset class="seg" id="filter"><legend>Questions from</legend>
         ${FILTERS.map(([v, l]) => `<label><input type="radio" name="src" value="${v}" ${st.filter === v ? 'checked' : ''}><span>${l} <i>${count(v)}</i></span></label>`).join('')}
       </fieldset>
-      ${st.filter === 'published' ? `<p class="note" id="pub-note">No study-book questions are included. Their publishers’ permission is needed to reproduce them here: ${BOOKS.map((b) => `<b>${esc(b.title)}</b> (${esc(b.edition)})`).join(' and ')}.</p>` : ''}
       <div class="modes">
+        <button type="button" class="mode test${resumable ? '' : ' primary'}" data-act="test"><b>${ex ? 'Go on with the test' : best ? 'Take the test again' : 'Take the test'}</b><span>${ex ? `Question ${ex.i + 1} of ${ex.ids.length}` : `${TEST_LEN} questions from all topics. ${need(TEST_LEN)} right finishes the section.`}${best ? ` Your best: ${best.right} of ${best.of}.` : ''}</span></button>
         ${resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : ''}
         <button type="button" class="mode guided" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>
         <button type="button" class="mode" data-act="short" ${none ? 'disabled' : ''}><b>Short session</b><span>${Math.min(SHORT, P.length)} questions, new ones first</span></button>
@@ -134,12 +164,12 @@ export function createStudy({ root, onEnv, onLayout }) {
       </div>
       <details class="about"><summary>Where the questions come from</summary>
         <p><b>Official FAA samples</b> are copied word for word from the FAA’s published sample tests (Private, Sport, Commercial and Instrument), dated 8/10/2021. The FAA publishes them without answers, so each answer here is worked out from the FAA reference shown with it. The FAA doesn’t say whether any sample was on a real test, and neither do we.</p>
-        <p><b>Study-book questions</b>: none yet. ${BOOKS.map((b) => `${esc(b.title)}, ${esc(b.edition)}: ${esc(b.permission)}`).join(' ')}</p>
         <p><b>Original practice questions</b> are written for this course. Each cites the FAA handbook, AIM paragraph or regulation that supports its answer, and maps to an objective in the Private Pilot ACS (FAA-S-ACS-6C).</p>
       </details>
       <div class="foot"><button type="button" class="linkish" data-act="reset">Reset my progress</button></div>`);
     body.querySelectorAll('input[name=src]').forEach((r) => r.addEventListener('change', () => { st.filter = r.value; save(); showMenu(); body.querySelector(`input[value="${r.value}"]`)?.focus(); }));
     body.querySelector('[data-act=resume]')?.addEventListener('click', () => showQuestion());
+    body.querySelector('[data-act=test]').addEventListener('click', () => startTest());
     body.querySelector('[data-act=guided]').addEventListener('click', () => start('guided'));
     body.querySelector('[data-act=short]').addEventListener('click', () => start('short'));
     body.querySelector('[data-act=all]').addEventListener('click', () => start('all'));
@@ -147,8 +177,8 @@ export function createStudy({ root, onEnv, onLayout }) {
     body.querySelector('[data-act=missed]').addEventListener('click', () => start('missed'));
     body.querySelector('[data-act=reset]').addEventListener('click', (e) => {
       const b = e.currentTarget;
-      if (b.dataset.confirm) { st.answers = {}; st.session = null; save(); showMenu(); return; }
-      b.dataset.confirm = '1'; b.textContent = 'Erase all answers? Click again to confirm';
+      if (b.dataset.confirm) { st.answers = {}; st.session = null; st.exam = null; delete st.testBest; save(); showMenu(); return; }
+      b.dataset.confirm = '1'; b.textContent = 'Erase all answers and test scores? Click again to confirm';
     });
   }
 
@@ -196,14 +226,14 @@ export function createStudy({ root, onEnv, onLayout }) {
   }
 
   function showQuestion() {
-    const s = st.session; if (!s) return showMenu();
+    const s = run(); if (!s) return showMenu();
     if (s.i >= s.ids.length) return showEnd();
     if (s.kind === 'guided') { const l = LESSONS.find((x) => x.before === s.ids[s.i]); if (l && !s.seen?.[l.id]) return showLesson(l); }
     screen = 'q'; const q = BY.get(s.ids[s.i]), pick = s.pick[q.id]; checked = q.id in s.result;
     onEnv(q.env, q);
     const fig = q.figure ? `<figure class="report"><figcaption>${esc(q.figure.title)}</figcaption><pre>${q.figure.lines.map(esc).join('\n')}</pre>${q.figure.note ? `<small>${esc(q.figure.note)}</small>` : ''}</figure>` : '';
     render(`
-      <div class="qtop"><h2 tabindex="-1" id="qh">Question ${s.i + 1} of ${s.ids.length}</h2><button type="button" class="linkish" data-act="end">End session</button></div>
+      <div class="qtop"><h2 tabindex="-1" id="qh">Question ${s.i + 1} of ${s.ids.length}</h2><button type="button" class="linkish" data-act="end">${inTest ? 'Leave, and go on later' : 'End session'}</button></div>
       <div class="prog" aria-hidden="true"><i style="width:${(100 * s.i / s.ids.length).toFixed(1)}%"></i></div>
       <p class="chips"><span class="chip">${esc(PHASES[q.phase])}</span><span class="chip src-${q.source}">${esc(SOURCE_LABELS[q.source])}</span>${q.env === 'storm' ? '<span class="chip wx">Storm ahead</span>' : ''}<span class="chip sub">${esc(SUB.get(q.sub))}</span></p>
       ${fig}
@@ -211,7 +241,7 @@ export function createStudy({ root, onEnv, onLayout }) {
       <div class="choices" role="radiogroup" aria-labelledby="stem" id="choices">
         ${q.choices.map((c) => `<div class="choice-wrap"><button type="button" role="radio" class="choice" data-key="${c.key}" aria-checked="${pick === c.key}" tabindex="${(pick ? pick === c.key : c.key === 'A') ? 0 : -1}"><span class="letter" aria-hidden="true">${c.key}</span><span class="ctext">${esc(c.text)}</span><span class="verdict"></span></button><p class="why" hidden></p></div>`).join('')}
       </div>
-      ${q.note ? `<div class="note-wrap"><button type="button" class="note-btn" id="note-btn" aria-expanded="false" aria-controls="study-note">Study note</button>
+      ${q.note && !inTest ? `<div class="note-wrap"><button type="button" class="note-btn" id="note-btn" aria-expanded="false" aria-controls="study-note">Study note</button>
         <section class="study-note" id="study-note" hidden aria-label="Study note">
           <p>${esc(q.note.rule)}</p>
           <p><b>Here:</b> ${esc(q.note.here)}</p>
@@ -220,7 +250,7 @@ export function createStudy({ root, onEnv, onLayout }) {
           ${q.lesson ? `<button type="button" class="linkish" id="note-lesson">Review the lesson: ${esc(LESSON.get(q.lesson).title)}</button>` : ''}
         </section></div>` : ''}
       <p class="result" id="result" role="status" tabindex="-1"></p>
-      <div class="actions"><button type="button" class="linkish end-alt" data-act="end2">End session</button><button type="button" class="primary" id="check" ${pick ? '' : 'disabled'}>Check answer</button></div>
+      <div class="actions"><button type="button" class="linkish end-alt" data-act="end2">${inTest ? 'Leave, and go on later' : 'End session'}</button><button type="button" class="primary" id="check" ${pick ? '' : 'disabled'}>Check answer</button></div>
       <section class="source" id="source" hidden aria-label="Source"></section>`, { focus: '#qh' });
     const choices = [...body.querySelectorAll('.choice')];
     const select = (key, focus) => {
@@ -241,12 +271,12 @@ export function createStudy({ root, onEnv, onLayout }) {
     const nb = body.querySelector('#note-btn');
     nb?.addEventListener('click', () => { const open = nb.getAttribute('aria-expanded') !== 'true'; nb.setAttribute('aria-expanded', String(open)); body.querySelector('#study-note').hidden = !open; });
     body.querySelector('#note-lesson')?.addEventListener('click', () => showLesson(LESSON.get(q.lesson), { review: true }));
-    body.querySelectorAll('[data-act=end],[data-act=end2]').forEach((b) => b.addEventListener('click', () => { st.session = null; save(); showMenu(); }));
+    body.querySelectorAll('[data-act=end],[data-act=end2]').forEach((b) => b.addEventListener('click', leave));
     if (checked) reveal(false);
   }
 
   function reveal(fresh) {
-    const s = st.session, q = BY.get(s.ids[s.i]), pick = s.pick[q.id], ok = pick === q.answer;
+    const s = run(), q = BY.get(s.ids[s.i]), pick = s.pick[q.id], ok = pick === q.answer;
     checked = true;
     if (fresh) {
       s.result[q.id] = ok;
@@ -267,15 +297,37 @@ export function createStudy({ root, onEnv, onLayout }) {
     res.className = 'result ' + (s.result[q.id] ? 'ok' : 'no');
     const src = body.querySelector('#source'); src.innerHTML = `<h3>Source</h3>${refsHtml(q)}`; src.hidden = false;
     const last = s.i === s.ids.length - 1;
-    body.querySelector('.actions').innerHTML = `<button type="button" class="linkish end-alt" data-act="end2">End session</button><button type="button" class="primary" id="next">${last ? 'See results' : 'Next question'}</button>`;
+    body.querySelector('.actions').innerHTML = `<button type="button" class="linkish end-alt" data-act="end2">${inTest ? 'Leave, and go on later' : 'End session'}</button><button type="button" class="primary" id="next">${last ? (inTest ? 'See your score' : 'See results') : 'Next question'}</button>`;
     body.querySelector('#next').addEventListener('click', () => { s.i++; save(); showQuestion(); });
-    body.querySelector('[data-act=end2]').addEventListener('click', () => { st.session = null; save(); showMenu(); });
+    body.querySelector('[data-act=end2]').addEventListener('click', leave);
     if (fresh) res.focus({ preventScroll: true });
     if (fresh && !reduced()) res.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  // the end of the test: passed or not, and the topics to go over
+  function showTestEnd() {
+    const s = st.exam, of = s.ids.length, right = s.ids.filter((id) => s.result[id]).length, missed = s.ids.filter((id) => !s.result[id]);
+    if (!s.done) { s.done = true; if (!st.testBest || right / of > st.testBest.right / st.testBest.of) st.testBest = { right, of }; save(); }
+    const subs = SUBTOPICS.map((t) => ({ t, n: s.ids.filter((id) => BY.get(id).sub === t.id).length, bad: missed.filter((id) => BY.get(id).sub === t.id).length })).filter((x) => x.bad).sort((a, b) => b.bad - a.bad);
+    render(`
+      <h2 tabindex="-1">Section 10 test</h2>
+      <p class="score"><b>${right}</b> of ${of} right.</p>
+      ${passLine('judgment', right, of)}
+      ${subs.length ? `<p>To go over again:</p><ul class="missed topics-missed">${subs.map((x) => `<li><button type="button" class="linkish" data-sub="${x.t.id}">${esc(x.t.name)}</button><i>${x.bad} of ${x.n} missed</i></li>`).join('')}</ul>` : '<p>Nothing missed.</p>'}
+      <div class="modes">
+        ${missed.length ? '<button type="button" class="mode primary" data-act="again"><b>Review the ones you missed</b><span>With the reasons and the sources</span></button>' : ''}
+        <button type="button" class="mode" data-act="retest"><b>Take the test again</b><span>${of} questions, new ones first</span></button>
+        <button type="button" class="mode" data-act="menu"><b>Back to the menu</b><span>Practice by topic or in short sessions</span></button>
+      </div>`);
+    body.querySelector('[data-act=again]')?.addEventListener('click', () => { inTest = false; st.session = { kind: 'missed', arg: null, label: 'Missed in the test', ids: missed, i: 0, pick: {}, result: {} }; save(); showQuestion(); });
+    body.querySelector('[data-act=retest]').addEventListener('click', () => startTest({ fresh: true }));
+    body.querySelector('[data-act=menu]').addEventListener('click', leave);
+    body.querySelectorAll('[data-sub]').forEach((b) => b.addEventListener('click', () => start('sub', b.dataset.sub)));
+  }
+
   function showEnd() {
     screen = 'end'; onEnv('clear', null);
+    if (inTest) return showTestEnd();
     const s = st.session, total = s.ids.length, right = s.ids.filter((id) => s.result[id]).length, missed = s.ids.filter((id) => s.result[id] === false);
     render(`
       <h2 tabindex="-1">Session complete</h2>
@@ -299,17 +351,17 @@ export function createStudy({ root, onEnv, onLayout }) {
   // start
   root.dataset.open = String(st.ui.open !== false);
   setOpen(st.ui.open !== false);
-  showMenu();   // an unfinished session is offered as "Continue" on the menu
+  if (location.hash === '#test') startTest(); else showMenu();   // an unfinished session is offered as "Continue" on the menu
 
   return {
     inset, layout, setOpen,
     // test hooks
-    get screen() { return screen; }, get session() { return st.session; }, get state() { return st; },
-    current: () => (screen === 'q' && st.session ? BY.get(st.session.ids[st.session.i]) : null),
-    end: () => { st.session = null; save(); showMenu(); },
+    get screen() { return screen; }, get session() { return run(); }, get state() { return st; },
+    current: () => (screen === 'q' && run() ? BY.get(run().ids[run().i]) : null),
+    end: leave, startTest,
     feedbackFor: (id, key) => BY.get(id)?.feedback?.[key] || null,
     bank: QUESTIONS.map((q) => ({ id: q.id, source: q.source, env: q.env, sub: q.sub, scenario: q.scenario, answer: q.answer })),
     // tests: start a session with exactly these question IDs
-    startWith: (ids, label = 'Test') => { st.session = { kind: 'test', arg: null, label, ids: ids.filter((id) => BY.has(id)), i: 0, pick: {}, result: {} }; save(); showQuestion(); },
+    startWith: (ids, label = 'Test') => { inTest = false; st.session = { kind: 'test', arg: null, label, ids: ids.filter((id) => BY.has(id)), i: 0, pick: {}, result: {} }; save(); showQuestion(); },
   };
 }

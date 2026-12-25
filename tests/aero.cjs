@@ -29,20 +29,20 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ n: l.querySelector('.wp')?.textContent, t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
     ok(rows.length === 11 && rows.every((r, i) => r.t === ORDER[i] && r.n === String(i + 1)), `course lists 11 sections in the new order: ${rows.map((r) => r.n + ' ' + r.t).join(' | ')}`);
-    ok(rows[1].s === 'Best test 50 of 55', `Airplane Basics progress follows it to Section 2 (“${rows[1].s}”)`);
-    ok(rows[9].s === '3 answered', `Pilot Judgment progress follows it to Section 10 (“${rows[9].s}”)`);
+    ok(rows[1].s === 'Complete: best test 50 of 55', `Airplane Basics progress follows it to Section 2 (“${rows[1].s}”)`);
+    ok(rows[9].s === '3 practice questions', `Pilot Judgment progress follows it to Section 10 (“${rows[9].s}”)`);
     ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,8,9,10,11', `all 11 sections are open (${rows.filter((r) => r.open).map((r) => r.n)})`);
     await p.goto('http://site.test/index.html#/course/3'); await p.waitForSelector('#start-flight-aero');
     ok(/Section 3/.test(await p.textContent('.crumbs')), 'Section 3 page is How Airplanes Fly');
-    ok((await p.getAttribute('.sec-nav-prev', 'href')) === '#/course/2' && /Airplane basics/.test(await p.textContent('.sec-nav-prev')), 'Section 3 “Previous” goes to Section 2, Airplane basics');
+    ok((await p.getAttribute('.sec-nav-prev', 'href')) === 'course/basics/' && /Airplane basics/.test(await p.textContent('.sec-nav-prev')), 'Section 3 “Previous” goes to Section 2, Airplane basics');
     ok(/Section 4/.test(await p.textContent('.sec-nav-next')) && !/Coming later/.test(await p.textContent('.sec-nav-next')), 'Section 3 “Next” goes to Section 4, now built');
-    await p.goto('http://site.test/index.html#/course/10'); await p.waitForTimeout(500);
+    await p.goto('http://site.test/index.html#/course/10'); await p.waitForSelector('.sec-top h1');
     const j = await p.textContent('#main');
     ok(/Section 10/.test(j) && /flight\//.test(await p.innerHTML('#main')) && /cockpit\//.test(await p.innerHTML('#main')), 'Section 10 holds the guided flight and the question bank');
     ok(/Previous: Section 9/.test(j) && /Next: Section 11/.test(j), 'Section 10 prev/next name Sections 9 and 11');
-    await p.goto('http://site.test/index.html#/course/2'); await p.waitForTimeout(500);
+    await p.goto('http://site.test/index.html#/course/2'); await p.waitForSelector('.sec-top h1');
     ok(/Section 2/.test(await p.textContent('#main')) && /basics\//.test(await p.innerHTML('#main')), 'Section 2 is Airplane Basics with its link to basics/');
-    await p.goto('http://site.test/index.html#/course/judgment'); await p.waitForTimeout(500);
+    await p.goto('http://site.test/index.html#/course/judgment'); await p.waitForSelector('.sec-top h1');
     ok(/Section 10/.test(await p.textContent('#main')), 'a link by section id (#/course/judgment) still opens the right section');
     await p.screenshot({ path: path.join(OUT, 'aero-course-10.png') });
     await p.goto('http://site.test/index.html#/'); await p.waitForTimeout(400); await p.screenshot({ path: path.join(OUT, 'aero-course.png'), fullPage: true });
@@ -145,6 +145,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   ok(withReveal >= 3 && revealOK === withReveal, `after answering, the evidence appeared on the airplane, card or instruments in ${revealOK} of the ${withReveal} questions that have a picture to reveal (${ids.length - withReveal} of ${ids.length} were written questions)`);
   const kinds = await p.evaluate(() => __aero.ui.test.results.map((r) => r.id));
   ok((await st()).mode === 'results', 'the test ends on a results page');
+  { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim(), e.querySelector('a[href^="../course/"]')?.getAttribute('href')] : null; }); ok(l && /percent/.test(l[1]) && l[2], `the result says passed or not, and leads back to the course (${l})`); }
   await p.waitForTimeout(800); await p.screenshot({ path: path.join(OUT, 'aero-results.png') });
   const missedBtn = p.locator('[data-practise]').first();
   ok(await missedBtn.count() === 1 || (await p.locator('[data-practise]').count()) >= 1, 'results list the missed concept to practise');

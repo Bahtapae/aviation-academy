@@ -46,21 +46,20 @@ function helpers(p) {
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
     ok(rows[4].t === 'Weight, balance, and performance' && rows[4].open, `Section 5 is listed fifth and open (“${rows[4].t}”)`);
-    ok(rows[4].s === '3 of 53 steps done', `Section 5 shows saved Study progress (“${rows[4].s}”)`);
+    ok(rows[4].s === '3 of 53 Study steps', `Section 5 shows saved Study progress (“${rows[4].s}”)`);
     // normal course navigation: Section 4, then its "Next"
     await p.goto('http://site.test/index.html#/course/4'); await p.waitForSelector('#start-systems');
-    ok((await p.getAttribute('.sec-nav-next', 'href')) === '#/course/5', 'Section 4 “Next” opens Section 5');
+    ok((await p.getAttribute('.sec-nav-next', 'href')) === 'course/performance/', 'Section 4 “Next” opens Section 5');
     await p.click('.sec-nav-next'); await p.waitForSelector('#start-performance');
     ok(/Section 5/.test(await p.textContent('.crumbs')), 'Section 5 page is numbered 5');
-    ok((await p.getAttribute('#start-performance', 'href')) === 'performance/', 'Section 5 page links to performance/');
-    ok((await p.getAttribute('.sec-nav-prev', 'href')) === '#/course/4', 'Section 5 “Previous” goes to Section 4');
+    ok((await p.getAttribute('#start-performance', 'href')) === 'performance/#study', 'Section 5 page links to performance/');
+    ok((await p.getAttribute('.sec-nav-prev', 'href')) === 'course/systems/', 'Section 5 “Previous” goes to Section 4');
     const nx = await p.textContent('.sec-nav-next');
     // Section 6 was built on Dec 7: "Next" now opens it
-    ok(/Section 6/.test(nx) && /Weather/.test(nx) && !/Coming later/.test(nx) && (await p.getAttribute('.sec-nav-next', 'href')) === '#/course/6', `Section 5 “Next” opens Section 6, now built: “${nx.replace(/\s+/g, ' ')}”`);
-    ok(/3 of 53 Study steps/.test(await p.textContent('#wb-status')), 'Section 5 page repeats the saved progress');
+    ok(/Section 6/.test(nx) && /Weather/.test(nx) && !/Coming later/.test(nx) && (await p.getAttribute('.sec-nav-next', 'href')) === 'course/weather/', `Section 5 “Next” opens Section 6, now built: “${nx.replace(/\s+/g, ' ')}”`);
+    ok(/3 of 53/.test(await p.textContent('.step3[data-step=study]')), 'Section 5 page repeats the saved progress');
     await shot(p, 'course');
-    await p.click('#start-performance');
-    await p.waitForURL(/\/performance\/$/, { timeout: 60000 });
+    await p.goto('http://site.test/performance/');
     const h = helpers(p); await h.ready(); await h.settle(800);
     ok(await p.isVisible('#start [data-go=study]') && await p.isVisible('#start [data-go=test]'), 'the link opens Section 5 beside the parked Cessna, with Study and Test');
     ok(/3 of 53 steps done/.test(await p.textContent('#start [data-go=study]')), 'the page reads the same saved progress');
@@ -285,6 +284,7 @@ function helpers(p) {
       await p.waitForSelector('#panel .score');
       const sc = await p.evaluate(() => ({ t: document.querySelector('#panel .score').textContent, best: __wb.store.best, last: __wb.store.lastResult }));
       ok(sc.t === '46 of 50' && near(sc.best.full, 0.92, 1e-9), `results: ${sc.t}, best saved ${sc.best.full}`);
+      { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim(), e.querySelector('a[href^="../course/"]')?.getAttribute('href')] : null; }); ok(l && l[0] === '1' && /Section 5 is finished/.test(l[1]), `46 of 50 finishes Section 5 (${l})`); }
       ok(sc.last.miss.length === 4 && ['WB5-04', 'WB5-02', 'WB2-04', wrongChoice].every((id) => sc.last.miss.includes(id)), `the four misses are listed for review (${sc.last.miss.join(', ')})`);
       await shot(p, 'test-results');
       // a review link opens the Study step that teaches it

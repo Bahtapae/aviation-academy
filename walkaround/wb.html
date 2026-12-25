@@ -575,9 +575,9 @@ html .fb3d-on #stage{background:#161A1C}
 /* a short laptop window: no picture, so the start panel stays clear of the title and its views */
 @media (min-width:761px) and (max-height:720px){html .app-cover{display:none}}
 </style>
-<div id="stage" aria-label="The Cessna 172S parked on the ramp, with its loads"></div>
+<div id="stage" role="region" aria-label="The Cessna 172S parked on the ramp, with its loads"></div>
 <div id="labels"></div>
-<header id="title" class="placard"><div><h1>Weight, Balance and Performance</h1><p>Section 5 · <a href="../#/course/performance">Back to the course</a></p></div><div id="views" role="group" aria-label="Camera view"></div></header>
+<header id="title" class="placard"><a class="crs" href="../course/performance/" aria-label="Back to the course">Course</a><div><h1>Weight, Balance and Performance</h1><p>Section 5 · <a href="../course/performance/">Back to the course</a></p></div><div id="views" role="group" aria-label="Camera view"></div></header>
 <section id="start" class="placard" hidden aria-labelledby="start-h"></section>
 <aside id="panel" class="placard" hidden aria-live="polite"></aside>
 <section id="dock" class="placard" hidden aria-label="Workspace"></section>

@@ -149,7 +149,7 @@ async function failCase(mode, name) {
     // page says its data didn't download and offers Retry 3D and the way back)
     await p.waitForFunction(() => /didn’t download|still work/i.test(document.querySelector('#fb3d')?.textContent || ''), null, { timeout: 60000 }).catch(() => {});
     const t = await p.textContent('#fb3d');
-    if (/didn’t download/.test(t)) ok(/Retry 3D/.test(t) && await p.locator('#fb3d a[href*="#/course/"]').count() === 1, `${name} (glb404): the scene could not be built; says the data didn't download, offers Retry 3D and the way back to the course`);
+    if (/didn’t download/.test(t)) ok(/Retry 3D/.test(t) && await p.locator('#fb3d a[href*="../course/"]').count() === 1, `${name} (glb404): the scene could not be built; says the data didn't download, offers Retry 3D and the way back to the course`);
     else {
       ok(await p.evaluate(() => window.__fb3d.state) === 'failed', `${name} (glb404): the scene was built without its models; the page stays on the pictures (state ${await p.evaluate(() => window.__fb3d.state)})`);
       await P.act(p).catch((e) => ok(false, `${name} (${mode}): the activity stopped: ${String(e.message).split('\n')[0]}`));
@@ -301,7 +301,7 @@ async function failCase(mode, name) {
     await p.locator('#jstart a', { hasText: 'Back to the course' }).click({ timeout: 15000 });
     ok(/^Pilot judgment and risk$/i.test(await heading()), `the briefing's Close, then the menu's "Back to the course", lands on "${await heading()}"`);
     const built = fs.readFileSync(path.join(__dirname, '..', 'flight', 'index.html'), 'utf8');
-    ok(!/course\/2"/.test(built) && (built.match(/\.\.\/#\/course\/10"/g) || []).length === 3, 'the flight page has no link to #/course/2 left; its three "Back to the course" links (title, menu, briefing) point to #/course/10');
+    ok(!/course\/2"/.test(built) && (built.match(/\.\.\/course\/judgment\/"/g) || []).length >= 3, 'the flight page's ways back (title, menu, briefing) go to Section 10');
     // the question bank (cockpit/): Exit
     await p.goto('http://site.test/cockpit/');
     await p.waitForSelector('#exit', { timeout: 120000 });

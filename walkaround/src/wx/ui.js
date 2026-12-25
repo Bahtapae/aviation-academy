@@ -10,6 +10,7 @@ import { LESSONS } from './lessons.js';
 import { BANK, TOPICS } from './bank.js';
 import { initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
 import FBP from './fb-pics.json';
+import { passLine } from '../passline.js';
 
 const KEY = 'aviation-academy-weather-v1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -229,7 +230,7 @@ export function createUI() {
   function drawResult() {
     mode = 'result'; document.body.dataset.mode = 'study'; history.replaceState(null, '', '#result'); const r = save.lastResult; $start.hidden = true; $panel.hidden = false; V.reports = []; V.panes = []; drawDock(); if (!r) return drawList();
     const pct = Math.round((r.score / r.n) * 100);
-    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Test result</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>${r.score} of ${r.n} correct</h2><p class="score">${pct}%</p><p>${pct >= 90 ? 'Strong. Review the few you missed below.' : pct >= 70 ? 'A pass on the FAA scale is 70%. Close the gaps below before you move on.' : 'Below the FAA pass mark of 70%. Work through the Study steps linked below, then try again.'}${save.best != null ? ` Best so far: ${Math.round(save.best * 100)}%.` : ''}</p>
+    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Test result</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>${r.score} of ${r.n} correct</h2>${r.n === BANK.length ? passLine('weather', r.score, r.n) : ''}${save.best != null ? `<p>Best so far: ${Math.round(save.best * 100)}%.</p>` : ''}
       <div class="bars">${Object.keys(TOPICS).map((k) => { const t = r.byTopic[k] || [0, 0]; return `<div><div>${esc(TOPICS[k].name)}<span><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></span></div><div>${t[0]} of ${t[1]}</div></div>`; }).join('')}</div>
       ${r.missed.length ? `<h3>Missed, with the Study step for each</h3><ul class="result-list">${r.missed.map((id) => { const q = BANK.find((x) => x.id === id); if (!q) return ''; const [lid, si] = (q.study || '').split('/'), L = LESSONS.find((l) => l.id === lid); return `<li><b>${esc(q.stem.length > 110 ? q.stem.slice(0, 108) + '…' : q.stem)}</b>${esc(q.obj)}. ${L ? `<button class="link" data-study="${q.study}">${esc(L.title)}, step ${+si + 1}</button>` : ''}</li>`; }).join('')}</ul>` : '<p>Nothing missed.</p>'}
       <div class="foot"><button id="tolist">Study</button><span class="grow"></span><button class="primary" id="gotest">New test, reshuffled</button></div>`;
@@ -311,7 +312,7 @@ export function createUI() {
   function fbDraw(box, k) {
     if (FBH.has(k)) box.innerHTML = `<figure class="fbpic"><img src="${FBM}${k}.webp" alt="${k.startsWith('q-') ? (k.endsWith('-b') ? 'The weather in this question, shown with the answer' : 'The weather in this question') : 'The weather in this step, as the 3D view shows it'}"><figcaption>${k.startsWith('q-') ? (k.endsWith('-b') ? 'The scene that goes with the answer.' : 'The scene in the question.') : 'The step as it opens. The reports and figures below and beside it are live: select in them as usual.'}</figcaption></figure>`;
     else if (k === 'wait') box.innerHTML = '<div class="fb-card"><p>Getting the reports and lessons ready…</p></div>';
-    else if (k === 'dead') box.innerHTML = '<div class="fb-card fb-need"><h3>The weather data didn’t download</h3><p>The lessons and the Test are built on this page’s weather scenes and their data, so they can’t start without them. Check the connection and press Retry 3D, or <a href="../#/course/weather">go back to the course</a>.</p></div>';
+    else if (k === 'dead') box.innerHTML = '<div class="fb-card fb-need"><h3>The weather data didn’t download</h3><p>The lessons and the Test are built on this page’s weather scenes and their data, so they can’t start without them. Check the connection and press Retry 3D, or <a href="../course/weather/">go back to the course</a>.</p></div>';
     else if (k.startsWith('s-')) box.innerHTML = '<div class="fb-card"><h3>Work from the reports</h3><p>This step’s picture isn’t available without 3D. Its reports and figures are live: select in them as usual.</p></div>';
     else if (k.startsWith('q-')) box.innerHTML = '<div class="fb-card"><h3>Answer from the question and the report</h3><p>Everything you need is in the question and the report below.</p></div>';
     else box.innerHTML = '<div class="fb-card"><h3>Lessons and the Test still work</h3><p>The reports, the timeline, the map, the terrain and winds figures and every question work as usual. Where the 3D view would show the weather from the seat or from the side, a picture of that view is shown.</p></div>';

@@ -1,0 +1,145 @@
+// Makes every page of the course that has its own address, from index.html and the course's own data:
+//   node scripts/build-pages.mjs
+// index.html is the front page AND the master: edit it by hand, then run this again. Written by this script (never by hand):
+//   course/<id>/index.html   one page for each section, with its own title, description and share picture
+//   how-it-works/, sources/  the two text pages (their text is in this file and in assets/sections.js)
+//   assets/video-counts.js   how many videos each section has ready, for the progress lines
+//   404.html                 what a wrong or old address shows
+//   sitemap.xml              every page, for search engines
+// The share pictures (assets/share/<id>.jpg) are made by walkaround/capture-share.cjs.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { SITE, NAME, shareTags as share } from './site.mjs';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), at = (...p) => path.join(ROOT, ...p);
+const read = (...p) => fs.readFileSync(at(...p), 'utf8'), json = (...p) => JSON.parse(read(...p));
+const write = (rel, text) => { fs.mkdirSync(path.dirname(at(rel)), { recursive: true }); if (!fs.existsSync(at(rel)) || read(rel) !== text) { fs.writeFileSync(at(rel), text); console.log('wrote', rel); } };
+const esc = (s) => String(s).replace(/&(?!\w+;|#)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ---------- the data ----------
+// the list of sections is in assets/course.js and what each page says in assets/sections.js: both are read as they are
+const list = /const SECTIONS = (\[[\s\S]*?\n  \])\.map/.exec(read('assets/course.js'))[1];
+const SECTIONS = new Function(`return ${list}`)().map((s, i) => ({ ...s, n: i + 1 }));
+const w = {}; new Function('window', read('assets/sections.js'))(w); const PAGES = w.AA_PAGES;
+const vdir = (id) => (id === 'planning' ? 'flight-planning' : id);
+const VIDEOS = Object.fromEntries(SECTIONS.map((s) => { const f = at('content', vdir(s.id), 'videos/index.json'); return [s.id, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { modules: [] }]; }));
+const ready = (id) => VIDEOS[id].modules.flatMap((m) => m.videos.filter((v) => v.status === 'ready'));
+const counts = Object.fromEntries(SECTIONS.map((s) => [s.id, ready(s.id).length])), total = Object.values(counts).reduce((a, b) => a + b, 0);
+write('assets/video-counts.js', `// made by scripts/build-pages.mjs from content/*/videos/index.json: how many videos each section has ready\nwindow.AA_VIDEO_COUNTS = ${JSON.stringify(counts)};\n`);
+
+// ---------- one page from the master ----------
+const MASTER = read('index.html');
+const DESC = /<meta name="description" content="([^"]*)">/.exec(MASTER)[1];
+const SHARE = /<!-- share -->[\s\S]*?<!-- \/share -->/;
+function make(url, { title, desc, pic, alt, attrs, main }) {
+  const up = '../'.repeat(url.split('/').filter(Boolean).length);
+  const put = (html, what, by) => { if (!(what instanceof RegExp ? what.test(html) : html.includes(what))) throw new Error(`index.html has no ${what}`); return html.replace(what, () => by); };
+  let html = MASTER.replace('<!doctype html>', `<!doctype html>\n<!-- made by scripts/build-pages.mjs from index.html: do not edit by hand -->`);
+  html = put(html, '<html lang="en">', `<html lang="en" ${attrs}>`);
+  // every address in the page is written from the front page; <base> makes that true here too
+  html = put(html, '<meta charset="utf-8">', `<meta charset="utf-8">\n<base href="${up}">`);
+  html = put(html, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  html = put(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
+  html = put(html, SHARE, `<!-- share -->\n${share(url, title, desc, pic, alt)}\n<!-- /share -->`);
+  html = put(html, 'class="skip" href="#main"', `class="skip" href="${url}#main"`);
+  html = put(html, /<main id="main" tabindex="-1">[\s\S]*?<\/main>/, `<main id="main" tabindex="-1">${main}</main>`);
+  if (url === '404.html') {
+    // GitHub Pages shows this page at the wrong address itself, however deep, so its links need the site's full path
+    html = put(html, `<base href="${up}">`, `<base href="${new URL(SITE).pathname}">\n<meta name="robots" content="noindex">`);
+    html = put(html, /<!-- share -->[\s\S]*?<!-- \/share -->\n?/, '');
+    return write(url, html);
+  }
+  write(`${url}index.html`, html);
+}
+
+// ---------- the front page's own share lines ----------
+const homeTitle = /<title>([^<]*)<\/title>/.exec(MASTER)[1];
+write('index.html', MASTER.replace(SHARE, `<!-- share -->\n${share('', homeTitle, DESC, 'home', 'The course’s Cessna 172 flying over a small round world of farmland')}\n<!-- /share -->`));
+
+// ---------- the section pages ----------
+// what a search engine, or a browser without JavaScript, reads: the page itself is drawn by assets/course.js
+for (const s of SECTIONS) {
+  const c = PAGES[s.id], v = VIDEOS[s.id].modules.filter((m) => m.videos.some((x) => x.status === 'ready'));
+  const desc = `Section ${s.n} of ${SECTIONS.length}: ${s.about}${counts[s.id] ? ` ${counts[s.id]} short videos, then Study and a test.` : ' Study, then a short test.'} Ground school for the FAA private pilot test.`;
+  make(`course/${s.id}/`, { title: `${s.title} | ${NAME}`, desc, pic: s.id, alt: `Section ${s.n}: ${s.title}`, attrs: `data-page="section" data-section="${s.id}"`,
+    main: `<p class="loading">Loading section ${s.n}…</p><noscript><h1>${esc(s.title)}</h1><p>${esc(s.about)}</p><p>${esc(c.study.text)}</p>${v.length ? `<h2>Videos</h2><ul>${v.map((m) => `<li>${esc(m.name)}: ${m.videos.filter((x) => x.status === 'ready').map((x) => esc(x.title)).join('; ')}</li>`).join('')}</ul>` : ''}<p>The lessons need JavaScript. Turn it on and reload the page.</p></noscript>` });
+}
+
+// ---------- how it works ----------
+const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+// said as long as it is true: sections without videos, and sections where some are still planned
+const noVid = SECTIONS.filter((s) => !counts[s.id]).map((s) => s.n), someVid = SECTIONS.filter((s) => counts[s.id] && VIDEOS[s.id].modules.some((m) => m.videos.some((x) => x.status !== 'ready'))).map((s) => s.n);
+const secs = (a) => `Section${a.length > 1 ? 's' : ''} ${a.join(' and ')}`;
+const WAITING = [noVid.length && `Those of ${secs(noVid)}`, someVid.length && `${noVid.length ? 'some' : 'Some'} of ${secs(someVid)}`].filter(Boolean).join(' and ') + (noVid.length || someVid.length ? ' are' : '');
+const MATRIX = 'https://www.faa.gov/training_testing/testing/testing_matrix';
+make('how-it-works/', { title: `How it works | ${NAME}`, desc: `How the course works: watch the videos, study on a 3D Cessna, then pass each section’s test with 70 percent.`, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text"',
+  main: `<article class="page text-page">
+<nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>How it works</span></nav>
+<h1>How it works</h1>
+<p class="lead">You start from zero. ${SECTIONS.length} sections take you through what the FAA asks a private pilot to know. Every section has the same three steps.</p>
+<ol class="how3">
+  <li><b>Watch</b><p>Short videos, about two minutes each. They explain every idea before you need it. There are ${total} so far.${WAITING ? ` ${WAITING} still being made.` : ''}</p></li>
+  <li><b>Study</b><p>You work on a 3D Cessna, a chart, a radio or a weather report. You try first, then you see the answer and the reason.</p></li>
+  <li><b>Test</b><p>A section is finished when you pass its test with 70 percent. That is also the ${link(MATRIX, 'FAA’s pass mark')} for the private pilot knowledge test. Try as often as you like: your best score counts.</p></li>
+</ol>
+<h2>Where to start</h2>
+<p>Start with <a href="course/becoming/">Section 1</a> and go in order, because each section uses the ones before it. Every section is open, so you can also go straight to the one you need.</p>
+<h2>Your progress</h2>
+<p>The course remembers your videos, your Study and your best scores in this browser, on this device. There is no account, and your answers are not sent to anyone. On another device you start again, and if you erase the browser’s site data, the progress is gone too.</p>
+<h2>What this course cannot do</h2>
+<ul>
+  <li>It cannot sign you off. Before the FAA test, an authorized instructor has to confirm that you are ready (${link('https://www.ecfr.gov/current/title-14/section-61.35', '14 CFR 61.35')} and ${link('https://www.ecfr.gov/current/title-14/section-61.103', '61.103')}).</li>
+  <li>It cannot replace flight training, your airplane’s own handbook or the current FAA publications.</li>
+  <li>No flight instructor has checked the whole course yet. The facts come from FAA texts, listed under <a href="sources/">Sources</a>. If your instructor says something different, listen to your instructor.</li>
+</ul>
+<p><a class="btn go" href="#/">Go to the course</a></p>
+</article>` });
+
+// ---------- sources ----------
+const F = 'https://www.faa.gov/', DOCS = [
+  ['Private Pilot for Airplane Category ACS', 'FAA-S-ACS-6C', `${F}training_testing/testing/acs/private_airplane_acs_6.pdf`, 'The FAA’s list of what a private pilot has to know and do. It decides what each section covers.', 'All sections'],
+  ['Pilot’s Handbook of Aeronautical Knowledge', 'FAA-H-8083-25C', `${F}regulations_policies/handbooks_manuals/aviation/phak`, 'The main textbook: the airplane, how it flies, weight and balance, navigation, the body.', 'Sections 1 to 5 and 8 to 11'],
+  ['Airplane Flying Handbook', 'FAA-H-8083-3C', `${F}regulations_policies/handbooks_manuals/aviation/airplane_handbook`, 'How to fly: takeoffs, landings, stalls, night, emergencies.', 'Sections 2 to 4, 10 and 11'],
+  ['Aviation Weather Handbook', 'FAA-H-8083-28B', `${F}regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook`, 'How weather works and how to read reports and forecasts.', 'Sections 6 and 8'],
+  ['Risk Management Handbook', 'FAA-H-8083-2A', `${F}sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf`, 'Hazards, risk, personal minimums.', 'Section 10'],
+  ['Aeronautical Information Manual', 'AIM', `${F}air_traffic/publications/atpubs/aim_html/`, 'Airports, radio, airspace, procedures.', 'Sections 3, 4 and 7 to 11'],
+  ['Pilot/Controller Glossary', 'P/CG', `${F}air_traffic/publications/atpubs/pcg_html/`, 'What the words on the radio mean.', 'Sections 7 to 10'],
+  ['Air Traffic Control', 'FAA Order JO 7110.65', `${F}air_traffic/publications/atpubs/atc_html/`, 'What controllers say, and how.', 'Sections 7 and 8'],
+  ['Federal Aviation Regulations', '14 CFR parts 1, 61, 71, 73 and 91', 'https://www.ecfr.gov/current/title-14', 'The rules.', 'Sections 1, 2 and 4 to 11'],
+  ['Notification and reporting of aircraft accidents', '49 CFR part 830', 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-VIII/part-830', 'When to report an accident or incident.', 'Section 10'],
+  ['Aeronautical Chart Users’ Guide', 'FAA', `${F}air_traffic/flight_info/aeronav/digital_products/aero_guide/`, 'What every symbol on a chart means.', 'Sections 7 to 9 and 11'],
+  ['Airman Knowledge Testing Supplement', 'FAA-CT-8080-2H', `${F}sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf`, 'The figures a student gets in the real test.', 'Sections 9 and 11'],
+  ['Sample questions, Private Pilot Airplane', 'FAA, 8/10/2021', `${F}sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf`, 'The FAA publishes samples, without answers. It does not publish its real test questions.', 'Sections 6, 8, 9 and 10'],
+  ['Weight and Balance Handbook', 'FAA-H-8083-1B', `${F}regulations_policies/handbooks_manuals/aviation`, 'Arms, moments and the center of gravity.', 'Section 5'],
+  ['Instrument Flying Handbook', 'FAA-H-8083-15B', `${F}sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf`, 'How VOR and GPS work.', 'Section 9'],
+  ['Non-Towered Airport Flight Operations', 'AC 90-66C', `${F}documentLibrary/media/Advisory_Circular/AC_90-66C.pdf`, 'Traffic patterns and calls where there is no tower.', 'Section 7'],
+  ['Pilot’s Guide to a Preflight Briefing', 'AC 91-92', `${F}documentLibrary/media/Advisory_Circular/AC_91-92.pdf`, 'How to brief yourself before a flight.', 'Section 10'],
+];
+// Section 1 writes its sources under each activity
+const own = { becoming: ['<b>Every rule</b> comes from 14 CFR part 61 and is linked under the question that uses it.', '<b>The two tests</b> are described from the FAA’s Knowledge Testing Matrix and the Private Pilot Airplane ACS (FAA-S-ACS-6C), Appendix 1.'] };
+make('sources/', { title: `Sources | ${NAME}`, desc: 'The FAA documents and the airplane handbook behind every section of the course, with links.', pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text"',
+  main: `<article class="page text-page src-page">
+<nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>Sources</span></nav>
+<h1>Sources</h1>
+<p class="lead">The facts come from FAA texts and from the handbook of the course’s airplane. Lessons, questions and videos name the text they rest on. The regions, airports, people and radio calls in the lessons are made up for practice.</p>
+<h2>The documents</h2>
+<ul class="doc-list">${DOCS.map(([t, id, u, what, where]) => `<li><b>${link(u, esc(t))}</b> <span class="doc-id">${esc(id)}</span><p>${esc(what)} <span class="doc-where">${esc(where)}</span></p></li>`).join('')}
+<li><b>Cessna Model 172S Information Manual</b> <span class="doc-id">revision 5, 2004</span><p>Speeds, limits, checklists and systems of the course’s airplane. It is Cessna’s own book, so we can name it but not link a copy. Your own airplane’s handbook is the one that counts. <span class="doc-where">Sections 2 to 6, 9 and 10</span></p></li></ul>
+<h2>Section by section</h2>
+${SECTIONS.map((s) => `<details class="src-sec"><summary><span class="wp">${s.n}</span>${esc(s.title)}</summary><ul>${(PAGES[s.id].sources || own[s.id] || []).map((x) => `<li>${x}</li>`).join('')}</ul><p><a href="course/${s.id}/">Open Section ${s.n}</a></p></details>`).join('\n')}
+<p class="src-note">The FAA changes its publications and rules. Before a real flight, use the current ones.</p>
+</article>` });
+
+// ---------- a wrong address ----------
+make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', alt: '', attrs: 'data-page="text"',
+  main: `<article class="page text-page">
+<h1>This page does not exist</h1>
+<p class="lead">The address is wrong, or the page has moved. Your progress is safe: it is saved in this browser.</p>
+<p><a class="btn go" href="./">Go to the course</a></p>
+<h2>The eleven sections</h2>
+<ol>${SECTIONS.map((s) => `<li><a href="course/${s.id}/">${esc(s.title)}</a></li>`).join('')}</ol>
+</article>` });
+
+// ---------- site map ----------
+const APPS = ['walkaround/', 'test-yourself/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'cockpit/', 'planning/'];
+const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), 'how-it-works/', 'sources/', ...APPS];
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log(`${SECTIONS.length} sections, ${total} videos`);

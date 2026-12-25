@@ -21,8 +21,8 @@ const wrongOf = (qid) => Object.keys(D.quizzes[qid].choicesHtml).find(c => c !==
 const browser = await chromium.launch();
 async function newPage(viewport = { width: 1280, height: 900 }) {
   const ctx = await browser.newContext({ viewport, colorScheme: 'light' });
-  await ctx.addInitScript(() => { window.__AA_NOW__ = () => Date.now() + (Number(localStorage.getItem('aa-test-offset')) || 0); });
-  const page = await ctx.newPage();
+  await ctx.addInitScript(() => { try { localStorage.setItem('aa-dev', '1'); } catch {}  window.__AA_NOW__ = () => Date.now() + (Number(localStorage.getItem('aa-test-offset')) || 0); });
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
   if (fontCss) await fontCss(page);
   page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
@@ -32,7 +32,7 @@ async function newPage(viewport = { width: 1280, height: 900 }) {
 // Pin the element first: a ':not(.answered)' locator would jump to the next question once this one is answered.
 async function answer(page, quizLocator, choice, { unsure = false } = {}) {
   const el = await quizLocator.elementHandle();
-  await (await el.$(`input[type=radio][value="${choice}"]`)).check({ force: true });
+  await (await el.$(`.opt[data-c="${choice}"]`)).click();   // the whole answer row, as a student does
   if (unsure) await (await el.$('[data-act="unsure"]')).check();
   await (await el.$('[data-act="check"]')).click();
   await el.waitForSelector('.feedback');
@@ -58,9 +58,8 @@ async function finishLesson(page) {
 console.log('Journey 1: first lesson → wrong answer → concept → retry → recheck');
 const page = await newPage();
 await page.goto(BASE + '#/');
-await page.evaluate(() => localStorage.clear()); await page.reload();
-ok(await page.getByRole('link', { name: /Start here.*Becoming a private pilot/s }).isVisible(), 'home leads with "Start here — Becoming a private pilot"');
-await page.goto(BASE + '#/drafts');
+await page.evaluate(() => { localStorage.clear(); localStorage.setItem('aa-dev', '1'); });   // the old drafts only open in developer mode
+await page.goto(BASE + '#/drafts'); await page.reload();
 const start = page.getByRole('link', { name: /Open GS-01/ });
 ok(await start.isVisible(), 'the earlier lesson drafts page still offers GS-01');
 await start.click();
@@ -79,7 +78,6 @@ await answer(page, q1, wrong);
 ok(await q1.locator('.feedback.no').isVisible(), 'wrong answer shows "Not quite" feedback');
 ok(await q1.locator('.feedback').textContent().then(t => t.includes('tempting but wrong')), 'feedback explains why the chosen option was tempting but wrong');
 ok(await q1.locator('.opt.is-answer').count() === 1, 'correct option is marked');
-ok(await page.locator('#due-badge').textContent() === '1', 'missed concept appears in the review badge immediately');
 await page.screenshot({ path: path.join(OUT, '01-wrong-answer.png'), fullPage: false });
 
 await q1.getByRole('link', { name: /Review the concept/ }).click();
@@ -159,7 +157,7 @@ ok(phone.errors.length === 0, `no JavaScript errors on phone (${phone.errors.joi
 
 console.log('Journey 5: every lesson completes and every question renders');
 const all = await newPage();
-await all.goto(BASE + '#/'); await all.evaluate(() => localStorage.clear());
+await all.goto(BASE + '#/'); await all.evaluate(() => { localStorage.clear(); localStorage.setItem('aa-dev', '1'); });
 let rendered = new Set();
 for (const id of D.lessonOrder) {
   await all.goto(BASE + `#/lesson/${id}`); await all.waitForTimeout(150);

@@ -1,6 +1,7 @@
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
+import { withShare } from '../scripts/site.mjs';
 // Builds Section 11, Plan a Complete Flight (src/plan/, plan.html, src/plan/css/*.css) into ../planning/:
 // index.html plus ES modules in planning/app/. Code splitting keeps three.js and the 3D Cessna (Section 5's loading
 // scene, src/wb/scene.js) in a chunk that loads only when Step 7 opens. The data the page reads (lessons, sources,
@@ -17,6 +18,6 @@ const tpl = fs.readFileSync('plan.html', 'utf8').replace('/*STEP-CSS*/', () => c
 let html = tpl.replace('<script>/*BUNDLE*/</script>', () => `<script>window.__AA_MODELS='${models}';</script>\n<script type="module" src="app/main.js?v=${v}"></script>`);
 const cut = html.indexOf('</style>') + '</style>'.length;
 html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="description" content="${desc}">\n${html.slice(0, cut)}\n</head>\n<body>\n${html.slice(cut)}\n</body>\n</html>\n`;
-fs.writeFileSync(path.join(out, 'index.html'), html);
+fs.writeFileSync(path.join(out, 'index.html'), withShare(html, 'planning', 'planning'));
 const sizes = Object.entries(r.metafile.outputs).map(([f, o]) => `${path.basename(f)} ${(o.bytes / 1024).toFixed(0)} KB`).join(', ');
 console.log('built ' + out + '/index.html; ' + sizes);

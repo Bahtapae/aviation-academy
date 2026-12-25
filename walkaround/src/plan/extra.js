@@ -19,6 +19,7 @@ import { createPlotter } from './plotter.js';
 import * as C from './calc.js';
 import { navLegs, navResult, wbResult, fuelPlan, routeGeo } from './expect.js';
 import { icao, hhmm } from './flyspec.js';
+import { PASS, need, sectionHref } from '../passline.js';
 
 export const title = (r) => ({ cap: r.sub ? `Capstone ${r.sub}` : 'Capstones', checkride: 'Checkride', kneeboard: 'Kneeboard card', logbook: 'Logbook' }[r.page] || 'Plan a complete flight');
 export function leaveMode() {
@@ -272,6 +273,12 @@ function runner(host, ctx, def, R) {
     location.hash = `#/cap/${def.n}/results`;
   }
 
+  // Section 11's test is its four capstones: each one needs 70 percent
+  function capPass(res) {
+    const ok = res.score / res.total >= PASS, passed = CAPS.caps.filter((c) => { const b = capRec(c.id).best; return b && b.score / b.total >= PASS; }).length, all = passed === CAPS.caps.length;
+    const back = `<a href="${sectionHref('planning')}">Back to Section 11</a>`;
+    return `<div class="passline ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Passed' : 'Not passed yet'}: ${Math.floor((100 * res.score) / res.total)} percent.</b> ${ok ? (all ? 'All four capstones are passed. Section 11 is finished.' : `${passed} of ${CAPS.caps.length} capstones are passed. Section 11 is finished when all of them are.`) : `You need 70 percent, which is ${need(res.total)} of ${res.total}. Look at the tasks you missed, then try again with new numbers.`}</p><p class="pl-links">${all ? '<a href="../#/">Go to the front page</a> ' : ''}${back}</p></div>`;
+  }
   // ---- the results page
   function resultsView() {
     document.body.classList.remove('capmode'); document.body.classList.toggle('night', !!def.night); header(`Capstone ${def.n}:`, def.short);
@@ -285,6 +292,7 @@ function runner(host, ctx, def, R) {
       <p class="kicker">Capstone ${def.n} of 4 · results</p><h2 class="step">${esc(def.title)}</h2>
       <div class="card scorecard"><p class="big"><b>${res.score}</b> of ${res.total}<span>${pct(res.score, res.total)}%</span></p>
         <p>${res.right} right${res.cost ? `, minus ${res.cost} point${res.cost === 1 ? '' : 's'} for hints` : ', no hints used'}. Numbers set #${res.seed}.${rec.best ? ` Your best: ${rec.best.score} of ${rec.best.total}.` : ''}</p>
+        ${capPass(res)}
         <table class="sumt"><thead><tr><th scope="col">Task</th><th scope="col">Right</th><th scope="col">Hints</th></tr></thead><tbody>${def.tasks.map((t) => `<tr><th scope="row"><a href="#res-${t}">${esc(TASKS[t].name)}</a></th><td>${res.tasks[t].right} of ${res.tasks[t].total}</td><td>${res.tasks[t].hints ? '−' + res.tasks[t].hints : '–'}</td></tr>`).join('')}</tbody></table>
         <p class="acts"><button type="button" class="btn" id="cap-retry">Retry with new numbers</button> ${next ? `<a class="btn ghost" href="#/cap/${next.n}">Next: capstone ${next.n}</a>` : CAPS.caps.every((c) => capRec(c.id).best) ? '<a class="btn ghost" href="#/checkride">Go to the checkride</a>' : ''} <a class="btn ghost" href="#/cap">All capstones</a> <a class="btn ghost" href="#/logbook">Logbook</a> <a class="btn ghost" href="#/kneeboard/${def.id}">Kneeboard card</a></p></div>
       ${def.tasks.map((t) => { const x = g.tasks[t], wrong = x.results.filter((r) => !r.ok); return `<section class="restask" id="res-${t}" tabindex="-1"><h3>${esc(TASKS[t].name)} <small>${x.score.right} of ${x.score.total}</small></h3>${wrong.length ? results({ results: wrong }, fv(t)) : '<p class="ok">Every answer right.</p>'}</section>`; }).join('')}

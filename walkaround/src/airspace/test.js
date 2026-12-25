@@ -3,6 +3,7 @@
 // about lights up in 3D and on the chart, with the rule and its source. Progress is saved after every answer, so a
 // reload carries on where you were. The results list what you missed by skill, each with a link to its Study part.
 import { esc, factsHtml, choicesHtml, resultHtml, shuffle, reveal, focusQuiet, textOf } from './ui-common.js';
+import { passLine } from '../passline.js';
 
 export function createTest(ctx) {
   const { body, live, store, BANK } = ctx;
@@ -84,7 +85,7 @@ export function createTest(ctx) {
     body.innerHTML = `<div class="phead"><span class="chip">Results</span><span class="count">Best: ${best} of ${n}</span></div>
       <h2 tabindex="-1">${s} of ${n} right</h2>
       <div class="score ${pass ? 'pass' : ''}"><div class="bar big" aria-hidden="true"><i style="width:${Math.round(s / n * 100)}%"></i></div><span>${Math.round(s / n * 100)}%</span></div>
-      <p class="lede">${s === n ? 'Every one right.' : pass ? 'That would pass: the FAA knowledge test pass mark is 70%. Go over what you missed below.' : 'The FAA knowledge test pass mark is 70%. Go over the parts below, then try again.'}</p>
+      ${passLine('airspace', s, n)}
       ${missed.length ? `<h3>What you missed</h3><ul class="missed">${[...bySkill.values()].map((qs) => { const q0 = qs[0];
         return `<li><div><b>${esc(q0.topic || q0.skill)}</b>${qs.length > 1 ? ` <span class="muted">(${qs.length} questions)</span>` : ''}</div>${q0.part ? `<a href="#study/${esc(q0.part)}" class="study-link">Study part ${esc(q0.part)}${partTitle(q0.part) ? `: ${esc(partTitle(q0.part))}` : ''}</a>` : ''}</li>`; }).join('')}</ul>` : ''}
       <div class="pfoot"><button type="button" data-act="review" aria-expanded="${reviewOpen}">${reviewOpen ? 'Hide the answers' : 'Review answers'}</button><button type="button" class="primary" data-act="start" data-primary>Take it again</button></div>

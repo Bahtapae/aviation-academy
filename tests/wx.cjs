@@ -102,7 +102,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     const row = await p.evaluate(() => { const li = [...document.querySelectorAll('.outline li')].find((l) => /Weather/.test(l.textContent)); return li ? { text: li.textContent.replace(/\s+/g, ' ').trim(), href: (li.querySelector('a') || {}).href || '' } : null; });
     ok(row && /Weather and Weather Reports/i.test(row.text), 'course page: Section 6 is listed (' + (row ? row.text.slice(0, 90) : 'missing') + ')');
     ok(row && /3 of \d+|In progress|started/i.test(row.text), 'course page: saved Study progress shows on the Section 6 row');
-    await p.evaluate(() => { location.hash = '#/course/6'; }); await p.waitForTimeout(600);
+    await p.evaluate(() => { location.hash = '#/course/6'; }); await p.waitForSelector('.sec-top h1');
     const sec = await p.evaluate(() => ({ h: (document.querySelector('main h1, main h2') || {}).textContent || '', links: [...document.querySelectorAll('main a')].map((a) => a.getAttribute('href')).filter((x) => /weather\//.test(x || '')), text: document.querySelector('main').textContent.replace(/\s+/g, ' ') }));
     ok(/Weather/.test(sec.h), 'Section 6 page opens: ' + sec.h.trim());
     ok(sec.links.some((l) => /weather\/(#study)?$/.test(l) || /weather\/$/.test(l)) && sec.links.some((l) => /#test/.test(l)), 'Section 6 page links to Study and to the Test (' + sec.links.join(', ') + ')');
@@ -214,6 +214,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     await p.waitForFunction(() => __wx.state().mode === 'result'); const r = await p.evaluate(() => ({ h: document.querySelector('#panel h2').textContent, missed: [...document.querySelectorAll('.result-list [data-study]')].map((e) => e.dataset.study), bars: document.querySelectorAll('.bars > div').length, best: __wx.state().save.best, last: __wx.state().save.lastResult, run: __wx.state().save.run }));
     ok(/45 of 50/.test(r.h) && right === 45, 'result: ' + r.h); ok(r.missed.length === 5 && [...WRONG].every((id) => r.missed.includes(bank.find((q) => q.id === id).study)), 'the five missed questions each link to their Study step: ' + r.missed.join(', '));
     ok(r.bars === 7 && Math.abs(r.best - 0.9) < 1e-9 && r.run === null && r.last.score === 45, 'the result shows 7 topics and saves the best score (90%)'); await shot(p, 'result');
+    { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim(), e.querySelector('a[href^="../course/"]')?.getAttribute('href')] : null; }); ok(l && l[0] === '1' && /Section 6 is finished/.test(l[1]), `45 of 50 finishes Section 6 (${l})`); }
     // a missed question's link opens the exact Study step, and the way back to the result is there
     const first = r.missed[0]; await p.locator('.result-list [data-study]').first().click(); await p.waitForFunction(() => __wx.state().mode === 'study'); const s1 = await h.st(); const [lid, lsi] = first.split('/'); const at = await p.evaluate(() => __wx.LESSONS[__wx.state().li].id);
     ok(at === lid && s1.si === +lsi, `a missed question opens its Study step (${first})`);

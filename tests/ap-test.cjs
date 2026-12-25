@@ -150,6 +150,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const r = await p.evaluate(() => __ap.result);
     ok(r.ok === 50 - wrongN && r.missed.join() === wrongIds.filter((x) => order2.includes(x)).sort((a, b) => order2.indexOf(a) - order2.indexOf(b)).join(), `the score counts the ${wrongN} wrong answers (${r.ok} of 50; missed ${r.missed.join(' ')})`);
     ok(await p.locator('#pagebody .tmiss li').count() === wrongN, 'the result lists each missed question');
+    { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim()] : null; }); ok(l && l[0] === (r.ok >= 35 ? '1' : '0'), `the result says passed or not (${l})`); }
     const links = await p.evaluate(() => [...document.querySelectorAll('#pagebody .tskills li.no a')].map((a) => a.getAttribute('href')));
     ok(links.length > 0 && links.every((h) => /^#study\/[a-z]+\/[123]$/.test(h)), `each missed skill links to its Study part (${links.join(' ')})`);
     await shot('result-missed');

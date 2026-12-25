@@ -7,6 +7,7 @@ import { LESSONS, CHALLENGE, CONCEPTS, MOMENT_NAMES, MOMENT_HELP } from './lesso
 import { BANK } from './bank.js';
 import { DOCS, SECTIONS, PASSAGES, passage, search, cite, LINKS } from './handbook.js';
 import { DIAGRAMS, KIND, diagramSVG, makeQ } from './diagrams.js';
+import { passLine } from '../passline.js';
 
 const KEY = 'aviation-academy-systems-v1';
 const REC = /[?&]rec=1\b/.test(location.search);
@@ -691,16 +692,17 @@ export function createUI(A, S) {
   // re-show an answered question as it was (after a visit to the worked example)
   function grade0() { test.qs.revealed = true; if (test.q.revealDiagram) showDiagram(test.q.revealDiagram); if (dg) { dg.root.classList.remove('quiz'); dg.root.querySelectorAll('.wr.later').forEach((w) => w.classList.remove('later')); } A.pickable(null); try { test.q.reveal?.(A, S, test.qs); } catch (e) { console.error(e); } renderQ(); }
   function showResults() {
-    mode = 'results'; const res = test?.results || [], right = res.filter((r) => r.ok).length, of = res.length;
+    mode = 'results'; const res = test?.results || [], right = res.filter((r) => r.ok).length, of = res.length, full = of >= 16 && of >= test.queue.length;
     if (of && !test.saved) {
-      test.saved = true; const p = load(); const better = !p.best || right / of > p.best.right / p.best.of || (right / of === p.best.right / p.best.of && of > p.best.of);
-      if (better && of >= 8) p.best = { right, of };
+      test.saved = true; const p = load(); const old = p.best?.of >= 16 ? p.best : null, better = !old || right / of > old.right / old.of || (right / of === old.right / old.of && of > old.of);
+      if (full && better) p.best = { right, of };   // only a test done to the end counts, and it replaces an old short one
       p.last = { right, of }; p.recent = res.map((r) => r.id); save(p);
     }
     const missed = [...new Set(res.filter((r) => !r.ok).map((r) => r.concept))], good = [...new Set(res.filter((r) => r.ok).map((r) => r.concept))].filter((c) => !missed.includes(c));
     clearAll(); S.setup('cold'); A.view('hero'); panel.hidden = false; start.hidden = true;
     panel.innerHTML = `<div class="phead"><p class="eyebrow">Test results</p><div class="pbtns"><button data-act="home">Exit</button></div></div>
       <p class="score">${right} of ${of}</p><p>${of ? (missed.length ? 'Work through the examples below, then test again: you will get different situations.' : 'Every idea in this test was right.') : 'No questions answered.'}</p>
+      ${full ? passLine('systems', right, of) : of ? '<p class="passline no">You stopped before the end. Only a finished test counts.</p>' : ''}
       ${missed.length ? `<h3>Ideas to practise</h3><div class="result-list">${missed.map((c) => `<button data-practise="${c}"><b>${esc(CONCEPTS[c]?.title || c)}</b><br><small>Worked example: ${esc(lessonById(CONCEPTS[c]?.at[0])?.title || '')}, ${esc(MOMENT_NAMES[lessonById(CONCEPTS[c]?.at[0])?.moments[CONCEPTS[c]?.at[1]]?.k] || '')}</small></button>`).join('')}</div>` : ''}
       ${good.length ? `<h3>Right</h3><ul>${good.map((c) => `<li>${esc(CONCEPTS[c]?.title || c)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><button data-act="menu">Study</button><button class="primary" data-act="again">Take another test</button></div>`;

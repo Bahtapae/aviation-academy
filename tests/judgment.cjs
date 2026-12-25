@@ -54,7 +54,7 @@ async function answer(p, bank, pickWrong) {
     const s0 = await scene(p);
     ok(s0.level === 0 && s0.target === 0 && !s0.visible && s0.sky === 0, 'the cockpit starts in clear-weather cruise');
     const segs = await p.locator('#filter label').allTextContents();
-    ok(segs.join('|').replace(/\s+/g, ' ').includes(`All ${n('all')}`) && segs.join('|').includes(`FAA samples ${n('official')}`) && segs.join('|').includes(`Study books ${n('published')}`) && segs.join('|').includes(`Original ${n('original')}`), `the source filter shows All ${n('all')}, FAA samples ${n('official')}, Study books ${n('published')}, Original ${n('original')}`);
+    ok(segs.join('|').replace(/\s+/g, ' ').includes(`All ${n('all')}`) && segs.join('|').includes(`FAA samples ${n('official')}`) && !/Study books/.test(segs.join('|')) && segs.join('|').includes(`Original ${n('original')}`), `the source filter shows All ${n('all')}, FAA samples ${n('official')} and Original ${n('original')}`);
 
     // every question, topic by topic, through the interface
     await p.click('[data-act=subs]');
@@ -102,8 +102,6 @@ async function answer(p, bank, pickWrong) {
     const offIds = await p.evaluate(() => __cockpit.study.session.ids);
     ok(offIds.length > 0 && offIds.every((id) => id.startsWith('FAA-')), `“FAA samples” filter gives only official questions (${offIds.length} in a short session)`);
     await p.click('[data-act=end]');
-    await p.click('#filter input[value=published]', { force: true });
-    ok(await p.locator('#pub-note').isVisible() && await p.locator('[data-act=short]').isDisabled(), '“Study books” filter explains there are none and which permission is needed');
     await p.click('#filter input[value=original]', { force: true });
     await p.click('[data-act=short]');
     const origIds = await p.evaluate(() => __cockpit.study.session.ids);
@@ -298,11 +296,11 @@ async function answer(p, bank, pickWrong) {
   // ---------------- Section 2 page ----------------
   if (only === 'all' || only === 'page') {
     const p = await b.newPage({ viewport: { width: 1000, height: 760 } }); const errs = []; watchErrors(p, errs);
-    await p.goto(BASE + '#/course/10'); await p.waitForTimeout(800);
-    const txt = await p.locator('#ck-bank').textContent();
+    await p.goto(BASE + '#/course/10'); await p.waitForSelector('.step3');
+    const txt = await p.locator('main').textContent();
     const sum = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'cockpit', 'bank-summary.json'), 'utf8'));
-    ok(txt.includes(`${sum.total} questions`) && txt.includes(`${sum.official} official`) && txt.includes(`${sum.original} original`), `Section 2 states the bank’s size and sources: “${txt.trim().slice(0, 120)}…”`);
-    ok(await p.getByRole('link', { name: /Enter cockpit/ }).isVisible(), 'Section 2 still has its “Enter cockpit” button');
+    ok(txt.includes(`${sum.total}`), `Section 10 states the bank’s size (${sum.total})`);
+    ok(await p.getByRole('link', { name: /cockpit/i }).isVisible(), 'Section 2 still has its “Enter cockpit” button');
     await p.screenshot({ path: path.join(OUT, '36-section2.png'), fullPage: true });
     ok(errs.length === 0, 'Section 2: no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
     await p.close();

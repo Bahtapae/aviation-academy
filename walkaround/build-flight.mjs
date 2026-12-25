@@ -1,5 +1,6 @@
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
+import { withShare } from '../scripts/site.mjs';
 // Builds the guided flight into one self-contained page at <site>/flight/index.html.
 // The page is the walkaround's own page (template.html: same scene, door, Get in and climb aboard) with the flight
 // strip, question card and styles added, and src/flight/main.js as its script. The walkaround page is not touched.
@@ -10,7 +11,7 @@ let tpl = fs.readFileSync('template.html', 'utf8');
 tpl = swap(tpl, '<title>Cessna 172S Walkaround</title>', '<title>Guided flight: Pilot judgment and risk</title>');
 tpl = swap(tpl, '</style>', fs.readFileSync('flight.css', 'utf8') + fs.readFileSync('judgment.css', 'utf8') + fs.readFileSync('flight-studio.css', 'utf8') + '</style>');
 tpl = swap(tpl, '<div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>',
-  `<div id="title" class="placard"><h1>Guided flight</h1><p>Pilot judgment and risk · <a href="../#/course/10">Back to the course</a></p>
+  `<div id="title" class="placard"><a class="crs" href="../course/judgment/" aria-label="Back to the course">Course</a><h1>Guided flight</h1><p>Pilot judgment and risk · <a href="../course/judgment/">Back to the course</a></p>
 <ol id="fsteps" aria-label="Phases of the flight"><li data-phase="preflight">Preflight</li><li data-phase="taxi">Taxi</li><li data-phase="takeoff">Takeoff</li><li data-phase="enroute">In flight</li><li data-phase="approach">Approach</li><li data-phase="landing">Landing</li></ol>
 <button type="button" id="fmenu">Study or restart</button></div>`);
 tpl = swap(tpl, '<div id="fade"></div>', `<div id="fbrief" class="placard" role="status"><b id="fphase"></b><span id="fcaption"></span></div>
@@ -32,7 +33,7 @@ ${COVER}
 <section class="jway" aria-labelledby="jw-fly"><h2 id="jw-fly">Guided flight</h2><p>One flight in the Cessna 172. The airplane flies itself; you read the briefing and make the pilot’s decisions.</p>
 <div class="jacts"><button type="button" class="jbtn primary" id="jgo-fly">Start Guided Flight</button><button type="button" class="jbtn" id="jrestart" hidden>Restart the flight</button><small id="jfly-note" hidden></small></div></section>
 </div>
-<p class="jfoot">Underlined words in the flight open the same definitions as in Study, and a missed decision links back to the card that prepared it. <a href="../cockpit/">Practice the full question bank</a> · <a href="../#/course/10">Back to the course</a></p>
+<p class="jfoot">Underlined words in the flight open the same definitions as in Study, and a missed decision links back to the card that prepared it. <a href="../cockpit/">Practice the full question bank</a> · <a href="../course/judgment/">Back to the course</a></p>
 </div></div>
 <div id="jstudy" hidden></div>`;
 tpl = swap(tpl, '<div id="loading">', START + '\n<div id="loading">');
@@ -41,5 +42,5 @@ tpl = swap(tpl, '/*BUNDLE*/', js);
 const cut = tpl.indexOf('</style>') + '</style>'.length, head = tpl.slice(0, cut), body = tpl.slice(cut);
 const page = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="description" content="A guided flight in a Cessna 172, from the walkaround to the landing, with a decision to make in each phase.">\n${head}\n</head>\n<body class="need-preflight menu">\n${body}\n</body>\n</html>\n`;
 const out = (process.argv[2] || '..') + '/flight';
-fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + '/index.html', page);
+fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + '/index.html', withShare(page, 'flight', 'judgment'));
 console.log('built', out + '/index.html', (page.length / 1024).toFixed(0) + ' KB');

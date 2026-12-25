@@ -55,7 +55,7 @@ function apFallback() {
     if (FBH.has(k)) box.innerHTML = `<figure class="fbpic"><img src="${FBM}${k}.webp" alt="${k.startsWith('q-') ? 'The scene this question sets up, from the 3D view' : 'This part’s opening view, from the 3D view'}"><figcaption>${k.startsWith('q-') ? 'The scene the question sets up.' : 'The view as this part opens.'} The diagram, the radio and its Transcript are in the panel, and work as usual.</figcaption></figure>`;
     else if (k === 'flight') box.innerHTML = '<div class="fb-card fb-need"><h3>The flight needs the 3D view</h3><p>Finding the airplane you are told to follow, and seeing the signs and the runway from the seat, is the point of the flight, so it waits for 3D. Retry 3D above, or practise the same calls and clearances in Study and the Test, which work with pictures.</p><p><a class="btn primary" href="#study">Go to Study</a> <a class="btn" href="#test">Go to the Test</a></p></div>';
     else if (k === 'wait') box.innerHTML = '<div class="fb-card"><p>Getting the airport ready…</p></div>';
-    else if (k === 'dead') box.innerHTML = '<div class="fb-card fb-need"><h3>The airport didn’t download</h3><p>Study, the Test and the flight are all set at these airports, built from the airport files that didn’t arrive, so they can’t start without them. Check the connection and press Retry 3D, or <a href="../#/course/airports">go back to the course</a>.</p></div>';
+    else if (k === 'dead') box.innerHTML = '<div class="fb-card fb-need"><h3>The airport didn’t download</h3><p>Study, the Test and the flight are all set at these airports, built from the airport files that didn’t arrive, so they can’t start without them. Check the connection and press Retry 3D, or <a href="../course/airports/">go back to the course</a>.</p></div>';
     else box.innerHTML = '<div class="fb-card"><h3>Use the diagram and the transcript</h3><p>This view’s picture isn’t available. The airport diagram, the radio and its Transcript tab are in the panel, and work as usual.</p></div>';
   };
   const tick = () => { clearTimeout(timer); if (!isFallback()) return; timer = setTimeout(tick, 300); const k = keyNow(); if (k === key) return; key = k; const box = document.querySelector('#fb3d .fb3d-alt'); if (box) draw(box, k); };
@@ -166,8 +166,10 @@ export async function start() {
   }
 
   // ---------------- tabs ----------------
-  function tab(t) { for (const b of $$('#tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === t)); for (const s of $$('.tabp')) s.hidden = s.id !== 'tab-' + t; }
+  function tab(t) { for (const b of $$('#tabs button')) { b.setAttribute('aria-selected', String(b.dataset.tab === t)); b.tabIndex = b.dataset.tab === t ? 0 : -1; } for (const s of $$('.tabp')) s.hidden = s.id !== 'tab-' + t; }
   $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-tab]'); if (b) tab(b.dataset.tab); });
+  // arrow keys move between the tabs, as in every tab list
+  $('#tabs').addEventListener('keydown', (e) => { const L = $$('#tabs button'), i = L.indexOf(document.activeElement); if (i < 0) return; const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: L.length - 1 }[e.key]; if (n == null) return; e.preventDefault(); const b = L[(n + L.length) % L.length]; tab(b.dataset.tab); b.focus(); });
 
   // ---------------- view controls ----------------
   const setTod = (t) => { S.setTod(t); document.body.dataset.tod = t; for (const b of $$('#tod button')) b.setAttribute('aria-pressed', String(b.dataset.tod === t)); };
@@ -329,15 +331,15 @@ export async function start() {
     $('#homeprog').innerHTML = `<div class="bar"><i style="width:${(100 * done / total).toFixed(0)}%"></i></div><span>${done} of ${total} parts done</span>`;
     $('#actlist').innerHTML = ACTS.map((a, i) => {
       const d = doneParts(a.id), all = d.length >= a.parts.length, next = a.parts.findIndex((_, k) => !d.includes(k));
-      return `<li class="${all ? 'done' : ''}"><div class="n">${i + 1}</div><div class="b"><h3>${esc(a.title)}</h3><p>${esc(a.blurb)}</p>
+      return `<li class="${all ? 'done' : ''}"><div class="n">${i + 1}</div><div class="b"><h3 aria-level="2">${esc(a.title)}</h3><p>${esc(a.blurb)}</p>
         <div class="chips">${a.parts.map((p, k) => `<a href="#study/${a.id}/${k + 1}" class="${d.includes(k) ? 'ok' : ''}">${d.includes(k) ? '✓ ' : ''}${PART_NAMES[p.k]}</a>`).join('')}<span class="where">${esc(a.where)}</span></div></div>
         <a class="btn ${all ? '' : 'primary'}" href="#study/${a.id}${all ? '/1' : '/' + (next + 1)}" data-act="${a.id}">${all ? 'Again' : d.length ? 'Continue' : 'Start'}</a></li>`;
     }).join('');
     const ts = TST.status(), last = (store.testHist || []).slice(-1)[0], fl = store.flight || {};
-    $('#extlist').innerHTML = `<li class="${ts.done ? 'done' : ''}"><div class="n">T</div><div class="b"><h3>Test: 50 questions</h3><p>Real situations at both airports, one answer each. After each answer you see the evidence that decides it. At the end: a score for each topic, and a link to the Study part for each skill you missed.</p>
+    $('#extlist').innerHTML = `<li class="${ts.done ? 'done' : ''}"><div class="n">T</div><div class="b"><h3 aria-level="2">Test: 50 questions</h3><p>Real situations at both airports, one answer each. After each answer you see the evidence that decides it. At the end: a score for each topic, and a link to the Study part for each skill you missed.</p>
         <div class="chips"><span class="where">${ts.done && last ? `Last result: ${last.ok} of ${last.n}. Best: ${store.testBest} of 50.` : ts.answered ? `${ts.answered} of 50 answered: you can resume` : 'Not started'}</span></div></div>
         <a class="btn ${ts.answered && !ts.done ? 'primary' : ''}" href="#test">${ts.answered && !ts.done ? 'Resume' : ts.done ? 'New test' : 'Start'}</a></li>
-      <li class="${fl.done ? 'done' : ''}"><div class="n">F</div><div class="b"><h3>Flight: Aviationary Field to Cedar Flats</h3><p>One flight from the ramp at the towered airport to parking at the one without a tower. You do the radio and the decisions; the airplane moves itself. It ends with a debrief: what you heard, what you did, and the cue that mattered.</p>
+      <li class="${fl.done ? 'done' : ''}"><div class="n">F</div><div class="b"><h3 aria-level="2">Flight: Aviationary Field to Cedar Flats</h3><p>One flight from the ramp at the towered airport to parking at the one without a tower. You do the radio and the decisions; the airplane moves itself. It ends with a debrief: what you heard, what you did, and the cue that mattered.</p>
         <div class="chips"><span class="where">${fl.done ? `Flown ${fl.n || 1} time${(fl.n || 1) > 1 ? 's' : ''}. Last time: ${fl.ok} of ${fl.of} decisions right first time.` : 'About 25 minutes'}</span></div></div>
         <a class="btn" href="#flight">${fl.done ? 'Fly it again' : 'Start'}</a></li>`;
   }

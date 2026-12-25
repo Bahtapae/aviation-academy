@@ -19,7 +19,7 @@ async function newPage(viewport = { width: 1280, height: 900 }, extra = {}) {
   const ctx = await browser.newContext({ viewport, colorScheme: 'light', ...extra });
   // BASE http://site.test/ serves the repo through Playwright's request routing (no web server needed)
   if (BASE.startsWith('http://site.test/')) await ctx.route('http://site.test/**', (r) => { let f = decodeURIComponent(new URL(r.request().url()).pathname); if (f.endsWith('/')) f += 'index.html'; const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) return r.fulfill({ status: 404, body: 'not found' }); r.fulfill({ status: 200, body: fs.readFileSync(fp), contentType: TYPES[path.extname(fp)] || 'application/octet-stream' }); });
-  const page = await ctx.newPage(); page.errors = [];
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000); page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)|ERR_TUNNEL|ERR_FAILED/.test(m.text())) page.errors.push(m.text()); });
   return page;
@@ -42,7 +42,7 @@ ok(!(await page.locator('#outline-dlg[open]').count()), 'Escape closes the outli
 ok(await page.locator('a[href="walkaround/"]', { hasText: 'Explore the Cessna' }).first().isVisible(), '"Explore the Cessna" link is in the top bar');
 
 console.log('Part 1: predict, then see why');
-await page.locator('.start-btn').click(); await page.waitForURL(/#\/course\/1/);
+await page.locator('.start-btn').click(); await page.waitForURL(/course\/becoming\//);
 ok(await page.locator('h2', { hasText: 'What could I do as a private pilot?' }).waitFor({ timeout: 5000 }).then(() => true).catch(() => false), 'section opens on question 1');
 ok(await page.locator('.scard').count() === 1, 'one situation on screen at a time');
 await page.click('.pick[data-v="no"]');                // lunch: wrong on purpose
@@ -102,7 +102,7 @@ await page.goto(BASE + '#/'); await page.waitForTimeout(300);
 ok(/Complete/.test(await text(page.locator('.path-ahead .outline li.open').first())), 'home marks Section 1 complete');
 ok(/Your next section/.test(await text(page.locator('.start-card'))) && /Section 2 of 11/.test(await text(page.locator('.start-card'))) && /Start section 2/.test(await text(page.locator('.start-card'))), 'home now points to the next step: Section 2');
 ok(/Finished: Section 1/.test(await text(page.locator('.start-card'))), 'and says Section 1 is finished');
-await page.goto(BASE + '#/course/11'); await page.waitForTimeout(200);
+await page.goto(BASE + 'course/planning/'); await page.waitForSelector('#steps-planning').catch(() => {});
 ok(await page.locator('#steps-planning').count() === 1 && !/coming later/.test(await text(page.locator('main'))), 'Section 11, the last section, is open (no section says coming later)');
 ok(page.errors.length === 0, `no JavaScript errors (${page.errors.join(' | ') || 'none'})`);
 

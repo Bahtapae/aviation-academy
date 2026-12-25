@@ -1,5 +1,6 @@
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
+import { withShare } from '../scripts/site.mjs';
 // Builds the Section 2 cockpit scene into one self-contained page at <site>/cockpit/index.html.
 // It bundles src/cockpit/main.js, which imports the same airplane model code as the walkaround but has its own
 // renderer, camera, controls and environment. The walkaround page (walkaround/index.html) is not touched.
@@ -9,7 +10,7 @@ const tpl = fs.readFileSync('cockpit.html', 'utf8').replace('/*BUNDLE*/', () => 
 const cut = tpl.indexOf('</style>') + '</style>'.length, head = tpl.slice(0, cut), body = tpl.slice(cut);
 const page = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="description" content="Sit in the left seat of a Cessna 172 in cruise and look around.">\n${head}\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
 const out = (process.argv[2] || '..') + '/cockpit';
-fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + '/index.html', page);
+fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + '/index.html', withShare(page, 'cockpit', 'judgment'));
 // a small summary of the question bank for the Section 2 page
 const { QUESTIONS, OBJECTIVES } = await import('./src/cockpit/bank/index.js');
 const n = (src) => QUESTIONS.filter((q) => q.source === src).length;

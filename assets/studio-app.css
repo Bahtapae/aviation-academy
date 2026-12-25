@@ -113,3 +113,26 @@ html .choices button:disabled, html .choices-q button:disabled { opacity: .82; }
 html .choices button:disabled:is(.right, .wrong, .sel, [aria-pressed="true"]), html .choices-q button:disabled:is(.right, .wrong, .sel, [aria-pressed="true"]) { opacity: 1; }
 /* no 3D: keep the start card as compact as before, so the "Retry 3D" bar and the pictures stay in reach */
 html.fb3d-on .app-cover { display: none; }
+/* the line under a section's test: passed or not, and the way on (walkaround/src/passline.js); works on light and dark panels */
+html .passline { margin: 14px 0; padding: 13px 15px; border-radius: 8px; color: inherit; font-size: 1rem; line-height: 1.45; text-align: left; }
+html .passline.ok { background: color-mix(in srgb, #2FA866 22%, transparent); }
+html .passline.no { background: color-mix(in srgb, #F0A92E 24%, transparent); }
+html .passline p { margin: 0; color: inherit; }
+html .passline .pl-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+html .passline .pl-links a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 5px 0; }
+/* the way back to the course on a phone, in every lesson: one small button at the front of the title bar */
+html #title a.crs { display: none; }
+@media (max-width: 760px) {
+  html #title a.crs { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 10px 0 8px; margin: 0 8px 0 0; border-radius: 6px; background: #F1F4F5; color: #14181B; font: 700 13px/1 var(--display, var(--ui, inherit)); text-decoration: none; vertical-align: middle; }
+  html #title a.crs::before { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); margin-left: 3px; }
+  html #title:has(a.crs) { display: flex; flex-wrap: nowrap; align-items: center; }
+  html #title:has(a.crs) p { display: none; }
+  html #title:has(a.crs) h1 { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 13.5px; line-height: 1.15; }
+  /* the guided flight's bar also holds the phases of the flight and its menu button: the way back sits beside the heading */
+  html #title:has(#fsteps) { display: block; }
+  html #title:has(#fsteps) h1 { display: inline-block; vertical-align: middle; font-size: 16px; padding-right: 0; }
+  /* lessons whose bar already has a way back: the same button, big enough for a thumb */
+  html #title a.back, html #top a.back, html .hwrap .crumb a[href*="/course/"] { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border-radius: 6px; background: #F1F4F5; color: #14181B; font: 700 13px/1 var(--display, inherit); text-decoration: none; }
+}
+/* the way back inside Study for the guided flight */
+html .jcourse { margin-left: auto; margin-right: 14px; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

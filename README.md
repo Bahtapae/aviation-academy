@@ -6,29 +6,25 @@ A private pilot ground school (FAA Private Pilot, Airplane Single-Engine Land), 
 
 ## How it fits together
 
-```
-vault/Ground School/     ← source of truth (Obsidian notes: lessons, concepts, sources, diagrams)
-        │  node scripts/build.mjs   (validates, then builds)
-        ▼
-data/curriculum.json     ← what the website reads
-index.html + assets/     ← the static web app (GitHub Pages serves this folder as-is)
-```
+A static site: GitHub Pages serves this folder as it is, there is no server and no account. Every student's progress stays in their own browser.
 
-The same `Ground School` folder lives in the Obsidian vault on the author's computer. Edit it there, copy it into `vault/`, then rebuild.
-
-## Site layout (December 2026 redesign)
-
-| Route | What it is |
+| Address | What it is |
 |---|---|
-| `#/` | Home: **Start here — Becoming a private pilot**, the 11-section path ahead, and Explore the Cessna |
-| `#/course/1` (`/1`–`/4` for each part) | Section 1, fully interactive. Content and sources live in `assets/course.js` |
-| Course outline button | Opens the 11-section outline from any page |
-| `#/drafts` (also `#/map`) | The earlier 10 vault-built lessons, still working with their progress, to be reworked into the new sections |
-| `walkaround/` | Explore the Cessna: the 3D Cessna 172S from Blender. Click any part to read about it, climb into the pilot seat, look at the engine |
-| `#/course/2` → `basics/` | Section 2, Airplane basics: Study and Test on the same 3D Cessna, 55 parts in a new order every time |
-| `#/course/3` → `aero/` | Section 3, How airplanes fly: Study (9 lessons, predict → try one control → why, oral prompts) and Test (57 original questions, evidence hidden until answered, missed ideas return and link back to practice) on the 3D Cessna in flight. Built by `cd walkaround && node build-aero.mjs` from `walkaround/src/aero/` and `walkaround/aero.html`; checked by `node walkaround/check-aero.mjs [--doc]` (writes `docs/how-airplanes-fly.md`) and `node tests/aero.cjs` |
-| `#/course/10` → `flight/` | Section 10, Pilot judgment and risk. Two ways in, side by side: **Study for This Flight** (16 cards built from the flight, in flight order) and **Start Guided Flight** (one flight in the Cessna 172 where the student makes the pilot's decisions). See `walkaround/src/flight/README.md` |
-| `#/course/10` → `cockpit/` | Section 10 practice: Enter cockpit fades into the left seat in cruise, with the full question bank in a side panel (bottom sheet on phones) |
+| `/` (`index.html`) | The front page. It is also the master for every other course page |
+| `course/<id>/` | One page for each of the eleven sections, always in three steps: 1 Watch (videos), 2 Study, 3 Test. **Made by `node scripts/build-pages.mjs`, never by hand.** Ids: `becoming basics flight systems performance weather airports airspace navigation judgment planning` |
+| `how-it-works/`, `sources/`, `404.html` | The text pages, made by the same script |
+| `basics/ aero/ systems/ performance/ weather/ airports/ airspace/ navigation/ flight/ cockpit/ planning/` | The lesson apps of Sections 2 to 11. Study is `#study`, the test is `#test` (Section 10: `flight/?start=study`, `cockpit/#test`) |
+| `walkaround/`, `test-yourself/` | Explore the Cessna, and the whole flight on your own |
+| `#/course/3` and other old addresses | Sent on to the new ones by `assets/site.js` |
+| `#/drafts` | The first ten lesson drafts (built from `vault/` into `data/curriculum.json`). Only the owner sees them, with developer mode on in Settings |
+
+Where things are:
+
+- `assets/course.js`: the list of sections, a student's progress (`placeOf`), the front page, the section pages, and Section 1. `assets/sections.js`: what each section page says. `assets/site.js`: the router, the outline and Settings. `assets/basics-videos.js`: the video list and player of every section. `assets/drafts.js`: the old drafts.
+- A section is finished when its test is passed with 70 percent (`PASS` in `assets/course.js`; the lesson apps use `walkaround/src/passline.js`).
+- `content/<section>/videos/`: scripts, captions and covers of the videos (Section 11: `content/flight-planning/videos`). Most video files are on Bunny Stream, not in this repo.
+- After a change to `index.html`, `assets/sections.js`, the list of sections or a videos `index.json`, run `node scripts/build-pages.mjs`. When the site moves to another address, change `SITE` in `scripts/site.mjs`, run it again and build every lesson app again.
+- Share pictures (`assets/share/`) come from `node walkaround/capture-share.cjs`.
 
 ### The Section 10 cockpit (`cockpit/`)
 
@@ -63,6 +59,10 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 | `npm install` | Installs the two build dependencies (`marked`, `yaml`) |
 | `node scripts/build.mjs --check` | Validates the vault and writes nothing. Fails on broken links, bad answer keys, missing explanations, unverified ACS codes, concepts with fewer than 3 standalone questions, missing lesson sections, or uncited lessons. |
 | `node scripts/build.mjs` | Validates, then writes `data/curriculum.json` |
+| `node scripts/build-pages.mjs` | Writes every course page, the text pages, the video counts and the site map |
+| `node tests/section-pages.cjs` | Every section page, the front page and the text pages at six screen sizes (`SIZES=390x844` for one) |
+| `node tests/progress.cjs [computer\|phone]` | Many made-up students: what the front page and the section pages say for each of them |
+| `node tests/videos.cjs [ids]` | The video player in every section: next video, going on where the student stopped, watched marks, progress |
 | `node scripts/verify-numbers.mjs` | Recomputes every number in worked examples and answer keys (density altitude, load factor, chart interpolation, margins) and checks the notes state them |
 | `python3 scripts/diagrams.py` | Regenerates the SVG diagrams from computed geometry |
 | `node tests/section1.mjs [url]` | A brand-new student's journey through the new home page and Section 1: mouse, keyboard-only sorting, phone with bottom sheet, reduced motion, dark theme |
@@ -79,9 +79,5 @@ The same `Ground School` folder lives in the Obsidian vault on the author's comp
 ## Progress and privacy
 
 Progress is stored in the learner's browser (`localStorage`) and never leaves it. Clearing site data resets it.
-
-## Content status
-
-Phase 1 of 4 (10 of 40 lessons). See `vault/Ground School/01 Milestones.md` for what each phase adds and the definition of "done."
 
 This is study material. It supports, and never replaces, training with a certificated flight instructor and the FAA's own publications.

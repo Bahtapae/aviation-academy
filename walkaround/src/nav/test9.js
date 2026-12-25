@@ -8,6 +8,7 @@
 //   the Review (review.js), so they come back later.
 // Store: store.data.test = { order, choices, answers, at, done, started, ended, score }, store.data.testBest.
 import { esc, factsHtml, choicesHtml, shuffle, reveal, focusQuiet, textOf, whyOf } from '../airspace/ui-common.js';
+import { passLine } from '../passline.js';
 
 export function createNavTest(ctx) {
   const { body, live, store, BANK, PARTS } = ctx;
@@ -105,7 +106,7 @@ export function createNavTest(ctx) {
     body.innerHTML = `<div class="phead"><span class="chip">Results</span><span class="count">Best: ${best} of ${n}</span></div>
       <h2 tabindex="-1">${s} of ${n} right</h2>
       <div class="score ${pass ? 'pass' : ''}"><div class="bar big" aria-hidden="true"><i style="width:${Math.round(s / n * 100)}%"></i></div><span>${Math.round(s / n * 100)}%</span></div>
-      <p class="lede">${s === n ? 'Every one right.' : pass ? 'That would pass: the FAA knowledge test pass mark is 70%. Go over what you missed below.' : 'The FAA knowledge test pass mark is 70%. Go over the steps below, then try again.'}</p>
+      ${passLine('navigation', s, n)}
       <h3>By part</h3>
       <table class="mini byskill"><thead><tr><th scope="col">Part</th><th scope="col">Right</th></tr></thead><tbody>${rows.map((x) => `<tr class="${x.r === x.n ? 'ok' : ''}"><td><a href="#study/${x.p}">Part ${x.p}: ${esc(partOf(x.p).title || '')}</a></td><td>${x.r} of ${x.n}${x.r === x.n ? ' <span class="mark ok" aria-label="all right">✓</span>' : ''}</td></tr>`).join('')}</tbody></table>
       ${missed.length ? `<h3>What you missed, by skill</h3><ul class="missed">${[...bySkill.entries()].map(([k, list]) => `<li><div><b>${esc(k)}</b>${list.length > 1 ? ` <span class="muted">(${list.length} questions)</span>` : ''}</div>${[...new Map(list.map((q) => [q.part + '/' + q.step, q])).values()].map((q) => stepLink(q)).join('')}</li>`).join('')}</ul>

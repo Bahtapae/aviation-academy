@@ -151,6 +151,7 @@ const path = require('path');
   ok(afterBad.length === 0, 'after each answer: the right choice is marked, the part is named with a short explanation, labels come back, and one Next button continues' + (afterBad.length ? ':\n    ' + afterBad.join('\n    ') : ''));
   const result = await p.locator('#panel #ptitle').textContent();
   ok(result === `${right} of ${N} right`, `the round ends with the score: ${result}`);
+  { const l = await p.evaluate(() => { const e = document.querySelector('.passline'); return e ? [e.dataset.pass, e.textContent.replace(/\s+/g, ' ').trim(), e.querySelector('a[href^="../course/"]')?.getAttribute('href')] : null; }); ok(l && l[0] === (right / N >= 0.7 ? '1' : '0'), `the result says passed or not (${l})`); }
   await shot('ab-08-test-result', 300);
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).best.right) === right, 'the best score is saved for the course page');
   ok(await p.evaluate(() => !JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run), 'a finished test leaves nothing to resume');

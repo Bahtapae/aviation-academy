@@ -1,6 +1,7 @@
-/* Aviation Academy — static learning app. Content comes from data/curriculum.json,
-   which is built from the Obsidian vault. Progress lives in this browser only. */
-(() => {
+/* The first ten lesson drafts (written before the eleven sections), their review queue and the 40-lesson plan. They are not
+   part of the course any more: assets/site.js only loads this file in developer mode. Content: data/curriculum.json, built
+   from the Obsidian vault. A student's old answers in them stay saved (aviation-academy-progress-v1). */
+window.AADrafts = (() => {
   'use strict';
   const DAY = 864e5;
   const INTERVALS = [0, 1, 3, 7, 16, 35];   // days; step index -> next gap
@@ -194,12 +195,6 @@
       const cls = demo ? 'studied demonstrated' : studied ? 'studied' : id === nextId ? 'next' : '';
       return `<li class="${cls}"><span class="pt"></span><a href="#/lesson/${id}"><span class="id">${id}</span><span class="t">${esc(L.title)}</span>${showMeta ? `<span class="meta">${status}</span>` : ''}</a></li>`;
     }).join('')}</ol>`;
-  }
-
-  function viewHome() {
-    setNav('home');
-    window.AACourse.renderHome($main, storageNotice());
-    window.scrollTo(0, 0);
   }
 
   // The earlier lesson drafts (built from the vault) keep working, with their resume button and progress.
@@ -443,15 +438,15 @@
     const phases = [1, 2, 3, 4].map(p => ({ p, ids: D.curriculum.filter(c => c.phase === p).map(c => c.id) }));
     const names = { 1: 'Physics and performance', 2: 'The airplane and the rules', 3: 'Airspace, airports, weather', 4: 'Navigation and the checkride' };
     $main.innerHTML = `${storageNotice()}<section><h1>Earlier lesson drafts</h1>${draftsIntro()}
-      <div class="reset"><button class="link-btn" type="button" id="reset">Erase my progress in this browser</button></div>
+      <div class="reset"><button class="link-btn" type="button" id="reset">Erase my answers in these drafts</button></div>
       <h2>The original 40-lesson plan</h2>
       <div class="phases">${phases.map(({ p, ids }) => `<div class="phase ${p > 1 ? 'later' : ''}"><h2>Phase ${p}: ${names[p]}</h2><p>${p === 1 ? 'Open now' : 'Planned'} · lessons ${(p - 1) * 10 + 1}–${p * 10}</p>${routeList(ids, { showMeta: false })}</div>`).join('')}</div>
       <details class="page"><summary><strong>Full table: prerequisites and ACS codes</strong></summary><div class="prose">${D.pages.map}</div></details>
     </section>`;
     const r = document.getElementById('reset');
     r.addEventListener('click', () => {
-      if (r.dataset.armed) { S = blank(); save(); window.AACourse.reset(); render(); return; }
-      r.dataset.armed = '1'; r.textContent = 'Click again to erase everything, including the new course. This can\'t be undone.';
+      if (r.dataset.armed) { S = blank(); save(); render(); return; }
+      r.dataset.armed = '1'; r.textContent = 'Click again to erase the answers in these drafts. This can\'t be undone.';
     });
     window.scrollTo(0, 0);
   }
@@ -478,81 +473,30 @@
   }
 
   function viewMissing(msg) {
-    $main.innerHTML = `<section class="page"><h1>Page not found</h1><p>${esc(msg)}</p><p><a class="btn" href="#/">Go to the home page</a></p></section>`;
+    $main.innerHTML = `<section class="page"><h1>Page not found</h1><p>${esc(msg)}</p><p><a class="btn" href="#/">Go to the front page</a></p></section>`;
   }
 
   // ---------- router ----------
   function render() {
     if (!D) return;
-    const raw = location.hash.replace(/^#\/?/, '');
-    const [path, query] = raw.split('?');
-    const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+    const raw = location.hash.replace(/^#\/?/, ''), [path, query] = raw.split('?'), parts = path.split('/').filter(Boolean).map(decodeURIComponent);
     if (session && parts[0] !== 'review') session = null;
-    if (parts[0]) document.documentElement.classList.remove('is-home');
-    updateBadge();
+    document.documentElement.classList.remove('is-home');
     switch (parts[0]) {
-      case undefined: case '': return viewHome();
-      case 'course': setNav('home'); closeOutline(); return window.AACourse.renderSection($main, parts[1] || 1, parts[2] != null ? Number(parts[2]) : null);
       case 'lesson': return viewLesson(parts[1], parts[2]);
       case 'concept': return viewConcept(parts[1], query);
       case 'review': return viewReview();
       case 'map': case 'drafts': return viewMap();
-      case 'method': return viewPage('method', 'How it works');
       case 'milestones': return viewPage('milestones', 'Milestones');
-      case 'sources': return viewSources(parts[1]);
-      default:
-        if (raw.startsWith('s-')) return; // in-page section anchor
-        return viewMissing('That page doesn\'t exist.');
+      case 'evidence': return viewPage('method', 'The evidence behind the drafts');
+      case 'draft-sources': return viewSources(parts[1]);
+      default: return viewMissing('That page doesn\'t exist.');
     }
   }
 
-  // ---------- course outline drawer ----------
-  const dlg = document.getElementById('outline-dlg');
-  function openOutline() {
-    document.getElementById('outline-body').innerHTML = window.AACourse.outlineHTML();
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    dlg.querySelector('.outline a, .dlg-close')?.focus();
-  }
-  function closeOutline() { if (dlg.open) dlg.close ? dlg.close() : dlg.removeAttribute('open'); }
-  document.getElementById('outline-btn').addEventListener('click', openOutline);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('.dlg-close') || e.target.closest('a')) closeOutline(); });
-
-  // ---------- settings: developer mode ----------
-  // A convenience lock, not security: the site is static, so anyone reading its code can find the password.
-  const sdlg = document.getElementById('settings-dlg');
-  function paintDev() {
-    const on = window.AACourse.isDev();
-    document.getElementById('dev-form').hidden = on; document.getElementById('dev-on').hidden = !on;
-    document.getElementById('dev-state').textContent = on ? 'Developer mode is on: every section is open.' : 'Opens every section without finishing the ones before it.';
-    document.documentElement.classList.toggle('dev-mode', on);
-  }
-  function setDev(on) { try { on ? localStorage.setItem('aa-dev', '1') : localStorage.removeItem('aa-dev'); } catch (e) {} paintDev(); if (/^#\/course|^#?\/?$/.test(location.hash)) render(); }
-  document.getElementById('settings-btn').addEventListener('click', () => {
-    paintDev(); document.getElementById('dev-msg').textContent = ''; document.getElementById('dev-pass').value = '';
-    if (sdlg.showModal) sdlg.showModal(); else sdlg.setAttribute('open', '');
-    (window.AACourse.isDev() ? document.getElementById('dev-off') : document.getElementById('dev-pass')).focus();
-  });
-  sdlg.addEventListener('click', (e) => { if (e.target === sdlg || e.target.closest('.dlg-close')) sdlg.close ? sdlg.close() : sdlg.removeAttribute('open'); });
-  document.getElementById('dev-form').addEventListener('submit', (e) => {
-    e.preventDefault(); const f = document.getElementById('dev-pass');
-    if (f.value === '111') { setDev(true); document.getElementById('dev-off').focus(); }
-    else { document.getElementById('dev-msg').textContent = 'That password is not right.'; f.select(); }
-  });
-  document.getElementById('dev-off').addEventListener('click', () => { setDev(false); document.getElementById('dev-pass').focus(); });
-  paintDev();
-
-  // ---------- boot ----------
   load();
-  // The course doesn't need the lesson data, so it renders right away (and still works if that data fails to load).
-  let early = null;
-  if (!location.hash.replace(/^#\/?/, '') || /^#\/course/.test(location.hash)) {
-    early = location.hash; const p = location.hash.split('/');
-    if (p[1] === 'course') window.AACourse.renderSection($main, p[2] || 1, p[3] != null ? Number(p[3]) : null); else window.AACourse.renderHome($main);
-  }
-  fetch('data/curriculum.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => { D = data; window.__AA__ = { D, get S() { return S; } }; if (early !== null && /^#\/course|^#?\/?$/.test(location.hash) && (location.hash === early || /^#\/course/.test(location.hash))) updateBadge(); else render(); })
-    .catch(() => { if (early !== null) return; $main.innerHTML = '<section class="page"><h1>The lessons didn\'t load</h1><p>Check your connection and reload the page.</p></section>'; });
-  window.addEventListener('hashchange', () => { render(); });
-  // coming back with the browser's Back button from the cockpit: drop the fade left over from leaving
-  window.addEventListener('pageshow', () => document.querySelectorAll('.page-fade').forEach(n => n.remove()));
+  const ready = fetch('data/curriculum.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((data) => { D = data; window.__AA__ = { D, get S() { return S; } }; })
+    .catch(() => { $main.innerHTML = '<section class="page"><h1>The lessons didn\'t load</h1><p>Check your connection and reload the page.</p></section>'; });
+  return { show: () => ready.then(render) };
 })();

@@ -39,6 +39,9 @@ window.AACourse = (() => {
   const byId = (id) => SECTIONS.find((s) => s.id === id);
   const num = (id) => byId(id).n;
   // "#/course/3" or "#/course/flight": the number is the place in today's order, the id never changes
+  // every section page has an address of its own, course/<id>/ (made by scripts/build-pages.mjs), so a link to it can be
+  // shared with its own title and picture; the old #/course/3 links are sent on to it (assets/site.js)
+  const secHref = (id) => `course/${id}/`;
   const resolve = (key) => (/^\d+$/.test(String(key)) ? SECTIONS.find((s) => s.n === Number(key)) : byId(String(key))) || null;
 
   function s1Progress() {
@@ -52,48 +55,114 @@ window.AACourse = (() => {
     return { parts, count: parts.filter(Boolean).length, done: st.done, started: !!(Object.keys(st.scen).length || st.part) };
   }
 
+  // the best score in Section 1's five questions; a student who did them before scores were kept has the answers saved
+  function s1Best() {
+    const st = s1(), all = CHECK.every((q) => st.check[q.id]), now = all ? CHECK.filter((q) => st.check[q.id] === q.answer).length : null;
+    if (st.best == null && now == null) return null;
+    return Math.max(st.best ?? 0, now ?? 0);
+  }
+
   // developer mode (Settings): every section opens, built or not, without finishing the ones before it
   const isDev = () => { try { return localStorage.getItem('aa-dev') === '1'; } catch { return false; } };
 
-  // the status line of a section, from its own saved progress (the same words in the outline and on the homepage cards)
-  function statusOf(s) {
-    const pr = s1Progress(), jd = s.id === 'judgment' ? judgmentAnswered() : 0;
-    return s.id === 'becoming' ? (pr.done ? 'Complete' : pr.started ? `${pr.count} of 4 parts` : 'Start here') : s.id === 'judgment' ? (jd ? `${jd} answered` : 'Study and guided flight') : s.id === 'basics' ? basicsStatus() : s.id === 'flight' ? flightStatus() : s.id === 'systems' ? systemsStatus() : s.id === 'performance' ? performanceStatus() : s.id === 'weather' ? weatherStatus() : s.id === 'airports' ? airportsStatus() : s.id === 'airspace' ? airspaceStatus() : s.id === 'navigation' ? navigationStatus() : s.id === 'planning' ? planningStatus() : isDev() ? 'Not built yet' : 'Later';
+  // ---------- where the student is ----------
+  // Every section has the same three steps: 1 Watch (its videos), 2 Study, 3 Test. A section is finished when its test is
+  // passed with 70 percent or more, the FAA's own pass mark for the knowledge test. Every number comes from the section's
+  // own saved progress in this browser, and nothing here ever erases or lowers it.
+  const PASS = 0.7;
+  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+  const VIDEOS = window.AA_VIDEO_COUNTS || {};
+  function watchOf(id) {
+    const total = VIDEOS[id] || 0; if (!total) return { seen: 0, total: 0 };
+    if (id === 'planning') { const v = Object.values(planningProgress().videos || {}).filter(Boolean); return { seen: Math.min(v.filter((x) => x.watched).length, total), total, begun: v.length > 0 || !!read('aviation-academy-planning-videos-v1').last }; }
+    const v = read(`aviation-academy-${id}-videos-v1`);
+    return { seen: Math.min(Object.keys(v.watched || {}).length, total), total, begun: !!v.last };
   }
-  const finished = (s) => s.built && (s.id === 'becoming' ? s1Progress().done : !!placeOf(s)?.done);
+  // Study: how many of its parts are done. part: what one of them is called
+  function studyOf(id) {
+    const f = PROGRESS[id]?.(); let d = 0, n = 1, what = 'parts';
+    if (id === 'becoming') { d = s1Progress().parts.slice(0, 3).filter(Boolean).length; n = 3; }
+    else if (id === 'basics') { d = (f.studied || []).length; n = BASICS_PARTS; }
+    else if (id === 'flight') { d = Object.keys(f.studied || {}).length; n = FLIGHT_LESSONS; what = 'lessons'; }
+    else if (id === 'systems') { d = systemsDone(f); n = SYSTEMS_LESSONS; what = 'lessons'; }
+    else if (id === 'performance') { d = stepsDone(f); n = PERFORMANCE_STEPS; what = 'steps'; }
+    else if (id === 'weather') { d = stepsDone(f); n = WEATHER_STEPS; what = 'steps'; }
+    else if (id === 'airports') { d = stepsDone(f); n = AIRPORTS_PARTS; }
+    else if (id === 'airspace') { d = Object.values(f.study || {}).filter((x) => x && x.own).length; n = AIRSPACE_PARTS; }
+    else if (id === 'navigation') { d = Object.values(f.study || {}).filter((x) => x && x.fin).length; n = NAV_PARTS; }
+    else if (id === 'judgment') { d = Object.values(read('aviation-academy-pjr-v3').cards || {}).filter((x) => x && x.done).length; n = JUDGMENT_CARDS; what = 'cards'; }
+    else if (id === 'planning') { d = Object.values(f.scenarios?.['practice-tqe-sux']?.steps || {}).filter((x) => x && x.done).length; n = PLAN_STEPS; what = 'steps'; }
+    return { d: Math.min(d, n), n, what };
+  }
+  // Test: the best score so far. from: the shortest test that counts (a test stopped early never finishes a section)
+  function testOf(id) {
+    const f = PROGRESS[id]?.();
+    const score = (right, of, from = 1) => { const full = of >= from; return { taken: true, full, pct: right / of, pass: full && right / of >= PASS, best: `${right} of ${of}`, need: Math.ceil(of * PASS - 1e-9), of }; };
+    const none = { taken: false, pass: false };
+    if (id === 'becoming') { const b = s1Best(); return b == null ? none : score(b, CHECK.length); }
+    if (id === 'basics') return f.best ? score(f.best.right, f.best.of, BASICS_PARTS) : none;
+    if (id === 'flight') return f.best ? score(f.best.right, f.best.of, 12) : none;
+    if (id === 'systems') return f.best ? score(f.best.right, f.best.of, 16) : none;
+    if (id === 'performance') return f.best?.full != null ? score(Math.round(f.best.full * 50), 50) : none;
+    if (id === 'weather') return f.best != null ? score(Math.round(f.best * 50), 50) : none;
+    if (id === 'airports') return f.testBest != null ? score(f.testBest, 50) : none;
+    if (id === 'airspace') return f.testBest != null ? score(f.testBest, AIRSPACE_QS) : none;
+    if (id === 'navigation') return f.testBest != null ? score(f.testBest, NAV_QS) : none;
+    if (id === 'judgment') return f.testBest ? score(f.testBest.right, f.testBest.of) : none;
+    if (id === 'planning') {
+      // Section 11's test is its four capstones: each one needs 70 percent
+      const caps = Object.values(f.caps || {}).filter((x) => x && x.best), ok = caps.filter((x) => x.best.score / x.best.total >= PASS).length;
+      return caps.length ? { taken: true, full: caps.length === PLAN_CAPS, pass: ok === PLAN_CAPS, best: `${ok} of ${PLAN_CAPS} capstones passed`, caps: caps.length, ok, need: PLAN_CAPS, of: PLAN_CAPS } : none;
+    }
+    return none;
+  }
+  // has a test been started and not handed in yet? how far it is
+  function testOpen(id) {
+    const f = PROGRESS[id]?.() || {}, n = (o) => Object.keys(o || {}).length;
+    if (id === 'basics') return f.run && f.run.done > 0 && f.run.done < BASICS_PARTS ? [f.run.done, BASICS_PARTS] : null;
+    if (id === 'performance') return f.run && f.run.kind === 'full' ? [f.run.i, f.run.ids.length] : null;
+    if (id === 'weather') return f.run ? [n(f.run.ans), f.run.order.length] : null;
+    if (id === 'airports') return f.test && !f.test.done ? [n(f.test.res), 50] : null;
+    if (id === 'airspace') return f.test && !f.test.done ? [n(f.test.answers), AIRSPACE_QS] : null;
+    if (id === 'navigation') return f.test && !f.test.done ? [n(f.test.answers), NAV_QS] : null;
+    if (id === 'judgment') return f.exam && !f.exam.done ? [n(f.exam.result), f.exam.ids.length] : null;
+    return null;
+  }
+  // the whole of it for one section
+  function placeOf(s) {
+    const watch = watchOf(s.id), study = studyOf(s.id), test = testOf(s.id), open = testOpen(s.id);
+    // Section 10 also has its bank of practice questions, answered outside the test
+    const practice = s.id === 'judgment' ? Object.keys(PROGRESS.judgment()?.answers || {}).length : 0;
+    const started = watch.seen > 0 || study.d > 0 || test.taken || !!(open && open[0]) || practice > 0;
+    // the step to do now: the first one that is not finished
+    const now = test.pass ? null : watch.total && watch.seen < watch.total && !study.d && !test.taken ? 'watch' : study.d < study.n && !test.taken ? 'study' : 'test';
+    return { watch, study, test, open, practice, started, done: test.pass, now };
+  }
+  const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+  // one line in words: for the outline, the cards and the front page
+  function lineOf(s, p = placeOf(s)) {
+    if (p.done) return s.id === 'planning' ? 'Complete: all four capstones passed' : `Complete: best test ${p.test.best}`;
+    if (p.test.taken) return s.id === 'planning' ? `${p.test.best}. Each needs 70%` : !p.test.full ? `Short test: ${p.test.best}. Take the full one` : `Best test ${p.test.best}. You need ${p.test.need}. Try again`;
+    if (p.open && p.open[0]) return `Test paused after ${p.open[0]} of ${p.open[1]} questions`;
+    const bits = []; if (p.watch.seen) bits.push(`${p.watch.seen} of ${p.watch.total} videos`); if (p.study.d) bits.push(`${p.study.d} of ${p.study.n} Study ${p.study.what}`);
+    if (p.practice) bits.push(plural(p.practice, 'practice question'));
+    return bits.join(', ');
+  }
+  const statusOf = (s) => lineOf(s) || (s.id === 'becoming' ? 'Start here' : '');
+  const finished = (s) => s.built && placeOf(s).done;
+  const pct = (a, b) => (b ? Math.round((100 * Math.min(a, b)) / b) : 0);
+  // three small bars, one for each step
+  const barsHTML = (p) => `<i class="sc-bars" aria-hidden="true">${[[p.watch.seen, p.watch.total], [p.study.d, p.study.n], [p.test.pass ? 1 : 0, 1]].filter((x) => x[1]).map(([a, b]) => `<i><i style="width:${pct(a, b)}%"></i></i>`).join('')}</i>`;
   function outlineHTML({ compact = false } = {}) {
     return `<ol class="outline${compact ? ' compact' : ''}">${SECTIONS.map(s => {
-      const open = s.built || isDev();
-      const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${statusOf(s)}</span>`;
-      return `<li class="${open ? 'open' : 'later'}${finished(s) ? ' done' : ''}">${open ? `<a href="#/course/${s.n}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
+      const open = s.built || isDev(), fin = finished(s);
+      const inner = `<span class="wp">${s.n}</span><span class="ot"><b>${esc(s.title)}</b>${compact ? '' : `<span class="oa">${esc(s.about)}</span>`}</span><span class="os">${s.built ? esc(statusOf(s)) : 'Coming later'}</span>`;
+      return `<li class="${open ? 'open' : 'later'}${fin ? ' done' : ''}">${open ? `<a href="${secHref(s.id)}">${inner}</a>` : `<div aria-disabled="true">${inner}</div>`}</li>`;
     }).join('')}</ol>`;
-  }
-
-  // ---------- where the student is ----------
-  // For each open section: started, finished (its test taken; Section 1: its four parts), how much of its Study is done
-  // (0..1), and one line in words. Every number comes from the section's own saved progress in this browser.
-  function placeOf(s) {
-    const of = (d, n, what) => `${d} of ${n} ${what}`;
-    switch (s.id) {
-      case 'becoming': { const p = s1Progress(); return { started: p.started, done: p.done, frac: p.count / 4, line: p.done ? 'Complete' : of(p.count, 4, 'parts done') }; }
-      case 'basics': { const b = basicsProgress(), d = (b.studied || []).length; return { started: d > 0 || !!b.best || !!b.run, done: !!b.best, frac: d / BASICS_PARTS, line: (b.best ? `Best test ${b.best.right} of ${b.best.of}` : of(d, BASICS_PARTS, 'parts studied')) + (b.run && b.run.done > 0 && b.run.done < BASICS_PARTS ? ` · test paused after ${b.run.done} questions` : '') }; }
-      case 'flight': { const f = flightProgress(), d = Object.keys(f.studied || {}).length; return { started: d > 0 || !!f.best, done: !!f.best, frac: d / FLIGHT_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, FLIGHT_LESSONS, 'lessons studied') }; }
-      case 'systems': { const f = systemsProgress(), d = systemsDone(f); return { started: d > 0 || !!f.best || !!Object.keys(f.lessons || {}).length, done: !!f.best, frac: d / SYSTEMS_LESSONS, line: f.best ? `Best test ${f.best.right} of ${f.best.of}` : of(d, SYSTEMS_LESSONS, 'lessons done') }; }
-      case 'performance': { const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / PERFORMANCE_STEPS, line: b != null ? `Best test ${b}%` : of(d, PERFORMANCE_STEPS, 'Study steps done') }; }
-      case 'weather': { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return { started: d > 0 || b != null, done: b != null, frac: d / WEATHER_STEPS, line: b != null ? `Best test ${b}%` : of(d, WEATHER_STEPS, 'Study steps done') }; }
-      // Section 7 counts as finished once its Test has a score
-      case 'airports': { const f = airportsProgress(), d = airportsDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRPORTS_PARTS, line: b != null ? `Best test ${b} of 50` : of(d, AIRPORTS_PARTS, 'Study parts done') }; }
-      case 'airspace': { const f = airspaceProgress(), d = airspaceDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test, done: b != null, frac: b != null ? 1 : d / AIRSPACE_PARTS, line: b != null ? `Best test ${b} of ${AIRSPACE_QS}` : of(d, AIRSPACE_PARTS, 'Study parts done') }; }
-      case 'navigation': { const f = navigationProgress(), d = navigationDone(f), b = f.testBest; return { started: d > 0 || b != null || !!f.test || Object.keys(f.study || {}).length > 0, done: b != null, frac: b != null ? 1 : d / NAV_PARTS, line: b != null ? `Best test ${b} of ${NAV_QS}` : of(d, NAV_PARTS, 'Study parts done') }; }
-      // Section 11 counts as finished once all four capstones have a score
-      case 'planning': { const f = planningProgress(), d = planningSteps(f), c = planningCaps(f); return { started: d > 0 || c > 0, done: c === PLAN_CAPS, frac: (d + c) / (PLAN_STEPS + PLAN_CAPS), line: c ? of(c, PLAN_CAPS, 'capstones done') : of(d, PLAN_STEPS, 'steps done') }; }
-      case 'judgment': { const n = judgmentAnswered(); return { started: n > 0, done: false, frac: Math.min(1, n / 220), line: n ? of(n, 220, 'questions answered') : 'Study, a guided flight and the question bank' }; }
-      default: return null;
-    }
   }
   // the next step: the first open section, in course order, that is not finished yet
   function nextStep() {
-    const places = SECTIONS.filter((s) => s.built).map((s) => ({ s, p: placeOf(s) })).filter((x) => x.p);
+    const places = SECTIONS.filter((s) => s.built).map((s) => ({ s, p: placeOf(s) }));
     return { any: places.some((x) => x.p.started), next: places.find((x) => !x.p.done) || null, done: places.filter((x) => x.p.done).map((x) => x.s) };
   }
   // ---------- home ----------
@@ -113,7 +182,7 @@ window.AACourse = (() => {
   const picHTML = (id, sizes, extra = '') => `<img src="assets/home/sec-${id}-s.webp" srcset="assets/home/sec-${id}-s.webp 560w, assets/home/sec-${id}.webp 1120w, assets/home/sec-${id}-l.webp 1600w" sizes="${sizes}" width="1120" height="700" decoding="async" ${extra}>`;
   // a section page's title block: the section's own color across the page, with its picture
   function secTop(id) {
-    const s = byId(id), fin = finished(s), p = s.built ? placeOf(s) : null, st = !s.built ? 'Coming later' : fin ? 'Complete' : p && p.started ? statusOf(s) : '';
+    const s = byId(id), p = s.built ? placeOf(s) : null, fin = !!p?.done, st = !s.built ? 'Coming later' : fin ? 'Complete' : '';
     return `<header class="sec-top${s.built ? '' : ' is-later-top'}"><div ${skyOf(id)}><div class="st-text"><div class="crumbs"><a href="#/">Course</a> <span>Section ${s.n} of ${SECTIONS.length}</span>${st ? `<span class="sec-st${fin ? ' done' : ''}">${esc(st)}</span>` : ''}</div>
       <h1>${esc(s.title)}</h1><p class="sec-about">${esc(s.about)}</p></div><figure class="ck-cover"><picture><source media="(min-width: 1100px)" srcset="assets/home/sec-${id}-w.webp">${picHTML(id, '100vw', `alt="${esc(SEC_PIC[id] || '')}" fetchpriority="high"`)}</picture></figure></div></header>`;
   }
@@ -127,25 +196,41 @@ window.AACourse = (() => {
   ];
   function secCardsHTML() {
     return `<ol class="outline sec-grid">${SECTIONS.map((s, i) => {
-      const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = finished(s), on = p && p.started && !fin;
-      const pct = p ? Math.round(Math.min(1, p.frac) * 100) : 0, big = i < 2;
-      const inner = `<span class="sc-body"><span class="ot"><span class="wp">${s.n}</span><b>${esc(s.title)}</b></span><span class="oa">${esc(s.about)}</span>${!open ? '<span class="os">Coming later</span>' : fin ? `<span class="os">${esc(statusOf(s))}</span>` : on ? `<span class="os">${esc(statusOf(s))}<i class="sc-bar" aria-hidden="true"><i style="width:${pct}%"></i></i></span>` : ''}</span>
+      const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = !!p?.done, on = p && p.started && !fin, big = i < 2;
+      const inner = `<span class="sc-body"><span class="ot"><span class="wp">${s.n}</span><b>${esc(s.title)}</b></span><span class="oa">${esc(s.about)}</span>${!open ? '<span class="os">Coming later</span>' : fin ? `<span class="os">${esc(lineOf(s, p))}</span>` : on ? `<span class="os on">${barsHTML(p)}<span>${esc(lineOf(s, p))}</span></span>` : ''}</span>
           <span class="sc-pic">${picHTML(s.id, big ? '(min-width: 1000px) 48vw, 94vw' : '(min-width: 1000px) 32vw, (min-width: 640px) 47vw, 94vw', `alt="${esc(SEC_PIC[s.id] || '')}" loading="${i < 2 ? 'eager' : 'lazy'}"`)}</span>`;
-      return `<li class="sec-card ${open ? 'open' : 'later'}${fin ? ' done' : ''}" data-sec="${s.id}">${open ? `<a href="#/course/${s.n}" ${skyOf(s.id)}>${inner}</a>` : `<div aria-disabled="true" ${skyOf(s.id)}>${inner}</div>`}</li>`;
+      return `<li class="sec-card ${open ? 'open' : 'later'}${fin ? ' done' : ''}" data-sec="${s.id}">${open ? `<a href="${secHref(s.id)}" ${skyOf(s.id)}>${inner}</a>` : `<div aria-disabled="true" ${skyOf(s.id)}>${inner}</div>`}</li>`;
     }).join('')}</ol>`;
   }
   // the next step: Section 1 for a new student, then the first section (in order) that is not finished
-  function startHTML(ns, pr) {
-    const resume = ns.any && ns.next && ns.next.s.id !== 'becoming';
+  function startHTML(ns) {
     if (!ns.any) return `<div class="start-card"><p class="start-desc">Ground school for the FAA private pilot knowledge test, taught on one 3D Cessna 172 and checked against FAA sources.</p>
-          <div class="start-act"><a class="btn go start-btn" href="#/course/1">Start section 1</a><span class="start-note"><b>Becoming a private pilot</b> Start here. About 15 minutes.</span></div></div>`;
-    if (!ns.next) return `<div class="start-card"><p class="start-desc">You have finished every section. Go back over anything you like, or fly the whole trip yourself.</p>
-          <div class="start-act"><a class="btn go start-btn" href="test-yourself/">Test Yourself</a><span class="start-note"><b>${ns.done.length} of ${SECTIONS.length} sections finished</b> Saved in this browser.</span></div></div>`;
-    const { s, p } = ns.next, pct = Math.round(Math.min(1, p.frac) * 100), nums = ns.done.map((x) => x.n);
+          <div class="start-act"><a class="btn go start-btn" href="${secHref('becoming')}">Start section 1</a><span class="start-note"><b>Becoming a private pilot</b> Start here. No experience needed.</span></div></div>`;
+    if (!ns.next) return `<div class="start-card course-done"><div class="start-next"><b class="start-h">You have finished the whole course</b><p class="start-desc">All ${SECTIONS.length} sections, each test passed with 70 percent or more. Next, a flight instructor has to check you and sign you off for the FAA test.</p></div>
+          <div class="start-act"><a class="btn go start-btn" href="test-yourself/">Fly in Test Yourself</a><span class="start-note"><b>${ns.done.length} of ${SECTIONS.length} sections finished</b> Saved in this browser.</span></div></div>`;
+    const { s, p } = ns.next, nums = ns.done.map((x) => x.n);
     const doneLine = nums.length ? `Finished: ${nums.length === 1 ? `Section ${nums[0]}` : `Sections ${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}`}. ` : '';
+    const line = p.started ? lineOf(s, p) : `Next: ${{ watch: 'watch the videos', study: 'Study', test: 'the test' }[p.now]}`;
     return `<div class="start-card next-card"><div class="start-next"><span class="next-k">${p.started ? 'Continue where you are' : 'Your next section'}: Section ${s.n} of ${SECTIONS.length}</span><b class="start-h">${esc(s.title)}</b>
-            <span class="next-prog"><span class="next-bar" aria-hidden="true"><i style="width:${resume || p.started ? pct : 0}%"></i></span><span>${esc(p.line)}${!p.done && p.frac >= 1 ? '. Study is done: the test is next' : ''}</span></span></div>
-          <div class="start-act"><a class="btn go start-btn" href="#/course/${s.n}">${p.started ? 'Continue' : 'Start'} section ${s.n}</a><span class="start-note">${doneLine}Your progress is saved in this browser.</span></div></div>`;
+            <span class="next-prog">${barsHTML(p)}<span>${esc(line)}</span></span></div>
+          <div class="start-act"><a class="btn go start-btn" href="${secHref(s.id)}">${p.started ? 'Continue' : 'Start'} section ${s.n}</a><span class="start-note">${doneLine}Your progress is saved in this browser.</span></div></div>`;
+  }
+  // the videos, on the front page: how a section works, and one video that plays right here. It is a copy of Section 7's
+  // first video kept with the site (assets/home/first-video.*), so it plays without the video host.
+  function watchHTML() {
+    const n = Object.values(VIDEOS).reduce((a, b) => a + b, 0), all = SECTIONS.every((s) => VIDEOS[s.id]); if (!n) return '';
+    return `<section class="watch-band" aria-labelledby="wv-h">
+        <div class="wv-text"><h2 id="wv-h">Watch it first</h2>
+          <p>${n} short videos start from zero, about 2 minutes each. ${all ? 'Every section opens with them.' : ''}</p>
+          <ol><li><b>Watch</b>The videos make the words and ideas familiar.</li><li><b>Study</b>Do it yourself, on the 3D airplane, the chart or the radio.</li><li><b>Test</b>70 percent finishes the section. The FAA’s own test needs the same.</li></ol></div>
+        <figure class="wv-fig"><div class="bv-stage"><video id="home-video" playsinline preload="none" poster="assets/home/first-video.jpg" width="1280" height="720"><source src="assets/home/first-video.mp4" type="video/mp4"><track kind="captions" src="assets/home/first-video.vtt" srclang="en" label="English captions" default></video><button type="button" class="wv-play" id="home-play"><svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34"><path d="M3 2.5v29L27.500 17z" fill="currentColor"/></svg><span class="sr">Play the video: What the radio is for</span></button></div>
+          <figcaption><b>What the radio is for</b> The first of ${VIDEOS.airports} videos in <a href="${secHref('airports')}">Section 7</a>.</figcaption></figure>
+      </section>`;
+  }
+  function bindWatch($main) {
+    const v = $main.querySelector('#home-video'), b = $main.querySelector('#home-play'); if (!v) return;
+    b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
+    v.addEventListener('play', () => { b.hidden = true; v.controls = true; });
   }
   function renderHome($main, extras = '') {
     const ns = nextStep(), openN = SECTIONS.filter((s) => s.built).length;
@@ -158,8 +243,9 @@ window.AACourse = (() => {
           <p class="stage-cap" id="stage-cap" aria-live="polite"></p>
           <div class="stage-views"><div class="views" role="group" aria-label="Look closer at the airplane">${VIEWS.map((v) => `<button type="button" data-view="${v.id}" aria-pressed="${v.id === 'home'}">${v.name}</button>`).join('')}</div><button class="stage-3d" type="button" id="stage-3d">Fly it in 3D</button></div>
         </div>
-        <div class="stage-bar">${startHTML(ns, s1Progress())}</div>
+        <div class="stage-bar">${startHTML(ns)}</div>
       </section>
+      ${watchHTML()}
       <section class="path-ahead" aria-labelledby="ahead-h">
         <div class="ahead-head"><h2 id="ahead-h">Eleven sections, in order</h2><p>${openN === SECTIONS.length ? 'From what a certificate lets you do to planning a whole flight. All of them are open.' : `${openN} are open now. The rest open one at a time.`}</p></div>
         ${secCardsHTML()}
@@ -174,6 +260,7 @@ window.AACourse = (() => {
       </section>
     </div>`;
     wbPreviewRun($main);
+    bindWatch($main);
     bindHome($main);
   }
 
@@ -315,152 +402,72 @@ window.AACourse = (() => {
     window.__wbp = { play, set, P };
   }
 
-  // ---------- SECTION 10: Pilot judgment and risk (flight/ and cockpit/) ----------
-  function judgmentAnswered() {
-    try { const j = JSON.parse(localStorage.getItem('aviation-academy-judgment-v1')); return j && j.answers ? Object.keys(j.answers).length : 0; } catch { return 0; }
-  }
-  // ---------- SECTION 2: Airplane basics, studied and tested on the 3D Cessna (basics/) ----------
-  const BASICS_PARTS = 55;
-  function basicsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-basics-v1')) || {}; } catch { return {}; } }
-  function basicsStatus() { const b = basicsProgress(); return b.best ? `Best test ${b.best.right} of ${b.best.of}` : b.studied && b.studied.length ? `${b.studied.length} of ${BASICS_PARTS} studied` : 'Study and test'; }
-  function renderSection3($main) {
-    const b = basicsProgress();
-    $main.innerHTML = `<div class="s2">
-      ${secTop('basics')}
-      <section class="cockpit-card" aria-labelledby="ab-h">
-        <div class="ck-body">
-          <h2 id="ab-h">Learn the airplane on the airplane</h2>
-          <p>The ${BASICS_PARTS} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. You start beside the airplane and choose Study or Test. For each part, the camera takes you to it and outlines it, in a new order every time.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="basics/" id="start-basics">Open the lessons</a><small>Study first if the parts are new to you, then Test. Study shows how each part works on the model; Test hides every label until you answer.</small></div>
-          </div>
-          <p class="ck-count" id="ab-status">${b.best ? `Your best test: ${b.best.right} of ${b.best.of}. ` : ''}${b.studied && b.studied.length ? `You have studied ${b.studied.length} of ${BASICS_PARTS} parts. ` : ''}${b.run && b.run.done > 0 && b.run.done < BASICS_PARTS ? `Your test is paused after ${b.run.done} of ${BASICS_PARTS} questions. ` : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="ab-videos" aria-labelledby="abv-h">
-        <div class="bv-hd"><h2 id="abv-h">Videos</h2><span class="small bv-count">15 short videos, about 2 minutes each</span><span class="small">Three modules of five, on the same 3D Cessna. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="ab-src-h">
-        <h2 id="ab-src-h">Where the facts come from</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C): airworthiness and required equipment, the airplane's systems, and the preflight inspection.</li>
-          <li><b>Explanations</b> come from the FAA's <i>Pilot's Handbook of Aeronautical Knowledge</i> (chapters 3, 6, 7 and 8) and <i>Airplane Flying Handbook</i> (chapter 2).</li>
-          <li><b>Numbers for this airplane</b> (speeds, fuel, oil, tire pressures, checklist items) come from the Cessna Model 172S Information Manual, revision 5 (2004), the round-gauge 172S the model shows. Your own airplane's POH is the one that counts.</li>
-          <li><b>Rules</b> are quoted where they explain a part: 14 CFR 91.205 (required instruments and equipment) and 91.209 (lights). Each part's panel names its sources.</li>
-        </ul>
-      </section>
-      ${sectionNav('basics')}
-    </div>`;
-    if (window.AABasicsVideos) window.AABasicsVideos.mount($main.querySelector('#ab-videos'));
-  }
-  // ---------- SECTION 3: How airplanes fly, on the same 3D Cessna in flight (aero/) ----------
-  function flightProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-flight-v1')) || {}; } catch { return {}; } }
-  const FLIGHT_LESSONS = 9;
-  function flightStatus() { const f = flightProgress(), d = Object.keys(f.studied || {}).length; return f.best ? `Best test ${f.best.right} of ${f.best.of}` : d ? `${d} of ${FLIGHT_LESSONS} lessons studied` : 'Study and test'; }
-  function renderFlight($main) {
-    const f = flightProgress(), d = Object.keys(f.studied || {}).length;
-    $main.innerHTML = `<div class="s2">
-      ${secTop('flight')}
-      <section class="cockpit-card" aria-labelledby="hf-h">
-        <div class="ck-body">
-          <h2 id="hf-h">See what the airplane does, predict it, explain why</h2>
-          <p>Nine short lessons on the Cessna 172S in flight: the four forces, the controls and coordination (with trim, stability and the left-turning tendencies), angle of attack, drag, turns and load factor, slow flight and stalls, flaps, ground effect and wake turbulence. Each one gives you a prediction, one control to try and the result on the airplane, then a plain-English explanation.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="aero/" id="start-flight-aero">Open the lessons</a><small>Study teaches the ideas in order. Test gives you fresh situations in a shuffled order and hides the evidence until you answer.</small></div>
-          </div>
-          <p class="ck-count" id="hf-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have studied ${d} of ${FLIGHT_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="hf-videos" aria-labelledby="hfv-h">
-        <div class="bv-hd"><h2 id="hfv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, on the same 3D Cessna in flight. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="hf-src-h">
-        <h2 id="hf-src-h">Where the facts come from</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C): aerodynamics (PA.I.F.K3), steep-turn aerodynamics (PA.V.A.K2), slow flight, stalls and spin awareness (Area VII), ground effect and left-turning tendencies (PA.IV.C.K4, K6) and wake turbulence (the takeoff and landing risk elements).</li>
-          <li><b>Explanations</b> come from the FAA’s <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapters 4, 5 and 6), the <i>Airplane Flying Handbook</i> (chapters 5, 6 and 9) and the <i>Aeronautical Information Manual</i> section 7-4 on wake turbulence. Every explanation links its source.</li>
-          <li><b>Numbers for this airplane</b> (flap limits, approach speeds, stall speeds at the arcs) come from the Cessna Model 172S Information Manual, revision 5 (2004). Curves and arrows that only show a shape are labelled as illustrations.</li>
-        </ul>
-      </section>
-      ${sectionNav('flight')}
-    </div>`;
-    if (window.AAFlightVideos) window.AAFlightVideos.mount($main.querySelector('#hf-videos'));
-  }
-  // ---------- SECTION 4: Aircraft systems and manuals, in the parked Cessna's cockpit (systems/) ----------
-  function systemsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-systems-v1')) || {}; } catch { return {}; } }
-  const SYSTEMS_LESSONS = 10; // the final challenge is not counted as a lesson
+  // ---------- the sections' saved progress (each lesson app keeps its own key) ----------
+  const planningProgress = () => { const x = read('aviation-academy-planning-v1'); return x.v === 1 ? x : {}; };
+  const v1 = (key) => () => { const x = read(key); return x.v === 1 ? x : {}; };
+  const PROGRESS = {
+    basics: () => read('aviation-academy-basics-v1'), flight: () => read('aviation-academy-flight-v1'), systems: () => read('aviation-academy-systems-v1'),
+    performance: () => read('aviation-academy-performance-v1'), weather: () => read('aviation-academy-weather-v1'), airports: () => read('aviation-academy-airports-v1'),
+    airspace: v1('aviation-academy-airspace-v1'), navigation: v1('aviation-academy-navigation-v1'), judgment: () => read('aviation-academy-judgment-v1'), planning: planningProgress,
+  };
+  // how much Study there is in each app (the apps count the same)
+  const BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 10 /* the final challenge is not counted */, PERFORMANCE_STEPS = 53, WEATHER_STEPS = 68, AIRPORTS_PARTS = 30;
+  const AIRSPACE_PARTS = 5, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4;
+  const stepsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
   const systemsDone = (f) => Object.entries(f.lessons || {}).filter(([k, x]) => x && x.done && k !== 'challenge').length;
-  function systemsStatus() { const f = systemsProgress(), d = systemsDone(f); return f.best ? `Best test ${f.best.right} of ${f.best.of}` : d ? `${d} of ${SYSTEMS_LESSONS} lessons done` : 'Study and test'; }
-  function renderSystems($main) {
-    const f = systemsProgress(), d = systemsDone(f);
-    $main.innerHTML = `<div class="s2">
-      ${secTop('systems')}
-      <section class="cockpit-card" aria-labelledby="sy-h">
-        <div class="ck-body">
-          <h2 id="sy-h">Switch it on, follow it behind the panel, check it in the handbook</h2>
-          <p>Ten lessons in the pilot’s seat of the parked Cessna 172S: electrical power, the engine, fuel, starting and ignition, oil and cooling, the pitot-static instruments, the gyro instruments and avionics, flaps, trim and brakes, cabin heat and carbon monoxide, and how to use the manuals; then a final challenge on a frozen panel. You work the real controls, watch what responds, trace the path on a diagram, and look it up in the handbook drawer.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="systems/" id="start-systems">Open the lessons</a><small>Study takes each system in six moments: find it, its job, normal, one change, the evidence, a fresh case. Test gives you new situations, shuffled, and hides the answer until you commit.</small></div>
-          </div>
-          <p class="ck-count" id="sy-status">${f.best ? `Your best test: ${f.best.right} of ${f.best.of}. ` : ''}${d ? `You have done ${d} of ${SYSTEMS_LESSONS} lessons. ` : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="sy-videos" aria-labelledby="syv-h">
-        <div class="bv-hd"><h2 id="syv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, on the same Cessna 172S as the lessons. Watch a module, then work its lessons. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="sy-src-h">
-        <h2 id="sy-src-h">Where the facts come from</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I Task G (operation of systems), with engine starting (PA.II.C) and carbon monoxide (PA.I.H).</li>
-          <li><b>This airplane</b> is the round-gauge Cessna 172S: Lycoming IO-360-L2A, 180 hp, fixed-pitch propeller, fuel injection, two vacuum pumps. Limits, checklists and markings are from the Cessna Model 172S Information Manual, revision 5 (2004), and the round-gauge Section 7 pages filed in an NTSB public docket. Where a system page could only be read in the later G1000 version, the lesson says so.</li>
-          <li><b>Explanations</b> come from the FAA’s <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapters 7, 8 and 9) and the <i>Aeronautical Information Manual</i> 8-1-4 on carbon monoxide. Every passage in the handbook drawer names its document and page.</li>
-          <li><b>The diagrams are simplified</b> and say so. The electrical card shows one bus; the real airplane has more buses and breakers. Three knobs missing from the 3D model (cabin heat, cabin air, alternate static) were added at their handbook positions.</li>
-        </ul>
-      </section>
-      ${sectionNav('systems')}
-    </div>`;
-    if (window.AASystemsVideos) window.AASystemsVideos.mount($main.querySelector('#sy-videos'));
+
+  // ---------- a section's page: 1 Watch, 2 Study, 3 Test, then its videos, more practice and its sources ----------
+  // What each page says is in assets/sections.js. The step to do now has the orange button.
+  const TICK = '<svg class="tick" aria-hidden="true" width="14" height="11" viewBox="0 0 14 11"><path d="M1.5 5.5l4 4L12.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+  const btnHTML = (x, label, now) => (x.href ? `<a class="btn enter-btn${now ? ' go' : ''}" id="${x.id}" href="${x.href}">${esc(label)}</a>` : `<button class="btn enter-btn${now ? ' go' : ''}" type="button" id="${x.id}">${esc(label)}</button>`);
+  function stepsHTML(s) {
+    const C = window.AA_PAGES[s.id], p = placeOf(s), w = p.watch, st = p.study, t = p.test;
+    const row = (k, n, name, done, text, bar, btn) => `<li class="step3${done ? ' done' : ''}${p.now === k ? ' now' : ''}" data-step="${k}"><div class="s3-h"><span class="s3-n" aria-hidden="true">${done ? TICK : n}</span><h3>${name}${done ? '<span class="sr"> (done)</span>' : ''}</h3></div><p>${text}</p>${bar}${btn}</li>`;
+    const bar = (a, b, words) => `<div class="s3-p">${b ? `<i class="s3-bar" aria-hidden="true"><i style="width:${pct(a, b)}%"></i></i>` : ''}<span>${esc(words)}</span></div>`;
+    const wDone = w.total > 0 && w.seen === w.total, sDone = st.d >= st.n;
+    const watch = w.total
+      ? row('watch', 1, 'Watch', wDone, esc(C.watch.text), bar(w.seen, w.total, `${w.seen ? `${w.seen} of ` : ''}${plural(w.total, 'video')}${w.seen ? ' watched' : ', about 2 minutes each'}`), btnHTML({ id: 'watch-' + s.id }, w.seen || w.begun ? (wDone ? 'Watch again' : 'Continue watching') : 'Start watching', p.now === 'watch'))
+      : row('watch', 1, 'Watch', false, esc(C.watch.none || ''), '', '');
+    const study = row('study', 2, 'Study', sDone, esc(C.study.text), bar(st.d, st.n, st.d ? `${st.d} of ${st.n} ${st.what} done` : `${st.n} ${st.what}`), btnHTML(C.study, st.d ? (sDone ? 'Study again' : 'Continue Study') : 'Start Study', p.now === 'study'));
+    const line = t.pass ? (s.id === 'planning' ? 'All four passed' : `Passed: ${t.best}`) : p.open && p.open[0] ? `${p.open[0]} of ${p.open[1]} answered${t.taken ? `. Best so far: ${t.best}` : ''}` : t.taken ? (s.id === 'planning' ? `${t.best}` : !t.full ? `Short test: ${t.best}. Take the full one` : `Best so far: ${t.best}. You need ${t.need}`) : s.id === 'planning' ? '70 percent on each one to pass' : '70 percent to pass';
+    const test = row('test', 3, 'Test', t.pass, esc(C.test.text), `<div class="s3-p${t.taken && !t.pass ? ' miss' : ''}"><span>${esc(line)}</span></div>`, btnHTML(C.test, p.open && p.open[0] ? 'Continue the test' : t.pass ? 'Test again' : t.taken ? 'Try again' : 'Start the test', p.now === 'test'));
+    return `<ol class="steps3" id="steps3" aria-label="The three steps of this section">${watch}${study}${test}</ol>`;
   }
-  // ---------- SECTION 5: Weight, balance and performance, beside the parked Cessna (performance/) ----------
-  function performanceProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-performance-v1')) || {}; } catch { return {}; } }
-  const PERFORMANCE_STEPS = 53; // Study steps across the 8 skills (performance/ counts the same)
-  const performanceDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
-  const performanceBest = (f) => (f.best && f.best.full != null ? Math.round(f.best.full * 100) : null);
-  function performanceStatus() { const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f); return b != null ? `Best test ${b}%` : d ? `${d} of ${PERFORMANCE_STEPS} steps done` : 'Study and test'; }
-  function renderPerformance($main) {
-    const f = performanceProgress(), d = performanceDone(f), b = performanceBest(f);
-    $main.innerHTML = `<div class="s2">
-      ${secTop('performance')}
-      <section class="cockpit-card" aria-labelledby="wb-h">
-        <div class="ck-body">
-          <h2 id="wb-h">Load the airplane, check the balance, then check the runway</h2>
-          <p>Eight skills beside the parked Cessna 172S: datum, arm and moment; the loading worksheet and the CG envelope; moving a load without changing the weight; pressure and density altitude; takeoff and landing distance from the handbook tables; climb and cruise; and a complete departure decision. You load people, bags and fuel on the model or type exact values, and the worksheet, the envelope, the handbook table and the runway all follow the same numbers.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="performance/" id="start-performance">Open the lessons</a><small>Study gives each skill a worked example, a guided attempt with clues and an attempt of your own with fresh values. Test has 50 scored questions, shuffled, with the computed points hidden until you answer.</small></div>
-          </div>
-          <p class="ck-count" id="wb-status">${b != null ? `Your best full test: ${b}%. ` : ''}${d ? `You have done ${d} of ${PERFORMANCE_STEPS} Study steps. ` : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="wb-videos" aria-labelledby="wbv-h">
-        <div class="bv-hd"><h2 id="wbv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, with the same worksheet, tables and graphs you use in Study. Watch a module, then work its skills. Pending CFI review.</span></div>
+  // the clear finish: what was passed, and what comes next
+  function finishHTML(s) {
+    const p = placeOf(s); if (!p.done) return '';
+    const ns = nextStep(), next = SECTIONS.slice(s.n).find((x) => x.built && !placeOf(x).done) || (ns.next && ns.next.s);
+    return `<section class="sec-done" aria-labelledby="sd-h"><span class="sd-t" aria-hidden="true">${TICK}</span><div><h2 id="sd-h">${next ? `Section ${s.n} is finished` : 'You have finished the whole course'}</h2><p>${s.id === 'planning' ? 'You passed all four capstones.' : `You passed the test with ${esc(p.test.best)}.`} ${next ? `You have finished ${ns.done.length} of ${SECTIONS.length} sections.` : `All ${SECTIONS.length} sections are finished.`}</p></div>
+      ${next ? `<a class="btn go" href="${secHref(next.id)}">Go to Section ${next.n}: ${esc(next.title)}</a>` : '<a class="btn go" href="test-yourself/">Fly the whole trip in Test Yourself</a>'}</section>`;
+  }
+  const videosHTML = (C) => (C.videos ? `<section class="bvids" id="${C.videos.id}" aria-labelledby="${C.videos.id}-h">
+        <div class="bv-hd"><h2 id="${C.videos.id}-h">${esc(C.videos.h)}</h2><span class="small bv-count"></span><span class="small bv-cfi">Not yet checked by a flight instructor.</span></div>
         <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="wb-src-h">
-        <h2 id="wb-src-h">Where the facts come from</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I Task F (performance and limitations).</li>
-          <li><b>Limits</b> (maximum weight, CG range, seat and baggage limits, fuel) are from the FAA Type Certificate Data Sheet 3A12 and the Cessna Model 172S Information Manual. The handbook sample loading is from the 172S Section 6 pages filed in an NTSB public docket.</li>
-          <li><b>Not yet checked against a Cessna page:</b> the baggage-area arms (95 and 123 in, from flight-school worksheets) and the takeoff, landing and climb tables (a third-party transcription that matches the Information Manual’s summary figures). Every screen that uses them says so.</li>
-          <li><b>The empty weight</b> of the course airplane (1,705.0 lb at 40.00 in) is made up for practice. Always use your own airplane’s current weight and balance record and its own handbook.</li>
-          <li><b>Explanations</b> come from the FAA’s <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapters 10 and 11), and the fuel rule from 14 CFR 91.151. The 50% runway margin is a course rule of thumb, not a regulation.</li>
-        </ul>
-      </section>
-      ${sectionNav('performance')}
+      </section>` : '');
+  const moreHTML = (C) => (C.more ? `<section class="more-ways" aria-labelledby="mw-h"><h2 id="mw-h">More practice</h2><ul>${C.more.map((m) => `<li><div><h3>${esc(m.h)}</h3><p>${esc(m.text)}</p></div><a class="btn ghost" id="${m.id}" href="${m.href}">${esc(m.label)}</a></li>`).join('')}</ul></section>` : '');
+  const sourcesHTML = (C) => (C.sources ? `<section class="ck-sources" aria-labelledby="src-h"><h2 id="src-h">Where the facts come from</h2><ul>${C.sources.map((x) => `<li>${x}</li>`).join('')}</ul></section>` : '');
+  function renderPage($main, s) {
+    const C = window.AA_PAGES[s.id];
+    $main.innerHTML = `<div class="s2" data-section="${s.id}">
+      ${secTop(s.id)}
+      <div id="sec-finish">${finishHTML(s)}</div>
+      <section class="way" aria-labelledby="way-h"><h2 id="way-h">${esc(C.lead)}</h2><div id="way-steps">${stepsHTML(s)}</div>
+        <p class="ck-count">Passing the test finishes this section. You can go back to any step. Your progress is saved in this browser.</p></section>
+      ${videosHTML(C)}
+      ${moreHTML(C)}
+      ${sourcesHTML(C)}
+      ${sectionNav(s.id)}
     </div>`;
-    if (window.AAPerformanceVideos) window.AAPerformanceVideos.mount($main.querySelector('#wb-videos'));
+    wireVideos($main, s);
+    window.scrollTo(0, 0);
+  }
+  // the player tells the page when a video has been watched, so step 1 counts it at once
+  function wireVideos($main, s) {
+    const C = window.AA_PAGES[s.id], box = C.videos && $main.querySelector('#' + C.videos.id), V = C.videos && window[C.videos.mount];
+    const draw = () => { $main.querySelector('#way-steps').innerHTML = stepsHTML(s); $main.querySelector('#sec-finish').innerHTML = finishHTML(s); wire(); };
+    const wire = () => $main.querySelector('#watch-' + s.id)?.addEventListener('click', () => V.resume(box));
+    if (V) V.mount(box, { onWatched: draw, study: C.study.href });
+    wire();
   }
   // previous and next section, always in today's order
   function sectionNav(id) {
@@ -470,57 +477,10 @@ window.AACourse = (() => {
       const open = x.built || isDev(), pic = `<span class="sn-pic"><img src="assets/home/sec-${x.id}-ws.webp" alt="" width="1000" height="359" loading="lazy" decoding="async"></span>`;
       const t = `<span class="sn-t"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b>${open ? '' : '<i>Coming later</i>'}</span>`;
       const cls = `sec-nav-${dir}${DARK_SKY.has(x.id) ? ' dark-sky' : ''}`, sky = `style="--sky:${SEC_SKY[x.id]}"`;
-      return open ? `<a class="${cls}" ${sky} href="#/course/${x.n}">${pic}${t}</a>` : `<span class="${cls} later" ${sky}>${pic}${t}</span>`;
+      return open ? `<a class="${cls}" ${sky} href="${secHref(x.id)}">${pic}${t}</a>` : `<span class="${cls} later" ${sky}>${pic}${t}</span>`;
     };
     return `<nav class="sec-nav" aria-label="Sections">${link(prev, 'prev')}${link(next, 'next')}</nav>`;
   }
-  function renderSection2($main) {
-    $main.innerHTML = `<div class="s2">
-      ${secTop('judgment')}
-      <section class="cockpit-card" aria-labelledby="ck-h">
-        <div class="ck-body">
-          <h2 id="ck-h">Learn the idea, then make the call from the left seat</h2>
-          <p>How a private pilot decides whether to go, when to turn back or divert, and what to do about pressure, fatigue and weather. Study a briefing built from the flight, then fly that guided flight in the Cessna 172, where the decisions are yours.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="flight/?start=study" id="start-study">Study for This Flight</a><small>16 short cards, in the order the flight reaches them: every word and idea you will meet. Start here if the words are new to you.</small></div>
-            <div><a class="btn enter-btn" href="flight/?start=fly" id="start-flight">Start Guided Flight</a><small>The airplane flies itself. You read the briefing and make the pilot’s decisions.</small></div>
-          </div>
-          <p class="ck-count"><a href="flight/">Resume a study card or restart the flight</a>. Progress is saved in this browser.</p>
-          <div class="ck-flight"><h3>Practice the full question bank</h3><p id="ck-practice">Every question in the section, answered from the left seat in cruise: short sessions of 10, by topic, or the ones you missed. ${judgmentAnswered() ? `You’ve answered ${judgmentAnswered()} so far.` : ''}</p>
-          <a class="btn" href="cockpit/" id="enter-cockpit">Enter cockpit<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a></div>
-        </div>
-      </section>
-      <section class="bvids" id="jd-videos" aria-labelledby="jdv-h">
-        <div class="bv-hd"><h2 id="jdv-h">Videos: judgment and risk, from zero</h2><span class="small bv-count">85 short videos, about 2 minutes each</span><span class="small">Seventeen parts of five, in order. Watch them first, then Study: same words, same airplane, same flight to lunch. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="ck-src-h">
-        <h2 id="ck-src-h">Where the questions come from</h2>
-        <p id="ck-bank">Every question is labelled with its source.</p>
-        <ul>
-          <li><b>Official FAA samples</b> are copied word for word from the FAA’s published sample tests, dated 8/10/2021. The FAA publishes them without answers, so each answer is worked out from the FAA reference shown with it. The FAA doesn’t say whether any sample appeared on a real test, and neither do we.</li>
-          <li><b>Study-book questions</b>: none. Reproducing questions from ASA’s <i>Private Pilot Test Prep 2027–2028</i> or Gleim’s <i>Private Pilot FAA Knowledge Test Prep</i> (2026) needs the publisher’s written permission.</li>
-          <li><b>Original practice questions</b> are written for this course. Each cites the FAA handbook, AIM paragraph or regulation behind its answer and maps to an objective in the Private Pilot ACS (FAA-S-ACS-6C).</li>
-          <li>This is <b>FAA-aligned practice</b>. The FAA does not publish its live test questions, so no bank can claim to contain them. <a href="https://github.com/Bahtapae/aviation-academy/blob/main/docs/pilot-judgment-bank.md">See which objectives the bank covers, question by question</a>.</li>
-        </ul>
-      </section>
-      ${sectionNav('judgment')}
-    </div>`;
-    fetch('cockpit/bank-summary.json').then((r) => (r.ok ? r.json() : null)).then((b) => {
-      const el = document.getElementById('ck-bank'); if (!b || !el) return;
-      el.textContent = `The bank has ${b.total} questions: ${b.official} official FAA samples, ${b.published} study-book questions and ${b.original} original practice questions, covering ${b.objectives} objectives from the Private Pilot ACS. ${b.storm} of them show the storm.`;
-    }).catch(() => {});
-    if (window.AAJudgmentVideos) window.AAJudgmentVideos.mount($main.querySelector('#jd-videos'));
-    document.getElementById('enter-cockpit').addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || reduced()) return;
-      e.preventDefault();
-      const f = document.createElement('div'); f.className = 'page-fade'; document.body.appendChild(f);
-      requestAnimationFrame(() => f.classList.add('on'));
-      setTimeout(() => { location.href = 'cockpit/'; }, 520);
-    });
-    window.scrollTo(0, 0);
-  }
-
   // ---------- illustrations (drawn from simple shapes so they follow the light and dark themes) ----------
   function planeSVG(x, y, s = 1) {
     // side view of a high-wing trainer, nose to the right
@@ -553,18 +513,18 @@ window.AACourse = (() => {
 
   // ---------- SECTION 1 content ----------
   const SRC = {
-    '61.113': ['14 CFR 61.113: Private pilot privileges and limitations', 'https://www.law.cornell.edu/cfr/text/14/61.113'],
-    '61.3': ['14 CFR 61.3(e): Instrument rating requirement', 'https://www.law.cornell.edu/cfr/text/14/61.3'],
-    '61.89': ['14 CFR 61.89: Student pilot limitations', 'https://www.law.cornell.edu/cfr/text/14/61.89'],
-    '61.105': ['14 CFR 61.105: Private pilot aeronautical knowledge', 'https://www.ecfr.gov/current/title-14/part-61/section-61.105'],
-    '61.35': ['14 CFR 61.35: Knowledge test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.35'],
-    '61.39': ['14 CFR 61.39: Practical test prerequisites', 'https://www.law.cornell.edu/cfr/text/14/61.39'],
-    '61.23': ['14 CFR 61.23: Medical certificates', 'https://www.law.cornell.edu/cfr/text/14/61.23'],
-    '61.83': ['14 CFR 61.83: Student pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.83'],
-    '61.87': ['14 CFR 61.87: Solo requirements for student pilots', 'https://www.law.cornell.edu/cfr/text/14/61.87'],
-    '61.93': ['14 CFR 61.93: Solo cross-country requirements', 'https://www.law.cornell.edu/cfr/text/14/61.93'],
-    '61.103': ['14 CFR 61.103: Private pilot eligibility', 'https://www.law.cornell.edu/cfr/text/14/61.103'],
-    '61.109': ['14 CFR 61.109: Aeronautical experience', 'https://www.law.cornell.edu/cfr/text/14/61.109'],
+    '61.113': ['14 CFR 61.113: Private pilot privileges and limitations', 'https://www.ecfr.gov/current/title-14/section-61.113'],
+    '61.3': ['14 CFR 61.3(e): Instrument rating requirement', 'https://www.ecfr.gov/current/title-14/section-61.3'],
+    '61.89': ['14 CFR 61.89: Student pilot limitations', 'https://www.ecfr.gov/current/title-14/section-61.89'],
+    '61.105': ['14 CFR 61.105: Private pilot aeronautical knowledge', 'https://www.ecfr.gov/current/title-14/section-61.105'],
+    '61.35': ['14 CFR 61.35: Knowledge test prerequisites', 'https://www.ecfr.gov/current/title-14/section-61.35'],
+    '61.39': ['14 CFR 61.39: Practical test prerequisites', 'https://www.ecfr.gov/current/title-14/section-61.39'],
+    '61.23': ['14 CFR 61.23: Medical certificates', 'https://www.ecfr.gov/current/title-14/section-61.23'],
+    '61.83': ['14 CFR 61.83: Student pilot eligibility', 'https://www.ecfr.gov/current/title-14/section-61.83'],
+    '61.87': ['14 CFR 61.87: Solo requirements for student pilots', 'https://www.ecfr.gov/current/title-14/section-61.87'],
+    '61.93': ['14 CFR 61.93: Solo cross-country requirements', 'https://www.ecfr.gov/current/title-14/section-61.93'],
+    '61.103': ['14 CFR 61.103: Private pilot eligibility', 'https://www.ecfr.gov/current/title-14/section-61.103'],
+    '61.109': ['14 CFR 61.109: Aeronautical experience', 'https://www.ecfr.gov/current/title-14/section-61.109'],
     'matrix': ['FAA Airman Knowledge Testing Matrix (PAR: 60 questions, 2.0 hours, 70%, age 15)', 'https://www.faa.gov/training_testing/testing/testing_matrix'],
     'acs': ['Private Pilot Airplane ACS, FAA-S-ACS-6C (effective May 31, 2024), Appendix 1', 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf'],
     'phak1': ['Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Ch. 1, pp. 1-16 to 1-24', 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak'],
@@ -717,238 +677,20 @@ window.AACourse = (() => {
     { q: 'Quick check', short: 'Quick check' },
   ];
 
-  // ---------- SECTION 6: Weather and weather reports, from the seat of the Cessna (weather/) ----------
-  function weatherProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-weather-v1')) || {}; } catch { return {}; } }
-  const WEATHER_STEPS = 68; // Study steps across the 12 lessons (weather/ counts the same)
-  const weatherDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
-  const weatherBest = (f) => (f.best != null ? Math.round(f.best * 100) : null);
-  function weatherStatus() { const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f); return b != null ? `Best test ${b}%` : d ? `${d} of ${WEATHER_STEPS} steps done` : 'Study and test'; }
-  function renderWeather($main) {
-    const f = weatherProgress(), d = weatherDone(f), b = weatherBest(f);
-    $main.innerHTML = `<div class="s2">
-      ${secTop('weather')}
-      <section class="cockpit-card" aria-labelledby="wx-h">
-        <div class="ck-body">
-          <h2 id="wx-h">See it through the windshield, then read it in the report</h2>
-          <p>Twelve lessons at one fictional airport, built on the FAA Aviation Weather Handbook. Each puts three things side by side: what the pilot sees from the Cessna 172S, what the atmosphere is doing, and what the report, forecast or chart says for the same moment. You select the group that sets the ceiling and its layer lights up; you move your arrival along a forecast and the group that applies follows; you finish with a flight briefing over a ridge, then change the departure time and brief it again.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="weather/#study" id="start-weather">Study</a><small>Each lesson has a worked example, a guided attempt and a fresh case in the same workspace.</small></div>
-            <div><a class="btn enter-btn" href="weather/#test" id="test-weather">Test</a><small>50 scored questions, reshuffled each time. The raw report stays visible; the evidence is marked after you answer.</small></div>
-          </div>
-          <p class="ck-count" id="wx-status">${b != null ? `Your best full test: ${b}%. ` : ''}${d ? `You have done ${d} of ${WEATHER_STEPS} Study steps. ` : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="wx-videos" aria-labelledby="wxv-h">
-        <div class="bv-hd"><h2 id="wxv-h">Videos</h2><span class="small bv-count">25 short videos, about 2 minutes each</span><span class="small">Five modules of five, at the same airport, ridge and sky as the lessons. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="wx-src-h">
-        <h2 id="wx-src-h">Where the facts come from</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I Task C (weather information).</li>
-          <li><b>How weather works and how each product is read</b> come from the FAA <i>Aviation Weather Handbook</i> (FAA-H-8083-28B): chapters 3, 11 to 13, 16, 18 to 20, 22 and 24 to 28. Every lesson and every question names the section it rests on.</li>
-          <li><b>The 50 questions:</b> 6 are FAA sample questions for the Private Pilot Airplane test, used word for word. The FAA publishes no answer key, so each answer is checked against the handbook. 1 is adapted from an FAA sample question with this course’s own forecast. 43 are written for this course.</li>
-          <li><b>Everything else is simulated.</b> Aviationary Field (KXYZ), Cedar Flats (KXYW), the ridge between them and all their reports, forecasts, advisories and charts are made up for practice. The pictures are drawn from those reports. Never use this section to plan a real flight.</li>
-          <li><b>Rules of thumb</b> are labelled where they appear: treating an airport report older than about two hours as stale is this course’s own rule, not an FAA one.</li>
-        </ul>
-      </section>
-      ${sectionNav('weather')}
-    </div>`;
-    if (window.AAWeatherVideos) window.AAWeatherVideos.mount($main.querySelector('#wx-videos'));
-  }
-  // ---------- SECTION 7: Airports and radio communication, from the seat of the Cessna (airports/) ----------
-  function airportsProgress() { try { return JSON.parse(localStorage.getItem('aviation-academy-airports-v1')) || {}; } catch { return {}; } }
-  const AIRPORTS_PARTS = 30; // 10 Study activities, each with an example, a guided try and a fresh case (airports/ counts the same)
-  const airportsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
-  function airportsStatus() { const f = airportsProgress(), d = airportsDone(f); return f.testBest != null ? `Best test ${f.testBest} of 50` : d ? `${d} of ${AIRPORTS_PARTS} parts done` : 'Study, test and flight'; }
-  function renderAirports($main) {
-    const f = airportsProgress(), d = airportsDone(f), best = f.testBest, flown = f.flight && f.flight.done;
-    $main.innerHTML = `<div class="s2">
-      ${secTop('airports')}
-      <section class="cockpit-card" aria-labelledby="ap-h">
-        <div class="ck-body">
-          <h2 id="ap-h">Hear it on the radio, find it on the airport</h2>
-          <p>Ten activities at two fictional airports, one with a control tower and one without. You sit in the Cessna 172S, listen to recorded radio calls, and tie each phrase to the thing it points at: a sign, a painted line, a place on the airport diagram, an airplane in the pattern. You read clearances back, decide where to stop, notice when a call was not for you, and ask when something is unclear. Then a Test of 50 questions, and one flight from the towered airport to the one without a tower. Every call has a written transcript.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="airports/#study" id="start-airports">Study</a><small>Each activity has a worked example, a guided try and a fresh case in the same cockpit.</small></div>
-            <div><a class="btn enter-btn" href="airports/#test" id="test-airports">Test</a><small>50 questions in real situations at both airports. After each answer you see the evidence that decides it.</small></div>
-            <div><a class="btn enter-btn" href="airports/#flight" id="flight-airports">Flight</a><small>From the ramp at the towered airport to parking at the one without a tower: the radio and the decisions are yours.</small></div>
-            <div><a class="btn enter-btn" href="airports/#preview" id="warm-airports">Warm-up taxi</a><small>One short taxi with Ground at Aviationary Field: a route, a hold line, and a call for somebody else.</small></div>
-          </div>
-          <p class="ck-count" id="ap-status">${best != null ? `Your best Test: ${best} of 50. ` : ''}${d ? `You have done ${d} of ${AIRPORTS_PARTS} Study parts. ` : ''}${flown ? 'You have flown the flight to Cedar Flats. ' : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="ap-videos" aria-labelledby="apv-h">
-        <div class="bv-hd"><h2 id="apv-h">Videos: the radio, from zero</h2><span class="small bv-count">55 short videos, about 2 minutes each</span><span class="small">Eleven parts of five, in order. Start with the first one if you have never heard an airplane radio. Same airports, voices and calls as Study. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="ap-src-h">
-        <h2 id="ap-src-h">Where the facts come from</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C): taxiing (Area II, Task D), communications, light signals and runway lighting (Area III, Task A) and traffic patterns (Area III, Task B).</li>
-          <li><b>Signs, markings, lights and radio procedures</b> come from the FAA <i>Aeronautical Information Manual</i> (chapters 2, 4, 5 and 7), the Pilot/Controller Glossary, Advisory Circular 90-66C for airports without a tower, and 14 CFR part 91. Controller wording follows FAA Order JO 7110.65. Every activity names the paragraphs it rests on.</li>
-          <li><b>Everything else is simulated.</b> Aviationary Field (KXYZ) and Cedar Flats (KXYW), their diagrams, frequencies, call signs and radio calls are made up for practice. The voices are computer-generated. Never use this section to find your way at a real airport.</li>
-          <li><b>Drawn larger than life</b> so that they can be seen on a screen: the tower’s signal light, the airport’s lights, and airplanes that are far away.</li>
-        </ul>
-      </section>
-      ${sectionNav('airports')}
-    </div>`;
-    if (window.AAAirportsVideos) window.AAAirportsVideos.mount($main.querySelector('#ap-videos'));
-  }
-  // ---------- SECTION 8: Airspace and the rules of the air, a 3D airspace beside a sectional-style chart (airspace/) ----------
-  function airspaceProgress() { try { const x = JSON.parse(localStorage.getItem('aviation-academy-airspace-v1')); return x && x.v === 1 ? x : {}; } catch { return {}; } }
-  const AIRSPACE_PARTS = 5, AIRSPACE_QS = 30;   // airspace/ counts a Study part done once its "on your own" try is answered
-  const airspaceDone = (f) => Object.values(f.study || {}).filter((x) => x && x.own).length;
-  function airspaceStatus() { const f = airspaceProgress(), d = airspaceDone(f); return f.testBest != null ? `Best test ${f.testBest} of ${AIRSPACE_QS}` : d ? `${d} of ${AIRSPACE_PARTS} parts done` : 'Explore, study and test'; }
-  function renderAirspace($main) {
-    const f = airspaceProgress(), d = airspaceDone(f), best = f.testBest, mid = f.test && !f.test.done ? Object.keys(f.test.answers || {}).length : 0;
-    $main.innerHTML = `<div class="s2">
-      ${secTop('airspace')}
-      <section class="cockpit-card" aria-labelledby="as-h">
-        <div class="ck-body">
-          <h2 id="as-h">See the airspace you can’t see</h2>
-          <p>One fictional region in 3D: Class B, C and D shells stacked over its airports, Class E floors, Class G underneath, restricted and prohibited areas, a MOA and a wildfire TFR. Beside it is the same region on a sectional-style chart. Pick a line on the chart and its shell lights up in 3D, and the other way round. Then decide, scene by scene, whether the Cessna may fly on: go, ask first, or stay out.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="airspace/#study" id="study-airspace">Study</a><small>Five parts: the classes, VFR weather minimums, special use airspace and TFRs, speed limits, cruising altitudes and NOTAMs, and boundary decisions. Each has a worked example, a try with clues and one on your own.</small></div>
-            <div><a class="btn enter-btn" href="airspace/#test" id="test-airspace">Test</a><small>${mid ? `Carry on: ${mid} of ${AIRSPACE_QS} answered. ` : ''}${AIRSPACE_QS} questions on the topics most likely on the FAA knowledge test. Each one is a short scene; after you answer, the airspace that decides it lights up.</small></div>
-            <div><a class="btn enter-btn" href="airspace/#explore" id="explore-airspace">Explore</a><small>Turn the 3D airspace and the chart freely, switch the tower’s clock to night, and show the TFR.</small></div>
-          </div>
-          <p class="ck-count" id="as-status">${best != null ? `Your best Test: ${best} of ${AIRSPACE_QS}. ` : ''}${d ? `You have done ${d} of ${AIRSPACE_PARTS} Study parts. ` : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="as-videos" aria-labelledby="asv-h">
-        <div class="bv-hd"><h2 id="asv-h">Videos: airspace, from zero</h2><span class="small bv-count">65 short videos, about 2 minutes each</span><span class="small">Thirteen parts of five, in order. Start with the first one if you have never heard the word airspace. Same region, chart and airports as Study. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="as-src-h">
-        <h2 id="as-src-h">Where the facts come from</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I, Task E (National Airspace System) and Task D (cross-country planning), and the FAA’s published sample questions for the private pilot test.</li>
-          <li><b>Every rule</b> comes from 14 CFR (parts 61, 71, 73 and 91: 91.117, 91.129 to 91.137, 91.155 to 91.159, 91.215, 91.225) and the FAA <i>Aeronautical Information Manual</i>, chapters 3 and 5. Every question and Study step names its source and links to it.</li>
-          <li><b>The FAA does not publish its real test questions.</b> “Most likely” here means the topics the ACS names and the FAA sample questions ask about, written as new questions.</li>
-          <li><b>Everything else is made up for practice.</b> The region, its airports, airspace, hours and frequencies are fictional, and the chart only imitates a sectional. Heights in 3D are stretched 8 times so the shells can be seen. Never use this section to plan a real flight.</li>
-        </ul>
-      </section>
-      ${sectionNav('airspace')}
-    </div>`;
-    if (window.AAAirspaceVideos) window.AAAirspaceVideos.mount($main.querySelector('#as-videos'));
-  }
-  // ---------- SECTION 9: Charts and navigation, one fictional cross-country leg on a chart beside the 3D land (navigation/) ----------
-  // The store: { v: 1, study: { '1'..'6': { ..., fin } }, test, testBest, navlog, practice }. A Study part counts once fin is
-  // true (every kind of step in it done); the section counts as finished once its Test has a score, as Sections 7 and 8.
-  function navigationProgress() { try { const x = JSON.parse(localStorage.getItem('aviation-academy-navigation-v1')); return x && x.v === 1 ? x : {}; } catch { return {}; } }
-  const NAV_PARTS = 6, NAV_QS = 40;
-  const navigationDone = (f) => Object.values(f.study || {}).filter((x) => x && x.fin).length;
-  function navigationStatus() { const f = navigationProgress(), d = navigationDone(f); return f.testBest != null ? `Best test ${f.testBest} of ${NAV_QS}` : d ? `${d} of ${NAV_PARTS} parts done` : 'Study, test and explore'; }
-  function renderNavigation($main) {
-    const f = navigationProgress(), d = navigationDone(f), best = f.testBest, mid = f.test && !f.test.done ? Object.keys(f.test.answers || {}).length : 0;
-    $main.innerHTML = `<div class="s2">
-      ${secTop('navigation')}
-      <section class="cockpit-card" aria-labelledby="nv-h">
-        <div class="ck-body">
-          <h2 id="nv-h">Read the chart, then find it out the window</h2>
-          <p>One cross-country leg in a fictional region: from Aviationary Field past Ridge Pass to Cedar Flats. The chart is on one side and the same land in 3D on the other. Pick a symbol and it lights up in both. Measure the course with a plotter, correct for the wind, work the time and fuel on an E6B, fill in a nav log, then fly the leg. Check yourself against landmarks, use the VOR and GPS, and divert when the weather turns.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="navigation/#study" id="study-navigation">Study</a><small>Six parts: reading the chart; wind and heading; time, speed and fuel; flying the leg (pilotage and dead reckoning); VOR and GPS; diverting and getting found. Each has a worked example, a guided try and one on your own.</small></div>
-            <div><a class="btn enter-btn" href="navigation/#test" id="test-navigation">Test</a><small>${mid ? `Carry on: ${mid} of ${NAV_QS} answered. ` : ''}${NAV_QS} questions in the FAA knowledge test’s style: 30 on this section’s chart and 10 on real FAA test figures. The plotter and the E6B are there, as on the real test. After each answer, the evidence lights up and a link takes you to the Study step that teaches it.</small></div>
-            <div><a class="btn enter-btn" href="navigation/#explore" id="explore-navigation">Explore</a><small>Plan your own route with wind and fly it in 3D, play “Where am I?” for as long as you like, and turn the VOR’s course knob anywhere in the region.</small></div>
-          </div>
-          <p class="ck-count" id="nv-status">${best != null ? `Your best Test: ${best} of ${NAV_QS}. ` : ''}${d ? `You have done ${d} of ${NAV_PARTS} Study parts. ` : ''}Progress and your nav log are saved in this browser.</p>
-        </div>
-      </section>
-      <section class="bvids" id="nv-videos" aria-labelledby="nvv-h">
-        <div class="bv-hd"><h2 id="nvv-h">Videos: charts and navigation, from zero</h2><span class="small bv-count">75 short videos, about 2 minutes each</span><span class="small">Fifteen parts of five, in order. Start with the first one if you have never held a chart. Same region, chart and trip as Study. Pending CFI review.</span></div>
-        <div class="bv-body"><p class="small">Loading the video list…</p></div>
-      </section>
-      <section class="ck-sources" aria-labelledby="nv-src-h">
-        <h2 id="nv-src-h">What’s real and what’s made up</h2>
-        <ul>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I, Task D (cross-country flight planning) and Area VI (navigation: pilotage and dead reckoning, navigation systems and radar services, diversion, lost procedures), and the FAA’s published sample questions for the private pilot test.</li>
-          <li><b>Every fact about charts and navigation</b> comes from FAA sources, linked on each step and question: the <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapter 16), the <i>Aeronautical Chart Users’ Guide</i>, the <i>Aeronautical Information Manual</i> and 14 CFR. The Cessna’s numbers come from the Cessna 172S handbook.</li>
-          <li><b>Real:</b> the 10 test questions on FAA figures use the FAA’s own Airman Knowledge Testing Supplement (FAA-CT-8080-2H). The figures are linked, not copied.</li>
-          <li><b>The FAA does not publish its real test questions.</b> These are new questions written from the ACS, the FAA sample questions and the handbooks.</li>
-          <li><b>Made up for practice:</b> the region, its airports, frequencies, VOR, coordinates and the 10° West variation are fictional, and the chart only imitates a sectional. Heights in 3D are stretched 8 times. Never use this section to plan a real flight.</li>
-        </ul>
-      </section>
-      ${sectionNav('navigation')}
-    </div>`;
-    if (window.AANavigationVideos) window.AANavigationVideos.mount($main.querySelector('#nv-videos'));
-  }
-  // ---------- SECTION 11: Plan a complete flight, one practice cross-country in ten steps, then four capstones (planning/) ----------
-  // The store: { v: 1, scenarios: { 'practice-tqe-sux': { steps: { '1'..'10': { done } } } }, caps: { 'cap-1'..: { best } },
-  // checkride: { result }, logbook }. The section counts as finished once all four capstones have a score.
-  function planningProgress() { try { const x = JSON.parse(localStorage.getItem('aviation-academy-planning-v1')); return x && x.v === 1 ? x : {}; } catch { return {}; } }
-  const PLAN_STEPS = 10, PLAN_CAPS = 4;
-  const planningSteps = (f) => Object.values(f.scenarios?.['practice-tqe-sux']?.steps || {}).filter((x) => x && x.done).length;
-  const planningCaps = (f) => Object.values(f.caps || {}).filter((x) => x && x.best).length;
-  function planningStatus() { const f = planningProgress(), d = planningSteps(f), c = planningCaps(f); return f.checkride?.result?.pass ? 'Checkride passed' : c ? `${c} of ${PLAN_CAPS} capstones done` : d ? `${d} of ${PLAN_STEPS} steps done` : 'Ten steps, then four capstones'; }
-  function renderPlanning($main) {
-    const f = planningProgress(), d = planningSteps(f), c = planningCaps(f), ride = f.checkride?.result;
-    $main.innerHTML = `<div class="s2">
-      ${secTop('planning')}
-      <section class="cockpit-card" aria-labelledby="pl-h">
-        <div class="ck-body">
-          <h2 id="pl-h">Plan a whole cross-country flight, start to finish</h2>
-          <p>Everything from the earlier sections comes together on one real-world trip from Tekamah, Nebraska, to Sioux City, Iowa, on an FAA test chart. Ten steps take you from the mission and your personal minimums through the weather, the route, the nav log, performance, weight and balance, fuel and the NOTAMs, to filing and flying the plan. Each step teaches first, then you work it, and a mistake points you to the lesson that explains it.</p>
-          <div class="ck-ways">
-            <div><a class="btn enter-btn" href="planning/#/1" id="steps-planning">${d ? (d === PLAN_STEPS ? 'Go over the ten steps' : 'Carry on with the steps') : 'Start the ten steps'}</a><small>Ten steps on one practice flight, with an E6B, a plotter on the chart and a hint ladder. Your answers carry forward from step to step, so one early slip costs you once, not on every later line.</small></div>
-            <div><a class="btn enter-btn" href="planning/#/cap" id="caps-planning">Capstones</a><small>Four whole flights on your own, from a short local hop to a high, hot and heavy mountain trip: new numbers on every retry, no lessons in view, hints that cost points, and a score by task with every mistake explained.</small></div>
-            <div><a class="btn enter-btn" href="planning/#/checkride" id="checkride-planning">Checkride</a><small>Opens after the four capstones: a timed plan with no hints, then an examiner’s “why” questions about your own plan, each tied to the ACS.</small></div>
-          </div>
-          <p class="ck-count" id="pl-status">${ride ? `Checkride: ${ride.pass ? 'passed' : 'not passed yet'}. ` : ''}${c ? `You have done ${c} of ${PLAN_CAPS} capstones. ` : ''}${d ? `You have done ${d} of ${PLAN_STEPS} steps. ` : ''}Progress, your kneeboard card and your logbook are saved in this browser.</p>
-        </div>
-      </section>
-      <section class="ck-sources" aria-labelledby="pl-src-h">
-        <h2 id="pl-src-h">What’s real and what’s made up</h2>
-        <ul>
-          <li><b>Training only.</b> This section is not for planning or flying a real flight. It uses fixed practice data: no live weather, NOTAMs or charts.</li>
-          <li><b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I, Tasks C to F (weather, cross-country planning, the National Airspace System, performance and limitations), and Area VI, Task C (diversion).</li>
-          <li><b>Every fact comes from FAA public sources</b>, linked from each lesson: the <i>Pilot’s Handbook of Aeronautical Knowledge</i>, the <i>Aeronautical Information Manual</i>, 14 CFR Part 91, the ACS, the <i>Aeronautical Chart Users’ Guide</i>, the Chart Supplements and the FAA’s knowledge testing supplement. Where a number could not be confirmed, the page says so with a VERIFY note.</li>
-          <li><b>Real FAA material:</b> the charts are FAA testing supplement Figures 78 and 80, and the airplane is the supplement’s sample airplane with its own charts, not a Cessna 172. The charts are old test figures, not current charts.</li>
-          <li><b>Made up for practice:</b> the people, loads, weather reports, forecasts and NOTAMs. The lessons are waiting for a flight instructor’s review.</li>
-        </ul>
-      </section>
-      ${sectionNav('planning')}
-    </div>`;
-  }
   // ---------- SECTION 1 view ----------
   let $root = null, revisitFrom = null;
   function renderSection($main, key, sub) {
     document.documentElement.classList.remove('is-home'); homeOff?.(); homeOff = null;
     const sec = resolve(key ?? 1);
-    if (!sec) { $main.innerHTML = `<section class="page"><h1>Not found</h1><p>There’s no section called that.</p><p><a class="btn" href="#/course/1">Go to section 1</a></p></section>`; return; }
-    if (sec.id === 'judgment') return renderSection2($main);
-    if (sec.id === 'basics') return renderSection3($main);
-    if (sec.id === 'flight') { renderFlight($main); window.scrollTo(0, 0); return; }
-    if (sec.id === 'systems') { renderSystems($main); window.scrollTo(0, 0); return; }
-    if (sec.id === 'performance') { renderPerformance($main); window.scrollTo(0, 0); return; }
-    if (sec.id === 'weather') { renderWeather($main); window.scrollTo(0, 0); return; }
-    if (sec.id === 'airports') { renderAirports($main); window.scrollTo(0, 0); return; }
-    if (sec.id === 'airspace') { renderAirspace($main); window.scrollTo(0, 0); return; }
-    if (sec.id === 'navigation') { renderNavigation($main); window.scrollTo(0, 0); return; }
-    if (sec.id === 'planning') { renderPlanning($main); window.scrollTo(0, 0); return; }
-    if (sec.id !== 'becoming') {
-      $main.innerHTML = `<div class="s2">${secTop(sec.id)}
-        <section class="cockpit-card is-later" aria-labelledby="cl-h">
-          <div class="ck-body"><h2 id="cl-h">This section is coming later</h2>
-            <p>The course opens one section at a time, and each one is checked against FAA sources and tested before it opens. Until then, the sections before it are open.</p>
-            <div class="ck-ways"><div><a class="btn enter-btn" href="#/">Back to the course</a></div></div></div>
-        </section>${sectionNav(sec.id)}</div>`;
-      window.scrollTo(0, 0); return;
-    }
+    if (!sec) { $main.innerHTML = `<section class="page"><h1>Not found</h1><p>There’s no section called that.</p><p><a class="btn" href="${secHref('becoming')}">Go to section 1</a></p></section>`; return; }
+    if (sec.id !== 'becoming') return renderPage($main, sec);
     const st = s1();
     if (sub != null && !isNaN(sub)) st.part = Math.max(0, Math.min(3, sub - 1));
-    const pr1 = s1Progress();
-    $main.innerHTML = `<div class="s1">
+    $main.innerHTML = `<div class="s1" data-section="becoming">
       ${secTop('becoming')}
-      <section class="cockpit-card" aria-labelledby="s1-h">
-        <div class="ck-body">
-          <h2 id="s1-h">What the certificate lets you do, and how you earn it</h2>
-          <p>Four short parts. Decide which flights a private pilot may make, follow the two tracks from the first lesson to the checkride, sort what the knowledge test and the checkride each cover, then check yourself with five questions.</p>
-          <div class="ck-ways"><div><button class="btn enter-btn" type="button" id="s1-go">${pr1.done ? 'Go over it again' : pr1.started ? `Continue with part ${st.part + 1}` : 'Start part 1'}</button><small>Each part takes a few minutes. Every rule links to the FAA source it comes from.</small></div></div>
-          <p class="ck-count">${pr1.done ? 'You have finished this section. ' : pr1.started ? `You have done ${pr1.count} of 4 parts. ` : ''}Progress is saved in this browser.</p>
-        </div>
-      </section>
+      <div id="sec-finish">${finishHTML(sec)}</div>
+      <section class="way" aria-labelledby="way-h"><h2 id="way-h">${esc(window.AA_PAGES.becoming.lead)}</h2><div id="way-steps">${stepsHTML(sec)}</div>
+        <p class="ck-count">Passing the test finishes this section. You can go back to any step. Your progress is saved in this browser.</p></section>
       <div class="s1-main">
       <nav class="parts s1-head" id="s1-parts" aria-label="Parts of this section"><ol id="parts"></ol></nav>
       <div class="stage" id="stage" aria-live="polite"></div>
@@ -961,20 +703,30 @@ window.AACourse = (() => {
     </div>`;
     $root = $main;
     drawParts(); showPart(st.part, { initial: true });
-    document.getElementById('s1-go').addEventListener('click', () => { document.getElementById('s1-parts').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); const h2 = document.querySelector('#stage h2'); h2?.setAttribute('tabindex', '-1'); h2?.focus({ preventScroll: true }); });
+
     window.scrollTo(0, 0);
   }
 
+  // the three steps at the top of Section 1: Study opens the first part that is not done, Test the five questions
+  function toParts() { document.getElementById('s1-parts').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); const h2 = document.querySelector('#stage h2'); h2?.setAttribute('tabindex', '-1'); h2?.focus({ preventScroll: true }); }
+  function wireS1() {
+    const study = document.getElementById('s1-go'), test = document.getElementById('s1-test');
+    study.addEventListener('click', () => { const pr = s1Progress(), k = pr.parts.slice(0, 3).findIndex((x) => !x); showPart(k < 0 ? 0 : k, { initial: true }); setHash(s1().part); toParts(); });
+    test.addEventListener('click', () => { const st = s1(); if (s1Best() != null && CHECK.every((q) => st.check[q.id]) && !testOf('becoming').pass) { st.check = {}; save(); } showPart(3, { initial: true }); setHash(3); toParts(); });
+  }
+  const setHash = (i) => history.replaceState(null, '', `${location.pathname}${location.search}#part-${i + 1}`);
+  function drawSteps() { const s = byId('becoming'), a = document.getElementById('way-steps'); if (!a) return; a.innerHTML = stepsHTML(s); document.getElementById('sec-finish').innerHTML = finishHTML(s); wireS1(); }
   function drawParts() {
     const st = s1(), pr = s1Progress();
-    document.getElementById('parts').innerHTML = PARTS.map((p, i) => `<li><button type="button" data-part="${i}" ${i === st.part ? 'aria-current="step"' : ''} class="${pr.parts[i] ? 'done' : ''}"><i aria-hidden="true">${pr.parts[i] ? '✓' : i + 1}</i><span>${esc(p.short)}</span></button></li>`).join('');
+    document.getElementById('parts').innerHTML = PARTS.map((p, i) => `<li><button type="button" data-part="${i}" aria-label="${i + 1}. ${esc(p.short)}${pr.parts[i] ? ', done' : ''}" ${i === st.part ? 'aria-current="step"' : ''} class="${pr.parts[i] ? 'done' : ''}"><i aria-hidden="true">${pr.parts[i] ? '✓' : i + 1}</i><span>${esc(p.short)}</span></button></li>`).join('');
+    drawSteps();
     document.querySelectorAll('#parts [data-part]').forEach(b => b.addEventListener('click', () => { revisitFrom = null; showPart(Number(b.dataset.part)); }));
   }
 
   function showPart(i, { initial = false, focusItem = null } = {}) {
     const st = s1(), dir = i >= st.part ? 1 : -1;
     st.part = i; save();
-    if (!initial && location.hash !== `#/course/1/${i + 1}`) history.replaceState(null, '', `#/course/1/${i + 1}`);
+    if (!initial) setHash(i);
     drawParts();
     const stage = document.getElementById('stage');
     stage.innerHTML = '';
@@ -1239,28 +991,31 @@ window.AACourse = (() => {
     }
     function finish() {
       const score = CHECK.filter(q => st.check[q.id] === q.answer).length;
-      const missed = CHECK.filter(q => st.check[q.id] !== q.answer);
-      qbox.innerHTML = `<div class="results"><p class="score"><b>${score} of ${CHECK.length}</b> on the first try.</p>
-        ${missed.length ? `<p>Worth another look:</p><ul class="missed">${missed.map(q => `<li><button type="button" class="link-btn" data-q="${q.id}">${esc(q.revisit.label)}</button></li>`).join('')}</ul>` : '<p>Every one right. Nicely done.</p>'}
-        <button type="button" class="link-btn" id="retake">Try the check again</button></div>`;
+      const missed = CHECK.filter(q => st.check[q.id] !== q.answer), need = Math.ceil(CHECK.length * PASS), pass = score >= need;
+      if (st.best == null || score > st.best) st.best = score;
+      if (pass) st.done = true;
+      save(); drawParts();
+      qbox.innerHTML = `<div class="results"><p class="score"><b>${score} of ${CHECK.length}</b> right.</p>
+        <p class="passline ${pass ? 'ok' : 'no'}">${pass ? `<b>Passed.</b> 70 percent finishes this section, and you have it.` : `<b>Not yet.</b> You need ${need} of ${CHECK.length} (70 percent) to finish this section. Go back over ${missed.length === 1 ? 'the one' : 'the ones'} you missed, then try again.`}</p>
+        ${missed.length ? `<p>Worth another look:</p><ul class="missed">${missed.map(q => `<li><button type="button" class="link-btn" data-q="${q.id}">${esc(q.revisit.label)}</button></li>`).join('')}</ul>` : ''}
+        <button type="button" class="${pass ? 'link-btn' : 'btn'}" id="retake">Try the five questions again</button></div>`;
       qbox.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { const q = CHECK.find(x => x.id === b.dataset.q); revisitFrom = { label: 'your results', q: 'results' }; showPart(q.revisit.part, { focusItem: q.revisit.item }); }));
       qbox.querySelector('#retake').addEventListener('click', () => { st.check = {}; save(); drawParts(); el.querySelector('#words').innerHTML = ''; draw(0); });
-      words();
+      words(pass);
     }
-    function words() {
-      const box = el.querySelector('#words');
+    function words(pass) {
+      const box = el.querySelector('#words'), next = SECTIONS[1];
       box.innerHTML = `<div class="words"><h3>Say it in your own words</h3><p class="part-sub">Type or just say each one out loud, then compare.</p>
         ${WORDS.map(w => `<div class="word"><label for="${w.id}">${esc(w.prompt)}</label><textarea id="${w.id}" rows="2">${esc(st.words[w.id] || '')}</textarea>
           <details><summary>Compare with ours</summary><p>${esc(w.model)}</p></details></div>`).join('')}
-        <div class="done-panel"><h3>Section 1 complete</h3><p>Next up is <b>Pilot judgment and risk</b>.</p>
-        <div class="btn-row"><a class="btn" href="#/">Back to the course</a><a class="btn ghost" href="walkaround/">Explore the Cessna</a></div></div></div>`;
+        ${pass ? `<div class="done-panel"><h3>Section 1 is finished</h3><p>Next up is <b>${esc(next.title)}</b>.</p>
+        <div class="btn-row"><a class="btn go" href="${secHref(next.id)}">Go to Section 2</a><a class="btn ghost" href="#/">Back to the course</a></div></div>` : ''}</div>`;
       box.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => { st.words[t.id] = t.value; save(); }));
-      if (!st.done) { st.done = true; save(); drawParts(); }
       animate(box.firstElementChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
     }
     if (focusItem === 'results' || (focusItem == null && at < 0)) finish(); else draw(focusItem != null ? focusItem : at);
     return el;
   }
 
-  return { SECTIONS, resolve, isDev, renderHome, renderSection, outlineHTML, progress: s1Progress, reset: () => { P = {}; save(); } };
+  return { SECTIONS, resolve, secHref, isDev, renderHome, renderSection, outlineHTML, placeOf: (id) => placeOf(byId(id)), nextStep, progress: s1Progress, reset: () => { P = {}; try { localStorage.removeItem(KEY); } catch (e) {} } };
 })();

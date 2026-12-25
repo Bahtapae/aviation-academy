@@ -4,7 +4,9 @@ import { BANK } from './bank.js';
 import { PARTS } from './lessons.js';
 import { cite } from './sources.js';
 import { passLine } from '../passline.js';
+import { marker } from '../mistakes.js';
 const VT = (v) => `../course/becoming/#video-bc-${v[0]}-v${v[1]}`;
+const mark = marker('becoming', BANK, (q) => ({ q: q.q, c: q.c, a: q.a, w: q.why, src: cite(q.src), go: `becoming/#study/${q.p}/${q.s}`, v: { id: `bc-${q.v[0]}-v${q.v[1]}`, s: 'becoming' } }));
 export function createTest({ body, live, store, go }) {
   const by = new Map(BANK.map((q) => [q.id, q])), T = () => store.data.test; let sure = 0, all = false;
   { const t = T(); if (t && (!Array.isArray(t.ids) || t.ids.some((i) => !by.has(i)) || t.ids.length !== BANK.length)) { store.data.test = null; store.save(); } }
@@ -23,7 +25,7 @@ export function createTest({ body, live, store, go }) {
       ${done ? `<div class="verdict ${ok ? 'ok' : 'no'}"><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.why[a])}</div>${ok ? '' : `<p><b>The right answer:</b> ${esc(q.c[q.a])}. ${esc(q.why[q.a])}</p>`}<p class="src">${cite(q.src)}</p><p class="go"><button type="button" class="primary" data-act="next" data-primary>${t.at === n - 1 ? 'See your result' : 'Next question'}</button></p>` : ''}</section>`;
     if (!quiet) { focus(body.querySelector('.qq')); scrollTo(0, 0); }
   }
-  function pick(i) { const t = T(); if (!t || t.done) return; const q = by.get(t.ids[t.at]); if (t.answers[q.id] != null) return; t.answers[q.id] = i; store.save(); question(true); const v = body.querySelector('.verdict'); pop(v); live.textContent = v.textContent; focus(body.querySelector('[data-act="next"]')); if (phone()) show(v); }
+  function pick(i) { const t = T(); if (!t || t.done) return; const q = by.get(t.ids[t.at]); if (t.answers[q.id] != null) return; t.answers[q.id] = i; store.save(); mark(i === q.a, q); question(true); const v = body.querySelector('.verdict'); pop(v); live.textContent = v.textContent; focus(body.querySelector('[data-act="next"]')); if (phone()) show(v); }
   function next() { const t = T(); if (!t || t.answers[t.ids[t.at]] == null) return; if (t.at < n - 1) { t.at++; store.save(); return question(); } t.done = true; t.score = right(t); store.data.testBest = Math.max(store.data.testBest ?? 0, t.score); store.data.testDay = new Date().toISOString().slice(0, 10); store.save(); go('test/results'); }
   function restart() { if (!sure) { sure = setTimeout(() => { sure = 0; const b = body.querySelector('[data-act="restart"]'); if (b) b.textContent = 'Start over'; }, 4000); body.querySelector('[data-act="restart"]').textContent = 'Really start over? Tap again'; return; } clearTimeout(sure); sure = 0; start(); }
   function results() {

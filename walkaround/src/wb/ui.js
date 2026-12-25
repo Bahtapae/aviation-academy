@@ -12,6 +12,7 @@ import { renderPane, PANES, paneOf } from './panes.js';
 import { initFallback, isFallback, refreshFallback, fail as fail3d } from '../fallback3d.js';
 import SIDE from '../../../assets/wb/side.json';
 import { passLine } from '../passline.js';
+import { marker } from '../mistakes.js';
 
 const KEY = 'aviation-academy-performance-v1';
 const $ = (s) => document.querySelector(s);
@@ -764,6 +765,12 @@ export function createUI() {
     if (mode !== 'test' || !test || test.q.a.kind !== 'cell' || store.run?.ans[test.q.id]) return;
     test.cellSel = c; W.cellSel = c; renderTest(); sync();
   }
+  // the question for the course's list of mistakes: its worked solution is the answer
+  function mistake(q) {
+    const a = q.a, one = a.kind === 'choice';
+    return { q: q.q, d: q.assume, ...(one ? { c: a.choices.map((c) => c.t), a: a.choices.findIndex((c) => c.ok), w: a.choices.map((c) => c.fb) } : { show: q.sol.join('\n') }), why: one ? q.sol.join(' ') : '', src: q.src.map((k) => D.SRC[k]?.name || k).join('; '), go: `performance/#study/${q.study}`, pic: !['choice', 'num'].includes(a.kind) || !!q.setup };
+  }
+  const mark = marker('performance', BANK, mistake);
   function grade() {
     const q = test.q, a = q.a, run = store.run; if (run.ans[q.id]) return;
     let ok = false, given = null, fb = null, trapCells = null;
@@ -782,7 +789,7 @@ export function createUI() {
       given = test.cellSel; if (!given) return; ok = given[0] === a.i && given[1] === a.j && given[2] === a.c;
       if (!ok) { const f = a.fb || {}; if (given[0] === a.i && given[1] === a.j) fb = given[2] === 1 ? f.tot : f.gr; else fb = [given[0] !== a.i ? f.row : '', given[1] !== a.j ? f.col : '', given[2] !== a.c ? (given[2] === 1 ? f.tot : f.gr) : ''].filter(Boolean).join(' '); }
     }
-    run.ans[q.id] = { ok, given, fb, trapCells }; saveStore(store);
+    run.ans[q.id] = { ok, given, fb, trapCells }; saveStore(store); mark(ok, q);
     reveal(); renderTest();
     panel.querySelector('[data-act=tnext]')?.focus({ preventScroll: true });
     panel.querySelector('.qresult')?.scrollIntoView({ block: 'nearest' });

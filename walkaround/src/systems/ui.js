@@ -4,6 +4,7 @@
 // One shared state (sys.js) holds the airplane; the camera, the diagram card and the handbook all read it. Opening the
 // handbook pauses that state and keeps the camera's framing, so closing it returns to the same moment, question and view.
 import { LESSONS, CHALLENGE, CONCEPTS, MOMENT_NAMES, MOMENT_HELP } from './lessons.js';
+import { marker } from '../mistakes.js';
 import { BANK } from './bank.js';
 import { DOCS, SECTIONS, PASSAGES, passage, search, cite, LINKS } from './handbook.js';
 import { DIAGRAMS, KIND, diagramSVG, makeQ } from './diagrams.js';
@@ -670,8 +671,14 @@ export function createUI(A, S) {
     renderQ();
   }
   function testAnswerBook(id) { test.bookSel = id; grade([].concat(test.q.target).includes(id)); }
+  // the question for the course's list of mistakes
+  function mistake(q) {
+    const ans = [].concat(q.answer), one = q.choices && !Array.isArray(q.answer), show = q.choices ? ans.map((i) => `${q.choices[i]}: ${q.why[i].replace(/^(Yes|Right): /, '')}`).join('\n') : q.kind === 'pick' ? q.cands[q.answer].name : q.kind === 'trace' ? q.order.map((s) => q.names[s]).join(', then ') : q.kind === 'oral' ? q.model : `${selText([].concat(q.target)[0])} (${cite([].concat(q.target)[0].split(':')[0])})`;
+    return { q: q.q, d: (q.given || []).join('\n'), ...(one ? { c: q.choices, a: q.answer, w: q.why } : { show }), why: q.explain, src: (q.src || []).map((id) => { const p = passage(id); return p ? `${DOCS[p.doc].name}, p. ${p.page}: ${p.title}` : id; }).join('; '), go: `systems/#study/${CONCEPTS[q.concept].at.join('/')}`, pic: ['pick', 'trace', 'book'].includes(q.kind) || !!q.diagram };
+  }
+  const mark = marker('systems', BANK, mistake);
   function grade(ok) {
-    const q = test.q; test.checked = true; if (ok) test.right++;
+    const q = test.q; test.checked = true; mark(ok, q); if (ok) test.right++;
     test.results.push({ id: q.id, concept: q.concept, ok });
     // what was hidden while the question was open is shown now: values on the card, the paths, the evidence
     test.qs.revealed = true; if (q.revealDiagram) showDiagram(q.revealDiagram); if (dg) { dg.root.classList.remove('quiz'); dg.root.querySelectorAll('.wr.later').forEach((w) => w.classList.remove('later')); }

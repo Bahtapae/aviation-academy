@@ -20,6 +20,8 @@ import * as C from './calc.js';
 import { navLegs, navResult, wbResult, fuelPlan, routeGeo } from './expect.js';
 import { icao, hhmm } from './flyspec.js';
 import { PASS, need, sectionHref } from '../passline.js';
+import { marker } from '../mistakes.js';
+const mark = marker('planning', Object.keys(TASKS).map((id) => ({ id, bad: ['one line of the task'] })), ({ id, bad }) => ({ q: `${TASKS[id].name}: can you work this out for a new flight, without help?`, d: bad.join('\n'), show: `You know it when you can do every line. Work them out in step ${TASKS[id].step}, or in a capstone with new numbers, and compare.`, src: 'Capstones of Section 11', go: `planning/#/${TASKS[id].step}`, pic: false }));
 
 export const title = (r) => ({ cap: r.sub ? `Capstone ${r.sub}` : 'Capstones', checkride: 'Checkride', kneeboard: 'Kneeboard card', logbook: 'Logbook' }[r.page] || 'Plan a complete flight');
 export function leaveMode() {
@@ -266,6 +268,8 @@ function runner(host, ctx, def, R) {
     if (ride) { R.onHandIn(); return; }
     const g = gradeCap(specs, r.en || {}, D.tolerances), cost = Object.values(r.hints || {}).reduce((s, x) => s + x, 0) * (D.hints?.cost ?? 1);
     const result = { right: g.right, total: g.total, cost, score: Math.max(0, g.right - cost), at: Date.now(), seed: r.seed, tasks: Object.fromEntries(Object.entries(g.tasks).map(([t, x]) => [t, { right: x.score.right, total: x.score.total, hints: (r.hints || {})[t] || 0 }])) };
+    // a capstone has new numbers every time, so what goes on the course's list of mistakes is the kind of work, not the numbers
+    for (const [id, x] of Object.entries(g.tasks)) { const bad = x.results.filter((y) => !y.ok); mark(!bad.length, { id, bad: bad.map((y) => y.label) }); }
     const best = !r.best || result.score / result.total > r.best.score / r.best.total ? { score: result.score, total: result.total, at: result.at } : r.best;
     store.setCap(def.id, { result, best, handedIn: result.at });
     store.addLog({ cap: def.id, n: def.n, ...logLine(sc, D.aircraft), score: result.score, total: result.total, at: result.at, seed: r.seed });
@@ -277,7 +281,7 @@ function runner(host, ctx, def, R) {
   function capPass(res) {
     const ok = res.score / res.total >= PASS, passed = CAPS.caps.filter((c) => { const b = capRec(c.id).best; return b && b.score / b.total >= PASS; }).length, all = passed === CAPS.caps.length;
     const back = `<a href="${sectionHref('planning')}">Back to Section 11</a>`;
-    return `<div class="passline ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Passed' : 'Not passed yet'}: ${Math.floor((100 * res.score) / res.total)} percent.</b> ${ok ? (all ? 'All four capstones are passed. Section 11 is finished.' : `${passed} of ${CAPS.caps.length} capstones are passed. Section 11 is finished when all of them are.`) : `You need 70 percent, which is ${need(res.total)} of ${res.total}. Look at the tasks you missed, then try again with new numbers.`}</p><p class="pl-links">${all ? '<a href="../#/">Go to the front page</a> ' : ''}${back}</p></div>`;
+    return `<div class="passline ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Passed' : 'Not passed yet'}: ${Math.floor((100 * res.score) / res.total)} percent.</b> ${ok ? (all ? 'All four capstones are passed. Section 11 is finished.' : `${passed} of ${CAPS.caps.length} capstones are passed. Section 11 is finished when all of them are.`) : `You need 70 percent, which is ${need(res.total)} of ${res.total}. Look at the tasks you missed, then try again with new numbers.`}</p><p class="pl-links">${all ? '<a href="../#/">Go to the front page</a> ' : ''}${back}${res.score < res.total ? ' <a href="../mistakes/">My mistakes</a>' : ''}</p></div>`;
   }
   // ---- the results page
   function resultsView() {

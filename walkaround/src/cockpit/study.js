@@ -6,6 +6,7 @@
 // Progress (answers, the current session, the test and its best score, the source filter) is saved in this browser's localStorage.
 import { QUESTIONS, SUBTOPICS, PHASES, SOURCE_LABELS, OBJECTIVES, LESSONS, GUIDED } from './bank/index.js';
 import { passLine, need } from '../passline.js';
+import { marker } from '../mistakes.js';
 
 const KEY = 'aviation-academy-judgment-v1', SHORT = 10, TEST_LEN = 40;
 const BY = new Map(QUESTIONS.map((q) => [q.id, q]));
@@ -29,6 +30,7 @@ function load() {
   return { v: 1, answers: {}, filter: 'all', session: null, ui: {} };
 }
 
+const mark = marker('judgment', QUESTIONS, (q) => ({ q: q.stem, d: [q.scenario && UNITS.find((u) => u.sc === q.scenario).ids[0] !== q.id && `Before this: ${BY.get(UNITS.find((u) => u.sc === q.scenario).ids[0]).stem.split(/(?<=\.) /).slice(0, -1).join(' ')}`, ...(q.figure ? [q.figure.title, ...q.figure.lines] : [])].filter(Boolean).join('\n'), c: q.choices.map((c) => c.text), a: q.choices.findIndex((c) => c.key === q.answer), w: q.choices.map((c) => c.why), src: [q.refs.map((r) => r.label).join('; '), q.refs[0]?.url], go: 'flight/?start=study' }));
 export function createStudy({ root, onEnv, onLayout }) {
   const st = load();
   if (st.session && !st.session.ids.every((id) => BY.has(id))) st.session = null;   // bank changed since last visit
@@ -279,6 +281,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     const s = run(), q = BY.get(s.ids[s.i]), pick = s.pick[q.id], ok = pick === q.answer;
     checked = true;
     if (fresh) {
+      mark(ok, q);
       s.result[q.id] = ok;
       const prev = st.answers[q.id]; st.answers[q.id] = { last: pick, ok, n: (prev?.n || 0) + 1, t: Date.now() }; save();
     }

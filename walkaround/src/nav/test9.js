@@ -9,11 +9,13 @@
 // Store: store.data.test = { order, choices, answers, at, done, started, ended, score }, store.data.testBest.
 import { esc, factsHtml, choicesHtml, shuffle, reveal, focusQuiet, textOf, whyOf } from '../airspace/ui-common.js';
 import { passLine } from '../passline.js';
+import { marker } from '../mistakes.js';
 
 export function createNavTest(ctx) {
   const { body, live, store, BANK, PARTS } = ctx;
   const byId = new Map(BANK.map((q) => [q.id, q]));
   const T = () => store.data.test;
+  const mark = marker('navigation', BANK, (q) => ({ q: q.ask, d: (q.facts || []).map((f) => f.join(': ')).join('\n'), c: q.choices.map((c) => c[0]), a: q.answer, w: q.choices.map((c) => c[1]), why: q.ev?.text, src: [q.src.map((s) => s.label).join('; '), q.src[0]?.url], go: `navigation/${ctx.stepHref(q.part, q.step)}`, pic: !!(q.fig || q.scene) }));
   let picked = null, confirmT = 0, reviewOpen = false;
   // a saved attempt only counts if it was made from these same questions
   { const t = T(); if (t && (!Array.isArray(t.order) || t.order.length !== BANK.length || t.order.some((id) => !byId.has(id)))) { store.data.test = null; store.save(); } }
@@ -73,6 +75,7 @@ export function createNavTest(ctx) {
     const t = T(); if (!t || t.done || picked == null) return;
     const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return;
     t.answers[q.id] = picked; store.save();
+    mark(picked === q.answer, q);
     ctx.scene(evScene(q));
     live.textContent = picked === q.answer ? 'Right.' : `Not quite. The right answer: ${textOf(q, q.answer)}`;
     question({ scene: false }); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));

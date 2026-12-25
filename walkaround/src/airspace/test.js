@@ -4,11 +4,13 @@
 // reload carries on where you were. The results list what you missed by skill, each with a link to its Study part.
 import { esc, factsHtml, choicesHtml, resultHtml, shuffle, reveal, focusQuiet, textOf } from './ui-common.js';
 import { passLine } from '../passline.js';
+import { marker } from '../mistakes.js';
 
 export function createTest(ctx) {
   const { body, live, store, BANK } = ctx;
   const byId = new Map(BANK.map((q) => [q.id, q]));
   const T = () => store.data.test;
+  const mark = marker('airspace', BANK, (q) => ({ q: q.ask, d: (q.facts || []).map((f) => f.join(': ')).join('\n'), c: q.choices.map((c) => c[0]), a: q.answer, w: q.choices.map((c) => c[1]), why: q.ev?.text, src: [q.src, [].concat(q.srcUrl || [])[0]], go: `airspace/#study/${q.part}`, pic: true }));
   let picked = null, confirmT = 0, reviewOpen = false;
   // a saved attempt is only good if it was made from these same questions
   { const t = T(); if (t && (!Array.isArray(t.order) || t.order.length !== BANK.length || t.order.some((id) => !byId.has(id)))) { store.data.test = null; store.save(); } }
@@ -56,6 +58,7 @@ export function createTest(ctx) {
     const t = T(); if (!t || t.done || picked == null) return;
     const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return;
     t.answers[q.id] = picked; store.save();
+    mark(picked === q.answer, q);
     ctx.evidence(q.ev || {});
     live.textContent = picked === q.answer ? 'Right.' : `Not quite. The right answer: ${textOf(q, q.answer)}`;
     question({ scene: false }); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));

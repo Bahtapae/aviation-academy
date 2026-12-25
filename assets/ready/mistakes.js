@@ -10,7 +10,7 @@ const OTHER = { practice: 'Practice test', oral: 'Oral exam' };
 function full(it) {
   if (it.sec === 'practice') { const q = B.byId[it.id]; if (!q) return null; const v = B.v[q.v]; return { ...it, ...q, id: it.id, sec: it.sec, v: { id: q.v, s: v.s, t: v.t }, go: v.go, home: v.s, from: OTHER.practice }; }
   const v = it.v && (typeof it.v === 'object' ? it.v : null), home = it.home || (secOf(it.sec) ? it.sec : v?.s);
-  return { ...it, v, home, from: OTHER[it.sec] || `Test of Section ${secOf(it.sec)?.n || ''}` };
+  return { ...it, v: v && { ...v, t: v.t || B.v[v.id]?.t || B.vt[v.id] }, home, from: OTHER[it.sec] || `Test of Section ${secOf(it.sec)?.n || ''}` };
 }
 const fullOf = (a) => a.map(full).filter(Boolean);
 const vHref = (v) => `course/${v.s}/#video-${v.id}`;
@@ -30,10 +30,12 @@ function start() {
     ${known.length ? `<details class="pt-all"><summary>Known: ${known.length}</summary><ul class="ms-list">${known.map(row).join('')}</ul></details>` : ''}`;
 }
 const row = (x) => `<li><details data-k="${esc(x.sec)}:${esc(x.id)}"><summary><span class="q">${esc(x.q)}</span><span class="w">${x.known ? 'Known' : x.due <= Date.now() ? 'Due today' : `Comes back ${when(x.due)}`}</span></summary><div class="ms-more"></div></details></li>`;
-const links = (x) => `<p class="rd-learn">${x.go ? `<a class="btn small" href="${esc(x.go)}">Lesson${x.home ? `: Section ${secOf(x.home).n}, ${esc(secOf(x.home).title)}` : ''}</a>` : ''}${x.v ? `<a class="btn small ghost" href="${vHref(x.v)}">Video: ${esc(x.v.t)}</a>` : ''}</p>`;
+const links = (x) => `<p class="rd-learn">${x.go ? `<a class="btn small" href="${esc(x.go)}">Lesson${x.home ? `: Section ${secOf(x.home).n}, ${esc(secOf(x.home).title)}` : ''}</a>` : ''}${x.v ? `<a class="btn small ghost" href="${vHref(x.v)}">Video${x.v.t ? `: ${esc(x.v.t)}` : ' of this lesson'}</a>` : x.home ? `<a class="btn small ghost" href="course/${x.home}/#${videosId(x.home)}">Videos of Section ${secOf(x.home).n}</a>` : ''}</p>`;
+const videosId = (id) => window.AA_PAGES[id].videos.id;
+const picNote = (x) => (x.pic && !x.fig ? '<p class="ms-pic">In the test of the section this question has a picture. The lesson shows it.</p>' : '');
 const picks = (x) => Array.isArray(x.c) && x.c.length > 1 && x.a != null;
 const answer = (x, order, a) => (picks(x) ? `<ul class="pt-ans">${order.map((c, k) => `<li class="${c === x.a ? 'ok' : c === a ? 'no' : ''}"><b>${LETTER[k]}</b><span>${esc(x.c[c])}${c === x.a ? ' <em>Right</em>' : c === a ? ' <em>Your answer</em>' : ''}${x.w?.[c] ? `<small>${esc(x.w[c])}</small>` : ''}</span></li>`).join('')}</ul>${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}` : `<div class="ms-show">${x.show ? `<p>${esc(x.show)}</p>` : ''}${x.why && x.why !== x.show ? `<p class="why">${esc(x.why)}</p>` : ''}</div>`) + (x.src?.[1] ? srcHTML(x.src, x.e) : x.src?.[0] ? `<p class="rd-src">${esc(x.src[0])}</p>` : '');
-const extra = (x) => `${x.d ? `<pre class="pt-data">${esc(x.d)}</pre>` : ''}${x.fig ? `<div class="pt-item-fig">${figHTML(B, x.fig, { small: true })}</div>` : ''}`;
+const extra = (x) => `${picNote(x)}${x.d ? `<pre class="pt-data">${esc(x.d)}</pre>` : ''}${x.fig ? `<div class="pt-item-fig">${figHTML(B, x.fig, { small: true })}</div>` : ''}`;
 
 // a list entry opens: the question with its answer. It is drawn only then
 box.addEventListener('toggle', (e) => {
@@ -47,7 +49,7 @@ function begin(early) { const L = lists(), a = fullOf(early ? shuffle(L.later) :
 function ask() {
   const x = round.a[round.i]; if (!x) return end(); quiet(true); round.order = picks(x) ? (x.faa ? x.c.map((_, i) => i) : shuffle(x.c.map((_, i) => i))) : [];
   box.innerHTML = `<div class="pt-bar"><b>Question ${round.i + 1} <span>of ${round.a.length}</span></b><span class="pt-time">${esc(x.from)}</span><button class="btn small ghost" type="button" data-go="stop">Stop here</button></div>
-    <div class="pt-q${x.fig ? ' with-fig' : ''}"><div class="pt-ask"><h2 class="ms-q" tabindex="-1">${esc(x.q)}</h2>${x.d ? `<pre class="pt-data">${esc(x.d)}</pre>` : ''}
+    <div class="pt-q${x.fig ? ' with-fig' : ''}"><div class="pt-ask"><h2 class="ms-q" tabindex="-1">${esc(x.q)}</h2>${picNote(x)}${x.d ? `<pre class="pt-data">${esc(x.d)}</pre>` : ''}
       ${picks(x) ? `<div class="ms-picks">${round.order.map((c, k) => `<button type="button" class="pt-c" data-c="${c}"><b>${LETTER[k]}</b><span>${esc(x.c[c])}</span></button>`).join('')}</div>` : `<p class="ms-think">Say the answer out loud, then look.</p><p><button class="btn go" type="button" data-go="look">Show the answer</button></p>`}
       <div class="ms-fb" role="status"></div></div>${x.fig ? `<div class="pt-figs">${figHTML(B, x.fig)}</div>` : ''}</div>`;
   $('.ms-q', box).focus({ preventScroll: true }); scrollTo(0, 0);

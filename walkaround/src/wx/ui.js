@@ -11,6 +11,7 @@ import { BANK, TOPICS } from './bank.js';
 import { initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
 import FBP from './fb-pics.json';
 import { passLine } from '../passline.js';
+import { marker } from '../mistakes.js';
 
 const KEY = 'aviation-academy-weather-v1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -53,6 +54,12 @@ export function whyOf(q, id) {
   if (q.type === 'group') { const g = rep(id.split('#')[0]).groups[+key.slice(1)]; return `That group covers ${zHM(g.from)} on day ${new Date(g.from).getUTCDate()} to ${zHM(g.to)} on day ${new Date(g.to).getUTCDate()}${g.type === 'TEMPO' ? ', and only at times' : g.type === 'PROB' ? `, with a ${g.prob} percent chance` : ''}. ${w._ || ''}`; }
   const x = tokensOf(id.split('#')[0]).find((k) => k.id === id); return x ? `${x.t.raw} is the ${x.t.name.toLowerCase()} group. ${w._ || ''}` : w._ || '';
 }
+// the question for the course's list of mistakes; its reports go with it, its pictures do not
+function mistake(q) {
+  const raw = (q.rp || []).map((r) => { try { return rep(r).raw || ''; } catch { return ''; } }).filter(Boolean).join('\n'), one = q.type === 'choice';
+  return { q: q.stem, d: raw, ...(one ? { c: q.c.map((c) => c.t), a: q.ok, w: q.c.map((c) => c.w) } : { show: labelOf(q, [].concat(q.ok)[0]) }), why: q.ex, src: q.ref, go: `weather/#study/${q.study}`, pic: !!(q.sc || q.pn) };
+}
+const mark = marker('weather', BANK, mistake);
 export const isOk = (q, id) => [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok).includes(id);
 
 export function createUI() {
@@ -224,7 +231,7 @@ export function createUI() {
     // column in the middle, its report under it, instead of a narrow panel beside an empty view (wide screens only)
     document.body.classList.toggle('reading', !q.sc && !(q.rv && q.rv.sc));
     $panel.scrollTop = 0; drawDock(); await showScene(q.sc || null, q.rv && q.rv.sc ? '<b>Answer from the report</b>A picture of this weather appears after you answer.' : '<b>Answer from the text</b>Everything you need is in the question and the report below.');
-    mountQ(q, { order: run.perm[q.id], done: (ok, id) => { run.ans[q.id] = { ok, pick: id }; save.run = run; store(); for (const [i, d] of $$('.dots i', $panel).entries()) if (i === run.i) d.classList.add(ok ? 'ok' : 'no'); } });
+    mountQ(q, { order: run.perm[q.id], done: (ok, id) => { if (!run.ans[q.id]) mark(ok, q); run.ans[q.id] = { ok, pick: id }; save.run = run; store(); for (const [i, d] of $$('.dots i', $panel).entries()) if (i === run.i) d.classList.add(ok ? 'ok' : 'no'); } });
     if (prev) { V.sel = prev.pick; submit(); }
   }
   function drawResult() {

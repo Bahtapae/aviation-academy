@@ -5,6 +5,7 @@
 import { LESSONS, CONCEPTS } from './lessons.js';
 import { BANK } from './bank.js';
 import { srcHTML } from './sources.js';
+import { marker } from '../mistakes.js';
 import { passLine } from '../passline.js';
 
 const KEY = 'aviation-academy-flight-v1';
@@ -19,6 +20,7 @@ const LETTERS = 'ABCD';
 const STEPS = LESSONS.flatMap((l, li) => l.steps.map((s, si) => ({ s, l, li, si })));
 const find = (id) => STEPS.find((x) => x.s.id === id);
 
+const mark = marker('flight', BANK, (q) => ({ q: q.q, d: (q.cond || []).join('\n'), c: q.choices, a: q.answer, w: q.why, src: srcHTML(q.src || []), go: `aero/#study/${CONCEPTS[q.concept].step}`, pic: q.kind !== 'written' }));
 export function createUI(A) {
   const panel = $('#panel'), start = $('#start'), inset = $('#inset'), gauges = $('#gauges'), cond = $('#cond'), toast = $('#toast');
   let mode = 'start';
@@ -298,6 +300,7 @@ export function createUI(A) {
     test.checked = true; test.followNote = null;
     if (ok) test.right++;
     test.results.push({ id: q.id, concept: q.concept, ok });
+    mark(ok, q);
     // a missed concept comes back two questions later, in a different situation, once per test
     if (!ok && !test.followed.has(q.concept)) {
       const alt = shuffle(BANK.filter((b) => b.concept === q.concept && !test.used.has(b.id)))[0];

@@ -12,12 +12,14 @@
 // changes the best score). The start remembers the parts the last test missed.
 import { PARTS, CATEGORIES, SRC } from './parts.js';
 import { passLine } from '../passline.js';
+import { marker } from '../mistakes.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const KEY = 'aviation-academy-basics-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 
+const mark = marker('basics', PARTS, (p) => ({ q: `${p.q.text} (Highlighted: ${p.name}.)`, c: p.q.choices, a: p.q.answer, why: p.q.why, src: sourcesHTML(p), go: `basics/#part-${p.id}`, pic: true }));
 export function sourcesHTML(card) {
   const parts = card.src.map(({ key, where }) => { const [label, url] = SRC[key]; return url ? `<a href="${url}" target="_blank" rel="noopener">${esc(label)}</a>, ${esc(where)}` : `${esc(label)}, ${esc(where)}`; });
   return `<p class="src">Sources: ${parts.join('; ')}. ACS ${esc(card.acs)}.</p>`;
@@ -79,6 +81,7 @@ export function createBasics(ctx) {
   placard();
   // links from the course: basics/#study and basics/#test open that right away (a paused test goes on)
   const want = { '#study': 'study', '#test': 'test' }[location.hash]; if (want) setTimeout(() => start(want));
+  { const one = location.hash.match(/^#part-(.+)$/)?.[1]; if (byId.has(one)) setTimeout(() => start('study', false, [one])); }   // one part, from the list of mistakes
 
   // model state a card changes (a demonstration, an open door, the cowling off) is put back when the card is left
   function touch(props) { for (const k of Object.keys(props)) if (!touched.has(k)) touched.set(k, np.T[k]); for (const [k, v] of Object.entries(props)) np.set(k, v); }
@@ -152,6 +155,7 @@ export function createBasics(ctx) {
   function choose(c) {
     if (mode !== 'test' || answer !== null) return;
     const card = deck[i]; answer = c; score.asked++;
+    mark(c === card.q.answer, card);
     if (c === card.q.answer) score.right++; else score.missed.push(card.id);
     if (!only) keepRun();
     for (const o of hidden) if ((card.hideTest || []).includes(o.name)) o.visible = true;

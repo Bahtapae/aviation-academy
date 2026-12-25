@@ -8,6 +8,7 @@
 import { BANK, CATS, SKILLS, LN } from './bank.js';
 import { makeLesson } from './study.js';
 import { passLine } from '../passline.js';
+import { marker } from '../mistakes.js';
 
 export const BY = Object.fromEntries(BANK.map((q) => [q.id, q]));
 const AP_NAME = { KXYZ: 'Aviationary Field (KXYZ, fictional)', KXYW: 'Cedar Flats (KXYW, fictional)' };
@@ -62,6 +63,14 @@ export function createTest(env) {
   }
   const quoteHtml = (id, c, keys) => `<p class="quote tq" data-line="${id}"><span class="who">${esc(LN[id].name || { gnd: 'Ground', twr: 'Tower', atis: 'ATIS', awos: 'AWOS', other: 'Cessna N127AV', me: 'You' }[LN[id].who] || 'Another pilot')} · ${c.fmt(LN[id].freq)}</span><span class="qt">“${c.spans(LN[id], keys)}”</span> <button class="link" data-play="${id}"${keys ? ` data-keys="${keys.join(',')}"` : ''}>▶ Replay</button></p>`;
 
+  // the question for the course's list of mistakes: where you are, what the radio said, and the answer in words
+  function mistake(q) {
+    const said = (q.hear || []).map((id) => `${{ gnd: 'Ground', twr: 'Tower', atis: 'ATIS', awos: 'AWOS', me: 'You' }[LN[id].who] || 'Another pilot'}: “${LN[id].parts.map((p) => p.w).join('')}”`), s = SKILLS[q.skill], one = !q.kind || q.kind === 'choice', text = (q.html || '').replace(/ \((Diagram tab, below|Radio tab, below|open below)\)/g, '');
+    return { q: one ? q.ask : text, d: [AP_NAME[q.ap], q.where, q.radio && `Radio: ${q.radio}`, q.before, ...said, one && text].filter(Boolean).join('\n'), ...(one ? { c: q.choices.map((c) => c[0]), a: q.ans, w: q.choices.map((c) => c[1]) } : { show: q.right || q.spec?.right }), why: q.ev, src: q.src, go: `airports/#study/${s.act}/${s.part}`, pic: true };
+  }
+
+  const mark = marker('airports', BANK, mistake);
+
   // ---------------- one question ----------------
   // mode: 'test' (scored: the answer is saved) or 'review' (practice from the result page: nothing is saved)
   async function runQ(q, mode) {
@@ -92,7 +101,7 @@ export function createTest(env) {
     const then = async (ok) => {
       let ch = null;
       if (!q.kind || q.kind === 'choice') { const btns = c.$$('#acts .choice'), w = btns.findIndex((b) => b.classList.contains('wrong')); ch = perm[w >= 0 ? w : correct]; }
-      if (mode === 'test') { t.res[q.id] = { ok: !!ok, ch, at: Date.now() }; save(); }
+      if (mode === 'test') { t.res[q.id] = { ok: !!ok, ch, at: Date.now() }; save(); mark(!!ok, q); }
       const keys = q.evKeys || null;
       const ev = document.createElement('div'); ev.className = 'ev';
       ev.innerHTML = `<b>The deciding evidence</b><p>${q.ev}</p>${q.evLine ? quoteHtml(q.evLine, c, keys) : ''}<p class="src">Source: ${esc(q.src)}${q.obj ? ` · ACS ${esc(q.obj)}` : ''}</p>`;

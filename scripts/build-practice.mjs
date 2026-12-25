@@ -44,6 +44,8 @@ for (const T of TOPICS) {
   }
 }
 const used = new Set(OUT.q.map((q) => q.v)); OUT.v = Object.fromEntries([...used].filter((v) => VID[v]).map((v) => [v, VID[v]]));
+// titles of the videos of Section 1, which its own test names (the list of mistakes shows them)
+OUT.vt = Object.fromEntries(Object.entries(VID).filter(([v]) => v.startsWith('bc-')).map(([v, x]) => [v, x.t]));
 OUT.f = Object.fromEntries([...new Set(OUT.q.flatMap((q) => q.fig || [])), 'L1'].map((f) => [f, FIGS[f]]));
 console.log(`${TOPICS.length} topics, ${OUT.slots.length} slots, ${n} questions (${faa} of the FAA's own, ${figs} with a figure)`);
 for (const T of TOPICS) console.log(`  ${T.name}: ${T.slots.length} slots, ${T.slots.reduce((s, x) => s + x.q.length, 0)} questions`);

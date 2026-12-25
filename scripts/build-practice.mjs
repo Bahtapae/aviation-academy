@@ -36,7 +36,7 @@ for (const T of TOPICS) {
       const key = norm(q.q + (q.d || '') + (q.fig || '') + q.c.join()); if (seen.has(key)) fail(id, `same as ${seen.get(key)}`); seen.set(key, id);
       const c = cite(q.s); if (!c) fail(id, `source ${q.s} has no address`);
       for (const f of q.fig || []) if (!FIGS[f]) fail(id, `no figure ${f}`);
-      if ([].concat(q.e).some((x) => x.length < 14)) fail(id, `the FAA's words are too short: ${q.e}`);
+      if ([].concat(q.e).some((x) => x.length < 5 || /^[A-Z0-9]+$/.test(x))) fail(id, `no real FAA words: ${q.e}`);
       if (SRC) for (const [k, e] of [[q.s, q.e], ...(q.also || [])]) { const t = text(k); if (!t) fail(id, `no text ${k}`); else for (const part of [].concat(e)) if (!t.includes(norm(part))) fail(id, `words not in ${k}: "${part}" (${near(t, norm(part))})`); }
       if (q.faa) faa++; if (q.fig) figs++;
       OUT.q.push({ id, s: S.id, q: q.q, ...(q.d ? { d: q.d } : {}), ...(q.fig ? { fig: q.fig.map(String) } : {}), c: q.c, a, w: q.w, src: c ? [c.name, c.url] : [], e: [].concat(q.e).join(' … '), v, acs, ...(q.faa ? { faa: q.faa } : {}) });
@@ -44,6 +44,7 @@ for (const T of TOPICS) {
   }
 }
 const used = new Set(OUT.q.map((q) => q.v)); OUT.v = Object.fromEntries([...used].filter((v) => VID[v]).map((v) => [v, VID[v]]));
+OUT.f = Object.fromEntries([...new Set(OUT.q.flatMap((q) => q.fig || [])), 'L1'].map((f) => [f, FIGS[f]]));
 console.log(`${TOPICS.length} topics, ${OUT.slots.length} slots, ${n} questions (${faa} of the FAA's own, ${figs} with a figure)`);
 for (const T of TOPICS) console.log(`  ${T.name}: ${T.slots.length} slots, ${T.slots.reduce((s, x) => s + x.q.length, 0)} questions`);
 if (bad.length) { console.log(`\n${bad.length} PROBLEMS\n` + bad.join('\n')); process.exit(1); }

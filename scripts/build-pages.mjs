@@ -29,7 +29,7 @@ write('assets/video-counts.js', `// made by scripts/build-pages.mjs from content
 const MASTER = read('index.html');
 const DESC = /<meta name="description" content="([^"]*)">/.exec(MASTER)[1];
 const SHARE = /<!-- share -->[\s\S]*?<!-- \/share -->/;
-function make(url, { title, desc, pic, alt, attrs, main }) {
+function make(url, { title, desc, pic, alt, attrs, main, js, css }) {
   const up = '../'.repeat(url.split('/').filter(Boolean).length);
   const put = (html, what, by) => { if (!(what instanceof RegExp ? what.test(html) : html.includes(what))) throw new Error(`index.html has no ${what}`); return html.replace(what, () => by); };
   let html = MASTER.replace('<!doctype html>', `<!doctype html>\n<!-- made by scripts/build-pages.mjs from index.html: do not edit by hand -->`);
@@ -41,6 +41,8 @@ function make(url, { title, desc, pic, alt, attrs, main }) {
   html = put(html, SHARE, `<!-- share -->\n${share(url, title, desc, pic, alt)}\n<!-- /share -->`);
   html = put(html, 'class="skip" href="#main"', `class="skip" href="${url}#main"`);
   html = put(html, /<main id="main" tabindex="-1">[\s\S]*?<\/main>/, `<main id="main" tabindex="-1">${main}</main>`);
+  if (css) html = put(html, '<link rel="stylesheet" href="assets/styles.css">', `<link rel="stylesheet" href="assets/styles.css">\n<link rel="stylesheet" href="${css}">`);
+  if (js) html = put(html, '<script src="assets/site.js"></script>', `<script src="assets/site.js"></script>\n<script type="module" src="${js}"></script>`);
   if (url === '404.html') {
     // GitHub Pages shows this page at the wrong address itself, however deep, so its links need the site's full path
     html = put(html, `<base href="${up}">`, `<base href="${new URL(SITE).pathname}">\n<meta name="robots" content="noindex">`);
@@ -127,6 +129,21 @@ ${SECTIONS.map((s) => `<details class="src-sec"><summary><span class="wp">${s.n}
 <p class="src-note">The FAA changes its publications and rules. Before a real flight, use the current ones.</p>
 </article>` });
 
+// ---------- ready for the real test: practice test, mistakes, oral exam, word list, search ----------
+// the pages themselves are drawn by the modules in assets/ready/; the bank is made by scripts/build-practice.mjs
+const READY = [
+  ['practice-test/', 'Practice test', 'practice', 'test.js', '60 questions from all sections in 2 hours, like the FAA’s private pilot test. At the end you see your score by topic, and the lesson and the video for every mistake.'],
+  ['mistakes/', 'My mistakes', 'mistakes', 'mistakes.js', 'Every question that you had wrong, from all sections, on one list. They come back after a few days until you know them.'],
+];
+for (const [url, name, id, js, lead] of READY) make(url, { title: `${name} | ${NAME}`, desc: lead, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text" data-ready', js: `assets/ready/${js}`, css: 'assets/ready/ready.css',
+  main: `<div class="rd-page">
+<nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>${name}</span></nav>
+<h1>${name}</h1>
+<p class="lead">${lead}</p>
+<nav class="rd-tabs" aria-label="Ready for the real test">${READY.map(([u, n]) => `<a href="${u}"${u === url ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+<div id="${id}"><p class="loading">Loading…</p><noscript><p>This page needs JavaScript. Turn it on and reload the page.</p></noscript></div>
+</div>` });
+
 // ---------- a wrong address ----------
 make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', alt: '', attrs: 'data-page="text"',
   main: `<article class="page text-page">
@@ -139,6 +156,6 @@ make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', a
 
 // ---------- site map ----------
 const APPS = ['walkaround/', 'test-yourself/', 'becoming/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'emergencies/', 'cockpit/', 'planning/'];
-const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), 'how-it-works/', 'sources/', ...APPS];
+const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), ...READY.map((r) => r[0]), 'how-it-works/', 'sources/', ...APPS];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${SECTIONS.length} sections, ${total} videos`);

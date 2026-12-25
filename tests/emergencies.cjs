@@ -10,7 +10,7 @@ let ok = 0, bad = 0; const t = (c, m) => { if (c) ok++; else { bad++; console.lo
     p.on('pageerror', (e) => err.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') err.push(m.text()); }); p.on('requestfailed', (r) => err.push('no answer: ' + r.url())); p.on('response', (r) => { if (r.status() >= 400) err.push(r.status() + ' ' + r.url()); });
     await p.goto(BASE + '/emergencies/'); await p.waitForFunction(() => window.__em);
     const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth), st = () => p.evaluate(() => __em.study.state());
-    t(await p.locator('.pc').count() === 5, name + ' five parts'); t(await wide() <= 0, name + ' first page too wide'); if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-home.png`, fullPage: true });
+    t(await p.locator('.pc').count() === 5, name + ' five parts'); t(await wide() <= 0, name + ' first page too wide'); t(await p.evaluate(() => [...document.querySelectorAll('.pp')].every((q) => { const a = q.getBoundingClientRect(), b = q.firstElementChild.getBoundingClientRect(); return b.top >= a.top && b.bottom <= a.bottom && b.left >= a.left && b.right <= a.right; })), name + ' a picture covers the words of its part'); if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-home.png`, fullPage: true });
     const all = await p.evaluate(() => __em.PARTS.flatMap((P) => P.steps.map((s) => [P.id, s.id, s.kind]))); t(all.length === 30, name + ' 30 exercises, got ' + all.length);
     for (const [P, id, kind] of all) {
       for (const w of [1, 0]) {

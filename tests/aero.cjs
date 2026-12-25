@@ -175,7 +175,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   // the course page shows the new progress
   await p.goto('http://site.test/index.html#/'); await p.waitForSelector('.outline li');
   const r3 = await p.$$eval('.outline li', (ls) => ls[2].querySelector('.os').textContent);
-  ok(/Best test/.test(r3), `course list shows Section 3 progress (“${r3}”)`);
+  ok(/best test/.test(r3), `course list shows Section 3 progress (“${r3}”)`);
   await b.close();
 
   // ---------- 3b. the polish: one landscape, the low pass, the turn, the wing close-up, the cockpit, and questions on the picture ----------

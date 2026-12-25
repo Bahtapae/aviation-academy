@@ -1,4 +1,4 @@
-// The pictures of the eleven sections (and of Explore the Cessna and Test Yourself): one small scene each, built from the
+// The pictures of the twelve sections (and of Explore the Cessna and Test Yourself): one small scene each, built from the
 // course's own 3D models (the Cessna 172S, the KXYZ airport of Section 7, the clouds and storms of Section 6, the
 // landmarks of Test Yourself) on a small round world of farmland, in the daylight of the homepage's opening scene. The
 // sky is left see-through: the page puts each picture on that section's own color.
@@ -168,7 +168,7 @@ function paint(text, w = 1, h = 0.6) {
 }
 function look(from, at, fov = 30) { if (q.get('cam')) { const c = q.get('cam').split(',').map(Number); from = c.slice(0, 3); at = c.slice(3, 6); fov = c[6] || fov; } camera.fov = fov; camera.position.set(...from); camera.lookAt(new THREE.Vector3(...at)); if (q.get('shift')) { const k = +q.get('wide') || 1; camera.setViewOffset(W, H, -W * (+q.get('shift') + (k - 1) / 2), -H * (+(q.get('drop') || 0) + (k - 1) / 2), W * k, H * k); } camera.updateProjectionMatrix(); }
 
-// ---------------------------------------------------------------- the eleven sections (and the two features)
+// ---------------------------------------------------------------- the twelve sections (and the two features)
 const orange = (o = {}) => new THREE.MeshStandardMaterial({ color: ORANGE, emissive: ORANGE, emissiveIntensity: 0.25, roughness: 0.4, ...o });
 const BUILD = {
   // Section 1: lined up on the runway in the early sun, the start of every flight
@@ -326,6 +326,16 @@ const BUILD = {
       const dot = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 16), line); dot.position.set(p.x, ALT, p.z); scene.add(dot); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 8, 64), line); ring.rotation.x = Math.PI / 2; ring.position.set(p.x, g0 + 0.06, p.z); scene.add(ring); }
     const c = await cessna(0.24, { nav_lights: 1, master: 1, beacon: 1 }); blurProp(c); const p = way[1].clone().lerp(way[2], 0.62), dir = way[2].clone().sub(way[1]); c.position.set(p.x + 0.4, ALT + 0.42, p.z - 0.2); c.rotation.set(0, Math.atan2(-dir.z, dir.x), 0.02, 'YXZ'); scene.add(c);
     look([1.4, 6.0, 12.4], [0, 0.7, 0], 30);
+  },
+  // Section 12: a steep turn around a red barn, with the way the airplane has come
+  async maneuvers() {
+    const w = world({ top: 3.4, ball: 7.5, seed: 57, hills: 0.4, flat: [{ x: 0, z: 0, r: 1.2, h: 0.02 }], trees: 420 }); scene.add(w); const hh = w.userData.height;
+    const lm = await glb('ty/landmarks.glb'), S = 0.062, barn = part(lm, ['Farm_Barn', 'Farm_BarnDoor', 'Farm_BarnGableN', 'Farm_BarnGableS', 'Farm_BarnRoof'], S); barn.position.set(0, hh(0, 0), 0); barn.rotation.y = 0.5; barn.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(barn);
+    const R = 2.75, line = orange(), at = (a, y, r = R) => new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r), A = 3.95, UP = 2.0;
+    { const lp = [], li = [], N = 240; for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2; for (const r of [R - 0.075, R + 0.075]) { const p = at(a, 0, r); lp.push(p.x, hh(p.x, p.z) + 0.06, p.z); } if (i < N) { const k = i * 2; li.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); g.setIndex(li); g.computeVertexNormals(); scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide, toneMapped: false }))); }
+    { const P = []; for (let i = 0; i <= 80; i++) P.push(at(A - 0.36 - i / 80 * 4.1, UP)); const n = 46, C = new THREE.CatmullRomCurve3(P); for (let k = 0; k < n; k++) { const p0 = C.getPointAt((k + .12) / n), p1 = C.getPointAt((k + .66) / n), d = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, p0.distanceTo(p1), 6, 12), line); d.position.copy(p0).add(p1).multiplyScalar(0.5); d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize()); scene.add(d); } }
+    const c = await cessna(0.4, { nav_lights: 1, master: 1, beacon: 1 }); blurProp(c); const h = new THREE.Group(); c.position.set(2.6 * 0.4, -0.34, 0); h.add(c); h.position.copy(at(A, UP + 0.12)); h.rotation.set(-45 * Math.PI / 180, A, 0.02, 'YXZ'); scene.add(h);
+    look([1.4, 5.4, 12.6], [-0.1, 1.2, 0], 31);
   },
   // Explore the Cessna: parked, the pilot's door open, ready to climb in
   async explore() {

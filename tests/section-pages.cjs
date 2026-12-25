@@ -1,4 +1,4 @@
-// The eleven section pages (course/<id>/) in the clear-day look: each opens with its title and its cover, keeps the
+// The twelve section pages (course/<id>/) in the clear-day look: each opens with its title and its cover, keeps the
 // buttons the other suites and links use, and has no sideways scrolling, on wide, laptop, tablet and phone screens.
 // Run: CHROME=/usr/bin/google-chrome node tests/section-pages.cjs   (SIZES=1440x900,390x844 to pick screens)
 const { open, OUT } = require('./guided-lib.cjs'); const path = require('path'), fs = require('fs'); const links = new Set();
@@ -15,8 +15,9 @@ const PAGES = {
   8: { h1: 'Airspace and the rules of the air', ids: { 'study-airspace': 'airspace/#study', 'test-airspace': 'airspace/#test', 'explore-airspace': 'airspace/#explore' } }, 9: { h1: 'Charts and navigation', ids: { 'study-navigation': 'navigation/#study', 'test-navigation': 'navigation/#test', 'explore-navigation': 'navigation/#explore' } },
   10: { h1: 'Pilot judgment and risk', ids: { 'start-study': 'flight/?start=study', 'start-flight': 'flight/?start=fly', 'enter-cockpit': 'cockpit/', 'test-judgment': 'cockpit/#test' } },
   11: { h1: 'Planning a complete flight', ids: { 'steps-planning': 'planning/#/1', 'caps-planning': 'planning/#/cap', 'checkride-planning': 'planning/#/checkride' } },
+  12: { h1: 'Flying exercises', ids: { 'study-maneuvers': 'maneuvers/#study', 'test-maneuvers': 'maneuvers/#test' } },
 };
-const COVER = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning'];
+const COVER = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning', 'maneuvers'];
 (async () => {
   const errsAll = [];
   for (const size of (process.env.SIZES || '1440x900,1280x800,1024x768,820x1180,390x844,360x740').split(',')) {
@@ -34,15 +35,15 @@ const COVER = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weathe
           navPics: [...document.querySelectorAll('.sec-nav img')].map((i) => i.getAttribute('src')), page: getComputedStyle(document.body).backgroundColor };
       });
       const tag = `${size} Section ${n}:`;
-      ok(r.h1 === P.h1 && new RegExp(`Section ${n} of 11$`).test(r.crumbs.trim()), `${tag} title “${r.h1}”, crumbs “${r.crumbs.trim()}”`);
+      ok(r.h1 === P.h1 && new RegExp(`Section ${n} of 12$`).test(r.crumbs.trim()), `${tag} title “${r.h1}”, crumbs “${r.crumbs.trim()}”`);
       ok(r.nat > 0 && r.src.includes(`sec-${COVER[n - 1]}`) && r.alt.length > 20, `${tag} its own cover loads (${r.src.split('/').pop()}) with a description`);
       ok(r.coverOnScreen && r.h1OnScreen && !r.oldDrawing, `${tag} cover and title are on the first screen, the old flat drawing is gone`);
       ok(r.sx <= 0, `${tag} no sideways scrolling (${r.sx})`);
       ok(r.page === 'rgb(255, 255, 255)', `${tag} the page is white (${r.page})`);
-      const nn = +n, prevOk = nn === 1 ? r.prev === '' : new RegExp(`Previous: Section ${nn - 1}`).test(r.prev), nextOk = nn === 11 ? r.next === '' : new RegExp(`Next: Section ${nn + 1}`).test(r.next);
-      ok(prevOk && nextOk && r.navPics.length === (nn === 1 || nn === 11 ? 1 : 2), `${tag} previous/next name the right sections, each with its cover`);
+      const nn = +n, prevOk = nn === 1 ? r.prev === '' : new RegExp(`Previous: Section ${nn - 1}`).test(r.prev), nextOk = nn === 12 ? r.next === '' : new RegExp(`Next: Section ${nn + 1}`).test(r.next);
+      ok(prevOk && nextOk && r.navPics.length === (nn === 1 || nn === 12 ? 1 : 2), `${tag} previous/next name the right sections, each with its cover`);
       ok(r.steps === 'Watch,Study,Test', `${tag} the three steps (${r.steps})`);
-      ok(r.title.startsWith(P.h1) && /Section \d+ of 11/.test(r.desc) && r.pic.endsWith(`/assets/share/${COVER[n - 1]}.jpg`) && fs.existsSync(path.join(__dirname, '..', 'assets/share', COVER[n - 1] + '.jpg')), `${tag} its own title, description and share picture (${r.title})`);
+      ok(r.title.startsWith(P.h1) && /Section \d+ of 12/.test(r.desc) && r.pic.endsWith(`/assets/share/${COVER[n - 1]}.jpg`) && fs.existsSync(path.join(__dirname, '..', 'assets/share', COVER[n - 1] + '.jpg')), `${tag} its own title, description and share picture (${r.title})`);
       for (const u of r.broken) links.add(u);
       if (P.later) ok(/coming later/.test(r.main), `${tag} says it is coming later`);
       for (const [id, href] of Object.entries(P.ids || {})) {

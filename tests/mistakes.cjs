@@ -2,7 +2,7 @@
 // test really gets there. Needs `python3 -m http.server 8765` at the root of the repo.
 //   node tests/mistakes.cjs [section ...]      DUMP=file writes all items, to read them
 const { chromium } = require('playwright'), fs = require('fs');
-const PAGES = { becoming: 'becoming/#test', basics: 'basics/#test', flight: 'aero/#test', systems: 'systems/#test', performance: 'performance/#test', weather: 'weather/#test', airports: 'airports/#test', airspace: 'airspace/#test', navigation: 'navigation/#test', judgment: 'cockpit/#test', planning: 'planning/' };
+const PAGES = { becoming: 'becoming/#test', basics: 'basics/#test', flight: 'aero/#test', systems: 'systems/#test', performance: 'performance/#test', weather: 'weather/#test', airports: 'airports/#test', airspace: 'airspace/#test', navigation: 'navigation/#test', judgment: 'cockpit/#test', planning: 'planning/', maneuvers: 'maneuvers/#test' };
 const only = process.argv.slice(2), base = 'http://localhost:8765/', all = {}; let bad = 0;
 const say = (ok, t) => { if (!ok) bad++; console.log(ok ? 'ok ' : 'NO ', t); };
 (async () => {

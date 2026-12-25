@@ -9,7 +9,7 @@ export function createStudy({ body, live, store, go }) {
   const isDone = (id) => !!store.data.study[id], count = (P) => P.steps.filter((s) => isDone(s.id)).length;
   const all = PARTS.reduce((n, P) => n + P.steps.length, 0), nDone = () => PARTS.reduce((n, P) => n + count(P), 0);
   function home() {
-    cur = X = null; const nextP = PARTS.find((P) => count(P) < P.steps.length);
+    X?.leave?.(); cur = X = null; const nextP = PARTS.find((P) => count(P) < P.steps.length);
     body.innerHTML = `<section class="hm"><h1 tabindex="-1">Study</h1><p class="lede">${META.list}</p>
       <div class="mt" role="progressbar" aria-label="Exercises done" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${nDone()}"><i style="width:${nDone() / all * 100}%"></i></div><p class="small">${nDone()} of ${all} exercises done</p>
       <ol class="parts">${PARTS.map((P) => { const n = count(P), ok = n === P.steps.length; return `<li><a href="#study/${P.id}" class="pc ${ok ? 'done' : ''} ${P === nextP ? 'next' : ''}"><span class="pp">${PIC[P.pic]()}</span><span class="pt"><b>Part ${P.id}</b><strong>${esc(P.title)}</strong><span>${esc(P.goal)}</span><em>${ok ? 'Finished' : n ? `${n} of ${P.steps.length} done` : `${P.steps.length} exercises`}</em></span></a></li>`; }).join('')}</ol>
@@ -23,11 +23,11 @@ export function createStudy({ body, live, store, go }) {
     step(P, i);
   }
   function step(P, i) {
-    const s = P.steps[i]; cur = { P, i, s }; store.data.last[P.id] = s.id; store.save();
+    X?.leave?.(); const s = P.steps[i]; cur = { P, i, s }; store.data.last[P.id] = s.id; store.save();
     body.innerHTML = `<section class="st" data-step="${s.id}"><div class="top"><a class="crumb" href="#study">All parts</a><span class="small">Part ${P.id}: ${esc(P.short)}</span></div>
       <ol class="dots" aria-label="Exercises of this part">${P.steps.map((q, k) => `<li><a href="#study/${P.id}/${q.id}" class="${isDone(q.id) ? 'done' : ''}" ${k === i ? 'aria-current="step"' : ''} aria-label="Exercise ${k + 1}: ${esc(q.title)}${isDone(q.id) ? ', done' : ''}">${isDone(q.id) && k !== i ? '✓' : k + 1}</a></li>`).join('')}</ol>
       <div class="grid"><header class="hd"><h1 tabindex="-1">${esc(s.title)}</h1><p class="idea">${esc(s.idea)}</p></header><div class="scene"></div><div class="side"><div class="fb"></div><div class="nx" hidden></div></div></div>
-      <footer class="ft"><p class="src">Rules: ${cite(s.src)}</p>${s.v ? `<p class="src"><a href="${META.video}${s.v[0]}-v${s.v[1]}">Watch the video about this</a></p>` : ''}</footer></section>`;
+      <footer class="ft"><p class="src">Rules: ${cite(s.src)}</p>${s.v && (!META.have || META.have.includes(s.v.join('-v'))) ? `<p class="src"><a href="${META.video}${s.v[0]}-v${s.v[1]}">Watch the video about this</a></p>` : ''}</footer></section>`;
     const $ = (q) => body.querySelector(q); X = KINDS[s.kind]({ s, store, scene: $('.scene'), fb: $('.fb'), live: (t) => { live.textContent = t; }, done: (r, of, o) => finish(r, of, o) });
     focus($('h1')); if (phone()) scrollTo(0, 0); else scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -41,5 +41,5 @@ export function createStudy({ body, live, store, go }) {
   }
   function key(e) { if (!X) return false; if (X.key?.(e)) return true; if (e.key === 'Enter') { const b = body.querySelector('.fb [data-primary]:not(:disabled), .fb [data-check]:not(:disabled), .nx:not([hidden]) [data-primary]'); if (b) { b.click(); return true; } } return false; }
   void h; void go;
-  return { home, open, key, state: () => (cur ? { part: cur.P.id, step: cur.s.id, kind: cur.s.kind, done: isDone(cur.s.id), x: X.state() } : { home: true, done: nDone(), all }), solve: (w) => X.solve(w) };
+  return { home, open, key, leave() { X?.leave?.(); cur = X = null; }, state: () => (cur ? { part: cur.P.id, step: cur.s.id, kind: cur.s.kind, done: isDone(cur.s.id), x: X.state() } : { home: true, done: nDone(), all }), get x() { return X; }, solve: (w) => X.solve(w) };
 }

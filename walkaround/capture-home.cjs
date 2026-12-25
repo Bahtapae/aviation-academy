@@ -49,7 +49,7 @@ async function grab(url, w, h, ss, fn) {
   }
   if (what.has('cards')) {
     const WIDE = { systems: 'shift=0.2&drop=0.13&wide=1.16', airports: 'shift=0.22&drop=0.12&wide=1.1' }; // the title needs more sky on these two
-    const ids = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning', 'explore', 'test'];
+    const ids = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning', 'maneuvers', 'explore', 'test'];
     for (const id of ids) {
       if (ONLY && !ONLY.has(id)) continue;
       const W = process.env.QUICK ? 640 : 1120, H = process.env.QUICK ? 400 : 700, ss = process.env.QUICK ? 1 : 2, t0 = Date.now();

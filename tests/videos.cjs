@@ -6,7 +6,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = process.env.OUT; if (OUT) fs.mkdirSync(OUT, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.vtt': 'text/vtt', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
-const DIRS = { becoming: 'becoming', basics: 'basics', flight: 'flight', systems: 'systems', performance: 'performance', weather: 'weather', airports: 'airports', airspace: 'airspace', navigation: 'navigation', judgment: 'judgment', planning: 'flight-planning' };
+const DIRS = { becoming: 'becoming', basics: 'basics', flight: 'flight', systems: 'systems', performance: 'performance', weather: 'weather', airports: 'airports', airspace: 'airspace', navigation: 'navigation', judgment: 'judgment', planning: 'flight-planning', maneuvers: 'maneuvers' };
 const FILM = fs.readFileSync(path.join(ROOT, 'assets/home/first-video.mp4')), LEN = 119;
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(DIRS), res = [];
 const ok = (c, m) => { res.push(!!c); if (!c || process.env.V) console.log((c ? 'ok   ' : 'FAIL ') + m); };

@@ -143,7 +143,7 @@ const READY = [
   ['practice-test/', 'Practice test', 'practice', 'test.js', '60 questions from all sections in 2 hours, like the FAA’s private pilot test. At the end you see your score by topic, and the lesson and the video for every mistake.'],
   ['oral-exam/', 'Oral exam', 'oral', 'oral.js', 'An examiner asks. You answer out loud, in your own words. Then you see a good answer, and what was missing in yours.'],
   ['mistakes/', 'My mistakes', 'mistakes', 'mistakes.js', 'Every question that you had wrong, from all sections, on one list. They come back after a few days until you know them.'],
-  ['words/', 'Word list', 'words', 'words.js', 'The words of flying, from all eleven sections, in plain English. Each one has a link to the FAA text, and most have the video that explains it.', wordList],
+  ['words/', 'Word list', 'words', 'words.js', 'The words of flying, from all twelve sections, in plain English. Each one has a link to the FAA text, and most have the video that explains it.', wordList],
   ['search/', 'Search', 'search', 'search.js', 'Find a word, a lesson, or the moment in a video where something is explained.'],
 ];
 // the word list stands in the page itself, so it can be read, printed and found without JavaScript
@@ -170,12 +170,12 @@ make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', a
 <h1>This page does not exist</h1>
 <p class="lead">The address is wrong, or the page has moved. Your progress is safe: it is saved in this browser.</p>
 <p><a class="btn go" href="./">Go to the course</a></p>
-<h2>The eleven sections</h2>
+<h2>The twelve sections</h2>
 <ol>${SECTIONS.map((s) => `<li><a href="course/${s.id}/">${esc(s.title)}</a></li>`).join('')}</ol>
 </article>` });
 
 // ---------- site map ----------
-const APPS = ['walkaround/', 'test-yourself/', 'becoming/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'emergencies/', 'cockpit/', 'planning/'];
+const APPS = ['walkaround/', 'test-yourself/', 'becoming/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'emergencies/', 'cockpit/', 'planning/', 'maneuvers/'];
 const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), ...READY.map((r) => r[0]), 'how-it-works/', 'sources/', ...APPS];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${SECTIONS.length} sections, ${total} videos`);

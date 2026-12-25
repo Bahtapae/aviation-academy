@@ -11,11 +11,12 @@ A static site: GitHub Pages serves this folder as it is, there is no server and 
 | Address | What it is |
 |---|---|
 | `/` (`index.html`) | The front page. It is also the master for every other course page |
-| `course/<id>/` | One page for each of the eleven sections, always in three steps: 1 Watch (videos), 2 Study, 3 Test. **Made by `node scripts/build-pages.mjs`, never by hand.** Ids: `becoming basics flight systems performance weather airports airspace navigation judgment planning` |
+| `course/<id>/` | One page for each of the twelve sections, always in three steps: 1 Watch (videos), 2 Study, 3 Test. **Made by `node scripts/build-pages.mjs`, never by hand.** Ids: `becoming basics flight systems performance weather airports airspace navigation judgment planning maneuvers` |
 | `how-it-works/`, `sources/`, `404.html` | The text pages, made by the same script |
 | `practice-test/`, `oral-exam/`, `mistakes/`, `words/`, `search/` | "Ready for the real test?": pages for the whole course, made by the same script and drawn by the modules in `assets/ready/` |
-| `becoming/ basics/ aero/ systems/ performance/ weather/ airports/ airspace/ navigation/ flight/ cockpit/ planning/` | The lesson apps of Sections 1 to 11. Study is `#study`, the test is `#test` (Section 10: `flight/?start=study`, `cockpit/#test`) |
+| `becoming/ basics/ aero/ systems/ performance/ weather/ airports/ airspace/ navigation/ flight/ cockpit/ planning/ maneuvers/` | The lesson apps of Sections 1 to 12. Study is `#study`, the test is `#test` (Section 10: `flight/?start=study`, `cockpit/#test`) |
 | `emergencies/` | "When something goes wrong", 30 more exercises of Section 10. The same engine as Section 1 (`walkaround/src/becoming/`), with its own lessons in `walkaround/src/emergency/`; built by `node walkaround/build-emergencies.mjs` (run it inside `walkaround/`) |
+| `maneuvers/` | Section 12, Flying exercises: the engine of Section 1 with a 3D picture and flights that the student flies. Lessons in `walkaround/src/maneuvers/`, the flights in `walkaround/src/fly/` (flown by the flight model of Test Yourself); built by `node build-maneuvers.mjs` inside `walkaround/` (again after new videos, because it only links to videos that exist); still pictures from `capture-maneuvers.cjs` |
 | `walkaround/`, `test-yourself/` | Explore the Cessna, and the whole flight on your own |
 | `#/course/3` and other old addresses | Sent on to the new ones by `assets/site.js` |
 | `#/drafts` | The first ten lesson drafts (built from `vault/` into `data/curriculum.json`). Only the owner sees them, with developer mode on in Settings |
@@ -77,6 +78,7 @@ Where things are:
 | `python3 scripts/diagrams.py` | Regenerates the SVG diagrams from computed geometry |
 | `node tests/section1.mjs [url]` | A brand-new student's way from the front page through Section 1 |
 | `node tests/becoming.cjs` | Section 1: every exercise of Study and the test of 50 questions |
+| `node tests/maneuvers.mjs`, `node tests/maneuvers.cjs` | Section 12: every film against the FAA's limits and every flight of the student with a robot pilot (without a page); every exercise and the test of 45 questions on a computer and a phone |
 | `node tests/emergencies.cjs` | Section 10, "When something goes wrong": every exercise, on a computer and a phone |
 | `node tests/airspace.cjs`, `node tests/airspace-jet.cjs [computer\|phone]` | Section 8: Study and the test; the part with the military jet |
 | `node tests/journey.mjs [url]` | End-to-end browser test of the learner journey. Needs Playwright and a static server on the repo root (e.g. `python3 -m http.server 8765`). |

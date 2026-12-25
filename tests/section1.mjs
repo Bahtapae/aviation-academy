@@ -30,7 +30,7 @@ const run = async (name, opt) => {
   await p.waitForSelector('.passline'); ok(/40 of 50 right/.test(await txt('h1')) && /Passed with 80 percent/.test(await txt('.passline')), `${name}: 40 of 50 passes`); ok(await p.locator('.missed li').count() === 10, `${name}: ten mistakes, each with its exercise and its video`);
   await press(p.locator('.missed a').first()); await p.waitForSelector('.st'); ok(true, `${name}: a mistake leads to its exercise`);
   await p.goto(BASE + 'course/becoming/'); await p.waitForSelector('.sec-done'); ok(/Section 1 is finished/.test(await txt('.sec-done')) && /Go to Section 2/.test(await txt('.sec-done')), `${name}: the section is finished, Section 2 is next`);
-  await p.goto(BASE); await p.waitForSelector('.start-card'); ok(/Section 2 of 11/.test(await txt('.start-card')), `${name}: the front page leads to Section 2`);
+  await p.goto(BASE); await p.waitForSelector('.start-card'); ok(/Section 2 of 12/.test(await txt('.start-card')), `${name}: the front page leads to Section 2`);
   ok(!errs.length, `${name}: no page errors ${errs.slice(0, 2).join(' | ')}`); await c.close();
 };
 await Promise.all([run('computer', { viewport: { width: 1280, height: 860 } }), run('phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })]);

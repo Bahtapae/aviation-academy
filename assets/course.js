@@ -32,6 +32,7 @@ window.AACourse = (() => {
     { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.', built: true },
     { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
     { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.', built: true },
+    { id: 'maneuvers', title: 'Flying exercises', about: 'Steep turns, stalls, wind, slips, short and soft fields, instruments. You see them flown, then you fly them in 3D.', built: true },
   ].map((s, i) => ({ ...s, n: i + 1 }));
   const byId = (id) => SECTIONS.find((s) => s.id === id);
   const num = (id) => byId(id).n;
@@ -80,6 +81,7 @@ window.AACourse = (() => {
     else if (id === 'navigation') { d = Object.values(f.study || {}).filter((x) => x && x.fin).length; n = NAV_PARTS; }
     else if (id === 'judgment') { d = Object.values(read('aviation-academy-pjr-v3').cards || {}).filter((x) => x && x.done).length; n = JUDGMENT_CARDS; what = 'cards'; }
     else if (id === 'planning') { d = Object.values(f.scenarios?.['practice-tqe-sux']?.steps || {}).filter((x) => x && x.done).length; n = PLAN_STEPS; what = 'steps'; }
+    else if (id === 'maneuvers') { d = Object.keys(f.study || {}).length; n = MANEUVER_STEPS; what = 'exercises'; }
     return { d: Math.min(d, n), n, what };
   }
   // Test: the best score so far. from: the shortest test that counts (a test stopped early never finishes a section)
@@ -97,6 +99,7 @@ window.AACourse = (() => {
     if (id === 'airspace') return f.testBest != null ? score(f.testBest, AIRSPACE_QS) : none;
     if (id === 'navigation') return f.testBest != null ? score(f.testBest, NAV_QS) : none;
     if (id === 'judgment') return f.testBest ? score(f.testBest.right, f.testBest.of) : none;
+    if (id === 'maneuvers') return f.testBest != null ? score(f.testBest, MANEUVER_QS) : none;
     if (id === 'planning') {
       // Section 11's test is its four capstones: each one needs 70 percent
       const caps = Object.values(f.caps || {}).filter((x) => x && x.best), ok = caps.filter((x) => x.best.score / x.best.total >= PASS).length;
@@ -115,6 +118,7 @@ window.AACourse = (() => {
     if (id === 'airspace') return f.test && !f.test.done ? [n(f.test.answers), AIRSPACE_QS] : null;
     if (id === 'navigation') return f.test && !f.test.done ? [n(f.test.answers), NAV_QS] : null;
     if (id === 'judgment') return f.exam && !f.exam.done ? [n(f.exam.result), f.exam.ids.length] : null;
+    if (id === 'maneuvers') return f.test && !f.test.done ? [n(f.test.answers), MANEUVER_QS] : null;
     return null;
   }
   // the whole of it for one section
@@ -158,14 +162,14 @@ window.AACourse = (() => {
   // The opening screen: the course's Cessna 172S flying over a small round world that turns under it, with the headline in
   // the sky behind the airplane. A still picture first (assets/home/stage-*.webp), then the same scene live in 3D
   // (assets/home3d.js) when the screen can show it; on a phone, a button turns it into 3D. Under it: where the student is,
-  // and the views of the airplane. Then the eleven sections, each on its own color with a picture made from the course's
+  // and the views of the airplane. Then the twelve sections, each on its own color with a picture made from the course's
   // own 3D models (walkaround/capture-home.cjs), the Section 5 preview, and the two flying pages.
   const SEC_PIC = { becoming: 'The Cessna lined up on a runway in the early sun, beside an orange windsock', basics: 'The Cessna parked on a small round world, its ailerons, elevator and rudder in orange and deflected', flight: 'The Cessna flying over a small round world, with arrows for lift, weight, thrust and drag',
     systems: 'The Cessna parked with its top cowling off, showing the engine', performance: 'The Cessna balanced on a wedge under its center of gravity, two bags beside it', weather: 'A small Cessna beside a towering cumulus cloud over farmland',
     airports: 'The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short', airspace: 'Rings of controlled airspace stacked over an airport, with a Cessna beneath the outer shelf', navigation: 'An orange course line over farmland, with a barn, a silo and a water tower as checkpoints',
-    judgment: 'The Cessna on the ramp with a thunderstorm building behind it', planning: 'A dashed route between two airports, with checkpoints along the way', explore: 'The Cessna parked with the pilot’s door open', test: 'The Cessna on short final for runway 36, flaps down' };
+    judgment: 'The Cessna on the ramp with a thunderstorm building behind it', planning: 'A dashed route between two airports, with checkpoints along the way', maneuvers: 'The Cessna in a steep turn around a red barn, with the circle it has flown', explore: 'The Cessna parked with the pilot’s door open', test: 'The Cessna on short final for runway 36, flaps down' };
   // each section's own color: the sky behind its picture, and the ink that reads on it
-  const SEC_SKY = { becoming: '#FFC46B', basics: '#8CCBF2', flight: '#DCEEF8', systems: '#39454F', performance: '#FF8244', weather: '#5AA5E3', airports: '#FFD84D', airspace: '#12407A', navigation: '#F4E3A6', judgment: '#B7C2CB', planning: '#8CCBF2', explore: '#8CCBF2', test: '#FF8A4C' };
+  const SEC_SKY = { becoming: '#FFC46B', basics: '#8CCBF2', flight: '#DCEEF8', systems: '#39454F', performance: '#FF8244', weather: '#5AA5E3', airports: '#FFD84D', airspace: '#12407A', navigation: '#F4E3A6', judgment: '#B7C2CB', planning: '#8CCBF2', maneuvers: '#63C5B5', explore: '#8CCBF2', test: '#FF8A4C' };
   const DARK_SKY = new Set(['systems', 'airspace']);
   const skyOf = (id) => `class="on-sky${DARK_SKY.has(id) ? ' dark-sky' : ''}" style="--sky:${SEC_SKY[id] || '#8CCBF2'}"`;
   const picHTML = (id, sizes, extra = '') => `<img src="assets/home/sec-${id}-s.webp" srcset="assets/home/sec-${id}-s.webp 560w, assets/home/sec-${id}.webp 1120w, assets/home/sec-${id}-l.webp 1600w" sizes="${sizes}" width="1120" height="700" decoding="async" ${extra}>`;
@@ -187,7 +191,7 @@ window.AACourse = (() => {
     return `<ol class="outline sec-grid">${SECTIONS.map((s, i) => {
       const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = !!p?.done, on = p && p.started && !fin, big = i < 2;
       const inner = `<span class="sc-body"><span class="ot"><span class="wp">${s.n}</span><b>${esc(s.title)}</b></span><span class="oa">${esc(s.about)}</span>${!open ? '<span class="os">Coming later</span>' : fin ? `<span class="os">${esc(lineOf(s, p))}</span>` : on ? `<span class="os on">${barsHTML(p)}<span>${esc(lineOf(s, p))}</span></span>` : ''}</span>
-          <span class="sc-pic">${picHTML(s.id, big ? '(min-width: 1000px) 48vw, 94vw' : '(min-width: 1000px) 32vw, (min-width: 640px) 47vw, 94vw', `alt="${esc(SEC_PIC[s.id] || '')}" loading="${i < 2 ? 'eager' : 'lazy'}"`)}</span>`;
+          <span class="sc-pic">${i === SECTIONS.length - 1 ? `<picture><source media="(min-width: 640px)" srcset="assets/home/sec-${s.id}-w.webp">` : ''}${picHTML(s.id, big ? '(min-width: 1000px) 48vw, 94vw' : '(min-width: 1000px) 32vw, (min-width: 640px) 47vw, 94vw', `alt="${esc(SEC_PIC[s.id] || '')}" loading="${i < 2 ? 'eager' : 'lazy'}"`)}${i === SECTIONS.length - 1 ? '</picture>' : ''}</span>`;
       return `<li class="sec-card ${open ? 'open' : 'later'}${fin ? ' done' : ''}" data-sec="${s.id}">${open ? `<a href="${secHref(s.id)}" ${skyOf(s.id)}>${inner}</a>` : `<div aria-disabled="true" ${skyOf(s.id)}>${inner}</div>`}</li>`;
     }).join('')}</ol>`;
   }
@@ -254,7 +258,7 @@ window.AACourse = (() => {
       </section>
       ${watchHTML()}
       <section class="path-ahead" aria-labelledby="ahead-h">
-        <div class="ahead-head"><h2 id="ahead-h">Eleven sections, in order</h2><p>${openN === SECTIONS.length ? 'From what a certificate lets you do to planning a whole flight. All of them are open.' : `${openN} are open now. The rest open one at a time.`}</p></div>
+        <div class="ahead-head"><h2 id="ahead-h">Twelve sections, in order</h2><p>${openN === SECTIONS.length ? 'From what a certificate lets you do to the exercises of the flight test. All of them are open.' : `${openN} are open now. The rest open one at a time.`}</p></div>
         ${secCardsHTML()}
       </section>
       ${readyHTML()}
@@ -417,11 +421,11 @@ window.AACourse = (() => {
     becoming: v1('aviation-academy-becoming-v1'),
     basics: () => read('aviation-academy-basics-v1'), flight: () => read('aviation-academy-flight-v1'), systems: () => read('aviation-academy-systems-v1'),
     performance: () => read('aviation-academy-performance-v1'), weather: () => read('aviation-academy-weather-v1'), airports: () => read('aviation-academy-airports-v1'),
-    airspace: v1('aviation-academy-airspace-v1'), navigation: v1('aviation-academy-navigation-v1'), judgment: () => read('aviation-academy-judgment-v1'), planning: planningProgress,
+    airspace: v1('aviation-academy-airspace-v1'), navigation: v1('aviation-academy-navigation-v1'), judgment: () => read('aviation-academy-judgment-v1'), planning: planningProgress, maneuvers: v1('aviation-academy-maneuvers-v1'),
   };
   // how much Study there is in each app (the apps count the same)
   const BECOMING_STEPS = 50, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 10 /* the final challenge is not counted */, PERFORMANCE_STEPS = 53, WEATHER_STEPS = 68, AIRPORTS_PARTS = 30;
-  const AIRSPACE_PARTS = 6, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4;
+  const AIRSPACE_PARTS = 6, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 75, MANEUVER_QS = 45;
   const stepsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
   const systemsDone = (f) => Object.entries(f.lessons || {}).filter(([k, x]) => x && x.done && k !== 'challenge').length;
 
@@ -449,7 +453,7 @@ window.AACourse = (() => {
     return `<section class="sec-done" aria-labelledby="sd-h"><span class="sd-t" aria-hidden="true">${TICK}</span><div><h2 id="sd-h">${next ? `Section ${s.n} is finished` : 'You have finished the whole course'}</h2><p>${s.id === 'planning' ? 'You passed all four capstones.' : `You passed the test with ${esc(p.test.best)}.`} ${next ? `You have finished ${ns.done.length} of ${SECTIONS.length} sections.` : `All ${SECTIONS.length} sections are finished.`}</p></div>
       ${next ? `<a class="btn go" href="${secHref(next.id)}">Go to Section ${next.n}: ${esc(next.title)}</a>` : '<a class="btn go" href="test-yourself/">Fly the whole trip in Test Yourself</a>'}</section>`;
   }
-  const videosHTML = (C) => (C.videos ? `<section class="bvids" id="${C.videos.id}" aria-labelledby="${C.videos.id}-h">
+  const videosHTML = (C, s) => (C.videos && VIDEOS[s.id] ? `<section class="bvids" id="${C.videos.id}" aria-labelledby="${C.videos.id}-h">
         <div class="bv-hd"><h2 id="${C.videos.id}-h">${esc(C.videos.h)}</h2><span class="small bv-count"></span><span class="small bv-cfi">Not yet checked by a flight instructor.</span></div>
         <div class="bv-body"><p class="small">Loading the video list…</p></div>
       </section>` : '');
@@ -462,7 +466,7 @@ window.AACourse = (() => {
       <div id="sec-finish">${finishHTML(s)}</div>
       <section class="way" aria-labelledby="way-h"><h2 id="way-h">${esc(C.lead)}</h2><div id="way-steps">${stepsHTML(s)}</div>
         <p class="ck-count">Passing the test finishes this section. You can go back to any step. Your progress is saved in this browser.</p></section>
-      ${videosHTML(C)}
+      ${videosHTML(C, s)}
       ${moreHTML(C)}
       ${sourcesHTML(C)}
       ${sectionNav(s.id)}

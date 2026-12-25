@@ -193,5 +193,6 @@
   window.AAAirspaceVideos = sec('airspace', 'The airspace section', 'airspace/#study');
   window.AANavigationVideos = sec('navigation', 'The charts and navigation section', 'navigation/#study');
   window.AAJudgmentVideos = sec('judgment', 'The pilot judgment section', 'flight/?start=study');
+  window.AAManeuversVideos = sec('maneuvers', 'The section with the flying exercises', 'maneuvers/#study');
   window.AAPlanningVideos = sec('planning', 'The planning section', 'planning/#/1', 'Try it in Study', { folder: 'flight-planning', planStore: 'aviation-academy-planning-v1', tryOf: (m) => `planning/#/${m.n}` });
 })();

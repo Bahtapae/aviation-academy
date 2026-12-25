@@ -1,4 +1,4 @@
-/* The first ten lesson drafts (written before the eleven sections), their review queue and the 40-lesson plan. They are not
+/* The first ten lesson drafts (written before the sections), their review queue and the 40-lesson plan. They are not
    part of the course any more: assets/site.js only loads this file in developer mode. Content: data/curriculum.json, built
    from the Obsidian vault. A student's old answers in them stay saved (aviation-academy-progress-v1). */
 window.AADrafts = (() => {

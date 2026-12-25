@@ -3,7 +3,7 @@
 export const PASS = 0.7;
 export const need = (of) => Math.ceil(of * PASS - 1e-9);
 // the course's sections, in order (the same ids as in assets/course.js)
-const ORDER = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning'];
+const ORDER = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning', 'maneuvers'];
 export const sectionHref = (id) => `../course/${id}/`;
 // right of `of` in a full test; what: what one of them is called
 export function passLine(id, right, of) {

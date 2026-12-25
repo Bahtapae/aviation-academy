@@ -4,7 +4,7 @@
 // The words come from assets/practice/words.json (scripts/build-words.mjs), the pages are listed in PAGES below.
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), SRC = path.join(ROOT, 'walkaround/src'), esbuild = createRequire(path.join(ROOT, 'walkaround/package.json'))('esbuild');
-const SECS = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning'], read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const SECS = ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning', 'maneuvers'], read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const clean = (t) => String(t).replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2').replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/~(?=\d)/g, '').replace(/\{(\w+)\}/g, '$1').replace(/\s+/g, ' ').trim();
 
 // ---------- videos ----------
@@ -39,6 +39,7 @@ for (const l of await data('airspace/lessons.js', 'PARTS')) add('airspace', l.ti
 for (const l of await data('nav/study.js', 'PARTS')) add('navigation', l.title, `navigation/#study/${l.id}`, { l, s: l.steps.map((x) => [x.name, x.ask, x.after]) }, `Part ${l.id}`);
 for (const c of await data('judgment/cards.js', 'CARDS')) add('judgment', c.title, 'flight/?start=study', { ...c, t: c.terms }, 'Study card of the guided flight');
 for (const p of await data('emergency/lessons.js', 'PARTS')) for (const x of p.steps) add('judgment', x.title, `emergencies/#study/${p.id}/${x.id}`, x, `When something goes wrong: ${p.title}`);
+for (const p of await data('maneuvers/lessons.js', 'PARTS')) for (const x of p.steps) add('maneuvers', x.title, `maneuvers/#study/${p.id}/${x.id}`, x, p.title);
 const STEP = [...fs.readFileSync(path.join(SRC, 'plan/main.js'), 'utf8').matchAll(/\{ n: (\d+), id: '\w+', title: '([^']+)'/g)].reduce((o, [, n, t]) => ({ ...o, [n]: t }), {});
 for (const l of read('planning/data/lessons.json').lessons) add('planning', l.title, `planning/#/${l.step}?l=${l.id}`, l, `Step ${l.step}, ${STEP[l.step]}`);
 

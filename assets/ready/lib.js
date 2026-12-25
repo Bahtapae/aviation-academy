@@ -16,7 +16,7 @@ export function bank() {
     B.byId = Object.fromEntries(B.q.map((q) => [q.id, q])); B.slotOf = Object.fromEntries(B.slots.map((s) => [s.id, s])); B.topicOf = Object.fromEntries(B.topics.map((t) => [t.id, t])); return B;
   }).catch((e) => { bankP = null; throw e; }));
 }
-// the eleven sections, as the course lists them (assets/course.js runs on every page before this one)
+// the twelve sections, as the course lists them (assets/course.js runs on every page before this one)
 export const SECTIONS = window.AACourse.SECTIONS;
 export const secOf = (id) => SECTIONS.find((s) => s.id === id);
 export const videoHref = (B, v) => `course/${B.v[v].s}/#video-${v}`;

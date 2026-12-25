@@ -14,7 +14,9 @@
 // v: the video that teaches it, [part, video]. src: keys of sources.js. The people and dates are the ones of the videos' kind, never the same case.
 const YES = ['y', 'Yes, allowed', 'ok'], NO = ['n', 'No, not allowed', 'no'];
 export const META = { list: 'Six parts, in order. In each exercise you do something: sort the papers, count the months, read the logbook, make the call. Watch the videos of a part first, then this is easy.',
-  end: '<b>You have done all six parts.</b> <a class="btn primary" href="#test">Go to the test</a>', next: ['#test', 'Go to the test'], video: '../course/becoming/#video-bc-' };
+  end: '<b>You have done all six parts.</b> <a class="btn primary" href="#test">Go to the test</a>', next: ['#test', 'Go to the test'], video: '../course/becoming/#video-bc-',
+  // the Test (test.js): the section's id, the beginning of its video names, and what its first page says
+  test: { sec: 'becoming', pre: 'bc', about: 'questions about the pilot’s papers, the airplane’s papers, and what to do after an accident' } };
 export const PARTS = [
   { id: 1, title: 'Start here: what a private pilot may do', short: 'What you may do', pic: 'pilot', goal: 'Know what the certificate allows, how to share the costs, and the way from the first lesson to the certificate.', steps: [
     { id: 'may', kind: 'sort', v: [1, 3], title: 'May a private pilot do this?', idea: 'Private means: for yourself and your friends, not for pay. And without more training: not in the clouds.', bins: [YES, NO], src: ['61.113', '61.3', '61.57'], items: [

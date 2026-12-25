@@ -133,4 +133,16 @@ window.AA_PAGES = {
       '<b>Real FAA material:</b> the charts are FAA testing supplement Figures 78 and 80, and the airplane is the supplement’s sample airplane with its own charts, not a Cessna 172. The charts are old test figures, not current charts.',
       '<b>Made up for practice:</b> the people, loads, weather reports, forecasts and NOTAMs.'],
   },
+  maneuvers: {
+    lead: 'See each exercise flown, decide, then fly it yourself',
+    videos: { mount: 'AAManeuversVideos', id: 'mn-videos', h: 'Videos: the flying exercises' },
+    watch: { text: 'Each exercise from zero: why pilots practice it, how it looks from the seat, and the mistakes that everybody makes.', none: 'The videos of this section are being made. Study works without them.' },
+    study: { text: 'Nine parts with 75 short exercises in 3D. In ten of them you fly the Cessna yourself, with the limits of the FAA’s flight test.', id: 'study-maneuvers', href: 'maneuvers/#study', label: 'Study' },
+    test: { text: '45 questions with three answers each, five for every part. Every answer shows the reason and the FAA text.', id: 'test-maneuvers', href: 'maneuvers/#test', label: 'Test' },
+    sources: ['<b>What to cover, and every limit</b> (feet, knots, degrees) comes from the Private Pilot Airplane ACS (FAA-S-ACS-6C), the FAA’s list for the flight test.',
+      '<b>How each exercise is flown</b> comes from the FAA’s <i>Airplane Flying Handbook</i> (FAA-H-8083-3C, chapters 3, 5 to 10 and 18) and the <i>Instrument Flying Handbook</i> (FAA-H-8083-15B, chapters 3, 6 and 7), linked on each exercise.',
+      '<b>The airplane</b> uses the numbers of the Cessna 172S handbook at full weight. The films are flown by the same flight model as Test Yourself. They are close to a real Cessna, but not exact.',
+      '<b>This does not replace a flight instructor.</b> Never practice stalls, steep turns, slips or flying by instruments alone from what you saw on a screen. Learn them in the airplane, with an instructor beside you.',
+      '<b>Made up for practice:</b> the fields, the roads and the runways.'],
+  },
 };

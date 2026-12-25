@@ -10,6 +10,7 @@ const TEST = {
   basics: (r) => [k('basics'), { best: { right: Math.round(55 * r), of: 55 } }], flight: (r) => [k('flight'), { best: { right: Math.round(12 * r), of: 12 } }], systems: (r) => [k('systems'), { best: { right: Math.round(16 * r), of: 16 } }],
   performance: (r) => [k('performance'), { best: { full: r } }], weather: (r) => [k('weather'), { best: r }], airports: (r) => [k('airports'), { testBest: Math.round(50 * r) }], airspace: (r) => [k('airspace'), { v: 1, study: {}, testBest: Math.round(30 * r) }],
   navigation: (r) => [k('navigation'), { v: 1, study: {}, testBest: Math.round(40 * r) }], judgment: (r) => [k('judgment'), { v: 1, answers: {}, testBest: { right: Math.round(40 * r), of: 40 } }], planning: (r) => [k('planning'), { v: 1, scenarios: {}, caps: caps(Math.round(20 * r)) }],
+  maneuvers: (r) => [k('maneuvers'), { v: 1, study: {}, testBest: Math.round(45 * r) }],
 };
 const IDS = Object.keys(TEST), all = (r, but = []) => Object.fromEntries(IDS.filter((i) => !but.includes(i)).map((i) => TEST[i](r)));
 (async () => {
@@ -25,14 +26,14 @@ const IDS = Object.keys(TEST), all = (r, but = []) => Object.fromEntries(IDS.fil
     // a new student
     await as({}, ''); await has('.start-btn', /^Start section 1$/, 'a new student starts with Section 1'); ok(await p.locator('.watch-band #home-video').count() === 1, `${T} a video on the front page`); ok(await p.locator('.sec-card.done').count() === 0, `${T} nothing is finished yet`);
     // Section 1 half done; then videos of Section 2 only
-    await as(Object.fromEntries([TEST.becoming(1)]), ''); await has('.start-card', /Your next section: Section 2 of 11.*Start section 2/, 'after Section 1 comes Section 2'); await has('[data-sec=becoming]', /Complete: best test 50 of 50/, 'Section 1 shows as complete');
+    await as(Object.fromEntries([TEST.becoming(1)]), ''); await has('.start-card', /Your next section: Section 2 of 12.*Start section 2/, 'after Section 1 comes Section 2'); await has('[data-sec=becoming]', /Complete: best test 50 of 50/, 'Section 1 shows as complete');
     await as({ 'aviation-academy-weather-videos-v1': { watched: { 'wx-1-v1': 1, 'wx-1-v2': 1 }, last: 'wx-1-v2' } }, ''); await has('[data-sec=weather]', /2 of 25 videos/, 'watched videos show on the front page');
     await p.goto('http://site.test/course/weather/'); await p.waitForSelector('.step3'); await has('.step3[data-step=watch]', /2 of 25 videos watched.*Continue watching/, 'and on the section page');
     // failed, just failed, just passed
     for (const id of IDS) {
       await as(Object.fromEntries([TEST[id](0.4)]), `course/${id}/`); await has('.step3[data-step=test]', /(Try again|try again|Not passed|You need|Each needs 70)/, `${id}: 40 percent is not a pass`); ok(await p.locator('.sec-done, .sec-st.done').count() === 0, `${T} ${id}: not shown as finished after 40 percent`);
       await as(Object.fromEntries([TEST[id](0.75)]), `course/${id}/`); ok(await p.locator('.sec-st.done').count() === 1 && await p.locator('.sec-done').count() === 1, `${T} ${id}: finished with 75 percent`, await txt('.crumbs')); const n = IDS.indexOf(id) + 1; await has('.sec-done', new RegExp(`Section ${n} is finished`), `${id}: says that Section ${n} is finished`);
-      if (n < 11) await has('.sec-done', new RegExp(`Section ${n + 1}`), `${id}: leads on to Section ${n + 1}`);
+      if (n < 12) await has('.sec-done', new RegExp(`Section ${n + 1}`), `${id}: leads on to Section ${n + 1}`);
     }
     // Section 1 had five questions until December 2026: who passed them stays finished, who did not takes the new test
     const old = (best) => ({ [k('course')]: { s1: { part: 3, scen: { lunch: 'yes', job: 'no', clouds: 'no', business: 'yes' }, seen: ['gs'], tf: {}, sorted: {}, check: {}, words: {}, best } } });
@@ -45,10 +46,10 @@ const IDS = Object.keys(TEST), all = (r, but = []) => Object.fromEntries(IDS.fil
     await as(Object.fromEntries([[k('flight'), { best: { right: 5, of: 5 } }]]), 'course/flight/'); ok(await p.locator('.sec-st.done').count() === 0, `${T} a test stopped after 5 questions does not finish Section 3`);
     await as({ [k('planning')]: { v: 1, scenarios: {}, caps: { ...caps(18), 'cap-3': { best: { score: 9, total: 20 } } } } }, 'course/planning/'); ok(await p.locator('.sec-st.done').count() === 0, `${T} one failed capstone keeps Section 11 open`); await has('.step3[data-step=test]', /3 of 4/, '3 of 4 capstones');
     // all but Section 10, then everything
-    await as(all(0.8, ['judgment']), ''); await has('.start-card', /Section 10 of 11/, 'only Section 10 is left'); ok(await p.locator('.sec-card.done').count() === 10, `${T} ten sections complete`);
-    await as(all(0.8), ''); await has('.start-card', phone ? /You have finished the whole course/ : /You have finished the whole course.*Take a practice test/, 'the whole course is finished'); ok(await p.locator('.sec-card.done').count() === 11, `${T} eleven sections complete`);
-    await p.click('#outline-btn'); ok(await p.locator('#outline-body li.done').count() === 11, `${T} the outline ticks all eleven`); await p.keyboard.press('Escape');
-    await p.goto('http://site.test/course/planning/'); await p.waitForSelector('.sec-done'); await has('.sec-done', /You have finished the whole course/, 'Section 11 says so too');
+    await as(all(0.8, ['judgment']), ''); await has('.start-card', /Section 10 of 12/, 'only Section 10 is left'); ok(await p.locator('.sec-card.done').count() === 11, `${T} eleven sections complete`);
+    await as(all(0.8), ''); await has('.start-card', phone ? /You have finished the whole course/ : /You have finished the whole course.*Take a practice test/, 'the whole course is finished'); ok(await p.locator('.sec-card.done').count() === 12, `${T} twelve sections complete`);
+    await p.click('#outline-btn'); ok(await p.locator('#outline-body li.done').count() === 12, `${T} the outline ticks all twelve`); await p.keyboard.press('Escape');
+    await p.goto('http://site.test/course/maneuvers/'); await p.waitForSelector('.sec-done'); await has('.sec-done', /You have finished the whole course/, 'Section 12 says so too');
     // old pages are gone for students, and still open for the owner
     await as({}, '#/drafts'); ok(await p.locator('.start-card').count() === 1 && !(await p.evaluate(() => location.hash)), `${T} the old drafts lead to the front page`);
     ok(!/draft|review|github/i.test(await txt('.foot')), `${T} the footer has no old links`);

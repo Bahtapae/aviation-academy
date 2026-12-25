@@ -12,7 +12,7 @@ const bad = []; const fail = (id, m) => bad.push(`${id}: ${m}`);
 
 // ---------- the videos, and the lesson that belongs to each ----------
 const VID = {};
-for (const s of ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning']) {
+for (const s of ['becoming', 'basics', 'flight', 'systems', 'performance', 'weather', 'airports', 'airspace', 'navigation', 'judgment', 'planning', 'maneuvers']) {
   const ix = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', s === 'planning' ? 'flight-planning' : s, 'videos/index.json'), 'utf8'));
   for (const m of ix.modules) for (const v of m.videos) VID[v.id] = { s, t: v.title, go: v.try || m.try || (s === 'planning' ? `planning/#/${m.n}` : s === 'basics' ? 'basics/#study' : null) };
 }

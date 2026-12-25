@@ -724,14 +724,16 @@ html.is-home:not(.scrolled) .topbar :is(.nav a, .nav-btn, .settings-btn, .top-se
 .sec-grid, .side-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); }
 .sec-grid > li { grid-column: span 2; }
 .sec-grid > li:nth-child(-n + 2), .side-cards > a { grid-column: span 3; }
+.sec-grid > li:last-child { grid-column: 1 / -1; }
 .sec-grid::before, .sec-grid > li::before { display: none !important; }
 .sec-grid > li > .on-sky, .cessna-card { display: block; position: relative; height: 100%; padding: 0; aspect-ratio: 1 / 1.02; min-height: 100%; border-radius: 8px; overflow: hidden; text-decoration: none; }
 .sec-grid > li:nth-child(-n + 2) > .on-sky, .cessna-card { aspect-ratio: 4 / 3.15; }
+.sec-grid > li:last-child > .on-sky { aspect-ratio: 2200 / 760; }
 .sec-grid > li > a:hover, .cessna-card:hover { background: var(--sky); }
 .sec-grid > li > .on-sky { color: var(--ink); } .sec-grid > li > .dark-sky { color: #fff; }
 .sc-body { display: grid; gap: 8px; position: relative; z-index: 2; padding: clamp(16px, 1.6vw, 26px); }
 .sec-grid .ot, .cessna-card b { display: flex; gap: .42em; font-size: clamp(1.35rem, .95rem + .95vw, 2rem); line-height: 1.04; max-width: 15ch; text-wrap: balance; }
-.sec-grid > li:nth-child(-n + 2) .ot, .cessna-card b { font-size: clamp(1.5rem, 1rem + 1.7vw, 2.9rem); }
+.sec-grid > li:nth-child(-n + 2) .ot, .sec-grid > li:last-child .ot, .cessna-card b { font-size: clamp(1.5rem, 1rem + 1.7vw, 2.9rem); }
 .sec-grid .ot b { font-weight: 800 !important; color: inherit !important; }
 .outline.sec-grid li .wp, .outline.sec-grid li.open.done .wp { display: inline; width: auto; height: auto; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; position: static; }
 .sec-grid .oa, .cessna-card .oa { font-size: 1rem; line-height: 1.36; color: inherit; max-width: 34ch; text-wrap: pretty; }
@@ -761,9 +763,10 @@ a:hover .sc-pic img { transform: scale(1.035); }
 
 @media (max-width: 999px) {
   .sec-grid > li, .sec-grid > li:nth-child(-n + 2), .side-cards > a { grid-column: span 3; }
-  .sec-grid > li:first-child { grid-column: 1 / -1; }
+  .sec-grid > li:first-child, .sec-grid > li:last-child { grid-column: 1 / -1; }
   .sec-grid > li > .on-sky, .sec-grid > li:nth-child(-n + 2) > .on-sky, .cessna-card { aspect-ratio: 1 / 1.08; }
   .sec-grid > li:first-child > .on-sky { aspect-ratio: 16 / 11; }
+  .sec-grid > li:last-child > .on-sky { aspect-ratio: 2200 / 760; }
   .start-card { gap: 16px 28px; }
   .start-note { display: none; }
 }

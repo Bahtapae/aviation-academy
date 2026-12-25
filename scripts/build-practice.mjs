@@ -47,7 +47,21 @@ const used = new Set(OUT.q.map((q) => q.v)); OUT.v = Object.fromEntries([...used
 // titles of the videos of Section 1, which its own test names (the list of mistakes shows them)
 OUT.vt = Object.fromEntries(Object.entries(VID).filter(([v]) => v.startsWith('bc-')).map(([v, x]) => [v, x.t]));
 OUT.f = Object.fromEntries([...new Set(OUT.q.flatMap((q) => q.fig || [])), 'L1'].map((f) => [f, FIGS[f]]));
+// ---------- the oral exam: content/practice/oral/*.mjs -> assets/practice/oral.json ----------
+const { hits } = await import(pathToFileURL(path.join(ROOT, 'assets/ready/hear.js'))); const ORAL = { topics: TOPICS.map((t) => ({ id: t.id, name: t.name })), acs: ['Airman Certification Standards for the private pilot, FAA-S-ACS-6C', 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf'], q: [], v: {} }, ODIR = path.join(ROOT, 'content/practice/oral');
+for (const f of fs.readdirSync(ODIR).filter((x) => /^[a-z]-.*\.mjs$/.test(x)).sort()) {
+  const T = (await import(pathToFileURL(path.join(ODIR, f)))).default; if (!TOPICS.some((x) => x.id === T.id)) fail(f, `no topic ${T.id}`);
+  T.q.forEach((q, i) => {
+    const id = `o${f[0]}${i + 1}`, c = cite(q.s); if (!c) fail(id, `source ${q.s} has no address`); if (!VID[q.v]) fail(id, `no video ${q.v}`); if (!q.p?.length || q.p.length < 3) fail(id, 'needs at least three points');
+    // the good answer must have every point, and nothing but the question must not have them all
+    hits(q.g, q.p).forEach((ok, k) => { if (!ok) fail(id, `the good answer misses: ${q.p[k][0]}`); }); if (hits(q.q, q.p).every(Boolean)) fail(id, 'the question alone has every point');
+    if (SRC) for (const [k, e] of [[q.s, q.e], ...(q.also || [])]) { const t = text(k); if (!t) fail(id, `no text ${k}`); else for (const part of [].concat(e)) if (!t.includes(norm(part))) fail(id, `words not in ${k}: "${part}" (${near(t, norm(part))})`); }
+    ORAL.v[q.v] = VID[q.v]; const more = [...new Set((q.also || []).map(([k]) => k))].filter((k) => k !== q.s).map(cite);
+    ORAL.q.push({ id, t: T.id, q: q.q, ...(q.d ? { d: q.d } : {}), p: q.p.map(([t, k]) => ({ t, k })), g: q.g, src: [c?.name, c?.url], e: [].concat(q.e).join(' … '), ...(more.length ? { also: more.map((m) => [m.name, m.url]) } : {}), v: q.v, acs: 'PA.' + q.acs });
+  });
+}
+console.log(`oral exam: ${ORAL.q.length} questions, ${ORAL.q.reduce((s, q) => s + q.p.length, 0)} points`);
 console.log(`${TOPICS.length} topics, ${OUT.slots.length} slots, ${n} questions (${faa} of the FAA's own, ${figs} with a figure)`);
 for (const T of TOPICS) console.log(`  ${T.name}: ${T.slots.length} slots, ${T.slots.reduce((s, x) => s + x.q.length, 0)} questions`);
 if (bad.length) { console.log(`\n${bad.length} PROBLEMS\n` + bad.join('\n')); process.exit(1); }
-if (!only) { const out = path.join(ROOT, 'assets/practice/bank.json'); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(OUT)); console.log(`wrote assets/practice/bank.json, ${(fs.statSync(out).size / 1024).toFixed(0)} KB${SRC ? ', every FAA quotation found' : ''}`); }
+if (!only) { const out = path.join(ROOT, 'assets/practice/bank.json'); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(OUT)); fs.writeFileSync(path.join(ROOT, 'assets/practice/oral.json'), JSON.stringify(ORAL)); console.log(`wrote assets/practice/bank.json, ${(fs.statSync(out).size / 1024).toFixed(0)} KB${SRC ? ', every FAA quotation found' : ''}`); }

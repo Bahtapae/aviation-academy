@@ -18,5 +18,6 @@ export function cite(k) {
   m = /^aim(\d+)_(\d+)$/.exec(k); if (m) return { name: `AIM chapter ${m[1]}, section ${m[2]}`, url: `${AIM}chap${m[1]}_section_${m[2]}.html` };
   m = /^phak(\d+)$/.exec(k); if (m && PHAK[m[1]]) return { name: `Pilot’s Handbook of Aeronautical Knowledge, chapter ${m[1]}`, url: `${H}${PHAK[m[1]]}.pdf` };
   m = /^afh(\d+)$/.exec(k); if (m) return { name: `Airplane Flying Handbook, chapter ${m[1]}`, url: `${A}airplane_handbook/${String(+m[1] + 1).padStart(2, '0')}_afh_ch${m[1]}.pdf` };
+  m = /^pcg_([a-z])$/.exec(k); if (m) return { name: `Pilot/Controller Glossary, letter ${m[1].toUpperCase()}`, url: `${F}air_traffic/publications/atpubs/pcg_html/glossary-${m[1]}.html` };
   return null;
 }

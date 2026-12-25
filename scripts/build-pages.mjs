@@ -134,6 +134,7 @@ ${SECTIONS.map((s) => `<details class="src-sec"><summary><span class="wp">${s.n}
 const READY = [
   ['practice-test/', 'Practice test', 'practice', 'test.js', '60 questions from all sections in 2 hours, like the FAA’s private pilot test. At the end you see your score by topic, and the lesson and the video for every mistake.'],
   ['mistakes/', 'My mistakes', 'mistakes', 'mistakes.js', 'Every question that you had wrong, from all sections, on one list. They come back after a few days until you know them.'],
+  ['oral-exam/', 'Oral exam', 'oral', 'oral.js', 'An examiner asks. You answer out loud, in your own words. Then you see a good answer, and what was missing in yours.'],
 ];
 for (const [url, name, id, js, lead] of READY) make(url, { title: `${name} | ${NAME}`, desc: lead, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text" data-ready', js: `assets/ready/${js}`, css: 'assets/ready/ready.css',
   main: `<div class="rd-page">

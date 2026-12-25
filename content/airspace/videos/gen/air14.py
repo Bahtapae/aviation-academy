@@ -102,7 +102,7 @@ def v3():
 
 
 def v4():
-    v = IC(F + '/v4', 4, 'Key steps', 'You may go. Land here. I cannot.', poster=12); S, E = v.S, v.E
+    v = IC(F + '/v4', 4, 'Key steps', 'You may go. Land here. I cannot.', poster=50.6); S, E = v.S, v.E
     a1 = v.n('a1', 'Signal number 2 is the nice one. The jet turns away from you, hard, and climbs. It does not cross in front of you. No rocking this time. This means: you may go on. Rock your wings to say: understood. And it is over.', 'aim-5-6-14')
     v.sh('TEACH', 'You may go on', '3D: the jet breaks away to the left and climbs; the Cessna rocks its wings', sky(BACK, {'you': me((-9, -9, 4300), 60, rock=[[S('a1', 'Rock your', -.1), S('a1', 'And it is', .2)]]), 'f': JET((0, (-24, 26, 5), 0), (S('a1', 'The jet turns', -.1), (-24, 28, 5), 0), (S('a1', 'The jet turns', .9), (-32, 62, 8), -22, {'bank': -58, 'pitch': 6}), (S('a1', 'and climbs', .9), (-62, 150, 26), -40, {'bank': -58, 'pitch': 14}), (S('a1', 'and climbs', 3.2), (-190, 330, 74), -70, {'bank': -40, 'pitch': 16}), (S('a1', 'and climbs', 8), (-900, 700, 330), -100, {'bank': -8, 'pitch': 14}), burner=[[S('a1', 'The jet turns', .3), None]])}, words=[hot([S('a1', 'you may go', -.1), '@end'], '“You may go on”', y=130, fs=88)]), [a1], sfx=WINDS)
     b1 = v.n('b1', 'Signal number 3: land here. The jet leads you to an airport. It circles, it puts its wheels down, and it flies over the runway, in the direction of the landing. At night, its landing lights stay on, too.', 'aim-5-6-14')

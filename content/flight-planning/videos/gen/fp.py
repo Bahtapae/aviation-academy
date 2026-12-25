@@ -39,8 +39,10 @@ ROT = -14.1                                                     # the course on 
 def photo(src, iw, ih, box, h, marks=(), views=None, t=.05, **kw):
     return card('photo', list(box), t, src='../img/' + src, iw=iw, ih=ih, h=h, marks=list(marks), **({'views': views} if views else {}), **kw)
 def vw(t, cx, cy, w, h=1080, W=1920, d=1.2): return {'t': t, 'x': round(cx - w / 2, 1), 'y': round(cy - w * h / W / 2, 1), 'w': w, 'd': d}
+TABLE = '<path fill-rule="evenodd" fill="#BFE1F4" d="M-9000-9000H12000V12000H-9000ZM0 0V2591H1942V0Z"/><rect x="-26" y="-26" width="1994" height="2643" fill="none" stroke="#14324A" stroke-opacity=".10" stroke-width="30"/><rect x="-9" y="-9" width="1960" height="2609" fill="none" stroke="#fff" stroke-width="18"/>'
 def chart78(marks=(), views=None, box=(0, 0, 1920), h=1080, **kw):
     kw.setdefault('still', True); kw.setdefault('cls', 'bare' if box[0] <= 0 else '')
+    if box[0] <= 0: marks = [sv([-1, None], TABLE), *marks]   # full screen: the chart lies on a light blue table, not on white
     return photo('fig78-full.jpg', 1942, 2591, box, h, marks, views or [vw(0, 1029, 1666, 3100, h, box[2])], **kw)
 def tt(t): return list(t) if isinstance(t, (list, tuple)) else [t, None]
 def ln(t, *pts, c='#FF5E1A', w=14, dur=1.2, **kw): return {'t': tt(t), 'line': [list(p) for p in pts], 'color': c, 'w': w, 'dur': dur, **kw}

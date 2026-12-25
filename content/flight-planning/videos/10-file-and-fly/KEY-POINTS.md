@@ -6,7 +6,7 @@ Written from the scripts by content/key-points.py. **Pending CFI review.** Each 
 
 | What the voice says | Sources |
 |---|---|
-| The plan is perfect. And then you fly it. Today, the wind is a little stronger than in the forecast. Your heading is a little wrong. And nobody tells you. | phak-16-28 |
+| The plan is perfect. And then you fly it. Today, the wind is a little stronger than in the forecast. Your heading is a little wrong. And nobody tells you. From your seat, everything looks right. | phak-16-28 |
 | How bad is that? 1 degree. After 60 miles, 1 degree is 1 mile. That is not much. But 5 degrees are 5 miles. And then you look for the town, and you find only fields. | phak-16-28 |
 | The dangerous part comes now. You think: the town will come soon. So you fly on, and hope. 10 minutes later, you are lost, and the fuel is less. | phak-16-34 |
 | In our flight, the first checkpoint is Decatur, with the bridge over the river. It should be right under you. If it is far to the left, you see your mistake after 15 miles, and not after 40. | phak-16-12, scenario |

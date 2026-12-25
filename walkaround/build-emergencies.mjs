@@ -7,7 +7,7 @@ import { withShare } from '../scripts/site.mjs';
 const own = { name: 'own', setup(b) { b.onResolve({ filter: /^\.\/(lessons|sources|pictures)\.js$/ }, (a) => (a.importer.includes(`${path.sep}becoming${path.sep}`) && !(a.path === './lessons.js' && a.importer.endsWith('pictures.js')) ? { path: path.resolve('src/emergency', a.path) } : null)); } };
 const r = await esbuild.build({ entryPoints: ['src/emergency/main.js'], bundle: true, format: 'iife', minify: !process.env.DEBUG, target: 'es2020', write: false, legalComments: 'none', plugins: [own], define: { __KEY__: '"aviation-academy-emergencies-v1"' } });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
-const desc = 'Section 10 of the ground school: what to do when something goes wrong. Rejected takeoff, emergency descent, broken flaps, spins, parachutes, survival gear. 30 short exercises.';
+const desc = 'Section 10 of the ground school: what to do when something goes wrong. Rejected takeoff, emergency descent, broken flaps, spins, parachutes, survival gear. 34 short exercises.';
 let html = fs.readFileSync('becoming.html', 'utf8').replace('<script>/*BUNDLE*/</script>', () => `<script>${js}</script>`);
 const swap = (a, b) => { if (!html.includes(a)) throw new Error('not in becoming.html: ' + a); html = html.replace(a, () => b); };
 swap('<title>' + /<title>([^<]*)<\/title>/.exec(html)[1] + '</title>', '<title>When something goes wrong | Aviation Academy</title>');

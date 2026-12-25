@@ -6,7 +6,7 @@ can only explain them. How an element was judged, on December 25, 2026: the spok
 question was searched for it. TAUGHT = a video or a Study lesson explains it. PART = only a question or a sentence mentions it.
 MISSING = nothing found. A person has not read it all again for this list, and a flight instructor has not checked it.
 
-**559 knowledge and risk elements: 504 taught (90 %), 28 only in part, 27 missing.**
+**559 knowledge and risk elements: 509 taught (91 %), 25 only in part, 25 missing.**
 
 | FAA task | Taught in section | Elements | Taught | In part | Missing |
 |---|---|---|---|---|---|
@@ -18,9 +18,9 @@ MISSING = nothing found. A person has not read it all again for this list, and a
 | I.F Performance and limitations | 5, 11 | 12 | 12 |  |  |
 | I.G Operation of systems | 2, 4 | 16 | 16 |  |  |
 | I.H Human factors | 10 | 20 | 20 |  |  |
-| II.A Preflight assessment | 2, 10, 11 | 13 | 12 | 1 |  |
+| II.A Preflight assessment | 2, 10, 11 | 13 | 13 |  |  |
 | II.B Flight deck management | 10 | 7 | 7 |  |  |
-| II.C Engine starting | 4, 10 | 5 | 4 | 1 |  |
+| II.C Engine starting | 4, 10 | 5 | 5 |  |  |
 | II.D Taxiing, signs, markings, lights | 7 | 15 | 15 |  |  |
 | II.F Before takeoff check | 4, 10 | 8 | 8 |  |  |
 | III.A Communications, light signals, runway lights | 7, 1 | 12 | 12 |  |  |
@@ -51,10 +51,10 @@ MISSING = nothing found. A person has not read it all again for this list, and a
 | VIII.F Radio and navigation on instruments | 7, 9 | 5 | 4 | 1 |  |
 | IX.A Emergency descent | 10 | 8 | 7 | 1 |  |
 | IX.B Emergency approach and landing | 10 | 15 | 15 |  |  |
-| IX.C Systems and equipment malfunctions | 4, 7, 10 | 15 | 13 | 1 | 1 |
+| IX.C Systems and equipment malfunctions | 4, 7, 10 | 15 | 15 |  |  |
 | IX.D Emergency equipment and survival gear | 1, 10 | 11 | 11 |  |  |
 | XI.A Night operations | 10, 7 | 15 | 15 |  |  |
-| XII.A After landing, parking, securing | 1, 2, 10 | 5 | 4 |  | 1 |
+| XII.A After landing, parking, securing | 1, 2, 10 | 5 | 5 |  |  |
 
 ## Missing
 
@@ -85,8 +85,6 @@ MISSING = nothing found. A person has not read it all again for this list, and a
 | PA.VIII.E.R8 | Control input errors, inducing undesired aircraft attitudes. | recovery from an unusual attitude |
 | PA.VIII.E.R9 | Assessment of the unusual attitude. | recovery from an unusual attitude |
 | PA.VIII.E.R10 | Control application solely by reference to instruments. | recovery from an unusual attitude |
-| PA.IX.C.K2f | f. Inoperative trim | trim that does not work |
-| PA.XII.A.R3 | Airport specific security procedures. | security rules of an airport: every airport has its own |
 
 ## Only in part
 
@@ -94,8 +92,6 @@ MISSING = nothing found. A person has not read it all again for this list, and a
 |---|---|---|
 | PA.I.C.K2b | b. Surface Analysis Chart, Ceiling and Visibility Chart (CVA) | the ceiling and visibility chart: a few lines in Section 6 |
 | PA.I.C.K3l | l. Obstructions to visibility (e.g., smoke, haze, volcanic ash, etc.) | volcanic ash: only in Section 6 Study |
-| PA.II.A.R5 | Aviation security concerns. | security: guests on the ramp, and locking the airplane |
-| PA.II.C.K2 | Starting the engine(s) by use of external power. | external power: one line |
 | PA.IV.B.K3 | Wind correction techniques on approach and landing. | how to land in a crosswind: explained, not practiced |
 | PA.IV.C.K3 | Appropriate airplane configuration. | soft field: only the idea |
 | PA.IV.D.K3 | Wind correction techniques on approach and landing. | how to land in a crosswind: explained, not practiced |
@@ -119,4 +115,3 @@ MISSING = nothing found. A person has not read it all again for this list, and a
 | PA.VIII.E.K3 | Procedures available to safely regain visual meteorological conditions (VMC) after flight into inadvertent instrument meteorological conditions or unintended instrument meteorological conditions (IIMC)/(UIMC). | what to do in cloud: a few questions |
 | PA.VIII.F.K1 | Operating communications equipment, including identifying and selecting radio frequencies, requesting and following air traffic control (ATC) instructions. | radio and navigation yes; not while flying on instruments |
 | PA.IX.A.R1 | Altitude, wind, terrain, obstructions, gliding distance, and available landing distance considerations. | the emergency descent: the place to land yes; wind and distance little |
-| PA.IX.C.K2d | d. Electronic flight deck display malfunction | a dead screen: a few lines |

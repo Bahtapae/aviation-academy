@@ -16,16 +16,15 @@ WHERE = {'I.A': '1', 'I.B': '1, 4, 10', 'I.C': '6, 11', 'I.D': '9, 11, 8', 'I.E'
          'VIII.F': '7, 9', 'IX.A': '10', 'IX.B': '10', 'IX.C': '4, 7, 10', 'IX.D': '1, 10', 'XI.A': '10, 7', 'XII.A': '1, 2, 10'}
 # (what is thin or absent; everything else was found in a video or a lesson)
 PART = {'I.C.K2b': 'the ceiling and visibility chart: a few lines in Section 6', 'I.C.K3l': 'volcanic ash: only in Section 6 Study', 
-        'II.A.R5': 'security: guests on the ramp, and locking the airplane', 'II.C.K2': 'external power: one line',
         'IV.B.K3': 'how to land in a crosswind: explained, not practiced', 'IV.D.K3': 'how to land in a crosswind: explained, not practiced', 'IV.F.K3': 'how to land in a crosswind: explained, not practiced', 'IV.N.K3': 'how to land in a crosswind: explained, not practiced',
         'IV.C.K3': 'soft field: only the idea', 'IV.E.K3': 'short field: only the numbers', 'V.A.K1': 'steep turns: the forces yes, how to fly one no', 'V.B.K1': 'a few lines in Section 3', 'V.B.K2': 'a few lines in Section 3', 'V.B.K3': 'a few lines in Section 3', 'V.B.K4': 'a few lines in Section 3',
         'VII.B.R5': 'accelerated and cross-control stalls: named, not shown', 'VII.C.K3': 'the power-on stall: Study only', 'VII.C.R1': 'the power-on stall: Study only', 'VII.C.R5': 'the elevator trim stall is not there',
         'VIII.A.K1d': 'the cross-check: a few lines', 'VIII.B.K1d': 'the cross-check: a few lines', 'VIII.C.K1d': 'the cross-check: a few lines', 'VIII.D.K1d': 'the cross-check: a few lines', 'VIII.E.K1': 'why it happens yes; no lesson', 'VIII.E.K3': 'what to do in cloud: a few questions',
-        'VIII.F.K1': 'radio and navigation yes; not while flying on instruments', 'IX.A.R1': 'the emergency descent: the place to land yes; wind and distance little', 'IX.C.K2d': 'a dead screen: a few lines'}
+        'VIII.F.K1': 'radio and navigation yes; not while flying on instruments', 'IX.A.R1': 'the emergency descent: the place to land yes; wind and distance little'}
 MISSING = {'IV.C.K5': 'soft field: from the wheels to the wings',
            'IV.M.K1': 'the forward slip', 'IV.M.K3': 'the forward slip', 'IV.M.K4': 'the forward slip', 'IV.M.R7': 'the forward slip', 'IV.M.R8': 'the forward slip', 
-           'IX.C.K2f': 'trim that does not work', 
-           'VIII.E.K2': 'recovery from an unusual attitude', 'XII.A.R3': 'security rules of an airport: every airport has its own'}
+           
+           'VIII.E.K2': 'recovery from an unusual attitude'}
 for t in 'ABCD':
     for r, w in (('R5', 'staring at one instrument, forgetting one'), ('R7', 'flying by instruments only'), ('R8', 'trim, by instruments only')): MISSING[f'VIII.{t}.{r}'] = w
 for c, t in D['elements']:

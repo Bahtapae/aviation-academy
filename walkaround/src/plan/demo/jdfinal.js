@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { ease, seg, lerp } from './anim.js';
 import { THING, M, kit, canvasTex } from './jdthings.js';
+import { makeField } from './jdfield.js';
 
 const D = Math.PI / 180, B = (p) => new THREE.Vector3(p[0], p[2] || 0, -p[1]), hash = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 const CROP = { crop: ['#7fa84c', '#8fb457', '#6c9a43', '#9cbc62'], grass: ['#93ad63', '#a3b56b', '#86a45c'], plowed: ['#a68c6b', '#96795c', '#b59a78'], stubble: ['#d3bd7c', '#dcc98c', '#c9b06d'], corn: ['#5f8f3c', '#568436'] };
@@ -29,8 +30,8 @@ export function inView(m, margin = 14) {
 }
 
 export function makeFinal(cfg, { sc, mood, night, storm, dur }) {
-  const G = cfg.ground || {}, rw = G.rwy === false ? null : { w: 30, len: 1500, no: '27', far: '9', slope: 0, ...(G.rwy || {}) }, S0 = G.seed || 5, L = rw ? rw.len : 0, ups = [], TINT = new THREE.Color(night ? '#33456f' : storm ? '#aeb3a6' : '#dcd3c2');
-  const clear = (x, y, m = 0) => !(G.apt === 'big' && x > -430 && x < -70 && y > 80 && y < 920) && !(G.apt === 'small' && x > -200 && x < -60 && y > 80 && y < 460) && (!rw || Math.abs(x) > 95 + m || y < -520 + (Math.abs(x) < 60 ? -900 : 0) - m || y > L + 420 + m);
+  const G = cfg.ground || {}, rw = G.rwy === false || G.field ? null : { w: 30, len: 1500, no: '27', far: '9', slope: 0, ...(G.rwy || {}) }, S0 = G.seed || 5, L = rw ? rw.len : 0, ups = [], TINT = new THREE.Color(night ? '#33456f' : storm ? '#aeb3a6' : '#dcd3c2');
+  const clear = (x, y, m = 0) => !(G.field && x > -420 - m && x < 520 + m && y > -700 - m && y < 2100 + m) && !(G.apt === 'big' && x > -430 && x < -70 && y > 80 && y < 920) && !(G.apt === 'small' && x > -200 && x < -60 && y > 80 && y < 460) && (!rw || Math.abs(x) > 95 + m || y < -520 + (Math.abs(x) < 60 ? -900 : 0) - m || y > L + 420 + m);
 
   // ---- the fields: one large picture of the land, with fine grain added near the eye
   const SIZE = 6400, PXS = 4096, k = PXS / SIZE, X = (x) => (x + SIZE / 2) * k, Y = (y) => (SIZE * .60 - y) * k;
@@ -40,6 +41,7 @@ export function makeFinal(cfg, { sc, mood, night, storm, dur }) {
     for (const [j, f] of (G.fields || []).entries()) paint(g, ...f.box, f.kind, f.seed ?? 900 + j, f.rot ?? false);
     for (const r of G.roads || []) { g.strokeStyle = '#c9c2b2'; g.lineCap = 'round'; g.lineWidth = 10 * k; g.beginPath(); r.forEach((p, n) => (n ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke(); g.strokeStyle = '#8d9190'; g.lineWidth = 7 * k; g.stroke(); g.strokeStyle = '#f3e6a8'; g.lineWidth = .6 * k; g.setLineDash([6 * k, 6 * k]); g.stroke(); g.setLineDash([]); }
     for (const l of G.lake || []) { g.fillStyle = '#5f93b3'; g.beginPath(); g.ellipse(X(l[0]), Y(l[1]), l[2] * k, l[2] * .62 * k, .3, 0, 7); g.fill(); g.strokeStyle = '#cbbf95'; g.lineWidth = 5 * k; g.stroke(); }
+    if (G.field) { g.fillStyle = '#93ad63'; g.fillRect(X(-470), Y(1720), 1000 * k, 2000 * k); for (let q = 0; q < 50; q++) { g.fillStyle = q % 2 ? 'rgba(255,255,220,.085)' : 'rgba(40,60,10,.055)'; g.fillRect(X(-470 + q * 20), Y(1720), 20 * k, 2000 * k); } }
     if (rw) { g.fillStyle = '#9db56a'; g.fillRect(X(-100), Y(L + 330), 200 * k, (L + 630) * k); for (let q = 0; q < 20; q++) { g.fillStyle = q % 2 ? 'rgba(255,255,220,.10)' : 'rgba(40,60,10,.06)'; g.fillRect(X(-100 + q * 10), Y(L + 330), 10 * k, (L + 630) * k); } if (G.apt === 'big') { g.fillStyle = '#9db56a'; g.fillRect(X(-420), Y(900), 340 * k, 760 * k); } else if (G.apt === 'small') { g.fillStyle = '#a3b56b'; g.fillRect(X(-190), Y(430), 120 * k, 330 * k); } }
   }, { rep: [1, 1] }); fieldsTex.wrapS = fieldsTex.wrapT = THREE.MirroredRepeatWrapping; fieldsTex.anisotropy = 16;
   const grain = canvasTex(512, 512, (g) => { g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 9000; i++) { g.fillStyle = hash(i) > .5 ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.13)'; g.fillRect(hash(i + .3) * 512, hash(i + .7) * 512, 1 + 4 * hash(i + .1), 1 + 4 * hash(i + .9)); } }, { rep: [1, 1] }); grain.colorSpace = THREE.NoColorSpace;
@@ -78,6 +80,7 @@ export function makeFinal(cfg, { sc, mood, night, storm, dur }) {
     if (G.apt === 'small') { const t = quad(10, 120, am, -.004); t.position.set(-90, -.004, -200); const c = quad(1, 10, am, -.004); c.scale.x = 90; c.position.set(-46, -.004, -200); put('hangar', { text: 'CEDAR FLATS', c: '#5c8a4a' }, [-135, 190, 0], 90, 1); put('fbo', {}, [-135, 245, 0], 90, .8); }
     if (G.apt !== undefined && G.apt !== false) put('sock', { k: G.wind ?? cfg.wind ?? .55, to: G.windTo ?? cfg.windTo ?? 0 }, [G.sockX ?? 48, 160, 0], 180, G.sock ?? 1.6);
   }
+  if (G.field) makeField(G, { sc, night, dusk: cfg.mood === 'dusk', ups });
   // ---- the lights of houses and towns at night
   if (night && !G.dark) { const P = [], C = [], n = 900 * (G.town ?? 1), cols = ['#ffd9a0', '#fff0d0', '#ffc27a', '#dfe8ff'].map((c) => new THREE.Color(c).toArray()); for (let i = 0; i < n; i++) { const c = Math.floor(hash(i * 1.3) * 9), a = hash(c * 4.7 + S0) * 360 * D, r = 2600 + 9000 * hash(c * 2.9 + S0), sp = i % 5 === 0 ? 9000 : 900, x = (i % 5 ? Math.sin(a) * r : 0) + (hash(i * 7.1) + hash(i * 3.7) - 1) * sp, y = (i % 5 ? Math.cos(a) * r : 1500) + (hash(i * 5.9) + hash(i * 2.3) - 1) * sp; if (!clear(x, y, 80)) continue; P.push(x, 3, -y); C.push(...cols[i % 4]); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); const o = new THREE.Points(g, new THREE.PointsMaterial({ size: 3.4, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: .95, fog: false, toneMapped: false })); o.frustumCulled = false; sc.add(o); }
   return { update: (t, cam, foc) => ups.map((f) => f(t, cam, foc)).join('/') };

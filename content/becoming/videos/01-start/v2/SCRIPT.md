@@ -94,7 +94,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 7: SCENE, demo `rxf`
 
 ```json
-{"world": "stage", "set": "ramp", "cam": {"p": [-7.6, -9.6, 1.7], "t": [1.9, -0.3, 1.15], "hfov": 46}, "folk": [{"id": "rosa", "at": [-1.6, -3.3, 0], "face": 170, "pose": "clip", "mood": "smile", "look": "maya", "hold": {"L": {"kind": "clipboard"}}}, {"id": "maya", "at": [-3.3, -3.1, 0], "face": 200, "pose": "stand", "mood": "smile", "look": "rosa", "keys": [{"t": 9.304, "pose": "thumbs", "mood": "happy", "look": "cam"}]}], "things": [], "plane": {"at": [0, 0], "hdg": 235, "props": {}}, "words": [{"t": [3.929, 9.304], "text": "First talk, then fly", "xy": [1330, 140], "kind": "big", "fs": 72}, {"t": [9.204, 11.7], "text": "You are a pilot!", "xy": [1330, 140], "kind": "big hot", "fs": 84}], "duration": 12.05}
+{"world": "stage", "set": "ramp", "cam": {"p": [-7.6, -9.6, 1.7], "t": [1.9, -0.3, 1.15], "hfov": 46}, "folk": [{"id": "max", "at": [-1.6, -3.3, 0], "face": 170, "pose": "clip", "mood": "smile", "look": "maya", "hold": {"L": {"kind": "clipboard"}}}, {"id": "maya", "at": [-3.3, -3.1, 0], "face": 200, "pose": "stand", "mood": "smile", "look": "max", "keys": [{"t": 9.304, "pose": "thumbs", "mood": "happy", "look": "cam"}]}], "things": [], "plane": {"at": [0, 0], "hdg": 235, "props": {}}, "words": [{"t": [3.929, 9.304], "text": "First talk, then fly", "xy": [1330, 140], "kind": "big", "fs": 72}, {"t": [9.204, 11.7], "text": "You are a pilot!", "xy": [1330, 140], "kind": "big hot", "fs": 84}], "duration": 12.05}
 ```
 
 ### Shot 8: LIST, demo `rxf`

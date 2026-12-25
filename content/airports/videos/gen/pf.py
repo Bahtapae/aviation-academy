@@ -2,7 +2,7 @@
 The airport is walkaround/src/plan/demo/jdfield.js: runway 36 (south end, y 0) and 18 (north end, y 1500) at x 0, a crossing runway
 9-27 at y 1000, Taxiway Alpha at x -108, Taxiway Bravo from Alpha to the runway at y 520, the ramp at x -326 to -150, y 235 to 565.
 Places are metres east, north, up. Facts: AIM 2-1 and 2-3, read Dec 25, 2026."""
-import os, sys
+import os, re, sys
 HEREP = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(os.path.join(HEREP, '../../../judgment/videos/gen')))
 from jd import *  # noqa: E402,F401,F403
 from jd import JD, _V, card  # noqa: E402
@@ -21,14 +21,20 @@ class PF(JD):
                               'The voices are computer voices (Kokoro).')
 
 
-def F_(**f): return {'rwy': False, 'field': f}
+def F_(fields=None, **f): return {'rwy': False, 'field': f, **({'fields': fields} if fields else {})}   # fields: more grass (no trees) for a runway longer than 2,000 m
 def fld(cam_, plane=None, f=None, **kw):
     """one view of the airport. cam_: cam(...) or FOL(...); plane: tax(...), way(...) or None = parked far away"""
     return final(cam_, plane or {'at': [-262, 470], 'hdg': 60, 'props': {}}, F_(**(f or {})), **{'train': TRAINP, **kw})
 def C_(p, t, hfov=55): return {'p': list(p), 't': list(t), 'hfov': hfov}
 def mvc(t0, t1, p, t, hfov=None, **kw): return {'t0': t0, 't1': t1, 'p': list(p), 't': list(t), **({'hfov': hfov} if hfov else {}), **kw}
+def later(t, d):
+    """a time in a shot, d seconds later: a number, or a cue text such as '@b1:it says+-0.4'"""
+    if isinstance(t, (int, float)): return round(t + d, 3)
+    m = re.fullmatch(r'(@.+?)([+-]\d+(?:\.\d+)?)?', t, re.S); return f"{m[1]}{float(m[2] or 0) + d:+.3f}"
 def tax(*keys, **kw):
-    """the Cessna rolls: (t, x, y, heading)"""
+    """the Cessna rolls: (t, x, y, heading). Where it stops (two keys at the same place), a third key right behind the first one keeps
+    the smooth curve from rolling past the stop, over a holding line, and back again"""
+    if not kw.get('lin'): keys = [q for i, k in enumerate(keys) for q in ([k, (later(k[0], .1), *k[1:])] if 0 < i < len(keys) - 1 and tuple(keys[i + 1][1:3]) == tuple(k[1:3]) else [k])]
     return way(*[(k[0], k[1], k[2], 0, {'hdg': k[3]}) for k in keys], **kw)
 def at3(t, text, p, **kw): return word(t, text, p, **{'fs': 58, **kw})
 def SGN(at, face, *parts, t=None, s=None): return {'at': list(at), 'face': face, 'parts': [list(p) for p in parts], **({'t': t} if t else {}), **({'s': s} if s else {})}

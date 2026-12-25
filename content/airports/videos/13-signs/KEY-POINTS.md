@@ -42,7 +42,7 @@ To verify: The airport, its runways, signs and flights are fictional training pl
 | And now? Red! What does this sign tell you? | aim-2-3-8 |
 | A runway: 9, dash, ~27. Here is the holding line, and the solid side is ours. Ground said: hold short. So we stop. | aim-2-3-8, aim-2-3-5, aim-4-3-18 |
 | Cessna One Seven Two Alpha Victor, cross runway niner at Alpha. | aim-4-3-18 |
-| Now we may go. But first, we look: along the whole runway, and up to the sky where airplanes come in. Nobody there? Then we roll across, and we do not stop on the runway. | aim-4-3-18, phak-14 |
+| We read it back, and now we may go. But first, we look: along the whole runway, and up to the sky where airplanes come in. Nobody there? Then we roll across, and we do not stop on the runway. | aim-4-3-18, phak-14 |
 | At the end of Alpha, the last red sign. Only one number: ~18. We are at the beginning of our runway. Stop again, and call the tower. That was it. You can find your way at an airport! | aim-2-3-8, aim-2-3-5 |
 
 To verify: The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read. Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts.

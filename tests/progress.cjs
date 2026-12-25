@@ -36,7 +36,7 @@ const IDS = Object.keys(TEST), all = (r, but = []) => Object.fromEntries(IDS.fil
     }
     // Section 1 had five questions until December 2026: who passed them stays finished, who did not takes the new test
     const old = (best) => ({ [k('course')]: { s1: { part: 3, scen: { lunch: 'yes', job: 'no', clouds: 'no', business: 'yes' }, seen: ['gs'], tf: {}, sorted: {}, check: {}, words: {}, best } } });
-    await as(old(4), 'course/becoming/'); ok(await p.locator('.sec-st.done').count() === 1, `${T} the old Section 1 test, 4 of 5, keeps the section finished`); await has('.step3[data-step=study]', /1 of 47 exercises/, 'and what was done in Study counts');
+    await as(old(4), 'course/becoming/'); ok(await p.locator('.sec-st.done').count() === 1, `${T} the old Section 1 test, 4 of 5, keeps the section finished`); await has('.step3[data-step=study]', /1 of 50 exercises/, 'and what was done in Study counts');
     await as(old(3), 'course/becoming/'); ok(await p.locator('.sec-st.done').count() === 0, `${T} the old test with 3 of 5 does not`);
     await as({ ...old(5), [k('becoming')]: { v: 1, study: {}, testBest: 20 } }, 'course/becoming/'); ok(await p.locator('.sec-st.done').count() === 1, `${T} a weak new test does not take a finished Section 1 away`);
     // exactly at the line

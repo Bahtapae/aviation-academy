@@ -76,7 +76,7 @@ Each shot's settings as recorded (times in seconds into the shot). Open planning
 ### Shot 5: LIST, demo `rxf`
 
 ```json
-{"world": "stage", "set": "studio", "cam": {"p": [0, -3.9, 1.45], "t": [0.78, 0, 1.12], "hfov": 44}, "bg": ["#a9d6f3", "#e8f4fb", "#d3e7f2"], "folk": [{"id": "max", "at": [0, 0, 0], "face": 172, "pose": "talk", "mood": "calm", "look": "cam"}], "things": [], "cards": [{"type": "letters", "box": [850, 300, 960], "t": 0.05, "fs": 56, "rows": [{"k": "10", "name": "Accident", "t": 3.803, "q": "days"}, {"k": "7", "name": "Missing airplane", "t": 10.378, "q": "days, and it is still missing"}, {"k": "?", "name": "Incident", "t": 15.828, "q": "only when the NTSB asks", "tq": 17.628}], "tone": "hot"}], "words": [{"t": [0.1, 22.3], "text": "The written report", "xy": [1330, 190], "kind": "big", "fs": 68}], "duration": 22.65}
+{"world": "stage", "set": "studio", "cam": {"p": [0, -3.9, 1.45], "t": [0.78, 0, 1.12], "hfov": 44}, "bg": ["#a9d6f3", "#e8f4fb", "#d3e7f2"], "folk": [{"id": "max", "at": [0, 0, 0], "face": 172, "pose": "talk", "mood": "calm", "look": "cam"}], "things": [], "cards": [{"type": "letters", "box": [850, 300, 960], "t": 0.05, "fs": 56, "rows": [{"k": "10", "name": "Accident", "t": 3.803, "q": "within 10 days"}, {"k": "7", "name": "Missing airplane", "t": 10.378, "q": "after 7 days, still missing"}, {"k": "?", "name": "Incident", "t": 15.828, "q": "only when the NTSB asks", "tq": 17.628}], "tone": "hot"}], "words": [{"t": [0.1, 22.3], "text": "The written report", "xy": [1330, 190], "kind": "big", "fs": 68}], "duration": 22.65}
 ```
 
 ### Shot 6: LIST, demo `rxf`

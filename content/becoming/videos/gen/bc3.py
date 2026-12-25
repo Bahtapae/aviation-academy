@@ -20,7 +20,7 @@ def v1():
 
 
 def v2():
-    v = BC(F + '/v2', 3, 2, 'The key idea', 'How to count 24 months', poster=40); S, E = v.S, v.E
+    v = BC(F + '/v2', 3, 2, 'The key idea', 'How to count 24 months', poster=70); S, E = v.S, v.E
     a1 = v.n('a1', 'In flying, you often read the words calendar months. That is a special way to count. If you know it once, you can use it for the pilot, and later also for the airplane.', 'cfr-61-56', 'cfr-91-409')
     v.sh('SCENE', 'Calendar months', 'Lee points up; the words calendar months', studio([who('lee', (0, 0), 172, 'pointup', 'smile', look='cam')], (), STUDL, 'sky', words=[hot([S('a1', 'calendar months', -.1), '@end'], 'Calendar months', x=1330, y=360, fs=92), big([S('a1', 'for the pilot', -.1), '@end'], 'For the pilot', x=1330, y=540, fs=60), big([S('a1', 'for the airplane', -.1), '@end'], 'For the airplane', x=1330, y=660, fs=60)]), [a1], sfx=QUIET)
     b1 = v.n('b1', 'Jordan has a flight review on March 15, 2026. Rule 1: the month of the review does not count. So we begin with April. Rule 2: we count 24 full months. April, May, June, and so on. The last one is March, 2028. Rule 3: the last month counts to its end. So, March 31.', 'cfr-61-56')
@@ -55,7 +55,7 @@ def v3():
 
 
 def v4():
-    v = BC(F + '/v4', 3, 4, 'Watch it', 'At night, count again', poster=16); S, E = v.S, v.E
+    v = BC(F + '/v4', 3, 4, 'Watch it', 'At night, count again', poster=90); S, E = v.S, v.E
     a1 = v.n('a1', 'Maya has landed 20 times this month. Always in the sunshine. This evening, she wants to show Sam the lights of the city. She is a good pilot. May she take Sam along? Not yet.', 'cfr-61-57')
     v.sh('SCENE', 'The lights of the city', 'Evening: the Cessna, Maya and Sam', final(cam((0, -900, 75), (0, 260, 0), 36), None, ground=NHOME, mood='night', words=[big([S('a1', '20 times', -.1), S('a1', 'May she', -.1)], '20 landings by day', y=130, fs=76), hot([S('a1', 'Not yet', -.1), '@end'], 'Not yet', y=130, fs=96)]), [a1], sfx=CRUISE)
     b1 = v.n('b1', 'At night, a landing looks quite different. The ground is black, and you see only lights. So the night has its own rule for passengers. In the last 90 days: 3 takeoffs and 3 landings, at night.', 'cfr-61-57')

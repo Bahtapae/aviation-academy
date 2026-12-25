@@ -29,7 +29,7 @@ def v1():
 
 
 def v2():
-    v = FP(F + '/v2', 10, 2, 'File and fly: the key terms', poster=66); S, E = v.S, v.E
+    v = FP(F + '/v2', 10, 2, 'File and fly: the key terms', poster=62); S, E = v.S, v.E
     a1 = v.n('a1', 'The VFR flight plan: a form with your airplane, your way, your times, your fuel, and the number of people. The law does not demand it for a normal flight at home. But the FAA strongly recommends it.', 'aim-5-1-5')
     v.sh('TEACH', 'VFR flight plan', 'The fields of the FAA flight plan form fill in', flat('sky', cards=[form([200, 200, 1520], [[fi('7', 'Airplane', 'N2468E', S('a1', 'your airplane', -.1)), fi('8', 'Rules', 'V', S('a1', 'your airplane', .2))], [fi('15', 'Your way', 'KTQE  DCT  KSUX', S('a1', 'your way', -.1), 2)], [fi('13', 'Time', '1430', S('a1', 'your times', -.1)), fi('19', 'Fuel', 'E/0350', S('a1', 'your fuel', -.1)), fi('19', 'People', 'P/003', S('a1', 'the number of', -.1))]], fs=58)], words=[hot([S('a1', 'strongly', -.1), '@end'], 'Strongly recommended', y=900, fs=72)]), [a1])
     b1 = v.n('b1', 'Flight Service keeps your plan. You reach them at 1 800 W X BRIEF, or online. If you do not close it, half an hour after your arrival time, the search and rescue begins.', 'aim-4-1-3', 'aim-5-1-14')
@@ -88,7 +88,7 @@ def v4():
 
 
 def v5():
-    v = FP(F + '/v5', 10, 5, 'File and fly: five mistakes, and the whole plan', poster=60); S, E = v.S, v.E
+    v = FP(F + '/v5', 10, 5, 'File and fly: five mistakes, and the whole plan', poster=32); S, E = v.S, v.E
     a1 = v.n('a1', '5 mistakes on the last step. Mistake 1: you file the plan, but you never open it. Then nobody waits for you, and nobody looks for you. So open it on the radio, right after the takeoff. Or give an assumed time: then it opens by itself.', 'aim-5-1-5')
     v.sh('LIST', 'Mistake 1: filed, not opened', 'Jordan in front of a card: filed yes, opened no', studio([who('jordan', (0, 0), 180, 'phone', 'smile', keys=[K(S('a1', 'but you'), pose='chin', mood='think')])], cam_=STUDL, bg='mint', cards=[letters([850, 300, 960], [L('1', 'Filed', S('a1', 'you file', -.1)), L('?', 'Opened: never', S('a1', 'but you', -.1), 'nobody waits for you'), L('!', 'Open it after takeoff', S('a1', 'So open', -.1))], fs=62, tone='hot')]), [a1])
     b1 = v.n('b1', 'Mistake 2: you never close it. You sit in the café with a pancake. And half an hour after your arrival time, the search begins. For you!', 'aim-5-1-14')

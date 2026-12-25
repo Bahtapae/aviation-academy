@@ -52,6 +52,10 @@ async function one(b, id, phone) {
   ok(new RegExp(`^1 of ${ready.length} videos watched`).test((await p.locator('.step3[data-step=watch] .s3-n, .step3[data-step=watch]').first().innerText()).split('\n').find((x) => /watched/.test(x)) || ''), `${T} the video counts in the Watch step`);
   if (OUT) await p.screenshot({ path: `${OUT}/${id}-${phone ? 'phone' : 'desk'}-end.jpg`, type: 'jpeg', quality: 70 });
   await p.click('.bv-end .bv-next'); await p.waitForTimeout(600); ok((await head()) === `2. ${ready[1].title}`, `${T} “Next video” opens the second one`);
+  // a link of the search, with the second where the answer is: the video starts there, not where the student stopped
+  const c3 = ready[2].chapters[2] || ready[2].chapters.at(-1); await p.goto('about:blank'); await p.goto(`${url}#video-${ready[2].id}@${Math.round(c3.at)}`); await p.waitForSelector('.bv-player');
+  ok((await head()) === `3. ${ready[2].title}` && /Starts at .* you searched for/.test(await p.locator('.bv-from').innerText()), `${T} a link with a time opens the video and says where it starts`);
+  await vid('return v.play()'); await p.waitForFunction(() => document.querySelector('.bv-player video').readyState >= 2, null, { timeout: 15000 }); await p.waitForTimeout(300); const t3 = await vid('return v.currentTime'); ok(Math.abs(t3 - c3.at) < 3, `${T} it starts at that second (${t3.toFixed(0)} of ${c3.at})`);
   // the last video of a part leads to the next part; the very last one leads to Study
   await p.evaluate((v) => document.querySelector(`.bv-card[data-v="${v}"]`).click(), mods[0].videos.filter((v) => v.status === 'ready').at(-1).id); await p.waitForTimeout(300);
   await p.locator('.bv-bar .bv-next').click(); await p.waitForTimeout(500); ok(await p.locator('.bv-mod[open]').getAttribute('data-m') === String(mods[1].n), `${T} the next part opens by itself`);

@@ -13,6 +13,7 @@ A static site: GitHub Pages serves this folder as it is, there is no server and 
 | `/` (`index.html`) | The front page. It is also the master for every other course page |
 | `course/<id>/` | One page for each of the eleven sections, always in three steps: 1 Watch (videos), 2 Study, 3 Test. **Made by `node scripts/build-pages.mjs`, never by hand.** Ids: `becoming basics flight systems performance weather airports airspace navigation judgment planning` |
 | `how-it-works/`, `sources/`, `404.html` | The text pages, made by the same script |
+| `practice-test/`, `oral-exam/`, `mistakes/`, `words/`, `search/` | "Ready for the real test?": pages for the whole course, made by the same script and drawn by the modules in `assets/ready/` |
 | `becoming/ basics/ aero/ systems/ performance/ weather/ airports/ airspace/ navigation/ flight/ cockpit/ planning/` | The lesson apps of Sections 1 to 11. Study is `#study`, the test is `#test` (Section 10: `flight/?start=study`, `cockpit/#test`) |
 | `emergencies/` | "When something goes wrong", 30 more exercises of Section 10. The same engine as Section 1 (`walkaround/src/becoming/`), with its own lessons in `walkaround/src/emergency/`; built by `node walkaround/build-emergencies.mjs` (run it inside `walkaround/`) |
 | `walkaround/`, `test-yourself/` | Explore the Cessna, and the whole flight on your own |
@@ -23,6 +24,10 @@ Where things are:
 
 - `assets/course.js`: the list of sections, a student's progress (`placeOf`), the front page and the section pages. `assets/sections.js`: what each section page says. `assets/site.js`: the router, the outline and Settings. `assets/basics-videos.js`: the video list and player of every section. `assets/drafts.js`: the old drafts.
 - A section is finished when its test is passed with 70 percent (`PASS` in `assets/course.js`; the lesson apps use `walkaround/src/passline.js`).
+- **Practice test:** `content/practice/bank/a.mjs` to `i.mjs` (355 questions, 60 kinds, at least five of each, so five tests repeat nothing). `node scripts/build-practice.mjs` writes `assets/practice/bank.json` and `oral.json`; with `--check <folder>` it looks up every quotation in the FAA texts of that folder (plain text files named as in `content/practice/sources.mjs`). The figures in `assets/practice/fig/` come from the FAA's test book, FAA-CT-8080-2H.
+- **Oral exam:** `content/practice/oral/` (63 questions, each with the points of a good answer). `content/practice/voice.py` records the examiner (Kokoro) into `assets/practice/voice/`; `assets/ready/hear.js` finds the points in what the student said.
+- **Mistakes:** one list for all sections, `assets/ready/store.js` (`localStorage` key `aviation-academy-mistakes-v1`). The tests of the lesson apps write to it too. A mistake comes back after 2 days, then 5, then 14; right three times and it is known.
+- **Words and search:** `content/words/words.mjs`, then `node scripts/build-words.mjs [--check <folder>]`, `node scripts/build-search.mjs` and `node scripts/build-pages.mjs`, in this order. Run the last two after every new lesson or video. `course/<id>/#video-<video>@<seconds>` opens a video at that second.
 - `content/<section>/videos/`: scripts, captions and covers of the videos (Section 11: `content/flight-planning/videos`). Most video files are on Bunny Stream, not in this repo. `python3 content/key-points.py <part>` writes the page for the flight instructor: every sentence of a part with its source.
 - `docs/acs-coverage.md`: the course compared with every knowledge and risk point of the FAA's private pilot standards: taught, in part, missing. Written by `python3 content/acs/build.py`; change the lists there when a lesson is added.
 - After a change to `index.html`, `assets/sections.js`, the list of sections or a videos `index.json`, run `node scripts/build-pages.mjs`. When the site moves to another address, change `SITE` in `scripts/site.mjs`, run it again and build every lesson app again.
@@ -65,6 +70,8 @@ Where things are:
 | `node tests/section-pages.cjs` | Every section page, the front page and the text pages at six screen sizes (`SIZES=390x844` for one) |
 | `node tests/progress.cjs [computer\|phone]` | Many made-up students: what the front page and the section pages say for each of them |
 | `node tests/videos.cjs [ids]` | The video player in every section: next video, going on where the student stopped, watched marks, progress |
+| `node tests/ready.cjs [test mistakes oral words search links] [computer\|phone]` | The practice test (five in a row, no question twice), the list of mistakes over 21 days, the oral exam, the word list, the search, and that every link of a question leads somewhere |
+| `node tests/mistakes.cjs` | A wrong answer in the test of every section reaches the one list of mistakes |
 | `node scripts/verify-numbers.mjs` | Recomputes every number in worked examples and answer keys (density altitude, load factor, chart interpolation, margins) and checks the notes state them |
 | `python3 scripts/diagrams.py` | Regenerates the SVG diagrams from computed geometry |
 | `node tests/section1.mjs [url]` | A brand-new student's way from the front page through Section 1 |

@@ -46,7 +46,7 @@ const IDS = Object.keys(TEST), all = (r, but = []) => Object.fromEntries(IDS.fil
     await as({ [k('planning')]: { v: 1, scenarios: {}, caps: { ...caps(18), 'cap-3': { best: { score: 9, total: 20 } } } } }, 'course/planning/'); ok(await p.locator('.sec-st.done').count() === 0, `${T} one failed capstone keeps Section 11 open`); await has('.step3[data-step=test]', /3 of 4/, '3 of 4 capstones');
     // all but Section 10, then everything
     await as(all(0.8, ['judgment']), ''); await has('.start-card', /Section 10 of 11/, 'only Section 10 is left'); ok(await p.locator('.sec-card.done').count() === 10, `${T} ten sections complete`);
-    await as(all(0.8), ''); await has('.start-card', phone ? /You have finished the whole course/ : /You have finished the whole course.*11 of 11 sections finished/, 'the whole course is finished'); ok(await p.locator('.sec-card.done').count() === 11, `${T} eleven sections complete`);
+    await as(all(0.8), ''); await has('.start-card', phone ? /You have finished the whole course/ : /You have finished the whole course.*Take a practice test/, 'the whole course is finished'); ok(await p.locator('.sec-card.done').count() === 11, `${T} eleven sections complete`);
     await p.click('#outline-btn'); ok(await p.locator('#outline-body li.done').count() === 11, `${T} the outline ticks all eleven`); await p.keyboard.press('Escape');
     await p.goto('http://site.test/course/planning/'); await p.waitForSelector('.sec-done'); await has('.sec-done', /You have finished the whole course/, 'Section 11 says so too');
     // old pages are gone for students, and still open for the owner

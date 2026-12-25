@@ -196,7 +196,7 @@ window.AACourse = (() => {
     if (!ns.any) return `<div class="start-card"><p class="start-desc">Ground school for the FAA private pilot knowledge test, taught on one 3D Cessna 172 and checked against FAA sources.</p>
           <div class="start-act"><a class="btn go start-btn" href="${secHref('becoming')}">Start section 1</a><span class="start-note"><b>Becoming a private pilot</b> Start here. No experience needed.</span></div></div>`;
     if (!ns.next) return `<div class="start-card course-done"><div class="start-next"><b class="start-h">You have finished the whole course</b><p class="start-desc">All ${SECTIONS.length} sections, each test passed with 70 percent or more. Next, a flight instructor has to check you and sign you off for the FAA test.</p></div>
-          <div class="start-act"><a class="btn go start-btn" href="test-yourself/">Fly in Test Yourself</a><span class="start-note"><b>${ns.done.length} of ${SECTIONS.length} sections finished</b> Saved in this browser.</span></div></div>`;
+          <div class="start-act"><a class="btn go start-btn" href="practice-test/">Take a practice test</a><span class="start-note"><b>60 questions, 2 hours</b> Like the FAA’s own test.</span></div></div>`;
     const { s, p } = ns.next, nums = ns.done.map((x) => x.n);
     const doneLine = nums.length ? `Finished: ${nums.length === 1 ? `Section ${nums[0]}` : `Sections ${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}`}. ` : '';
     const line = p.started ? lineOf(s, p) : `Next: ${{ watch: 'watch the videos', study: 'Study', test: 'the test' }[p.now]}`;
@@ -214,6 +214,24 @@ window.AACourse = (() => {
           <ol><li><b>Watch</b>The videos make the words and ideas familiar.</li><li><b>Study</b>Do it yourself, on the 3D airplane, the chart or the radio.</li><li><b>Test</b>70 percent finishes the section. The FAA’s own test needs the same.</li></ol></div>
         <figure class="wv-fig"><div class="bv-stage"><video id="home-video" playsinline preload="none" poster="assets/home/first-video.jpg" width="1280" height="720"><source src="assets/home/first-video.mp4" type="video/mp4"><track kind="captions" src="assets/home/first-video.vtt" srclang="en" label="English captions" default></video><button type="button" class="wv-play" id="home-play"><svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34"><path d="M3 2.5v29L27.500 17z" fill="currentColor"/></svg><span class="sr">Play the video: What the radio is for</span></button></div>
           <figcaption><b>What the radio is for</b> The first of ${VIDEOS.airports} videos in <a href="${secHref('airports')}">Section 7</a>.</figcaption></figure>
+      </section>`;
+  }
+  // after the sections: the pages that get a student ready for the FAA test, with what this browser remembers about each
+  const count = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  function readyHTML() {
+    const get = (k) => { try { return JSON.parse(localStorage.getItem(`aviation-academy-${k}-v1`)) || {}; } catch { return {}; } };
+    const pt = get('practice'), or = get('oral'), ms = Object.values(get('mistakes').items || {}).filter((x) => !x.known), due = ms.filter((x) => x.due <= Date.now()).length;
+    const tests = pt.hist || [], best = tests.length ? Math.max(...tests.map((h) => h.right)) : 0, orals = (or.hist || []).length;
+    const rows = [
+      ['practice-test/', 'Practice test', '60 questions in 2 hours, with the FAA’s own figures. Then your score by topic, and the lesson for every mistake.', pt.run ? 'A test is open. Go on with it.' : tests.length ? `Your best: ${best} of 60. You need 42.` : ''],
+      ['oral-exam/', 'Oral exam', 'An examiner asks, and you answer out loud. Then you see a good answer, and what was missing.', or.run ? 'An exam is open. Go on with it.' : orals ? `${count(orals, 'exam')} done.` : ''],
+      ['mistakes/', 'My mistakes', 'Wrong answers from every section. They come back after a few days until you know them.', due ? `${count(due, 'question')} due today.` : ms.length ? `${count(ms.length, 'question')} on the list. None is due today.` : ''],
+      ['words/', 'Word list', 'The words of flying in plain English.', ''],
+    ];
+    return `<section class="ready-band" aria-labelledby="ready-h">
+        <figure class="rb-fig"><a href="oral-exam/"><img src="assets/home/ready-l.webp" srcset="assets/home/ready-s.webp 800w, assets/home/ready-l.webp 1600w" sizes="(min-width: 1000px) 57vw, 94vw" width="1600" height="850" alt="The examiner of the oral exam at a desk, with a checklist" loading="lazy" decoding="async"><span class="rb-say">“You are at 3,500 feet, and the engine stops. Go.”</span></a></figure>
+        <div class="rb-text"><h2 id="ready-h">Ready for the real test?</h2>
+          <ul>${rows.map(([u, n, d, now]) => `<li><a href="${u}"><b>${n}</b><span>${d}</span>${now ? `<em>${now}</em>` : ''}</a></li>`).join('')}</ul></div>
       </section>`;
   }
   function bindWatch($main) {
@@ -239,6 +257,7 @@ window.AACourse = (() => {
         <div class="ahead-head"><h2 id="ahead-h">Eleven sections, in order</h2><p>${openN === SECTIONS.length ? 'From what a certificate lets you do to planning a whole flight. All of them are open.' : `${openN} are open now. The rest open one at a time.`}</p></div>
         ${secCardsHTML()}
       </section>
+      ${readyHTML()}
       <section class="wb-band">${wbPreviewHTML()}</section>
       <section class="more" aria-labelledby="more-h">
         <div class="ahead-head"><h2 id="more-h">Get in the airplane</h2></div>
@@ -458,7 +477,7 @@ window.AACourse = (() => {
     const wire = () => $main.querySelector('#watch-' + s.id)?.addEventListener('click', () => V.resume(box));
     if (V) V.mount(box, { onWatched: draw, study: C.study.href });
     // a link to one video: course/airspace/#video-as-1-v2 (Study and the tests use it)
-    const linked = () => { const m = /^#video-([\w-]+)$/.exec(location.hash); if (m && V && box.isConnected) V.openId(box, m[1]).then((ok) => { if (!ok) box.scrollIntoView({ block: 'start' }); }); };
+    const linked = () => { const m = /^#video-([\w-]+)(?:@(\d+))?$/.exec(location.hash); if (m && V && box.isConnected) V.openId(box, m[1], m[2] ? +m[2] : null).then((ok) => { if (!ok) box.scrollIntoView({ block: 'start' }); }); };
     linked(); addEventListener('hashchange', linked);
     wire();
   }

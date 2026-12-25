@@ -82,6 +82,14 @@ make('how-it-works/', { title: `How it works | ${NAME}`, desc: `How the course w
   <li><b>Study</b><p>You work on a 3D Cessna, a chart, a radio or a weather report. You try first, then you see the answer and the reason.</p></li>
   <li><b>Test</b><p>A section is finished when you pass its test with 70 percent. That is also the ${link(MATRIX, 'FAA’s pass mark')} for the private pilot knowledge test. Try as often as you like: your best score counts.</p></li>
 </ol>
+<h2>Ready for the real test</h2>
+<p>Five pages belong to the whole course, not to one section:</p>
+<ul>
+  <li>The <a href="practice-test/">practice test</a> is like the FAA’s own: 60 questions, 2 hours, 70 percent. The questions are ours, because the FAA does not publish its real ones.</li>
+  <li>In the <a href="oral-exam/">oral exam</a>, an examiner asks and you answer out loud.</li>
+  <li><a href="mistakes/">My mistakes</a> keeps every question that you had wrong. It comes back after a few days, until you know it.</li>
+  <li>The <a href="words/">word list</a> explains the words, and the <a href="search/">search</a> finds the lesson or the moment in a video.</li>
+</ul>
 <h2>Where to start</h2>
 <p>Start with <a href="course/becoming/">Section 1</a> and go in order, because each section uses the ones before it. Every section is open, so you can also go straight to the one you need.</p>
 <h2>Your progress</h2>
@@ -103,13 +111,13 @@ const F = 'https://www.faa.gov/', DOCS = [
   ['Aviation Weather Handbook', 'FAA-H-8083-28B', `${F}regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook`, 'How weather works and how to read reports and forecasts.', 'Sections 6 and 8'],
   ['Risk Management Handbook', 'FAA-H-8083-2A', `${F}sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf`, 'Hazards, risk, personal minimums.', 'Section 10'],
   ['Aeronautical Information Manual', 'AIM', `${F}air_traffic/publications/atpubs/aim_html/`, 'Airports, radio, airspace, procedures.', 'Sections 3, 4 and 7 to 11'],
-  ['Pilot/Controller Glossary', 'P/CG', `${F}air_traffic/publications/atpubs/pcg_html/`, 'What the words on the radio mean.', 'Sections 7 to 10'],
+  ['Pilot/Controller Glossary', 'P/CG', `${F}air_traffic/publications/atpubs/pcg_html/`, 'What the words on the radio mean.', 'Sections 7 to 10, and the word list'],
   ['Air Traffic Control', 'FAA Order JO 7110.65', `${F}air_traffic/publications/atpubs/atc_html/`, 'What controllers say, and how.', 'Sections 7 and 8'],
   ['Federal Aviation Regulations', '14 CFR parts 1, 21, 39, 43, 47, 61, 67, 68, 71, 73 and 91', 'https://www.ecfr.gov/current/title-14', 'The rules for the pilot, the airplane and the airspace.', 'Sections 1, 2 and 4 to 11'],
   ['Notification and reporting of aircraft accidents', '49 CFR part 830', 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-VIII/part-830', 'When to report an accident or incident.', 'Sections 1 and 10'],
   ['Aeronautical Chart Users’ Guide', 'FAA', `${F}air_traffic/flight_info/aeronav/digital_products/aero_guide/`, 'What every symbol on a chart means.', 'Sections 7 to 9 and 11'],
-  ['Airman Knowledge Testing Supplement', 'FAA-CT-8080-2H', `${F}sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf`, 'The figures a student gets in the real test.', 'Sections 9 and 11'],
-  ['Sample questions, Private Pilot Airplane', 'FAA, 8/10/2021', `${F}sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf`, 'The FAA publishes samples, without answers. It does not publish its real test questions.', 'Sections 6, 8, 9 and 10'],
+  ['Airman Knowledge Testing Supplement', 'FAA-CT-8080-2H', `${F}sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf`, 'The figures a student gets in the real test.', 'Sections 9 and 11, and the practice test'],
+  ['Sample questions, Private Pilot Airplane', 'FAA, 8/10/2021', `${F}sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf`, 'The FAA publishes samples, without answers. It does not publish its real test questions.', 'Sections 6, 8, 9 and 10, and the practice test'],
   ['Weight and Balance Handbook', 'FAA-H-8083-1B', `${F}regulations_policies/handbooks_manuals/aviation`, 'Arms, moments and the center of gravity.', 'Section 5'],
   ['Instrument Flying Handbook', 'FAA-H-8083-15B', `${F}sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf`, 'How VOR and GPS work.', 'Section 9'],
   ['Non-Towered Airport Flight Operations', 'AC 90-66C', `${F}documentLibrary/media/Advisory_Circular/AC_90-66C.pdf`, 'Traffic patterns and calls where there is no tower.', 'Section 7'],
@@ -133,16 +141,27 @@ ${SECTIONS.map((s) => `<details class="src-sec"><summary><span class="wp">${s.n}
 // the pages themselves are drawn by the modules in assets/ready/; the bank is made by scripts/build-practice.mjs
 const READY = [
   ['practice-test/', 'Practice test', 'practice', 'test.js', '60 questions from all sections in 2 hours, like the FAA’s private pilot test. At the end you see your score by topic, and the lesson and the video for every mistake.'],
-  ['mistakes/', 'My mistakes', 'mistakes', 'mistakes.js', 'Every question that you had wrong, from all sections, on one list. They come back after a few days until you know them.'],
   ['oral-exam/', 'Oral exam', 'oral', 'oral.js', 'An examiner asks. You answer out loud, in your own words. Then you see a good answer, and what was missing in yours.'],
+  ['mistakes/', 'My mistakes', 'mistakes', 'mistakes.js', 'Every question that you had wrong, from all sections, on one list. They come back after a few days until you know them.'],
+  ['words/', 'Word list', 'words', 'words.js', 'The words of flying, from all eleven sections, in plain English. Each one has a link to the FAA text, and most have the video that explains it.', wordList],
+  ['search/', 'Search', 'search', 'search.js', 'Find a word, a lesson, or the moment in a video where something is explained.'],
 ];
-for (const [url, name, id, js, lead] of READY) make(url, { title: `${name} | ${NAME}`, desc: lead, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text" data-ready', js: `assets/ready/${js}`, css: 'assets/ready/ready.css',
+// the word list stands in the page itself, so it can be read, printed and found without JavaScript
+function wordList() {
+  const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/practice/words.json'), 'utf8')), by = new Map(); for (const w of W) { const l = /[a-z]/i.test(w.w[0]) ? w.w[0].toUpperCase() : '0-9'; if (!by.has(l)) by.set(l, []); by.get(l).push(w); }
+  const slug = (w) => w.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), L = [...by].sort(([a], [b]) => (a === '0-9' ? 1 : b === '0-9' ? -1 : a < b ? -1 : 1));
+  return `<form class="wl-form" role="search"><label for="wl-q">Find a word</label><input id="wl-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="for example METAR"><label for="wl-s">Section</label><select id="wl-s"><option value="">All sections</option>${SECTIONS.map((s) => `<option value="${s.id}">${s.n}. ${esc(s.title)}</option>`).join('')}</select><span class="wl-n" role="status">${W.length} words</span></form>
+<nav class="wl-abc" aria-label="Letters">${L.map(([l]) => `<a href="words/#letter-${l}">${l}</a>`).join('')}</nav>
+${L.map(([l, ws]) => `<section class="wl-g" id="letter-${l}"><h2>${l}</h2><dl class="wl-list">${ws.map((w) => `<div id="w-${slug(w.w)}" data-s="${w.s}"${w.a.length ? ` data-a="${esc(w.a.join(' '))}"` : ''}><dt>${esc(w.w)}${w.also ? ` <span>${esc(w.also)}</span>` : ''}</dt><dd>${esc(w.d)}<p class="se-from">${w.v ? `<a href="course/${w.v[1]}/#video-${w.v[0]}">Video: ${esc(w.v[2])}</a>` : ''}<a href="${esc(w.src[1])}">${esc(w.src[0])}</a></p></dd></div>`).join('')}</dl></section>`).join('\n')}
+<p class="wl-none notice" hidden>No word like that. Try the <a href="search/">search over the whole course</a>.</p>`;
+}
+for (const [url, name, id, js, lead, main] of READY) make(url, { title: `${name} | ${NAME}`, desc: lead, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text" data-ready', js: `assets/ready/${js}`, css: 'assets/ready/ready.css',
   main: `<div class="rd-page">
 <nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>${name}</span></nav>
 <h1>${name}</h1>
 <p class="lead">${lead}</p>
 <nav class="rd-tabs" aria-label="Ready for the real test">${READY.map(([u, n]) => `<a href="${u}"${u === url ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-<div id="${id}"><p class="loading">Loading…</p><noscript><p>This page needs JavaScript. Turn it on and reload the page.</p></noscript></div>
+<div id="${id}">${main ? main() : '<p class="loading">Loading…</p><noscript><p>This page needs JavaScript. Turn it on and reload the page.</p></noscript>'}</div>
 </div>` });
 
 // ---------- a wrong address ----------

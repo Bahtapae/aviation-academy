@@ -90,15 +90,16 @@
     const x = nextUp(ix), b = x && btnOf(box, x.v.id); if (b) open(box, ix, x.v, b, x.m, { play: true });
   }
 
-  // open one video by its id (a link such as course/airspace/#video-as-1-v2). False when the list does not have it
-  async function openId(box, id) {
+  // open one video by its id (a link such as course/airspace/#video-as-1-v2, or #video-as-1-v2@45 to start at second 45).
+  // False when the list does not have it
+  async function openId(box, id, from = null) {
     const ix = await index().catch(() => null), x = ix && flat(ix).find((y) => y.v.id === id), b = x && btnOf(box, id); if (!b) return false;
-    open(box, ix, x.v, b, x.m); return true;
+    open(box, ix, x.v, b, x.m, { from }); return true;
   }
 
   function toTop(pl) { pl.scrollIntoView({ block: 'start', behavior: reduce() ? 'auto' : 'smooth' }); }
 
-  function open(box, ix, v, btn, mod, { play = false } = {}) {
+  function open(box, ix, v, btn, mod, { play = false, from: at0 = null } = {}) {
     const pl = box.querySelector('.bv-player'), det = btn.closest('.bv-mod');
     stop(box);
     box.querySelectorAll('.bv-card').forEach((b) => b.classList.toggle('on', b === btn));
@@ -114,7 +115,7 @@
     }
     const src = BASE + v.dir + '/', sp = prefs().speed || 1;
     const all = flat(ix).filter((x) => isReady(x.v)), at = all.findIndex((x) => x.v.id === v.id), nx = all[at + 1] || null;
-    const from = !watchedAt(v.id) || posOf(v.id) < 0.9 * v.length ? posOf(v.id) : 0, resumeAt = from > 3 && from < v.length - 6 ? from : 0;
+    const from = !watchedAt(v.id) || posOf(v.id) < 0.9 * v.length ? posOf(v.id) : 0, resumeAt = at0 != null ? Math.max(0, Math.min(at0, v.length - 6)) : from > 3 && from < v.length - 6 ? from : 0;
     const nextBtn = (cls) => (nx ? `<button type="button" class="btn ${cls} bv-next"><span>Next video</span><small>${esc(nx.v.title)}</small></button>` : `<a class="btn ${cls} bv-next last" href="${esc(opts.study || cfg.tryHref)}"><span>Go to Study</span><small>That was the last video</small></a>`);
     pl.innerHTML = `<div class="bv-vp">
       <div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.title)}</h4><span class="small">Part ${mod.n}, ${esc(v.type)}. ${mmss(v.length)}</span></div>
@@ -123,7 +124,7 @@
         <div class="bv-end" hidden><div><button type="button" class="btn ghost bv-again">Watch again</button>${nextBtn('go')}</div></div>
         <p class="bv-err" role="alert" hidden>This video could not load. Check your connection, then open it again. The transcript below has every word of it.</p></div>
       <div class="bv-marks" aria-hidden="true">${v.chapters.map((c) => `<i style="left:${(100 * c.at / v.length).toFixed(2)}%"></i>`).join('')}<b class="bv-prog"></b></div>
-      <p class="bv-from" role="status" ${resumeAt ? '' : 'hidden'}>Going on at ${mmss(resumeAt)}, where you stopped. <button type="button" class="link-btn">Start from the beginning</button></p>
+      <p class="bv-from" role="status" ${resumeAt ? '' : 'hidden'}>${at0 != null ? `Starts at ${mmss(resumeAt)}, at the place you searched for.` : `Going on at ${mmss(resumeAt)}, where you stopped.`} <button type="button" class="link-btn">Start from the beginning</button></p>
       <div class="bv-bar">
         <div class="bv-speed" role="group" aria-label="Playback speed">${SPEEDS.map((s) => `<button type="button" data-s="${s}" aria-pressed="${s === sp}">${s}x</button>`).join('')}</div>
         <button type="button" class="bv-cc" aria-pressed="true">Captions on</button>

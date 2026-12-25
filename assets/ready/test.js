@@ -64,7 +64,7 @@ function run() {
 }
 function show(focus = true) {
   const r = S.run, id = r.ids[r.at], q = B.byId[id], perm = r.perm[id], open = N - Object.keys(r.ans).length;
-  box.innerHTML = `<div class="pt-bar"><b>Question ${r.at + 1} <span>of ${N}</span></b><span class="pt-time"><span class="sr">Time left:</span> <span class="pt-clock${r.left < 600 ? ' low' : ''}">${clock(r.left)}</span></span><button class="btn small ghost" type="button" data-go="over">All<span class="wide"> questions</span></button><button class="btn small" type="button" data-go="hand">Hand in</button></div>
+  box.innerHTML = `<div class="pt-bar"><b>Question ${r.at + 1} <span>of ${N}</span></b><span class="pt-time"><span class="sr">Time left:</span> <span class="pt-clock${r.left < 600 ? ' low' : ''}">${clock(r.left)}</span></span><button class="btn small ghost" type="button" data-go="over"><span>All<span class="wide"> questions</span></span></button><button class="btn small" type="button" data-go="hand">Hand in</button></div>
     <div class="pt-q${q.fig ? ' with-fig' : ''}">
       <form class="pt-ask"><fieldset><legend tabindex="-1">${esc(q.q)}</legend>${q.d ? `<pre class="pt-data">${esc(q.d)}</pre>` : ''}
         ${perm.map((c, k) => `<label class="pt-c"><input type="radio" name="a" value="${c}" ${r.ans[id] === c ? 'checked' : ''}><b>${LETTER[k]}</b><span>${esc(q.c[c])}</span></label>`).join('')}</fieldset>

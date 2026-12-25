@@ -35,7 +35,9 @@ for (const [sec, rows] of Object.entries(WORDS)) for (const [w, aka, def, src, e
     }
   }
   const names = aka ? aka.split('|') : [], v = vid === '-' ? null : vid ? V.find((x) => x.id === vid) : best(w, names, sec); if (vid && vid !== '-' && !v) fail(w, `no video ${vid}`);
-  out.push({ w, a: names, d: def, s: sec, src: [c?.name, c?.url], ...(v ? { v: [v.id, v.s, v.title] } : {}) });
+  // the other names, without the ones that only repeat a part of the word itself
+  const plain = (t) => ` ${t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `, also = names.filter((n) => !plain(w).includes(plain(n))).join(', ');
+  out.push({ w, a: names, ...(also && { also }), d: def, s: sec, src: [c?.name, c?.url], ...(v ? { v: [v.id, v.s, v.title] } : {}) });
 }
 if (process.argv.includes('--show')) for (const o of out) console.log(`${o.s.padEnd(11)} ${o.w.padEnd(30)} ${o.v ? `${o.v[0]}  ${o.v[2]}` : '-'}`);
 console.log(`${out.length} words, ${out.filter((o) => o.v).length} with a video`);

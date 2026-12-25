@@ -17,9 +17,19 @@ function asphaltTex(tone, seed) {
   const t = canvasTex(512, 512, (g, w, h) => {
     g.fillStyle = tone; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${r() * 0.07})`; g.fillRect(r() * w, r() * h, 2, 2); }
-    for (let i = 0; i < 14; i++) { g.strokeStyle = `rgba(15,15,15,${0.1 + r() * 0.14})`; g.lineWidth = 1 + r() * 2; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 160; y += (r() - 0.5) * 160; g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 5; i++) { g.strokeStyle = `rgba(15,15,15,${0.08 + r() * 0.1})`; g.lineWidth = 0.8 + r() * 0.7; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 160; y += (r() - 0.5) * 160; g.lineTo(x, y); } g.stroke(); }
   }, { repeat: true });
   return t;
+}
+// aprons are concrete slabs, 6 metres square, with sealed joints and a few old oil marks
+function slabTex(seed) {
+  const r = rng(seed), N = 4;
+  return canvasTex(1024, 1024, (g, w, h) => {
+    const k = w / N; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const v = Math.round((r() - 0.5) * 9); g.fillStyle = `rgb(${165 + v},${166 + v},${160 + v})`; g.fillRect(i * k, j * k, k, k); }
+    for (let i = 0; i < 26000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${r() * 0.06})`; g.fillRect(r() * w, r() * h, 2, 2); }
+    for (let i = 0; i < 9; i++) { const x = (0.1 + r() * 0.8) * w, y = (0.1 + r() * 0.8) * h, q = 10 + r() * 26, gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, `rgba(52,50,46,${0.1 + r() * 0.12})`); gr.addColorStop(1, 'rgba(52,50,46,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, q * 2, q * 2); }
+    g.strokeStyle = 'rgba(70,72,70,.75)'; g.lineWidth = 2.5; for (let i = 0; i < N; i++) { const q = i * k + 1; g.beginPath(); g.moveTo(q, 0); g.lineTo(q, h); g.moveTo(0, q); g.lineTo(w, q); g.stroke(); }
+  }, { repeat: true, aniso: 8 });
 }
 // a flat strip along a polyline (round joints), with texture coordinates in metres so overlapping pieces match
 function strip(pts, width, mat, order, uvScale = 1 / 24) {
@@ -44,7 +54,7 @@ function decal(u0, w0, u1, w1, px, draw, order = -2) {
 export function buildAirport(spec) {
   const A = new THREE.Group(); A.name = 'airport ' + (spec.name || '');
   const rw = spec.runway, hw = rw.width / 2;
-  const asphalt = flat({ map: asphaltTex('#55585A', 5) }), taxiMat = flat({ map: asphaltTex('#66696A', 9) }), apronMat = flat({ map: asphaltTex('#A3A49E', 13) }),   // aprons are pale concrete, as at most fields
+  const asphalt = flat({ map: asphaltTex('#55585A', 5) }), taxiMat = flat({ map: asphaltTex('#66696A', 9) }), apronMat = flat({ map: slabTex(13) }),   // aprons are pale concrete, as at most fields
     white = flat({ color: '#E9E9E4' }), yellow = flat({ color: '#E8B622' });
   // pavement
   for (const t of spec.taxiways || []) A.add(strip(t.pts, t.width, taxiMat, -4));

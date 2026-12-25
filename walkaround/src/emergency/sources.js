@@ -9,6 +9,7 @@ export const SRC = {
   o2: ['14 CFR 91.211, supplemental oxygen', 'https://www.ecfr.gov/current/title-14/section-91.211'], pic: ['14 CFR 91.3, the pilot in command', 'https://www.ecfr.gov/current/title-14/section-91.3'],
   phak6: ['Pilot’s Handbook of Aeronautical Knowledge, chapter 6 (flight controls)', 'https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf'], ifh11: ['Instrument Flying Handbook, chapter 11 (pages 11-3 and 11-4)', 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf'],
   tsa: ['49 CFR 1540.105 (a rule of the TSA, not of the FAA; it counts at airports with a security program, above all those with airlines)', 'https://www.ecfr.gov/current/title-49/section-1540.105'],
+  ash: ['AIM 7-6-10, Flight Operations in Volcanic Ash', AIM + 'chap7_section_6.html'],
   acs: ['Private Pilot Airplane ACS, FAA-S-ACS-6C', 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf'],
 };
 export const cite = (ids) => ids.map((k) => { const [t, u] = SRC[k]; return `<a href="${u}" target="_blank" rel="noopener">${t}</a>`; }).join('; ');

@@ -1,0 +1,639 @@
+{
+ "id": "mn-1-v4",
+ "module": 1,
+ "n": 4,
+ "type": "The trap",
+ "title": "You sink in the turn: what now?",
+ "music": 0,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "One look away",
+   "about": "3D: the steep turn goes down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepFix",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in+1"
+     ],
+     [
+      "@end",
+      "shallow-.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.15
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       620,
+       460
+      ],
+      "t": "@a1>It happens to everybody. You look at your passenger, for just a moment. And when you look out again,-0.16",
+      "fs": 56,
+      "cols": 1,
+      "items": [
+       "alt",
+       "ias"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@a1>It happens to everybody. You look at your passenger, for just a moment. And when you look out again, the nose is low, the wind gets loud, and+0.04",
+         null
+        ],
+        "k": "alt"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>It happens to everybody.-0.06",
+       "@a1>It happens to everybody. You look at your passenger, for just a moment.+0.04"
+      ],
+      "text": "One look away",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>It happens to everybody. You look at your passenger, for just a moment. And when you look out again,-0.06",
+       "@end"
+      ],
+      "text": "The nose is low",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It happens to everybody. You look at your passenger, for just a moment. And when you look out again, the nose is low, the wind gets loud, and the altimeter runs down.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The wrong answer",
+   "about": "3D: the pilot only pulls: the airplane goes down in a tight turn",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepSpiral",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "pull-1"
+     ],
+     [
+      "@end",
+      "end-3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.25,
+      "sx": 0.14
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       150,
+       460
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "cols": 1,
+      "items": [
+       "bank",
+       "g",
+       "alt"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>Your hands want to pull. Hard. Do not do that! Look why. The wings stand at more than {45|forty-five} degrees. So your pull does not lift the nose. It pulls the nose around. The turn gets tighter,+0.04",
+         null
+        ],
+        "k": "bank"
+       },
+       {
+        "t": [
+         "@b1>Your hands want to pull. Hard. Do not do that! Look why. The wings stand at more than {45|forty-five} degrees. So your pull does not lift the nose. It pulls the nose around. The turn gets tighter, the bank gets steeper,+0.04",
+         null
+        ],
+        "k": "g"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Your hands want to pull. Hard.-0.06",
+       "@b1>Your hands want to pull. Hard. Do not do that! Look why. The wings stand at more than {45|forty-five} degrees.+0.04"
+      ],
+      "text": "Do not pull now!",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>Your hands want to pull. Hard. Do not do that! Look why. The wings stand at more than {45|forty-five} degrees. So your pull does not lift the nose.-0.06",
+       "@end"
+      ],
+      "text": "The pull goes to the side",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Your hands want to pull. Hard. Do not do that! Look why. The wings stand at more than {45|forty-five} degrees. So your pull does not lift the nose. It pulls the nose around. The turn gets tighter, the bank gets steeper, and the load grows.",
+     "cite": [
+      "afh10",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "The spiral",
+   "about": "3D: the spiral from the side, the way it has flown",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepSpiral",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "pull+3"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       10,
+       170,
+       960
+      ],
+      "look": [
+       330,
+       500,
+       838
+      ],
+      "fov": 50
+     }
+    ],
+    "ways": [
+     {
+      "t": 0,
+      "live": true,
+      "color": "#ff5e1a",
+      "w": 4
+     }
+    ],
+    "size": 7,
+    "words": [
+     {
+      "t": [
+       "@c1>This is called-0.06",
+       "@end"
+      ],
+      "text": "Spiral",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 100
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "This is called a spiral. The airplane goes down in circles, faster and faster. And it can become so heavy on the wings that they break. So remember the right order. It is only two steps.",
+     "cite": [
+      "afh10",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "First the bank, then the nose",
+   "about": "3D: the pilot rolls out some bank, then raises the nose",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepFix",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "shallow-.8"
+     ],
+     [
+      "@d1>Step one: take bank off. Roll toward level. Now the lift points up again.+0.04",
+      "raise"
+     ],
+     [
+      "@d1>Step one: take bank off. Roll toward level. Now the lift points up again. Step two: raise the nose. Pull softly, and the airplane climbs back.+0.04",
+      "raise+9"
+     ],
+     [
+      "@end",
+      "back+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.17
+     }
+    ],
+    "arrows": [
+     {
+      "t": [
+       "@d1>Step one: take bank off. Roll toward level. Now-0.06",
+       "@d1>Step one: take bank off. Roll toward level. Now the lift points up again. Step two: raise the nose. Pull softly, and the airplane climbs back.+0.04"
+      ],
+      "kind": "lift",
+      "L": 6
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1040,
+       220,
+       800
+      ],
+      "t": 0.05,
+      "fs": 68,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Take bank off",
+        "t": "@d1-0.1"
+       },
+       {
+        "k": "2",
+        "name": "Raise the nose",
+        "t": "@d1>Step one: take bank off. Roll toward level. Now the lift points up again.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Step one: take bank off. Roll toward level. Now the lift points up again. Step two: raise the nose. Pull softly, and the airplane climbs back.-0.06",
+       "@end"
+      ],
+      "text": "Then 45 degrees again",
+      "xy": [
+       1440,
+       690
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Step one: take bank off. Roll toward level. Now the lift points up again. Step two: raise the nose. Pull softly, and the airplane climbs back. Then you roll into the {45|forty-five} degrees again.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Seen early, fixed early",
+   "about": "3D: from the seat: bank off, nose up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepFix",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "shallow-1.2"
+     ],
+     [
+      "@e1>Here are both together. The bank goes from {45|forty-five} degrees to {20|twenty}. The nose comes up.+0.04",
+      "raise+3"
+     ],
+     [
+      "@end",
+      "raise+14"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 3
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       640,
+       430
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "cols": 1,
+      "items": [
+       "bank",
+       "alt"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Here are both together.-0.06",
+       "@e1>Here are both together. The bank goes from {45|forty-five} degrees to {20|twenty}.+0.04"
+      ],
+      "text": "1: The bank",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Here are both together. The bank goes from {45|forty-five} degrees to {20|twenty}.-0.06",
+       "@e1>Here are both together. The bank goes from {45|forty-five} degrees to {20|twenty}. The nose comes up. The altitude stops falling.+0.04"
+      ],
+      "text": "2: The nose",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Here are both together. The bank goes from {45|forty-five} degrees to {20|twenty}. The nose comes up. The altitude stops falling.-0.06",
+       "@end"
+      ],
+      "text": "Seen early, fixed early",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Here are both together. The bank goes from {45|forty-five} degrees to {20|twenty}. The nose comes up. The altitude stops falling. A small loss, early seen, is easy to fix. A big one needs time. So look at the nose all the time, and do not look away.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Full power; Pull hard; Take some bank off. The answer: Take some bank off",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepFix",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "shallow-2"
+     ],
+     [
+      "@g1$",
+      "shallow-1"
+     ],
+     [
+      "@h1>Take some bank off.+0.04",
+      "raise"
+     ],
+     [
+      "@end",
+      "raise+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The bank is {45|forty-five} degrees, the nose is low, and you sink fast. What comes first?-0.06",
+        "text": "Full power"
+       },
+       {
+        "t": "@g1>The bank is {45|forty-five} degrees, the nose is low, and you sink fast. What comes first? Full power?-0.06",
+        "text": "Pull hard"
+       },
+       {
+        "t": "@g1>The bank is {45|forty-five} degrees, the nose is low, and you sink fast. What comes first? Full power? Pull hard?-0.06",
+        "text": "Take some bank off"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 2
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The bank is {45|forty-five} degrees, the nose is low, and you sink fast. What comes first? Full power? Pull hard? Or take some bank off?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Take some bank off. Then raise the nose. Full power would only take you down faster. Next: how do you stop the turn at the right heading? And then, you fly one yourself.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

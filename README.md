@@ -15,8 +15,10 @@ A static site: GitHub Pages serves this folder as it is, there is no server and 
 | `how-it-works/`, `sources/`, `404.html` | The text pages, made by the same script |
 | `practice-test/`, `oral-exam/`, `mistakes/`, `words/`, `search/` | "Ready for the real test?": pages for the whole course, made by the same script and drawn by the modules in `assets/ready/` |
 | `becoming/ basics/ aero/ systems/ performance/ weather/ airports/ airspace/ navigation/ flight/ cockpit/ planning/ maneuvers/` | The lesson apps of Sections 1 to 12. Study is `#study`, the test is `#test` (Section 10: `flight/?start=study`, `cockpit/#test`) |
-| `emergencies/` | "When something goes wrong", 30 more exercises of Section 10. The same engine as Section 1 (`walkaround/src/becoming/`), with its own lessons in `walkaround/src/emergency/`; built by `node walkaround/build-emergencies.mjs` (run it inside `walkaround/`) |
+| `emergencies/` | "When something goes wrong", 36 more exercises of Section 10. The same engine as Section 1 (`walkaround/src/becoming/`), with its own lessons in `walkaround/src/emergency/`; built by `node walkaround/build-emergencies.mjs` (run it inside `walkaround/`) |
 | `maneuvers/` | Section 12, Flying exercises: the engine of Section 1 with a 3D picture and flights that the student flies. Lessons in `walkaround/src/maneuvers/`, the flights in `walkaround/src/fly/` (flown by the flight model of Test Yourself); built by `node build-maneuvers.mjs` inside `walkaround/` (again after new videos, because it only links to videos that exist); still pictures from `capture-maneuvers.cjs` |
+| `about/ contact/ privacy/ terms/ story/` | Drafts. The texts are in `content/pages/`; `{{TODO:...}}` is an empty place that only the owner can fill in. As long as a name stands in `DRAFTS` in `scripts/build-pages.mjs`, nothing links to the page and search engines are asked to leave it out. When it is ready: take the name out of `DRAFTS`, put a link into the footer of `index.html`, run the script |
+| `for-instructors/` | For a flight instructor who checks the course: every sentence with its source, the questions, the open doubts, the FAA's list, and marks and notes that can be saved as a file. Nothing links to it. `node scripts/build-instructor.mjs [tests.json]` makes the lists in `assets/instructor/` (again after new videos or lessons, after `build-search`); `content/instructor/core.json` says what comes first; the page is `assets/ready/review.js` |
 | `walkaround/`, `test-yourself/` | Explore the Cessna, and the whole flight on your own |
 | `#/course/3` and other old addresses | Sent on to the new ones by `assets/site.js` |
 | `#/drafts` | The first ten lesson drafts (built from `vault/` into `data/curriculum.json`). Only the owner sees them, with developer mode on in Settings |
@@ -32,6 +34,7 @@ Where things are:
 - `content/<section>/videos/`: scripts, captions and covers of the videos (Section 11: `content/flight-planning/videos`). Most video files are on Bunny Stream, not in this repo. `python3 content/key-points.py <part>` writes the page for the flight instructor: every sentence of a part with its source.
 - `docs/acs-coverage.md`: the course compared with every knowledge and risk point of the FAA's private pilot standards: taught, in part, missing. Written by `python3 content/acs/build.py`; change the lists there when a lesson is added.
 - After a change to `index.html`, `assets/sections.js`, the list of sections or a videos `index.json`, run `node scripts/build-pages.mjs`. When the site moves to another address, change `SITE` in `scripts/site.mjs`, run it again and build every lesson app again.
+- **One look:** the course pages and the lesson pages share light panels, black text, one orange button for the next step, blue links. Colors: `:root` in `assets/styles.css`; the lesson pages take the same values in `assets/studio-app.css`, `walkaround/flight-studio.css`, `walkaround/src/plan/css/` and in the `:root` of their own page.
 - Share pictures (`assets/share/`) come from `node walkaround/capture-share.cjs`.
 
 ### The Section 10 cockpit (`cockpit/`)
@@ -54,8 +57,7 @@ Where things are:
 ### What the 3D simulator depends on (don't break these)
 
 - **`walkaround/index.html` and `basics/index.html`**: two self-contained pages built by `cd walkaround && node build.mjs` from `walkaround/src/walk/` (scene, camera, airplane, one part panel) and `walkaround/src/basics/` (Section 2), with `walkaround/walk.html` as the page. Both load the model from `walkaround/models/` (`c172s.glb`, `c172s-rig.json`, `draco/`).
-- **The guided flight** (`flight/`) still uses the procedural airplane (`walkaround/src/app.js`, `plane.js`, `template.html`); it does not use the Blender model.
-- **Google Fonts (B612)**: the pages' only outside request.
+- **The guided flight** (`flight/`) uses the same airplane since December 2026 (`walkaround/src/flight/app.js`). Loading waits for `walkaround/models/`.
 - **Links**: the site links to `walkaround/` from the top bar and home page and to `basics/` from Section 2; the pages link back to `../`.
 - **Nothing else is shared.** The pages read nothing from `assets/`, `data/` or the course code, except that the course page reads saved progress (`aviation-academy-basics-v1` for Section 2, `aviation-academy-flight-v1` for Section 3) to show it.
 - **Regression tests:** `node tests/walkaround.cjs` (Explore the Cessna) and `node tests/basics.cjs` (Section 2).

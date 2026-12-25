@@ -1,4 +1,4 @@
-// Runs before the walkaround script: builds the flight and the lesson and registers the host hooks.
+// Runs before app.js: builds the flight and the lesson and registers the host hooks.
 import { buildLocalFlight } from './plan-local.js';
 import { createHost } from './host.js';
 import { pickLesson } from './lessons/index.js';

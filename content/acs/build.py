@@ -4,32 +4,19 @@
 
 elements.json holds the FAA's own words (public domain) for every knowledge (K) and risk (R) element of a single-engine land airplane;
 seaplane and multiengine tasks and the elements the FAA archived are left out. The skills (S) are flown with an instructor: a website
-can only explain them. How an element was judged, on December 25, 2026: the spoken text of every video and the text of every lesson and
+can only explain them. How an element was judged, on December 25, 2026 (again after Section 12, Flying exercises): the spoken text of every video and the text of every lesson and
 question was searched for it. TAUGHT = a video or a Study lesson explains it. PART = only a question or a sentence mentions it.
 MISSING = nothing found. A person has not read it all again for this list, and a flight instructor has not checked it.
 """
-import json, os
+import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); D = json.load(open(os.path.join(HERE, 'elements.json')))
-WHERE = {'I.A': '1', 'I.B': '1, 4, 10', 'I.C': '6, 11', 'I.D': '9, 11, 8', 'I.E': '8, 9', 'I.F': '5, 11', 'I.G': '2, 4', 'I.H': '10', 'II.A': '2, 10, 11', 'II.B': '10', 'II.C': '4, 10', 'II.D': '7',
-         'II.F': '4, 10', 'III.A': '7, 1', 'III.B': '7', 'IV.A': '3, 5, 10', 'IV.B': '3, 5, 10', 'IV.C': '3, 5, 10', 'IV.D': '3, 5, 10', 'IV.E': '3, 5, 10', 'IV.F': '3, 5, 10', 'IV.M': '3, 5', 'IV.N': '3, 10', 'V.A': '3', 'V.B': '3',
-         'VI.A': '9, 11', 'VI.B': '9', 'VI.C': '9, 10, 11', 'VI.D': '9', 'VII.A': '3', 'VII.B': '3', 'VII.C': '3', 'VII.D': '3, 5, 10', 'VIII.A': '4, 10', 'VIII.B': '4, 10', 'VIII.C': '4, 10', 'VIII.D': '4, 9', 'VIII.E': '10',
-         'VIII.F': '7, 9', 'IX.A': '10', 'IX.B': '10', 'IX.C': '4, 7, 10', 'IX.D': '1, 10', 'XI.A': '10, 7', 'XII.A': '1, 2, 10'}
+WHERE = {'I.A': '1', 'I.B': '1, 4, 10', 'I.C': '6, 10, 11', 'I.D': '9, 11, 8', 'I.E': '8, 9', 'I.F': '5, 11', 'I.G': '2, 4', 'I.H': '10', 'II.A': '2, 10, 11', 'II.B': '10', 'II.C': '4, 10', 'II.D': '7',
+         'II.F': '4, 10', 'III.A': '7, 1', 'III.B': '7', 'IV.A': '3, 5, 10', 'IV.B': '3, 5, 10, 12', 'IV.C': '3, 5, 12', 'IV.D': '3, 5, 10, 12', 'IV.E': '3, 5, 12', 'IV.F': '3, 5, 10, 12', 'IV.M': '12', 'IV.N': '3, 10, 12', 'V.A': '3, 12', 'V.B': '3, 12',
+         'VI.A': '9, 11', 'VI.B': '9', 'VI.C': '9, 10, 11', 'VI.D': '9', 'VII.A': '3', 'VII.B': '3, 12', 'VII.C': '3, 12', 'VII.D': '3, 5, 10, 12', 'VIII.A': '4, 10, 12', 'VIII.B': '4, 10, 12', 'VIII.C': '4, 10, 12', 'VIII.D': '4, 9, 12', 'VIII.E': '10, 12',
+         'VIII.F': '7, 9, 12', 'IX.A': '10', 'IX.B': '10', 'IX.C': '4, 7, 10', 'IX.D': '1, 10', 'XI.A': '10, 7', 'XII.A': '1, 2, 10'}
 # (what is thin or absent; everything else was found in a video or a lesson)
-PART = {'I.C.K2b': 'the ceiling and visibility chart: a few lines in Section 6', 'I.C.K3l': 'volcanic ash: only in Section 6 Study', 
-        'IV.B.K3': 'how to land in a crosswind: explained, not practiced', 'IV.D.K3': 'how to land in a crosswind: explained, not practiced', 'IV.F.K3': 'how to land in a crosswind: explained, not practiced', 'IV.N.K3': 'how to land in a crosswind: explained, not practiced',
-        'IV.C.K3': 'soft field: only the idea', 'IV.E.K3': 'short field: only the numbers', 'V.A.K1': 'steep turns: the forces yes, how to fly one no', 'V.B.K1': 'a few lines in Section 3', 'V.B.K2': 'a few lines in Section 3', 'V.B.K3': 'a few lines in Section 3', 'V.B.K4': 'a few lines in Section 3',
-        'VII.B.R5': 'accelerated and cross-control stalls: named, not shown', 'VII.C.K3': 'the power-on stall: Study only', 'VII.C.R1': 'the power-on stall: Study only', 'VII.C.R5': 'the elevator trim stall is not there',
-        'VIII.A.K1d': 'the cross-check: a few lines', 'VIII.B.K1d': 'the cross-check: a few lines', 'VIII.C.K1d': 'the cross-check: a few lines', 'VIII.D.K1d': 'the cross-check: a few lines', 'VIII.E.K1': 'why it happens yes; no lesson', 'VIII.E.K3': 'what to do in cloud: a few questions',
-        'VIII.F.K1': 'radio and navigation yes; not while flying on instruments', 'IX.A.R1': 'the emergency descent: the place to land yes; wind and distance little'}
-MISSING = {'IV.C.K5': 'soft field: from the wheels to the wings',
-           'IV.M.K1': 'the forward slip', 'IV.M.K3': 'the forward slip', 'IV.M.K4': 'the forward slip', 'IV.M.R7': 'the forward slip', 'IV.M.R8': 'the forward slip', 
-           
-           'VIII.E.K2': 'recovery from an unusual attitude'}
-for t in 'ABCD':
-    for r, w in (('R5', 'staring at one instrument, forgetting one'), ('R7', 'flying by instruments only'), ('R8', 'trim, by instruments only')): MISSING[f'VIII.{t}.{r}'] = w
-for c, t in D['elements']:
-    k = c[3:]
-    if k.startswith('VIII.E.R') and not any(w in t for w in ('Collision', 'Distractions')): MISSING.setdefault(k, 'recovery from an unusual attitude')
+PART = {'I.C.K2b': 'the surface chart yes; the CVA chart is not in the FAA\'s newest weather handbook (FAA-H-8083-28B), so Section 6 teaches the ceiling and visibility map of the GFA in its place'}
+MISSING = {}
 state = lambda k: 'MISSING' if k in MISSING else 'PART' if k in PART else 'TAUGHT'
 
 
@@ -48,4 +35,9 @@ def main():
     open(os.path.join(HERE, '../../docs/acs-coverage.md'), 'w').write('\n'.join(out) + '\n'); print(tot, n)
 
 
-if __name__ == '__main__': main()
+def rows():
+    """[task, its title, the sections, [[code, the FAA's words, state, what is thin], ...]] for the instructor's page."""
+    return [[task, title, WHERE[task], [[c[3:], t, state(c[3:]), PART.get(c[3:]) or MISSING.get(c[3:]) or ''] for c, t in D['elements'] if c[3:].rsplit('.', 1)[0] == task and c.split('.')[3][0] in 'KR']] for task, title in D['tasks'].items()]
+
+
+if __name__ == '__main__': print(json.dumps(rows())) if '--json' in sys.argv else main()

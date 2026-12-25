@@ -118,7 +118,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   const tags = [];
   const TAGCSS = {
     group: 'font:600 12px/1.25 "Archivo",system-ui,sans-serif;color:#fff;background:rgba(20,24,27,.8);padding:3px 8px 3px 7px;border-radius:6px;border-left:3px solid var(--c);box-shadow:0 6px 16px -8px rgba(0,0,0,.7);pointer-events:auto;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)',
-    airport: 'font:600 10.5px/1.2 "Archivo",system-ui,sans-serif;color:#e3eaf0;background:rgba(20,24,27,.62);padding:2px 6px;border-radius:5px;pointer-events:none',
+    airport: 'font:600 10.5px/1.2 "Archivo",system-ui,sans-serif;color:#fff;background:rgba(20,24,27,.74);padding:2px 6px;border-radius:5px;pointer-events:none',
     alt: 'font:700 10.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:var(--c);background:rgba(20,24,27,.82);padding:2px 6px;border-radius:4px;border:1px solid var(--c);pointer-events:none',
     ruler: 'font:600 10px/1.2 "Archivo",system-ui,sans-serif;color:#a9bccb;padding:1px 4px;pointer-events:none;text-shadow:0 1px 3px #000',
     plane: 'font:700 11px/1.2 "Archivo",system-ui,sans-serif;color:#14181B;background:#fff;padding:2px 7px;border-radius:999px;pointer-events:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.6)',

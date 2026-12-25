@@ -178,8 +178,8 @@ export function createDebrief({ root, voice, AP, createDiagram, onPractice, butt
     const X0 = -1700, X1 = 700, Y0 = -2800, Y1 = 2300, W = 360, H = W * (Y1 - Y0) / (X1 - X0);
     const sx = (x) => ((x - X0) / (X1 - X0)) * W, sy = (y) => H - ((y - Y0) / (Y1 - Y0)) * H;
     const all = range((R.parts[0] || { t: 0 }).t, S.end).filter((r) => !r.gnd);
-    let s = `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" class="pmap" role="img" aria-label="The traffic pattern from above"><rect width="${W}" height="${H}" fill="#2f4a2a"/>`;
-    s += `<line x1="${sx(-1150)}" y1="${sy(-3300)}" x2="${sx(-1150)}" y2="${sy(3700)}" stroke="#6e6a62" stroke-width="3"/><circle cx="${sx(-1200)}" cy="${sy(-1150)}" r="4" fill="#d9d2c3"/>`;
+    let s = `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" class="pmap" role="img" aria-label="The traffic pattern from above"><rect width="${W}" height="${H}" fill="#D9E6CC"/>`;
+    s += `<line x1="${sx(-1150)}" y1="${sy(-3300)}" x2="${sx(-1150)}" y2="${sy(3700)}" stroke="#8A8378" stroke-width="3"/><circle cx="${sx(-1200)}" cy="${sy(-1150)}" r="4" fill="#d9d2c3"/>`;
     s += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(0)}" y2="${sy(1524)}" stroke="#3d3f42" stroke-width="6"/><line x1="${sx(-560)}" y1="${sy(1000)}" x2="${sx(400)}" y2="${sy(1000)}" stroke="#3d3f42" stroke-width="4"/>`;
     s += `<text x="${sx(14)}" y="${sy(-60)}" class="pl">36</text>`;
     if (all.length > 1) s += `<polyline points="${all.map((r) => `${sx(r.x).toFixed(1)},${sy(r.y).toFixed(1)}`).join(' ')}" class="trk dim"/>`;
@@ -206,7 +206,7 @@ export function createDebrief({ root, voice, AP, createDiagram, onPractice, butt
     const sx = (y) => L + ((y - yMin) / (yMax - yMin)) * (W - L - 8), sy = (h) => H - B - (h / hMax) * (H - B - 10);
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'side'); svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', climb ? 'The takeoff and climb seen from the side' : 'The approach seen from the side, with a 3 degree path');
-    let s = `<rect x="${L}" y="0" width="${W - L}" height="${H - B}" fill="#1d2a35"/>`;
+    let s = `<rect x="${L}" y="0" width="${W - L}" height="${H - B}" fill="#E3F0F9"/>`;
     for (let h = 0; h <= hMax; h += hMax > 900 ? 500 : 200) s += `<line x1="${L}" x2="${W}" y1="${sy(h)}" y2="${sy(h)}" class="grid"/><text x="${L - 4}" y="${sy(h) + 4}" class="ax" text-anchor="end">${h}</text>`;
     s += `<text x="4" y="12" class="ax">ft</text>`;
     s += `<rect x="${sx(0)}" y="${H - B}" width="${sx(Math.min(1524, yMax)) - sx(0)}" height="6" fill="#9aa2a9"/><text x="${sx(0)}" y="${H - 6}" class="ax">threshold</text>`;
@@ -239,7 +239,7 @@ export function createDebrief({ root, voice, AP, createDiagram, onPractice, butt
     const W = 560, H = 120, L = 46, xr = 45;
     const sx = (y) => L + ((y - yMin) / (yMax - yMin)) * (W - L - 8), sy = (x) => H / 2 + (x / xr) * (H / 2 - 8);
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'side'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'The runway from above, sideways distances stretched');
-    let s = `<rect x="${L}" y="0" width="${W - L}" height="${H}" fill="#2f4a2a"/><rect x="${sx(0)}" y="${sy(-15.24)}" width="${sx(Math.min(1524, yMax)) - sx(0)}" height="${sy(15.24) - sy(-15.24)}" fill="#3d3f42"/>`;
+    let s = `<rect x="${L}" y="0" width="${W - L}" height="${H}" fill="#D9E6CC"/><rect x="${sx(0)}" y="${sy(-15.24)}" width="${sx(Math.min(1524, yMax)) - sx(0)}" height="${sy(15.24) - sy(-15.24)}" fill="#3d3f42"/>`;
     s += `<line x1="${sx(0)}" x2="${sx(Math.min(1524, yMax))}" y1="${sy(0)}" y2="${sy(0)}" stroke="#eee" stroke-dasharray="8 8"/><text x="4" y="${sy(-15.24) + 4}" class="ax">left</text><text x="4" y="${sy(15.24) + 4}" class="ax">right</text>`;
     const tr = pts.filter((r) => r.y >= yMin && r.y <= yMax && (!roll || r.gnd || r.agl < 60));
     if (tr.length > 1) s += `<polyline points="${tr.map((r) => `${sx(r.y).toFixed(1)},${sy(Math.max(-xr, Math.min(xr, r.x))).toFixed(1)}`).join(' ')}" class="trk"/>`;

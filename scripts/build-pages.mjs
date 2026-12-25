@@ -3,6 +3,7 @@
 // index.html is the front page AND the master: edit it by hand, then run this again. Written by this script (never by hand):
 //   course/<id>/index.html   one page for each section, with its own title, description and share picture
 //   how-it-works/, sources/  the two text pages (their text is in this file and in assets/sections.js)
+//   about/, contact/, privacy/, terms/, story/   drafts for the owner of the site: their text is in content/pages/<name>.html
 //   assets/video-counts.js   how many videos each section has ready, for the progress lines
 //   404.html                 what a wrong or old address shows
 //   sitemap.xml              every page, for search engines
@@ -29,7 +30,7 @@ write('assets/video-counts.js', `// made by scripts/build-pages.mjs from content
 const MASTER = read('index.html');
 const DESC = /<meta name="description" content="([^"]*)">/.exec(MASTER)[1];
 const SHARE = /<!-- share -->[\s\S]*?<!-- \/share -->/;
-function make(url, { title, desc, pic, alt, attrs, main, js, css }) {
+function make(url, { title, desc, pic, alt, attrs, main, js, css, noindex }) {
   const up = '../'.repeat(url.split('/').filter(Boolean).length);
   const put = (html, what, by) => { if (!(what instanceof RegExp ? what.test(html) : html.includes(what))) throw new Error(`index.html has no ${what}`); return html.replace(what, () => by); };
   let html = MASTER.replace('<!doctype html>', `<!doctype html>\n<!-- made by scripts/build-pages.mjs from index.html: do not edit by hand -->`);
@@ -41,6 +42,7 @@ function make(url, { title, desc, pic, alt, attrs, main, js, css }) {
   html = put(html, SHARE, `<!-- share -->\n${share(url, title, desc, pic, alt)}\n<!-- /share -->`);
   html = put(html, 'class="skip" href="#main"', `class="skip" href="${url}#main"`);
   html = put(html, /<main id="main" tabindex="-1">[\s\S]*?<\/main>/, `<main id="main" tabindex="-1">${main}</main>`);
+  if (noindex) html = put(html, `<base href="${up}">`, `<base href="${up}">\n<meta name="robots" content="noindex">`);
   if (css) html = put(html, '<link rel="stylesheet" href="assets/styles.css">', `<link rel="stylesheet" href="assets/styles.css">\n<link rel="stylesheet" href="${css}">`);
   if (js) html = put(html, '<script src="assets/site.js"></script>', `<script src="assets/site.js"></script>\n<script type="module" src="${js}"></script>`);
   if (url === '404.html') {
@@ -106,8 +108,8 @@ make('how-it-works/', { title: `How it works | ${NAME}`, desc: `How the course w
 // ---------- sources ----------
 const F = 'https://www.faa.gov/', DOCS = [
   ['Private Pilot for Airplane Category ACS', 'FAA-S-ACS-6C', `${F}training_testing/testing/acs/private_airplane_acs_6.pdf`, 'The FAA’s list of what a private pilot has to know and do. It decides what each section covers.', 'All sections'],
-  ['Pilot’s Handbook of Aeronautical Knowledge', 'FAA-H-8083-25C', `${F}regulations_policies/handbooks_manuals/aviation/phak`, 'The main textbook: the airplane, how it flies, weight and balance, navigation, the body.', 'Sections 1 to 5 and 8 to 11'],
-  ['Airplane Flying Handbook', 'FAA-H-8083-3C', `${F}regulations_policies/handbooks_manuals/aviation/airplane_handbook`, 'How to fly: takeoffs, landings, stalls, night, emergencies.', 'Sections 2 to 4, 10 and 11'],
+  ['Pilot’s Handbook of Aeronautical Knowledge', 'FAA-H-8083-25C', `${F}regulations_policies/handbooks_manuals/aviation/phak`, 'The main textbook: the airplane, how it flies, weight and balance, navigation, the body.', 'Sections 1 to 5 and 8 to 12'],
+  ['Airplane Flying Handbook', 'FAA-H-8083-3C', `${F}regulations_policies/handbooks_manuals/aviation/airplane_handbook`, 'How to fly: takeoffs, landings, stalls, night, emergencies.', 'Sections 2 to 4 and 10 to 12'],
   ['Aviation Weather Handbook', 'FAA-H-8083-28B', `${F}regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook`, 'How weather works and how to read reports and forecasts.', 'Sections 6 and 8'],
   ['Risk Management Handbook', 'FAA-H-8083-2A', `${F}sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf`, 'Hazards, risk, personal minimums.', 'Section 10'],
   ['Aeronautical Information Manual', 'AIM', `${F}air_traffic/publications/atpubs/aim_html/`, 'Airports, radio, airspace, procedures.', 'Sections 3, 4 and 7 to 11'],
@@ -119,7 +121,7 @@ const F = 'https://www.faa.gov/', DOCS = [
   ['Airman Knowledge Testing Supplement', 'FAA-CT-8080-2H', `${F}sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf`, 'The figures a student gets in the real test.', 'Sections 9 and 11, and the practice test'],
   ['Sample questions, Private Pilot Airplane', 'FAA, 8/10/2021', `${F}sites/faa.gov/files/training_testing/testing/test_questions/par_questions.pdf`, 'The FAA publishes samples, without answers. It does not publish its real test questions.', 'Sections 6, 8, 9 and 10, and the practice test'],
   ['Weight and Balance Handbook', 'FAA-H-8083-1B', `${F}regulations_policies/handbooks_manuals/aviation`, 'Arms, moments and the center of gravity.', 'Section 5'],
-  ['Instrument Flying Handbook', 'FAA-H-8083-15B', `${F}sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf`, 'How VOR and GPS work.', 'Section 9'],
+  ['Instrument Flying Handbook', 'FAA-H-8083-15B', `${F}sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf`, 'How VOR and GPS work, and how to fly by the instruments alone.', 'Sections 9 and 12'],
   ['Non-Towered Airport Flight Operations', 'AC 90-66C', `${F}documentLibrary/media/Advisory_Circular/AC_90-66C.pdf`, 'Traffic patterns and calls where there is no tower.', 'Section 7'],
   ['Pilot’s Guide to a Preflight Briefing', 'AC 91-92', `${F}documentLibrary/media/Advisory_Circular/AC_91-92.pdf`, 'How to brief yourself before a flight.', 'Section 10'],
   ['Use of Electronic Flight Bags', 'AC 91-78A', `${F}documentLibrary/media/Advisory_Circular/AC_91-78A.pdf`, 'When a tablet may take the place of paper charts.', 'Section 10'],
@@ -136,6 +138,24 @@ make('sources/', { title: `Sources | ${NAME}`, desc: 'The FAA documents and the 
 ${SECTIONS.map((s) => `<details class="src-sec"><summary><span class="wp">${s.n}</span>${esc(s.title)}</summary><ul>${PAGES[s.id].sources.map((x) => `<li>${x}</li>`).join('')}</ul><p><a href="course/${s.id}/">Open Section ${s.n}</a></p></details>`).join('\n')}
 <p class="src-note">The FAA changes its publications and rules. Before a real flight, use the current ones.</p>
 </article>` });
+
+// ---------- drafts: about, contact, privacy, terms, my story ----------
+// the text is in content/pages/<name>.html. {{TODO:...}} is an empty place that only the owner can fill in. A draft has its own
+// address, but no link in the footer, search engines are asked not to list it, and it is not in the site map.
+// When a text is ready: take its name out of DRAFTS (and put its link into the footer of index.html).
+const DRAFTS = ['about', 'contact', 'privacy', 'terms', 'story'];
+const TEXTS = [['about/', 'About', 'What this ground school is, who it is for, how it is made and what it cannot do.'], ['contact/', 'Contact', 'How to report a mistake or ask a question about the course.'], ['privacy/', 'Privacy', 'What the course saves, where it saves it, and which companies send you the pages and the videos.'],
+  ['terms/', 'Terms', 'The rules for using the course, in plain words.'], ['story/', 'My story', 'Why a student pilot makes a ground school.']];
+for (const [url, name, desc] of TEXTS) {
+  const id = url.slice(0, -1), draft = DRAFTS.includes(id);
+  const text = read('content/pages', `${id}.html`).replace(/\{\{NAME\}\}/g, NAME).replace(/\{\{SECTIONS\}\}/g, ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][SECTIONS.length] || SECTIONS.length).replace(/\{\{VIDEOS\}\}/g, total).replace(/\{\{TODO:([^}]*)\}\}/g, (_, t) => `<div class="todo"><b>Empty place</b><p>${t}</p></div>`);
+  if (!draft && /class="todo"/.test(text)) throw new Error(`content/pages/${id}.html still has an empty place`);
+  make(url, { title: `${name} | ${NAME}`, desc, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text"', noindex: draft,
+    main: `<article class="page text-page">
+<nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>${name}</span></nav>
+${draft ? `<p class="draft-note"><b>Draft.</b> This page is not finished. ${id === 'privacy' || id === 'terms' ? 'No lawyer has read it. ' : ''}<span>All drafts: ${TEXTS.map(([u, n]) => (u === url ? n : `<a href="${u}">${n}</a>`)).join(', ')}</span></p>\n` : ''}<h1>${name}</h1>
+${text}</article>` });
+}
 
 // ---------- ready for the real test: practice test, mistakes, oral exam, word list, search ----------
 // the pages themselves are drawn by the modules in assets/ready/; the bank is made by scripts/build-practice.mjs
@@ -164,6 +184,16 @@ for (const [url, name, id, js, lead, main] of READY) make(url, { title: `${name}
 <div id="${id}">${main ? main() : '<p class="loading">Loading…</p><noscript><p>This page needs JavaScript. Turn it on and reload the page.</p></noscript>'}</div>
 </div>` });
 
+// ---------- the page for a flight instructor who checks the course ----------
+// Nothing links to it and search engines are asked not to list it: the owner sends the address. The lists: scripts/build-instructor.mjs
+make('for-instructors/', { title: `For the flight instructor | ${NAME}`, desc: 'Everything that the course says, with its sources, for a flight instructor to check.', pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text" data-ready', noindex: true, js: 'assets/ready/review.js', css: 'assets/ready/review.css',
+  main: `<div class="rd-page">
+<nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>For the flight instructor</span></nav>
+<h1>For the flight instructor</h1>
+${read('content/instructor', 'page.html')}
+<div id="review"><p class="loading">Loading…</p><noscript><p>The list needs JavaScript. Turn it on and reload the page.</p></noscript></div>
+</div>` });
+
 // ---------- a wrong address ----------
 make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', alt: '', attrs: 'data-page="text"',
   main: `<article class="page text-page">
@@ -176,6 +206,6 @@ make('404.html', { title: `Page not found | ${NAME}`, desc: DESC, pic: 'home', a
 
 // ---------- site map ----------
 const APPS = ['walkaround/', 'test-yourself/', 'becoming/', 'basics/', 'aero/', 'systems/', 'performance/', 'weather/', 'airports/', 'airspace/', 'navigation/', 'flight/', 'emergencies/', 'cockpit/', 'planning/', 'maneuvers/'];
-const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), ...READY.map((r) => r[0]), 'how-it-works/', 'sources/', ...APPS];
+const urls = ['', ...SECTIONS.map((s) => `course/${s.id}/`), ...READY.map((r) => r[0]), 'how-it-works/', 'sources/', ...TEXTS.map((t) => t[0]).filter((u) => !DRAFTS.includes(u.slice(0, -1))), ...APPS];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${SECTIONS.length} sections, ${total} videos`);

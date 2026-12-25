@@ -1,0 +1,664 @@
+{
+ "id": "mn-1-v5",
+ "module": 1,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Out of the turn, and the whole circle",
+ "music": 1,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Too late",
+   "about": "3D from above: the end of the circle; the airplane turns past north",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "out-6"
+     ],
+     [
+      "@end",
+      "level"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "over",
+      "h": 960,
+      "lean": 12,
+      "c": [
+       236,
+       350,
+       928
+      ],
+      "sx": 0.14
+     }
+    ],
+    "ways": [
+     {
+      "t": 0,
+      "live": true,
+      "color": "#ff5e1a",
+      "w": 7,
+      "ground": false
+     }
+    ],
+    "size": 6,
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       150,
+       460
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "hdg",
+       "bank"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You began this turn on heading {360|three six zero}, north. You want to stop it on {360|three six zero} again. If you wait until the nose points north,-0.06",
+       "@end"
+      ],
+      "text": "Too late",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You began this turn on heading {360|three six zero}, north. You want to stop it on {360|three six zero} again. If you wait until the nose points north, you are too late. The wings need some seconds to become level. And until then, the airplane goes on turning.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Half of the bank",
+   "about": "A compass rose from above: 360, and 22 degrees before it",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "rose",
+      "box": [
+       110,
+       90,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 870,
+      "keys": [
+       {
+        "t": 0,
+        "hdg": 300
+       },
+       {
+        "t": "@b1>So begin earlier. How much? The rule is: half of the bank. Your bank is {45|forty-five} degrees. Half of that is about {22|twenty-two}.+0.04",
+        "hdg": 338,
+        "d": 1.6
+       }
+      ],
+      "rays": [
+       {
+        "t": [
+         0.1,
+         null
+        ],
+        "brg": 0,
+        "tone": "blue"
+       }
+      ],
+      "arcs": [
+       {
+        "t": [
+         "@b1>So begin earlier. How much? The rule is: half of the bank. Your bank is {45|forty-five} degrees. Half of that is about {22|twenty-two}. So you begin-0.06",
+         null
+        ],
+        "a": 338,
+        "b": 360,
+        "r": 330
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So begin earlier. How much? The rule is:-0.06",
+       "@end"
+      ],
+      "text": "Half of the bank",
+      "xy": [
+       1440,
+       240
+      ],
+      "kind": "big hot",
+      "fs": 78
+     },
+     {
+      "t": [
+       "@b1>So begin earlier. How much? The rule is: half of the bank.-0.06",
+       "@end"
+      ],
+      "text": "45° ÷ 2 = about 22°",
+      "xy": [
+       1440,
+       440
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>So begin earlier. How much? The rule is: half of the bank. Your bank is {45|forty-five} degrees. Half of that is about {22|twenty-two}. So you begin {22|twenty-two} degrees before north.+0.54",
+       "@end"
+      ],
+      "text": "Begin at 338",
+      "xy": [
+       1440,
+       640
+      ],
+      "kind": "big",
+      "fs": 78
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So begin earlier. How much? The rule is: half of the bank. Your bank is {45|forty-five} degrees. Half of that is about {22|twenty-two}. So you begin {22|twenty-two} degrees before north. That is heading {338|three three eight}.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Out of the turn",
+   "about": "3D: the roll out from behind; three rows",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "out-2"
+     ],
+     [
+      "@c1>And do three things together.+0.04",
+      "out"
+     ],
+     [
+      "@end",
+      "level+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1030,
+       180,
+       810
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@c1>And do three things together.-0.06",
+        "text": "Wings level"
+       },
+       {
+        "k": "yoke",
+        "t": "@c1>And do three things together. Roll the wings level.-0.06",
+        "text": "Let go of the pull"
+       },
+       {
+        "k": "power",
+        "t": "@c1>And do three things together. Roll the wings level. Let go of the pull.-0.06",
+        "text": "Extra power out"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And do three things together. Roll the wings level. Let go of the pull. And take the extra power out.-0.06",
+       "@end"
+      ],
+      "text": "Forget it, and you climb",
+      "xy": [
+       1435,
+       790
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And do three things together. Roll the wings level. Let go of the pull. And take the extra power out. If you forget the last two, the airplane climbs. That is the mistake that almost everybody makes.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The whole circle",
+   "about": "3D: one full steep turn from behind and from the seat, with the numbers",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-2.5"
+     ],
+     [
+      "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front.+0.04",
+      "in"
+     ],
+     [
+      "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power.+0.04",
+      "steady"
+     ],
+     [
+      "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power. {45|forty-five} degrees. Hold the wheel a little against it. Nose on the horizon. A look at the altimeter. Good. Here comes the point.+0.04",
+      "out"
+     ],
+     [
+      "@end",
+      "level+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2
+     },
+     {
+      "t": "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power. {45|forty-five} degrees. Hold the wheel a little against it.-0.06",
+      "mode": "seat",
+      "sp": -5,
+      "sy": 3
+     },
+     {
+      "t": "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power. {45|forty-five} degrees. Hold the wheel a little against it. Nose on the horizon. A look at the altimeter. Good. Here comes the point.-0.16",
+      "mode": "chase",
+      "d": 1.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       130,
+       430
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "cols": 1,
+      "items": [
+       "bank",
+       "alt",
+       "ias",
+       "hdg"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty},-0.06",
+       "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power.+0.04"
+      ],
+      "text": "Pull, power",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power. {45|forty-five} degrees.-0.06",
+       "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power. {45|forty-five} degrees. Hold the wheel a little against it.+0.04"
+      ],
+      "text": "Against the turn",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power. {45|forty-five} degrees. Hold the wheel a little against it. Nose on the horizon. A look at the altimeter. Good. Here comes the point.-0.06",
+       "@end"
+      ],
+      "text": "Roll out, let go, power back",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now the whole circle. Look around. {95|ninety-five} knots, and the point in front. Roll in: {10|ten}, {20|twenty}, and before {30|thirty}, pull and add power. {45|forty-five} degrees. Hold the wheel a little against it. Nose on the horizon. A look at the altimeter. Good. Here comes the point. Now, {22|twenty-two} degrees before: roll out, let go, power back.",
+     "cite": [
+      "afh10",
+      "acs-va"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Now you",
+   "about": "3D: two circles from above, one to each side",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepBoth",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in+4"
+     ],
+     [
+      "@end",
+      "level2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "over",
+      "h": 1450,
+      "lean": 18,
+      "c": [
+       0,
+       520,
+       928
+      ]
+     }
+    ],
+    "ways": [
+     {
+      "t": 0,
+      "live": true,
+      "color": "#ff5e1a",
+      "w": 9,
+      "ground": false
+     }
+    ],
+    "size": 9,
+    "words": [
+     {
+      "t": [
+       "@e1>On the test, you fly-0.06",
+       "@e1>On the test, you fly one circle to the left, and one to the right.+0.04"
+      ],
+      "text": "One to the left, one to the right",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>On the test, you fly one circle to the left, and one to the right. And in Study,-0.06",
+       "@end"
+      ],
+      "text": "In Study, you fly it",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "On the test, you fly one circle to the left, and one to the right. And in Study, you fly it yourself. One full turn at {4,500|four thousand five hundred} feet. The computer watches the same limits as the examiner.",
+     "cite": [
+      "acs-va"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: 068; 090; 112. The answer: 068",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+12"
+     ],
+     [
+      "@end",
+      "out+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.25,
+      "sx": 0.2,
+      "drift": {
+       "yaw": 2
+      }
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You began on heading {090|zero niner zero}, and you turn right with {45|forty-five} degrees of bank. Where do you begin to roll out?-0.06",
+        "text": "068"
+       },
+       {
+        "t": "@g1>You began on heading {090|zero niner zero}, and you turn right with {45|forty-five} degrees of bank. Where do you begin to roll out? At {068|zero six eight}?-0.06",
+        "text": "090"
+       },
+       {
+        "t": "@g1>You began on heading {090|zero niner zero}, and you turn right with {45|forty-five} degrees of bank. Where do you begin to roll out? At {068|zero six eight}? At {090|zero niner zero}?-0.06",
+        "text": "112"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You began on heading {090|zero niner zero}, and you turn right with {45|forty-five} degrees of bank. Where do you begin to roll out? At {068|zero six eight}? At {090|zero niner zero}? Or at {112|one one two}?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "At {068|zero six eight}. That is {22|twenty-two} degrees before {090|zero niner zero}. Half of the bank. And now, press Study, and fly your first steep turn.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

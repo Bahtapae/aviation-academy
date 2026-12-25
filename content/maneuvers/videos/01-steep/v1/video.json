@@ -1,0 +1,628 @@
+{
+ "id": "mn-1-v1",
+ "module": 1,
+ "n": 1,
+ "type": "Start here",
+ "title": "What a steep turn is",
+ "music": 2,
+ "poster": 5,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A steep turn",
+   "about": "3D: the Cessna rolls into a steep turn to the right over the fields",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in+1"
+     ],
+     [
+      "@end",
+      "steady+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.25,
+      "drift": {
+       "yaw": 3
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Look at this. The Cessna lies on its side, and flies a full circle. The wings stand at-0.06",
+       "@a1>Look at this. The Cessna lies on its side, and flies a full circle. The wings stand at {45|forty-five} degrees.+0.04"
+      ],
+      "text": "45 degrees",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>Look at this. The Cessna lies on its side, and flies a full circle. The wings stand at {45|forty-five} degrees. This is-0.06",
+       "@end"
+      ],
+      "text": "Steep turn",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 100
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Look at this. The Cessna lies on its side, and flies a full circle. The wings stand at {45|forty-five} degrees. This is a steep turn. On your flight test, you must show one.",
+     "cite": [
+      "afh10",
+      "acs-va"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Why you practice it",
+   "about": "3D: the turn from the side; three things the airplane wants to do",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+2"
+     ],
+     [
+      "@end",
+      "steady+16"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 1.2,
+      "sx": -0.16,
+      "drift": {
+       "yaw": 2
+      }
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       250,
+       800
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "It wants to go down",
+        "t": "@b1>Why do you practice this? Because the airplane does not want to do it.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "It wants to get slow",
+        "t": "@b1>Why do you practice this? Because the airplane does not want to do it. It wants to go down.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "It wants to roll more",
+        "t": "@b1>Why do you practice this? Because the airplane does not want to do it. It wants to go down. It wants to get slow.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Why do you practice this? Because the airplane does not want to do it. It wants to go down. It wants to get slow. And it wants to roll over even more. You do not let it.-0.06",
+       "@end"
+      ],
+      "text": "It gives you good hands",
+      "xy": [
+       490,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Why do you practice this? Because the airplane does not want to do it. It wants to go down. It wants to get slow. And it wants to roll over even more. You do not let it. So you get good hands, for every other turn.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The limits of the test",
+   "about": "3D: the whole circle from behind; the numbers of the flight and the limits",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+14"
+     ],
+     [
+      "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down. The speed: {10|ten} knots more or less. The heading: {10|ten} degrees more or less.+0.04",
+      "out"
+     ],
+     [
+      "@end",
+      "level+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.15,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1230,
+       130,
+       600
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "cols": 1,
+      "items": [
+       {
+        "k": "alt",
+        "t": "@c1>What must be right? When the circle is complete, everything is as before.-0.06"
+       },
+       {
+        "k": "ias",
+        "t": "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down.-0.06"
+       },
+       {
+        "k": "hdg",
+        "t": "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down. The speed: {10|ten} knots more or less.-0.06"
+       },
+       {
+        "k": "bank",
+        "t": "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down. The speed: {10|ten} knots more or less. The heading: {10|ten} degrees more or less.-0.06"
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than-0.06",
+       "@end"
+      ],
+      "text": "100 feet",
+      "xy": [
+       1080,
+       218
+      ],
+      "kind": "big ok",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down. The speed:-0.06",
+       "@end"
+      ],
+      "text": "10 knots",
+      "xy": [
+       1080,
+       388
+      ],
+      "kind": "big ok",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down. The speed: {10|ten} knots more or less. The heading:-0.06",
+       "@end"
+      ],
+      "text": "10°",
+      "xy": [
+       1120,
+       558
+      ],
+      "kind": "big ok",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@c1>What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down. The speed: {10|ten} knots more or less. The heading: {10|ten} degrees more or less. And the bank stays at {45|forty-five},-0.06",
+       "@end"
+      ],
+      "text": "5°",
+      "xy": [
+       1120,
+       728
+      ],
+      "kind": "big ok",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "What must be right? When the circle is complete, everything is as before. The altitude: not more than {100|one hundred} feet up or down. The speed: {10|ten} knots more or less. The heading: {10|ten} degrees more or less. And the bank stays at {45|forty-five}, {5|five} more or less.",
+     "cite": [
+      "acs-va"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Look around first",
+   "about": "3D: from the seat; the low wing covers the side window; then clearing turns from behind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-1"
+     ],
+     [
+      "@d1>But before the turn, look around. In this turn, you look at the nose, the wings and the altimeter. And there is one more problem.+0.04",
+      "steady"
+     ],
+     [
+      "@end",
+      "steady+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3
+     },
+     {
+      "t": "@d1>But before the turn, look around. In this turn, you look at the nose, the wings and the altimeter. And there is one more problem. The wing on the inside goes down, and it hides the sky, exactly where you are going.+0.04",
+      "mode": "over",
+      "h": 48,
+      "lean": 48
+     }
+    ],
+    "fog": 0,
+    "words": [
+     {
+      "t": [
+       "@d1>But before the turn,-0.06",
+       "@d1>But before the turn, look around. In this turn, you look at the nose, the wings and the altimeter.+0.04"
+      ],
+      "text": "Look around first",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>But before the turn, look around. In this turn, you look at the nose, the wings and the altimeter. And there is one more problem.-0.06",
+       "@d1>But before the turn, look around. In this turn, you look at the nose, the wings and the altimeter. And there is one more problem. The wing on the inside goes down, and it hides the sky, exactly where you are going.+0.04"
+      ],
+      "text": "The low wing hides the sky",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>But before the turn, look around. In this turn, you look at the nose, the wings and the altimeter. And there is one more problem. The wing on the inside goes down, and it hides the sky, exactly where you are going. So first,-0.06",
+       "@end"
+      ],
+      "text": "Turn left and right: any airplane?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But before the turn, look around. In this turn, you look at the nose, the wings and the altimeter. And there is one more problem. The wing on the inside goes down, and it hides the sky, exactly where you are going. So first, turn left and right, and look for other airplanes.",
+     "cite": [
+      "afh10",
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "High, speed, a point",
+   "about": "3D: from the seat, the horizon in front",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-3"
+     ],
+     [
+      "@end",
+      "in"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.17
+     },
+     {
+      "t": "@e1>Three more things. Go high enough, so that a mistake costs you nothing. Set the speed from your handbook.-0.16",
+      "mode": "seat",
+      "sp": -3,
+      "sy": 3
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1010,
+       170,
+       840
+      ],
+      "t": [
+       0.1,
+       "@e1>Three more things. Go high enough, so that a mistake costs you nothing. Set the speed from your handbook.-0.16"
+      ],
+      "fs": 60,
+      "items": [
+       {
+        "t": "@e1>Three more things.-0.06",
+        "name": "Go high enough",
+        "ok": true,
+        "vt": "@e1>Three more things.-0.06"
+       },
+       {
+        "t": "@e1>Three more things. Go high enough, so that a mistake costs you nothing.-0.06",
+        "name": "Set the speed",
+        "ok": true,
+        "vt": "@e1>Three more things. Go high enough, so that a mistake costs you nothing.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Three more things. Go high enough, so that a mistake costs you nothing. Set the speed from your handbook.-0.06",
+       "@end"
+      ],
+      "text": "Something far away, in front",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Three more things. Go high enough, so that a mistake costs you nothing. Set the speed from your handbook. And choose something far away, right in front of you: a tower, or a mountain. When it comes back in front of the nose, the circle is complete.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Outside, and sometimes at the instruments; At the instruments, all the time. The answer: Outside, and sometimes at the instruments",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+3"
+     ],
+     [
+      "@end",
+      "steady+17"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 2,
+      "sx": 0.12
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>One question.-0.06",
+        "text": "Outside, and sometimes at the instruments"
+       },
+       {
+        "t": "@g1>One question. You look outside at the horizon, and only sometimes at the instruments. Is that right?-0.06",
+        "text": "At the instruments, all the time"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "One question. You look outside at the horizon, and only sometimes at the instruments. Is that right? Or do you look at the instruments all the time?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Look outside. The horizon shows you the nose and the bank, much quicker. And only outside, you see other airplanes. The instruments confirm it. Next: why do you get so heavy in this turn?",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

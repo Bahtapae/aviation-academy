@@ -5,7 +5,7 @@ import { withShare } from '../scripts/site.mjs';
 //   walkaround/index.html  Explore the Cessna: walk round, click any part, climb in, look at the engine
 //   ../basics/index.html   Section 2, Airplane Basics: Study and Test on the same scene (src/basics/)
 // Both are single files with three.js bundled in; the model is loaded from walkaround/models/.
-// DEBUG=1 node build.mjs keeps the code readable. (The guided flight still uses template.html and src/app.js.)
+// DEBUG=1 node build.mjs keeps the code readable. (The guided flight: build-flight.mjs.)
 const r = await esbuild.build({ entryPoints: ['src/walk/main.js'], bundle: true, format: 'iife', minify: !process.env.DEBUG, target: 'es2020', write: false, legalComments: 'none' });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const tpl = fs.readFileSync('walk.html', 'utf8');

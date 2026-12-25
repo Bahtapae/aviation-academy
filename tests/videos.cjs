@@ -57,8 +57,10 @@ async function one(b, id, phone) {
   ok((await head()) === `3. ${ready[2].title}` && /Starts at .* you searched for/.test(await p.locator('.bv-from').innerText()), `${T} a link with a time opens the video and says where it starts`);
   await vid('return v.play()'); await p.waitForFunction(() => document.querySelector('.bv-player video').readyState >= 2, null, { timeout: 15000 }); await p.waitForTimeout(300); const t3 = await vid('return v.currentTime'); ok(Math.abs(t3 - c3.at) < 3, `${T} it starts at that second (${t3.toFixed(0)} of ${c3.at})`);
   // the last video of a part leads to the next part; the very last one leads to Study
-  await p.evaluate((v) => document.querySelector(`.bv-card[data-v="${v}"]`).click(), mods[0].videos.filter((v) => v.status === 'ready').at(-1).id); await p.waitForTimeout(300);
-  await p.locator('.bv-bar .bv-next').click(); await p.waitForTimeout(500); ok(await p.locator('.bv-mod[open]').getAttribute('data-m') === String(mods[1].n), `${T} the next part opens by itself`);
+  if (mods[1]) {   // a section whose videos are published part by part starts with one
+    await p.evaluate((v) => document.querySelector(`.bv-card[data-v="${v}"]`).click(), mods[0].videos.filter((v) => v.status === 'ready').at(-1).id); await p.waitForTimeout(300);
+    await p.locator('.bv-bar .bv-next').click(); await p.waitForTimeout(500); ok(await p.locator('.bv-mod[open]').getAttribute('data-m') === String(mods[1].n), `${T} the next part opens by itself`);
+  }
   await p.evaluate((v) => document.querySelector(`.bv-card[data-v="${v}"]`).click(), ready.at(-1).id); await p.waitForTimeout(300); ok(/Go to Study/.test(await p.locator('.bv-bar .bv-next').innerText()), `${T} after the last video: Study`);
   // all watched, on the page and on the front page
   await p.evaluate(({ key, ids, plan }) => { const s = JSON.parse(localStorage.getItem(key) || '{}'); if (plan) { s.videos ||= {}; for (const i of ids) s.videos[i] = { ...(s.videos[i] || {}), watched: true }; } else { s.watched ||= {}; for (const i of ids) s.watched[i] = 1; } localStorage.setItem(key, JSON.stringify(s)); localStorage.setItem('aa-home3d', '0'); }, { key, ids: ready.map((v) => v.id), plan: id === 'planning' });

@@ -429,56 +429,56 @@ body.no3d{background:linear-gradient(#BFD6EA,#E4ECEF)}
 .sys-fb .fbdg svg{width:100%;max-width:760px;height:auto;background:#fff;border-radius:8px}
 
 /* ---- the studio look (2026-12-11; shared rules in ../assets/studio-app.css) ---- */
-html #panel{background:rgba(20,24,27,.98)}
+html #panel{background:rgba(255,255,255,0.98)}
 @media (min-width:761px){html body #panel{bottom:auto;max-height:calc(100vh - 26px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
-html .foot{background:linear-gradient(rgba(17,20,22,0),#16191B 12px)}
-html .ctl{background:rgba(255,255,255,.05);border-color:var(--line)}
+html .foot{background:linear-gradient(rgba(255,255,255,0),#FFFFFF 12px)}
+html .ctl{background:rgba(16,44,68,0.04);border-color:var(--line)}
 html .ctl .seg button[aria-pressed=true]{background:var(--mag-btn);border-color:var(--mag-btn);color:#16191B}
-html .pred{background:rgba(255,255,255,.06)}
-html .watch{background:rgba(255,94,26,.1)}
-html .know{background:rgba(98,211,150,.09)}
-html .oral{background:rgba(139,189,242,.1)}
-html .stage-tag{color:#161A1C}
-html .dots>i{background:rgba(255,255,255,.2)}
-html .dots>i.now{background:#16191B}
-html .choices-q button[aria-pressed=true]{background:rgba(139,189,242,.16)}
-html #panel.qmode .choices-q button:not(:disabled):hover{background:rgba(139,189,242,.1)}
-html #panel.qmode .choices-q button b{background:rgba(255,255,255,.1)}
-html #panel.qmode .choices-q button.right b,html #panel.qmode .choices-q button.wrong b{color:#161A1C}
-html .qresult{background:rgba(255,255,255,.05);border-color:var(--line)}
-html button.primary:disabled{background:#2F363A;border-color:#2F363A;color:rgba(255,255,255,.6)}
-html .g{background:rgba(17,20,22,.85);border-color:var(--line)}
-html .g.alert{background:rgba(242,145,138,.16)}
+html .pred{background:rgba(16,44,68,0.048)}
+html .watch{background:rgba(255,94,26,0.1)}
+html .know{background:rgba(21,122,67,0.09)}
+html .oral{background:rgba(21,101,168,0.1)}
+html .stage-tag{color:#fff}html .stage-tag.try{color:#14181B}
+html .dots>i{background:rgba(16,44,68,0.16)}
+html .dots>i.now{background:#FFFFFF}
+html .choices-q button[aria-pressed=true]{background:rgba(21,101,168,0.16)}
+html #panel.qmode .choices-q button:not(:disabled):hover{background:rgba(21,101,168,0.1)}
+html #panel.qmode .choices-q button b{background:rgba(16,44,68,0.08)}
+html #panel.qmode .choices-q button.right b,html #panel.qmode .choices-q button.wrong b{color:#FFFFFF}
+html .qresult{background:rgba(16,44,68,0.04);border-color:var(--line)}
+html button.primary:disabled{background:#DFE6EA;border-color:#DFE6EA;color:var(--muted)}
+html .g{background:rgba(255,255,255,0.85);border-color:var(--line)}
+html .g.alert{background:rgba(179,38,30,0.16)}
 /* the diagram beside the airplane is paper: light, in the light theme's ink */
-html #seatbtn{background:rgba(26,30,32,.82);color:var(--blue);border-color:var(--blue)}
-html #seatbtn[aria-pressed="true"]{background:var(--blue);color:#161A1C}
-html body.no3d{background:#15181B}
-html .aero-fb .fbpic figcaption{background:rgba(17,20,22,.9);color:var(--ink)}
+html #seatbtn{background:rgba(255,255,255,0.82);color:var(--blue);border-color:var(--blue)}
+html #seatbtn[aria-pressed="true"]{background:var(--blue);color:#FFFFFF}
+html body.no3d{background:#FFFFFF}
+html .aero-fb .fbpic figcaption{background:rgba(255,255,255,0.9);color:var(--ink)}
 html #start h2{font-size:26px}
 html #start .choices button{border-radius:8px}
-html .viewbar{background:#16191B;box-shadow:0 1px 0 var(--line)}
-html .log li,html .res li{background:rgba(255,255,255,.05)}
-html .task{background:rgba(255,255,255,.05);border-color:var(--line)}
-html .task.done{background:rgba(98,211,150,.08);border-color:rgba(98,211,150,.3)}
-html .taskbox{background:rgba(242,182,90,.12);border-color:rgba(242,182,90,.5)}
-html .taskbox .tl{color:#F2B65A}
-html .task.early .taskbox{background:rgba(242,182,90,.06)}
-html .conds li{background:rgba(139,189,242,.14);color:var(--blue)}
-html .conds li.warn{background:rgba(242,145,138,.14);color:var(--no)}
-html .cands button.wrong{background:rgba(242,145,138,.1)}
-html .cands button.right,html .cands button.done{background:rgba(98,211,150,.1)}
+html .viewbar{background:#FFFFFF;box-shadow:0 1px 0 var(--line)}
+html .log li,html .res li{background:rgba(16,44,68,0.04)}
+html .task{background:rgba(16,44,68,0.04);border-color:var(--line)}
+html .task.done{background:rgba(21,122,67,0.08);border-color:rgba(21,122,67,0.3)}
+html .taskbox{background:rgba(232,160,0,0.12);border-color:rgba(122,86,0,0.5)}
+html .taskbox .tl{color:#7A5600}
+html .task.early .taskbox{background:rgba(232,160,0,0.06)}
+html .conds li{background:rgba(21,101,168,0.14);color:var(--blue)}
+html .conds li.warn{background:rgba(179,38,30,0.14);color:var(--no)}
+html .cands button.wrong{background:rgba(179,38,30,0.1)}
+html .cands button.right,html .cands button.done{background:rgba(21,122,67,0.1)}
 html .cw .seg button[aria-pressed=true],html .cw .hold{background:var(--mag-btn);border-color:var(--mag-btn);color:#16191B}
 html .cw .hold.down{background:#8A2D00}
-html .cw .bk{border-color:rgba(139,189,242,.35);background:transparent}
-html .moments button{background:rgba(255,255,255,.05);border-color:var(--line)}
-html .moments button.now{background:var(--blue);border-color:var(--blue);color:#161A1C}
-html .sub li::before{border-color:rgba(255,255,255,.35)}
-html .endbox{background:rgba(98,211,150,.09)}
-html .model{background:rgba(139,189,242,.1)}
-html .ordr button b{background:rgba(255,255,255,.1)}
-html .ordr button.set b{background:var(--blue);color:#161A1C}
-html #fb3d.sys-fb[style=""]{background:#16191B}
-html .sys-fb .fbpic figcaption{background:rgba(17,20,22,.9);color:var(--ink)}
+html .cw .bk{border-color:rgba(21,101,168,0.35);background:transparent}
+html .moments button{background:rgba(16,44,68,0.04);border-color:var(--line)}
+html .moments button.now{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
+html .sub li::before{border-color:rgba(20,36,52,0.367)}
+html .endbox{background:rgba(21,122,67,0.09)}
+html .model{background:rgba(21,101,168,0.1)}
+html .ordr button b{background:rgba(16,44,68,0.08)}
+html .ordr button.set b{background:var(--blue);color:#FFFFFF}
+html #fb3d.sys-fb[style=""]{background:#FFFFFF}
+html .sys-fb .fbpic figcaption{background:rgba(255,255,255,0.9);color:var(--ink)}
 </style>
 <div id="stage" role="region" aria-label="The Cessna 172S parked on the ramp"></div>
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>

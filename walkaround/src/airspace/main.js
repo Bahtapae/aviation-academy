@@ -28,7 +28,7 @@ const chart = createChart($('#chart'));
 function renderInfo() {
   const box = $('#info'), I = infoFor(st.sel, { towerOpen: st.towerOpen });
   if (!I) {
-    box.innerHTML = `<div class="empty"><span class="chip" style="--c:#FFA27A">How to use it</span><h2>One region, two ways to see it</h2>
+    box.innerHTML = `<div class="empty"><span class="chip" style="--c:#BF3E00">How to use it</span><h2>One region, two ways to see it</h2>
       <p>The chart is how a pilot sees airspace on paper: lines, colors and numbers. The 3D view shows what those lines mean in the air: shells with floors and ceilings.</p>
       <ul><li>Pick any line or number on the chart, or any shell in 3D. The same piece lights up in both, and this card says what it is and what you need to fly in it.</li>
       <li>The buttons along the bottom take you to one kind of airspace at a time.</li>

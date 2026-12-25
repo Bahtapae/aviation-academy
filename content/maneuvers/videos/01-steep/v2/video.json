@@ -1,0 +1,868 @@
+{
+ "id": "mn-1-v2",
+ "module": 1,
+ "n": 2,
+ "type": "The why",
+ "title": "Why you get heavy in the turn",
+ "music": 3,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Straight",
+   "about": "3D: the Cessna from the front, lift up and weight down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 95,
+     "up": 928,
+     "hdg": 180
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 95,
+      "up": 928,
+      "hdg": 180
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "yaw": -26,
+      "d": 1.5,
+      "su": 0.03
+     }
+    ],
+    "arrows": [
+     {
+      "t": [
+       "@a1>You fly straight.-0.06",
+       null
+      ],
+      "kind": "lift",
+      "L": 5
+     },
+     {
+      "t": [
+       "@a1>You fly straight. The wings make lift, straight up. It is as strong-0.06",
+       null
+      ],
+      "kind": "weight",
+      "L": 5
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You fly straight.+0.34",
+       "@end"
+      ],
+      "text": "Lift",
+      "p": "lift",
+      "dy": 0,
+      "dx": 110
+     },
+     {
+      "t": [
+       "@a1>You fly straight. The wings make lift, straight up. It is as strong+0.24",
+       "@end"
+      ],
+      "text": "Weight",
+      "p": "weight",
+      "dy": 0,
+      "dx": 130
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You fly straight. The wings make lift, straight up. It is as strong as the weight. So the airplane stays at its altitude.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The lift is divided",
+   "about": "3D: the Cessna banks 45 degrees; the lift has two parts",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 95,
+     "up": 928,
+     "hdg": 180
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 95,
+      "up": 928,
+      "hdg": 180
+     },
+     {
+      "t": "@b1>Now+0.14",
+      "bank": 45,
+      "d": 1.6
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "yaw": -26,
+      "d": 1.6,
+      "su": 0.01
+     }
+    ],
+    "arrows": [
+     {
+      "t": [
+       -1,
+       null
+      ],
+      "kind": "lift",
+      "L": 6
+     },
+     {
+      "t": [
+       "@b1>Now the airplane banks. The lift banks too.-0.06",
+       null
+      ],
+      "kind": "up",
+      "L": 6
+     },
+     {
+      "t": [
+       "@b1>Now the airplane banks. The lift banks too. A part of it still holds you up.-0.06",
+       null
+      ],
+      "kind": "side",
+      "L": 6
+     },
+     {
+      "t": [
+       -1,
+       null
+      ],
+      "kind": "weight",
+      "L": 5
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Now the airplane banks.-0.06",
+       "@b1>Now the airplane banks. The lift banks too.+0.04"
+      ],
+      "text": "Lift",
+      "p": "lift",
+      "dy": -50
+     },
+     {
+      "t": [
+       "@b1>Now the airplane banks. The lift banks too.+0.14",
+       "@end"
+      ],
+      "text": "Holds you up",
+      "p": "up",
+      "dy": -48
+     },
+     {
+      "t": [
+       "@b1>Now the airplane banks. The lift banks too. A part of it still holds you up.+0.14",
+       "@end"
+      ],
+      "text": "Pulls you around",
+      "p": "side",
+      "dy": 60,
+      "dx": -30
+     },
+     {
+      "t": [
+       "@b1>Now the airplane banks. The lift banks too. A part of it still holds you up. The other part pulls you to the side, around the circle. But the weight is the same as before.-0.06",
+       "@end"
+      ],
+      "text": "The wing must make more lift",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now the airplane banks. The lift banks too. A part of it still holds you up. The other part pulls you to the side, around the circle. But the weight is the same as before. So the wing must make more lift.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Load: g",
+   "about": "A line: the bank on the bottom, the load on the side; a point moves to 45 and to 60 degrees",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 95,
+     "up": 928,
+     "hdg": 180
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 95,
+      "up": 928,
+      "hdg": 180
+     },
+     {
+      "t": "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight.+0.14",
+      "bank": 45,
+      "d": 1.6
+     },
+     {
+      "t": "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight. At {45|forty-five} degrees of bank, it is about {1.4|one point four} g.+0.14",
+      "bank": 60,
+      "d": 1.2
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.21
+     }
+    ],
+    "cards": [
+     {
+      "type": "curve",
+      "box": [
+       1010,
+       130,
+       840
+      ],
+      "t": "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier.-0.16",
+      "fs": 44,
+      "title": "Load in a level turn",
+      "h": 640,
+      "x": [
+       0,
+       72
+      ],
+      "y": [
+       0,
+       3
+      ],
+      "xt": [
+       {
+        "v": 0,
+        "s": "0°"
+       },
+       {
+        "v": 30,
+        "s": "30°"
+       },
+       {
+        "v": 45,
+        "s": "45°"
+       },
+       {
+        "v": 60,
+        "s": "60°"
+       }
+      ],
+      "yt": [
+       {
+        "v": 1,
+        "s": "1 g"
+       },
+       {
+        "v": 2,
+        "s": "2 g"
+       },
+       {
+        "v": 3,
+        "s": "3 g"
+       }
+      ],
+      "xl": "Bank",
+      "pts": [
+       [
+        0,
+        1.0
+       ],
+       [
+        2,
+        1.0006095442988217
+       ],
+       [
+        4,
+        1.0024418980811722
+       ],
+       [
+        6,
+        1.0055082795635164
+       ],
+       [
+        8,
+        1.009827572518618
+       ],
+       [
+        10,
+        1.0154266118857451
+       ],
+       [
+        12,
+        1.0223405948650293
+       ],
+       [
+        14,
+        1.0306136293498982
+       ],
+       [
+        16,
+        1.040299435861602
+       ],
+       [
+        18,
+        1.0514622242382672
+       ],
+       [
+        20,
+        1.064177772475912
+       ],
+       [
+        22,
+        1.0785347426775833
+       ],
+       [
+        24,
+        1.0946362785060468
+       ],
+       [
+        26,
+        1.1126019404751888
+       ],
+       [
+        28,
+        1.132570050689039
+       ],
+       [
+        30,
+        1.1547005383792515
+       ],
+       [
+        32,
+        1.1791784033620965
+       ],
+       [
+        34,
+        1.2062179485039055
+       ],
+       [
+        36,
+        1.2360679774997896
+       ],
+       [
+        38,
+        1.2690182150725788
+       ],
+       [
+        40,
+        1.3054072893322786
+       ],
+       [
+        42,
+        1.3456327296063761
+       ],
+       [
+        44,
+        1.3901635910166787
+       ],
+       [
+        46,
+        1.4395565396257264
+       ],
+       [
+        48,
+        1.4944765498646086
+       ],
+       [
+        50,
+        1.5557238268604123
+       ],
+       [
+        52,
+        1.624269245482744
+       ],
+       [
+        54,
+        1.7013016167040798
+       ],
+       [
+        56,
+        1.7882916499714008
+       ],
+       [
+        58,
+        1.8870799147998585
+       ],
+       [
+        60,
+        1.9999999999999996
+       ],
+       [
+        62,
+        2.1300544681895124
+       ],
+       [
+        64,
+        2.281172032704859
+       ],
+       [
+        66,
+        2.458593335574238
+       ],
+       [
+        68,
+        2.6694671625540147
+       ],
+       [
+        70,
+        2.9238044001630863
+       ]
+      ],
+      "line": [
+       "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g.+0.04",
+       "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight.+0.14"
+      ],
+      "dots": [
+       {
+        "t": [
+         "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g.+0.04",
+         null
+        ],
+        "keys": [
+         {
+          "t": 0,
+          "x": 0
+         },
+         {
+          "t": "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight.+0.14",
+          "x": 45,
+          "d": 1.4
+         },
+         {
+          "t": "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight. At {45|forty-five} degrees of bank, it is about {1.4|one point four} g.+0.14",
+          "x": 60,
+          "d": 1.1
+         }
+        ],
+        "text": [
+         [
+          "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight. At {45|forty-five} degrees of bank, it is about-0.06",
+          "1.4 g"
+         ],
+         [
+          "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight. At {45|forty-five} degrees of bank, it is about {1.4|one point four} g.-0.16",
+          ""
+         ],
+         [
+          "@c1>You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight. At {45|forty-five} degrees of bank, it is about {1.4|one point four} g. At {60|sixty} degrees,-0.06",
+          "2 g"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You feel this extra lift. It presses you into your seat, as if you were heavier. Pilots count it in g. {1|one} g is your normal weight. At {45|forty-five} degrees of bank, it is about {1.4|one point four} g. At {60|sixty} degrees, it is {2|two} g: twice your weight.",
+     "cite": [
+      "afh10",
+      "phak5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The stall speed grows too",
+   "about": "Three bars: level 50 knots, 45 degrees 60 knots, 60 degrees 70 knots",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 95,
+     "up": 928,
+     "hdg": 180
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 95,
+      "up": 928,
+      "hdg": 180
+     },
+     {
+      "t": "@d1>And one more thing grows: the stall speed. If a wing stalls at {50|fifty} knots in level flight,-0.76",
+      "bank": 45,
+      "d": 1.4
+     },
+     {
+      "t": "@d1>And one more thing grows: the stall speed. If a wing stalls at {50|fifty} knots in level flight, it stalls at {60|sixty} knots in this turn.+0.14",
+      "bank": 60,
+      "d": 1.2
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       990,
+       200,
+       860
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Level: stalls at 50 knots",
+        "t": "@d1>And one more thing grows: the stall speed.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "45° bank: at 60 knots",
+        "t": "@d1>And one more thing grows: the stall speed. If a wing stalls at {50|fifty} knots in level flight,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "60° bank: at 70 knots",
+        "t": "@d1>And one more thing grows: the stall speed. If a wing stalls at {50|fifty} knots in level flight, it stalls at {60|sixty} knots in this turn. At {60|sixty} degrees of bank,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And one more thing grows:-0.06",
+       "@d1>And one more thing grows: the stall speed. If a wing stalls at {50|fifty} knots in level flight, it stalls at {60|sixty} knots in this turn. At {60|sixty} degrees of bank, it stalls at {70|seventy}.+0.04"
+      ],
+      "text": "The stall speed grows",
+      "xy": [
+       1425,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>And one more thing grows: the stall speed. If a wing stalls at {50|fifty} knots in level flight, it stalls at {60|sixty} knots in this turn. At {60|sixty} degrees of bank, it stalls at {70|seventy}.-0.06",
+       "@end"
+      ],
+      "text": "Slow and steep: close to a stall",
+      "xy": [
+       1390,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And one more thing grows: the stall speed. If a wing stalls at {50|fifty} knots in level flight, it stalls at {60|sixty} knots in this turn. At {60|sixty} degrees of bank, it stalls at {70|seventy}. So a slow airplane in a steep turn is close to a stall.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Maneuvering speed",
+   "about": "The airspeed indicator; the mark of maneuvering speed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-2"
+     ],
+     [
+      "@end",
+      "steady+7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1130,
+       230,
+       640
+      ],
+      "t": "@e1>So not too slow. But not too fast!-0.16",
+      "fs": 32,
+      "k": "asi"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1-0.1",
+       "@e1>So not too slow. But not too fast!+0.04"
+      ],
+      "text": "Not too slow, not too fast",
+      "xy": [
+       1300,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e1>So not too slow. But not too fast! There is a speed that protects the airplane. It is called-0.06",
+       "@end"
+      ],
+      "text": "Maneuvering speed: VA",
+      "xy": [
+       1330,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@e1>So not too slow. But not too fast! There is a speed that protects the airplane. It is called maneuvering speed, or {V A|vee ay}. At this speed or below, the wing stalls before the load can break anything. In the Cessna {172S|one seventy two ess}, it is-0.06",
+       "@end"
+      ],
+      "text": "105 knots at full weight",
+      "xy": [
+       1450,
+       930
+      ],
+      "kind": "big",
+      "fs": 56
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So not too slow. But not too fast! There is a speed that protects the airplane. It is called maneuvering speed, or {V A|vee ay}. At this speed or below, the wing stalls before the load can break anything. In the Cessna {172S|one seventy two ess}, it is {105|one hundred five} knots at full weight. And it is lower when the airplane is lighter.",
+     "cite": [
+      "afh10",
+      "poh-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: As fast as you can; Not faster than maneuvering speed. The answer: Not faster than maneuvering speed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+4"
+     ],
+     [
+      "@end",
+      "steady+16"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.2,
+      "sx": 0.2,
+      "drift": {
+       "yaw": 2
+      }
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your handbook gives no speed for steep turns. How fast may you begin?-0.06",
+        "text": "As fast as you can"
+       },
+       {
+        "t": "@g1>Your handbook gives no speed for steep turns. How fast may you begin? As fast as you can?-0.06",
+        "text": "Not faster than maneuvering speed"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your handbook gives no speed for steep turns. How fast may you begin? As fast as you can? Or not faster than maneuvering speed?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Not faster than maneuvering speed. At a higher speed, a hard pull can break the airplane before the wing stalls. In our exercise, you fly {95|ninety-five} knots. Next: what your hands do in the turn.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

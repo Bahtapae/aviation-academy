@@ -1,11 +1,10 @@
-// The guided flight page. It embeds the walkaround (the same model, door, Get in and climb aboard), surrounds it with
-// the flight world, and after the student is seated it flies the flight plan while the lesson runner stops the clock
-// at each checkpoint. The airplane itself never moves: the world is drawn from a camera carried along the flight
-// path, then the airplane is drawn over it. This file must be imported before ../app.js.
+// The guided flight page. ./app.js is the airplane on the ramp (the Blender Cessna: door, Get in and climb aboard); this file
+// surrounds it with the flight world, and after the student is seated it flies the flight plan while the lesson runner stops
+// the clock at each checkpoint. The airplane itself never moves: the world is drawn from a camera carried along the flight
+// path, then the airplane is drawn over it. This file must be imported before ./app.js.
 import * as THREE from 'three';
 import { Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 import { buildSky, SUN_DIR } from '../cockpit/sky.js';
-import { applyCabinLight } from '../cockpit/cabin.js';
 import { Drone } from '../cockpit/drone.js';
 import { StormSound } from '../cockpit/storm.js';
 import { buildFlightWorld } from './world.js';
@@ -33,7 +32,7 @@ export function createHost({ flight, lesson, figures = {} }) {
   const backLabel = () => (document.body.classList.contains('done') ? 'Back to the debrief' : 'Back to the flight');
   const defs = createDefs({ cardTitle, onStudy: (card) => openStudy(card, backLabel()), onOpen: () => { defOpen = true; }, onClose: () => { defOpen = false; } });
   const FKEY = 'aviation-academy-pjr-flight', flightLog = () => { try { return JSON.parse(localStorage.getItem(FKEY) || '{}'); } catch { return {}; } }, logFlight = (o) => { try { localStorage.setItem(FKEY, JSON.stringify({ ...flightLog(), ...o })); } catch { /* not kept */ } };
-  let world, runner, app, sun, catcher, disc, blades = [], chocks = [], drainPos = null, drone = null, propAngle = 0, flapsNow = 0;
+  let world, runner, app, sun, catcher, drainPos = null, drone = null;
   // the page's own text comes from the lesson: its name, the way back to its section, and the phases it uses
   const back = lesson.back || '../';
   { const p = $('#title p'); if (p) { p.textContent = lesson.title + ' · '; const a = document.createElement('a'); a.href = back; a.textContent = 'Back to the course'; p.append(a); }
@@ -42,7 +41,7 @@ export function createHost({ flight, lesson, figures = {} }) {
 
   ui.card.dataset.defhost = ''; ui.end.dataset.defhost = ''; ui.brief.dataset.defhost = 'up';
 
-  // ---------- hooks called by the walkaround ----------
+  // ---------- hooks called by ./app.js ----------
   const HOST = {
     world(scene, renderer) {
       const envScene = new THREE.Scene(); envScene.add(buildSky({ cirrus: false }));
@@ -58,23 +57,20 @@ export function createHost({ flight, lesson, figures = {} }) {
     },
     passes(composer, renderPass) { composer.addPass(new WorldPass(world.outside, farCam)); renderPass.clear = false; renderPass.clearDepth = true; },
     onSeated() { F.mode = 'boarding'; document.body.classList.add('aboard'); brief('Taxi', 'Closing the door…'); },
-    // while the flight is under way, the flight plan sets the airplane's state (return true: the walkaround's own systems stand down)
-    drive(S, dt) {
-      if (!runner || F.mode === 'preflight' || F.mode === 'boarding') { F.dtFlight = 0; return false; }
+    // while the flight is under way, the flight plan sets the airplane's state 
+    drive(np, dt) {
+      if (!runner || F.mode === 'preflight' || F.mode === 'boarding') { F.dtFlight = 0; return; }
       const tPrev = runner.t; F.dtFlight = runner.advance(menuOpen || defOpen || (study && study.isOpen) ? 0 : Math.min(dt, 0.1) * F.rate);
       // a view the lesson suggests at this moment, unless the student has just been looking around on their own
       const v = runner.viewBetween(tPrev, runner.t); if (v && !runner.st.paused && performance.now() - lastManual > 5000) F.look = { yaw: v.yaw * D, pitch: v.pitch * D, fov: v.fov };
-      const s = F.s = state(runner.t);
-      Object.assign(S, { master: true, avionics: true, ign: s.rpm > 0 ? 3 : 0, fuel: 'BOTH', mixture: 0.9, throttle: clamp((s.rpm - 600) / 1900, 0, 1), flapsSet: s.flaps,
-        ias: s.ias * clamp((s.ias - 20) / 20, 0, 1), alt: flight.fieldFt + s.altFt, vsi: s.vsFpm, bank: s.bank, pitch: s.pitch, turn: s.ground ? 0 : s.turn, slip: 0, hdg: ((s.hdg % 360) + 360) % 360 });
-      S.engine = { running: s.rpm > 150, rpm: s.rpm };
-      flapsNow += Math.sign(s.flaps - flapsNow) * Math.min(Math.abs(s.flaps - flapsNow), 3.5 * F.dtFlight); S.flaps = flapsNow;
-      // warning lights go out once the engine is running; the GPS shows the track and ground speed being flown
-      app.plane.gauges.annunciators.forEach((a, i) => (a.lit = s.rpm < 500 && i > 0));
-      const gps = app.plane.gauges.radios[0], txt = 'TRK ' + String(Math.round(S.hdg) % 360).padStart(3, '0') + '°|GS ' + Math.round(s.ias) + ' KT';
-      if (gps.shown !== txt) { gps.shown = txt; gps.lines = txt.split('|'); gps.tex.userData.draw(gps.lines, true); }
-      S.rudder = s.ground ? -clamp(s.turn / 14, -1, 1) : 0; S.yoke = [clamp((s.pitch - (s.ground ? 0 : 3)) / 14, -0.3, 0.8) * (s.leg === 'rotate' || s.leg === 'flare' || s.leg === 'liftoff' ? 1 : 0.25), clamp(s.bank / 30, -1, 1)];
-      return true;
+      const s = F.s = state(runner.t), put = (k, val) => { np.P[k] = np.T[k] = val; };
+      // the instruments show exactly what is being flown
+      put('airspeed', Math.max(0, s.ias) * clamp((s.ias - 20) / 20, 0, 1)); put('altitude', flight.fieldFt + s.altFt); put('vspeed', clamp(s.vsFpm, -2000, 2000)); put('heading', ((s.hdg % 360) + 360) % 360);
+      put('bank', clamp(s.bank, -90, 90)); put('pitch', clamp(s.pitch, -30, 30)); put('turn_rate', s.ground ? 0 : clamp(s.turn / 3, -2, 2)); put('slip', 0);
+      // switches and levers move at their own pace
+      for (const k of ['master', 'avionics', 'beacon', 'nav_lights']) np.set(k, 1); np.set('ignition', s.rpm > 0 ? 3 : 0); np.set('mixture', 0.95); np.set('throttle', clamp((s.rpm - 600) / 1900, 0, 1)); np.set('flaps', s.flaps);
+      np.set('rudder', s.ground ? clamp(s.turn / 14, -1, 1) : 0); np.set('yoke_roll', clamp(s.bank / 30, -1, 1)); np.set('yoke_pitch', clamp((s.pitch - (s.ground ? 0 : 3)) / 14, -0.3, 0.8) * (s.leg === 'rotate' || s.leg === 'flare' || s.leg === 'liftoff' ? 1 : 0.25));
+      app.stepProp(s.rpm, F.dtFlight / F.rate);
     },
     beforeRender(dt, t) { if (app) frame(dt, t); },
     // the start screen and Study cover the scene completely: skip drawing it (after the first frames, which warm it up)
@@ -94,13 +90,10 @@ export function createHost({ flight, lesson, figures = {} }) {
     pose.pos.set(s.x, s.alt, s.z).add(GEAR.clone().applyEuler(new THREE.Euler(0, world.yawOf(s.hdg), 0))).sub(GEAR.clone().applyQuaternion(pose.quat));
   }
 
-  // ---------- after the walkaround has loaded ----------
+  // ---------- after the airplane has loaded ----------
   function attach(c172) {
-    app = c172; const plane = app.plane;
-    applyCabinLight(app.renderer, plane); app.renderer.toneMappingExposure = 1.05;   // a touch more light: the morning outside and the panel both read
-    plane.group.traverse((o) => { if (o.isMesh && o.material === plane.M.chock) chocks.push(o); if (o.isMesh && o.material === plane.M.prop) blades.push(o); if (o.name === 'Fuel drain') { const p = o.getWorldPosition(new THREE.Vector3()); if (p.z < 0 && (!drainPos || p.z < drainPos.z)) drainPos = p; } });
-    disc = new THREE.Mesh(new THREE.CircleGeometry(0.965, 64), new THREE.MeshBasicMaterial({ map: discTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
-    disc.rotation.y = Math.PI / 2; disc.position.copy(plane.prop.position).add(new THREE.Vector3(0.005, 0, 0)); disc.visible = false; plane.group.add(disc);
+    app = c172; const np = app.plane;
+    drainPos = np.partBox('Fuel_Quick_Drain_L_1').getCenter(new THREE.Vector3());
     runner = createLesson({ flight, lesson, el: ui.card, figures, topicName: cardTitle, onStudy: (card) => openStudy(card, 'Back to the flight'), onMiss: (card) => markReview(card), onPause: paused, onResume: resumed, onDone: finished });
     lesson.scenario?.bind({
       debrief: grounded, skip: (id) => runner.skip(id), study: (card) => openStudy(card, 'Back to the flight'), miss: (card) => markReview(card), approach: (on) => { if (world.storms.approach) world.storms.approach.on = on; },
@@ -240,22 +233,19 @@ export function createHost({ flight, lesson, figures = {} }) {
     if (F.mode === 'preflight') { if (app.door.state !== doorSeen) { doorSeen = app.door.state; refresh(); } placeSample(cam); }
     else ui.sample.hidden = true;
     if (F.mode === 'boarding') {
-      // shut the door, put the cowling back if it is off, pull the chocks, then start the engine
+      // shut the door, put the cowling back if it is off, then start the engine
       if (app.door.state === 'open') app.toggleDoor();
       if (app.cowl.state === 'off') app.toggleCowl();
-      if (app.door.state === 'closed' && app.cowl.state === 'on') { boardT += dt; if (boardT > 0.8) { chocks.forEach((o) => (o.visible = false)); F.mode = 'flying'; document.body.classList.add('flying'); runner.start(); } }
+      if (app.door.state === 'closed' && app.cowl.state === 'on') { boardT += dt; if (boardT > 0.8) { F.mode = 'flying'; document.body.classList.add('flying'); runner.start(); } }
     }
     if (F.mode === 'flying' || F.mode === 'done') {
       if (seatK < 1 && app.seated()) { seat0 = seat0 || app.rig.pos.clone(); seatK = reducedMotion ? 1 : Math.min(1, seatK + dt / 1.4); const e = seatK * seatK * (3 - 2 * seatK); app.rig.pos.copy(seat0).addScaledVector(SEAT_FWD, e); }
       setPose(s);
-      // propeller: blades you can see while it turns over, a faint disc once it is running
-      const fast = s.rpm > 380; blades.forEach((b) => (b.visible = !fast)); disc.visible = fast;
-      propAngle += ((s.rpm * 2 * Math.PI) / 60) * F.dtFlight / F.rate; app.plane.prop.rotation.x = propAngle; disc.rotation.z = propAngle * 0.02;
       const cap = runner.caption(); if (!runner.st.paused) { brief(PHASE_NAMES[s.phase], cap ? cap.text : '', cap && cap.radio); mark(); }
       if (F.look) { const r = app.rig, step = 1.1 * dt, dy = F.look.yaw - r.yawT, dp = F.look.pitch - r.pitchT; r.yawT += clamp(dy, -step, step); r.pitchT += clamp(dp, -step, step); if (F.look.fov) r.fovTarget += clamp(F.look.fov - r.fovTarget, -50 * dt, 50 * dt); if (!dy && !dp && (!F.look.fov || r.fovTarget === F.look.fov) && !runner.st.paused) F.look = null; }
       if (drone || app.sounds.on) syncSound();
     }
-    // the outside camera: the walkaround's camera, carried by the airplane
+    // the outside camera: the cabin's camera, carried by the airplane
     cam.updateMatrixWorld(); farCam.quaternion.copy(pose.quat).multiply(cam.getWorldQuaternion(camQ));
     farCam.position.copy(cam.getWorldPosition(tmp)).applyQuaternion(pose.quat).add(pose.pos);
     farCam.fov = cam.fov; farCam.aspect = cam.aspect; farCam.near = clamp(farCam.position.y * 0.3, 0.05, 1.5); farCam.updateProjectionMatrix(); farCam.updateMatrixWorld();
@@ -273,11 +263,4 @@ export function createHost({ flight, lesson, figures = {} }) {
     ui.sample.style.transform = on ? `translate(${((pv.x + 1) / 2) * innerWidth}px, ${((1 - pv.y) / 2) * innerHeight}px) translate(-50%, 14px)` : '';
   }
   return { HOST, attach, F };
-}
-
-function discTexture() {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), R = 128;
-  const gr = g.createRadialGradient(R, R, 20, R, R, R); gr.addColorStop(0, 'rgba(30,32,34,0.16)'); gr.addColorStop(0.5, 'rgba(30,32,34,0.06)'); gr.addColorStop(0.97, 'rgba(30,32,34,0.035)'); gr.addColorStop(1, 'rgba(30,32,34,0)');
-  g.fillStyle = gr; g.beginPath(); g.arc(R, R, R, 0, 7); g.fill();
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }

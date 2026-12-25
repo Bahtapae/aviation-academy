@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- made by scripts/build-pages.mjs from index.html: do not edit by hand -->
+<html lang="en" data-page="text" data-ready>
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For the flight instructor | Aviation Academy</title>
+<meta name="description" content="Everything that the course says, with its sources, for a flight instructor to check.">
+<!-- share -->
+<link rel="canonical" href="https://bahtapae.github.io/aviation-academy/for-instructors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aviation Academy">
+<meta property="og:title" content="For the flight instructor | Aviation Academy">
+<meta property="og:description" content="Everything that the course says, with its sources, for a flight instructor to check.">
+<meta property="og:url" content="https://bahtapae.github.io/aviation-academy/for-instructors/">
+<meta property="og:image" content="https://bahtapae.github.io/aviation-academy/assets/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The course’s Cessna 172 flying over a small round world of farmland">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2A7FCE">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/ready/review.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232A7FCE'/%3E%3Cpath stroke='%23fff' stroke-width='5' stroke-linecap='round' d='M11 13v40'/%3E%3Cpath fill='%23FF5E1A' d='M14 12l15 2.5v19L14 36zM42 17l12 2v9.5L42 30.5z'/%3E%3Cpath fill='%23fff' d='M29 14.500l13 2.500v13.500l-13 3z'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="for-instructors/#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#/"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M4 3v35"/><path fill="#FF5E1A" d="M7 4l13 1.7v15.6L7 23zM33 7.4l12 1.6v9L33 19.6z"/><path fill="#fff" stroke="currentColor" stroke-opacity=".22" d="M20 5.7l13 1.7v12.2l-13 1.7zM45 9l11 1.4v5.8L45 18z"/></svg>Aviation Academy</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/">Course</a>
+    <button class="nav-btn" id="outline-btn" type="button" aria-haspopup="dialog"><span class="nw">Course outline</span><span class="nx">Outline</span></button>
+    <a href="walkaround/" class="nav-cessna"><span class="nw">Explore the Cessna</span><span class="nx">Explore</span></a>
+    <a href="test-yourself/" class="nav-cessna">Test Yourself</a>
+  </nav>
+  <a class="top-search" href="search/" title="Search the course"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M13.2 13.2 18 18M14.6 8.3a6.3 6.3 0 1 1-12.6 0 6.3 6.3 0 0 1 12.6 0z"/></svg><span class="ts-w">Search</span></a>
+  <button class="settings-btn" id="settings-btn" type="button" aria-haspopup="dialog">Settings</button>
+</header>
+<dialog class="outline-dlg" id="outline-dlg" aria-labelledby="outline-title">
+  <div class="dlg-head"><h2 id="outline-title">Course outline</h2><button class="dlg-close" type="button" aria-label="Close the course outline">×</button></div>
+  <p class="dlg-sub">Twelve sections, in order. A section is finished when you pass its test with 70 percent. <a href="how-it-works/">How it works</a></p>
+  <div id="outline-body"></div>
+  <nav class="outline-ready" aria-labelledby="outline-ready-h"><h3 id="outline-ready-h">Ready for the real test?</h3><p><a href="practice-test/">Practice test</a> <a href="oral-exam/">Oral exam</a> <a href="mistakes/">My mistakes</a> <a href="words/">Word list</a> <a href="search/">Search</a></p></nav>
+</dialog>
+<dialog class="outline-dlg settings-dlg" id="settings-dlg" aria-labelledby="settings-title">
+  <div class="dlg-head"><h2 id="settings-title">Settings</h2><button class="dlg-close" type="button" aria-label="Close settings">×</button></div>
+  <section class="set-block" aria-labelledby="erase-h">
+    <h3 id="erase-h">Your progress</h3>
+    <p class="dlg-sub">Your videos, Study and test scores are saved in this browser, on this device only.</p>
+    <p><button class="btn" type="button" id="erase">Erase my progress</button></p>
+    <p class="dev-msg" id="erase-msg" role="status"></p>
+  </section>
+  <details class="set-block dev">
+    <summary>For the owner of this site</summary>
+    <p class="dlg-sub">Developer mode opens every section, built or not, and the old lesson drafts.</p>
+    <form id="dev-form" autocomplete="off">
+      <label for="dev-pass">Password</label>
+      <div class="dev-row"><input id="dev-pass" type="password" inputmode="numeric" autocomplete="off"><button class="btn" type="submit">Unlock</button></div>
+      <p class="dev-msg" id="dev-msg" role="status"></p>
+    </form>
+    <p id="dev-on" hidden><button class="btn" type="button" id="dev-off">Turn off developer mode</button> <a href="#/drafts">Old lesson drafts</a></p>
+  </details>
+</dialog>
+<main id="main" tabindex="-1"><div class="rd-page">
+<nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>For the flight instructor</span></nav>
+<h1>For the flight instructor</h1>
+<p class="lead">Thank you for looking at this course. Here is everything that it says, with the source and a link, and the things that matter most for safety come first. You can mark every line: right, wrong, or look again.</p>
+<div class="rv-know">
+<section>
+<h2>What we ask you</h2>
+<ol>
+<li><b>Is it right?</b> Compare it with the FAA text behind the link, and with what you teach.</li>
+<li><b>Is it safe?</b> A beginner will do exactly what a sentence says. Could that hurt somebody?</li>
+<li><b>What is missing?</b> Write it down under “Your notes”.</li>
+</ol>
+</section>
+<section>
+<h2>What you should know first</h2>
+<ul>
+<li>No flight instructor has checked this course yet. You are the first one.</li>
+<li>The lessons, the videos and the questions were written with the help of AI from the FAA texts that are named at each line. The voices are computer voices.</li>
+<li>The numbers of the Cessna 172S come from a study copy of its handbook (Revision 5, 2004) and from the FAA’s data sheet 3A12, not from the handbook in your airplane.</li>
+<li>The airports, the airspace and the weather in the 3D lessons are invented, and the course says so.</li>
+<li>What is not from an FAA text, or what nobody could open again, stands under “Not sure”.</li>
+</ul>
+</section>
+<section>
+<h2>The signature for the test</h2>
+<p>A student needs an endorsement from an authorized instructor before the knowledge test. The course cannot give it. These are the texts:</p>
+<ul>
+<li><a href="https://www.ecfr.gov/current/title-14/section-61.35">14 CFR 61.35(a)(1)</a>: the endorsement says that the student did the ground training or a home-study course, and is prepared for the test.</li>
+<li><a href="https://www.ecfr.gov/current/title-14/section-61.103">14 CFR 61.103(d)</a>: the instructor gave the training or reviewed the home study on the subjects of <a href="https://www.ecfr.gov/current/title-14/section-61.105">61.105(b)</a>.</li>
+<li><a href="https://www.faa.gov/documentlibrary/media/advisory_circular/ac_61-65K.pdf">Advisory Circular 61-65K</a>, paragraph 10.2: for a home study of this kind, the instructor looks at the material and asks the student questions. The sample texts are A.36 (after training) and A.86 (after a home study).</li>
+</ul>
+</section>
+</div>
+
+<div id="review"><p class="loading">Loading…</p><noscript><p>The list needs JavaScript. Turn it on and reload the page.</p></noscript></div>
+</div></main>
+<footer class="foot">
+  <p>Study material for the FAA private pilot certificate. It supports, and never replaces, training with a flight instructor, your airplane’s handbook and the FAA’s own publications.</p>
+  <p>Aviation Academy is independent. It is not connected with the FAA, and not with Cessna or Textron Aviation.</p>
+  <p><a href="how-it-works/">How it works</a> <a href="practice-test/">Practice test</a> <a href="oral-exam/">Oral exam</a> <a href="mistakes/">My mistakes</a> <a href="words/">Word list</a> <a href="search/">Search</a> <a href="sources/">Sources</a></p>
+</footer>
+<script src="assets/wb-preview.js"></script>
+<script src="assets/basics-videos.js"></script>
+<script src="assets/video-counts.js"></script>
+<script src="assets/sections.js"></script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script type="module" src="assets/ready/review.js"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@ exports.OUT = OUT;
 exports.open = async ({ w = 1280, h = 800, url = 'flight/', reduced = false, touch = false, fonts = null, keep = null, dsf = 1 } = {}) => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, reducedMotion: reduced ? 'reduce' : 'no-preference', hasTouch: touch, isMobile: touch, storageState: keep || undefined });
-  const p = await ctx.newPage(), errs = [];
+  const p = await ctx.newPage(), errs = []; p.setDefaultTimeout(+process.env.WAIT || 30000);   // WAIT=ms on a slow machine
   await p.route('http://site.test/**', (r) => { let f = decodeURIComponent(new URL(r.request().url()).pathname); if (f.endsWith('/')) f += 'index.html'; const fp = path.join(ROOT, f); if (!fs.existsSync(fp)) return r.fulfill({ status: 404, body: 'not found' }); r.fulfill({ status: 200, body: fs.readFileSync(fp), contentType: TYPES[path.extname(fp)] || 'application/octet-stream' }); });
   if (fonts) await fonts(p); else await p.route('https://fonts.**', (r) => r.abort());
   p.on('pageerror', (e) => errs.push('PAGE ' + e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_|Failed to load resource/.test(m.text())) errs.push(m.text().slice(0, 300)); });

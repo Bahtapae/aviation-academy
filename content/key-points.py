@@ -9,7 +9,7 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAY = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
-SECTION = {'becoming': 'Section 1', 'airports': 'Section 7', 'airspace': 'Section 8', 'flight-planning': 'Section 11'}
+SECTION = {'becoming': 'Section 1', 'airports': 'Section 7', 'airspace': 'Section 8', 'flight-planning': 'Section 11', 'maneuvers': 'Section 12'}
 
 
 def write(rel):

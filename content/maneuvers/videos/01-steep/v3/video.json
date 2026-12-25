@@ -1,0 +1,621 @@
+{
+ "id": "mn-1-v3",
+ "module": 1,
+ "n": 3,
+ "type": "How to",
+ "title": "What your hands do in the turn",
+ "music": 4,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "If you do nothing",
+   "about": "3D: the bank grows, the nose drops, the altitude falls",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepSink",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in"
+     ],
+     [
+      "@a1>You roll into the turn. The bank grows: {10|ten}, {20|twenty}, {30|thirty} degrees.+0.04",
+      "in+3.4"
+     ],
+     [
+      "@end",
+      "in+13"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.16
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1330,
+       150,
+       500
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "cols": 1,
+      "items": [
+       "bank",
+       {
+        "k": "alt"
+       },
+       {
+        "k": "ias"
+       }
+      ],
+      "hot": [
+       {
+        "t": [
+         "@a1>You roll into the turn. The bank grows: {10|ten}, {20|twenty}, {30|thirty} degrees. If you do nothing else, look what happens. The nose drops, the speed grows,+0.04",
+         null
+        ],
+        "k": "alt"
+       },
+       {
+        "t": [
+         "@a1>You roll into the turn. The bank grows: {10|ten}, {20|twenty}, {30|thirty} degrees. If you do nothing else, look what happens. The nose drops,+0.04",
+         "@a1>You roll into the turn. The bank grows: {10|ten}, {20|twenty}, {30|thirty} degrees. If you do nothing else, look what happens. The nose drops, the speed grows,+0.04"
+        ],
+        "k": "ias"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You roll into the turn. The bank grows: {10|ten}, {20|twenty}, {30|thirty} degrees. If you do nothing else, look what happens.-0.06",
+       "@end"
+      ],
+      "text": "The nose drops",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You roll into the turn. The bank grows: {10|ten}, {20|twenty}, {30|thirty} degrees. If you do nothing else, look what happens. The nose drops, the speed grows, and the airplane sinks.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Pull a little, add power",
+   "about": "3D: the good turn from behind; two rows: pull, power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-1"
+     ],
+     [
+      "@b1>So, before the bank is {30|thirty} degrees, you do two things.+0.04",
+      "in+2.2"
+     ],
+     [
+      "@end",
+      "steady+8"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1020,
+       240,
+       820
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@b1>So, before the bank is {30|thirty} degrees, you do two things. One:-0.06",
+        "text": "Pull back a little"
+       },
+       {
+        "k": "power",
+        "t": "@b1>So, before the bank is {30|thirty} degrees, you do two things. One: pull the wheel back a little. The wing makes more lift, and the nose stays up. Two:-0.06",
+        "text": "Add a little power"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So,-0.06",
+       "@b1>So, before the bank is {30|thirty} degrees, you do two things.+0.04"
+      ],
+      "text": "Before 30 degrees",
+      "xy": [
+       1430,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>So, before the bank is {30|thirty} degrees, you do two things. One: pull the wheel back a little. The wing makes more lift, and the nose stays up. Two: add some power.-0.06",
+       "@end"
+      ],
+      "text": "It keeps your speed",
+      "xy": [
+       1430,
+       640
+      ],
+      "kind": "big",
+      "fs": 52
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So, before the bank is {30|thirty} degrees, you do two things. One: pull the wheel back a little. The wing makes more lift, and the nose stays up. Two: add some power. More lift makes more drag, and the power keeps your speed.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The bank wants to grow",
+   "about": "3D: from above and behind; the outer wing has the longer way and more lift",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+4"
+     ],
+     [
+      "@end",
+      "steady+13"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.65,
+      "tilt": 14,
+      "su": -0.02
+     }
+    ],
+    "arrows": [
+     {
+      "t": [
+       "@c1>Now you are at {45|forty-five} degrees. But the bank wants to grow. Why? The outer wing flies around the bigger circle. So it is faster than the inner wing.-0.06",
+       null
+      ],
+      "kind": "lift",
+      "L": 5.2,
+      "r": -4.6,
+      "id": "lo"
+     },
+     {
+      "t": [
+       "@c1>Now you are at {45|forty-five} degrees. But the bank wants to grow. Why? The outer wing flies around the bigger circle. So it is faster than the inner wing.-0.06",
+       null
+      ],
+      "kind": "lift",
+      "L": 2.8,
+      "r": 4.6,
+      "id": "li",
+      "color": "#1565a8"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now you are at {45|forty-five} degrees. But the bank wants to grow. Why?-0.06",
+       "@c1>Now you are at {45|forty-five} degrees. But the bank wants to grow. Why? The outer wing flies around the bigger circle. So it is faster than the inner wing.+0.04"
+      ],
+      "text": "Outer wing: faster",
+      "p": "left",
+      "dy": -60
+     },
+     {
+      "t": [
+       "@c1>Now you are at {45|forty-five} degrees. But the bank wants to grow. Why? The outer wing flies around the bigger circle. So it is faster than-0.06",
+       "@c1>Now you are at {45|forty-five} degrees. But the bank wants to grow. Why? The outer wing flies around the bigger circle. So it is faster than the inner wing.+0.04"
+      ],
+      "text": "Inner wing",
+      "p": "right",
+      "dy": 60
+     },
+     {
+      "t": [
+       "@c1>Now you are at {45|forty-five} degrees. But the bank wants to grow. Why? The outer wing flies around the bigger circle. So it is faster than the inner wing. So it makes-0.06",
+       "@end"
+      ],
+      "text": "More lift",
+      "p": "lo",
+      "dy": -44
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now you are at {45|forty-five} degrees. But the bank wants to grow. Why? The outer wing flies around the bigger circle. So it is faster than the inner wing. So it makes more lift, and lifts itself up.",
+     "cite": [
+      "afh3",
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hold against it",
+   "about": "The control wheel turned a little against the turn",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+6"
+     ],
+     [
+      "@end",
+      "steady+19"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1020,
+       300,
+       820
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@d1>Pilots call this the overbanking tendency. Your answer is easy. You are turning right, and the bank grows to {50|fifty}. So-0.06",
+        "text": "Turn right: wheel a little left"
+       },
+       {
+        "k": "yoke",
+        "t": "@d1>Pilots call this the overbanking tendency. Your answer is easy. You are turning right, and the bank grows to {50|fifty}. So hold the wheel a little to the left, against the turn. And keep it there.-0.06",
+        "text": "Turn left: wheel a little right"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Pilots call this-0.06",
+       "@end"
+      ],
+      "text": "Overbanking tendency",
+      "xy": [
+       1430,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Pilots call this the overbanking tendency. Your answer is easy. You are turning right, and the bank grows to {50|fifty}. So hold the wheel a little to the left, against the turn. And keep it there. In a turn to the left, hold it a little to the right.",
+     "cite": [
+      "afh3",
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Where you look",
+   "about": "3D: from the seat in the turn, the horizon runs across the window",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+8"
+     ],
+     [
+      "@end",
+      "steady+22"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And where do you look?-0.06",
+       "@e1>And where do you look? Outside. Look at the nose and the wings against the horizon. Hold this picture still.+0.04"
+      ],
+      "text": "Nose and wings on the horizon",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>And where do you look? Outside. Look at the nose and the wings against the horizon. Hold this picture still. Then-0.06",
+       "@e1>And where do you look? Outside. Look at the nose and the wings against the horizon. Hold this picture still. Then one quick look at the altimeter, and out again.+0.04"
+      ],
+      "text": "One quick look: altimeter",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>And where do you look? Outside. Look at the nose and the wings against the horizon. Hold this picture still. Then one quick look at the altimeter, and out again. If you are a little low, pull a little more.-0.06",
+       "@end"
+      ],
+      "text": "Small and early",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1390,
+       600,
+       420
+      ],
+      "t": [
+       "@e1>And where do you look? Outside. Look at the nose and the wings against the horizon. Hold this picture still. Then-0.16",
+       null
+      ],
+      "fs": 32,
+      "k": "alt"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And where do you look? Outside. Look at the nose and the wings against the horizon. Hold this picture still. Then one quick look at the altimeter, and out again. If you are a little low, pull a little more. Small and early.",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: More to the right; A little to the left. The answer: A little to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepR",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady+3"
+     ],
+     [
+      "@end",
+      "steady+16"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You turn right with {45|forty-five} degrees. Now the bank slowly becomes {50|fifty}. Which way do you turn the wheel?-0.06",
+        "text": "More to the right"
+       },
+       {
+        "t": "@g1>You turn right with {45|forty-five} degrees. Now the bank slowly becomes {50|fifty}. Which way do you turn the wheel? More to the right?-0.06",
+        "text": "A little to the left"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You turn right with {45|forty-five} degrees. Now the bank slowly becomes {50|fifty}. Which way do you turn the wheel? More to the right? Or a little to the left?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "A little to the left, against the turn. The feet keep the ball in the middle, as always. They do not hold the airplane up. Next: you sink. What now?",
+     "cite": [
+      "afh10"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

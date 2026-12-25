@@ -66,7 +66,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirn
   ok(px.wing < 4, `the wing pixels are unchanged after 30 s (mean difference ${px.wing.toFixed(1)} of 255)`);
   ok(px.ground > 6, `the ground seen through the window has changed after 30 s (mean difference ${px.ground.toFixed(1)} of 255)`);
   // exit
-  await p.click('#exit'); await p.waitForURL(/#\/course\/2/, { timeout: 15000 }); await p.waitForTimeout(500);
+  await p.click('#exit'); await p.waitForURL(/\/course\/judgment\/$/, { timeout: 15000 }); await p.waitForTimeout(500);
   ok(await p.locator('h1', { hasText: 'Pilot judgment and risk' }).isVisible(), 'Exit cockpit returns to Section 2');
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
   console.log(res.join('\n')); await b.close();

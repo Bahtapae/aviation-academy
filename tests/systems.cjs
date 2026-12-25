@@ -33,6 +33,8 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     errsAll.push(...errs); await b.close();
   }
 
+  if (process.argv[2] === 'course') { report(res, errsAll); return; }
+
   // ---------- 2. Study, as a student: the electrical lesson from the first prediction to the end ----------
   const { b, p, errs } = await open({ url: 'systems/', w: 1280, h: 800 });
   await p.waitForFunction(() => window.__sys && __sys.ui, null, { timeout: 300000 });

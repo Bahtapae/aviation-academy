@@ -1,9 +1,11 @@
 // Section 3, How Airplanes Fly (aero/) and the new course order, checked in the real pages with software WebGL.
-// Run: node tests/aero.cjs   (CHROME=/path/to/chrome if Playwright's own browser is not installed; QUICK=1 skips the
+// Run: node tests/aero.cjs   (all of it takes about 40 minutes on a computer without a graphics card; in parts:
+// "aero.cjs course", "aero.cjs study [first lesson, 0 to 8] [how many]", "aero.cjs rest")   (CHROME=/path/to/chrome if Playwright's own browser is not installed; QUICK=1 skips the
 // full Study walk-through). Screenshots go to test-output/aero-*.png, taken after the camera has arrived.
 const { open, report, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errsAll = [];
+const PART = process.argv[2] || 'all', want = (k) => PART === 'all' || PART === k, FROM = +(process.argv[3] || 0), MANY = +(process.argv[4] || 9);
 const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
 const ORDER = ['Becoming a private pilot', 'Airplane basics', 'How airplanes fly', 'Aircraft systems and manuals', 'Weight, balance, and performance', 'Weather and weather reports', 'Airports and radio communication', 'Airspace and the rules of the air', 'Charts and navigation', 'Pilot judgment and risk', 'Planning a complete flight'];
 
@@ -20,7 +22,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
 
 (async () => {
   // ---------- 1. the course: new order, numbers, prev/next, and progress that follows its lessons ----------
-  {
+  if (want('course')) {
     const keep = { cookies: [], origins: [{ origin: 'http://site.test', localStorage: [
       { name: 'aviation-academy-basics-v1', value: JSON.stringify({ best: { right: 50, of: 55 }, studied: [] }) },
       { name: 'aviation-academy-judgment-v1', value: JSON.stringify({ answers: { 'PRS-01': { ok: true }, 'WX-12': { ok: false }, 'FIT-04': { ok: true } } }) },
@@ -49,6 +51,8 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     errsAll.push(...errs); await b.close();
   }
 
+  if (PART === 'course') { report(res, errsAll); return; }
+
   // ---------- 2. Study: every step of all nine lessons, as a student ----------
   const { b, p, errs, ctx } = await open({ url: 'aero/', w: 1280, h: 800 });
   await p.waitForFunction(() => window.__aero && __aero.ui, null, { timeout: 300000 });
@@ -58,14 +62,14 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   const camTimes = [];
   await p.click('#go-study');
   ok(await p.isVisible('.lessons'), 'Study opens the lesson list');
-  await p.click('[data-act=first]');
+  if (FROM) await p.click(`[data-lesson="${FROM}"]`); else await p.click('[data-act=first]');
   let guard = 0, wrongOnce = false, oralSeen = 0;
-  const SKIP = !!process.env.QUICK;
+  const SKIP = !!process.env.QUICK || PART === 'rest';
   while (!SKIP && guard++ < 80) {
     const s = await st();
     if (s.mode === 'oral') {
       const n = await p.locator('.oral details').count(); await p.locator('.oral summary').first().click();
-      ok(n > 0 && await p.locator('.oral details[open] p').first().isVisible(), `lesson review shows ${n} oral prompt(s) with a revealable model answer`); oralSeen++;
+      ok(n > 0 && await p.locator('.oral details[open] p').first().isVisible(), `lesson review shows ${n} oral prompt(s) with a revealable model answer`); oralSeen++; if (oralSeen === MANY) break;
       const next = p.locator('[data-act=nextlesson]'); if (await next.count()) { await next.click(); continue; } break;
     }
     if (s.mode !== 'study') { ok(false, 'unexpected mode ' + s.mode); break; }
@@ -108,13 +112,14 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     ok(/Remember/.test(why) && /Source:/.test(why) && (await p.locator('#panel .src a, #panel .src').count()) > 0, `${id}: explanation has a fact to remember and a source`);
     await p.click('[data-act=next]');
   }
-  if (!SKIP) {
+  if (!SKIP && !FROM && MANY === 9) {
     ok(oralSeen === 9, `all nine lessons reached their oral review (${oralSeen})`);
     const prog = (await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-flight-v1')))) || {};
     ok(Object.keys(prog.studied || {}).length === 9 && Object.keys(prog.steps || {}).length === 29, `progress saved: ${Object.keys(prog.studied || {}).length} lessons, ${Object.keys(prog.steps || {}).length} steps`);
     ok(camTimes.length > 5 && Math.max(...camTimes) <= 1.3, `camera moves between Study views take ${Math.min(...camTimes).toFixed(2)}–${Math.max(...camTimes).toFixed(2)} s (limit 1.3 s); same-view steps don't move it`);
   }
 
+  if (PART === 'study') { ok(oralSeen === Math.min(MANY, 9 - FROM), `${oralSeen} lessons reached their oral review`); errsAll.push(...errs); await b.close(); report(res, errsAll); return; }
   // ---------- 3. Test: hidden evidence, a missed concept returns in a new form, results lead back to practice ----------
   await p.evaluate(() => __aero.ui.startTest());
   const ids = [], concepts = []; let followCheck = null, hiddenOK = 0, hiddenBad = [], revealOK = 0, withReveal = 0;

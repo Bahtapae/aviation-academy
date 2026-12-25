@@ -190,7 +190,7 @@ export const PARTS = [
     src: [s('POH', 'pp. 4-9, 7-14, 8-21'), s('AFH2', 'pp. 2-10 to 2-11')], acs: 'PA.I.G.K1d',
     q: { text: 'What is inside the highlighted cylinder?', choices: ['Air and hydraulic fluid', 'Fuel', 'Engine oil', 'Only a coil spring'], answer: 0,
       why: 'This is the nose gear shock strut, an air and oil strut serviced with hydraulic fluid.' } },
-  { id: 'parkbrake', cat: 'gear', name: 'Parking brake', nodes: ['Parking_Brake_Handle'], view: seat([1.96, 0.99, -0.3], 34, [-0.12, -0.2, 0]), hideTest: ['Label_Parking_Brake'],
+  { id: 'parkbrake', cat: 'gear', name: 'Parking brake', nodes: ['Parking_Brake_Handle'], view: seat([1.96, 0.99, -0.3], 34, [-0.12, -0.4, 0]), hideTest: ['Label_Parking_Brake'],
     recognize: 'The handle under the left side of the instrument panel.',
     does: 'Holds the brakes on while the airplane is parked. You set it by pulling the handle back and turning it 90° down.',
     know: 'The cabin checklist has it set before the walkaround; release it before you taxi.',

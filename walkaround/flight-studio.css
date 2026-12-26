@@ -98,3 +98,17 @@ html .jfig figcaption{color:var(--muted)}
 html .jstrip li{background:rgba(16,44,68,0.056);color:var(--muted)}
 html .jstrip li.now{background:var(--blue);color:#FFFFFF}
 html .jcard h1{font-family:var(--display);font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+
+/* ---------- the question card of the whole course (assets/question.css) in the briefing, the flight and its scenario ---------- */
+html #fcard:has(>.qc){padding:14px 18px 0;--qc-x:18px;background:#fff}html #fcard:has(>.qc) .jwords{display:none}
+html .jtask.qc,html .jq.qc{padding:16px 18px 20px;background:#fff;border:1px solid var(--line2)}
+.qc .jfb{margin:0;padding:0;border:0;background:none!important}.qc .jfb[hidden]{display:none}
+:is(.qc,#_#_#_#_) .cue{margin:8px 0 0;padding:0;border:0;background:none;font-size:15px;line-height:1.5}
+:is(.qc,#_#_#_#_)>h2:not(.qc-q){margin:14px 0 0;font-size:20px;line-height:1.25}
+:is(.qc,#_#_#_#_) .sdocs{margin-top:14px}
+:is(.qc,#_#_#_#_) .figure{margin-top:14px}
+:is(.qc,#_#_#_#_) .observe{margin:0;padding:0;border:0;background:none}
+:is(.qc,#_#_#_#_) .qc-a small{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:#4E5A63}
+:is(.qc,#_#_#_#_) .qc-a strong{font-weight:700}
+:is(.qc,#_#_#_#_) .qc-res button.jterm,:is(.qc,#_#_#_#_) .qc-sit button.jterm,:is(.qc,#_#_#_#_) .qc-q button.jterm,:is(.qc,#_#_#_#_) .qc-do button.jterm{display:inline;min-height:0;width:auto;padding:0;font:inherit;color:inherit}
+:is(.qc,#_#_#_#_) .qc-a.papis button{align-items:center}@media (max-width:560px){:is(.qc,#_#_#_#_) .qc-a.papis{grid-template-columns:1fr}}

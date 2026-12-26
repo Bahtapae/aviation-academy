@@ -5,6 +5,7 @@
 // flight is drawn. Scenario cards may move the clock (jump), drop a later checkpoint (skip) or replay from a moment (rewind).
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 import { markTerms, refreshWords } from '../judgment/terms.js';
+import { Q } from '../judgment/qc.js';
 export const PHASE_NAMES = { preflight: 'Preflight', taxi: 'Taxi', takeoff: 'Takeoff', enroute: 'In flight', approach: 'Approach', landing: 'Landing' };
 
 export function createLesson({ flight, lesson, el, figures = {}, topicName = () => '', onStudy = null, onMiss = () => {}, onPause = () => {}, onResume = () => {}, onDone = () => {} }) {
@@ -39,39 +40,37 @@ export function createLesson({ flight, lesson, el, figures = {}, topicName = () 
     c.fired = true; st.paused = true; st.active = c; st.log.push({ id: c.id, question: c.q ? c.q.id : null, t: st.t });
     onPause(c); show(c);
   }
-  const head = (c) => `<p class="eyebrow">${PHASE_NAMES[c.phase]} · ${c.topic ? 'Studied in “' + esc(topicName(c.topic)) + '”' : 'Checkpoint'}<span>${c.t < 0 ? 'On the ground' : 'The flight is paused'}</span></p>`;
+  // where the student is: which decision of the flight, and in which part of it
+  const head = (c) => { const l = cps.filter((x) => !x.skipped), n = l.indexOf(c) + 1; return `<div class="qc-top"><p class="qc-n"><b>Decision ${n}</b> <span>of ${l.length} · ${PHASE_NAMES[c.phase]}${c.t < 0 ? '' : ', the flight is paused'}</span></p><div class="qc-bar" aria-hidden="true"><i style="width:${(100 * (n - 1)) / l.length}%"></i></div></div>`; };
   function show(c) {
     el.hidden = false; el.scrollTop = 0; el.className = el.className.replace(/\s*wide/, '') + (c.wide ? ' wide' : '');
     if (c.render) { c.render({ el, c, head: head(c), done: (result) => { c.result = result || { ok: true }; Object.assign(st.log[st.log.length - 1], c.result); resume(); }, study: (topic) => onStudy && onStudy(topic || c.topic) }); return; }
     const q = c.q, last = c.t < 0 ? 'Continue' : 'Continue flight', seen = new Set(), M = (t) => markTerms(t, seen), MC = (t) => markTerms(t, seen, { inControl: true });
-    // the student looks first: the choices stay hidden until they say they have seen what the cue describes
-    const gate = c.observe ? `<div class="observe" id="fobserve"><p><b>Look first.</b> ${M(c.observe)}</p><button type="button" class="primary" id="fseen">I have looked. Show the question</button></div>` : '';
-    el.innerHTML = `${head(c)}
-      <p class="cue">${M(c.cue)}</p>${c.figure && figures[c.figure] ? `<div class="figure">${figures[c.figure]}</div>` : ''}${q.figure ? `<div class="report"><b>${esc(q.figure.title)}</b><pre>${q.figure.lines.map(esc).join('\n')}</pre>${q.figure.note ? `<small>${esc(q.figure.note)}</small>` : ''}</div>` : ''}${gate}
-      <div id="fqa"${c.observe ? ' hidden' : ''}><h2 tabindex="-1" id="fq">${M(q.stem)}</h2>
-      <div class="choices" role="radiogroup" aria-labelledby="fq">${q.choices.map((ch) => `<label class="choice"><input type="radio" name="fpick" value="${ch.key}"><b>${ch.key}</b><span>${MC(ch.text)}</span></label>`).join('')}</div>
-      <div class="result" id="fresult" role="status" hidden></div>
-      <div class="actions"><button type="button" class="primary" id="fcheck" disabled>Check answer</button></div>
-      <p class="src">${esc(q.source === 'official' ? 'FAA sample question' : 'Original practice question')} · ${esc(q.id)}</p></div>`;
-    const qa = el.querySelector('#fqa'), check = el.querySelector('#fcheck'); let pick = null;
-    el.querySelector('#fseen')?.addEventListener('click', () => { el.querySelector('#fobserve').hidden = true; qa.hidden = false; el.querySelector('.figure')?.classList.add('seen'); el.querySelector('h2').focus({ preventScroll: true }); });
-    el.querySelectorAll('input[name=fpick]').forEach((r) => r.addEventListener('change', () => { pick = r.value; check.disabled = false; }));
-    check.addEventListener('click', () => {
-      if (!pick) return; const ok = pick === q.answer, right = q.choices.find((k) => k.key === q.answer), mine = q.choices.find((k) => k.key === pick);
-      c.result = { pick, ok }; st.log[st.log.length - 1].pick = pick; st.log[st.log.length - 1].ok = ok;
-      el.querySelectorAll('.choice').forEach((lab) => { const v = lab.querySelector('input').value; lab.classList.toggle('right', v === q.answer); lab.classList.toggle('wrong', v === pick && !ok); lab.querySelector('input').disabled = true; });
-      const fb = q.feedback?.[pick] || mine.why, res = el.querySelector('#fresult'), fs = new Set();
-      if (!ok && c.topic) onMiss(c.topic);
-      // a missed decision offers the exact study card that prepared it, right under the explanation
-      const review = !ok && onStudy && c.topic ? `<p class="freview"><button type="button" id="fstudy" class="review">Review this concept: ${esc(topicName(c.topic))}</button></p>` : '';
-      res.innerHTML = `<p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Correct.' : `Not this time. The best answer is ${q.answer}.`}</p><p>${markTerms(fb, fs)}</p>${ok ? '' : `<p><b>${q.answer}:</b> ${markTerms(right.why, fs)}</p>`}${review}
-        ${q.refs?.length ? `<p class="refs">${markTerms('FAA source:', fs)} ${q.refs.slice(0, 2).map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; ')} · ${markTerms('ACS ' + q.obj, fs)}</p>` : ''}`;
-      res.hidden = false;
-      el.querySelector('.actions').innerHTML = `<button type="button" class="primary" id="fgo">${last}</button>${ok && onStudy && c.topic ? `<button type="button" id="fstudy">Study card: ${esc(topicName(c.topic))}</button>` : ''}`;
-      const go = el.querySelector('#fgo'); go.addEventListener('click', resume); go.focus({ preventScroll: true }); go.scrollIntoView({ block: 'nearest' });
-      el.querySelector('#fstudy')?.addEventListener('click', () => onStudy(c.topic));
-    });
-    (c.observe ? el.querySelector('#fseen') : el.querySelector('h2')).focus({ preventScroll: true });
+    // the student looks first: the question stays hidden until they say they have seen what the cue describes
+    let pick = null, looked = !c.observe; const why = (t) => markTerms(t, new Set());
+    const draw = () => {
+      const done = pick != null, ok = pick === q.answer, right = q.choices.find((k) => k.key === q.answer), mine = q.choices.find((k) => k.key === pick), [sit, ask] = Q.split(q.stem); seen.clear();
+      el.innerHTML = `<div class="qc has-pic" ${done ? 'data-done' : ''}>${head(c)}
+        ${Q.situation([M(c.cue), sit && looked && M(sit)], { html: true })}
+        ${c.figure && figures[c.figure] ? `<div class="figure${looked ? ' seen' : ''}">${figures[c.figure]}</div>` : ''}${q.figure ? Q.situation(q.figure.lines, { title: q.figure.title }) : ''}
+        ${looked ? '' : `<div class="observe" id="fobserve">${Q.ask('Look first', { id: 'fq' })}${Q.todo(M(c.observe), true)}</div>${Q.foot('<button type="button" class="primary" id="fseen">I have looked. Show the question</button>')}`}
+        ${looked ? `<div id="fqa">${Q.ask(M(ask), { id: 'fq', html: true })}${Q.todo(Q.TODO.one)}
+          ${Q.answers(q.choices.map((ch) => ({ t: MC(ch.text), html: true, k: ch.key, right: ch.key === q.answer })), { at: 'data-pick', picked: pick, done, label: 'fq' })}
+          <div id="fresult">${done ? `${Q.result({ ok, mine: ok ? '' : why(q.feedback?.[pick] || mine.why), letter: q.answer, why: why(ok ? q.feedback?.[pick] || mine.why : right.why) })}
+            ${onStudy && c.topic ? (ok ? '' : Q.learn([{ t: `Study card: ${topicName(c.topic)}`, at: 'id="fstudy"' }])) : ''}
+            ${q.refs?.length ? Q.source(q.refs.slice(0, 2).map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; '), 'FAA source') : ''}` : ''}</div></div>
+          ${done ? Q.foot(`<button type="button" class="primary" id="fgo">${last}</button>`) : ''}` : ''}</div>`;
+      el.querySelector('#fseen')?.addEventListener('click', () => { looked = true; draw(); el.querySelector('#fq').focus({ preventScroll: true }); });
+      el.querySelectorAll('.qc-a [data-pick]').forEach((b) => b.addEventListener('click', (e) => { if (!e.target.closest('.jterm,[data-term]')) answer(b.dataset.pick); }));
+      el.querySelector('#fgo')?.addEventListener('click', resume); el.querySelector('#fstudy')?.addEventListener('click', () => onStudy(c.topic));
+    };
+    // one click answers
+    const answer = (k) => {
+      if (pick != null) return; pick = k; const ok = k === q.answer, y = el.scrollTop;
+      c.result = { pick, ok }; Object.assign(st.log[st.log.length - 1], { pick, ok }); if (!ok && c.topic) onMiss(c.topic);
+      draw(); el.scrollTop = y; el.querySelector('#fgo').focus({ preventScroll: true }); Q.reveal(el.querySelector('.qc'));
+    };
+    draw(); el.querySelector(c.observe ? '#fseen' : '#fq').focus({ preventScroll: true });
   }
   function resume() {
     if (!st.paused) return; const c = st.active;

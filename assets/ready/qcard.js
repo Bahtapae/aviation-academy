@@ -19,7 +19,13 @@ export function top({ n, of, what = 'Question', done = n - 1, stop = null, word 
 export function situation(facts, { title = 'The situation', html = false } = {}) {
   const f = (facts || []).filter((x) => x && (!Array.isArray(x) || x[1])); if (!f.length) return '';
   const t = html ? String : esc, pairs = Array.isArray(f[0]);
-  return `<section class="qc-sit" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${pairs ? `<dl>${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${t(v)}</dd></div>`).join('')}</dl>` : f.length === 1 ? `<p>${t(f[0])}</p>` : `<ul>${f.map((x) => `<li>${t(x)}</li>`).join('')}</ul>`}</section>`;
+  return `<section class="qc-sit" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${pairs ? `<dl>${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${t(v)}</dd></div>`).join('')}</dl>` : f.length === 1 || f.every((x) => /[.?!]$/.test(String(x).replace(/<[^>]*>/g, '').trim())) ? `<p>${f.map(t).join(' ')}</p>` : `<ul>${f.map((x) => `<li>${t(x)}</li>`).join('')}</ul>`}</section>`;
+}
+// "The wind is from the right. Which heading tracks it?": the last sentence is the question, what stands before it the situation
+const whole = (h) => ['b', 'i', 'span'].every((t) => (h.match(new RegExp(`<${t}[ >]`, 'g')) || []).length === (h.match(new RegExp(`</${t}>`, 'g')) || []).length);
+export function split(h) {
+  h = String(h).trim(); const i = Math.max(h.lastIndexOf('. '), h.lastIndexOf('.” ') + 1); if (!/\?$/.test(h) || i < 1) return ['', h];
+  const a = h.slice(0, i + 1), b = h.slice(i + 2).trim(); return whole(a) && whole(b) ? [a, b] : ['', h];
 }
 export const ask = (q, { id = 'qtext', html = false, tag = 'h2' } = {}) => `<${tag} class="qc-q"${id ? ` id="${id}"` : ''} tabindex="-1">${html ? q : esc(q)}</${tag}>`;
 export const todo = (t, html = false) => (t ? `<p class="qc-do">${icon('hand')}<span>${html ? t : esc(t)}</span></p>` : '');

@@ -4,12 +4,7 @@
 import * as Q from '../../../assets/ready/qcard.js';
 export { Q };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const whole = (h) => ['b', 'i', 'span'].every((t) => (h.match(new RegExp(`<${t}[ >]`, 'g')) || []).length === (h.match(new RegExp(`</${t}>`, 'g')) || []).length);
-// "The wind is from the right. Which heading tracks it?": the last sentence is the question, what stands before it the situation
-export function split(h) {
-  h = String(h).trim(); const i = h.lastIndexOf('. '); if (!/\?$/.test(h) || i < 0) return ['', h];
-  const a = h.slice(0, i + 1), b = h.slice(i + 2).trim(); return whole(a) && whole(b) ? [a, b] : ['', h];
-}
+export const split = Q.split;
 // a task as the card shows it: facts are [name, value] pairs (HTML values), ask may be HTML
 export function task(ask, todo = '', facts = null) {
   const [sit, q] = split(ask);

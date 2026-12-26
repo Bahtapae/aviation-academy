@@ -90,7 +90,8 @@ const camOn = (S, pts, { az = 200, el = 52 } = {}) => {
   const cv = document.querySelector('#c'), asp = cv && cv.clientHeight ? cv.clientWidth / cv.clientHeight : 1, k = asp < 1 ? 1 / asp : 1;
   const span = Math.max(x1 - x0, y1 - y0); S.setView({ target: [(x0 + x1) / 2, (y0 + y1) / 2, 5000], az, el, dist: Math.max(18, span * 2.2 * k + 14) }, { animate: !RM() });
 };
-const viewAround = (pts, m = 4) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0 - m, y0 - m, x1 + m, y1 + m]; };
+// on a phone the bar with the picture's buttons covers the top of the chart: leave room there
+const viewAround = (pts, m = 4) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0 - m, y0 - m, x1 + m, y1 + m + (phone() ? (y1 - y0 + 2 * m) * 0.32 : 0)]; };
 const gridHdgM = (hdgM, p) => norm360(magToTrue(hdgM) + meridianLean(p[0], p[1]));
 const say = (c) => (c.flag === 'OFF' ? 'flag OFF' : `${c.flag}, needle ${needleWords(c.dev)}`);
 

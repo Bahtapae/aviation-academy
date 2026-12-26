@@ -9,7 +9,7 @@
 //   #/logbook             the mock logbook: one line per capstone handed in
 import D from './data.js';
 import * as store from './store.js';
-import { esc, fmt, lessonUrl, lessonTitle, results, reduced, verifyNote, kindTag, cites } from './ui.js';
+import { esc, fmt, lessonUrl, lessonTitle, results, reduced, verifyNote, kindTag, cites, quiz, Q } from './ui.js';
 import { sheet, fmtWith } from './worksheet.js';
 import { hintLadder, wireHints } from './hints.js';
 import { makeCap, newSeed, logLine, rng } from './capgen.js';
@@ -387,22 +387,19 @@ function rawQuestions(sc, specs, en) {
 const shortAp = (a) => String(a.name).replace(/\/.*$/, '').replace(/\s+(Muni|Rgnl|Fld|Field)\b.*$/i, '');
 
 function oral(host, def, sc, specs) {
-  const CR = store.checkride(), qs = examQuestions(sc, specs, CR.en || {}, CR.seed), picks = CR.oral || {};
+  const CR = store.checkride(), qs = examQuestions(sc, specs, CR.en || {}, CR.seed);
   host.innerHTML = `<div class="page ride"><p class="kicker">Checkride · the examiner’s questions</p><h2 class="step">Tell me why</h2>
-    <p class="lede">The plan is handed in. Now the examiner asks about it. Pick one answer for each question; the answers are shown at the end.</p>
-    <form id="oralform" class="stack">${qs.map((q, i) => `<fieldset class="q"><legend class="qt"><span class="qn">Question ${i + 1} · ACS <span class="acs">${esc(q.acs)}</span></span><br>${esc(q.q)}</legend><div class="choices">${q.choices.map((c) => `<label><input type="radio" name="o-${q.id}" value="${c.id}" ${picks[q.id] === c.id ? 'checked' : ''}><span>${esc(c.text)}</span></label>`).join('')}</div></fieldset>`).join('')}</form>
-    <div class="wsact"><button type="button" class="btn" id="oral-done">Finish the checkride</button></div><p id="oral-msg" aria-live="polite" class="small"></p></div>`;
-  const form = host.querySelector('#oralform');
-  form.addEventListener('change', (e) => { const t = e.target; if (t.name?.startsWith('o-')) store.setCheckride({ oral: { ...(store.checkride().oral || {}), [t.name.slice(2)]: t.value } }); });
-  host.querySelector('#oral-done').addEventListener('click', () => {
-    const o = store.checkride().oral || {}, missing = qs.filter((q) => !o[q.id]);
-    if (missing.length) { host.querySelector('#oral-msg').textContent = `${missing.length} question${missing.length === 1 ? '' : 's'} still unanswered.`; host.querySelector(`input[name=o-${missing[0].id}]`).focus(); return; }
+    <p class="lede">The plan is handed in. Now the examiner asks about it. Pick one answer for each question. You can change it until you finish; what was right is shown at the end.</p>
+    <div class="qs" id="oralq"></div></div>`;
+  quiz(host.querySelector('#oralq'), qs, { open: true, last: 'Finish the checkride', get: () => store.checkride().oral || {}, set: (id, v) => store.setCheckride({ oral: { ...(store.checkride().oral || {}), [id]: v } }), after: finish });
+  function finish() {
+    const o = store.checkride().oral || {}; if (qs.some((q) => !o[q.id])) return;
     const g = gradeCap(specs, store.checkride().en || {}, D.tolerances), oralRight = qs.filter((q) => o[q.id] === q.answer).length;
     const pass = g.right / g.total >= 0.8 && oralRight >= 6;
     store.setCheckride({ phase: 'done', result: { right: g.right, total: g.total, oralRight, oralTotal: qs.length, pass, at: Date.now() } });
     store.addLog({ cap: 'checkride', n: 0, ...logLine(sc, D.aircraft), score: g.right + oralRight, total: g.total + qs.length, at: Date.now(), seed: store.checkride().seed, checkride: true, pass });
     location.hash = '#/checkride/results';
-  });
+  }
   return {};
 }
 
@@ -414,7 +411,7 @@ function rideResults(host, def, sc, specs) {
       <p>This module’s standard is 80% of the plan and 6 of the 8 questions. It is practice, not an FAA checkride.</p>
       <p class="acts"><a class="btn" href="#/checkride/new">Take it again (new numbers)</a> <a class="btn ghost" href="#/logbook">Logbook</a> <a class="btn ghost" href="#/cap">Capstones</a></p></div>
     <section class="restask"><h3>The examiner’s questions</h3>${qs.map((q, i) => { const p = (CR.oral || {})[q.id], ok = p === q.answer, c = q.choices.find((x) => x.id === p), right = q.choices.find((x) => x.id === q.answer);
-      return `<div class="q"><p class="qn">Question ${i + 1} · ACS <span class="acs">${esc(q.acs)}</span></p><p class="qt">${esc(q.q)}</p><div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Right.' : 'Not quite.'}</b> ${ok ? esc(right.why) : `You said: ${esc(c?.text || '')}. ${esc(c?.why || '')}<br><b>Answer:</b> ${esc(right.text)}. ${esc(right.why)}`}<br><a class="go" href="${lessonUrl(q.lesson)}">Go to the lesson: ${esc(lessonTitle(q.lesson))}</a> · <span class="cite">${esc(q.src)}</span></div></div>`; }).join('')}</section>
+      return `<div class="qz qc" data-done><div class="qc-top"><p class="qc-n"><b>Question ${i + 1}</b> <span>of ${qs.length}</span></p></div>${Q.ask(q.q, { id: null, tag: 'h4' })}${Q.result({ ok, mine: `You said: ${esc(c?.text || '')}. ${esc(c?.why || '')}`, truth: `${esc(right.text)}.`, why: esc(right.why) })}${ok ? '' : Q.learn([{ t: `Lesson: ${lessonTitle(q.lesson)}`, href: lessonUrl(q.lesson) }])}${Q.source(`${esc(q.src)}, ACS ${esc(q.acs)}`)}</div>`; }).join('')}</section>
     ${def.tasks.map((t) => { const x = g.tasks[t], wrong = x.results.filter((r) => !r.ok); return `<section class="restask"><h3>${esc(TASKS[t].name)} <small>${x.score.right} of ${x.score.total}</small></h3>${wrong.length ? results({ results: wrong }, fv(t)) : '<p class="ok">Every answer right.</p>'}</section>`; }).join('')}
   </div>`;
   return {};

@@ -66,7 +66,9 @@ export function keys() {
   const seen = (e) => e.getClientRects().length > 0;
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select,[contenteditable]')) return;
-    if (e.key === 'Enter') { if (e.target.closest?.('a,button,summary,[role=button],svg')) return; const b = [...document.querySelectorAll('.qc-foot .primary:not(:disabled)')].filter(seen).pop(); if (b) { e.preventDefault(); b.click(); } return; }
+    // Enter on an answer that is picked already goes on, where the answer can still be changed
+    const again = e.target.closest?.('.qc-a button[aria-pressed=true]'), go = again && !again.querySelector('.box');
+    if (e.key === 'Enter') { if (!go && e.target.closest?.('a,button,summary,[role=button],svg')) return; const b = [...document.querySelectorAll('.qc-foot .primary:not(:disabled)')].filter(seen).pop(); if (b) { e.preventDefault(); b.click(); } return; }
     if (!/^[a-h1-9]$/i.test(e.key)) return; const box = [...document.querySelectorAll('.qc:not([data-done]) .qc-a')].filter((x) => seen(x) && !x.closest('.qc-mini')).pop(); if (!box) return;
     const l = [...box.children], k = e.key.toUpperCase(), b = l.find((x) => x.querySelector('b')?.textContent === k) || (/\d/.test(k) ? l[k - 1] : null); if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });

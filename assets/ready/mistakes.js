@@ -1,7 +1,7 @@
 // One list of mistakes from the whole course. Every test writes to it (assets/ready/store.js): the practice test, the oral
 // exam and the test of each section. A question comes back 2 days after the mistake, then after 5 and after 14 days; right
 // three times in a row and it is known. A wrong answer starts it again.
-import { esc, $, plural, shuffle, NOTICE, when, bank, SECTIONS, secOf, LETTER, figHTML, bindFigs, srcHTML } from './lib.js';
+import { esc, $, plural, shuffle, NOTICE, when, bank, SECTIONS, secOf, figHTML, bindFigs, srcHTML, Q, questionHTML, reviewHTML, figPlace, onNarrow } from './lib.js';
 import { lists, wrong, right, drop, STEPS } from './store.js';
 
 const box = $('#mistakes'); let B, round = null;
@@ -30,42 +30,48 @@ function start() {
     ${known.length ? `<details class="pt-all"><summary>Known: ${known.length}</summary><ul class="ms-list">${known.map(row).join('')}</ul></details>` : ''}`;
 }
 const row = (x) => `<li><details data-k="${esc(x.sec)}:${esc(x.id)}"><summary><span class="q">${esc(x.q)}</span><span class="w">${x.known ? 'Known' : x.due <= Date.now() ? 'Due today' : `Comes back ${when(x.due)}`}</span></summary><div class="ms-more"></div></details></li>`;
-const links = (x) => `<p class="rd-learn">${x.go ? `<a class="btn small" href="${esc(x.go)}">Lesson${x.home ? `: Section ${secOf(x.home).n}, ${esc(secOf(x.home).title)}` : ''}</a>` : ''}${x.v ? `<a class="btn small ghost" href="${vHref(x.v)}">Video${x.v.t ? `: ${esc(x.v.t)}` : ' of this lesson'}</a>` : x.home ? `<a class="btn small ghost" href="course/${x.home}/#${videosId(x.home)}">Videos of Section ${secOf(x.home).n}</a>` : ''}</p>`;
+const learn = (x) => Q.learn([x.go && { t: x.home ? `Section ${secOf(x.home).n}, ${secOf(x.home).title}` : 'The lesson', href: x.go }, x.v ? { t: x.v.t ? `Video: ${x.v.t}` : 'The video of this lesson', href: vHref(x.v) } : x.home && { t: `Videos of Section ${secOf(x.home).n}`, href: `course/${x.home}/#${videosId(x.home)}` }]);
 const videosId = (id) => window.AA_PAGES[id].videos.id;
 const picNote = (x) => (x.pic && !x.fig ? '<p class="ms-pic">In the test of the section this question has a picture. The lesson shows it.</p>' : '');
 const picks = (x) => Array.isArray(x.c) && x.c.length > 1 && x.a != null;
-const answer = (x, order, a) => (picks(x) ? `<ul class="pt-ans">${order.map((c, k) => `<li class="${c === x.a ? 'ok' : c === a ? 'no' : ''}"><b>${LETTER[k]}</b><span>${esc(x.c[c])}${c === x.a ? ' <em>Right</em>' : c === a ? ' <em>Your answer</em>' : ''}${x.w?.[c] ? `<small>${esc(x.w[c])}</small>` : ''}</span></li>`).join('')}</ul>${x.why ? `<p class="why">${esc(x.why)}</p>` : ''}` : `<div class="ms-show">${x.show ? `<p>${esc(x.show)}</p>` : ''}${x.why && x.why !== x.show ? `<p class="why">${esc(x.why)}</p>` : ''}</div>`) + (x.src?.[1] ? srcHTML(x.src, x.e) : x.src?.[0] ? `<p class="rd-src">${esc(x.src[0])}</p>` : '');
-const extra = (x) => `${picNote(x)}${x.d ? `<pre class="pt-data">${esc(x.d)}</pre>` : ''}${x.fig ? `<div class="pt-item-fig">${figHTML(B, x.fig, { small: true })}</div>` : ''}`;
+// the answer in words, where there is nothing to pick
+const model = (x) => `<section class="qc-model"><h3>The answer</h3>${x.show ? `<p>${esc(x.show)}</p>` : ''}${x.why && x.why !== x.show ? `<p>${esc(x.why)}</p>` : ''}</section>`;
+const source = (x) => (x.src?.[1] ? srcHTML(x.src, x.e) : x.src?.[0] ? Q.source(esc(x.src[0])) : '');
 
 // a list entry opens: the question with its answer. It is drawn only then
 box.addEventListener('toggle', (e) => {
   const d = e.target, m = d.matches?.('details[data-k]') && $('.ms-more', d); if (!m || !d.open || m.innerHTML) return;
   const it = lists().all.find((x) => `${x.sec}:${x.id}` === d.dataset.k), x = it && full(it); if (!x) return;
-  m.innerHTML = `${extra(x)}${answer(x, picks(x) ? x.c.map((_, i) => i) : [], null)}${links(x)}<p class="ms-meta">${esc(x.from)}. Wrong ${x.n === 1 ? 'once' : x.n === 2 ? 'twice' : `${x.n} times`}. <button type="button" class="link-btn" data-drop="${esc(d.dataset.k)}">Take it off the list</button></p>`;
+  m.innerHTML = `<div class="qc" data-done>${questionHTML(x, { ask: false, pic: `${picNote(x)}${x.fig ? `<div class="pt-item-fig">${figHTML(B, x.fig, { small: true })}</div>` : ''}` })}${picks(x) ? `${reviewHTML(x, x.c.map((_, i) => i))}${x.why ? `<p class="qc-why">${esc(x.why)}</p>` : ''}` : model(x)}${learn(x)}${source(x)}
+    <p class="ms-meta">${esc(x.from)}. Wrong ${x.n === 1 ? 'once' : x.n === 2 ? 'twice' : `${x.n} times`}. <button type="button" class="link-btn" data-drop="${esc(d.dataset.k)}">Take it off the list</button></p></div>`;
 }, true);
 
 // ---------- a round ----------
 function begin(early) { const L = lists(), a = fullOf(early ? shuffle(L.later) : L.due).slice(0, 15); if (!a.length) return start(); round = { a, i: 0, ok: 0, early }; ask(); }
+const last = () => round.i + 1 >= round.a.length, onward = () => Q.foot(Q.button(last() ? Q.WORDS.last : Q.WORDS.next, 'data-go="next"'));
 function ask() {
   const x = round.a[round.i]; if (!x) return end(); quiet(true); round.order = picks(x) ? (x.faa ? x.c.map((_, i) => i) : shuffle(x.c.map((_, i) => i))) : [];
-  box.innerHTML = `<div class="pt-bar"><b>Question ${round.i + 1} <span>of ${round.a.length}</span></b><span class="pt-time">${esc(x.from)}</span><button class="btn small ghost" type="button" data-go="stop">Stop here</button></div>
-    <div class="pt-q${x.fig ? ' with-fig' : ''}"><div class="pt-ask"><h2 class="ms-q" tabindex="-1">${esc(x.q)}</h2>${picNote(x)}${x.d ? `<pre class="pt-data">${esc(x.d)}</pre>` : ''}
-      ${picks(x) ? `<div class="ms-picks">${round.order.map((c, k) => `<button type="button" class="pt-c" data-c="${c}"><b>${LETTER[k]}</b><span>${esc(x.c[c])}</span></button>`).join('')}</div>` : `<p class="ms-think">Say the answer out loud, then look.</p><p><button class="btn go" type="button" data-go="look">Show the answer</button></p>`}
-      <div class="ms-fb" role="status"></div></div>${x.fig ? `<div class="pt-figs">${figHTML(B, x.fig)}</div>` : ''}</div>`;
-  $('.ms-q', box).focus({ preventScroll: true }); scrollTo(0, 0);
+  const f = figPlace(x.fig && figHTML(B, x.fig));
+  box.innerHTML = `<div class="pt-q${f.cls}"><section class="qc rd-card ms-card" aria-labelledby="qtext">${Q.top({ n: round.i + 1, of: round.a.length, extra: `<span class="qc-from">${esc(x.from)}</span>`, stop: 'data-go="stop"' })}
+      ${questionHTML(x, { pic: picNote(x), under: f.under })}${Q.todo(picks(x) ? Q.TODO.one : Q.TODO.say)}<div class="ms-picks">${picks(x) ? choices(x) : ''}</div><div class="ms-fb"></div>
+      ${picks(x) ? '<div class="qc-foot" hidden></div>' : Q.foot(Q.button('Show the answer', 'data-go="look"'))}</section>${f.beside}</div>`;
+  $('.qc-q', box).focus({ preventScroll: true }); scrollTo(0, 0);
 }
-function done(ok, picked = null) {
+const choices = (x, mine = null) => Q.answers(round.order.map((c) => ({ k: c, t: x.c[c], right: c === x.a })), { at: 'data-c', picked: mine, done: mine != null });
+function put(html, foot) { const card = $('.ms-card', box); card.dataset.done = ''; $('.ms-fb', box).innerHTML = html; $('.qc-foot', box).outerHTML = foot; Q.reveal(card, $('.ms-fb', box).firstElementChild); $('.qc-foot .primary', box).focus({ preventScroll: true }); }
+function done(ok, mine = null) {
   const x = round.a[round.i]; let it;
   if (ok) { round.ok++; it = right(x.sec, x.id); } else { const raw = lists().all.find((y) => y.sec === x.sec && y.id === x.id) || { sec: x.sec, id: x.id }; it = wrong(raw); }
   const next = !it ? '' : it.known ? 'Right three times in a row. You know it now.' : ok && round.early ? `It still comes back ${when(it.due)}.` : `It comes back ${when(it.due)}.`;
-  const p = $('.ms-picks', box); if (p) p.hidden = true; const th = $('.ms-think', box); if (th) { th.nextElementSibling.hidden = true; th.hidden = true; }
-  $('.ms-fb', box).innerHTML = `<p class="verdict ${ok ? 'ok' : 'no'}"><b>${ok ? 'Right.' : 'Not right.'}</b> ${next}</p>${answer(x, round.order, picked)}${links(x)}<p class="btn-row"><button class="btn go" type="button" data-go="next">${round.i + 1 < round.a.length ? 'Next question' : 'Finish'}</button></p>`;
-  $('[data-go=next]', box).focus({ preventScroll: true });
+  const letter = (c) => Q.LETTERS[round.order.indexOf(c)], w = x.w || [], back = next && `<p class="ms-back">${next}</p>`;
+  if (!picks(x)) return put(`${model(x)}${source(x)}${Q.result({ ok, more: back })}${ok ? '' : learn(x)}`, onward());
+  $('.ms-picks', box).innerHTML = choices(x, mine);
+  // the reasons of the answers that the student did not pick stand below, small
+  const rest = round.order.filter((c) => c !== x.a && c !== mine && w[c]).map((c) => `<p class="qc-rest"><b>${letter(c)}:</b> ${esc(w[c])}</p>`).join('');
+  put(`${Q.result({ ok, letter: letter(x.a), mine: mine === x.a || !w[mine] ? '' : esc(w[mine]), why: esc([w[x.a], x.why].filter((t, i, a) => t && a.indexOf(t) === i).join(' ')), more: `${rest}${back}` })}${ok ? '' : learn(x)}${source(x)}`, onward());
 }
-function look() {
-  const x = round.a[round.i]; $('.ms-think', box).textContent = 'Compare it with what you said.'; $('[data-go=look]', box).parentElement.hidden = true;
-  $('.ms-fb', box).innerHTML = `${answer(x, [], null)}<p class="btn-row"><button class="btn" type="button" data-go="knew">I had it right</button><button class="btn ghost" type="button" data-go="not">I did not</button></p>`; $('[data-go=knew]', box).focus({ preventScroll: true });
-}
+// said out loud: the student compares and says how it was
+function look() { const x = round.a[round.i]; put(`${model(x)}${source(x)}<p class="qc-self">Did your answer say this?</p>`, Q.foot(`${Q.button('No', 'data-go="not"', { main: false })}${Q.button('Yes', 'data-go="knew"')}`)); }
 function end() {
   quiet(false); const L = lists(); box.innerHTML = `<div class="ms-box"><h2 tabindex="-1">${round.ok} of ${round.a.length} right</h2><p>${fullOf(L.due).length ? `${plural(fullOf(L.due).length, 'question')} still due today.` : L.later.length ? `Nothing more is due today. The next one comes back ${when(L.later[0].due)}.` : 'You know everything on your list.'}</p><p class="btn-row">${fullOf(L.due).length ? '<button class="btn go" type="button" data-go="due">Go on</button>' : ''}<button class="btn ghost" type="button" data-go="home">Back to the list</button></p></div>`; $('h2', box).focus(); scrollTo(0, 0);
 }
@@ -75,5 +81,5 @@ box.addEventListener('click', (e) => {
   if (c != null && round) return done(+c === round.a[round.i].a, +c);
   if (go === 'due') begin(false); if (go === 'early') begin(true); if (go === 'stop' || go === 'home') { start(); scrollTo(0, 0); } if (go === 'look') look(); if (go === 'knew') done(true); if (go === 'not') done(false); if (go === 'next') { round.i++; ask(); }
 });
-addEventListener('keydown', (e) => { if (!round || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]')) return; const p = $('.ms-picks:not([hidden])', box), k = 'abcde'.indexOf(e.key.toLowerCase()); if (p && k >= 0 && e.key.length === 1) p.children[k]?.click(); });
+Q.keys(); onNarrow(() => $('.ms-card:not([data-done])') && ask());
 bank().then((b) => { B = b; bindFigs(document, B); start(); }).catch(() => { box.innerHTML = '<p class="notice">Your list could not load. Check your connection and reload the page.</p>'; });

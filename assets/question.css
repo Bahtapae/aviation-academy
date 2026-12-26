@@ -1,7 +1,7 @@
 /* One question card for the whole course (assets/ready/qcard.js). Every page that asks something links this file. The odd
    selector :is(.x,#_#_#_) only makes a rule stronger than the page's own rules for its panel; nothing has these ids. */
 :is(.qc,#_#_#_){--qc-q:20px;--qc-a:16px;--qc-t:15px;--qc-ok:#157A43;--qc-okb:#E3F4EA;--qc-no:#B3261E;--qc-nob:#FCE8E6;color:#14181B;font-size:var(--qc-t);line-height:1.5}
-:is(.qc,#_#_#_) :is(p,h2,h3,ul,dl,dd,dt){margin:0;font-size:inherit;color:inherit}
+:is(.qc,#_#_#_) :is(p,h2,h3,h4,ul,dl,dd,dt){margin:0;font-size:inherit;color:inherit}
 :is(.qc,#_#_#_) .qc-i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* where you are */
@@ -18,7 +18,7 @@
 :is(.qc,#_#_#_) .qc-sit ul{padding-left:18px;display:grid;gap:2px}
 :is(.qc,#_#_#_) .qc-sit dl{display:grid;gap:3px}
 :is(.qc,#_#_#_) .qc-sit dl div{display:grid;grid-template-columns:minmax(70px,auto) 1fr;gap:0 12px}
-:is(.qc,#_#_#_) .qc-sit dl{grid-template-columns:auto 1fr}
+:is(.qc,#_#_#_) .qc-sit dl{grid-template-columns:auto 1fr;column-gap:14px}
 :is(.qc,#_#_#_) .qc-sit dl div{display:contents}
 :is(.qc,#_#_#_) .qc-sit dt{color:#4E5A63;font-weight:400}
 :is(.qc,#_#_#_) .qc-sit dd{font-weight:600}
@@ -32,7 +32,7 @@
 :is(.qc,#_#_#_) .qc-a button b{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font:700 14px/1 "Archivo",system-ui,sans-serif;background:#EDF1F4;color:#14181B}
 :is(.qc,#_#_#_) .qc-a button>span{flex:1 1 auto;font:inherit;color:inherit}
 /* "Right answer", "Your answer": a small sign on the upper edge, so the answer below it does not move */
-:is(.qc,#_#_#_) .qc-a button em{position:absolute;right:12px;top:-11px;display:inline-flex;align-items:center;gap:3px;margin:0;padding:2px 8px 2px 6px;border-radius:11px;font:700 12.5px/18px "Archivo",system-ui,sans-serif;white-space:nowrap;color:#fff!important}
+:is(.qc,#_#_#_) .qc-a button em{position:absolute;right:12px;top:-13px;display:inline-flex;align-items:center;gap:3px;margin:0;padding:2px 8px 2px 6px;border-radius:11px;font:700 12.5px/18px "Archivo",system-ui,sans-serif;white-space:nowrap;color:#fff!important}
 :is(.qc,#_#_#_) .qc-a button em .qc-i{width:14px;height:14px;stroke-width:3}
 :is(.qc,#_#_#_) .qc-a button:not(:disabled):hover{background:#EEF5FB;border-color:#1565A8}
 :is(.qc,#_#_#_) .qc-a button:focus-visible{outline:3px solid #1565A8;outline-offset:2px}
@@ -84,7 +84,7 @@
 :is(.qc,#_#_#_) .qc-res.no{background:var(--qc-nob)}
 :is(.qc,#_#_#_) .qc-res.wait{background:#FFF3DC}
 :is(.qc,#_#_#_) .qc-res.wait .qc-v{color:#7A4A00}
-:is(.qc,#_#_#_) .qc-v{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:750;line-height:1.25}
+:is(.qc,#_#_#_) .qc-v{display:flex;align-items:center;gap:7px;padding:0;border:0;background:none;font-size:18px;font-weight:750;line-height:1.25}
 :is(.qc,#_#_#_) .qc-res.ok .qc-v{color:var(--qc-ok)}
 :is(.qc,#_#_#_) .qc-res.no .qc-v{color:var(--qc-no)}
 :is(.qc,#_#_#_) .qc-res>*+*{margin-top:7px}

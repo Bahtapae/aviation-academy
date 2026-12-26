@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Plan a Complete Flight | Section 11</title>
 <link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/question.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
 <style>
 /* Section 11, Plan a Complete Flight. A training simulator for the whole VFR cross-country plan, in the order a pilot
@@ -111,14 +112,7 @@ dialog#src::backdrop{background:rgba(255,255,255,0.82)}
 .verify{display:block;font-size:12.5px;color:#7A5600;background:rgba(232,160,0,0.08);border:1px solid rgba(122,86,0,0.4);border-radius:8px;padding:7px 10px;margin:8px 0}
 .verify b{color:#7A5600}
 /* questions and results */
-.q{border:1px solid var(--line);border-radius:10px;background:rgba(16,44,68,0.024);padding:12px 14px;margin:10px 0}
-.q .qt{margin:0 0 8px;color:var(--ink);font-size:15px}
-.q .qn{font:700 12.5px var(--display);color:var(--muted);}
-.choices{display:grid;gap:7px;margin:6px 0}
-.choices label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:8px;border:1.5px solid var(--line2);cursor:pointer;font-size:14px;background:rgba(16,44,68,0.016)}
-.choices label:hover{border-color:rgba(21,101,168,0.6)}
-.choices input{width:19px;height:19px;accent-color:#FF6B2C;flex:none;margin-top:1px}
-.choices label.ok{border-color:var(--ok);background:rgba(21,122,67,0.08)}.choices label.no{border-color:var(--no);background:rgba(179,38,30,0.06)}
+.qz{max-width:760px;margin:12px 0;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px 0;scroll-margin-top:12px}:is(.qz,#_#_#_#_){--qc-q:20px;--qc-a:16px;--qc-t:15.5px}:is(.qz,#_#_#_#_) .set{margin-top:12px}:is(.qz,#_#_#_#_) .qc-foot button{min-height:46px;font-weight:650}:is(.qz,#_#_#_#_) .qc-foot .primary{background:var(--orange,#FF5E1A);border-color:var(--orange,#FF5E1A);color:#14181B}
 .fb{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:14px}
 .fb.ok{background:rgba(21,122,67,0.09);border:1px solid rgba(21,122,67,0.45)}.fb.no{background:rgba(179,38,30,0.08);border:1px solid rgba(179,38,30,0.45)}
 .fb b{color:var(--ink)}.fb .go{font:600 12.5px var(--display)}
@@ -308,12 +302,12 @@ html .apbtn:hover{background:#FF7A3F}
 .sgi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(16,44,68,0.016);display:flex;flex-direction:column;gap:8px}
 .sgi>p{margin:0;font-size:14px;color:var(--ink)}
 .sgi.ok{border-color:rgba(21,122,67,0.55);background:rgba(21,122,67,0.06)}.sgi.no{border-color:rgba(179,38,30,0.55);background:rgba(179,38,30,0.05)}
-.sgb{display:flex;gap:6px}
-.sgb button{width:44px;height:40px;padding:0;border-radius:8px;font:700 16px "IBM Plex Mono",monospace;background:rgba(255,255,255,0.9)}
+.sgb{display:flex;flex-wrap:wrap;gap:6px}
+.sgb button{min-height:44px;padding:7px 12px;border-radius:8px;font-size:14px;font-weight:600;background:#fff}
 .sgb button:hover:not(:disabled){border-color:var(--blue)}
 .sgb button:disabled{opacity:.45;cursor:default}
-.sgb button.right{opacity:1;background:#E3F4EA;border-color:#157A43;color:var(--ink)}.sgb button.wrong{opacity:1;background:#FBE9E7;border-color:#B3261E;color:var(--ink)}
-.sgi .why{margin:0;font-size:13px;color:var(--ink)}.sgi .why:empty{display:none}
+.sgb button.right{opacity:1;background:#E3F4EA;border-color:#157A43;color:var(--ink)}.sgi .why .y{color:#157A43}.sgi .why .n{color:#B3261E}.sgb button.wrong{opacity:1;background:#FBE9E7;border-color:#B3261E;color:var(--ink)}
+.sgi .why{margin:0;font-size:14px;color:var(--ink)}.sgi .why:empty{display:none}
 /* personal minimums builder */
 .mins{display:grid;gap:14px}
 .mf{display:grid;gap:5px;border:0;margin:0;padding:0}
@@ -500,7 +494,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .fxpick button.solved{border-color:#157A43}
 .story{margin:0;font-size:14.5px;color:var(--ink)}
 .rulesline{margin:0}
-.fxq .q{margin:0}
+.fxq .qz{margin:0}
 .cnt{margin:0;font:600 14px var(--display);color:var(--ink)}.cnt b{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
 .won{border-radius:10px;padding:10px 12px;border:1px solid rgba(21,122,67,0.55);background:rgba(21,122,67,0.08);display:grid;gap:6px}
 .won p{margin:0}.won b{color:var(--ink)}.won .btn{cursor:pointer;justify-self:start}
@@ -1427,10 +1421,6 @@ pre.raw.fb{white-space:pre;overflow-x:auto;font-size:12px}
 .restask{margin:0 0 16px;scroll-margin-top:12px}
 .restask h3 small{font:600 13px var(--display);color:var(--muted);margin-left:8px}
 .ride ul{margin:0 0 12px}
-.ride fieldset.q{min-width:0}
-/* a floated legend sits inside the box: a long question no longer has the border drawn through it */
-.ride fieldset.q legend{float:left;width:100%;padding:0;margin:0 0 4px}
-.ride fieldset.q legend+.choices{clear:both}
 
 /* the kneeboard card */
 .kneepage .tabs{margin:6px 0 10px}
@@ -1521,7 +1511,7 @@ body.night .packet{border-color:rgba(21,101,168,0.25)}
 </div>
 <dialog id="src" aria-labelledby="src-h"></dialog>
 <script>window.__AA_MODELS='../walkaround/models/';</script>
-<script type="module" src="app/main.js?v=my3lcwwq"></script>
+<script type="module" src="app/main.js?v=my457zlq"></script>
 
 </body>
 </html>

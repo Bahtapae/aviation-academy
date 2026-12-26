@@ -1,7 +1,7 @@
 // Step 2, Pilot and risk check: IMSAFE and PAVE as illustrated cards (the PHAK's own questions, a made-up example for
 // each), a PAVE sorting game, the personal minimums builder (saved for the weather step) and eight graded scenario
 // questions. Four parts, one tab each: #/2/imsafe, #/2/pave, #/2/minimums, #/2/check.
-import { esc, fmt, lesson, fact, kindTag, mcq, feedback, tabs, factCites } from '../ui.js';
+import { esc, fmt, lesson, fact, kindTag, quiz, tabs, factCites } from '../ui.js';
 import { hintLadder, wireHints, costSpan, fillCost } from '../hints.js';
 
 const ICON = {
@@ -96,15 +96,15 @@ const PARTS = {
     return lesson('risk-check', `<p class="intro">Eight questions about this trip. Pick an answer to see why it is right or wrong, the FAA source, and the lesson to go back to. Your first answer counts.</p>
       ${ctx.store.minimums() ? '' : '<p class="note">Save your <a href="#/2/minimums">personal minimums</a> too: this step is done when they are saved and every question is answered.</p>'}
       ${hintLadder(2)}
-      <div class="qs">${qs.map((q, i) => mcq(q, i + 1, a[q.id] ?? null)).join('')}</div>
+      <div class="qs"></div>
       <p class="score" id="q-score" aria-live="polite">${n ? `${right} of ${qs.length} right on the first try${n < qs.length ? ` (${qs.length - n} still to answer)` : ''}.` : ''}</p><p class="small">${costSpan(2, n ? right : "", qs.length)}</p>`);
   },
 };
 function sortItem(it, got) {
   const done = got != null;
   return `<li class="sgi ${done ? (got === it.answer ? 'ok' : 'no') : ''}" data-it="${it.id}"><p>${esc(it.text)}</p>
-    <div class="sgb" role="group" aria-label="Which PAVE item?">${PAVE_L.map((L) => `<button type="button" data-pave="${L}" ${done ? 'disabled' : ''} class="${done && L === it.answer ? 'right' : done && L === got ? 'wrong' : ''}" aria-label="${{ P: 'Pilot', A: 'Aircraft', V: 'enVironment', E: 'External pressures' }[L]}">${L}</button>`).join('')}</div>
-    <p class="why" aria-live="polite">${done ? `${got === it.answer ? '<b>Right.</b>' : `<b>It's ${it.answer}.</b>`} ${esc(it.why)}` : ''}</p></li>`;
+    <div class="sgb" role="group" aria-label="Which PAVE item?">${PAVE_L.map((L) => `<button type="button" data-pave="${L}" ${done ? 'disabled' : ''} class="${done && L === it.answer ? 'right' : done && L === got ? 'wrong' : ''}">${{ P: 'Pilot', A: 'Aircraft', V: 'enVironment', E: 'External pressures' }[L]}</button>`).join('')}</div>
+    <p class="why" aria-live="polite">${done ? `<b class="${got === it.answer ? 'y' : 'n'}">${got === it.answer ? 'Right.' : 'Not quite.'}</b> ${esc(it.why)}` : ''}</p></li>`;
 }
 function sortScore(R, sort) {
   const n = Object.keys(sort).length, ok = R.sort.items.filter((it) => sort[it.id] === it.answer).length;
@@ -170,21 +170,14 @@ const WIRE = {
   },
   check: (el, ctx) => {
     const qs = ctx.D.scenario.risk.questions;
-    el.querySelectorAll('.q').forEach((box) => box.querySelectorAll('input[type=radio]').forEach((r) => r.addEventListener('change', () => {
-      const q = qs.find((x) => x.id === box.dataset.q), st = ctx.store.step(2), answers = { ...(st.answers || {}) };
-      if (answers[q.id] != null) return;   // first answer counts
-      answers[q.id] = r.value; ctx.store.setStep(2, { answers });
-      box.querySelectorAll('label').forEach((l) => { const v = l.querySelector('input').value; l.classList.toggle('ok', v === q.answer); l.classList.toggle('no', v === r.value && v !== q.answer); l.querySelector('input').disabled = true; });
-      box.querySelector('.fbw').innerHTML = feedback(q, r.value);
+    quiz(el.querySelector('.qs'), qs, { get: () => ctx.store.step(2).answers || {}, set: (id, v) => {
+      const answers = { ...(ctx.store.step(2).answers || {}), [id]: v }; ctx.store.setStep(2, { answers });   // the first answer counts
       const n = qs.filter((x) => answers[x.id] != null).length, right = qs.filter((x) => answers[x.id] === x.answer).length;
       el.querySelector('#q-score').textContent = `${right} of ${qs.length} right on the first try${n < qs.length ? ` (${qs.length - n} still to answer)` : ''}.`;
       const hc = el.querySelector('[data-hc="2"]'); if (hc) { hc.dataset.r = right; fillCost(el, 2, ctx.store); }
       maybeDone(ctx);
-    })));
+    } });
     wireHints(el, 2, ctx);
-    // answered questions stay locked
-    const a = ctx.store.step(2).answers || {};
-    el.querySelectorAll('.q').forEach((box) => { if (a[box.dataset.q] != null) box.querySelectorAll('input').forEach((i) => { i.disabled = true; }); });
   },
 };
 /** Step 2 is done when the minimums are saved and every question is answered */

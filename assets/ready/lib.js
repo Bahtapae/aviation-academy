@@ -1,4 +1,6 @@
 // Shared by the pages of the "Ready for the real test?" part: practice test, mistakes, oral exam, word list, search.
+import * as Q from './qcard.js';
+export { Q };
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel), $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 export const get = (k, or = {}) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } };
@@ -25,12 +27,24 @@ export const LETTER = ['A', 'B', 'C', 'D', 'E'];
 // the FAA's figures, with the large view and its ruler
 export { figName, figSrc, isChart, figHTML, openFig, bindFigs } from './figs.js';
 
-// ---------- what a finished question shows: why each answer is right or wrong, the FAA's words, and where to learn it ----------
-export function whyHTML(q, order = [0, 1, 2]) {
-  return `<ul class="rd-why">${order.map((i, k) => `<li class="${i === q.a ? 'ok' : ''}"><b>${LETTER[k]}</b><span>${i === q.a ? '<i>Right.</i> ' : ''}${esc(q.w[i])}</span></li>`).join('')}</ul>`;
+// ---------- the question card (qcard.js) for a question of the bank, of a lesson or of the examiner ----------
+// "(Refer to Figure 20.)" stays, but small; the sentences before the question are the situation; the numbers are a table
+const CODED = /^(METAR|SPECI|TAF|PIREP|UU?A |FM\d{6}|K[A-Z]{3} )/;
+// ask: false where the question stands above already
+// under: a picture that stands under the question
+export function questionHTML(q, { tag = 'h2', id = 'qtext', pic = '', under = '', ask: whole = true } = {}) {
+  const m = /^(\(Refer to [^)]*\))\s*/.exec(q.q), [sit, ask] = Q.split(esc(m ? q.q.slice(m[0].length) : q.q)), d = (Array.isArray(q.d) ? q.d : String(q.d || '').split('\n')).filter((x) => x.trim());
+  const pairs = d.length && d.every((x) => /^[^:]{2,44}: /.test(x)) && !d.some((x) => CODED.test(x));
+  const facts = !d.length ? '' : d.some((x) => CODED.test(x)) ? `<pre class="pt-data">${esc(d.join('\n'))}</pre>` : Q.situation(pairs ? d.map((x) => [x.slice(0, x.indexOf(': ')), x.slice(x.indexOf(': ') + 2)]) : d, { title: sit ? 'What you know' : 'The situation' });
+  return !whole ? `${facts}${pic}` : `${sit ? Q.situation([sit], { html: true }) : ''}${facts}${pic}${m ? `<p class="qc-ref">${esc(m[1])}</p>` : ''}${Q.ask(ask, { id, tag, html: true })}${under}`;
 }
-export function srcHTML(src, words) { return `<p class="rd-src">${words ? `FAA: “${esc(words)}” ` : ''}<a href="${esc(src[1])}" target="_blank" rel="noopener">${esc(src[0])}</a></p>`; }
-export function learnHTML(B, q) {
-  const v = B.v[q.v], s = secOf(v.s);
-  return `<p class="rd-learn"><a class="btn small" href="${videoHref(B, q.v)}">Watch: ${esc(v.t)}</a>${v.go ? `<a class="btn small ghost" href="${esc(v.go)}">Practice it in Section ${s.n}</a>` : ''}</p>`;
+// The FAA's figure stands beside the card. Where there is no room for two columns it stands in the card, under the question,
+// so that the question is on the first screen. redraw: what the page does when the window gets narrow or wide
+const narrow = matchMedia('(max-width: 860px)');
+export const figPlace = (html) => { const f = html ? `<div class="pt-figs">${html}</div>` : ''; return { under: narrow.matches ? f : '', beside: narrow.matches ? '' : f, cls: f && !narrow.matches ? ' with-fig' : '' }; };
+export const onNarrow = (redraw) => narrow.addEventListener('change', redraw);
+// a finished question to read again: every answer with its reason. order: how the answers stood; mine: the student's answer
+export function reviewHTML(q, order, mine = null) {
+  return Q.answers(order.map((c) => ({ k: c, right: c === q.a, html: true, t: `${esc(q.c[c])}${q.w?.[c] ? `<small>${esc(q.w[c])}</small>` : ''}` })), { at: 'data-seen', picked: mine, done: true, label: null, cls: 'rd-seen' });
 }
+export function srcHTML(src, words) { return `<p class="qc-src rd-src">${words ? `FAA: “${esc(words)}” ` : ''}<a href="${esc(src[1])}" target="_blank" rel="noopener">${esc(src[0])}</a></p>`; }

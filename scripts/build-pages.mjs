@@ -43,7 +43,7 @@ function make(url, { title, desc, pic, alt, attrs, main, js, css, noindex }) {
   html = put(html, 'class="skip" href="#main"', `class="skip" href="${url}#main"`);
   html = put(html, /<main id="main" tabindex="-1">[\s\S]*?<\/main>/, `<main id="main" tabindex="-1">${main}</main>`);
   if (noindex) html = put(html, `<base href="${up}">`, `<base href="${up}">\n<meta name="robots" content="noindex">`);
-  if (css) html = put(html, '<link rel="stylesheet" href="assets/styles.css">', `<link rel="stylesheet" href="assets/styles.css">\n<link rel="stylesheet" href="${css}">`);
+  if (css) html = put(html, '<link rel="stylesheet" href="assets/styles.css">', `<link rel="stylesheet" href="assets/styles.css">\n${[css].flat().map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}`);
   if (js) html = put(html, '<script src="assets/site.js"></script>', `<script src="assets/site.js"></script>\n<script type="module" src="${js}"></script>`);
   if (url === '404.html') {
     // GitHub Pages shows this page at the wrong address itself, however deep, so its links need the site's full path
@@ -175,7 +175,7 @@ function wordList() {
 ${L.map(([l, ws]) => `<section class="wl-g" id="letter-${l}"><h2>${l}</h2><dl class="wl-list">${ws.map((w) => `<div id="w-${slug(w.w)}" data-s="${w.s}"${w.a.length ? ` data-a="${esc(w.a.join(' '))}"` : ''}><dt>${esc(w.w)}${w.also ? ` <span>${esc(w.also)}</span>` : ''}</dt><dd>${esc(w.d)}<p class="se-from">${w.v ? `<a href="course/${w.v[1]}/#video-${w.v[0]}">Video: ${esc(w.v[2])}</a>` : ''}<a href="${esc(w.src[1])}">${esc(w.src[0])}</a></p></dd></div>`).join('')}</dl></section>`).join('\n')}
 <p class="wl-none notice" hidden>No word like that. Try the <a href="search/">search over the whole course</a>.</p>`;
 }
-for (const [url, name, id, js, lead, main] of READY) make(url, { title: `${name} | ${NAME}`, desc: lead, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text" data-ready', js: `assets/ready/${js}`, css: 'assets/ready/ready.css',
+for (const [url, name, id, js, lead, main] of READY) make(url, { title: `${name} | ${NAME}`, desc: lead, pic: 'home', alt: 'The course’s Cessna 172 flying over a small round world of farmland', attrs: 'data-page="text" data-ready', js: `assets/ready/${js}`, css: ['assets/question.css', 'assets/ready/ready.css'],
   main: `<div class="rd-page">
 <nav class="crumbs" aria-label="Where you are"><a href="#/">Course</a> <span>${name}</span></nav>
 <h1>${name}</h1>

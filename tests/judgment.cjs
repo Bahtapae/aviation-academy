@@ -27,7 +27,7 @@ async function answer(p, bank, pickWrong) {
   const key = pickWrong ? ['A', 'B', 'C'].find((k) => k !== q.answer) : q.answer;
   const at0 = await p.evaluate(() => Math.round(document.querySelector('#stem').getBoundingClientRect().top + document.querySelector('#study-body').scrollTop));
   await p.click(`.qc-a [data-key="${key}"]`);
-  const checkedOk = await p.locator(`.qc-a [data-key="${key}"]`).evaluate((b) => b.classList.contains('mine') && (b.classList.contains('right') || b.classList.contains('wrong')));
+  const checkedOk = await p.locator(`.qc-a [data-key="${key}"]`).evaluate((b) => b.getAttribute('aria-pressed') === 'true' && (b.classList.contains('right') || b.classList.contains('wrong')));
   const after = await p.evaluate((y) => ({
     best: [...document.querySelectorAll('.qc-a .right')].map((b) => b.dataset.key),
     whys: document.querySelectorAll('.qc-res .qc-mine, .qc-res .qc-truth, .qc-res > .qc-why').length + document.querySelectorAll('.qc-res .rest p').length,
@@ -110,7 +110,7 @@ async function answer(p, bank, pickWrong) {
 
     // keyboard: a letter answers, Enter goes on to the next question; focus is visible
     await p.keyboard.press('c');
-    const afterLetter = await p.locator('.qc-a [data-key=C]').evaluate((b) => b.classList.contains('mine'));
+    const afterLetter = await p.locator('.qc-a [data-key=C]').evaluate((b) => b.getAttribute('aria-pressed') === 'true');
     const revealed = await p.locator('#source').isVisible(), id1 = await p.locator('#stem').innerText();
     await p.keyboard.press('Tab');
     const outline = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle + ' ' + getComputedStyle(document.activeElement).outlineWidth);
@@ -154,7 +154,8 @@ async function answer(p, bank, pickWrong) {
         const C = __cockpit, a = 80 * Math.PI / 180, e = 4 * Math.PI / 180, v = C.eye.clone().add(new C.eye.constructor(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)).multiplyScalar(60000));
         const q = v.project(C.farCam); return { x: (q.x + 1) / 2 * innerWidth, y: (1 - q.y) / 2 * innerHeight };
       });
-      const shot = async (f) => { const file = path.join(OUT, f); await p.screenshot({ path: file }); return file; };
+      // the brightness is measured on the view alone: the card, and the light veil behind it, stay out of the picture
+      const shot = async (f) => { const file = path.join(OUT, f), v = await p.addStyleTag({ content: '.study{visibility:hidden!important}body::before{display:none!important}' }); await p.screenshot({ path: file }); await v.evaluate((n) => n.remove()); return file; };
       const before = await shot(`31-${name}-clear.png`), posClear = await proj();
       await p.click('.qc-a [data-key=A]'); await p.click('#next');
       s = await scene(p);

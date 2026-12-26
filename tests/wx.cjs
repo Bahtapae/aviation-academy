@@ -178,7 +178,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
       if (q.sc && shown.veil) bad.push(`${id}: its view is hidden`);
       const lay0 = await h.layout(); for (const o of lay0.out) bad.push(`${id}: ${o}`);
       // a group pressed before the answer must not decode itself
-      if (q.type !== 'choice') { const tk = p.locator(':is(#dock, .inrep) .tk:not([data-opt])').first(); if (await tk.count()) { await tk.click(); const dec = await p.evaluate(() => (document.querySelector('#decode') || {}).textContent || ''); if (dec) bad.push(`${id}: a group decodes itself before the answer`); } }
+      if (q.type !== 'choice') { const tk = p.locator(':is(#dock, .inrep) .tk:not([data-opt], [data-opt] *)').first(); if (await tk.count()) { await tk.click(); const dec = await p.evaluate(() => (document.querySelector('#decode') || {}).textContent || ''); if (dec) bad.push(`${id}: a group decodes itself before the answer`); } }
       if (SHOTS || i === 0) await shot(p, `q-${id}a`);
       const wrong = WRONG.has(id), pick = wrong ? q.opts.find((o) => !q.ok.includes(o)) : q.ok[0];
       if (!(await h.press(pick))) { bad.push(`${id}: cannot press ${pick}`); await p.evaluate((x) => __wx.pick(x), pick); }
@@ -252,7 +252,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: the start page fits the screen');
     const bad = []; let small = 99, smallAt = '';
     const look = async (name) => { const lay = await h.layout(); for (const o of lay.out) bad.push(`${name}: ${o}`); if (lay.small != null && lay.small < small) { small = lay.small; smallAt = name; }
-      const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), st = R(document.querySelector('#stage')), pn = R(document.querySelector('#panel')), dock = document.querySelector('#dock'); return { stageH: st.height, stageBottom: st.bottom, panelTop: pn.top, veiled: !document.querySelector('#veil').hidden, dockInPanel: !!dock.closest('#panel') || dock.hidden, taps: [...document.querySelectorAll('#dock .tk[data-opt], #dock .cell[data-opt], #panel .qc-a button')].map((e) => R(e).height) }; });
+      const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), st = R(document.querySelector('#stage')), pn = R(document.querySelector('#panel')), dock = document.querySelector('#dock'); return { stageH: st.height, stageBottom: st.bottom, panelTop: pn.top, veiled: !document.querySelector('#veil').hidden, dockInPanel: !dock || !!dock.closest('#panel') || dock.hidden, taps: [...document.querySelectorAll('#dock .tk[data-opt], #dock .cell[data-opt], #panel .qc-a button')].map((e) => R(e).height) }; });
       if (!g.veiled && g.stageH < 180) bad.push(`${name}: the view is only ${Math.round(g.stageH)} px tall`); if (g.panelTop < g.stageBottom - 2) bad.push(`${name}: the sheet covers the view`); if (!g.dockInPanel) bad.push(`${name}: the report desk is not in the sheet`); if (g.taps.some((x) => x < 30)) bad.push(`${name}: a tap target is only ${Math.round(Math.min(...g.taps))} px tall`); };
     for (const [lid, si] of [['metar', 1], ['ceiling', 1], ['fronts', 4], ['mountain', 1], ['taf', 2], ['advisories', 1], ['charts', 1], ['flight', 6]]) { await p.evaluate(([l, s]) => __wx.goStudy(l, s), [lid, si]); await h.settle(700); await look(`${lid}/${si}`); if (SHOTS || lid === 'ceiling' || lid === 'flight') await shot(p, `phone-s-${lid}-${si}`); }
     // one guided step done with taps

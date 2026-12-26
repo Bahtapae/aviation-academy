@@ -32,7 +32,7 @@ window.AACourse = (() => {
     { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.', built: true },
     { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
     { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.', built: true },
-    { id: 'maneuvers', title: 'Flying exercises', about: 'Steep turns, stalls, wind, slips, short and soft fields, instruments. You see them flown, then you fly them in 3D.', built: true },
+    { id: 'maneuvers', title: 'Flying exercises', about: 'Takeoff, traffic pattern, landing, slow flight, stalls, spins, steep turns, short fields, instruments. You see them flown, then you fly them in 3D.', built: true },
   ].map((s, i) => ({ ...s, n: i + 1 }));
   const byId = (id) => SECTIONS.find((s) => s.id === id);
   const num = (id) => byId(id).n;
@@ -425,7 +425,7 @@ window.AACourse = (() => {
   };
   // how much Study there is in each app (the apps count the same)
   const BECOMING_STEPS = 50, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 10 /* the final challenge is not counted */, PERFORMANCE_STEPS = 53, WEATHER_STEPS = 68, AIRPORTS_PARTS = 30;
-  const AIRSPACE_PARTS = 6, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 75, MANEUVER_QS = 45;
+  const AIRSPACE_PARTS = 6, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 168, MANEUVER_QS = 45;
   const stepsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
   const systemsDone = (f) => Object.entries(f.lessons || {}).filter(([k, x]) => x && x.done && k !== 'challenge').length;
 

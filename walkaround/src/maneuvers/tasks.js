@@ -3,6 +3,7 @@
 // page's own test uses it to show that every task can be done.
 import { RECT, POINT, rectTrack, final, HI, LOW } from '../fly/flights.js';
 import { clamp, wrap, follow, D2R, KT, FT, FIELD_FT } from '../fly/pilot.js';
+import { TASKS1 } from './tasks1.js';
 
 const MSL = (ft) => FIELD_FT + ft, n0 = (v) => Math.round(v).toLocaleString('en-US'), kt = (v) => `${Math.round(v)} kt`, ft = (v) => `${n0(v)} ft`, dg = (v) => `${Math.round(v)}°`, hd = (v) => String(Math.round((v + 360) % 360) || 360).padStart(3, '0') + '°';
 const ALT = (mid, tol, o = {}) => ({ k: 'alt', label: 'Altitude', get: (q) => q.altFt, min: mid - tol * 3, max: mid + tol * 3, lo: mid - tol, hi: mid + tol, fmt: (v) => ft(Math.round(v / 10) * 10), ...o });
@@ -15,7 +16,7 @@ const T0 = rectTrack();
 export const rectOff = (x, y) => { const qx = Math.abs(x - RECT.c[0]) - (T0.hw - T0.r), qy = Math.abs(y - RECT.c[1]) - (T0.hd - T0.r); return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - T0.r; };
 const gust = (st, k, a) => Math.sin(st.t * .37 + k) * a + Math.sin(st.t * .93 + k * 2.1) * a * .7 + Math.sin(st.t * 1.71 + k * 3.3) * a * .4;
 
-export const TASKS = {
+export const TASKS = { ...Object.fromEntries(Object.entries(TASKS1).map(([k, t]) => ['f-' + k, t])),
   steep: { ground: 'practice', start: { ft: HI, hdg: 0, kias: 95 }, rate: 1, secs: 100, limit: { bank: 62, up: 14, down: -10, roll: 26, nose: 5 }, auto: (o, u) => { u.spd = 95; },
     goals: [{ k: 'bank', label: 'Bank', get: (o) => Math.abs(o.bank), min: 0, max: 70, lo: 40, hi: 50, fmt: dg, from: (o, st) => st.turn > 50 && st.turn < 320 }, ALT(MSL(HI), 100), { k: 'left', label: 'Heading', get: (o) => wrap(o.hdg), min: -180, max: 180, lo: -10, hi: 10, fmt: (v, o) => hd(o.hdg), from: () => false }],
     hint: (o, st) => (st.turn < 15 ? 'Roll right to 45 degrees. Through 30 degrees, begin to pull.' : st.turn < 300 ? (o.altFt < MSL(HI) - 60 ? 'You sink: pull a little more, or take some bank off.' : o.altFt > MSL(HI) + 60 ? 'You climb: pull a little less.' : 'Hold 45 degrees and 4,500 feet.') : st.turn < 345 ? 'Now roll out: wings level on 360, and stop pulling.' : 'Wings level.'),

@@ -21,8 +21,10 @@ const shown = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
 const saved = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-airspace-v1') || 'null'));
 const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.y) < 0.05 && Math.abs(a.alt - b.alt) < 5;
 
+// ONLY=explore,nogl,sizes,study,test,phone,nogl2 runs just those blocks
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) => !ONLY || ONLY.includes(k);
 (async () => {
-  { // desktop
+  if (want('explore')) { // desktop
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/' });
     await ready(p);
     ok(!(await p.evaluate(() => __as.no3d)), '3D view built');
@@ -87,7 +89,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(links.length >= 2 && links.every((h) => /^https:\/\/www\.(faa\.gov|ecfr\.gov)\//.test(h)), `card sources are FAA/eCFR links (${links.length})`);
     errs.push(...e); await b.close();
   }
-  { // no WebGL: the chart and the cards still work
+  if (want('nogl')) { // no WebGL: the chart and the cards still work
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'about:blank' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/airspace/#c'); await ready(p);
@@ -97,7 +99,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(await p.evaluate(() => /Restricted area R-9001/.test(document.querySelector('#info h2').textContent)), 'no WebGL: a chart pick fills the card');
     errs.push(...e.filter((x) => !/WebGL|webgl/.test(x))); await b.close();
   }
-  for (const [w, h] of [[390, 844], [360, 740], [820, 1180]]) { // phone and tablet
+  if (want('sizes')) for (const [w, h] of [[390, 844], [360, 740], [820, 1180]]) { // phone and tablet
     const { b, p, errs: e } = await open({ w, h, url: 'airspace/#b', touch: true });
     await ready(p); await settled(p);
     const s = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, stage: document.querySelector('#stage').getBoundingClientRect().height, top: document.querySelector('#title').getBoundingClientRect().bottom, stageTop: document.querySelector('#stage').getBoundingClientRect().top, chartW: document.querySelector('#chart').getBoundingClientRect().width }));
@@ -109,7 +111,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     errs.push(...e); await b.close();
   }
 
-  { // Study, on a desktop
+  if (want('study')) { // Study, on a desktop
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/#study' });
     await ready(p); await settled(p);
     const P = await p.evaluate(() => __as.store && JSON.parse(JSON.stringify({ n: document.querySelectorAll('#panel .part').length })));
@@ -140,7 +142,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(s.kind === 'worked' && s.saved.looks === true, 'after the looks: the worked example, looks saved');
     const wplane = await p.evaluate(() => __as.st.scene.state().plane), wwant = await p.evaluate(() => __as.content.PARTS[0].worked.scene.plane);
     ok(wplane && Math.abs(wplane.alt - wwant.alt) < 5 && Math.abs(wplane.x - wwant.x) < 0.05 && Math.abs(wplane.y - wwant.y) < 0.05, `worked example: the Cessna jumped to its scene (${wplane && Math.round(wplane.alt)} ft)`);
-    ok(await p.evaluate(() => document.querySelectorAll('#panel .facts dt').length >= 2 && !__as.st.scene.state().highlight), 'worked example: facts shown, nothing lit yet');
+    ok(await p.evaluate(() => document.querySelectorAll('#panel .qc-sit :is(dt,li,p)').length >= 2 && !__as.st.scene.state().highlight), 'worked example: facts shown, nothing lit yet');
     let n = 0;
     while ((await sstep(p)).kind === 'worked' && !(await shown(p, '#panel .answerbox')) && n < 9) { await p.click('#panel [data-act="more"]'); n++; await p.waitForTimeout(120);
       if (n === 1) ok((await p.evaluate(() => document.querySelectorAll('#panel .wsteps li').length)) === 1 && !!(await hl3(p)), `worked step 1 shown and lit (${await hl3(p)})`); }
@@ -195,7 +197,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(await p.evaluate(() => __as.mode === 'explore') && await shown(p, '#info') && await shown(p, '#pieces') && await shown(p, '#t-day') && !(await shown(p, '#panel')), 'Explore: card, pieces and clock back, panel hidden');
     errs.push(...e); await b.close();
   }
-  { // Test, on a desktop
+  if (want('test')) { // Test, on a desktop
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/#test' });
     await ready(p); await settled(p);
     const N = await p.evaluate(() => __as.test.state().total);
@@ -277,12 +279,16 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(!xs.night.has || (xs.night.mood === 'night' && xs.night.tower === false && xs.day === 'day'), `a scene at 11:10 PM turns the 3D view to night, tower closed (${xs.night.mood}, back to ${xs.day})`);
     errs.push(...e); await b.close();
   }
-  for (const [w, h] of [[390, 844], [360, 740]]) { // Study and Test on a phone
+  if (want('phone')) for (const [w, h] of [[390, 844], [360, 740]]) { // Study and Test on a phone
     const { b, p, errs: e } = await open({ w, h, url: 'airspace/#study/1', touch: true });
     await ready(p); await settled(p);
-    let s = await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, stage: r('#stage').bottom, panel: r('#panel').top, chart: r('#chartcard').top, modes: Math.min(...[...document.querySelectorAll('#modes a')].map((a) => a.getBoundingClientRect().height)) }; });
-    ok(s.over <= 0 && s.panel >= s.stage - 1 && s.chart > s.panel, `${w}x${h} Study: 3D, then the panel, then the chart; no sideways scroll (${s.over})`);
-    ok(s.modes >= 40, `${w}x${h}: mode buttons ${Math.round(s.modes)} px tall`);
+    // the picture stays at the top, the question is under it; the bar on the picture changes it to the chart and back
+    const look = () => p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, view: r('#view').bottom, vh: r('#view').height, panel: r('#panel').top, chart: r('#chartcard').height, bar: Math.min(...[...document.querySelectorAll('.qpic button')].map((a) => a.getBoundingClientRect().height)) }; });
+    let s = await look();
+    ok(s.over <= 0 && s.vh > h * .25 && s.panel >= s.view - 1 && s.chart === 0, `${w}x${h} Study: the 3D picture on top (${Math.round(s.vh)} px), the card under it; no sideways scroll (${s.over})`);
+    ok(s.bar >= 36, `${w}x${h}: the buttons on the picture are ${Math.round(s.bar)} px tall`);
+    await p.click('.qpic [data-v=chart]'); await p.waitForTimeout(250); const c = await look(); await p.click('.qpic [data-v=big]'); await p.waitForTimeout(250); const g = await look(); ok(c.chart > h * .25 && g.chart > h * .6, `${w}x${h}: the chart instead of the 3D view (${Math.round(c.chart)} px), and bigger (${Math.round(g.chart)} px)`);
+    await p.click('.qpic [data-v=big]'); await p.click('.qpic [data-v="3d"]'); await p.waitForTimeout(250);
     for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : '#panel [data-act="next"]'); await p.waitForTimeout(120); }
     s = await p.evaluate(() => ({ min: Math.min(...[...document.querySelectorAll('#panel .qc-a button')].map((x) => x.getBoundingClientRect().height)), over: document.documentElement.scrollWidth - innerWidth }));
     ok((await sstep(p)).kind === 'guided' && s.min >= 44 && s.over <= 0, `${w}x${h} Study: choices ${Math.round(s.min)} px tall, no sideways scroll`);
@@ -294,7 +300,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(s.top < s.ih && s.bottom > 0 && s.over <= 0, `${w}x${h} Test: after the click the answer and evidence are in view (top ${Math.round(s.top)} of ${s.ih})`);
     errs.push(...e); await b.close();
   }
-  { // no WebGL: Study and Test work with the chart and the cards
+  if (want('nogl2')) { // no WebGL: Study and Test work with the chart and the cards
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'about:blank' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/airspace/#study/1'); await ready(p);

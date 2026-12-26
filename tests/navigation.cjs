@@ -94,9 +94,9 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     let A = await lay('cross');
     ok(A.onMeridian && A.edgeOn && angd(A.inner, L.tc) < 0.6 && angd(A.outer, L.recip) < 0.6, `laid on 103°W, edge on the line: inner row ${A.inner.toFixed(1)} = the course, outer ${A.outer.toFixed(1)} = the reciprocal`);
     s = await answer(p, Math.round(L.recip), L.nm.toFixed(1));
-    ok(s.notes && s.notes[0] === 'reciprocal' && /reciprocal/.test(await p.textContent('.notes')), `reciprocal named (${s.notes})`);
+    ok(s.notes && s.notes[0] === 'reciprocal' && /reciprocal/.test(await p.textContent('.qc-res')), `reciprocal named (${s.notes})`);
     s = await answer(p, Math.round(L.tc), L.sm.toFixed(1));
-    ok(s.notes && s.notes.includes('sm') && /statute/.test(await p.textContent('.notes')), `statute miles named (${s.notes})`);
+    ok(s.notes && s.notes.includes('sm') && /statute/.test(await p.textContent('.qc-res')), `statute miles named (${s.notes})`);
     s = await answer(p, Math.round(L.mc), L.nm.toFixed(1));
     ok(s.notes && s.notes.includes('magnetic'), `magnetic course named (${s.notes})`);
     A = await lay('far');
@@ -351,8 +351,8 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     // ---- Part 5: the needle, which airplane, Morse, GPS
     await part('5');
     await go(p, await idx('5', "s.act === 'spin'")); await p.waitForTimeout(400);
-    await p.click('label:has([data-spin=stays])'); await p.click('[data-a=lock]'); await p.waitForTimeout(500);
-    let v = await ast(); ok(v.done && v.pick === 'stays', 'Part 5 predict: "the needle stays" is locked in and saved');
+    await p.click('[data-spin=stays]'); await p.waitForTimeout(500);
+    let v = await ast(); ok(v.done && v.pick === 'stays', 'Part 5 predict: one click on "the needle stays" answers and is saved');
     await go(p, await idx('5', "s.act === 'needle'")); await p.waitForTimeout(500);
     await act('setObs', [287]); await act('put', [287, 12]); v = await ast(); ok(v.cdi.flag === 'FROM' && Math.abs(v.cdi.dev) < 1 && v.tasks.from, 'Fly the Needle: on the 287 radial with 287 set: FROM, centered');
     await act('put', [107, 6]); v = await ast(); ok(v.cdi.flag === 'TO' && Math.abs(v.cdi.dev) < 1 && v.tasks.to, 'on the 107 radial with 287 set: TO, centered');
@@ -444,12 +444,13 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     const { b, p, errs: e } = await open({ w: 390, h: 844, url: 'navigation/#study/1', touch: true });
     await ready(p);
     ok(await p.evaluate(() => document.body.classList.contains('sheet-open')), 'phone: the lesson sheet starts open');
-    await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350);
-    ok(await p.evaluate(() => !document.body.classList.contains('sheet-open') && document.querySelector('#sheetbar .toggle').getAttribute('aria-expanded') === 'false'), 'tapping the bar lowers the sheet');
-    await p.tap('#world [data-swap]'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => document.body.classList.contains('swapped') && document.querySelector('#chartpane').getBoundingClientRect().top < document.querySelector('#world').getBoundingClientRect().top), 'Swap makes the chart the big view');
-    await p.tap('#chartpane [data-swap]'); await p.waitForTimeout(300);
-    await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350);
+    // a question stands under its picture: the bar over the picture changes it, and makes it bigger
+    const pic = () => p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), v = (q) => getComputedStyle(document.querySelector(q)).visibility === 'visible'; return { bar: r('.qpic').height, sheet: r('#sheetbar').height, world: v('#world'), chart: v('#chartpane'), h: r('#world').height, ch: r('#chartpane').height, top: r('#side').top, W: innerHeight }; });
+    let q = await pic(); ok(q.bar > 20 && !q.sheet && q.world && !q.chart && q.h > 150 && Math.abs(q.top - q.h) < 3, `phone: the question stands under the 3D picture (${Math.round(q.h)} of ${q.W} px)`);
+    await p.tap('.qpic [data-v=chart]'); await p.waitForTimeout(300); q = await pic(); ok(q.chart && !q.world, 'phone: "Chart" puts the chart over the question');
+    await p.tap('.qpic [data-v=big]'); await p.waitForTimeout(300); const h0 = q.ch; q = await pic(); ok(q.ch > h0 * 1.4 && q.sheet > 40 && !(await p.evaluate(() => document.body.classList.contains('sheet-open'))), `phone: "Bigger" puts the question aside for the whole chart (${Math.round(h0)} to ${Math.round(q.ch)} px)`);
+    await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); q = await pic(); ok(q.bar > 20 && !q.sheet, 'phone: a tap on the bar at the bottom brings the question back');
+    await p.tap('.qpic [data-v="3d"]'); await p.waitForTimeout(300);
     const gi = await stepOf(p, 'measure', 'guided'); await go(p, gi); await p.waitForTimeout(300);
     await p.tap('[data-act=plotter]'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => __nav.plotter.state.open && document.body.classList.contains('swapped') && !document.body.classList.contains('sheet-open')), 'Open the plotter on a phone: the chart becomes the big view and the sheet lowers');
@@ -462,8 +463,8 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await p.evaluate(() => { location.hash = 'study/2'; }); await p.waitForTimeout(400); await go(p, 0); await p.waitForTimeout(200);
     if (!(await p.evaluate(() => document.body.classList.contains('sheet-open')))) { await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); }
     const ids = await p.$$eval('[data-pick1]', (a) => a.map((x) => x.dataset.pick1)); await p.tap(`[data-pick1="${ids[0]}"]`); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => !document.body.classList.contains('sheet-open') && !document.body.classList.contains('swapped')), 'phone: after Predict, the sheet lowers so the 3D flight shows');
-    await p.tap('#navlog-btn'); await p.waitForTimeout(300);
+    q = await pic(); ok(q.world && !/swapped|pic-chart/.test(await p.evaluate(() => document.body.className)), 'phone: after Predict, the 3D flight shows over the answer');
+    await p.tap('.qpic [data-v=big]'); await p.waitForTimeout(300); await p.tap('#navlog-btn'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const c = document.querySelector('.nl-card').getBoundingClientRect(); return c.left >= -1 && c.right <= innerWidth + 1 && document.scrollingElement.scrollWidth <= innerWidth + 1; }), 'phone: the nav log fits the width (its table scrolls inside)');
     await b.close(); errs.push(...e);
   }

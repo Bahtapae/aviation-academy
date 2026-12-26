@@ -4,6 +4,8 @@
 //
 // Places: the practice area has its crossroads at [0, 0]; the airport has the runway's beginning at [0, 0] and the runway along +y.
 import { fly, follow, clamp, wrap, FT, KT, FIELD_FT, D2R } from './pilot.js';
+import { first, DRAWN } from './flights1.js';
+export { PATTERN, TAXI, PLEGS, patternLine } from './flights1.js';
 
 // 4,500 feet on the altimeter for the high exercises, 2,300 feet for the low ones (the land is 1,450 feet above the sea)
 export const HI = 3050, LOW = 850;
@@ -182,7 +184,8 @@ const FLIGHTS = {
     k.mark('power'); u.thr = 0; u.thrRate = 1.6; if (k.since('power') < .7) return; k.mark('wings'); u.bank = 0; u.rollRate = 26; if (Math.abs(o.bank) > 9 && k.since('nose') < 0) return; k.mark('nose'); if (k.since('back') < 0) { u.pitch = 1; u.pitchRate = 6.5; } if (o.pitch > -1 && o.ias < 108) { k.mark('back'); u.pitch = undefined; u.alt = (k.mem.a ??= o.alt + 20); u.maxFpm = 300; u.spd = 95; u.thr = undefined; } } }),
 };
 
+Object.assign(FLIGHTS, first({ off, land, glide, roll, flare }));
 const made = new Map();
-export const NAMES = Object.keys(FLIGHTS);
-export function flight(name, opt) { const key = name + (opt ? JSON.stringify(opt) : ''); if (!made.has(key)) { if (!FLIGHTS[name]) throw new Error('no flight ' + name); made.set(key, fly(FLIGHTS[name](opt || {}))); } return made.get(key); }
+export const NAMES = [...Object.keys(FLIGHTS), ...Object.keys(DRAWN)];
+export function flight(name, opt) { const key = name + (opt ? JSON.stringify(opt) : ''); if (!made.has(key)) { if (DRAWN[name]) { made.set(key, DRAWN[name](opt || {})); return made.get(key); } if (!FLIGHTS[name]) throw new Error('no flight ' + name); made.set(key, fly(FLIGHTS[name](opt || {}))); } return made.get(key); }
 export { FLIGHTS, turned };

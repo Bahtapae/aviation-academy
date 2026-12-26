@@ -115,13 +115,13 @@ const path = require('path');
   await p.click('#bstart [data-mode=test]');
   const tdeck = (await st()).ids; let tr = 0;
   for (let k = 0; k < 3; k++) { const a = await p.evaluate(() => { const c = __c172; return c.PARTS.find((x) => x.id === c.basics.state.card).q.answer; }); const pick = k === 1 ? (a + 1) % 4 : a; if (pick === a) tr++; await p.click(`#panel [data-c="${pick}"]`); await p.click('#panel [data-next]'); }
-  ok((await p.locator('#panel [data-exit]').textContent()) === 'Pause', 'during a test, the leave button says Pause');
+  ok((await p.locator('#panel [data-exit]').textContent()) === 'Stop for now', 'during a test, the leave button says Stop for now');
   await p.click('#panel [data-exit]'); await arrive();
   const pz = await p.evaluate(() => ({ small: document.querySelector('#bstart [data-mode=test] small').textContent, where: document.querySelector('#bstart .where').textContent, run: JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run }));
   ok(pz.small === 'Resume at question 4' && pz.where.includes(`paused after 3 of ${N} questions (${tr} right so far)`) && pz.run && pz.run.done === 3 && pz.run.ids.join() === tdeck.join(), `after Pause, the start offers to resume at question 4 and the test is saved (${pz.small} | ${pz.where})`);
   await p.click('#bstart [data-mode=test]');
   const rz = await st();
-  ok(rz.i === 3 && rz.ids.join() === tdeck.join() && rz.score.asked === 3 && rz.score.right === tr && (await p.locator('#panel .bprog').textContent()).includes(`4 of ${N} · ${tr} right`), 'Resume opens question 4 of the same test, with the same score');
+  ok(rz.i === 3 && rz.ids.join() === tdeck.join() && rz.score.asked === 3 && rz.score.right === tr && /^Question 4 of/.test((await p.locator('#panel .qc-n').textContent()).trim()), 'Resume opens question 4 of the same test, with the same score');
   await p.click('#panel [data-exit]'); await arrive();
   await p.click('#bstart [data-newtest]');
   const nz = await st(), nrun = await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run || null);

@@ -161,6 +161,7 @@ html #fade{background:#FFFFFF}
 /* ---------- the question card (assets/question.css): in front of the view, or beside it when a storm is outside ---------- */
 .study.qc-panel .sheet-handle{display:none}
 :is(.study.qc-panel,#_#_#_#_){padding:0!important;background:#fff;border-radius:12px}
+/* the way out stays clear above the veil behind a card in the middle */body:has(.study.qc-mid) :is(#title,#tools){z-index:5}
 .study.qc-panel .study-body{padding:16px 20px 0;border-radius:inherit}.study.qc-mid .study-body{padding:22px 30px 0}
 .study.qc-panel[data-mode=side]{bottom:auto;max-height:calc(100vh - 84px)}
 .study .qc .qc-sit small{display:block;margin-top:5px;font-size:13px;color:#4E5A63}

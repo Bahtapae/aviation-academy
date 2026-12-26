@@ -38,9 +38,9 @@ export async function createView({ canvas, labels, base, art, low = false }) {
   let landObjs = []; let sc = null, land = null, kind = '', wind = [0, 0]; const over = new THREE.Group();
   function drop(s) { s.traverse((o) => { if (o === craft) return; o.geometry?.dispose?.(); for (const m of [].concat(o.material || [])) { for (const k of ['map', 'bumpMap']) m[k]?.dispose?.(); m.dispose?.(); } }); }
   function setGround(k, w = [0, 0]) {
-    if (k === 'high') k = 'practice'; if (k === kind && w[0] === wind[0] && w[1] === wind[1]) return; if (sc) { sc.remove(craft, dome, clouds, veil, wisps, over, sun, sun.target, hemi, blob); drop(sc); } kind = k; wind = w; sc = new THREE.Scene(); sc.environment = env; sc.environmentIntensity = .60; sc.fog = new THREE.FogExp2(SKY.hor, .000085);
+    if (k === 'high') k = 'practice'; if (k === kind && w[0] === wind[0] && w[1] === wind[1]) return; if (sc) { sc.remove(craft, FG, TG, dome, clouds, veil, wisps, over, sun, sun.target, hemi, blob); drop(sc); } kind = k; wind = w; sc = new THREE.Scene(); sc.environment = env; sc.environmentIntensity = .60; sc.fog = new THREE.FogExp2(SKY.hor, .000085);
     const G = GROUNDS[k]; land = makeFinal({ ground: { ...G, px: low ? 2048 : 4096, wind: clamp(w[1] / 18, .12, 1), windTo: (w[0] + 180) % 360 } }, { sc, mood: SKY, night: false, storm: false, dur: 1 }); if (G.grass) markers(sc); landObjs = sc.children.slice(); for (const o of landObjs) o.userData.far = o.isMesh && o.material?.fog === false;
-    sc.add(dome, clouds, veil, wisps, over, craft, blob, sun, sun.target, hemi); fog(inFog); dirty = true;
+    sc.add(dome, clouds, veil, wisps, over, craft, FG, TG, blob, sun, sun.target, hemi); fog(inFog); dirty = true;
   }
   function markers(s) { const g = new THREE.ConeGeometry(.55, .9, 12), m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .8 }), n = 34, im = new THREE.InstancedMesh(g, m, n * 2 + 14), mx = new THREE.Matrix4(); let i = 0; for (let y = 0; y < n; y++) for (const x of [-15, 15]) im.setMatrixAt(i++, mx.makeTranslation(x, .4, -y * 28)); for (let q = 0; q < 7; q++) for (const y of [-1, 926]) im.setMatrixAt(i++, mx.makeTranslation(-12 + q * 4, .4, -y)); im.frustumCulled = false; im.castShadow = true; s.add(im); }
 
@@ -83,6 +83,29 @@ export async function createView({ canvas, labels, base, art, low = false }) {
   const windOn = (o) => { ws = o; WG.visible = !!o; dirty = true; };                       // { at: [x, y], span, up, len, w }
   function windAt(t) { if (!ws || !wind[1]) { WG.visible = false; return; } WG.visible = true; const a = (wind[0] + 180) * D, v = wind[1] * .514 * (ws.k || 3), S = ws.span || 1600, c = ws.at || [pose.x, pose.y]; wq.setFromAxisAngle(wv.set(0, 1, 0), -a); for (let i = 0; i < WN; i++) { const s = ((hash(i * 3.3) * S + t * v) % S) - S / 2, r = (hash(i * 7.9 + 1) - .5) * S, x = c[0] + Math.sin(a) * s + Math.cos(a) * r, y = c[1] + Math.cos(a) * s - Math.sin(a) * r, k = Math.min(1, (S / 2 - Math.abs(s)) / (S * .12)); wm.compose(B(x, y, (ws.up ?? 60) * (.4 + hash(i) * 1.2)), wq, new THREE.Vector3((ws.w || 3) * k, 1, (ws.len || 90) * k)); WG.setMatrixAt(i, wm); } WG.instanceMatrix.needsUpdate = true; }
 
+  // ---- a fire in the engine: flames and smoke that come out under the nose and at its sides, and are blown back by the wind of the flight.
+  // fire([flames 0..1, smoke 0..1]); while the airplane stands, they rise
+  const puff = (stops) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = i ? 20 : 0, x = 64 + Math.cos(a) * r, y = 64 + Math.sin(a) * r, R = i ? 26 + 10 * hash(i) : 46, e = g.createRadialGradient(x, y, 0, x, y, R); stops.forEach(([k, q]) => e.addColorStop(k, q)); g.fillStyle = e; g.fillRect(0, 0, 128, 128); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const FG = new THREE.Group(), nose = (() => { craft.updateMatrixWorld(true); const c = craft.worldToLocal(np.partBox('Propeller').getCenter(new THREE.Vector3())); return c; })(); FG.visible = false; let burn = null;
+  { const st = puff([[0, 'rgba(255,255,255,.34)'], [.6, 'rgba(255,255,255,.12)'], [1, 'rgba(255,255,255,0)']]), fl = puff([[0, 'rgba(255,214,120,.75)'], [.35, 'rgba(255,122,24,.5)'], [1, 'rgba(210,40,0,0)']]);
+    for (let i = 0; i < 74; i++) { const s = i < 44, m = new THREE.Sprite(new THREE.SpriteMaterial({ map: s ? st : fl, color: s ? '#34383b' : '#ffffff', transparent: true, depthWrite: false, fog: false, toneMapped: false, ...(s ? {} : { blending: THREE.AdditiveBlending }) })); m.userData = { smoke: s, k: s ? i / 44 : (i - 44) / 30, a: hash(i * 3.1), b: hash(i * 5.7 + .3), c: hash(i * 7.9 + .6) }; m.renderOrder = s ? 6 : 7; FG.add(m); } }
+  const _w = new THREE.Vector3();
+  function burnAt(t) {
+    FG.visible = !!burn && (burn[0] > .02 || burn[1] > .02); if (!FG.visible) return; const v = pose.ias || 0, go = clamp(v / 60, 0, 1), side = [-1, 1];
+    for (const m of FG.children) {
+      const u = m.userData, k = (u.k + t * (u.smoke ? .55 : 1.7) + u.a) % 1, L = u.smoke ? lerp(1.2, 15, go) : lerp(.35, 2.6 + .9 * burn[0], go), sd = side[u.b > .5 ? 1 : 0], low = u.c < .6;
+      // out of the cooling air opening below, and at the seams of the hood on both sides
+      _w.set(nose.x - .95 - k * L * go - u.a * .5, nose.y + (low ? -.52 : .12 + .2 * u.a) + (u.smoke ? k * lerp(4.2, .9, go) : k * lerp(1.1, .16, go)) + (u.b - .5) * .3 * k * 3, nose.z + (low ? (u.b - .5) * .7 : sd * .56) + (u.a - .5) * k * (u.smoke ? 1.9 : .5) + sd * k * .5 * go); craft.localToWorld(_w); m.position.copy(_w);
+      m.scale.setScalar((u.smoke ? .5 + k * lerp(2.2, 3.4, go) : (.62 - .4 * k) * (.55 + .6 * burn[0])) * size); m.material.rotation = u.b * 6 + t * (u.a - .5) * 1.6; m.material.opacity = (u.smoke ? burn[1] * .9 * Math.min(1, k * 7) * (1 - k) ** 1.2 : burn[0] * .95 * Math.min(1, k * 9) * (1 - k) ** .8);
+    }
+    dirty = true;
+  }
+  const fire = (o) => { burn = o; if (!o) FG.visible = false; dirty = true; };
+
+  // ---- a second airplane that stands still in the air: other({ x, y, up, hdg, pitch, bank, size })
+  const TG = new THREE.Group(); TG.visible = false; let twin = null;
+  const other = (q) => { TG.visible = !!q; dirty = true; if (!q) return; if (!twin) { twin = inner.clone(true); TG.add(twin); } TG.position.copy(B(q.x, q.y, q.up)); TG.rotation.set((q.bank || 0) * D, (90 - (q.hdg || 0)) * D, (q.pitch || 0) * D, 'YZX'); TG.scale.setScalar(q.size || size); };
+
   // ---- labels: HTML over the picture, at a place on the land or on the airplane
   const tags = new Map(), untag = (id) => { tags.get(id)?.el.remove(); tags.delete(id); };
   const tag = (id, text, at, cls = '', press) => { let t = tags.get(id); if (!t) { t = { el: document.createElement(press ? 'button' : 'span') }; if (press) { t.el.type = 'button'; t.el.onclick = () => press(id); } t.el.className = 'tag'; labels.appendChild(t.el); tags.set(id, t); } t.el.className = 'tag ' + cls; if (t.text !== text) { t.text = text; t.el.textContent = text; } t.at = at; dirty = true; return t; };
@@ -92,10 +115,10 @@ export async function createView({ canvas, labels, base, art, low = false }) {
   const fog = (k) => { inFog = k; if (!sc) return; uSky.fog.value = Math.min(1, k * 3.2); sc.fog.color.set(SKY.hor).lerp(uSky.grey.value, k); sc.fog.density = lerp(.000085, .013, k * k); clouds.visible = k < .6; sc.environmentIntensity = lerp(.6, .5, k); sun.intensity = lerp(2.5, .5, k); hemi.intensity = lerp(.95, 1.5, k); wisps.visible = veil.visible = k > .05; veil.material.uniforms.k.value = Math.min(1, k * 1.04); for (const o of landObjs) o.visible = o.userData.far ? k < .2 : k < .97; dirty = true; };
   function resize(w, h) { if (!w || !h) return; if (w !== W || h !== H) { W = w; H = h; R.setSize(w, h, false); dirty = true; } }
   let tNow = 0; function render(t = 0, dt = 0, force) {
-    tNow = t; place(dt); if (ws) { windAt(t); dirty = true; } if (inFog > .05) { for (const m of wisps.children) { const u = m.userData, a = (u.a) * D, s = ((u.k * 160 - t * 28) % 160 + 160) % 160 - 60; const f = pose.hdg * D; m.position.set(craft.position.x + Math.sin(f) * s + Math.cos(f) * Math.sin(a) * 24, craft.position.y + u.h, craft.position.z - Math.cos(f) * s + Math.sin(f) * Math.sin(a) * 24); m.material.opacity = .34 * inFog * Math.min(1, (100 - Math.abs(s - 20)) / 50); } dirty = true; }
+    tNow = t; place(dt); if (ws) { windAt(t); dirty = true; } if (burn) burnAt(t); if (inFog > .05) { for (const m of wisps.children) { const u = m.userData, a = (u.a) * D, s = ((u.k * 160 - t * 28) % 160 + 160) % 160 - 60; const f = pose.hdg * D; m.position.set(craft.position.x + Math.sin(f) * s + Math.cos(f) * Math.sin(a) * 24, craft.position.y + u.h, craft.position.z - Math.cos(f) * s + Math.sin(f) * Math.sin(a) * 24); m.material.opacity = .34 * inFog * Math.min(1, (100 - Math.abs(s - 20)) / 50); } dirty = true; }
     if (veil.visible) { veil.position.copy(cam.position); veil.scale.setScalar(Math.max(60, cam.position.distanceTo(craft.position) + 45)); }
     dome.position.copy(cam.position); clouds.position.copy(cam.position); clouds.position.y -= Math.min(cam.position.y, 4000) * .0; if (disc) { const on = (pose.rpm ?? 2300) > 300; disc.visible = on; prop.visible = !on; if (on) disc.rotation.z = (t * 21) % (Math.PI * 2); }
     if (!dirty && !force) return false; land?.update(t, cam, H / 2 / Math.tan(cam.fov * D / 2)); R.render(sc, cam); putTags(); dirty = false; return true;
   }
-  return { R, cam, tags, np, craft, inner, view, pose, setGround, put, render, resize, fog, ribbon, ring, line, arrow, add, del, clear, tag, untag, windOn, project, onPlane, touch: () => { dirty = true; }, setSize: (k) => { size = k; }, get size() { return size; }, get kind() { return kind; }, get wh() { return [W, H]; }, smooth, get scene() { return sc; }, flat, strip, B };
+  return { R, cam, tags, np, craft, inner, view, pose, setGround, put, render, resize, fog, fire, other, ribbon, ring, line, arrow, add, del, clear, tag, untag, windOn, project, onPlane, touch: () => { dirty = true; }, setSize: (k) => { size = k; }, get size() { return size; }, get kind() { return kind; }, get wh() { return [W, H]; }, smooth, get scene() { return sc; }, flat, strip, B };
 }

@@ -5,6 +5,7 @@
 //   gauge   tap the right instrument: a, whys { id: text }
 //   order   tap the steps in the right order, then watch them flown: items, film
 //   fly     the student flies: task (flights of tasks.js), goal [lines]
+//   drill   the controls of an airplane in trouble: sim 'spin' or 'fire', rows [[name, [[key, text]]]] (drill.js)
 //   sort    things into boxes (from Section 1)
 import { esc, h, pop, shuffle, focus, phone } from '../becoming/ui.js';
 import { Q, ask, choices, picked as told, verdict, again, check as checkIt } from '../becoming/card.js';
@@ -13,10 +14,11 @@ import { stage } from './stage3d.js';
 import { cell, ORDER, NAME } from '../fly/panel.js';
 import { flyIt } from './flyit.js';
 import { TASKS } from './tasks.js';
+import { drill } from './drill.js';
 
 const more = (l) => (l.some(Boolean) ? `<p class="qc-more">${l.filter(Boolean).map(([at, t]) => `<button type="button" ${at}>${esc(t)}</button>`).join('')}</p>` : '');
 // the scene of a step: its own words laid over it when a film changes a part of it
-const film = (S, s, f) => { const c = { ...s.show, cap: null, at: undefined, ...f }; if (c.from == null && c.to == null) c.from = 0; S.show({ ...c, id: s.id }); return S.play({}); };
+const film = (S, s, f) => { const c = { ...s.show, cap: null, at: undefined, ...(f.flight ? { sample: null, over: null, fire: null } : f.sample ? { flight: null } : {}), ...f }; if (c.from == null && c.to == null) c.from = 0; S.show({ ...c, id: s.id }); return S.play({}); };
 const open3d = (X) => { const S = stage().mount(X.scene); S.show({ ...X.s.show, id: X.s.id }); if (X.s.show.run) S.play({ loop: X.s.show.loop, wait: true }); return S; };
 
 // ---------------------------------------------------------------- a question about the picture
@@ -77,7 +79,7 @@ function order(X) {
     if (k !== i) { miss++; pop(b, 'shake'); ans.innerHTML = again(s.items[k][2] || s.hint); X.told(); X.see(); return; }
     i++; b.disabled = true; b.classList.add('right'); b.querySelector('b').textContent = i; ans.innerHTML = `<p class="set"><b>${i}. ${esc(s.items[k][0])}</b> ${esc(s.items[k][1])}</p>`; X.live(ans.textContent); if (i < N) return X.see(ans);
     X.card(true); fb.querySelector('.qc-order').replaceWith(h(`<ol class="line">${s.items.map(([a, t]) => `<li><span><b>${esc(a)}</b> ${esc(t)}</span></li>`).join('')}</ol>`));
-    ans.innerHTML = verdict(miss === 0, s.why, miss ? 'Now it is in the right order.' : '', { word: miss ? `${miss} ${miss === 1 ? 'mistake' : 'mistakes'}.` : null, more: more([s.film && ['data-f', 'See it flown again']]) }); X.told(); done(miss ? 0 : 1, 1); X.see(); if (s.film) film(S, s, s.film);
+    ans.innerHTML = verdict(miss === 0, s.why, miss ? 'Now it is in the right order.' : '', { word: miss ? `${miss} ${miss === 1 ? 'mistake' : 'mistakes'}.` : null, more: more([s.film && ['data-f', s.film.flight || s.show.flight ? 'See it flown again' : 'See it again']]) }); X.told(); done(miss ? 0 : 1, 1); X.see(); if (s.film) film(S, s, s.film);
   }
   fb.onclick = (e) => { const b = e.target.closest('[data-o]'); if (b) return tap(+b.dataset.o); if (e.target.closest('[data-f]')) { film(S, s, s.film); if (phone()) X.see(X.scene); } };
   return { state: () => ({ i, miss }), solve(wrong) { if (wrong) tap(N - 1); while (i < N) tap(i); } };
@@ -97,4 +99,4 @@ function fly(X) {
   fb.onclick = (e) => { if (e.target.closest('[data-start]')) { if (!G) return; fb.querySelector('.qc-foot').remove(); fb.querySelector('.qc-more')?.remove(); fb.querySelector('.qc-do span').textContent = 'You have the controls.'; G.start(); if (phone()) X.see(X.scene); focus(S.$('.fl-stick')); return; } if (e.target.closest('[data-again]')) { over = false; X.card(false); fb.innerHTML = intro(); ready(); fb.querySelector('[data-start]')?.click(); return; } if (e.target.closest('[data-film]')) { G?.stop(); film(S, s, s.film).then(() => { if (!over && X.scene.isConnected && !G?.going) ready(); }); if (phone()) X.see(X.scene); } };
   return { leave() { G?.stop(); }, state: () => ({ going: !!G?.going, over, res }), get G() { return G; }, begin() { fb.querySelector('[data-start],[data-again]').click(); }, solve() { G.robot(); fb.querySelector('[data-start]').click(); S.manual(true); for (let i = 0; i < 6000 && !over; i++) S.live?.step(1 / 60); S.manual(false); return res; } };
 }
-export const KINDS = { ...OLD, pick, dial, place, gauge, order, fly };
+export const KINDS = { ...OLD, pick, dial, place, gauge, order, fly, drill };

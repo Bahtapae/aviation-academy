@@ -1,6 +1,8 @@
-// Section 12, the Test: 45 questions with three answers, five for each part. a: the right one (0..2; the order is mixed on the page).
+// Section 12, the Test: 85 questions with three answers, five for each part (the first eight parts: bank1.js). One test takes 45 of them. a: the right one (0..2; the order is mixed on the page).
 // why: one line for each answer. p: the Study part, s: the exercise, v: the video, src: keys of sources.js.
+import { BANK1 } from './bank1.js';
 export const BANK = [
+  ...BANK1,
   // ---- part 1: steep turns
   { id: 'q01', p: 1, s: 'same', v: [1, 1], topic: 'Steep turns', q: 'On the flight test, how exact must the bank be in a steep turn?', c: ['45 degrees, 5 more or less', '60 degrees, 5 more or less', '30 degrees, 10 more or less'], a: 0, why: ['And the altitude within 100 feet, the speed within 10 knots, the heading at the end within 10 degrees.', 'That is steeper than the private pilot test asks for.', '30 degrees is a normal turn, not a steep one.'], src: ['acs'] },
   { id: 'q02', p: 1, s: 'load', v: [1, 2], topic: 'Load factor', q: 'You hold your altitude in a turn with 60 degrees of bank. A bag of 30 pounds lies behind you. How heavy does it feel?', c: ['60 pounds', '30 pounds', '42 pounds'], a: 0, why: ['At 60 degrees in a level turn, the load factor is 2. Everything weighs twice as much.', 'Only in straight and level flight.', 'That would be the load at 45 degrees: 1.41.'], src: ['phak5', 'afh10'] },

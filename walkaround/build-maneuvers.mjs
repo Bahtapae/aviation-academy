@@ -11,7 +11,7 @@ const own = { name: 'own', setup(b) { b.onResolve({ filter: OWN }, (a) => { cons
 const VIX = '../content/maneuvers/videos/index.json', vids = fs.existsSync(VIX) ? JSON.parse(fs.readFileSync(VIX, 'utf8')).modules.flatMap((m) => m.videos.map((v) => v.id.replace(/^mn-/, ''))) : [];
 const r = await esbuild.build({ entryPoints: ['src/maneuvers/main.js'], bundle: true, format: 'iife', minify: !process.env.DEBUG, target: 'es2020', write: false, legalComments: 'none', plugins: [own], define: { __KEY__: '"aviation-academy-maneuvers-v1"', __VIDS__: JSON.stringify(vids) } });
 const js = r.outputFiles[0].text;
-const desc = 'Section 12 of the ground school: the flying exercises of the FAA flight test in 3D. Steep turns, stalls, ground reference, slips, short and soft fields, instruments, unusual attitudes. Watch, decide, and fly them yourself.';
+const desc = 'Section 12 of the ground school: learn to fly the Cessna in 3D, from the first takeoff, the traffic pattern and the landing to the exercises of the FAA flight test: slow flight, stalls, spins, steep turns, slips, short and soft fields, instruments. Watch, decide, and fly them yourself.';
 let html = fs.readFileSync('becoming.html', 'utf8').replace('<script>/*BUNDLE*/</script>', '<script src="app.js" defer></script>');
 const swap = (a, b) => { if (!html.includes(a)) throw new Error('not in becoming.html: ' + a); html = html.replace(a, () => b); };
 swap('<title>' + /<title>([^<]*)<\/title>/.exec(html)[1] + '</title>', '<title>Flying exercises: Study and Test | Section 12</title>');

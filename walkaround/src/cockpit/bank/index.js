@@ -58,4 +58,4 @@ export { SUBTOPICS, OBJECTIVES, OUT_OF_SCOPE, DOCS, LESSONS, GUIDED, LINKS };
 export { BOOKS } from './sources.js';
 
 export const PHASES = { preflight: 'Before the flight', departure: 'Departure', enroute: 'En route', arrival: 'Arrival', general: 'Any phase' };
-export const SOURCE_LABELS = { official: 'Official FAA sample', published: 'Published study-book question', original: 'Original FAA-aligned practice' };
+export const SOURCE_LABELS = { official: 'Official FAA sample', published: 'Published study-book question', original: 'Our own question' };

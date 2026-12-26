@@ -7,7 +7,7 @@ const path = require('path');
 const res = [], errsAll = [];
 const PART = process.argv[2] || 'all', want = (k) => PART === 'all' || PART === k, FROM = +(process.argv[3] || 0), MANY = +(process.argv[4] || 9);
 const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
-const ORDER = ['Becoming a private pilot', 'Airplane basics', 'How airplanes fly', 'Aircraft systems and manuals', 'Weight, balance, and performance', 'Weather and weather reports', 'Airports and radio communication', 'Airspace and the rules of the air', 'Charts and navigation', 'Pilot judgment and risk', 'Planning a complete flight'];
+const ORDER = ['Becoming a private pilot', 'Airplane basics', 'How airplanes fly', 'Aircraft systems and manuals', 'Weight, balance, and performance', 'Weather and weather reports', 'Airports and radio communication', 'Airspace and the rules of the air', 'Charts and navigation', 'Pilot judgment and risk', 'Planning a complete flight', 'Flying exercises'];
 
 // what a student does on each Study step to see its result
 const DO = {
@@ -30,10 +30,10 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     const { b, p, errs } = await open({ url: 'index.html#/', keep });
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ n: l.querySelector('.wp')?.textContent, t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
-    ok(rows.length === 11 && rows.every((r, i) => r.t === ORDER[i] && r.n === String(i + 1)), `course lists 11 sections in the new order: ${rows.map((r) => r.n + ' ' + r.t).join(' | ')}`);
+    ok(rows.length === 12 && rows.every((r, i) => r.t === ORDER[i] && r.n === String(i + 1)), `course lists 12 sections in the new order: ${rows.map((r) => r.n + ' ' + r.t).join(' | ')}`);
     ok(rows[1].s === 'Complete: best test 50 of 55', `Airplane Basics progress follows it to Section 2 (“${rows[1].s}”)`);
     ok(rows[9].s === '3 practice questions', `Pilot Judgment progress follows it to Section 10 (“${rows[9].s}”)`);
-    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,8,9,10,11', `all 11 sections are open (${rows.filter((r) => r.open).map((r) => r.n)})`);
+    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,8,9,10,11,12', `all 12 sections are open (${rows.filter((r) => r.open).map((r) => r.n)})`);
     await p.goto('http://site.test/index.html#/course/3'); await p.waitForSelector('#start-flight-aero');
     ok(/Section 3/.test(await p.textContent('.crumbs')), 'Section 3 page is How Airplanes Fly');
     ok((await p.getAttribute('.sec-nav-prev', 'href')) === 'course/basics/' && /Airplane basics/.test(await p.textContent('.sec-nav-prev')), 'Section 3 “Previous” goes to Section 2, Airplane basics');

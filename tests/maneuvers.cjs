@@ -1,4 +1,4 @@
-// Section 12, Flying exercises (maneuvers/): every exercise done wrong and right without 3D (the still pictures); in 3D the ten flights with a
+// Section 12, Flying exercises (maneuvers/): every exercise done wrong and right without 3D (the still pictures); in 3D the nineteen flights with a
 // robot pilot, a flight by keys and by finger, a film and the views; and the test of 45 questions; on a computer and two phones.
 // Needs `python3 -m http.server 8765` at the root of the repo. About two minutes.   node tests/maneuvers.cjs [computer|phone|small|3d ...]
 const { chromium } = require('playwright');
@@ -12,9 +12,9 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
 
   const run = async (name, vp, extra) => {
     if (!wants(name)) return; const { c, p, err } = await page(name, vp, { reducedMotion: 'reduce', ...extra }, '/maneuvers/?no3d'), { wide, st, ts, go } = tools(p);
-    t(await p.locator('.pc').count() === 9, name + ' nine parts'); t(await wide() <= 0, name + ' first page too wide');
+    t(await p.locator('.pc').count() === 17, name + ' seventeen parts'); t(await wide() <= 0, name + ' first page too wide');
     for (const im of await p.locator('.pc img').all()) { await im.scrollIntoViewIfNeeded(); } await p.waitForFunction(() => [...document.images].every((i) => i.complete)); t(await p.evaluate(() => [...document.images].every((i) => i.naturalWidth > 0)), name + ' pictures of the parts');
-    const all = await p.evaluate(() => { __mn.stage().manual(true); return __mn.PARTS.flatMap((P) => P.steps.map((s) => [P.id, s.id, s.kind])); }); t(all.length === 75, name + ' exercises ' + all.length);
+    const all = await p.evaluate(() => { __mn.stage().manual(true); return __mn.PARTS.flatMap((P) => P.steps.map((s) => [P.id, s.id, s.kind])); }); t(all.length === 168, name + ' exercises ' + all.length);
     for (const [P, id, kind] of all) {
       for (const w of [1, 0]) {
         await p.evaluate((h) => { location.hash = h; }, `study/${P}/${id}`); await p.waitForFunction((q) => __mn.study.state().step === q, id); if (!w) await p.evaluate(([a, i]) => __mn.study.open(a, i), [P, id]);
@@ -27,11 +27,11 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       }
       const s = await p.evaluate((i) => __mn.store.data.study[i], id); t(s && (kind === 'fly' || s.ok === s.of), `${name} ${id} best kept ${JSON.stringify(s)}`);
     }
-    await go('study'); await p.waitForFunction(() => __mn.study.state().home); t((await st()).done === 75, name + ' all done'); t(await p.locator('.fin a[href="#test"]').count() === 1, name + ' the way to the test');
+    await go('study'); await p.waitForFunction(() => __mn.study.state().home); t((await st()).done === 168, name + ' all done'); t(await p.locator('.fin a[href="#test"]').count() === 1, name + ' the way to the test');
     // real fingers
     await go('study/1/before'); await p.locator('.bin').first().click(); t(await p.locator('.verdict').count() === 1, name + ' sort by click'); await go('study/1/pull'); await p.locator('.qc-a button').nth(1).click(); t(await p.locator('.verdict').count() === 1, name + ' answer by click');
     await go('study/1/load'); const v0 = (await st()).x.v; await p.locator('.fb input[type=range]').focus(); await p.keyboard.press('ArrowRight'); t((await st()).x.v === v0 + 1, name + ' slider by key'); await go('study/2/where'); await p.locator('.fb button, .scene button').first().click(); await go('study/2/cure'); await p.locator('.qc-order button', { hasText: 'Nose down' }).click(); t((await st()).x.i === 1, name + ' order by click ' + JSON.stringify((await st()).x));
-    await p.reload(); await p.waitForFunction(() => window.__mn); t((await st()).step === 'cure', name + ' the same place after a reload'); t(await p.evaluate((k) => Object.keys(JSON.parse(localStorage.getItem(k)).study).length, KEY) === 75, name + ' saved');
+    await p.reload(); await p.waitForFunction(() => window.__mn); t((await st()).step === 'cure', name + ' the same place after a reload'); t(await p.evaluate((k) => Object.keys(JSON.parse(localStorage.getItem(k)).study).length, KEY) === 168, name + ' saved');
     // the test, all 45 with real clicks: every 5th one wrong
     await go('test'); await p.locator('[data-act="start"]').click();
     for (let i = 0; i < 45; i++) {
@@ -39,8 +39,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       if (i === 7) { await p.reload(); await p.waitForFunction(() => window.__mn); t((await ts()).at === 7 && await p.locator('.verdict').count() === 1, name + ' place kept after a reload'); }
       t((await p.locator('.qc-res').textContent()).length > 18, `${name} ${s.id} reason`); t(await wide() <= 0, `${name} ${s.id} too wide`); if (i === 3) await p.keyboard.press('Enter'); else await p.locator('[data-act="next"]').click();
     }
-    const best = await p.evaluate(() => __mn.store.data.testBest); await p.waitForSelector('.passline'); t(best >= 35 && best <= 37, name + ' best ' + best); t(await p.locator('.passline').getAttribute('data-pass') === '1', name + ' passed'); t(await p.locator('.byp li').count() === 9, name + ' by topic'); t(await p.locator('.missed li').count() === 45 - best, name + ' missed list');
-    const links = await p.evaluate(() => [...document.querySelectorAll('.missed a')].map((a) => a.getAttribute('href'))); t(links.length >= 45 - best && links.every((h) => /^#study\/\d\/[\w-]+$/.test(h) || /^\.\.\/course\/maneuvers\/#video-mn-\d-v\d$/.test(h)), name + ' links of the missed ones');
+    const best = await p.evaluate(() => __mn.store.data.testBest); await p.waitForSelector('.passline'); t(best >= 35 && best <= 37, name + ' best ' + best); t(await p.locator('.passline').getAttribute('data-pass') === '1', name + ' passed'); t(await p.locator('.byp li').count() === 17, name + ' by topic'); t(await p.locator('.missed li').count() === 45 - best, name + ' missed list');
+    const links = await p.evaluate(() => [...document.querySelectorAll('.missed a')].map((a) => a.getAttribute('href'))); t(links.length >= 45 - best && links.every((h) => /^#study\/\d+\/[\w-]+$/.test(h) || /^\.\.\/course\/maneuvers\/#video-mn-\d+-v\d$/.test(h)), name + ' links of the missed ones');
     t(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('aviation-academy-mistakes-v1')).items).length) === 45 - best, name + ' the mistakes are on the list'); t(!err.length, name + ' errors: ' + [...new Set(err)].slice(0, 3).join(' | ')); await c.close();
   };
   await Promise.all([run('computer', { width: 1280, height: 800 }, {}), run('phone', { width: 390, height: 844 }, { isMobile: true, hasTouch: true }), run('small', { width: 320, height: 640 }, { isMobile: true, hasTouch: true })]);
@@ -57,7 +57,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     if (!extra.hasTouch) { await p.keyboard.down('ArrowRight'); await p.evaluate(() => { for (let i = 0; i < 45; i++) __mn.stage().live.step(1 / 30); }); await p.keyboard.up('ArrowRight'); const q = await p.evaluate(() => __mn.study.x.G.st.bank); t(q > 15, `${name} right arrow banks to the right: ${q.toFixed(0)}`); await p.keyboard.down('ArrowDown'); const a = await p.evaluate(() => { const s = __mn.study.x.G.st, x = s.pitch; for (let i = 0; i < 30; i++) __mn.stage().live.step(1 / 30); return s.pitch - x; }); await p.keyboard.up('ArrowDown'); t(a > 1, `${name} arrow down pulls the nose up: ${a.toFixed(1)}`); }
     else { const box = await p.locator('.fl-stick').boundingBox(); await p.locator('.fl-stick').dispatchEvent('pointerdown', { pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: box.x + box.width * .92, clientY: box.y + box.height / 2 }); const q = await p.evaluate(() => { for (let i = 0; i < 45; i++) __mn.stage().live.step(1 / 30); return __mn.study.x.G.st.bank; }); t(q > 15, `${name} the pad banks to the right: ${q.toFixed(0)}`); }
     t(await seen() > 40, name + ' the airplane is in the picture while you fly'); await go('study/1/lead'); t(!(await st()).x.going && !await p.locator('.s3-fly').isVisible(), name + ' leaving the flight stops it');
-    // the ten flights, flown to the end by the robot pilot with the student's own controls
+    // the nineteen flights, flown to the end by the robot pilot with the student's own controls
     for (const [P, id] of await p.evaluate(() => __mn.PARTS.flatMap((P) => P.steps.filter((s) => s.kind === 'fly').map((s) => [P.id, s.id])))) { await go(`study/${P}/${id}`); await p.waitForFunction(() => __mn.study.x?.G, null, { timeout: 60000 }); const R = await p.evaluate(() => __mn.study.solve()); t(R?.length && R.every((r) => r.ok), `${name} ${id}: ${R?.filter((r) => !r.ok).map((r) => r.t)}`); t(await p.locator('.res li.ok').count() === R.length && await p.locator('[data-again]').isVisible() && await p.locator('.nx [data-primary]').isVisible(), `${name} ${id} the result`); t(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${name} ${id} too wide`); }
     t(!err.length, name + ' errors: ' + [...new Set(err)].slice(0, 3).join(' | ')); await c.close();
   }

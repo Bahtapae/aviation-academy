@@ -232,7 +232,9 @@ body:not([data-mode=explore]) #hint{bottom:18px}
   #tools button{min-height:34px;padding:5px 11px;font-size:12px}
 }
 /* a question on a phone: the picture stays at the top (3D or chart, src/qpic.js), the card is under it */
-#panel:has(.qc){--qc-x:16px;padding:14px 16px 0}#panel:has(.qc) .qc-foot{bottom:-22px}#panel .qc-foot [data-act=back]{margin-right:auto}
+#panel:has(.qc){--qc-x:16px;padding:14px 16px 0}#panel .qc-foot [data-act=back]{margin-right:auto}
+/* the bar with the orange button ends where the card ends: no space under it, or the text would show through */
+@media (min-width:900px){body:not(.no3d) #side:has(.qc-foot){padding-bottom:0}body:not(.no3d) #side:has(.qc-foot)::after{content:"";flex:0 0 10px}}
 @media (max-width:899px){
   body:has(#panel .has-pic){--pic:30vh}body.pic-big:has(#panel .has-pic){--pic:70vh}
   body:has(#panel .has-pic) :is(#top,#note){display:none}
@@ -243,7 +245,7 @@ body:not([data-mode=explore]) #hint{bottom:18px}
   body:has(#panel .has-pic) #chartcard{position:fixed;top:0;left:0;right:0;z-index:9;height:var(--pic);display:none;flex-direction:column;padding:0;border:0;border-radius:0}
   body:is(.pic-chart,.no3d):has(#panel .has-pic) #chartcard{display:flex}
   body:has(#panel .has-pic) #chartcard .head{display:none}body:has(#panel .has-pic) #chart{flex:1;aspect-ratio:auto;border-radius:0}
-  #panel:has(.qc) .qc-foot{bottom:0}#panel:has(.qc){padding:12px 14px 0}body:has(#panel .has-pic) #side{overflow:visible}
+  #panel:has(.qc){padding:12px 14px 0}body:has(#panel .has-pic) #side{overflow:visible}
   body[data-mode=test]:not(:has(#panel .has-pic)) #stage{height:26vh}
   body.no3d .qpic [data-v="3d"]{display:none}
 }

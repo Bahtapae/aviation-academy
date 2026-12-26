@@ -198,6 +198,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // =============================== the flight ===============================
   if (ONLY.includes('flight')) {
+    // NOREND=1: no 3D pictures (a slow computer draws less than one a second, and the airplane and the voices wait for them)
+    if (E.NOREND) await p.evaluate(() => { __ap.S.st.noRender = true; });
     await p.evaluate(() => { __ap.q = null; location.hash = '#flight'; });
     let cards = 0, still = [], moved = [], badRb = null, stops = null, t0 = Date.now(), k = 0;
     const DECIDE = ['ask', 'compose', 'trace', 'board', 'find'];

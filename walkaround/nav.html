@@ -483,7 +483,10 @@ ul.xwarn li+li{margin-top:4px}
 @media (prefers-reduced-motion:reduce){#side{transition:none!important}html #modes a{transition:none}}
 /* ---------------------------------------------------------------- the question card (assets/question.css) in this section */
 #stage{min-height:0}#stage>canvas{position:absolute;inset:0;width:100%;height:100%}
-#panel:has(.qc){--qc-x:16px;padding:14px 16px 0}#panel:has(.qc) .qc-foot{bottom:-22px}#panel .qc-foot [data-act=back]{margin-right:auto}
+#panel:has(.qc){--qc-x:16px;padding:14px 16px 0}#panel .qc-foot [data-act=back]{margin-right:auto}
+/* the bar with the orange button ends where the card ends: no space under it, or the text would show through */
+#side:has(.qc-foot){padding-bottom:0}
+@media (min-width:900px){#side:has(.qc-foot)::after{content:"";flex:0 0 10px}}
 #figpane{grid-column:1;grid-row:2/4;z-index:3;display:flex;flex-direction:column;min-width:0;min-height:0;background:#EEF1F3}#figpane[hidden]{display:none}
 #figpane .figimg{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:14px;border:0;border-radius:0;background:none;cursor:zoom-in}#figpane .figimg:hover{background:none}
 #figpane img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;box-shadow:0 2px 14px rgba(16,44,68,.22)}
@@ -513,7 +516,7 @@ ul.xwarn li+li{margin-top:4px}
   body.sheet-open:has(#panel .has-pic) :is(.inst3d,.gpsmap){right:auto;left:6px}body.sheet-open:has(#panel .has-pic) .inst3d svg{width:104px;height:104px}
   body.sheet-open:has(#panel .has-pic) .fhud{top:56px}#panel .np:has(.qc-tiles) .np-cdi svg{width:148px;height:148px}
   .fig-on .qpic :is([data-v="3d"],[data-v=chart]),.no3d .qpic [data-v="3d"]{display:none}
-  #panel:has(.qc){padding:12px 14px 0}#panel:has(.qc) .qc-foot{bottom:0}#figpane{grid-column:1;grid-row:2/4}#figpane .figimg{padding:6px}
+  #panel:has(.qc){padding:12px 14px 0}#figpane{grid-column:1;grid-row:2/4}#figpane .figimg{padding:6px}
 }
 </style>
 <div id="app">

@@ -118,6 +118,7 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
 #loading div{background:var(--glass);border-radius:8px;padding:16px 20px;font-size:15px;max-width:calc(100vw - 40px);text-align:center}
 @media (max-width:760px){
   #panel{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:min(50vh,460px);padding:14px 15px 16px;border-radius:10px}
+  #panel:has(.qc-foot){padding-bottom:0}
   .bnext{margin:14px -15px -16px;padding:10px 15px 16px;bottom:-16px;border-radius:0 0 10px 10px}
   #panel .phead h2{font-size:18px}
   #panel p{font-size:14px}

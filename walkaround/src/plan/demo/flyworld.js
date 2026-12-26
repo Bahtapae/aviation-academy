@@ -7,9 +7,9 @@
 //          mode 'over': from above at the airplane's own height (c, h, lean, yaw); sx, su: the picture moves left, up by this part of its size (room for a card); drift: { yaw: 3 } a slow move, per second
 //   ways: [{ t, flight, opt, from, to, color, w, ground, live }]   the way over the land or through the air (live: up to the airplane)
 //   rings: [{ t, c, r, w, color }], lines: [{ t, path, w, color, ground }]
-//   over, fire, other   see sample()
+//   over, fire, other   see sample()        acts: [...]  a biplane, parachutes, a crowd ... (stunts.js); you: false  the Cessna is not there
 //   arrows: [{ t: [a, b], kind, L, color, id }]   lift, up, side, weight, drag, thrust, wind, nose, go: on the airplane, turning with it
-// Names for words and marks (p: 'you'): you, nose, tail, left, right, top, and the tip of every arrow by its id (or kind).
+// Names for words and marks (p: 'you'): you, nose, tail, tab (the trim tab, on the right elevator), left, right, top, and the tip of every arrow by its id (or kind).
 import './jdfast.js';
 import * as THREE from 'three';
 import { createView } from '../../fly/view.js';
@@ -17,6 +17,7 @@ import { flight } from '../../fly/flights.js';
 import { FIELD_FT } from '../../fly/pilot.js';
 import { ease, seg, lerp } from './anim.js';
 import { span, vis } from './wbcards.js';
+import { makeActs } from './stunts.js';
 
 const W = 1920, H = 1080, D = Math.PI / 180, TONE = { lift: '#1f9d57', up: '#1f9d57', side: '#1565a8', weight: '#c0271c', drag: '#c0271c', thrust: '#ff5e1a', wind: '#1565a8', nose: '#ff5e1a', go: '#ffffff', pull: '#ff5e1a' };
 const live = (t, s) => t >= s[0] && (s[1] == null || t <= s[1]);
@@ -71,17 +72,19 @@ export async function makeFly(cfg) {
     if (v.mode === 'over') { const c = v.c || [q.x, q.y], z = c[2] ?? q.up, a = v.yaw * D, l = (90 - v.lean) * D; o.mode = 'free'; o.t = [c[0], c[1], z]; o.p = [c[0] - Math.sin(a) * v.h * Math.cos(l), c[1] - Math.cos(a) * v.h * Math.cos(l), z + v.h * Math.sin(l)]; }
     Object.assign(V.view, o);
   }
+  const acts = cfg.acts ? makeActs(V.scene, cfg.acts) : null; if (cfg.you === false) V.craft.visible = false;
   const mid = document.createElement('canvas'); mid.width = mid.height = 1;
   let ver = 0, sig = '', cur = null; const moving = !!(cfg.windy && cfg.wind?.[1]) || !!cfg.fog, spin = cfg.spin !== false;
   function draw(t) {
     const s = now(t), q = sample(s, t), v = view(t), f = fogAt(t); cur = { ...q, s };
     const k = [s.toFixed(4), JSON.stringify(v), f.toFixed(3), spin || moving ? t.toFixed(3) : '', F ? '' : JSON.stringify(q), (cfg.arrows || []).map((a) => { const p = span(a.t); return live(t, p) ? Math.min(1, t - p[0]).toFixed(2) : 0; }).join(), (cfg.ways || []).map((w) => { const p = span(w.t ?? 0); return live(t, p) ? Math.min(w.dur || 0, t - p[0]).toFixed(2) : '-'; }).join(), [...(cfg.rings || []), ...(cfg.lines || [])].map((r) => { const p = span(r.t ?? 0); return +live(t, p); }).join()].join('|');
-    if (k !== sig || cfg.fire || cfg.other || cfg.over) { sig = k; if (Array.isArray(cfg.fog) || cfg.fog) V.fog(f); if (cfg.fire) V.fire(fireAt(t)); if (cfg.other) V.other(otherAt(t)); V.put(q); look(v, q); V.smooth.hdg = late(s, t); if (v.sx || v.su) V.cam.setViewOffset(W, H, v.sx * W, v.su * H, W, H); else V.cam.clearViewOffset(); for (const o of skin) o.visible = v.mode !== 'seat' && !/over|top|free/.test(v.mode) && v.d < 1.3; for (const o of parts) o.visible = v.mode === 'seat' || !!cfg.inside; const ex = Math.max(0, q.up) * (cfg.size || 1) < 55; shade.visible = ex; if (ex) { shade.position.x = q.x; shade.position.z = -q.y; shade.scale.set(150 * (cfg.size || 1), 1, 150 * (cfg.size || 1)); } flats(t); ways(t, s); arrows(t, q); V.touch(); V.render(t, 1e-6, true); ver++; }
+    if (k !== sig || cfg.fire || cfg.other || cfg.over || acts) { sig = k; acts?.draw(t); if (Array.isArray(cfg.fog) || cfg.fog) V.fog(f); if (cfg.fire) V.fire(fireAt(t)); if (cfg.other) V.other(otherAt(t)); V.put(q); look(v, q); V.smooth.hdg = late(s, t); if (v.sx || v.su) V.cam.setViewOffset(W, H, v.sx * W, v.su * H, W, H); else V.cam.clearViewOffset(); for (const o of skin) o.visible = v.mode !== 'seat' && !/over|top|free/.test(v.mode) && v.d < 1.3; for (const o of parts) o.visible = v.mode === 'seat' || !!cfg.inside; const ex = cfg.you !== false && Math.max(0, q.up) * (cfg.size || 1) < 55; shade.visible = ex; if (ex) { shade.position.x = q.x; shade.position.z = -q.y; shade.scale.set(150 * (cfg.size || 1), 1, 150 * (cfg.size || 1)); } flats(t); ways(t, s); arrows(t, q); V.touch(); V.render(t, 1e-6, true); ver++; }
     return ver;
   }
   await V.R.compileAsync?.(V.scene, V.cam).catch(() => 0); draw(0); await new Promise((r) => setTimeout(r, 400)); sig = ''; draw(0); // (the clouds' pictures have arrived)
-  const at = (s, h, r) => ({ get p() { return { p: V.onPlane(s, h, r), k: 0 }; }, vis: true, c: {} }), planes = { you: at(2.4, 2.9, 0), nose: at(-.4, 1.1, 0), tail: at(7.9, 2.6, 0), left: at(2.4, 2.4, -5.3), right: at(2.4, 2.4, 5.3), top: at(2.4, 2.6, 0), wheels: at(2.6, 0, 0) };
+  const at = (s, h, r) => ({ get p() { return { p: V.onPlane(s, h, r), k: 0 }; }, vis: true, c: {} }), planes = { you: at(2.4, 2.9, 0), nose: at(-.4, 1.1, 0), tail: at(7.9, 2.6, 0), tab: at(7.9, 1.0, .46), left: at(2.4, 2.4, -5.3), right: at(2.4, 2.4, 5.3), top: at(2.4, 2.6, 0), wheels: at(2.6, 0, 0) };
   for (const a of cfg.arrows || []) { const id = a.id || a.kind; planes[id] = { get p() { return { p: TIP[id]?.p || [0, 0, -9e4], k: 0 }; }, vis: true, c: {} }; }
+  for (const a of cfg.acts || []) planes[a.id] = { get p() { return { p: acts.at[a.id] || [0, 0, -9e4], k: 0 }; }, vis: true, c: {} };
   window.__fly = { V, F, cfg };
   return { draw, project: (p) => { const [x, y, ok] = V.project(p[0], p[1], p[2] || 0); return [x, y, ok]; }, back: canvas, mid, cabin: null, planes, poseAt: () => ({ p: [0, 0, 0], k: 0 }), gunNow: () => null, cam: V.cam, fly: true, get q() { return cur; }, get vis() { return vis; } };
 }

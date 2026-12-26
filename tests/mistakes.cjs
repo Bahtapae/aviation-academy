@@ -11,7 +11,7 @@ const say = (ok, t) => { if (!ok) bad++; console.log(ok ? 'ok ' : 'NO ', t); };
   for (const [sec, url] of Object.entries(PAGES)) {
     if (only.length && !only.includes(sec)) continue;
     const p = await b.newPage({ viewport: { width: 1200, height: 800 } }), errs = []; p.setDefaultTimeout(+process.env.WAIT || 30000); p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto(base + url); await p.waitForFunction((s) => window.__mistakes?.[s], sec, { timeout: Math.max(90000, +process.env.WAIT || 0) });
+    await p.goto(base + url, { timeout: Math.max(90000, +process.env.WAIT || 0) }); await p.waitForFunction((s) => window.__mistakes?.[s], sec, { timeout: Math.max(90000, +process.env.WAIT || 0) });
     const items = await p.evaluate((s) => { const m = window.__mistakes[s]; return m.bank.map((q) => { try { return { id: q.id, ...m.item(q) }; } catch (e) { return { id: q.id, error: String(e) }; } }); }, sec); all[sec] = items; if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify({ ...(fs.existsSync(process.env.DUMP) ? JSON.parse(fs.readFileSync(process.env.DUMP)) : {}), [sec]: items }));
     const wrongs = items.filter((x) => x.error || !x.q || !x.go || !x.src?.[0] || /undefined|\[object|NaN/.test(JSON.stringify(x)) || (x.c ? !(x.a >= 0 && x.a < x.c.length) || x.c.some((c) => !c) : !x.show));
     say(!wrongs.length, `${sec}: ${items.length} questions can go on the list${wrongs.length ? ': ' + wrongs.slice(0, 5).map((x) => x.id + ' ' + (x.error || '')).join(', ') : ''}`);

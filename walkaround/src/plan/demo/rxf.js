@@ -38,9 +38,10 @@ import { BCCARDS, BCCSS } from './bccards.js';
 import { FPCARDS, FPCSS } from './fpcards.js';
 import { makeFly } from './flyworld.js';
 import { FLCARDS, FLCSS } from './flcards.js';
+import { GLCARDS, GLCSS } from './glcards.js';
 
 const W = 1920, H = 1080, el = (html, root) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstElementChild; root.appendChild(e); return e; };
-let styled = false; const style = () => { if (styled) return; styled = true; for (const [id, css] of [['wbf-css', CSS], ['wxf-css', WXCSS], ['rxf-css', RXCSS], ['as-css', ASCSS], ['nv-css', NVCSS], ['jd-css', JDCSS], ['bc-css', BCCSS], ['fp-css', FPCSS], ['fl-css', FLCSS]]) { if (document.getElementById(id)) continue; const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.appendChild(s); } };
+let styled = false; const style = () => { if (styled) return; styled = true; for (const [id, css] of [['wbf-css', CSS], ['wxf-css', WXCSS], ['rxf-css', RXCSS], ['as-css', ASCSS], ['nv-css', NVCSS], ['jd-css', JDCSS], ['bc-css', BCCSS], ['fp-css', FPCSS], ['fl-css', FLCSS], ['gl-css', GLCSS]]) { if (document.getElementById(id)) continue; const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.appendChild(s); } };
 const PLACE = { twr: [-352, 470, 31], gnd: [-352, 470, 31], atis: [-352, 470, 31], app: [-3000, -6000, 900], uni: [-355, 330, 9], fss: [-352, 470, 31] };
 const at = (v0, L, key, t, mix = lerp) => { let v = v0; for (const q of L || []) { if (q[key] == null || t < q.t[0]) continue; v = mix(v, q[key], ease(seg(t, q.t[0], q.t[1]))); } return v; };
 const hull = (P) => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = []; for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of P.reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return [...lo.slice(0, -1), ...up.slice(0, -1)]; };
@@ -60,7 +61,7 @@ export const rxf = {
 
     const words = (cfg.words || []).map((w) => ({ ...w, el: el(`<div class="wl ${w.kind || ''}"${w.color || w.fs ? ` style="${w.color ? `border-color:${TONE[w.color] || w.color};border-width:4px;` : ''}${w.fs ? `font-size:${w.fs}px` : ''}"` : ''}><b>${esc(w.text)}</b>${w.num ? `<i>${esc(w.num)}</i>` : ''}</div>`, ov) }));
     const strips = talk.filter((k) => k.strip !== false).map((k) => { const [n, c, i] = WHO[k.who] || WHO.p1, len = k.parts.reduce((a, p) => a + p.s.length + 1, 0); const e = el(`<section class="tk ${len > 175 ? 's' : len > 112 ? 'm' : ''}" style="--c:${k.color || c}"><header><div>${icon(i, 44)}<b>${esc(k.name || n)}</b></div>${bars(26)}</header><p>${wordsHtml(k)}</p></section>`, cards); for (const h of k.hl || []) { const [kk, cl] = h.split(':'); e.querySelectorAll('.k-' + kk).forEach((x) => x.classList.add(cl || 'hl')); } return { k, e, up: revealer(k, e) }; });
-    const ALL = { ...CARDS, ...WXCARDS, ...RXCARDS, ...ASCARDS, ...NVCARDS, ...JDCARDS, ...BCCARDS, ...FPCARDS, ...FLCARDS }, X = { talk, ov, svg, w3 };
+    const ALL = { ...CARDS, ...WXCARDS, ...RXCARDS, ...ASCARDS, ...NVCARDS, ...JDCARDS, ...BCCARDS, ...FPCARDS, ...FLCARDS, ...GLCARDS }, X = { talk, ov, svg, w3 };
     const deck = (cfg.cards || []).map((c) => { const [x, y, w] = c.box; if (!ALL[c.type]) throw new Error('no card type ' + c.type); const e = el(`<section class="wc wc-${c.type} ${c.cls || ""} ${c.bare ? 'bare' : ''}" style="left:${x}px;top:${y}px;width:${w}px;font-size:${c.fs || 40}px">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}<div class="wc-b"></div></section>`, cards); return { c, e, t: span(c.t), up: ALL[c.type](c, e.querySelector('.wc-b'), X) }; });
     const put = (e, x, y, o, a = .5, b = .5) => { e.style.opacity = o.toFixed(3); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${-a * 100}%,${-b * 100}%)`; };
 

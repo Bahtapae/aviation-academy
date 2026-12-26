@@ -89,7 +89,7 @@ export const GLASS = {
   sync(S, q, root, st) {
     const $ = (id) => root.querySelector('#' + id), g = S.gl, v = { ias: S.ind.ias, alt: S.ind.alt, vs: S.ind.vsi, hdg: S.air.hdg, pitch: S.air.pitch, bank: S.air.bank, ...(g.show || {}) }, on = (id, x) => { const e = $(id); if (e) e.style.display = x ? '' : 'none'; }, tr = (id, s) => $(id)?.setAttribute('transform', s);
     // on a phone only the half that the step is about (the screens, or the boxes below them), so that it can be read
-    const small = typeof innerWidth === 'number' && innerWidth <= 760, box = small && st?.focus === 'pfd' ? '0 0 720 286' : small && st?.focus === 'left' ? '0 128 720 338' : '0 0 720 466'; if (root.getAttribute('viewBox') !== box) root.setAttribute('viewBox', box);
+    const small = typeof innerWidth === 'number' && innerWidth <= 760, box = st?.box || (small && st?.focus === 'pfd' ? '0 0 720 286' : small && st?.focus === 'left' ? '0 128 720 338' : '0 0 720 466'); if (root.getAttribute('viewBox') !== box) root.setAttribute('viewBox', box);
     tr('gl-att', `rotate(${r1(-v.bank)} ${CX} ${CY}) translate(0 ${r1(v.pitch * PITCH)})`); tr('gl-roll', `rotate(${r1(-v.bank)} ${CX} ${CY})`); tr('gl-slip', `translate(${r1((g.slip || 0) * 20)} 0)`);
     tr('gl-spd', `translate(0 ${r1(v.ias * KT)})`); tr('gl-alt', `translate(0 ${r1(v.alt * FT)})`); tr('gl-vs', `translate(0 ${r1(-Math.max(-2.2, Math.min(2.2, v.vs / 1000)) * 26)})`); tr('gl-rose', `rotate(${r1(-v.hdg)})`);
     q.text('gl-spdv', String(Math.round(v.ias))); q.text('gl-altv', String(Math.round(v.alt / 20) * 20)); q.text('gl-hdgv', String(Math.round(((v.hdg % 360) + 360) % 360) || 360).padStart(3, '0') + '°');

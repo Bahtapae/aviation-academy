@@ -1,0 +1,773 @@
+{
+ "id": "sy-6-v2",
+ "module": 6,
+ "n": 2,
+ "type": "The why",
+ "title": "Where the numbers come from",
+ "music": 4,
+ "poster": 2,
+ "verify": [
+  "A teaching drawing of two screens, not one real make: where each reading stands, and how a failure looks, differs from maker to maker. The Cessna in the picture is this site's own model.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A screen measures nothing",
+   "about": "The two screens; the left one is dark for a moment; then the boxes below them appear",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       270,
+       40,
+       1380
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "all",
+      "hl": [
+       {
+        "t": [
+         "@a1>A screen is like a television. It measures nothing itself. Without its cables, it is only a dark piece of glass. So where does your speed come from?+1.04",
+         "@end"
+        ],
+        "k": [
+         "adc",
+         "ahrs"
+        ]
+       }
+      ],
+      "views": [
+       [
+        0,
+        "scr"
+       ],
+       [
+        "@a1>A screen is like a television. It measures nothing itself. Without its cables, it is only a dark piece of glass. So where does your speed come from?-0.16",
+        "all",
+        1.4
+       ]
+      ],
+      "h": 893,
+      "show": [
+       {
+        "t": 0
+       }
+      ],
+      "ev": [
+       {
+        "t": "@a1>A screen is like a television. It measures nothing itself.-0.06",
+        "pfd": false,
+        "dark": true
+       },
+       {
+        "t": "@a1>A screen is like a television. It measures nothing itself. Without its cables, it is only a dark piece of glass.+0.04",
+        "pfd": true,
+        "dark": false
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A screen is like a television. It measures nothing itself. Without its cables, it is only a dark piece of glass. So where does your speed come from? From two small boxes behind the panel, that you never see.",
+     "cite": [
+      "phak-8-14",
+      "phak-8-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The first box: air",
+   "about": "The left half of the drawing: the pitot tube and the static port feed the air data computer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       110,
+       40,
+       700
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "left",
+      "hl": [
+       {
+        "t": [
+         "@b1>Start outside. In-0.06",
+         "@b1>Start outside. In the pitot tube, the air pushes in.+0.04"
+        ],
+        "k": [
+         "pitot"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Start outside. In the pitot tube, the air pushes in.-0.06",
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet.+0.04"
+        ],
+        "k": [
+         "static"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box,-0.06",
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer.+0.04"
+        ],
+        "k": [
+         "adc"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer. It works out-0.06",
+         "@end"
+        ],
+        "k": [
+         "spd"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer. It works out your speed,-0.06",
+         "@end"
+        ],
+        "k": [
+         "alt"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer. It works out your speed, your altitude,-0.06",
+         "@end"
+        ],
+        "k": [
+         "vsi"
+        ]
+       }
+      ],
+      "only": [
+       {
+        "t": [
+         0,
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet.+0.04"
+        ],
+        "k": [
+         "pitot",
+         "static"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet.+0.04",
+         "@end"
+        ],
+        "k": [
+         "pitot",
+         "static",
+         "adc",
+         "w-pit",
+         "w-sta",
+         "w-adc"
+        ]
+       }
+      ],
+      "h": 893,
+      "show": [
+       {
+        "t": 0
+       }
+      ],
+      "paper": true
+     },
+     {
+      "type": "letters",
+      "box": [
+       960,
+       250,
+       840
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Speed",
+        "t": "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer. It works out-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Altitude",
+        "t": "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer. It works out your speed,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Climb and descent",
+        "t": "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer. It works out your speed, your altitude,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box,-0.06",
+       "@end"
+      ],
+      "text": "Air data computer",
+      "xy": [
+       1370,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Start outside. In the pitot tube, the air pushes in. At the static port, the air is quiet. Both go to the first box, the air data computer. It works out your speed, your altitude, and your climb. And it sends them to the screen.",
+     "cite": [
+      "phak-8-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The second box: tilt",
+   "about": "The left half of the drawing: the AHRS and the magnetometer",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       110,
+       40,
+       700
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "left",
+      "hl": [
+       {
+        "t": [
+         "@c1-0.1",
+         "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}.+0.04"
+        ],
+        "k": [
+         "ahrs"
+        ]
+       },
+       {
+        "t": [
+         "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}.-0.06",
+         "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}. It feels how the airplane tilts.+0.04"
+        ],
+        "k": [
+         "att"
+        ]
+       },
+       {
+        "t": [
+         "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}. It feels how the airplane tilts. In the old cockpit, small wheels had to spin very fast for this. Here, nothing spins.-0.06",
+         "@end"
+        ],
+        "k": [
+         "mag",
+         "hdg"
+        ]
+       }
+      ],
+      "only": [
+       {
+        "t": [
+         0,
+         "@end"
+        ],
+        "k": [
+         "ahrs",
+         "mag",
+         "w-ahrs",
+         "w-mag"
+        ]
+       }
+      ],
+      "h": 893,
+      "show": [
+       {
+        "t": 0
+       },
+       {
+        "t": "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}.-0.06",
+        "bank": 18,
+        "d": 1.6
+       },
+       {
+        "t": "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}. It feels how the airplane tilts.-0.06",
+        "bank": 0,
+        "d": 1.6
+       }
+      ],
+      "paper": true
+     },
+     {
+      "type": "letters",
+      "box": [
+       960,
+       250,
+       840
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "rows": [
+       {
+        "k": "1",
+        "name": "The horizon",
+        "t": "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "The heading",
+        "t": "@c1>The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}. It feels how the airplane tilts. In the old cockpit, small wheels had to spin very fast for this. Here, nothing spins. And a small sensor for the magnetism of the earth-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>The second box has a terrible name: attitude and heading reference system.-0.06",
+       "@end"
+      ],
+      "text": "AHRS",
+      "xy": [
+       1370,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The second box has a terrible name: attitude and heading reference system. Everybody just says {AHRS|A H R S}. It feels how the airplane tilts. In the old cockpit, small wheels had to spin very fast for this. Here, nothing spins. And a small sensor for the magnetism of the earth tells it where north is.",
+     "cite": [
+      "phak-8-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Air, tilt, engine",
+   "about": "The whole drawing: one part after another is lit",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       270,
+       40,
+       1380
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "all",
+      "hl": [
+       {
+        "t": [
+         "@d1>The engine has its own sensors.-0.06",
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen.+0.04"
+        ],
+        "k": [
+         "eng"
+        ]
+       },
+       {
+        "t": [
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this.-0.06",
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box.+0.04"
+        ],
+        "k": [
+         "adc"
+        ]
+       },
+       {
+        "t": [
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box.-0.06",
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box. The tilt goes to the second.+0.04"
+        ],
+        "k": [
+         "ahrs"
+        ]
+       },
+       {
+        "t": [
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box. The tilt goes to the second.-0.06",
+         "@end"
+        ],
+        "k": [
+         "ens"
+        ]
+       }
+      ],
+      "only": [
+       {
+        "t": [
+         0,
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen.+0.04"
+        ],
+        "k": [
+         "ens",
+         "w-ens"
+        ]
+       },
+       {
+        "t": [
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this.-0.06",
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box.+0.04"
+        ],
+        "k": [
+         "pitot",
+         "static",
+         "adc",
+         "w-pit",
+         "w-sta",
+         "w-adc"
+        ]
+       },
+       {
+        "t": [
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box.-0.06",
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box. The tilt goes to the second.+0.04"
+        ],
+        "k": [
+         "ahrs",
+         "mag",
+         "w-ahrs",
+         "w-mag"
+        ]
+       },
+       {
+        "t": [
+         "@d1>The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box. The tilt goes to the second.-0.06",
+         "@end"
+        ],
+        "k": [
+         "ens",
+         "w-ens"
+        ]
+       }
+      ],
+      "h": 893,
+      "show": [
+       {
+        "t": 0
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The engine has its own sensors. They measure how fast it turns, the fuel and the oil, and they send it to the right screen. So remember it like this. The air goes to the first box. The tilt goes to the second. And the engine goes to the right.",
+     "cite": [
+      "phak-8-14",
+      "phak-8-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "What goes together",
+   "about": "Red crosses over speed, altitude and climb: the air data computer has stopped",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       270,
+       40,
+       1380
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "all",
+      "hl": [
+       {
+        "t": [
+         "@e1>Why must you know this? Because these boxes do not fail together. When only the speed, the altitude and the climb are gone, you know which box it was.-0.06",
+         "@end"
+        ],
+        "k": [
+         "att",
+         "hdg"
+        ]
+       }
+      ],
+      "h": 893,
+      "show": [
+       {
+        "t": 0
+       }
+      ],
+      "ev": [
+       {
+        "t": "@e1>Why must you know this? Because these boxes do not fail together.-0.06",
+        "adc": false
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Why must you know this? Because these boxes do not fail together. When only the speed, the altitude and the climb are gone, you know which box it was. And you know what you can still trust.",
+     "cite": [
+      "phak-8-14",
+      "afh-18-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The air data computer; The AHRS. The answer: The AHRS",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       60,
+       200,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "show": [
+       {
+        "t": 0
+       }
+      ],
+      "ev": [
+       {
+        "t": 0,
+        "ahrs": false
+       }
+      ]
+     },
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Now the horizon is gone, and the heading, too. Which box has stopped?-0.06",
+        "text": "The air data computer"
+       },
+       {
+        "t": "@g1>Now the horizon is gone, and the heading, too. Which box has stopped? The air data computer?-0.06",
+        "text": "The AHRS"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Now the horizon is gone, and the heading, too. Which box has stopped? The air data computer? Or the {AHRS|A H R S}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "The {AHRS|A H R S}. It makes the horizon and the heading. Next: the magenta line that looks into the future.",
+     "cite": [
+      "phak-8-20"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "enddemo": "wend",
+ "course": "systems",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model (no AI footage). The two screens are a teaching drawing; their numbers are those of the flight in the picture, or an example. The voices are computer voices (Kokoro)."
+}

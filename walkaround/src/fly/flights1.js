@@ -93,6 +93,8 @@ export const first = (h) => {
     // full power, and no foot on the right pedal: the ball slides out, the nose swings to the left
     climbNoFoot: () => ({ start: { ft: HI, hdg: 0, kias: 90 }, secs: 26, run(o, u, k) { u.bank = 0; if (k.t < 2) { u.alt = MSL(HI); u.spd = 90; k.mem.r = k.f.s.out.dr / 17.7 || 0; return; } k.mark('power'); u.alt = u.spd = undefined; u.thr = 1; u.hold = 72; u.about = 7; u.rud = k.mem.r - .17 * Math.min(1, k.since('power') / 4); k.mem.i = clamp((k.mem.i || 0) - o.bank * .0012, -.5, .5); u.ail = clamp(-o.bank * .09 + k.mem.i, -.7, .7); } }),
     descend: () => ({ start: { ft: HI, hdg: 0, kias: 95 }, secs: 78, run(o, u, k) { u.bank = clamp(wrap(-o.hdg), -10, 10); const to = MSL(HI - 500); u.spd = 95; if (k.t < 3) { u.alt = MSL(HI); return; } k.mark('down'); if (k.since('level') < 0) { u.alt = undefined; u.fpm = -500; if (o.alt - to < Math.abs(o.vs) * .10 + 8) k.mark('level'); return; } u.fpm = undefined; u.alt = to; } }),
+    // only pushing, with the power left in: it goes down, and the speed runs away
+    pushDown: () => ({ start: { ft: HI + 700, hdg: 0, kias: 95 }, secs: 16, run(o, u, k) { u.bank = clamp(wrap(-o.hdg), -10, 10); if (k.t < 2) { u.alt = MSL(HI + 700); u.spd = 95; return; } k.mark('push'); u.alt = u.spd = undefined; u.thr = .62; u.pitch = -9; u.pitchRate = 3; if (o.ias > 126) k.stop(); } }),
     // the trim: the wheel is held, then the trim takes the pressure (the picture only shows the airplane staying as it is)
     slow80: () => ({ start: { ft: HI, hdg: 0, kias: 100 }, secs: 36, run(o, u, k) { u.alt = MSL(HI); u.spd = k.t < 3 ? 100 : 75; if (k.t > 3) k.mark('slow'); if (k.since('slow') > 0 && o.ias < 77) k.mark('there'); } }),
     // ---- on the ground

@@ -18,7 +18,7 @@ const flat = (c, o = 1) => new THREE.MeshBasicMaterial({ color: c, transparent: 
 const RED = '#C8321F', WHITE = '#F6F4EE', BLUE = '#1D5FA8', NO = '#E03B24', INK = '#22303A';
 
 /** a biplane made for aerobatics: 7 m from wing tip to wing tip, drawn at the size of the Cessna */
-function biplane() {
+export function biplane() {
   const G = new THREE.Group(), red = mat(RED, .38), white = mat(WHITE, .42), dark = mat(INK, .5), glass = mat('#9CC7E4', .12, { transparent: true, opacity: .55 }), metal = mat('#C9CED2', .3, { metalness: .6 }), add = (o) => { G.add(o); return o; };
   // the body: a round nose, a deep middle, a thin tail; the belly white
   const F = [[2.75, 0, .5, .5], [2.4, 0, .56, .56], [1.5, .02, .56, .6], [.4, .04, .52, .64], [-.8, .06, .44, .54], [-2.2, .1, .28, .36], [-3.5, .14, .1, .2]];
@@ -42,7 +42,7 @@ function biplane() {
 }
 
 /** a person under a square parachute; feet at 0, the canopy at 7 m */
-function jumper(i) {
+export function jumper(i) {
   const G = new THREE.Group(), cols = [[RED, WHITE], [BLUE, '#FFC93C'], ['#1E7A46', WHITE]][i % 3], cells = 7, W = 6.4, C = 2.6;
   for (let k = 0; k < cells; k++) {
     const a0 = (k / cells - .5) * 64 * D, a1 = ((k + 1) / cells - .5) * 64 * D, R = W / (64 * D), P = [], pt = (a, x) => [x, 7 - R + R * Math.cos(a) + .1 * Math.cos(x / C * Math.PI), R * Math.sin(a)];
@@ -54,7 +54,7 @@ function jumper(i) {
   return G;
 }
 /** a small bag under a round parachute of cloth */
-function bag() {
+export function bag() {
   const G = new THREE.Group(), g = new THREE.SphereGeometry(1.5, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2.3), m = new THREE.Mesh(g, mat('#FF8A3D', .7, { emissive: '#FF8A3D', emissiveIntensity: .2 })); m.position.y = 2.6; m.scale.y = .8; G.add(m);
   for (let k = 0; k < 6; k++) { const a = k * 60 * D; G.add(tube([1.42 * Math.cos(a), 2.85, 1.42 * Math.sin(a)], [0, .6, 0], .02, mat('#5D6B75', .9))); }
   const b = new THREE.Mesh(new THREE.BoxGeometry(.85, .85, .85), mat('#B98A4E', .85)); b.position.y = .25; G.add(b); return G;

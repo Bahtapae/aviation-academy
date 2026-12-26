@@ -1,0 +1,649 @@
+{
+ "id": "sy-6-v1",
+ "module": 6,
+ "n": 1,
+ "type": "Start here",
+ "title": "Two screens instead of round dials",
+ "music": 3,
+ "poster": 2,
+ "verify": [
+  "A teaching drawing of two screens, not one real make: where each reading stands, and how a failure looks, differs from maker to maker. The Cessna in the picture is this site's own model.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two screens",
+   "about": "3D: the Cessna in level flight; two screens, one beside the other",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      15
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.6,
+      "su": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       330,
+       90,
+       1260
+      ],
+      "t": "@a1>You sit down in a newer Cessna, and the round dials are gone. Instead, there are-0.06",
+      "fs": 32,
+      "view": "scr"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You sit down in a newer Cessna, and the round dials are gone. Instead, there are two screens. Do not be afraid. Everything that you have learned is still there. It only looks different. Pilots call this-0.06",
+       "@end"
+      ],
+      "text": "A glass cockpit",
+      "xy": [
+       960,
+       660
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You sit down in a newer Cessna, and the round dials are gone. Instead, there are two screens. Do not be afraid. Everything that you have learned is still there. It only looks different. Pilots call this a glass cockpit.",
+     "cite": [
+      "phak-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Left: how you fly",
+   "about": "3D: the Cessna turns; the left screen, live",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "turn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-6"
+     ],
+     [
+      "@end",
+      "steady+7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@b1>The left screen is the one that you fly with. It is called the primary flight display, in short: P F D. Behind everything-0.06",
+         "@b1>The left screen is the one that you fly with. It is called the primary flight display, in short: P F D. Behind everything you see the horizon. Blue is the sky, brown is the earth. It goes across the whole screen.+0.04"
+        ],
+        "k": [
+         "att"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The left screen is the one that you fly with. It is called the primary flight display, in short:-0.06",
+       "@b1>The left screen is the one that you fly with. It is called the primary flight display, in short: P F D.+0.04"
+      ],
+      "text": "PFD: how you fly",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>The left screen is the one that you fly with. It is called the primary flight display, in short: P F D. Behind everything you see the horizon. Blue is the sky, brown is the earth. It goes across the whole screen.-0.06",
+       "@end"
+      ],
+      "text": "One wing low",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The left screen is the one that you fly with. It is called the primary flight display, in short: P F D. Behind everything you see the horizon. Blue is the sky, brown is the earth. It goes across the whole screen. So you see at once when a wing is low.",
+     "cite": [
+      "phak-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Speed left, altitude right",
+   "about": "3D: the Cessna climbs; the two tapes move",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "nose-3"
+     ],
+     [
+      "@end",
+      "up+8"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.55,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@c1>At the left stands-0.06",
+         "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now.+0.04"
+        ],
+        "k": [
+         "spd"
+        ]
+       },
+       {
+        "t": [
+         "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now.-0.06",
+         "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now. At the right, it is the same with your altitude.+0.04"
+        ],
+        "k": [
+         "alt"
+        ]
+       },
+       {
+        "t": [
+         "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now. At the right, it is the same with your altitude.-0.06",
+         "@end"
+        ],
+        "k": [
+         "vsi"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>At the left stands-0.06",
+       "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now.+0.04"
+      ],
+      "text": "Speed",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now.-0.06",
+       "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now. At the right, it is the same with your altitude.+0.04"
+      ],
+      "text": "Altitude",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now. At the right, it is the same with your altitude.-0.06",
+       "@end"
+      ],
+      "text": "Up or down",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "At the left stands your speed, on a tape that moves up and down. The number in the box is your speed now. At the right, it is the same with your altitude. And the small arrow beside it shows whether you climb or go down.",
+     "cite": [
+      "phak-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Heading, and the small bar",
+   "about": "3D from behind: a climb without the right foot; the small bar slides to the right",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climbNoFoot",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "power-1"
+     ],
+     [
+      "@end",
+      "power+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.45,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@d1>Below the horizon is-0.06",
+         "@d1>Below the horizon is your heading: where the nose points.+0.04"
+        ],
+        "k": [
+         "hdg"
+        ]
+       },
+       {
+        "t": [
+         "@d1>Below the horizon is your heading: where the nose points. And at the top is-0.06",
+         "@end"
+        ],
+        "k": [
+         "slip"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Below the horizon is-0.06",
+       "@d1>Below the horizon is your heading: where the nose points.+0.04"
+      ],
+      "text": "Heading",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Below the horizon is your heading: where the nose points. And at the top is a small bar, under a triangle. It does the work of the old ball. Here it slides to the right.-0.06",
+       "@end"
+      ],
+      "text": "Step on that side",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Below the horizon is your heading: where the nose points. And at the top is a small bar, under a triangle. It does the work of the old ball. Here it slides to the right. So step on the right pedal, until it is back.",
+     "cite": [
+      "phak-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Right: map and engine",
+   "about": "3D: level flight; the right screen with its map and the engine",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      3
+     ],
+     [
+      "@end",
+      15
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "mfd",
+      "hl": [
+       {
+        "t": [
+         "@e1>The right screen has a longer name: multi-function display, or M F D.-0.06",
+         "@e1>The right screen has a longer name: multi-function display, or M F D. It shows a map, with your own airplane on it.+0.04"
+        ],
+        "k": [
+         "map"
+        ]
+       },
+       {
+        "t": [
+         "@e1>The right screen has a longer name: multi-function display, or M F D. It shows a map, with your own airplane on it.-0.06",
+         "@end"
+        ],
+        "k": [
+         "eng"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>The right screen has a longer name: multi-function display, or-0.06",
+       "@e1>The right screen has a longer name: multi-function display, or M F D. It shows a map, with your own airplane on it.+0.04"
+      ],
+      "text": "MFD: where you are",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>The right screen has a longer name: multi-function display, or M F D. It shows a map, with your own airplane on it.-0.06",
+       "@end"
+      ],
+      "text": "And the engine",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The right screen has a longer name: multi-function display, or M F D. It shows a map, with your own airplane on it. And beside the map is the engine: how fast it turns, the fuel, and the oil.",
+     "cite": [
+      "phak-2-26",
+      "ifh-5-mfd"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The left one; The right one. The answer: The left one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       60,
+       330,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "scr",
+      "show": [
+       {
+        "t": 0
+       }
+      ]
+     },
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You want to know whether you climb. Which screen do you look at?-0.06",
+        "text": "The left one"
+       },
+       {
+        "t": "@g1>You want to know whether you climb. Which screen do you look at? The left one?-0.06",
+        "text": "The right one"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You want to know whether you climb. Which screen do you look at? The left one? Or the right one?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "The left one. The altitude is there, and the small arrow beside it. Next: where all these numbers come from.",
+     "cite": [
+      "phak-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "enddemo": "wend",
+ "course": "systems",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model (no AI footage). The two screens are a teaching drawing; their numbers are those of the flight in the picture, or an example. The voices are computer voices (Kokoro)."
+}

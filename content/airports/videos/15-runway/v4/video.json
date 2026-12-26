@@ -1,0 +1,548 @@
+{
+ "id": "ap-15-v4",
+ "module": 15,
+ "n": 4,
+ "type": "Practice",
+ "title": "The word unable",
+ "music": 4,
+ "poster": 22,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A strong word",
+   "about": "In the Cessna: Maya listens to the radio and thinks",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "ramp",
+    "cam": {
+     "plane": true,
+     "p": [
+      1.78,
+      -0.02,
+      1.6
+     ],
+     "t": [
+      2.75,
+      -0.3,
+      1.66
+     ],
+     "hfov": 54,
+     "near": 0.3
+    },
+    "plane": {
+     "at": [
+      0,
+      0
+     ],
+     "hdg": 235,
+     "props": {}
+    },
+    "folk": [
+     {
+      "id": "maya",
+      "seat": "L",
+      "pose": "yoke",
+      "mood": "think",
+      "wear": [
+       "headset"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>A controller is on your side. But a controller does not sit in your airplane. They do not know how fast you are, how tired you are, or how much you have learned. So the FAA gives you a strong word:-0.06",
+       "@end"
+      ],
+      "text": "Unable",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 120
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A controller is on your side. But a controller does not sit in your airplane. They do not know how fast you are, how tired you are, or how much you have learned. So the FAA gives you a strong word: unable.",
+     "cite": [
+      "phak-14-33",
+      "cfr-91-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cabin",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "A student says no",
+   "about": "3D: the Cessna on final for runway 36; the words of the radio appear",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -46,
+      -590,
+      52
+     ],
+     "t": [
+      6,
+      -250,
+      14
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 2.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         -470,
+         36
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         -300,
+         24
+        ],
+        "hdg": 0
+       }
+      ]
+     }
+    },
+    "cards": [
+     {
+      "type": "turn",
+      "box": [
+       1130,
+       150,
+       640
+      ],
+      "t": [
+       "@b1$+0.1",
+       "@y1-0.1"
+      ],
+      "fs": 32,
+      "a": "@b1$+0.1",
+      "b": "@y1-0.1",
+      "text": "Your turn: say it out loud"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>You see? No argument. Now the words hold short are gone, so-0.06",
+       "@end"
+      ],
+      "text": "The whole runway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "twr",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway three six, cleared to land,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, runway three six, cleared to land,"
+       }
+      ]
+     },
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "u",
+        "s": "Unable to hold short, student pilot,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Unable to hold short, student pilot,"
+       }
+      ]
+     },
+     {
+      "id": "g2",
+      "who": "twr",
+      "t0": "@g2+0.08",
+      "t1": "@g2$-0.15",
+      "env": "@env:g2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "roger, runway three six, cleared to land.",
+        "t": "@g2>Cessna One Seven Two Alpha Victor,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, runway three six, cleared to land, hold short of runway two seven.",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "b1",
+     "text": "You are a student, and you fly alone. The FAA says: student pilots should not take part in this. So what do you answer?",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "wait": 2.2
+    },
+    {
+     "id": "y1",
+     "text": "Unable to hold short, student pilot, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-11",
+      "phak-14-33"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "g2",
+     "text": "Cessna One Seven Two Alpha Victor, roger, runway three six, cleared to land.",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "c1",
+     "text": "You see? No argument. Now the words hold short are gone, so the whole runway is yours. You may roll over the yellow lines.",
+     "cite": [
+      "aim-4-3-11",
+      "aim-2-3-5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "You can always go around",
+   "about": "3D from beside the runway: the Cessna floats over runway 36 and then climbs away",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "follow": "you",
+     "p": [
+      -13,
+      -24,
+      5.5
+     ],
+     "t": [
+      2,
+      10,
+      0.5
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         420,
+         2.2
+        ],
+        "hdg": 0,
+        "pitch": 3
+       },
+       {
+        "t": "@d1>And if you said yes, and then it does not work? You come in too fast, you float, and the line comes closer. Do not brake like mad. Do not hope.-0.06",
+        "p": [
+         0,
+         600,
+         2.0
+        ],
+        "hdg": 0,
+        "pitch": 3
+       },
+       {
+        "t": "@y2+0.5",
+        "p": [
+         0,
+         690,
+         9
+        ],
+        "hdg": 0,
+        "pitch": 9
+       },
+       {
+        "t": "@end",
+        "p": [
+         -6,
+         1050,
+         58
+        ],
+        "hdg": 0,
+        "pitch": 8
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>And if you said yes, and then it does not work? You come in too fast, you float, and the line comes closer. Do not brake like mad. Do not hope.-0.06",
+       "@e1"
+      ],
+      "text": "Go around",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     },
+     {
+      "t": [
+       "@e1>You are always allowed to do this, also after you said yes.-0.06",
+       "@end"
+      ],
+      "text": "Fly first, then talk",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "talk": [
+     {
+      "id": "y2",
+      "who": "you",
+      "t0": "@y2+0.08",
+      "t1": "@y2$-0.15",
+      "env": "@env:y2",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "g",
+        "s": "going around.",
+        "t": "@y2>Aviationary Tower, Cessna One Seven Two Alpha Victor,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And if you said yes, and then it does not work? You come in too fast, you float, and the line comes closer. Do not brake like mad. Do not hope. Go around: full power, and climb.",
+     "cite": [
+      "aim-4-3-11",
+      "acs-lahso"
+     ]
+    },
+    {
+     "id": "y2",
+     "text": "Aviationary Tower, Cessna One Seven Two Alpha Victor, going around.",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "e1",
+     "text": "You are always allowed to do this, also after you said yes. First you fly, and you stay away from the other airplane. Then you tell the tower, at once.",
+     "cite": [
+      "aim-4-3-11",
+      "acs-lahso"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RECAP",
+   "chapter": "It always works",
+   "about": "A list of examples",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "train": "Training only",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "“Unable”, and why",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@f1>Unable also works on the ground, and for everything else:-0.06",
+       "@end"
+      ],
+      "text": "Unable, too steep for me",
+      "xy": [
+       960,
+       370
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1>Unable also works on the ground, and for everything else: a turn that is too steep,-0.06",
+       "@end"
+      ],
+      "text": "Unable, cloud ahead",
+      "xy": [
+       960,
+       520
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1>Unable also works on the ground, and for everything else: a turn that is too steep, a cloud in your way,-0.06",
+       "@end"
+      ],
+      "text": "Unable, say the route again",
+      "xy": [
+       960,
+       670
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@f1>Unable also works on the ground, and for everything else: a turn that is too steep, a cloud in your way, a taxi route that you did not understand. Say unable, and say why in a few words.-0.06",
+       "@end"
+      ],
+      "text": "Then you get another way",
+      "xy": [
+       960,
+       820
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Unable also works on the ground, and for everything else: a turn that is too steep, a cloud in your way, a taxi route that you did not understand. Say unable, and say why in a few words. The controller will find another way.",
+     "cite": [
+      "phak-14-33",
+      "aim-4-4-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

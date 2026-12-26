@@ -27,7 +27,7 @@ def v1():
 
 def v2():
     v = MN(15, 2, 'Step by step', 'Soft controls, new jobs', poster=1); S, E = v.S, v.E
-    a1 = v.n('a1', 'Move the wheel in slow flight. It feels soft, like a spoon in soup. Less wind blows over the ailerons and the tail. So you must move them further, to get the same answer. Nothing is broken. You are only slow.', 'afh5')
+    a1 = v.n('a1', 'Move the wheel in slow flight. It feels soft, like a spoon in soup. Less wind blows over the ailerons and the tail. So you must move them further, to get the same answer. Nothing is broken. You are only slow. When you get faster, it feels normal again.', 'afh5')
     v.sh('CUES', 'Soft controls', '3D from the seat: slow flight, the nose high', SL([(0, 'slow+2'), ('@end', 'slow+13')], V(0, 'seat', sp=-14, sy=1), words=[HO([S('a1', 'It feels soft', -.1), S('a1', 'So you must')], 'Soft, like a spoon in soup', 76), BI([S('a1', 'So you must', -.1), '@end'], 'Move them further', 84)]), [a1], sfx=AIRS)
     b1 = v.n('b1', 'And the hands change their jobs. As on final: the nose makes the speed, the power makes the height. You sink a little? Do not pull! Give a little power. You are too fast? Raise the nose a little.', 'afh5', 'afh9')
     v.sh('RULE', 'Nose: speed. Power: height', '3D from the side; two lines', SL([(0, 'slow+4'), ('@end', 'slow+15')], V(0, 'side', d=1.2, sx=.17), cards=[hands([1060, 250, 800], [('yoke', S('b1', 'the nose makes', -.1), 'Nose: the speed'), ('power', S('b1', 'the power makes', -.1), 'Power: the height')], fs=60)], words=[HO([S('b1', 'Do not pull', -.1), S('b1', 'You are too')], 'You sink? More power', x=1460, y=800, fs=64)]), [b1], sfx=AIRS)

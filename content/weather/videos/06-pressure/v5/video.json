@@ -1,0 +1,639 @@
+{
+ "id": "wx-6-v5",
+ "module": 6,
+ "n": 5,
+ "type": "Try it",
+ "title": "One town, one trouble map, one briefing",
+ "music": 4,
+ "poster": 20,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "One town",
+   "about": "The map closes in on one town: temperature 72, dewpoint 61, a half filled circle, a wind line with two feathers",
+   "demo": "wxf",
+   "cfg": {
+    "flat": "sky",
+    "train": false,
+    "cards": [
+     {
+      "type": "bigmap",
+      "t": -1,
+      "bare": true,
+      "box": [
+       110,
+       26,
+       1700
+      ],
+      "day": "low",
+      "at": {
+       "iso": -1,
+       "fronts": -1,
+       "st": 0.1
+      },
+      "st": [
+       "west",
+       "mid",
+       "east"
+      ],
+      "winds": {
+       "west": [
+        360,
+        20
+       ],
+       "mid": [
+        190,
+        20
+       ],
+       "east": [
+        180,
+        15
+       ]
+      },
+      "view": [
+       [
+        0,
+        [
+         0,
+         0,
+         380
+        ]
+       ],
+       [
+        "@a1>On the big map every town has a small drawing. It is a whole weather report.+1.44",
+        [
+         126.66666666666666,
+         137.16666666666666,
+         76
+        ],
+        1.8
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>Upper left,+0.04",
+       "@a3"
+      ],
+      "text": "Temperature",
+      "xy": [
+       420,
+       330
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a2>Upper left, the temperature. Lower left,+0.04",
+       "@a3"
+      ],
+      "text": "Dewpoint",
+      "xy": [
+       420,
+       700
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a3>The circle is+0.04",
+       "@a4"
+      ],
+      "text": "The sky",
+      "xy": [
+       1330,
+       420
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a4>The line points to+0.04",
+       "@a4>The line points to where the wind comes from: here, from the south.+0.04"
+      ],
+      "text": "From the south",
+      "xy": [
+       1330,
+       760
+      ],
+      "kind": "hot"
+     },
+     {
+      "t": [
+       "@a4>The line points to where the wind comes from: here, from the south.+0.04",
+       "@end"
+      ],
+      "text": "Wind",
+      "xy": [
+       1400,
+       800
+      ],
+      "num": "20 knots",
+      "kind": "big hot",
+      "nt": "@a4>The line points to where the wind comes from: here, from the south. A long feather is {10|ten} knots, a short one is {5|five}. {2|two} long ones:+0.04"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "On the big map every town has a small drawing. It is a whole weather report. Here is one, large.",
+     "cite": [
+      "awh-25-12"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Upper left, the temperature. Lower left, the dewpoint. On this map both are in Fahrenheit.",
+     "cite": [
+      "awh-25-12"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "The circle is the sky. Half filled: half of the sky is covered. All black: overcast.",
+     "cite": [
+      "awh-25-15"
+     ]
+    },
+    {
+     "id": "a4",
+     "text": "The line points to where the wind comes from: here, from the south. A long feather is {10|ten} knots, a short one is {5|five}. {2|two} long ones: {20|twenty} knots.",
+     "cite": [
+      "awh-25-13"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The trouble map",
+   "about": "A forecast map without fronts: a red outline, a blue scalloped outline, a brown dashed area with 080, blue dashed lines with 40, 80 and 120",
+   "demo": "wxf",
+   "cfg": {
+    "flat": "sky",
+    "train": false,
+    "cards": [
+     {
+      "type": "bigmap",
+      "t": -1,
+      "bare": true,
+      "box": [
+       110,
+       26,
+       1700
+      ],
+      "day": "low",
+      "hrs": [
+       [
+        0,
+        12
+       ]
+      ],
+      "at": {
+       "iso": [
+        -3,
+        -2
+       ],
+       "sig": 0.1,
+       "apt": 0.1
+      },
+      "lit": [
+       {
+        "t": [
+         "@b1>One more map shows only trouble.+0.04",
+         "@b1>One more map shows only trouble. Inside the red line: I F R weather. You cannot fly there by sight.+0.04"
+        ],
+        "id": "ifr"
+       },
+       {
+        "t": [
+         "@b1>One more map shows only trouble. Inside the red line: I F R weather. You cannot fly there by sight.+0.04",
+         "@b2"
+        ],
+        "id": "mvfr"
+       },
+       {
+        "t": [
+         "@b2",
+         "@b2>Brown dashes: rough air. {0|zero} {8|eight} {0|zero} with a line means: from the ground up to {8,000|eight thousand} feet.+0.04"
+        ],
+        "id": "turb"
+       },
+       {
+        "t": [
+         "@b2>Brown dashes: rough air. {0|zero} {8|eight} {0|zero} with a line means: from the ground up to {8,000|eight thousand} feet.+0.04",
+         "@end"
+        ],
+        "id": "frz80"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>One more map shows only trouble. Inside the red line:+0.04",
+       "@b1>One more map shows only trouble. Inside the red line: I F R weather. You cannot fly there by sight.+0.04"
+      ],
+      "text": "Red: IFR",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@b1>One more map shows only trouble. Inside the red line: I F R weather. You cannot fly there by sight. Inside the blue line:+0.04",
+       "@b2"
+      ],
+      "text": "Blue: marginal",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b2>Brown dashes:+0.04",
+       "@b2>Brown dashes: rough air. {0|zero} {8|eight} {0|zero} with a line means: from the ground up to {8,000|eight thousand} feet.+0.04"
+      ],
+      "text": "Brown: rough air",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b2>Brown dashes: rough air. {0|zero} {8|eight} {0|zero} with a line means: from the ground up to {8,000|eight thousand} feet. Blue dashes:+0.04",
+       "@end"
+      ],
+      "text": "Blue dashes: it freezes",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "One more map shows only trouble. Inside the red line: I F R weather. You cannot fly there by sight. Inside the blue line: marginal. And where nothing is drawn, the forecast is V F R.",
+     "cite": [
+      "awh-27-37"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Brown dashes: rough air. {0|zero} {8|eight} {0|zero} with a line means: from the ground up to {8,000|eight thousand} feet. Blue dashes: the height where it freezes.",
+     "cite": [
+      "awh-27-37",
+      "awh-27-38"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "Two ways to get it",
+   "about": "Big words: by phone from Flight Service, or by yourself on a website",
+   "demo": "wxf",
+   "cfg": {
+    "flat": "sky",
+    "train": false,
+    "words": [
+     {
+      "t": [
+       "@c1>Now put it all together. Before a flight you get+0.04",
+       "@end"
+      ],
+      "text": "Standard briefing",
+      "xy": [
+       960,
+       220
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>Now put it all together. Before a flight you get a standard briefing,+0.04",
+       "@end"
+      ],
+      "text": "By phone: Flight Service",
+      "xy": [
+       960,
+       480
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>Now put it all together. Before a flight you get a standard briefing, by phone from Flight Service,+0.04",
+       "@end"
+      ],
+      "text": "By yourself: a website",
+      "xy": [
+       960,
+       650
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@c1>Now put it all together. Before a flight you get a standard briefing, by phone from Flight Service, or by yourself on a website.+0.04",
+       "@end"
+      ],
+      "text": "Always the same order",
+      "xy": [
+       960,
+       860
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now put it all together. Before a flight you get a standard briefing, by phone from Flight Service, or by yourself on a website. It always has the same order.",
+     "cite": [
+      "awh-3-2",
+      "awh-3-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The briefing",
+   "about": "A board that fills with the eight parts of a standard briefing in their order",
+   "demo": "wboard",
+   "cfg": {
+    "title": "A standard briefing",
+    "items": [
+     {
+      "t": "@c2>First,+0.04",
+      "head": "What could stop you",
+      "big": "1"
+     },
+     {
+      "t": "@c2>First, what could stop you. Then+0.04",
+      "head": "VFR not recommended",
+      "big": "2"
+     },
+     {
+      "t": "@c2>First, what could stop you. Then V F R not recommended, if that is so. Then+0.04",
+      "head": "The big picture",
+      "big": "3"
+     },
+     {
+      "t": "@c2>First, what could stop you. Then V F R not recommended, if that is so. Then the big picture.+0.04",
+      "head": "The weather now",
+      "big": "4"
+     },
+     {
+      "t": "@c2>First, what could stop you. Then V F R not recommended, if that is so. Then the big picture. The weather now.+0.04",
+      "head": "Your route",
+      "big": "5"
+     },
+     {
+      "t": "@c2>First, what could stop you. Then V F R not recommended, if that is so. Then the big picture. The weather now. The forecast for your route.+0.04",
+      "head": "Where you land",
+      "big": "6"
+     },
+     {
+      "t": "@c2>First, what could stop you. Then V F R not recommended, if that is so. Then the big picture. The weather now. The forecast for your route. The forecast where you land.+0.04",
+      "head": "Winds aloft",
+      "big": "7"
+     },
+     {
+      "t": "@c2>First, what could stop you. Then V F R not recommended, if that is so. Then the big picture. The weather now. The forecast for your route. The forecast where you land. The winds up high.+0.04",
+      "head": "NOTAMs",
+      "big": "8"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "c2",
+     "text": "First, what could stop you. Then V F R not recommended, if that is so. Then the big picture. The weather now. The forecast for your route. The forecast where you land. The winds up high. And the NOTAMs, for example a closed runway.",
+     "cite": [
+      "awh-3-3",
+      "awh-3-4"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "It can end at number one",
+   "about": "3D from the airport: dark sky and rain over the runway; the Cessna stays parked",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      },
+      {
+       "id": "turbines",
+       "at": [
+        -5,
+        -22
+       ],
+       "k": 1.4
+      },
+      {
+       "id": "plant",
+       "at": [
+        1.9,
+        -34
+       ],
+       "k": 1.7
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      2.0,
+      0.9,
+      8.0
+     ],
+     "at": [
+      -1.2,
+      1.7,
+      -10
+     ],
+     "fov": 34
+    },
+    "mood": "dull",
+    "haze": 0.01,
+    "ceil": [
+     {
+      "y": 1.6,
+      "z": [
+       0.6,
+       -120
+      ]
+     }
+    ],
+    "clouds": [
+     {
+      "id": "deck1",
+      "x": 0,
+      "y": 1.6,
+      "z": 0.7,
+      "w": 30,
+      "tile": 2,
+      "tint": [
+       0.93,
+       0.95,
+       0.97
+      ]
+     }
+    ],
+    "rain": [
+     {
+      "x": 0,
+      "w": 14,
+      "y0": 0,
+      "y1": 1.6,
+      "z": -1,
+      "t": 0,
+      "k": 0.8,
+      "slant": 0.12
+     }
+    ],
+    "planes": [
+     {
+      "k": 1.15,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       },
+       {
+        "t": 400,
+        "p": [
+         0.02,
+         0.075,
+         1.1
+        ],
+        "yaw": 90
+       }
+      ],
+      "prop": false
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Why this order? If the first thing+0.04",
+       "@d1>Why this order? If the first thing already says no, you can stop listening, and stay on the ground. There will be another day.+0.04"
+      ],
+      "text": "No? Then stay on the ground",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@d1>Why this order? If the first thing already says no, you can stop listening, and stay on the ground. There will be another day. If you brief yourself,+0.04",
+       "@end"
+      ],
+      "text": "Always the same order",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Why this order? If the first thing already says no, you can stop listening, and stay on the ground. There will be another day. If you brief yourself, keep the same order. Then you forget nothing.",
+     "cite": [
+      "awh-3-3",
+      "awh-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
+}

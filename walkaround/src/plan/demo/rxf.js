@@ -15,6 +15,7 @@
 //   world: 'nav': Section 9's land, the same region with better models (nvworld.js: miles and feet)
 //   world: 'fly': Section 12's flights, land and airplane, as in Study (flyworld.js: metres)
 //   world: 'stage': Section 10's ramp, rooms and cabin with people (jdstage.js: metres)
+//   wet: true                                      water and puddles on runway 18-36 (KXYZ)
 //   places: { twr: [x, y, z] }                     where somebody talks from, if not at KXYZ's tower
 //   words, marks, cards, push, dim: see below; train: false hides the training line }
 import * as THREE from 'three';

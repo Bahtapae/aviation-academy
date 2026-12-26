@@ -13,12 +13,12 @@ export const PSI = { main: 38, nose: 45 };
 // a tire from the side: on the road, pushing the water away, or lifted onto a wedge of water. lift 0..1
 export function tire(lift = 0, o = {}) {
   const y = 118 - 9 * lift, w = 10 + 6 * lift, dead = lift > 0.98;
-  return `<svg class="wetfig" viewBox="0 0 320 172" role="img" aria-label="${dead ? 'The tire has left the ground and rides on a wedge of water' : lift > 0.3 ? 'Water builds up in front of the tire and starts to lift it' : 'The tire pushes the water away and touches the ground'}">
-<rect x="0" y="0" width="320" height="172" rx="8" fill="#eaf3f8"/><rect x="0" y="150" width="320" height="22" fill="#6d7276"/><rect x="0" y="${150 - w}" width="320" height="${w}" fill="#7db6d6" opacity=".85"/>
+  return `<svg class="wetfig" viewBox="0 -26 320 198" role="img" aria-label="${dead ? 'The tire has left the ground and rides on a wedge of water' : lift > 0.3 ? 'Water builds up in front of the tire and starts to lift it' : 'The tire pushes the water away and touches the ground'}">
+<rect x="0" y="-26" width="320" height="198" rx="8" fill="#eaf3f8"/><rect x="0" y="150" width="320" height="22" fill="#6d7276"/><rect x="0" y="${150 - w}" width="320" height="${w}" fill="#7db6d6" opacity=".85"/>
 <path d="M${206 + 6 * lift} 150 L${168 - 18 * lift} 150 Q${190} ${148 - 5 * lift} ${222} ${150 - w - 16 * lift - 4} Q${236} ${150 - w - 10 * lift} 258 ${150 - w} L258 150 Z" fill="#4f97bf" opacity="${0.35 + 0.65 * lift}"/>
 <g transform="translate(160 ${y - 22})"><circle r="52" fill="#2b2f33"/><circle r="52" fill="none" stroke="#454b50" stroke-width="5" stroke-dasharray="9 7"/><circle r="25" fill="#d9dde0"/><circle r="7" fill="#6d7276"/>${[0, 60, 120, 180, 240, 300].map((a) => `<circle cx="${(16 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(16 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="3" fill="#8d959b"/>`).join('')}</g>
-<path d="M286 26 h-34 m0 0 l9 -6 m-9 6 l9 6" transform="rotate(180 269 26)" stroke="#1d4e6e" stroke-width="3" fill="none"/><text x="282" y="46" text-anchor="end" font-size="13" fill="#1d4e6e">rolling this way</text>
-<text x="12" y="24" font-size="14" font-weight="700" fill="#14344a">${o.label || (dead ? 'On top of the water' : lift > 0.3 ? 'The water starts to lift it' : 'On the ground')}</text>${dead ? '<text x="12" y="42" font-size="13" fill="#14344a">No steering, no brakes</text>' : ''}</svg>`;
+<path d="M304 -8 h-34 m34 0 l-9 -6 m9 6 l-9 6" stroke="#1d4e6e" stroke-width="3" fill="none"/><text x="306" y="12" text-anchor="end" font-size="13" fill="#1d4e6e">rolling this way</text>
+<text x="12" y="-6" font-size="14" font-weight="700" fill="#14344a">${o.label || (dead ? 'On top of the water' : lift > 0.3 ? 'The water starts to lift it' : 'On the ground')}</text>${dead ? '<text x="12" y="12" font-size="13" fill="#14344a">No steering, no brakes</text>' : ''}</svg>`;
 }
 // the speed slider: move it and see when the tire of this airplane leaves the ground
 function speedFig(card) {

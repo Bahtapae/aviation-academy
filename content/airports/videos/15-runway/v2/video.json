@@ -1,0 +1,587 @@
+{
+ "id": "ap-15-v2",
+ "module": 15,
+ "n": 2,
+ "type": "How to",
+ "title": "Are you on the right runway?",
+ "music": 2,
+ "poster": 46,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The wrong runway",
+   "about": "A drawing: two runways begin close together, a long one named 22 and a short one named 26; an arrow goes to the short one",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A9C686\"/><path d=\"M0 760L620 1080H0ZM1500 0H1920V420ZM0 0H520L0 330Z\" fill=\"#9BBB77\"/><path d=\"M1240 1080L1920 700V1080Z\" fill=\"#C9C489\"/><g transform=\"rotate(38 700 880)\"><rect x=\"664\" y=\"140\" width=\"72\" height=\"760\" fill=\"#3A4247\"/><text x=\"700\" y=\"880\" text-anchor=\"middle\" style=\"font:800 54px Archivo;fill:#fff\">22</text></g><g transform=\"rotate(78 830 850)\"><rect x=\"800\" y=\"420\" width=\"60\" height=\"450\" fill=\"#3A4247\"/><text x=\"830\" y=\"852\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#fff\">26</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@a1>In {2006|two thousand six}, an airliner was cleared for takeoff on runway ~{22|twenty-two}. But-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M860 838L1180 770\" stroke=\"#FF5E1A\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M1245 756L1168 726L1188 812Z\" fill=\"#FF5E1A\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>In {2006|two thousand six}, an airliner was cleared for takeoff on-0.06",
+       "@a1>In {2006|two thousand six}, an airliner was cleared for takeoff on runway ~{22|twenty-two}.+0.04"
+      ],
+      "text": "Cleared: runway 22",
+      "xy": [
+       1400,
+       230
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@a1>In {2006|two thousand six}, an airliner was cleared for takeoff on runway ~{22|twenty-two}. But the pilots lined up on-0.06",
+       "@end"
+      ],
+      "text": "Lined up: runway 26",
+      "xy": [
+       1400,
+       230
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "In {2006|two thousand six}, an airliner was cleared for takeoff on runway ~{22|twenty-two}. But the pilots lined up on runway ~{26|twenty-six} without knowing it. That runway was much too short. The airplane crashed at its end.",
+     "cite": [
+      "phak-14-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three looks",
+   "about": "3D: the Cessna waits at the holding line of runway 18",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -95,
+      1558,
+      10
+     ],
+     "t": [
+      -5,
+      1470,
+      0
+     ],
+     "hfov": 62
+    },
+    "planes": {
+     "you": {
+      "k": 1.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -52,
+         1516,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>These were professionals. So it can happen to you, too. But-0.06",
+       "@end"
+      ],
+      "text": "3 looks before power",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "These were professionals. So it can happen to you, too. But {3|three} short looks stop it. You do them every time, before you push the throttle.",
+     "cite": [
+      "phak-14-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One: the red sign",
+   "about": "3D: the red sign with 18 beside the holding line",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -60,
+      1519,
+      2.1
+     ],
+     "t": [
+      -40,
+      1525.5,
+      1.0
+     ],
+     "hfov": 44
+    },
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -90,
+         1516,
+         0
+        ],
+        "hdg": 90
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Look one, at the holding line: the red sign.-0.06",
+       "@end"
+      ],
+      "text": "1. The sign: 18",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Look one, at the holding line: the red sign. It says ~{18|eighteen}. That is what the tower said. Good.",
+     "cite": [
+      "aim-2-3-8",
+      "acs-takeoff"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two: the number",
+   "about": "3D: the white number 18 and the white stripes on the runway ahead",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -4,
+      1376,
+      21
+     ],
+     "t": [
+      0,
+      1292,
+      0
+     ],
+     "hfov": 50
+    },
+    "planes": {},
+    "cams": [
+     {
+      "t0": 0,
+      "t1": "@end",
+      "p": [
+       -2,
+       1352,
+       15
+      ],
+      "t": [
+       0,
+       1284,
+       0
+      ],
+      "hfov": 50,
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Look two, on the runway: the big number ahead of you.-0.06",
+       "@end"
+      ],
+      "text": "2. The number: 18, in white",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Look two, on the runway: the big number ahead of you. ~{18|eighteen} again. And white lines, not yellow ones. Yellow would be a taxiway.",
+     "cite": [
+      "aim-2-3-2",
+      "phak-14-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three: the heading",
+   "about": "3D from the seat: runway 18 ahead, and the heading indicator shows 180",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "seat": true,
+     "pose": [
+      0,
+      1504,
+      0,
+      180
+     ],
+     "yaw": 6,
+     "pitch": -13,
+     "hfov": 72
+    },
+    "planes": {},
+    "cams": [
+     {
+      "t0": "@e1>Look three, inside:-0.56",
+      "t1": "@e1>Look three, inside:+0.84",
+      "yaw": 3,
+      "pitch": -35,
+      "hfov": 27
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@e1>Look three, inside: your heading. Runway ~{18|eighteen} means about {180|one hundred eighty} degrees.-0.06",
+       "@end"
+      ],
+      "svg": "<circle cx=\"639\" cy=\"684\" r=\"238\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\" opacity=\".85\"/><circle cx=\"639\" cy=\"684\" r=\"238\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Look three, inside:-0.06",
+       "@e1>Look three, inside: your heading. Runway ~{18|eighteen} means about {180|one hundred eighty} degrees.+0.04"
+      ],
+      "text": "3. The heading: about 180",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Look three, inside: your heading. Runway ~{18|eighteen} means about {180|one hundred eighty} degrees. If your compass says {180|one hundred eighty}, then-0.06",
+       "@end"
+      ],
+      "text": "All 3 agree: go",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Look three, inside: your heading. Runway ~{18|eighteen} means about {180|one hundred eighty} degrees. If your compass says {180|one hundred eighty}, then all {3|three} agree. If one of them does not fit, you stop, and you ask the tower. Now, and only now: full power.",
+     "cite": [
+      "phak-14-32"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "The same when you land",
+   "about": "3D from the air, north of the airport: the runway and, beside it, Taxiway Alpha; arrows show which is which",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -60,
+      2560,
+      165
+     ],
+     "t": [
+      -60,
+      1300,
+      0
+     ],
+     "hfov": 24
+    },
+    "planes": {},
+    "words": [
+     {
+      "t": [
+       "@f1>Do the same when you land. From far away,-0.06",
+       "@end"
+      ],
+      "text": "Taxiway Alpha",
+      "p": [
+       -120,
+       1500,
+       0
+      ],
+      "fs": 54,
+      "dy": -120,
+      "dx": 230
+     },
+     {
+      "t": [
+       "@f1>Do the same when you land. From far away, taxiway Alpha looks like a runway: long, gray, and it points the same way.-0.06",
+       "@end"
+      ],
+      "text": "Runway 18",
+      "p": [
+       0,
+       1540,
+       0
+      ],
+      "fs": 54,
+      "dy": -120,
+      "dx": -230
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Do the same when you land. From far away, taxiway Alpha looks like a runway: long, gray, and it points the same way. So look for the number and the white stripes. You do not see them? Then it is not your runway.",
+     "cite": [
+      "phak-14-32",
+      "aim-2-3-2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "Maya thinks about a question; the choices: Take off: I am cleared; Stay, and tell the tower. The answer: Stay, and tell the tower",
+   "demo": "rxf",
+   "cfg": {
+    "world": "stage",
+    "set": "studio",
+    "cam": {
+     "p": [
+      0,
+      -3.9,
+      1.45
+     ],
+     "t": [
+      0.78,
+      0,
+      1.12
+     ],
+     "hfov": 44
+    },
+    "bg": [
+     "#ffdcae",
+     "#fff3e2",
+     "#f6e2c6"
+    ],
+    "folk": [
+     {
+      "id": "maya",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "face": 172,
+      "pose": "chin",
+      "mood": "think",
+      "keys": [
+       {
+        "t": "@h1+0.1",
+        "pose": "thumbs",
+        "mood": "happy",
+        "look": "cam",
+        "d": 0.4
+       }
+      ]
+     }
+    ],
+    "things": [],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       850,
+       190,
+       980
+      ],
+      "t": 0.05,
+      "fs": 46,
+      "opts": [
+       {
+        "t": "@g1>Your turn. The tower cleared you for runway ~{18|eighteen}. You are lined up, and your compass shows {360|three hundred sixty}.-0.06",
+        "text": "Take off: I am cleared"
+       },
+       {
+        "t": "@g1>Your turn. The tower cleared you for runway ~{18|eighteen}. You are lined up, and your compass shows {360|three hundred sixty}. What do-0.06",
+        "text": "Stay, and tell the tower"
+       }
+      ],
+      "q": "Cleared: 18. Compass: 360",
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       910,
+       800,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your turn. The tower cleared you for runway ~{18|eighteen}. You are lined up, and your compass shows {360|three hundred sixty}. What do you do?",
+     "cite": [],
+     "wait": 2.2
+    },
+    {
+     "id": "h1",
+     "text": "Stay where you are and tell the tower. {360|three hundred sixty} means that you look north, along runway ~{36|thirty-six}.",
+     "cite": [
+      "phak-14-32",
+      "phak-14-33"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

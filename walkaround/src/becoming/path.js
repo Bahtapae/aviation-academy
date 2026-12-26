@@ -1,5 +1,6 @@
 // Section 1, "Two roads, one goal": the milestones from the first lesson to the certificate, on two lanes, and three true or false questions.
-import { esc, h, pop, phone, RM } from './ui.js';
+import { esc, pop, RM } from './ui.js';
+import { Q } from './card.js';
 import { cite } from './sources.js';
 // lane g = on the ground, f = in the airplane. need: must come first (a rule). after: usually comes later (no rule)
 export const MILES = [
@@ -29,17 +30,16 @@ export function pathStep(X) {
   function open(id) {
     const m = M[id], need = m.need || [], after = m.after || [], then = MILES.filter((x) => (x.need || []).includes(id)).map((x) => x.id); seen.add(id); store.data.seen = [...seen]; store.save(); draw();
     scene.querySelectorAll('.ms').forEach((b) => { const i = b.dataset.id; b.setAttribute('aria-pressed', String(i === id)); b.classList.toggle('is-need', need.includes(i)); b.classList.toggle('is-then', then.includes(i)); });
-    fb.innerHTML = `<div class="mile"><h3>${esc(m.short)}</h3><p>${esc(m.what)}</p><p><b>Where?</b> ${esc(m.where)}</p>${need.length ? `<p><b>Must come first:</b> ${need.map((i) => esc(M[i].short)).join(', ')}.</p>` : ''}${after.length ? `<p><b>Usually after:</b> ${after.map((i) => esc(M[i].short)).join(', ')}.</p>` : ''}${m.note ? `<p>${esc(m.note)}</p>` : ''}<p class="web">${esc(m.site)}</p><p class="src">${cite(m.src)}</p></div><div class="tfs"></div>`; pop(fb.firstElementChild); quiz();
-    if (phone()) fb.scrollIntoView({ block: 'nearest', behavior: RM() ? 'auto' : 'smooth' });
+    fb.innerHTML = `<div class="mile"><h3>${esc(m.short)}</h3><p>${esc(m.what)}</p><p><b>Where?</b> ${esc(m.where)}</p>${need.length ? `<p><b>Must come first:</b> ${need.map((i) => esc(M[i].short)).join(', ')}.</p>` : ''}${after.length ? `<p><b>Usually after:</b> ${after.map((i) => esc(M[i].short)).join(', ')}.</p>` : ''}${m.note ? `<p>${esc(m.note)}</p>` : ''}<p class="web">${esc(m.site)}</p><p class="src">${cite(m.src)}</p></div><div class="tfs"></div>`; pop(fb.firstElementChild); quiz(); X.see(fb.querySelector('.mile'));
   }
   const ans = [];
   function quiz() {
     const box = fb.querySelector('.tfs'); if (seen.size < 3) { box.innerHTML = `<p class="small">Open at least 3 stops on the roads. Then come three questions. <b>${seen.size} of 3</b></p>`; return; }
-    box.innerHTML = `<h3>True or false?</h3>${TF.map((q, i) => `<div class="tf"><p>${esc(q.t)}</p>${ans[i] == null ? `<div class="two"><button type="button" data-tf="${i}" data-v="1">True</button><button type="button" data-tf="${i}" data-v="0">False</button></div>` : `<p class="verdict ${ans[i] === q.a ? 'ok' : 'no'}"><b>${ans[i] === q.a ? 'Right.' : 'Not quite.'} It is ${q.a ? 'true' : 'false'}.</b> ${esc(q.why)} <button type="button" class="link" data-show="${q.show}">Show it on the road</button></p>`}</div>`).join('')}`;
+    box.innerHTML = TF.map((q, i) => { const a = ans[i], done = a != null; return `<div class="tf" ${done ? 'data-done' : ''}><p class="qc-step">True or false? ${i + 1} of ${TF.length}</p>${Q.ask(q.t, { id: null, tag: 'h3' })}${Q.answers([['True', 1], ['False', 0]].map(([t, v]) => ({ t, k: v, right: !!v === q.a })), { at: `data-tf="${i}" data-v`, picked: done ? +a : null, done, label: null, letters: false, cls: 'qc-short' })}${done ? Q.result({ ok: a === q.a, why: `It is ${q.a ? 'true' : 'false'}. ${esc(q.why)}`, more: `<p><button type="button" class="qc-link" data-show="${q.show}">Show it on the road</button></p>` }) : ''}</div>`; }).join('');
   }
   scene.onclick = (e) => { const b = e.target.closest('.ms'); if (b) open(b.dataset.id); };
   fb.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.show) { open(b.dataset.show); const m = scene.querySelector(`[data-id="${b.dataset.show}"]`); m.scrollIntoView({ block: 'center', behavior: RM() ? 'auto' : 'smooth' }); m.focus({ preventScroll: true }); return; } if (b.dataset.tf == null) return; const i = +b.dataset.tf; ans[i] = b.dataset.v === '1'; answered++; if (ans[i] === TF[i].a) right++; quiz(); fb.querySelectorAll('.tf')[Math.min(TF.length - 1, i + 1)]?.querySelector('button')?.focus({ preventScroll: true }); if (answered === TF.length) done(right, TF.length, { quiet: true }); };
   if (seen.size) { draw(); }
-  fb.innerHTML = '<p class="small">Tap a stop on one of the roads. You see what happens there, and what must come first.</p>'; void h;
+  fb.innerHTML = Q.todo('Click a stop on one of the roads. You see what happens there, and what must come first.');
   return { state: () => ({ seen: seen.size, answered }), solve() { ['gs', 'solo', 'pt'].forEach(open); TF.forEach((q, i) => fb.querySelector(`[data-tf="${i}"][data-v="${q.a ? 1 : 0}"]`).click()); } };
 }

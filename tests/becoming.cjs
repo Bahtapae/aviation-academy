@@ -35,15 +35,15 @@ let ok = 0, bad = 0; const t = (c, m) => { if (c) ok++; else { bad++; console.lo
     await go('test'); await p.locator('[data-act="start"]').click();
     for (let i = 0; i < 50; i++) {
       const s = await ts(); t(s.at === i, `${name} test at ${i}`); const w = i % 5 === 4 ? (s.a + 1) % 3 : s.a;
-      if (i === 2) await p.keyboard.press('1'); else await p.locator(`.choices [data-c="${w}"]`).click();
+      if (i === 2) await p.keyboard.press('1'); else await p.locator(`.qc-a [data-c="${w}"]`).click();
       if (i === 7) { await p.reload(); await p.waitForFunction(() => window.__bc); t((await ts()).at === 7 && await p.locator('.verdict').count() === 1, name + ' place kept after a reload'); }
-      const v = await p.locator('.verdict').textContent(); t(v.length > 18, `${name} ${s.id} reason`); t(await wide() <= 0, `${name} ${s.id} too wide`);
+      const v = await p.locator('.qc-res').textContent(); t(v.length > 18, `${name} ${s.id} reason`); t(await wide() <= 0, `${name} ${s.id} too wide`);
       if (i === 3) await p.keyboard.press('Enter'); else await p.locator('[data-act="next"]').click();
     }
     const best = await p.evaluate(() => __bc.store.data.testBest); await p.waitForSelector('.passline'); t(best >= 39 && best <= 41, name + ' best ' + best);
     t(await p.locator('.passline').getAttribute('data-pass') === '1', name + ' passed'); t(await p.locator('.byp li').count() === 6, name + ' by topic'); t(await p.locator('.missed li').count() === 50 - best, name + ' missed list'); t(await wide() <= 0, name + ' results too wide');
     const links = await p.evaluate(() => [...document.querySelectorAll('.missed a')].map((a) => a.getAttribute('href'))); t(links.length === (50 - best) * 2 && links.every((h) => /^#study\/\d\/\w+$/.test(h) || /^\.\.\/course\/becoming\/#video-bc-\d-v\d$/.test(h)), name + ' links of the missed ones');
-    await go('test'); await p.locator('[data-act="start"]').click(); await p.locator('[data-act="restart"]').click(); t(/Really/.test(await p.locator('[data-act="restart"]').textContent()), name + ' start over asks');
+    await go('test'); await p.locator('[data-act="start"]').click(); await p.locator('.qc-a button').first().click(); await p.locator('[data-act="next"]').click(); await p.locator('[data-act="stop"]').click(); t(/question 2/.test(await p.locator('[data-act="on"]').textContent()), name + ' stop for now keeps the place'); await p.locator('[data-act="restart"]').click(); t(/Really/.test(await p.locator('[data-act="restart"]').textContent()), name + ' start over asks'); await p.locator('[data-act="on"]').click(); t((await ts()).at === 1, name + ' and goes on at the same question');
     t(err.length === 0, name + ' errors ' + err.slice(0, 3).join(' | ')); await c.close();
   };
   await Promise.all([run('computer', { width: 1280, height: 800 }), run('phone', { width: 390, height: 844 }, { isMobile: true, hasTouch: true }), run('small phone', { width: 320, height: 640 }, { isMobile: true, hasTouch: true })]);

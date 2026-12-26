@@ -324,7 +324,7 @@ export async function start() {
   function kill() {
     if (!cur) return; const r = cur; cur = null; r.alive = false; r.reject(ABORT);
     radio.stop(); radio.setBroadcast(null); radio.clearKeys(); ticks.clear(); answer = null; main(null); comp = null; onEdge = onHold = onSpot = onPlace = onSlot = onKey = null;
-    setMarks([]); setRing(0); S.gun(null); S.hideOthers(); $('#ff').hidden = true; fast = 1; $('#ff').setAttribute('aria-pressed', 'false');
+    setMarks([]); setRing(0); S.gun(null); S.hideOthers(); S.setWet(false); $('#ff').hidden = true; fast = 1; $('#ff').setAttribute('aria-pressed', 'false');
     dg.mode(''); dg.clearRoute(); dg.highlight(null); dg.zoom(null); dg.setPlaces(null); dg.setGuess(null); dg.showYou(true); dg.setOther(null); dg.setStarts(null); $('#dgzoom').setAttribute('aria-pressed', 'false'); bd.reset();
     delete document.body.dataset.todlock; delete document.body.dataset.done; cap.hidden = true; setZoom(false); banner(null); S.setLevels(1, 1);
     if (infoMarks.length) infoMark([]); for (const e of $$('.evhi')) e.classList.remove('evhi');

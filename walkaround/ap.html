@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../assets/studio-app.css">
 <link rel="stylesheet" href="../assets/question.css">
 <style>
-/* Section 7, Airports and Radio Communication: the Study (ten activities) and the taxi warm-up. The 3D view (from the seat) fills the left; the
+/* Section 7, Airports and Radio Communication: the Study (thirteen activities) and the taxi warm-up. The 3D view (from the seat) fills the left; the
    panel on the right holds the task, then the radio, diagram, transcript and airport entry as tabs. Captions of every
    transmission run along the bottom of the 3D view. On a phone the 3D view stays on top and the panel scrolls below. */
 :root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2325;--mag:#BF3E00;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--glass:rgba(255,255,255,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;--pw:min(480px,40vw)}
@@ -255,6 +255,15 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
 @media (max-width:760px){html #topleft #title:has(a.crs){flex-wrap:wrap}html .ap-cover{aspect-ratio:16/8;border-radius:10px}html #home h1,html #page h1{font-size:24px}}
 /* no 3D on a phone: the notice fills the upper part, above the panel */
 @media (max-width:760px){html :not(.fb-top) #fb3d.ap-fb,html #fb3d.ap-fb{right:0;bottom:auto;height:46vh;padding:90px 10px 8px;overflow:auto}html .fb-top #fb3d.ap-fb{height:auto;padding:8px 12px;overflow:hidden}}
+/* reading cards: air between the paragraphs (question.css sets every margin to 0) */
+:is(.qc,#_#_#_)>h2+p:not([class]){margin-top:7px}
+:is(.qc,#_#_#_)>:is(p,ol,ul,table)+:is(p:not([class]),ol,ul,table){margin-top:9px}
+:is(.qc,#_#_#_)>p+.small{margin-top:9px}
+:is(.qc,#_#_#_) .qc-sit>p:not([class])+p:not([class]){margin-top:6px}
+/* wet runway: the picture of a tire, its speed slider, the words for braking action */
+.wetfig{display:block;width:100%;max-width:420px;height:auto;margin:8px 0 4px}
+.wetrow{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600}.wetrow input{flex:1;min-width:0;height:32px;accent-color:var(--orange,#e8590c)}
+.wetscale{padding:9px 12px;border-radius:8px;background:rgba(29,78,110,.08);line-height:1.6}
 </style>
 <div id="stage" role="region" aria-label="3D view from the pilot's seat"></div>
 <div id="veil" hidden><div><b>Loading the airport…</b>Aviationary Field (fictional) and the Cessna 172S.</div></div>
@@ -310,7 +319,7 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
   <figure class="ap-cover"><img src="../assets/home/sec-airports.webp" srcset="../assets/home/sec-airports-s.webp 560w, ../assets/home/sec-airports.webp 1120w, ../assets/home/sec-airports-l.webp 1600w" sizes="(max-width: 900px) 100vw, 860px" width="1120" height="700" alt="The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short"></figure>
   <span class="app-kick">Section 7</span>
   <h1>Airports and Radio Communication</h1>
-  <p class="lead">Study: ten activities, all from the pilot's seat of Cessna N172AV. Each one has a worked <b>Example</b>, a guided <b>Your turn</b>, and a fresh case <b>On your own</b> that gives no hints until you have answered. Then take the Test, and fly from one airport to the other.</p>
+  <p class="lead">Study: thirteen activities, all from the pilot's seat of Cessna N172AV. Each one has a worked <b>Example</b>, a guided <b>Your turn</b>, and a fresh case <b>On your own</b> that gives no hints until you have answered. Then take the Test, and fly from one airport to the other.</p>
   <div id="homeprog"></div>
   <ol id="actlist"></ol>
   <h2 class="sub2">When you have done the Study</h2>

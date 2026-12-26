@@ -1,4 +1,4 @@
-// Section 7, Stage 2: the Study. Ten activities; each has three parts in the same cockpit workspace: a worked
+// Section 7, Stage 2: the Study. Thirteen activities; each has three parts in the same cockpit workspace: a worked
 // Example, a guided attempt (Your turn) and a fresh case with no hints until it is checked (On your own).
 // This file is the small engine the activities are written with (makeLesson): cards, questions, hearing and making
 // radio calls, picking places on the diagram or the board, finding things from the seat, and moving the airplane.
@@ -7,6 +7,9 @@ import windshield from './act-windshield.js';
 import call from './act-call.js';
 import clearance from './act-clearance.js';
 import authorized from './act-authorized.js';
+import runway from './act-runway.js';
+import lahso from './act-lahso.js';
+import wet from './act-wet.js';
 import traffic from './act-traffic.js';
 import nontowered from './act-nontowered.js';
 import night from './act-night.js';
@@ -16,7 +19,7 @@ import { compass, holdXY } from './util.js';
 import { result, todo, LETTERS } from '../../../assets/ready/qcard.js';
 
 export const PART_NAMES = { look: 'Example', try: 'Your turn', own: 'On your own' };
-export const ACTS = [locate, windshield, call, clearance, authorized, traffic, nontowered, night, unclear, signals];
+export const ACTS = [locate, windshield, call, clearance, authorized, runway, lahso, wet, traffic, nontowered, night, unclear, signals];
 
 const RADIO0 = {
   KXYZ: { com1: { act: 121700, sby: 118300, vol: 0.8 }, com2: { act: 125650, sby: 121500, vol: 0.8 }, rx: { com1: true, com2: false }, mic: 'com1' },
@@ -45,7 +48,7 @@ export function makeLesson(c, act, i, opt = {}) {
     async begin() {
       const ap = part.ap || act.ap || 'KXYZ'; await c.useAp(ap);
       c.setTod(part.tod || act.tod || 'day'); S.setLevels(1, 1); c.setZoom(false); c.setView('seat'); S.look(0, -4);
-      radio.setBroadcast(null); radio.preset(RADIO0[ap]); c.setHud(true); c.banner(null); c.tab('radio');
+      S.setWet(false); radio.setBroadcast(null); radio.preset(RADIO0[ap]); c.setHud(true); c.banner(null); c.tab('radio');
       if (ap === 'KXYZ') { S.wind.dir = 190; S.wind.kt = 8; }
     },
 
@@ -130,7 +133,7 @@ export function makeLesson(c, act, i, opt = {}) {
     // map: { key: { tip, go() } }. Continue appears when every phrase has been pressed.
     async phrases(title, before, line, map, after = '', o = {}) {
       const keys = line.parts.filter((p) => p.key && map[p.key]).map((p) => p.key), seen = new Set();
-      const html = `${before}<p class="quote phr">${line.parts.map((p) => (p.key && map[p.key] ? `<button class="ph" data-ph="${p.key}">${esc(p.t.trim())}</button>` : esc(p.t))).join('')}</p>${todo(`Click each marked phrase to see what it points at${keys.length > 1 ? ` (${keys.length} phrases)` : ''}.`)}${after}`;
+      const html = `${before}<p class="quote phr">${line.parts.map((p) => (p.key && map[p.key] ? `<button class="ph" data-ph="${p.key}">${esc(p.t.trim())}</button>` : esc(p.t))).join('')}</p>${todo(o.todo || `Click each marked phrase to see what it points at${keys.length > 1 ? ` (${keys.length} phrases)` : ''}.`)}${after}`;
       c.show({ stepHtml: head(), title, html }); Q({ kind: 'phrases', keys });
       await live(new Promise((res) => {
         let done = false;

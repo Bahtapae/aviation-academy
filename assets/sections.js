@@ -73,7 +73,7 @@ window.AA_PAGES = {
     lead: 'Hear it on the radio, find it on the airport',
     videos: { mount: 'AAAirportsVideos', id: 'ap-videos', h: 'Videos: the airport and the radio, from zero' },
     watch: { text: 'The paint, the signs and the lights of an airport. Then the radio from zero: what it is, the words pilots use, and every call from the ramp to parking.' },
-    study: { text: 'Ten activities at two fictional airports. You listen to recorded calls, read clearances back, and find each sign, line and airplane they talk about.', id: 'start-airports', href: 'airports/#study', label: 'Study' },
+    study: { text: 'Thirteen activities at two fictional airports. You listen to recorded calls, read clearances back, and find each sign, line and airplane they talk about.', id: 'start-airports', href: 'airports/#study', label: 'Study' },
     test: { text: 'Real situations at both airports. After each answer you see what decides it.', id: 'test-airports', href: 'airports/#test', label: 'Test' },
     more: [{ h: 'Fly to the other airport', text: 'From the ramp at the towered airport to parking at the one without a tower. The radio and the decisions are yours.', id: 'flight-airports', href: 'airports/#flight', label: 'Start the flight' },
       { h: 'Warm-up taxi', text: 'One short taxi with Ground: a route, a hold line, and a call for somebody else.', id: 'warm-airports', href: 'airports/#preview', label: 'Start the taxi' }],

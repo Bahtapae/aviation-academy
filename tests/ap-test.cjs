@@ -1,12 +1,12 @@
-// Section 7, Stage 3: plays the Test (50 questions) and the flight from Aviationary Field to Cedar Flats in a real
+// Section 7, Stage 3: plays the Test (50 of the 58 questions) and the flight from Aviationary Field to Cedar Flats in a real
 // browser, the way a student would, through the page's own buttons. The page says what each card waits for
 // (window.__ap.q); this test acts on it.
 // Run:  CHROME=/usr/bin/google-chrome node tests/ap-test.cjs
 //   ONLY=test,resume,stale,flight   only these parts      PHONE=1  390 x 844 touch screen
 //   APURL=apnext/   a temporary build                     SHOTS=1 DSF=2   pictures for the report (test-output/apt-*.png)
 // What it checks:
-//   test    every one of the 50 questions plays, states its context and shows its deciding evidence after the answer;
-//           all right gives 50 of 50; the order is shuffled for each new test; the result links each skill to the Study.
+//   test    every one of the 58 questions plays (once, all in one long test), states its context and shows its deciding evidence after the answer;
+//           all right gives every point; the order is shuffled for each new test; the result links each skill to the Study.
 //   resume  a test left after 6 answers comes back at question 7 with the same order; wrong answers are scored and
 //           explained with the evidence, listed on the result, and can be looked at again without changing the score.
 //   stale   a transmission playing when the student leaves stops at once, and nothing of it plays or shows later.
@@ -87,7 +87,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // =============================== the Test, all right ===============================
   let order1 = null;
   if (ONLY.includes('test')) {
-    await p.evaluate(() => { localStorage.removeItem('aviation-academy-airports-v1'); }); await p.reload();
+    const ALL = 58; await p.evaluate(() => { localStorage.removeItem('aviation-academy-airports-v1'); }); await p.reload();
     await p.waitForFunction(() => window.__ap && __ap.S && !document.querySelector('#home').hidden, null, { timeout: 300000 });
     ok(await p.locator('#extlist li').count() === 2, 'the Study list shows the Test and the flight');
     await p.evaluate(() => { location.hash = '#test'; }); await p.waitForSelector('#page:not([hidden]) a[data-go="new"]');
@@ -95,8 +95,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await shot('intro'); await p.click('#pagebody a[data-go="new"]');
     order1 = await p.evaluate(() => __ap.store.test.order.slice());
     ok(order1.length === 50 && new Set(order1).size === 50, `a new test has 50 different questions (${order1.length})`);
+    ok(['DIA', 'SGN', 'RAD', 'TWT', 'TWD', 'NT', 'UNC', 'INT'].map((k) => order1.filter((id) => id.startsWith('AR-' + k)).length).join() === '6,8,6,9,6,8,4,3', 'with 6/8/6/9/6/8/4/3 of the 8 topics');
+    // from here on all questions, in one long test
+    await p.evaluate(() => { window.__AP_ALL = 1; location.hash = '#test'; }); await p.waitForSelector('#page:not([hidden]) a[data-go="new"]'); await p.click('#pagebody a[data-go="new"]'); LAST = -1;
+    order1 = await p.evaluate(() => __ap.store.test.order.slice()); ok(order1.length === ALL, `all ${ALL} questions in one test for this check (${order1.length})`);
     const ids = []; const t0 = Date.now(); let noFacts = [], noEv = [], noSrc = [], radio = [], notOk = [], noEvShown = [];
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < ALL; i++) {
       let s;
       try { s = await question(); } catch (e) { ok(false, `question ${i + 1}: ${String(e.message).split('\n')[0]}`); await shot(`FAIL-${i + 1}`, 100); break; }
       ids.push(s.id); if (!s.facts && !s.factsQ) noFacts.push(s.id); if (!s.ev) noEv.push(s.id); else if (!s.ev.src) noSrc.push(s.id); if (s.radioWaits) radio.push(s.id); if (!/^Right\.$/.test(s.verdict)) notOk.push(`${s.id}:${s.verdict}`);
@@ -105,7 +109,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       if (SHOTS && ['AR-DIA-05', 'AR-SGN-04', 'AR-INT-01', 'AR-NT-08', 'AR-RAD-01'].includes(s.id)) await shot(`right-${s.id}`);
       await finishQ(s.st);
     }
-    ok(ids.length === 50 && new Set(ids).size === 50, `all 50 questions played (${ids.length} in ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    ok(ids.length === ALL && new Set(ids).size === ALL, `all ${ALL} questions played (${ids.length} in ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     ok(ids.join() === order1.join(), 'they came in the order saved for this test');
     ok(!noFacts.length, `every question states its context (missing: ${noFacts.join(' ') || 'none'})`);
     ok(!noEv.length && !noSrc.length, `every answer shows its deciding evidence and its source (missing: ${[...noEv, ...noSrc].join(' ') || 'none'})`);
@@ -114,10 +118,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     console.log(`     evidence with only text (no replay, mark, label or outline): ${noEvShown.length ? noEvShown.join(' ') : 'none'}`);
     await p.waitForFunction(() => location.hash === '#test/result' && !document.querySelector('#page').hidden, null, { timeout: 20000 });
     const r = await p.evaluate(() => __ap.result);
-    ok(r && r.ok === 50 && r.n === 50, `all right gives 50 of 50 (${r && r.ok} of ${r && r.n})`);
-    ok(r && r.byCat.map((c) => c.n).join() === '6,8,6,9,6,8,4,3', `the result has the 8 topics with 6/8/6/9/6/8/4/3 (${r && r.byCat.map((c) => c.n).join('/')})`);
+    ok(r && r.ok === ALL && r.n === ALL, `all right gives ${ALL} of ${ALL} (${r && r.ok} of ${r && r.n})`);
+    ok(r && r.byCat.map((c) => c.n).join() === '7,9,6,11,10,8,4,3', `the result has the 8 topics (${r && r.byCat.map((c) => c.n).join('/')})`);
     ok(r && r.skills.length >= 12 && r.skills.every((s) => /^#study\/[a-z]+\/[123]$/.test(s.link)), `each skill links to a Study part (${r && r.skills.length} skills)`);
-    await shot('result-all');
+    await shot('result-all'); await p.evaluate(() => { window.__AP_ALL = 0; });
   }
 
   // =============================== shuffle, wrong answers, resume, review ===============================

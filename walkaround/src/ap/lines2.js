@@ -74,6 +74,19 @@ export const T = {
   gSayPos2: mk('gSayPos2', 'gnd', F.gnd, [cs, ', Aviationary Ground, say your position.']),
   tClip: mk('tClip', 'twr', F.twr, ['Seven Two Alpha Victor, ', k('runway one eight', 'rwy'), ','], { clipped: true }),
   mSayAgainT: mk('mSayAgainT', 'me', F.twr, ['Aviationary Tower, ', cs, ', say again.']),
+  // ---- off the wrong runway, land and hold short, wet runways (Dec 26 2026). Words of the clearances: AIM 4-3-11.
+  mWrongWay: mk('mWrongWay', 'me', F.twr, ['Aviationary Tower, ', cs, ', lined up facing north on runway one eight, request to turn around.']),
+  tTurn: mk('tTurn', 'twr', F.twr, [cs, ', roger, turn around on the runway, ', k('runway one eight', 'rwy'), ', ', k('line up and wait', 'what'), '.']),
+  mHoldTraf: mk('mHoldTraf', 'me', F.gnd, ['Aviationary Ground, ', cs, ', holding short of runway two seven, traffic on final.']),
+  gHoldRog: mk('gHoldRog', 'gnd', F.gnd, [cs, ', roger, ', k('hold short of runway two seven', 'hold'), '.']),
+  tLahso: mk('tLahso', 'twr', F.twr, [cs, ', ', k('runway three six', 'rwy'), ', ', k('cleared to land', 'land'), ', ', k('hold short of runway two seven', 'hold'), ', ', k('for crossing traffic, a Skylane', 'why'), '.']),
+  mRbLahso: mk('mRbLahso', 'me', F.twr, ['Runway three six, cleared to land, hold short of runway two seven, ', cs, '.']),
+  mUnable: mk('mUnable', 'me', F.twr, ['Unable to hold short, student pilot, ', cs, '.']),
+  tFull36: mk('tFull36', 'twr', F.twr, [cs, ', roger, ', k('runway three six', 'rwy'), ', ', k('cleared to land', 'land'), '.']),
+  mGoAround: mk('mGoAround', 'me', F.twr, ['Aviationary Tower, ', cs, ', going around.']),
+  tGoAround: mk('tGoAround', 'twr', F.twr, [cs, ', roger, ', k('turn left, enter left downwind, runway three six', 'what'), '.']),
+  tWet: mk('tWet', 'twr', F.twr, [cs, ', ', k('runway one eight', 'rwy'), ', ', k('cleared to land', 'land'), ', ', k('braking action medium, reported by a Cessna', 'brk'), '.']),
+  tAskBrk: mk('tAskBrk', 'twr', F.twr, [cs, ', Aviationary Tower, say braking action.']),
   // ---- Cedar Flats: the automated weather, and the other pilots on the CTAF (activities 3, 6, 7)
   awos33: mk('awos33', 'awos', F.awos, ['Cedar Flats automated weather observation, one seven five five Zulu. ', k('Wind three two zero at eight. ', 'wind'), 'Visibility one zero. Clear below one two thousand. Temperature two one, dew point four. ', k('Altimeter three zero zero niner.', 'alt')]),
   awos15: mk('awos15', 'awos', F.awos, ['Cedar Flats automated weather observation, two zero five five Zulu. ', k('Wind one six zero at one zero. ', 'wind'), 'Visibility one zero. Clear below one two thousand. Temperature two four, dew point six. ', k('Altimeter two niner niner eight.', 'alt')]),
@@ -111,6 +124,11 @@ export const PCS = {
   rbTo: { pieces: [['rwy18', 'Runway one eight', /(runway )?18/], ['rwy27', 'Runway two seven', /(runway )?27/], ['to', 'cleared for takeoff', /cleared (for )?take ?off/], ['luaw', 'line up and wait', /line ?up/], P_CS, P_CS2, P_ROGER] },
   rbLand: { pieces: [['rwy18', 'Runway one eight', /(runway )?18/], ['land', 'cleared to land', /cleared (to )?land/], ['to', 'cleared for takeoff', /cleared (for )?take ?off/], ['num2', 'number two', /number 2/], P_CS, P_ROGER] },
   prog: { pieces: [['ground', 'Aviationary Ground', /\bground\b/], P_CS, ['pos', 'on Charlie, south of runway two seven', /\bc\b.*27|south of( runway)? 27|on c\b/], ['unsure', 'unfamiliar with the airport', /unfamiliar|not sure|unsure|lost|uncertain/], ['prog', 'request progressive taxi', /progressive/], ['ready', 'ready to taxi', /ready to taxi/], P_ROGER] },
+  // land and hold short: accept it, or decline it; and the report after a wet landing
+  rbLahso: { pieces: [['rwy36', 'Runway three six', /(runway )?36/], ['rwy18', 'Runway one eight', /(runway )?18/], ['land', 'cleared to land', /cleared (to )?land/], ['hold27', 'hold short of runway two seven', /hold(ing)? short( of)?( runway)? 27/], ['cross27', 'cross runway two seven', /cross(ing)?( runway)? 27/], P_CS, P_ROGER, P_WILCO] },
+  unable: { pieces: [['unable', 'Unable to hold short', /unable|negative|cannot|can not/], ['student', 'student pilot', /student/], ['land', 'cleared to land', /cleared (to )?land/], ['hold27', 'hold short of runway two seven', /hold(ing)? short( of)?( runway)? 27/], P_CS, P_ROGER, P_WILCO] },
+  wrongWay: { pieces: [['tower', 'Aviationary Tower', /\btower\b/], ['ground', 'Aviationary Ground', /\bground\b/], P_CS, ['north', 'lined up facing north on runway one eight', /(facing|pointing|heading) north|wrong (way|direction)/], ['ready', 'ready for takeoff', /ready/], ['turn', 'request to turn around', /turn around|one ?eighty|180/], P_ROGER] },
+  braking: { pieces: [['tower', 'Aviationary Tower', /\btower\b/], P_CS, ['good', 'braking action good', /action good/], ['poor', 'braking action poor', /action (was )?(poor|bad)/], ['half', 'the last half of the runway', /last half|second half/], ['wet', 'the runway is wet', /runway is wet/], P_ROGER] },
   // Cedar Flats, landing runway 15 (left traffic), one set for each call
   nt15a: { pieces: [['traffic', 'Cedar Flats traffic', /^ ?cedar flats traffic/], P_CS, ['pos', 'one zero miles east', /\b10 ?(miles?|nm)? ?(to the )?east\b|east.*\b10\b/], ['alt', 'three thousand five hundred', /3500|3 500/], ['land15', 'inbound for landing runway one five', /(land|inbound).*15/], ['land33', 'inbound for landing runway three three', /(land|inbound).*33/], ['active', 'inbound for the active', /active/], ['advise', 'any traffic in the area, please advise', /please advise|any traffic/], ['name', 'Cedar Flats', /cedar flats ?$/]] },
   nt15b: { pieces: [['traffic', 'Cedar Flats traffic', /^ ?cedar flats traffic/], P_CS, ['dwL', 'on the forty-five, entering left downwind runway one five', /left downwind.*15/], ['dwR', 'on the forty-five, entering right downwind runway one five', /right downwind.*15/], ['dw33', 'on the forty-five, entering right downwind runway three three', /downwind.*33/], ['name', 'Cedar Flats', /cedar flats ?$/]] },
@@ -124,6 +142,7 @@ export const PCS = {
 // a call that works for each set (offered after a few failed tries, and used by the browser test)
 const GOOD = { twrCall: 'tower cs pos alt land kilo', ctaf10: 'traffic cs pos alt land name', rbT1: 'dest viaCA hold27 cs', rbAmend: 'rwyA4 viaA hold27 cs', rbTo: 'rwy18 to cs', rbLand: 'rwy18 land cs',
   prog: 'ground cs pos unsure prog', nt15a: 'traffic cs pos alt land15 name', nt15b: 'traffic cs dwL name', nt15c: 'traffic cs baseL name', nt15d: 'traffic cs final name', nt15e: 'traffic cs clear name',
+  rbLahso: 'rwy36 land hold27 cs', unable: 'unable student cs', wrongWay: 'tower cs north turn', braking: 'tower cs poor half',
   nt33a: 'traffic cs dwR name', nt33b: 'traffic cs final name' };
 for (const k2 in GOOD) PCS[k2].good = GOOD[k2].split(' ');
 // every piece text (for the recording script)

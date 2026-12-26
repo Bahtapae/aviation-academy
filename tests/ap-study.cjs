@@ -1,4 +1,4 @@
-// Section 7 Study: plays every part of the ten activities in a real browser, the way a student would: answers the
+// Section 7 Study: plays every part of the thirteen activities in a real browser, the way a student would: answers the
 // questions, builds and transmits the calls, tunes the radios, presses places on the diagram and the map, turns the
 // head to find things. The page says what each card is waiting for (window.__ap.q, set by study.js); this test acts
 // on it through the page's own buttons.
@@ -23,8 +23,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.reload();
   await p.waitForFunction(() => window.__ap && __ap.S && !document.querySelector('#home').hidden, null, { timeout: 300000 });
   const acts = await p.evaluate(() => __ap.ACTS.map((a) => ({ id: a.id, title: a.title, parts: a.parts.map((x) => x.k) })));
-  ok(acts.length === 10 && acts.every((a) => a.parts.join() === 'look,try,own'), `10 activities, each with Example, Your turn, On your own (${acts.length})`);
-  ok((await p.locator('#actlist li').count()) === 10, 'the list shows 10 activities');
+  ok(acts.length === 13 && acts.every((a) => a.parts.join() === 'look,try,own'), `13 activities, each with Example, Your turn, On your own (${acts.length})`);
+  ok((await p.locator('#actlist li').count()) === 13, 'the list shows 13 activities');
   const fbState = () => p.evaluate(() => { const f = document.querySelector('#fb'); return f ? { cls: f.className + (f.querySelector('.qc-res.no') ? ' no' : ''), text: f.textContent } : { cls: '', text: '' }; });
   const tab = (t) => p.click(`#tabs [data-tab=${t}]`);
   const svgClick = (sel) => p.locator(sel).first().dispatchEvent('click');
@@ -115,7 +115,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   }
   // saved progress shows on the list
   await p.evaluate(() => { location.hash = '#study'; }); await sleep(400);
-  const prog = await p.locator('#homeprog').textContent(); ok(new RegExp(`^\\s*${played} of 30`).test(prog) || played === 0, `the list counts the finished parts (${prog.trim()})`);
+  const prog = await p.locator('#homeprog').textContent(); ok(new RegExp(`^\\s*${played} of 39`).test(prog) || played === 0, `the list counts the finished parts (${prog.trim()})`);
   ok(await p.evaluate(() => !__ap.radio.busy() && !__ap.run), 'back on the list nothing is running or speaking');
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   // every fixed line and every call assembled from pieces has a recording; only a typed message is read by the device voice

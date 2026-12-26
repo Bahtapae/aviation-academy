@@ -10,9 +10,11 @@
 //   sky8    how much of the sky is covered, in eighths: steps: [{ t, n: [a, b], name, code, tone }]
 //   cat     one flight category in its color, changing: steps: [{ t, k, why }]
 //   bigs    big words in a column: items: [{ t, a, b, tone, off }]
+//   bigmap  the big weather map of the lesson, computed: see bigmap()
 //   pic     a picture: src, w, h, marks: svg over it with times: [{ t, svg, out }]
 import { ease, seg, lerp } from './anim.js';
 import { esc, vis, span } from './wbcards.js';
+import { pmap } from '../../wx/pmap.js';
 const ART = '../../content/weather/videos/art/';
 
 const group = (k, s) => `<span class="gp" data-k="${k}"><i class="pl"></i><b>${esc(s)}</b></span>`;
@@ -83,6 +85,25 @@ function prof(c, body) {
     dy.innerHTML = s; };
 }
 
+// the big weather map, computed (src/wx/pmap.js, the map of the lesson). day: pair | low; hrs: [[t, hours], ...] the map's time moves between them;
+// mode: [[t, 'pgf' | 'aloft' | 'ground' | null], ...]; at: { iso, wind, fronts, rain, sig, st, apt: t or [t, out] } when each part shows;
+// letters, st, winds: as in pmap.js; view: [[t, [x, y, w]], ...] in map units (380 wide), moves from one to the next; lit: [{ t: [a, b], id }]
+const PARTS_OF = { iso: '.isos,.il,.sys', wind: '[data-id="pc#wind"]', fronts: '.front', rain: '[data-id="pc#rain"]', sig: '[data-id="pc#ifr"],[data-id="pc#mvfr"],[data-id="pc#turb"],[data-id^="pc#frz"]', st: '.stg', apt: '.pa', letters: '.pl' };
+function bigmap(c, body) {
+  const at = c.at || {}, sp = Object.fromEntries(Object.entries(at).map(([k, v]) => [k, span(v)])), key = (L, t, f) => { let v = L[0][1]; for (let i = 1; i < L.length; i++) if (t > L[i][0] - (L[i][2] ?? 1.6)) v = f(v, L[i][1], ease(seg(t, L[i][0] - (L[i][2] ?? 1.6), L[i][0]))); return v; };
+  const has = (k, t) => (at[k] == null ? k === 'iso' : t >= sp[k][0] - .3 && (sp[k][1] == null || t < sp[k][1] + .3)); let was = '';
+  body.innerHTML = '<div class="bm"></div>'; const box = body.firstChild; let svg = null;
+  return (t) => {
+    const h = c.hrs ? key(c.hrs, t, lerp) : 0; let m = null; for (const q of c.mode || []) if (t >= q[0]) m = q[1];
+    const f = Object.keys(PARTS_OF).filter((k) => has(k, t)), sig = `${h.toFixed(2)}|${m}|${f.join()}`;
+    if (sig !== was) { was = sig; const o = pmap({ day: c.day || 'pair', t: h, mode: f.includes('wind') || c.mode && !at.wind ? m : null, iso: f.includes('iso'), fronts: f.includes('fronts'), rain: f.includes('rain'), sig: f.includes('sig'), st: f.includes('st') ? c.st : [], winds: c.winds, apt: f.includes('apt'), letters: f.includes('letters') ? c.letters : [] }, () => ''); box.innerHTML = o.slice(o.indexOf('<svg'), o.indexOf('</svg>') + 6); svg = box.firstChild; }
+    if (c.view) { const v = [0, 1, 2].map((i) => key(c.view.map((q) => [q[0], q[1][i], q[2]]), t, lerp)), b = svg.dataset.vb || (svg.dataset.vb = svg.getAttribute('viewBox')), [, , W, H] = b.split(' ').map(Number); svg.setAttribute('viewBox', `${v[0].toFixed(2)} ${v[1].toFixed(2)} ${v[2].toFixed(2)} ${(v[2] * H / W).toFixed(2)}`); }
+    for (const k of f) if (sp[k]) { const o = vis(t, sp[k][0], sp[k][1], .35, .25).toFixed(3); for (const e of svg.querySelectorAll(PARTS_OF[k])) e.style.opacity = o; }
+    for (const e of svg.querySelectorAll('.on')) e.classList.remove('on');
+    for (const l of c.lit || []) if (t >= l.t[0] && (l.t[1] == null || t < l.t[1])) for (const e of svg.querySelectorAll(`[data-id="pc#${l.id}"]`)) e.classList.add('on');
+  };
+}
+
 // the four flight categories (names: true = only the colored names). show: [{ t, k: 'vfr'|'vfr.c'|'vfr.v'|... }]; hi: [{ t: [a, b], k }] (a row, or one of its cells)
 const CATS = [['vfr', 'VFR', 'above 3,000 ft', 'above 5 miles', '#1E8E4A'], ['mvfr', 'MVFR', '1,000 to 3,000 ft', '3 to 5 miles', '#1D6FD0'], ['ifr', 'IFR', '500 to below 1,000 ft', '1 to below 3 miles', '#D3302A'], ['lifr', 'LIFR', 'below 500 ft', 'below 1 mile', '#B526B0']];
 function cats(c, body) {
@@ -97,4 +118,4 @@ function cat(c, body) {
   const st = c.steps.map((s) => ({ ...s, q: CATS.find((q) => q[0] === s.k) })); body.innerHTML = `<div class="cat1">${c.label ? `<p>${esc(c.label)}</p>` : ''}<div class="pw">${st.map((s) => `<div class="ps"><i style="background:${s.q ? s.q[4] : '#56616A'}">${s.q ? s.q[1] : '?'}</i>${s.why ? `<span>${esc(s.why)}</span>` : ''}</div>`).join('')}</div></div>`;
   const e = [...body.querySelectorAll('.ps')]; return (t) => e.forEach((x, i) => { const a = ease(seg(t, st[i].t, st[i].t + .3)), b = i + 1 < st.length ? ease(seg(t, st[i + 1].t - .05, st[i + 1].t + .15)) : 0; x.style.opacity = (a * (1 - b)).toFixed(3); x.style.transform = `scale(${(.9 + .1 * a).toFixed(3)})`; });
 }
-export const WXCARDS = { metar, lines, thermo, tline, sky8, bigs, prof, cats, cat };
+export const WXCARDS = { bigmap, metar, lines, thermo, tline, sky8, bigs, prof, cats, cat };

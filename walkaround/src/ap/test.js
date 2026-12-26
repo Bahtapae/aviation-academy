@@ -1,4 +1,4 @@
-// Section 7, Stage 3: the Test. The 50 scored questions of bank.js, in a new random order for each new test (the
+// Section 7, Stage 3: the Test. 50 of the 58 questions of bank.js, in a new random order for each new test (the
 // answers of each question are shuffled too, except in the FAA sample questions, which keep their order). Progress is
 // saved after every answer, so a test can be left and resumed. Each question sets up its own scene, states its
 // context (airport, tower, call sign, where you are, the radio, what was said before), takes one answer, then shows
@@ -25,6 +25,9 @@ const CS = 'Cessna N172AV, “Cessna One Seven Two Alpha Victor”';
 function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 const hash = (t) => { let h = 2166136261; for (const ch of t) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 function shuffle(a, rnd) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// one test: as many questions of each topic as CATS says, in a new order (all of them for the browser test)
+export const TEST_N = Object.values(CATS).reduce((a, c) => a + c.n, 0);
+const draw = (rnd) => shuffle(Object.keys(CATS).flatMap((k) => { const l = BANK.filter((q) => q.cat === k).map((q) => q.id); return window.__AP_ALL ? l : shuffle(l, rnd).slice(0, CATS[k].n); }), rnd);
 // the order the answers of question q are shown in during the test with this seed (positions in q.choices)
 export function permOf(q, seed) { const p = q.choices ? q.choices.map((_, k) => k) : []; return q.origin ? p : shuffle(p, rng(seed ^ hash(q.id))); }
 export const written = (q) => !q.where || /written question/i.test(q.where);
@@ -37,7 +40,7 @@ export function createTest(env) {
   const T = () => store.test;
   function fresh() {
     const seed = (Math.random() * 2 ** 32) >>> 0;
-    store.test = { seed, order: shuffle(BANK.map((q) => q.id), rng(seed)), res: {}, t0: Date.now() };
+    store.test = { seed, order: draw(rng(seed)), res: {}, t0: Date.now() };
     save(); return store.test;
   }
   const answered = () => (T() ? Object.keys(T().res).length : 0);
@@ -155,7 +158,7 @@ export function createTest(env) {
       <ul class="tinfo"><li><b>One answer per question.</b> It is checked at once. Then the page shows the evidence that decides it: the words played again with the key words marked, the sign or marking labelled, or the place on the diagram.</li><li><b>Your answers are saved</b> as you go. You can leave and come back to the same question.</li><li><b>Sound on</b> helps (radio calls play aloud), but every word is also written out.</li><li>At the end you get a score for each topic, and a link to the Study part for each skill you missed.</li></ul>
       <h3 aria-level="2">The 50 questions</h3><ol class="tcats">${cats}</ol>
       ${store.testBest != null ? `<p class="small">Your best score so far: ${store.testBest} of 50.</p>` : ''}
-      <p class="fict">Both airports are fictional and made for this course. Three questions are FAA sample knowledge-test questions, used word for word and marked as such; the other 47 were written for this course from the FAA sources named under each answer.</p>`);
+      <p class="fict">Both airports are fictional and made for this course. Three questions are FAA sample knowledge-test questions, used word for word and marked as such; the others were written for this course from the FAA sources named under each answer.</p>`);
   }
   function result() {
     env.kill(); const t = T();

@@ -1,0 +1,618 @@
+{
+ "id": "mn-10-v4",
+ "module": 10,
+ "n": 4,
+ "type": "Step by step",
+ "title": "The climb: nose, power, right foot",
+ "music": 4,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Pulling is not enough",
+   "about": "3D from the side: the nose up without more power, the speed falls",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@end",
+      "power-.4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.25,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "ias",
+       "alt"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You fly at {4,500|four thousand five hundred} feet, and you want to be at {5,000|five thousand}. Many people think: pull, and the airplane goes up. It does, for a moment.-0.06",
+       "@end"
+      ],
+      "text": "Pulling alone: it gets slow",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You fly at {4,500|four thousand five hundred} feet, and you want to be at {5,000|five thousand}. Many people think: pull, and the airplane goes up. It does, for a moment. Then it gets slow, and it stops climbing. Pulling alone is not a climb.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Nose, then power",
+   "about": "3D from the side: the nose comes up, then full power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "nose-2"
+     ],
+     [
+      "@b1>So this is the order. The nose, the power, the foot, the trim.+0.04",
+      "nose"
+     ],
+     [
+      "@b1>So this is the order. The nose, the power, the foot, the trim. First, raise the nose a little, and look at your new picture. The horizon is now lower, behind the nose.+0.04",
+      "power"
+     ],
+     [
+      "@end",
+      "up+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.25,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       230,
+       700
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Nose up a little",
+        "t": "@b1>So this is the order. The nose, the power, the foot, the trim.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Full power",
+        "t": "@b1>So this is the order. The nose, the power, the foot, the trim. First, raise the nose a little, and look at your new picture. The horizon is now lower, behind the nose.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Right foot",
+        "t": "@b1>So this is the order. The nose, the power,-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Trim",
+        "t": "@b1>So this is the order. The nose, the power, the foot,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So this is the order. The nose, the power, the foot, the trim. First, raise the nose a little, and look at your new picture. The horizon is now lower, behind the nose. Then push the throttle in, smoothly, to full power.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It wants to go left",
+   "about": "3D from behind: the climb without the foot, the heading creeps to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climbNoFoot",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "power+1"
+     ],
+     [
+      "@end",
+      "power+15"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.15,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 78,
+      "cols": 1,
+      "items": [
+       {
+        "k": "hdg",
+        "t": "@c1>And now your right foot. With full power and a high nose,-0.06"
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And now your right foot. With full power and a high nose,-0.06",
+       "@c1>And now your right foot. With full power and a high nose, the airplane wants to go to the left.+0.04"
+      ],
+      "text": "Full power: it goes left",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@c1>And now your right foot. With full power and a high nose, the airplane wants to go to the left.-0.06",
+       "@end"
+      ],
+      "text": "The propeller does this",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now your right foot. With full power and a high nose, the airplane wants to go to the left. The propeller does this. Its right side pulls harder than its left side. And its wind turns around the body, and pushes against the tail.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Step on the ball",
+   "about": "The turn coordinator, big: the ball at the right, then in the middle",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 78,
+     "up": 928,
+     "pitch": 8,
+     "slip": 0.17,
+     "rud": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 78,
+      "up": 928,
+      "pitch": 8,
+      "slip": 0.17,
+      "rud": 0
+     },
+     {
+      "t": "@d1>Look at the ball. It has rolled to the right. There is an old rule: step on the ball. The ball is on the right,+0.14",
+      "slip": 0,
+      "rud": 0.35,
+      "d": 1.6
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1130,
+       230,
+       680
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "tc"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Look at the ball. It has rolled to the right. There is an old rule:-0.06",
+       "@d1>Look at the ball. It has rolled to the right. There is an old rule: step on the ball. The ball is on the right, so press the right pedal, until it is in the middle again.+0.04"
+      ],
+      "text": "Step on the ball",
+      "xy": [
+       1470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Look at the ball. It has rolled to the right. There is an old rule: step on the ball. The ball is on the right, so press the right pedal, until it is in the middle again.-0.06",
+       "@end"
+      ],
+      "text": "In every climb",
+      "xy": [
+       1470,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Look at the ball. It has rolled to the right. There is an old rule: step on the ball. The ball is on the right, so press the right pedal, until it is in the middle again. In every climb. In every takeoff, too.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "75 to 85 knots",
+   "about": "3D from behind: the steady climb and the airspeed indicator",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "up+4"
+     ],
+     [
+      "@end",
+      "level-4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1190,
+       240,
+       620
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "asi",
+      "marks": [
+       {
+        "t": [
+         "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is-0.06",
+         null
+        ],
+        "v": 75
+       },
+       {
+        "t": [
+         "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to-0.06",
+         null
+        ],
+        "v": 85
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is-0.06",
+       "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to {85|eighty-five} knots.+0.04"
+      ],
+      "text": "75 to 85 knots",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to {85|eighty-five} knots. The power is already full, so it cannot help you.-0.06",
+       "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to {85|eighty-five} knots. The power is already full, so it cannot help you. You hold the speed with the nose.+0.04"
+      ],
+      "text": "The nose holds the speed",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to {85|eighty-five} knots. The power is already full, so it cannot help you. You hold the speed with the nose. Too slow?-0.06",
+       "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to {85|eighty-five} knots. The power is already full, so it cannot help you. You hold the speed with the nose. Too slow? Lower it a little.+0.04"
+      ],
+      "text": "Too slow: nose down",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to {85|eighty-five} knots. The power is already full, so it cannot help you. You hold the speed with the nose. Too slow? Lower it a little. Too fast?-0.06",
+       "@end"
+      ],
+      "text": "Too fast: nose up",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "How fast do you climb? In the Cessna {172|one hundred seventy-two}, the normal climb is {75|seventy-five} to {85|eighty-five} knots. The power is already full, so it cannot help you. You hold the speed with the nose. Too slow? Lower it a little. Too fast? Raise it a little.",
+     "cite": [
+      "poh-4n",
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Pull the nose higher; Let the nose go a little lower. The answer: Let the nose go a little lower",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "up+3"
+     ],
+     [
+      "@end",
+      "up+14"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You climb with full power, but only with {68|sixty-eight} knots. What do you do?-0.06",
+        "text": "Pull the nose higher"
+       },
+       {
+        "t": "@g1>You climb with full power, but only with {68|sixty-eight} knots. What do you do? Pull the nose higher?-0.06",
+        "text": "Let the nose go a little lower"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You climb with full power, but only with {68|sixty-eight} knots. What do you do? Pull the nose higher? Or let it go a little lower?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "A little lower. The speed comes back, and you climb better than before. Next: how you stop a climb, exactly at your altitude.",
+     "cite": [
+      "afh3",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

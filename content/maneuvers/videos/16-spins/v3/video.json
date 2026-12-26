@@ -1,0 +1,664 @@
+{
+ "id": "mn-16-v3",
+ "module": 16,
+ "n": 3,
+ "type": "Step by step",
+ "title": "The way out: P, A, R, E",
+ "music": 4,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "RULE",
+   "chapter": "P, A, R, E",
+   "about": "3D from the side: the spin; the four letters",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "opt": {
+     "how": "none"
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      9
+     ],
+     [
+      "@end",
+      18
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.4,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       190,
+       720
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "rows": [
+       {
+        "k": "P",
+        "name": "Power",
+        "t": "@a1>The airplane spins, and you lose {500|five hundred} feet in every turn. There is no time to read. So pilots learn four letters by heart. P, A, R, E.-0.06"
+       },
+       {
+        "k": "A",
+        "name": "Ailerons",
+        "t": "@a1>The airplane spins, and you lose {500|five hundred} feet in every turn. There is no time to read. So pilots learn four letters by heart. P, A, R, E. Power.-0.06"
+       },
+       {
+        "k": "R",
+        "name": "Rudder",
+        "t": "@a1>The airplane spins, and you lose {500|five hundred} feet in every turn. There is no time to read. So pilots learn four letters by heart. P, A, R, E. Power. Ailerons.-0.06"
+       },
+       {
+        "k": "E",
+        "name": "Elevator",
+        "t": "@a1>The airplane spins, and you lose {500|five hundred} feet in every turn. There is no time to read. So pilots learn four letters by heart. P, A, R, E. Power. Ailerons. Rudder.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The airplane spins, and you lose {500|five hundred} feet in every turn. There is no time to read. So pilots learn four letters by heart. P, A, R, E. Power. Ailerons. Rudder. Elevator. The handbook of the Cessna says the same.",
+     "cite": [
+      "afh5",
+      "poh-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Power idle, wheel in the middle",
+   "about": "3D from the seat: the world turns",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "save-3"
+     ],
+     [
+      "@end",
+      "save+.4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -8,
+      "sy": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>P:-0.06",
+       "@b1>P: power to idle. The engine makes the spin flat, and that is bad.+0.04"
+      ],
+      "text": "P: power idle",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>P: power to idle. The engine makes the spin flat, and that is bad. A:-0.06",
+       "@b1>P: power to idle. The engine makes the spin flat, and that is bad. A: ailerons in the middle. The left wing is low, and everything in you wants to turn the wheel to the right.+0.04"
+      ],
+      "text": "A: ailerons in the middle",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>P: power to idle. The engine makes the spin flat, and that is bad. A: ailerons in the middle. The left wing is low, and everything in you wants to turn the wheel to the right.-0.06",
+       "@end"
+      ],
+      "text": "Do not turn the wheel",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "P: power to idle. The engine makes the spin flat, and that is bad. A: ailerons in the middle. The left wing is low, and everything in you wants to turn the wheel to the right. Do not do it. In a stall, this can make it worse.",
+     "cite": [
+      "afh5",
+      "poh-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The small airplane shows the side",
+   "about": "The turn coordinator, big: the small airplane leans to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "opt": {
+     "how": "none"
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      9
+     ],
+     [
+      "@end",
+      18.5
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.4,
+      "sx": 0.19
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1130,
+       230,
+       680
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "tc"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>R:-0.06",
+       "@c1>R: rudder, all the way, against the turn.+0.04"
+      ],
+      "text": "R: rudder against the turn",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>R: rudder, all the way, against the turn. But which way do you turn? Outside, everything flies around. So look at the small airplane in this instrument.-0.06",
+       "@c1>R: rudder, all the way, against the turn. But which way do you turn? Outside, everything flies around. So look at the small airplane in this instrument. It leans to the left? You spin to the left. So press the right pedal.+0.04"
+      ],
+      "text": "Leans left: right pedal",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>R: rudder, all the way, against the turn. But which way do you turn? Outside, everything flies around. So look at the small airplane in this instrument. It leans to the left? You spin to the left. So press the right pedal.-0.06",
+       "@end"
+      ],
+      "text": "Not the ball",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "R: rudder, all the way, against the turn. But which way do you turn? Outside, everything flies around. So look at the small airplane in this instrument. It leans to the left? You spin to the left. So press the right pedal. Do not look at the ball. In a spin, the ball can lie.",
+     "cite": [
+      "afh5",
+      "poh-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Push, stop, feet, pull gently",
+   "about": "3D from the side: the rudder, the push, the turning stops, the airplane comes out of the dive",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "rudder"
+     ],
+     [
+      "@d1>E: elevator.+0.04",
+      "wheel"
+     ],
+     [
+      "@d1>E: elevator. Push the wheel forward, quickly. Now the wing can fly again. Hold it, until the turning stops.+0.04",
+      "stopped"
+     ],
+     [
+      "@d1>E: elevator. Push the wheel forward, quickly. Now the wing can fly again. Hold it, until the turning stops. And in this moment, feet to the middle, or you spin to the other side.+0.04",
+      "pull"
+     ],
+     [
+      "@end",
+      "level"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.08
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "cols": 1,
+      "items": [
+       "ias",
+       "alt"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>E: elevator.-0.06",
+       "@d1>E: elevator. Push the wheel forward, quickly. Now the wing can fly again.+0.04"
+      ],
+      "text": "E: push, quickly",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>E: elevator. Push the wheel forward, quickly. Now the wing can fly again. Hold it, until the turning stops. And in this moment,-0.06",
+       "@d1>E: elevator. Push the wheel forward, quickly. Now the wing can fly again. Hold it, until the turning stops. And in this moment, feet to the middle, or you spin to the other side.+0.04"
+      ],
+      "text": "It stops: feet to the middle",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>E: elevator. Push the wheel forward, quickly. Now the wing can fly again. Hold it, until the turning stops. And in this moment, feet to the middle, or you spin to the other side.-0.06",
+       "@end"
+      ],
+      "text": "Gently out of the dive",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "E: elevator. Push the wheel forward, quickly. Now the wing can fly again. Hold it, until the turning stops. And in this moment, feet to the middle, or you spin to the other side. Then pull out of the dive, gently. You are fast now.",
+     "cite": [
+      "afh5",
+      "poh-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "All of it",
+   "about": "3D from the side: the whole recovery",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "one"
+     ],
+     [
+      "@e1>Now all of it, in real time. The spin.+0.04",
+      "save"
+     ],
+     [
+      "@e1>Now all of it, in real time. The spin. Power, ailerons.+0.04",
+      "rudder"
+     ],
+     [
+      "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder. Push.+0.04",
+      "stopped"
+     ],
+     [
+      "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder. Push. It stops. Feet to the middle.+0.04",
+      "pull+1"
+     ],
+     [
+      "@end",
+      "level+1.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.45,
+      "sx": 0.08
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Now all of it, in real time. The spin.-0.06",
+       "@e1>Now all of it, in real time. The spin. Power, ailerons.+0.04"
+      ],
+      "text": "Power, ailerons",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Now all of it, in real time. The spin. Power, ailerons.-0.06",
+       "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder.+0.04"
+      ],
+      "text": "Right rudder",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder.-0.06",
+       "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder. Push.+0.04"
+      ],
+      "text": "Push",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder. Push.-0.06",
+       "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder. Push. It stops. Feet to the middle. And gently, up.+0.04"
+      ],
+      "text": "Feet to the middle, gently up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>Now all of it, in real time. The spin. Power, ailerons. Right rudder. Push. It stops. Feet to the middle. And gently, up. It takes a few seconds. In the exercise, you do it yourself,-0.06",
+       "@end"
+      ],
+      "text": "Until you do not have to think",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now all of it, in real time. The spin. Power, ailerons. Right rudder. Push. It stops. Feet to the middle. And gently, up. It takes a few seconds. In the exercise, you do it yourself, again and again, until you do not have to think.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The left one; The right one. The answer: The left one",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinR",
+    "opt": {
+     "how": "none"
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      9
+     ],
+     [
+      "@end",
+      18
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.5,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       110,
+       200,
+       330
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "tc"
+     },
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The small airplane in the instrument leans to the right. Which pedal do you press?-0.06",
+        "text": "The left one"
+       },
+       {
+        "t": "@g1>The small airplane in the instrument leans to the right. Which pedal do you press? The left one?-0.06",
+        "text": "The right one"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The small airplane in the instrument leans to the right. Which pedal do you press? The left one? Or the right one?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "The left one, all the way. Always against the turn. Next: the place where it really happens.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,550 @@
+{
+ "id": "mn-11-v5",
+ "module": 11,
+ "n": 5,
+ "type": "The why",
+ "title": "Say it out loud",
+ "music": 1,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Think now",
+   "about": "3D: the Cessna waits in front of the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hold+.5"
+     ],
+     [
+      "@end",
+      "hold+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.2,
+      "drift": {
+       "yaw": 3
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You are ready. The next minute will be fast and loud. If something goes wrong then, there is no time to think.-0.06",
+       "@a1>You are ready. The next minute will be fast and loud. If something goes wrong then, there is no time to think. So think now, while it is quiet.+0.04"
+      ],
+      "text": "Think now",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@a1>You are ready. The next minute will be fast and loud. If something goes wrong then, there is no time to think. So think now, while it is quiet. And say it out loud, even if you are alone. Pilots call this the-0.06",
+       "@end"
+      ],
+      "text": "The takeoff briefing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are ready. The next minute will be fast and loud. If something goes wrong then, there is no time to think. So think now, while it is quiet. And say it out loud, even if you are alone. Pilots call this the takeoff briefing.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What I do",
+   "about": "3D from the seat on the runway; the three sentences",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 2,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       200,
+       850
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Runway 36, normal",
+        "t": "@b1>First: what do I do?-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Wind 340 at 8",
+        "t": "@b1>First: what do I do? Normal takeoff, runway {36|three six}.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Nose up at 55 knots",
+        "t": "@b1>First: what do I do? Normal takeoff, runway {36|three six}. The wind is from {340|three four zero}, with {8|eight} knots.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>First: what do I do? Normal takeoff, runway {36|three six}. The wind is from {340|three four zero}, with {8|eight} knots. I raise the nose at {55|fifty-five} knots. Three short sentences. And then look:-0.06",
+       "@end"
+      ],
+      "text": "Really runway 36?",
+      "xy": [
+       1435,
+       860
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "First: what do I do? Normal takeoff, runway {36|three six}. The wind is from {340|three four zero}, with {8|eight} knots. I raise the nose at {55|fifty-five} knots. Three short sentences. And then look: is this really runway {36|three six}? The number on the ground, the sign, and your compass must say the same.",
+     "cite": [
+      "afh2",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "If something is wrong: stop",
+   "about": "3D from the side: the takeoff roll",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "go"
+     ],
+     [
+      "@end",
+      "rotate-1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 84,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Second: what if something is wrong on the runway? The engine sounds strange, a door opens, a deer runs out. Say: before {55|fifty-five} knots,-0.06",
+       "@end"
+      ],
+      "text": "Throttle closed, stop",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Second: what if something is wrong on the runway? The engine sounds strange, a door opens, a deer runs out. Say: before {55|fifty-five} knots, I close the throttle, and I stop. Then your hand will do it, without a question.",
+     "cite": [
+      "afh2",
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Engine out: nose down, ahead",
+   "about": "3D: after lift off, the land in front of the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "off+2"
+     ],
+     [
+      "@end",
+      "off+13"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.4,
+      "tilt": 6
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Third:-0.06",
+       "@d1>Third: what if the engine stops in the air?+0.04"
+      ],
+      "text": "Engine out in the air?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Third: what if the engine stops in the air? Say:-0.06",
+       "@d1>Third: what if the engine stops in the air? Say: I lower the nose, and I land straight ahead.+0.04"
+      ],
+      "text": "Nose down, land ahead",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Third: what if the engine stops in the air? Say: I lower the nose, and I land straight ahead.-0.06",
+       "@end"
+      ],
+      "text": "Do not turn back",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Third: what if the engine stops in the air? Say: I lower the nose, and I land straight ahead. Not back to the runway. You are too low for that turn. The nose goes down first, because without the engine, you lose your speed in seconds.",
+     "cite": [
+      "afh2",
+      "afh18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "20 seconds",
+   "about": "Three lines: what I do, what stops me, engine out",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hold+.5"
+     ],
+     [
+      "@end",
+      "hold+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.18,
+      "tilt": 6
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1080,
+       230,
+       780
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "rows": [
+       {
+        "k": "1",
+        "name": "What I do",
+        "t": "@e1>That is all.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "What stops me",
+        "t": "@e1>That is all. What I do,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "If the engine stops",
+        "t": "@e1>That is all. What I do, what stops me,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>That is all. What I do, what stops me, and what I do if the engine stops.-0.06",
+       "@end"
+      ],
+      "text": "20 seconds",
+      "xy": [
+       1470,
+       140
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "That is all. What I do, what stops me, and what I do if the engine stops. {20|twenty} seconds of talking. Do not make it longer, or one day you will leave it out. And if there is an instructor beside you, say who flies.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Close the throttle, and stop; Take off, and close it later. The answer: Close the throttle, and stop",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "go"
+     ],
+     [
+      "@end",
+      "rotate-3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You roll with {40|forty} knots, and a door opens. What do you do?-0.06",
+        "text": "Close the throttle, and stop"
+       },
+       {
+        "t": "@g1>You roll with {40|forty} knots, and a door opens. What do you do? Close the throttle and stop?-0.06",
+        "text": "Take off, and close it later"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You roll with {40|forty} knots, and a door opens. What do you do? Close the throttle and stop? Or take off, and close the door in the air?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Close the throttle, and stop. You said it before, so now it is easy. Next: the takeoff.",
+     "cite": [
+      "afh2",
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

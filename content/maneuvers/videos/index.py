@@ -14,7 +14,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 # in the order of the Study page. Study keeps the number of a part in its address (#study/1 is still the steep turns), because the saved
 # progress of a student uses it; what a student reads is the place in this list
-PARTS = [('10-basics', 'The four basics, and the trim', '#study/10', 5),
+PARTS = [('10-basics', 'The four basics, and the trim', '#study/10', 6),
          ('11-start', 'Start the engine, and taxi', '#study/11', 5),
          ('12-takeoff', 'The normal takeoff', '#study/12', 4),
          ('13-pattern', 'Once around the traffic pattern', '#study/13', 5),

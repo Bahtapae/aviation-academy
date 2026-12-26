@@ -1,0 +1,556 @@
+{
+ "id": "mn-10-v2",
+ "module": 10,
+ "n": 2,
+ "type": "Step by step",
+ "title": "Straight and level: the picture",
+ "music": 2,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Your picture",
+   "about": "3D from the seat: the nose, the horizon, and the space between",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      5
+     ],
+     [
+      "@end",
+      18
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -4,
+      "sy": 2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Sit in your seat, and look outside. In front of you is the nose, and behind it-0.06",
+       "@a1>Sit in your seat, and look outside. In front of you is the nose, and behind it the horizon, where the sky meets the land.+0.04"
+      ],
+      "text": "The horizon",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>Sit in your seat, and look outside. In front of you is the nose, and behind it the horizon, where the sky meets the land. Look at-0.06",
+       "@end"
+      ],
+      "text": "The space between nose and horizon",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Sit in your seat, and look outside. In front of you is the nose, and behind it the horizon, where the sky meets the land. Look at the space between them. This is your picture for level flight. Learn it by heart.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Bigger: you go down",
+   "about": "3D from the seat: the nose goes down, then up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 95,
+     "up": 928,
+     "pitch": 1
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 95,
+      "up": 928,
+      "pitch": 1
+     },
+     {
+      "t": "@b1>If the space gets bigger,-0.46",
+      "pitch": -5,
+      "d": 1.6
+     },
+     {
+      "t": "@b1>If the space gets bigger, the nose is going down, and you lose height.-0.06",
+      "pitch": 8,
+      "d": 1.8
+     },
+     {
+      "t": "@b1>If the space gets bigger, the nose is going down, and you lose height. If the space disappears, the nose is going up. You see it at once.-0.06",
+      "pitch": 1,
+      "d": 1.4
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -4,
+      "sy": 2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>If the space gets bigger,-0.06",
+       "@b1>If the space gets bigger, the nose is going down, and you lose height.+0.04"
+      ],
+      "text": "Bigger space: you go down",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>If the space gets bigger, the nose is going down, and you lose height. If the space disappears,-0.06",
+       "@b1>If the space gets bigger, the nose is going down, and you lose height. If the space disappears, the nose is going up.+0.04"
+      ],
+      "text": "No space: you go up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>If the space gets bigger, the nose is going down, and you lose height. If the space disappears, the nose is going up.-0.06",
+       "@end"
+      ],
+      "text": "The horizon is faster than the altimeter",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "If the space gets bigger, the nose is going down, and you lose height. If the space disappears, the nose is going up. You see it at once. The altimeter shows it only later, when it has already happened.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "90 percent outside",
+   "about": "3D from the seat; two bars: outside 90, inside 10",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      8
+     ],
+     [
+      "@end",
+      20
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>So about-0.06",
+       "@c1>So about {90|ninety} percent of your attention belongs outside. That is the number from the FAA. Outside is the horizon, and outside are the other airplanes.+0.04"
+      ],
+      "text": "90 percent outside",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@c1>So about {90|ninety} percent of your attention belongs outside. That is the number from the FAA. Outside is the horizon, and outside are the other airplanes.-0.06",
+       "@end"
+      ],
+      "text": "A quick look inside, then out again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So about {90|ninety} percent of your attention belongs outside. That is the number from the FAA. Outside is the horizon, and outside are the other airplanes. A quick look inside, at the altimeter and the heading, and then out again.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "One low wing",
+   "about": "3D from behind: one wing a little low, the heading runs away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "levelDrift",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@d1>Now straight. Look at both wing tips. They must be equally far from the horizon.+0.04",
+      "drift"
+     ],
+     [
+      "@end",
+      "drift+22"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.05,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 68,
+      "cols": 1,
+      "items": [
+       {
+        "k": "bank",
+        "t": "@d1>Now straight. Look at both wing tips. They must be equally far from the horizon.-0.06"
+       },
+       {
+        "k": "hdg",
+        "t": "@d1>Now straight. Look at both wing tips. They must be equally far from the horizon. If one wing is only a little lower,-0.06"
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now straight. Look at-0.06",
+       "@d1>Now straight. Look at both wing tips. They must be equally far from the horizon.+0.04"
+      ],
+      "text": "Both wings level",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Now straight. Look at both wing tips. They must be equally far from the horizon. If one wing is only a little lower,-0.06",
+       "@end"
+      ],
+      "text": "One wing low: it turns",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now straight. Look at both wing tips. They must be equally far from the horizon. If one wing is only a little lower, the airplane turns, very slowly. You look at your map, and when you look up, the heading is wrong. Most beginners have this problem.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Light hands",
+   "about": "3D from the seat: the wheel and the panel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      6
+     ],
+     [
+      "@end",
+      18
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -21,
+      "sy": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And your hands? Hold the wheel-0.06",
+       "@e1>And your hands? Hold the wheel lightly, with your fingers.+0.04"
+      ],
+      "text": "Lightly, with your fingers",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>And your hands? Hold the wheel lightly, with your fingers. Tight hands feel nothing.-0.06",
+       "@end"
+      ],
+      "text": "Small push, small movement",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And your hands? Hold the wheel lightly, with your fingers. Tight hands feel nothing. Light hands feel every small push of the air, and answer it with a small movement. The airplane wants to fly straight. Mostly, you only have to let it.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Outside, at the horizon; At the altimeter. The answer: Outside, at the horizon",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      10
+     ],
+     [
+      "@end",
+      22
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 2,
+      "sx": 0.12
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You want to stay at {4,500|four thousand five hundred} feet. Where do you look most of the time?-0.06",
+        "text": "Outside, at the horizon"
+       },
+       {
+        "t": "@g1>You want to stay at {4,500|four thousand five hundred} feet. Where do you look most of the time? Outside, at the horizon?-0.06",
+        "text": "At the altimeter"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You want to stay at {4,500|four thousand five hundred} feet. Where do you look most of the time? Outside, at the horizon? Or at the altimeter?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Outside. The horizon shows you a mistake while it begins. The altimeter shows it when it is done. Next: the turn, and what your foot has to do with it.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

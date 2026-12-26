@@ -33,7 +33,8 @@ class MN(JD):
         return self.sh('LIST', 'Your turn', about or 'A question about the flight; the choices: ' + '; '.join(i[1] for i in items) + '. The answer: ' + items[right][1], sc, [g, h], sfx=[*(sfx or AIRS), beep(E(gid, '$', .1))])
 
 
-FOLD = {1: '01-steep', 2: '02-stalls', 3: '03-rectangle', 4: '04-circles', 5: '05-slip', 6: '06-short', 7: '07-soft', 8: '08-instruments', 9: '09-unusual'}
+FOLD = {10: '10-basics', 11: '11-start', 12: '12-takeoff', 13: '13-pattern', 14: '14-landing', 15: '15-slow', 16: '16-spins', 17: '17-down',
+        1: '01-steep', 2: '02-stalls', 3: '03-rectangle', 4: '04-circles', 5: '05-slip', 6: '06-short', 7: '07-soft', 8: '08-instruments', 9: '09-unusual'}
 GROUND = {'slip': 'strip', 'highGlide': 'strip', 'highDive': 'strip', 'cross8': 'strip', 'crossDrift': 'strip', 'normalLand': 'strip', 'normalOff': 'strip', 'shortLand': 'short', 'shortOff': 'short', 'shortFlat': 'short', 'softLand': 'soft', 'softOff': 'soft', 'softSettle': 'soft'}
 WINDW = {'rect': [270, 15], 'point': [180, 15], 'pointSame': [180, 15], 'sturn': [270, 15], 'slip': [270, 8], 'cross8': [270, 12], 'crossDrift': [270, 12]}
 _t = lambda t: list(t) if isinstance(t, (list, tuple)) else [t, None]

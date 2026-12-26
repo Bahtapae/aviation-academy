@@ -7,6 +7,7 @@
 //          mode 'over': from above at the airplane's own height (c, h, lean, yaw); sx, su: the picture moves left, up by this part of its size (room for a card); drift: { yaw: 3 } a slow move, per second
 //   ways: [{ t, flight, opt, from, to, color, w, ground, live }]   the way over the land or through the air (live: up to the airplane)
 //   rings: [{ t, c, r, w, color }], lines: [{ t, path, w, color, ground }]
+//   over, fire, other   see sample()
 //   arrows: [{ t: [a, b], kind, L, color, id }]   lift, up, side, weight, drag, thrust, wind, nose, go: on the airplane, turning with it
 // Names for words and marks (p: 'you'): you, nose, tail, left, right, top, and the tip of every arrow by its id (or kind).
 import './jdfast.js';
@@ -37,7 +38,10 @@ export async function makeFly(cfg) {
   // a pose without a flight: from key to key
   const base = { x: 0, y: 0, up: 928, hdg: 0, pitch: 0, bank: 0, ias: 95, alt: 4500, vs: 0, gs: 95, nz: 1, alpha: 4, beta: 0, slip: 0, turn: 0, rpm: 2300, thr: .6, elev: 0, ail: 0, rud: 0, flaps: 0 };
   const stand = (t) => { const K = cfg.poses || [{ t: 0, ...(cfg.pose || {}) }]; let q = { ...base, ...(cfg.pose || {}), ...K[0] }; for (let i = 1; i < K.length; i++) { const k = K[i], u = ease(seg(t, k.t, k.t + (k.d ?? 1.2))); if (u <= 0) break; for (const [n, v] of Object.entries(k)) if (n !== 't' && n !== 'd') q[n] = lerp(q[n], v, u); } return { ...q, alt: q.up / .3048 + FIELD_FT }; };
-  const sample = (s, t) => (F ? { ...F.at(s) } : stand(t));
+  // over: [[t, { rpm: 0, ... }, seconds], ...] what the flight does not have (an engine that stands still); fire: [[t, [flames, smoke], seconds], ...]; other: a second airplane { x, y, up, hdg, bank, pitch, size, keys: [[t, {...}, seconds], ...] }
+  const glideTo = (K, t, a) => { for (const [t0, v, d = 1] of K) { const u = ease(seg(t, t0, t0 + d)); if (t < t0) break; for (const [n, x] of Object.entries(v)) a[n] = typeof x === 'number' && typeof a[n] === 'number' ? lerp(a[n], x, u) : x; } return a; };
+  const sample = (s, t) => { const q = F ? { ...F.at(s) } : stand(t); return cfg.over ? glideTo(cfg.over, t, q) : q; };
+  const fireAt = (t) => { const o = glideTo((cfg.fire || []).map(([a, [f, k], d]) => [a, { f, k }, d]), t, { f: 0, k: 0 }); return o.f || o.k ? [o.f, o.k] : null; }, otherAt = (t) => { const { keys = [], ...o } = cfg.other; return glideTo(keys, t, { bank: 0, pitch: 0, hdg: 0, ...o }); };
   // ---- the camera of the moment
   const VK = cfg.views || [{ t: 0, mode: 'chase' }], view = (t) => { let i = 0; while (i + 1 < VK.length && t >= VK[i + 1].t) i++; const b = VK[i], a = VK[i - 1], o = { mode: b.mode || 'chase', yaw: 0, tilt: 0, zoom: 1, d: 1, lift: 0, lean: 16, c: null, h: 1400, sp: -7, sy: 4, p: null, look: null, follow: false, fov: 46, sx: 0, su: 0, ...b }; if (a && b.glide) { const u = ease(seg(t, b.t, b.t + b.glide)), oa = { yaw: 0, tilt: 0, zoom: 1, d: 1, lift: 0, lean: 16, c: null, h: 1400, sp: -7, sy: 4, fov: 46, sx: 0, su: 0, ...a }; for (const n of NUM) o[n] = lerp(oa[n], o[n], u); for (const n of VEC) if (oa[n] && o[n]) o[n] = o[n].map((v, j) => lerp(oa[n][j], v, u)); }
     if (b.drift) for (const [n, v] of Object.entries(b.drift)) o[n] += v * (t - b.t); return o; };
@@ -72,7 +76,7 @@ export async function makeFly(cfg) {
   function draw(t) {
     const s = now(t), q = sample(s, t), v = view(t), f = fogAt(t); cur = { ...q, s };
     const k = [s.toFixed(4), JSON.stringify(v), f.toFixed(3), spin || moving ? t.toFixed(3) : '', F ? '' : JSON.stringify(q), (cfg.arrows || []).map((a) => { const p = span(a.t); return live(t, p) ? Math.min(1, t - p[0]).toFixed(2) : 0; }).join(), (cfg.ways || []).map((w) => { const p = span(w.t ?? 0); return live(t, p) ? Math.min(w.dur || 0, t - p[0]).toFixed(2) : '-'; }).join(), [...(cfg.rings || []), ...(cfg.lines || [])].map((r) => { const p = span(r.t ?? 0); return +live(t, p); }).join()].join('|');
-    if (k !== sig) { sig = k; if (Array.isArray(cfg.fog) || cfg.fog) V.fog(f); V.put(q); look(v, q); V.smooth.hdg = late(s, t); if (v.sx || v.su) V.cam.setViewOffset(W, H, v.sx * W, v.su * H, W, H); else V.cam.clearViewOffset(); for (const o of skin) o.visible = v.mode !== 'seat' && !/over|top|free/.test(v.mode) && v.d < 1.3; for (const o of parts) o.visible = v.mode === 'seat' || !!cfg.inside; const ex = Math.max(0, q.up) * (cfg.size || 1) < 55; shade.visible = ex; if (ex) { shade.position.x = q.x; shade.position.z = -q.y; shade.scale.set(150 * (cfg.size || 1), 1, 150 * (cfg.size || 1)); } flats(t); ways(t, s); arrows(t, q); V.touch(); V.render(t, 1e-6, true); ver++; }
+    if (k !== sig || cfg.fire || cfg.other || cfg.over) { sig = k; if (Array.isArray(cfg.fog) || cfg.fog) V.fog(f); if (cfg.fire) V.fire(fireAt(t)); if (cfg.other) V.other(otherAt(t)); V.put(q); look(v, q); V.smooth.hdg = late(s, t); if (v.sx || v.su) V.cam.setViewOffset(W, H, v.sx * W, v.su * H, W, H); else V.cam.clearViewOffset(); for (const o of skin) o.visible = v.mode !== 'seat' && !/over|top|free/.test(v.mode) && v.d < 1.3; for (const o of parts) o.visible = v.mode === 'seat' || !!cfg.inside; const ex = Math.max(0, q.up) * (cfg.size || 1) < 55; shade.visible = ex; if (ex) { shade.position.x = q.x; shade.position.z = -q.y; shade.scale.set(150 * (cfg.size || 1), 1, 150 * (cfg.size || 1)); } flats(t); ways(t, s); arrows(t, q); V.touch(); V.render(t, 1e-6, true); ver++; }
     return ver;
   }
   await V.R.compileAsync?.(V.scene, V.cam).catch(() => 0); draw(0); await new Promise((r) => setTimeout(r, 400)); sig = ''; draw(0); // (the clouds' pictures have arrived)

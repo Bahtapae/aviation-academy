@@ -1,0 +1,610 @@
+{
+ "id": "mn-14-v2",
+ "module": 14,
+ "n": 2,
+ "type": "Step by step",
+ "title": "Two hands, two jobs",
+ "music": 1,
+ "poster": 5,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Nose: speed. Power: path",
+   "about": "3D: the approach from the side; two lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      20
+     ],
+     [
+      "@end",
+      31
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1060,
+       260,
+       800
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@a1>On final, your left hand holds the wheel. Your right hand is on the throttle, all the time. And each hand has its own job.-0.06",
+        "text": "Nose: the speed"
+       },
+       {
+        "k": "power",
+        "t": "@a1>On final, your left hand holds the wheel. Your right hand is on the throttle, all the time. And each hand has its own job. The nose makes the speed.-0.06",
+        "text": "Power: the way down"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "On final, your left hand holds the wheel. Your right hand is on the throttle, all the time. And each hand has its own job. The nose makes the speed. The power makes the way down. This sounds strange. So let us try it.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Too slow: nose down",
+   "about": "3D from behind; the airspeed indicator",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      26
+     ],
+     [
+      "@end",
+      37
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1200,
+       240,
+       600
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "asi",
+      "marks": [
+       {
+        "t": [
+         "@b1>You are too slow. What now? Lower the nose a little, and the speed comes back. You are too fast? Raise it a little. For the Cessna {172|one hundred seventy-two} with full flaps, the right speed is-0.06",
+         null
+        ],
+        "v": 65
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>You are too slow. What now?-0.06",
+       "@b1>You are too slow. What now? Lower the nose a little, and the speed comes back.+0.04"
+      ],
+      "text": "Too slow: nose down",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>You are too slow. What now? Lower the nose a little, and the speed comes back. You are too fast?-0.06",
+       "@b1>You are too slow. What now? Lower the nose a little, and the speed comes back. You are too fast? Raise it a little.+0.04"
+      ],
+      "text": "Too fast: nose up",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>You are too slow. What now? Lower the nose a little, and the speed comes back. You are too fast? Raise it a little. For the Cessna {172|one hundred seventy-two} with full flaps, the right speed is-0.06",
+       "@end"
+      ],
+      "text": "Full flaps: 60 to 70 knots",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You are too slow. What now? Lower the nose a little, and the speed comes back. You are too fast? Raise it a little. For the Cessna {172|one hundred seventy-two} with full flaps, the right speed is {60|sixty} to {70|seventy} knots. We fly {65|sixty-five}.",
+     "cite": [
+      "afh9",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Too low, and pulled",
+   "about": "3D from the side: the nose goes up, the speed is lost, the airplane sinks before the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "stretch",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@c1>You are too low. Now everybody wants to pull. Look what happens. The nose goes up, and for a moment, it looks better.+0.04",
+      "pull+3.5"
+     ],
+     [
+      "@c1>You are too low. Now everybody wants to pull. Look what happens. The nose goes up, and for a moment, it looks better. But the speed is going away.+0.04",
+      "horn"
+     ],
+     [
+      "@end",
+      "horn+7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "ias",
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>You are too low. Now-0.06",
+       "@c1>You are too low. Now everybody wants to pull. Look what happens. The nose goes up, and for a moment, it looks better.+0.04"
+      ],
+      "text": "Too low: pull?",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>You are too low. Now everybody wants to pull. Look what happens. The nose goes up, and for a moment, it looks better. But the speed is going away.-0.06",
+       "@end"
+      ],
+      "text": "You cannot stretch it",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You are too low. Now everybody wants to pull. Look what happens. The nose goes up, and for a moment, it looks better. But the speed is going away. Then the horn sounds. And the airplane sinks faster than before, into the grass.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Too low: more power",
+   "about": "3D from the side: power in, the speed stays, the airplane reaches the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "stretch",
+    "opt": {
+     "power": true
+    },
+    "ground": "port",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@end",
+      13
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "thr",
+       "ias"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>So: too low means-0.06",
+       "@d1>So: too low means more power. The right hand first. The nose only as much as the speed allows.+0.04"
+      ],
+      "text": "Too low: more power",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>So: too low means more power. The right hand first. The nose only as much as the speed allows. And now look:-0.06",
+       "@end"
+      ],
+      "text": "Same speed, flatter way",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So: too low means more power. The right hand first. The nose only as much as the speed allows. And now look: the same speed, but the way gets flat, and it ends on the runway.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Small changes, then wait",
+   "about": "3D from the seat: a steady approach",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      36
+     ],
+     [
+      "@end",
+      48
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -3.5,
+      "sy": 0,
+      "zoom": 1.9
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And too high?-0.06",
+       "@e1>And too high? Less power. If that is not enough, more flaps.+0.04"
+      ],
+      "text": "Too high: less power",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>And too high? Less power. If that is not enough, more flaps. In real life, both hands always work together, a little here, a little there.-0.06",
+       "@end"
+      ],
+      "text": "Small change, wait, look",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And too high? Less power. If that is not enough, more flaps. In real life, both hands always work together, a little here, a little there. Make small changes. Then wait two seconds, and look what they do.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Pull the nose up; Give a little power. The answer: Give a little power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "stretch",
+    "opt": {
+     "power": true
+    },
+    "ground": "port",
+    "play": [
+     [
+      0,
+      0.5
+     ],
+     [
+      "@end",
+      6
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Your speed is right, but you are too low. What do you do?-0.06",
+        "text": "Pull the nose up"
+       },
+       {
+        "t": "@g1>Your speed is right, but you are too low. What do you do? Pull the nose up?-0.06",
+        "text": "Give a little power"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Your speed is right, but you are too low. What do you do? Pull the nose up? Or give a little power?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "A little power. With pulling, you only lose your speed. Next: how you know that it will be a good landing.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

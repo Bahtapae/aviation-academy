@@ -1,0 +1,596 @@
+{
+ "id": "mn-10-v5",
+ "module": 10,
+ "n": 5,
+ "type": "Step by step",
+ "title": "Stop at your altitude, and go down",
+ "music": 0,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Too late",
+   "about": "3D from the side: the climb, the altitude comes closer to 5,000",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "level-9"
+     ],
+     [
+      "@end",
+      "level-1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "alt",
+       "vs"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You climb to {5,000|five thousand} feet. If you wait until the altimeter shows {5,000|five thousand},-0.06",
+       "@a1>You climb to {5,000|five thousand} feet. If you wait until the altimeter shows {5,000|five thousand}, you are too late. An airplane is heavy. It goes on up, right through your altitude.+0.04"
+      ],
+      "text": "At 5,000: too late",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>You climb to {5,000|five thousand} feet. If you wait until the altimeter shows {5,000|five thousand}, you are too late. An airplane is heavy. It goes on up, right through your altitude.-0.06",
+       "@end"
+      ],
+      "text": "Begin a little before",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You climb to {5,000|five thousand} feet. If you wait until the altimeter shows {5,000|five thousand}, you are too late. An airplane is heavy. It goes on up, right through your altitude. So you begin a little before.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "10 percent",
+   "about": "A small table: climb 500, begin 50 before; climb 700, begin 70 before",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "level-7"
+     ],
+     [
+      "@end",
+      "level"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       260,
+       800
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "500 a minute: 50 before",
+        "t": "@b1>How much before? {10|ten} percent of your climb.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "700 a minute: 70 before",
+        "t": "@b1>How much before? {10|ten} percent of your climb. If you climb {500|five hundred} feet in a minute, {10|ten} percent is {50|fifty} feet. So you begin at {4,950|four thousand nine hundred fifty} feet.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>How much before?-0.06",
+       "@end"
+      ],
+      "text": "10 percent of the climb",
+      "xy": [
+       1460,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "How much before? {10|ten} percent of your climb. If you climb {500|five hundred} feet in a minute, {10|ten} percent is {50|fifty} feet. So you begin at {4,950|four thousand nine hundred fifty} feet. If you climb {700|seven hundred} feet in a minute, you begin {70|seventy} feet before.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Nose, wait, power, trim",
+   "about": "3D from the side: the nose goes down, the speed grows, then less power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "level-.5"
+     ],
+     [
+      "@c1>Now lower the nose, slowly, until you see your picture for level flight. But leave the power in! You are still slow. Wait, until the speed grows to your cruise speed.+0.04",
+      "cruise"
+     ],
+     [
+      "@end",
+      "cruise+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       190,
+       700
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Nose down, slowly",
+        "t": "@c1>Now-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Wait for the speed",
+        "t": "@c1>Now lower the nose, slowly, until you see your picture for level flight. But leave the power in! You are still slow.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Power back",
+        "t": "@c1>Now lower the nose, slowly, until you see your picture for level flight. But leave the power in! You are still slow. Wait, until the speed grows to your cruise speed.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Trim",
+        "t": "@c1>Now lower the nose, slowly, until you see your picture for level flight. But leave the power in! You are still slow. Wait, until the speed grows to your cruise speed. Only then bring the power back. And-0.06"
+       }
+      ]
+     },
+     {
+      "type": "hud",
+      "box": [
+       90,
+       760,
+       440
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now lower the nose, slowly, until you see your picture for level flight. But leave the power in! You are still slow. Wait, until the speed grows to your cruise speed. Only then bring the power back. And at the end, trim.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Only pushing: too fast",
+   "about": "3D from the side: the nose low with the power on, the speed runs away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseLow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      1.2
+     ],
+     [
+      "@end",
+      7.2
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "ias",
+       "alt"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>And how do you go down? Many beginners push the nose down. Then the airplane goes down, but it gets faster and faster.+0.04",
+         null
+        ],
+        "k": "ias"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And how do you go down? Many beginners push the nose down. Then the airplane goes down, but-0.06",
+       "@end"
+      ],
+      "text": "Only pushing: a dive",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And how do you go down? Many beginners push the nose down. Then the airplane goes down, but it gets faster and faster. Look at the speed. This is not a descent. This is a dive.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Less power: 500 feet a minute",
+   "about": "3D from the side: a soft descent, the speed stays",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "descend",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "down-1"
+     ],
+     [
+      "@end",
+      "down+16"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 62,
+      "cols": 1,
+      "items": [
+       "thr",
+       "ias",
+       "vs"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Do it with the power.-0.06",
+       "@e1>Do it with the power. Take a little power away, and let the nose go a little lower by itself.+0.04"
+      ],
+      "text": "Less power",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@e1>Do it with the power. Take a little power away, and let the nose go a little lower by itself. The speed stays the same, and you go down-0.06",
+       "@e1>Do it with the power. Take a little power away, and let the nose go a little lower by itself. The speed stays the same, and you go down {500|five hundred} feet every minute. That is soft for your ears, and easy to plan.+0.04"
+      ],
+      "text": "500 feet every minute",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Do it with the power. Take a little power away, and let the nose go a little lower by itself. The speed stays the same, and you go down {500|five hundred} feet every minute. That is soft for your ears, and easy to plan. And you level off in the same way:-0.26",
+       "@end"
+      ],
+      "text": "50 feet before: level off",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Do it with the power. Take a little power away, and let the nose go a little lower by itself. The speed stays the same, and you go down {500|five hundred} feet every minute. That is soft for your ears, and easy to plan. And you level off in the same way: {50|fifty} feet before.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: 2,940 feet; 3,000 feet. The answer: 2,940 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "level-9"
+     ],
+     [
+      "@end",
+      "level+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You climb {600|six hundred} feet in a minute, and you want to stop at {3,000|three thousand} feet. Where do you begin?-0.06",
+        "text": "2,940 feet"
+       },
+       {
+        "t": "@g1>You climb {600|six hundred} feet in a minute, and you want to stop at {3,000|three thousand} feet. Where do you begin? At {2,940|two thousand nine hundred forty} feet?-0.06",
+        "text": "3,000 feet"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You climb {600|six hundred} feet in a minute, and you want to stop at {3,000|three thousand} feet. Where do you begin? At {2,940|two thousand nine hundred forty} feet? Or at {3,000|three thousand} feet?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "At {2,940|two thousand nine hundred forty}. {10|ten} percent of {600|six hundred} is {60|sixty}. Next: a small wheel beside your knee that saves you a lot of work.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

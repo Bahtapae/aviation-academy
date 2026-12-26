@@ -1,0 +1,568 @@
+{
+ "id": "mn-14-v6",
+ "module": 14,
+ "n": 6,
+ "type": "Mistakes",
+ "title": "When it jumps",
+ "music": 0,
+ "poster": 4,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "CUES",
+   "chapter": "Like a balloon",
+   "about": "3D from the side: the airplane goes up again during the round out",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "balloon",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "flare-.5"
+     ],
+     [
+      "@end",
+      "up+1.4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.2,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "ias",
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Every pilot in the world has had this. You pull too much over the runway, and the airplane goes up again,-0.06",
+       "@end"
+      ],
+      "text": "Up again, like a balloon",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Every pilot in the world has had this. You pull too much over the runway, and the airplane goes up again, like a balloon. Now you are {20|twenty} feet high, the nose points to the sky, and the speed is nearly gone.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Nose, some power, again",
+   "about": "3D from the side: the nose a little lower, some power, and a second round out",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "balloon",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "up+1"
+     ],
+     [
+      "@b1>What helps?+0.04",
+      "save"
+     ],
+     [
+      "@b1>What helps? Lower the nose a little, not much. Give some power, to win time.+0.04",
+      "hold2-3"
+     ],
+     [
+      "@end",
+      "touch+.8"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.15,
+      "sx": 0.1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>What helps?-0.06",
+       "@b1>What helps? Lower the nose a little, not much. Give some power, to win time.+0.04"
+      ],
+      "text": "Nose a little lower, some power",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@b1>What helps? Lower the nose a little, not much. Give some power, to win time.-0.06",
+       "@b1>What helps? Lower the nose a little, not much. Give some power, to win time. And then do the round out a second time.+0.04"
+      ],
+      "text": "Round out again",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>What helps? Lower the nose a little, not much. Give some power, to win time. And then do the round out a second time.-0.06",
+       "@end"
+      ],
+      "text": "Not sure? Go around",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What helps? Lower the nose a little, not much. Give some power, to win time. And then do the round out a second time. If you are too high for that, or not sure, give full power, and go around.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The bounce",
+   "about": "3D from the side: a small bounce, then it settles",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "bounce",
+    "opt": {
+     "how": "small"
+    },
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hit-2"
+     ],
+     [
+      "@end",
+      "air+5.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.15,
+      "sx": 0.1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>The other one is-0.06",
+       "@c1>The other one is the bounce. You began too late. The wheels hit hard, and the airplane jumps back into the air.+0.04"
+      ],
+      "text": "The bounce",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@c1>The other one is the bounce. You began too late. The wheels hit hard, and the airplane jumps back into the air. A small jump, one or two feet?-0.06",
+       "@end"
+      ],
+      "text": "Small: hold it, a little power",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The other one is the bounce. You began too late. The wheels hit hard, and the airplane jumps back into the air. A small jump, one or two feet? Hold the nose where it is, a little power, and let it sit down again.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Never push",
+   "about": "3D from the side: the pilot pushes, the nose wheel hits first",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "bounce",
+    "opt": {
+     "how": "push"
+    },
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hit-.4"
+     ],
+     [
+      "@d1>But what does the scared pilot do? They push the nose down, to get back to the ground.+0.04",
+      "nosefirst"
+     ],
+     [
+      "@end",
+      "nosefirst+.35"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.1,
+      "sx": 0.1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>But what does the scared pilot do?-0.06",
+       "@d1>But what does the scared pilot do? They push the nose down, to get back to the ground.+0.04"
+      ],
+      "text": "Pushed down",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>But what does the scared pilot do? They push the nose down, to get back to the ground.-0.06",
+       "@end"
+      ],
+      "text": "Nose wheel first: it breaks",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "But what does the scared pilot do? They push the nose down, to get back to the ground. Now the nose wheel hits first. The airplane jumps higher. They push again. After two or three jumps, the nose wheel breaks, and the propeller hits the runway.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Big jump: go around",
+   "about": "3D from the side: a big bounce, full power, and the climb",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "bounce",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "air"
+     ],
+     [
+      "@e1>So for a big jump, there is only one answer.+0.04",
+      "go"
+     ],
+     [
+      "@end",
+      "go+11"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.3,
+      "sx": 0.06
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>So for a big jump, there is only one answer.-0.06",
+       "@e1>So for a big jump, there is only one answer. Full power, at once. Hold the nose for a safe climb.+0.04"
+      ],
+      "text": "Big jump: full power",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>So for a big jump, there is only one answer. Full power, at once. Hold the nose for a safe climb.-0.06",
+       "@end"
+      ],
+      "text": "Fly around once more",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So for a big jump, there is only one answer. Full power, at once. Hold the nose for a safe climb. Then the flaps, step by step, and fly around once more. And the next landing will be better, because you are awake now.",
+     "cite": [
+      "afh9",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Push the nose down; Full power, go around. The answer: Full power, go around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "bounce",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hit-.8"
+     ],
+     [
+      "@end",
+      "air+.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You bounce, and you are {10|ten} feet high, with the nose up. What do you do?-0.06",
+        "text": "Push the nose down"
+       },
+       {
+        "t": "@g1>You bounce, and you are {10|ten} feet high, with the nose up. What do you do? Push the nose down?-0.06",
+        "text": "Full power, go around"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You bounce, and you are {10|ten} feet high, with the nose up. What do you do? Push the nose down? Or give full power, and go around?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Full power, and go around. Never push. Now try your own landing in the exercise.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,651 @@
+{
+ "id": "mn-16-v2",
+ "module": 16,
+ "n": 2,
+ "type": "The why",
+ "title": "The height it costs, and the spiral",
+ "music": 3,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "RULE",
+   "chapter": "1,000, then 500, then 500",
+   "about": "3D from the side: the spin; the altitude runs down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "opt": {
+     "how": "none"
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "drop"
+     ],
+     [
+      "@end",
+      "drop+13"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 84,
+      "cols": 1,
+      "items": [
+       "alt"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Look at the altimeter while it spins. The first turn costs-0.06",
+       "@a1>Look at the altimeter while it spins. The first turn costs about {1,000|one thousand} feet.+0.04"
+      ],
+      "text": "1st turn: 1,000 feet",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>Look at the altimeter while it spins. The first turn costs about {1,000|one thousand} feet. Every turn after it costs-0.06",
+       "@a1>Look at the altimeter while it spins. The first turn costs about {1,000|one thousand} feet. Every turn after it costs about {500|five hundred} more.+0.04"
+      ],
+      "text": "Each next one: 500",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@a1>Look at the altimeter while it spins. The first turn costs about {1,000|one thousand} feet. Every turn after it costs about {500|five hundred} more. After three turns,-0.06",
+       "@end"
+      ],
+      "text": "3 turns: 2,000 feet",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Look at the altimeter while it spins. The first turn costs about {1,000|one thousand} feet. Every turn after it costs about {500|five hundred} more. After three turns, {2,000|two thousand} feet are gone. And then you still have to pull out.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "In the pattern: too low",
+   "about": "Two bars: the pattern, 1,000 feet, and a spin with two turns, 1,500 feet",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"900\" width=\"1920\" height=\"180\" fill=\"#8FB26B\"/><rect x=\"900\" y=\"892\" width=\"860\" height=\"16\" fill=\"#3A4248\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Now think of the traffic pattern. There, you are-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"420\" y=\"560\" width=\"190\" height=\"340\" rx=\"10\" fill=\"#1D5FA8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Now think of the traffic pattern. There, you are only {1,000|one thousand} feet high.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"760\" y=\"390\" width=\"190\" height=\"510\" rx=\"10\" fill=\"#D8352A\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Now think of the traffic pattern. There, you are-0.06",
+       "@end"
+      ],
+      "text": "Pattern: 1,000 feet",
+      "xy": [
+       515,
+       510
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@b1>Now think of the traffic pattern. There, you are only {1,000|one thousand} feet high.-0.06",
+       "@end"
+      ],
+      "text": "Two turns: 1,500 feet",
+      "xy": [
+       930,
+       335
+      ],
+      "kind": "big hot",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@b1>Now think of the traffic pattern. There, you are only {1,000|one thousand} feet high. A spin at this height cannot be repaired. Nobody is good enough. There,-0.06",
+       "@end"
+      ],
+      "text": "Too low to repair. Only prevent it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now think of the traffic pattern. There, you are only {1,000|one thousand} feet high. A spin at this height cannot be repaired. Nobody is good enough. There, you can only prevent it. Remember this. It is the most important sentence in this part.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The spiral",
+   "about": "3D from behind: a steep spiral, the nose low",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "descent",
+    "opt": {
+     "bank": 40
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "fast-4"
+     ],
+     [
+      "@end",
+      "fast+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>There is another thing that-0.06",
+       "@c1>There is another thing that looks the same. The nose is low, and the airplane turns around, too.+0.04"
+      ],
+      "text": "It looks the same",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>There is another thing that looks the same. The nose is low, and the airplane turns around, too. But this is-0.06",
+       "@end"
+      ],
+      "text": "A spiral: the wing flies",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "There is another thing that looks the same. The nose is low, and the airplane turns around, too. But this is a spiral, not a spin. In a spiral, the wing still flies, and it flies fast.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "The airspeed tells you",
+   "about": "3D: the spin with its airspeed indicator, low and steady; then the spiral, growing",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "opt": {
+     "how": "none"
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      9
+     ],
+     [
+      "@end",
+      18
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1190,
+       230,
+       620
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "asi"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>How do you know which one it is? Look at one instrument: the airspeed.-0.06",
+       "@d1>How do you know which one it is? Look at one instrument: the airspeed. In a spin, it is low, and it stays low.+0.04"
+      ],
+      "text": "Spin: low, and it stays",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@d1>How do you know which one it is? Look at one instrument: the airspeed. In a spin, it is low, and it stays low.-0.06",
+       "@end"
+      ],
+      "text": "Spiral: it grows",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How do you know which one it is? Look at one instrument: the airspeed. In a spin, it is low, and it stays low. In a spiral, it grows and grows, and it presses you into your seat.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Two ways out",
+   "about": "Two boxes: spiral and spin, each with its way out",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"150\" y=\"170\" width=\"770\" height=\"700\" rx=\"24\" fill=\"#fff\"/><rect x=\"1000\" y=\"170\" width=\"770\" height=\"700\" rx=\"24\" fill=\"#fff\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Spiral",
+      "xy": [
+       535,
+       260
+      ],
+      "kind": "plain",
+      "fs": 70,
+      "color": "#1D5FA8"
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Spin",
+      "xy": [
+       1385,
+       260
+      ],
+      "kind": "plain",
+      "fs": 70,
+      "color": "#C2410C"
+     },
+     {
+      "t": [
+       "@e1>This matters, because the way out is different. In a spiral:-0.06",
+       "@end"
+      ],
+      "text": "Power away",
+      "xy": [
+       535,
+       410
+      ],
+      "kind": "plain",
+      "fs": 56,
+      "color": "#14181B"
+     },
+     {
+      "t": [
+       "@e1>This matters, because the way out is different. In a spiral: power away,-0.06",
+       "@end"
+      ],
+      "text": "Wings level",
+      "xy": [
+       535,
+       540
+      ],
+      "kind": "plain",
+      "fs": 56,
+      "color": "#14181B"
+     },
+     {
+      "t": [
+       "@e1>This matters, because the way out is different. In a spiral: power away, wings level, and then,-0.06",
+       "@end"
+      ],
+      "text": "Gently up",
+      "xy": [
+       535,
+       670
+      ],
+      "kind": "plain",
+      "fs": 56,
+      "color": "#14181B"
+     },
+     {
+      "t": [
+       "@e1>This matters, because the way out is different. In a spiral: power away, wings level, and then, gently, up. In a spin, you begin-0.06",
+       "@end"
+      ],
+      "text": "Rudder",
+      "xy": [
+       1385,
+       410
+      ],
+      "kind": "plain",
+      "fs": 56,
+      "color": "#14181B"
+     },
+     {
+      "t": [
+       "@e1>This matters, because the way out is different. In a spiral: power away, wings level, and then, gently, up. In a spin, you begin with the rudder-0.06",
+       "@end"
+      ],
+      "text": "Wheel forward",
+      "xy": [
+       1385,
+       540
+      ],
+      "kind": "plain",
+      "fs": 56,
+      "color": "#14181B"
+     },
+     {
+      "t": [
+       "@e1>This matters, because the way out is different. In a spiral: power away, wings level, and then, gently, up. In a spin, you begin with the rudder and the wheel.-0.06",
+       "@end"
+      ],
+      "text": "Never pull first",
+      "xy": [
+       1385,
+       670
+      ],
+      "kind": "plain",
+      "fs": 56,
+      "color": "#C62A1F"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "This matters, because the way out is different. In a spiral: power away, wings level, and then, gently, up. In a spin, you begin with the rudder and the wheel. If you pull in a spin, it only gets worse.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: A spin; A spiral. The answer: A spiral",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "descent",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "fast-6"
+     ],
+     [
+      "@end",
+      "fast+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The nose is low, you turn around, and the airspeed goes up: {110|one hundred ten}, {120|one hundred twenty}, {130|one hundred thirty}. What is it?-0.06",
+        "text": "A spin"
+       },
+       {
+        "t": "@g1>The nose is low, you turn around, and the airspeed goes up: {110|one hundred ten}, {120|one hundred twenty}, {130|one hundred thirty}. What is it? A spin?-0.06",
+        "text": "A spiral"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The nose is low, you turn around, and the airspeed goes up: {110|one hundred ten}, {120|one hundred twenty}, {130|one hundred thirty}. What is it? A spin? Or a spiral?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "A spiral. The wing flies, and it flies too fast. Power away, wings level, gently up. Next: the way out of a real spin.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

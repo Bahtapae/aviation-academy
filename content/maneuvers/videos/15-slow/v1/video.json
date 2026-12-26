@@ -1,0 +1,783 @@
+{
+ "id": "mn-15-v1",
+ "module": 15,
+ "n": 1,
+ "type": "Start here",
+ "title": "Slow, on purpose",
+ "music": 1,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Slow, near the ground",
+   "about": "3D: the Cessna on final, slow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      24
+     ],
+     [
+      "@end",
+      36
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       230,
+       720
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "After the takeoff",
+        "t": "@a1>An airplane is made to be fast. So why should you fly slowly? Because in every flight, there are some minutes when you are slow anyway.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Before the landing",
+        "t": "@a1>An airplane is made to be fast. So why should you fly slowly? Because in every flight, there are some minutes when you are slow anyway. Just after the takeoff.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "In a go-around",
+        "t": "@a1>An airplane is made to be fast. So why should you fly slowly? Because in every flight, there are some minutes when you are slow anyway. Just after the takeoff. Just before the landing.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>An airplane is made to be fast. So why should you fly slowly? Because in every flight, there are some minutes when you are slow anyway. Just after the takeoff. Just before the landing. And in a go-around.-0.06",
+       "@end"
+      ],
+      "text": "Always near the ground",
+      "xy": [
+       1330,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "An airplane is made to be fast. So why should you fly slowly? Because in every flight, there are some minutes when you are slow anyway. Just after the takeoff. Just before the landing. And in a go-around. Always near the ground.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "5 to 10 knots above the stall",
+   "about": "3D from the side: slow flight with full flaps; the airspeed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "slow+1"
+     ],
+     [
+      "@end",
+      "slow+13"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.15,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 84,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So you practice it high up, where a mistake costs nothing.-0.06",
+       "@b1>So you practice it high up, where a mistake costs nothing. Never lower than {1,500|one thousand five hundred} feet above the ground.+0.04"
+      ],
+      "text": "Not below 1,500 feet",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>So you practice it high up, where a mistake costs nothing. Never lower than {1,500|one thousand five hundred} feet above the ground. And what is slow?-0.06",
+       "@end"
+      ],
+      "text": "5 to 10 knots above the stall",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So you practice it high up, where a mistake costs nothing. Never lower than {1,500|one thousand five hundred} feet above the ground. And what is slow? About {5|five} to {10|ten} knots above the stall. So slow that you feel it, but the stall horn is still quiet.",
+     "cite": [
+      "afh5",
+      "acs-viia"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Look, power, nose, flaps",
+   "about": "3D from the side: from 90 knots into slow flight; the steps",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "back-1.5"
+     ],
+     [
+      "@c1>How do you get there? First, look around: left and right.+0.04",
+      "back"
+     ],
+     [
+      "@end",
+      "power-.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.2,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       190,
+       700
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Look around",
+        "t": "@c1>How do you get there?-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Power away",
+        "t": "@c1>How do you get there? First, look around: left and right.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Nose up, little by little",
+        "t": "@c1>How do you get there? First, look around: left and right. Then take power away. The airplane gets slower, and wants to go down.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Flaps, step by step",
+        "t": "@c1>How do you get there? First, look around: left and right. Then take power away. The airplane gets slower, and wants to go down. So raise the nose, little by little, just enough to stay at your altitude.-0.06"
+       }
+      ]
+     },
+     {
+      "type": "hud",
+      "box": [
+       90,
+       770,
+       700
+      ],
+      "t": 0.05,
+      "fs": 50,
+      "cols": 2,
+      "items": [
+       "ias",
+       "alt"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "How do you get there? First, look around: left and right. Then take power away. The airplane gets slower, and wants to go down. So raise the nose, little by little, just enough to stay at your altitude. Then the flaps, step by step.",
+     "cite": [
+      "afh5",
+      "acs-viia"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Slower needs more power",
+   "about": "3D from the side: slow, and the power goes in again",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "power-1"
+     ],
+     [
+      "@end",
+      "slow+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.15,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "thr",
+       "ias",
+       "alt"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>And now comes the surprise. You are slow,+0.04",
+         null
+        ],
+        "k": "thr"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And now comes the surprise. You are slow,-0.06",
+       "@d1>And now comes the surprise. You are slow, and you give more power. Not less. More!+0.04"
+      ],
+      "text": "Slow: more power!",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>And now comes the surprise. You are slow, and you give more power. Not less. More! The nose is so high, and the flaps are so big, that-0.06",
+       "@end"
+      ],
+      "text": "The air brakes you",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And now comes the surprise. You are slow, and you give more power. Not less. More! The nose is so high, and the flaps are so big, that the air brakes you very hard. Without this power, you would go down.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The power curve",
+   "about": "A line: the speed on the bottom, the power on the side; high on the right, low in the middle, high again on the left",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "curve",
+      "box": [
+       360,
+       120,
+       1200
+      ],
+      "t": 0.05,
+      "fs": 48,
+      "title": "Power you need for level flight",
+      "h": 790,
+      "x": [
+       40,
+       114
+      ],
+      "y": [
+       0,
+       110
+      ],
+      "xt": [
+       {
+        "v": 50,
+        "s": "slow"
+       },
+       {
+        "v": 70,
+        "s": ""
+       },
+       {
+        "v": 105,
+        "s": "fast"
+       }
+      ],
+      "yt": [
+       {
+        "v": 100,
+        "s": "much"
+       },
+       {
+        "v": 20,
+        "s": "little"
+       }
+      ],
+      "xl": "Speed (only the shape is shown)",
+      "pts": [
+       [
+        44,
+        60.333911894158675
+       ],
+       [
+        46,
+        57.34653117577208
+       ],
+       [
+        48,
+        54.83288668182803
+       ],
+       [
+        50,
+        52.738747943708255
+       ],
+       [
+        52,
+        51.01990377606065
+       ],
+       [
+        54,
+        49.640108056256324
+       ],
+       [
+        56,
+        48.56950432162742
+       ],
+       [
+        58,
+        47.78340505788849
+       ],
+       [
+        60,
+        47.26133676118105
+       ],
+       [
+        62,
+        46.98628627323914
+       ],
+       [
+        64,
+        46.94410105351267
+       ],
+       [
+        66,
+        47.12300827093105
+       ],
+       [
+        68,
+        47.513226398785825
+       ],
+       [
+        70,
+        48.106649404775524
+       ],
+       [
+        72,
+        48.896588342784355
+       ],
+       [
+        74,
+        49.87755865463625
+       ],
+       [
+        76,
+        51.045104114398185
+       ],
+       [
+        78,
+        52.395650331331936
+       ],
+       [
+        80,
+        53.926382238792456
+       ],
+       [
+        82,
+        55.635141156422605
+       ],
+       [
+        84,
+        57.520337909859755
+       ],
+       [
+        86,
+        59.580879190256084
+       ],
+       [
+        88,
+        61.81610488276772
+       ],
+       [
+        90,
+        64.22573452416623
+       ],
+       [
+        92,
+        66.80982139138351
+       ],
+       [
+        94,
+        69.568712995135
+       ],
+       [
+        96,
+        72.50301697098487
+       ],
+       [
+        98,
+        75.61357153595266
+       ],
+       [
+        100,
+        78.90141982096526
+       ],
+       [
+        102,
+        82.36778750505655
+       ],
+       [
+        104,
+        86.01406327160062
+       ],
+       [
+        106,
+        89.84178168425323
+       ],
+       [
+        108,
+        93.85260814398508
+       ],
+       [
+        110,
+        98.04832564124014
+       ]
+      ],
+      "line": [
+       0.2,
+       "@e1>Look at this line.-0.26"
+      ],
+      "dots": [
+       {
+        "t": [
+         "@e1>Look at this line.-0.16",
+         null
+        ],
+        "keys": [
+         {
+          "t": 0,
+          "x": 105
+         },
+         {
+          "t": "@e1>Look at this line. On the right, you are fast, and you need much power.-0.06",
+          "x": 66,
+          "d": 1.6
+         },
+         {
+          "t": "@e1>Look at this line. On the right, you are fast, and you need much power. In the middle, you need the least.+0.14",
+          "x": 48,
+          "d": 1.6
+         }
+        ],
+        "text": [
+         [
+          "@e1>Look at this line.-0.06",
+          "much"
+         ],
+         [
+          "@e1>Look at this line. On the right, you are fast, and you need much power.-0.16",
+          ""
+         ],
+         [
+          "@e1>Look at this line. On the right, you are fast, and you need much power. In the middle,-0.06",
+          "least"
+         ],
+         [
+          "@e1>Look at this line. On the right, you are fast, and you need much power. In the middle, you need the least.-0.06",
+          ""
+         ],
+         [
+          "@e1>Look at this line. On the right, you are fast, and you need much power. In the middle, you need the least. And then, on the left, when you get even slower,-0.06",
+          "more again"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Look at this line. On the right, you are fast, and you need much power. In the middle, you need the least. And then, on the left, when you get even slower, you need more again. Pilots call this the back side of the power curve.",
+     "cite": [
+      "afh5",
+      "phak11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Less power; More power. The answer: More power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "slow"
+     ],
+     [
+      "@end",
+      "slow+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You fly at {55|fifty-five} knots with full flaps, and you want to stay at your altitude.-0.06",
+        "text": "Less power"
+       },
+       {
+        "t": "@g1>You fly at {55|fifty-five} knots with full flaps, and you want to stay at your altitude. Do you need less power than before?-0.06",
+        "text": "More power"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You fly at {55|fifty-five} knots with full flaps, and you want to stay at your altitude. Do you need less power than before? Or more?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "More. Slow, with a high nose and big flaps, the airplane needs a lot of power. Next: how it feels, and how you steer.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

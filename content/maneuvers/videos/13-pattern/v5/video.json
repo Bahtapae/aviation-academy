@@ -1,0 +1,990 @@
+{
+ "id": "mn-13-v5",
+ "module": 13,
+ "n": 5,
+ "type": "The why",
+ "title": "Who goes first, and when not to land",
+ "music": 3,
+ "poster": 1,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "RULE",
+   "chapter": "The lower one first",
+   "about": "3D: your airplane on base, another one on final, lower",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -620,
+     "y": -1760,
+     "up": 175,
+     "hdg": 90,
+     "ias": 75,
+     "rpm": 1900,
+     "flaps": 20
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -620,
+      "y": -1760,
+      "up": 175,
+      "hdg": 90,
+      "ias": 75,
+      "rpm": 1900,
+      "flaps": 20
+     },
+     {
+      "t": 0.1,
+      "x": -520,
+      "d": 9
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -1650,
+       -2100,
+       390
+      ],
+      "look": [
+       -400,
+       -1123,
+       40
+      ],
+      "fov": 40
+     }
+    ],
+    "size": 11,
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1200,
+        0
+       ]
+      ],
+      "w": 46,
+      "color": "#20282D",
+      "o": 1
+     },
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        40,
+        0
+       ],
+       [
+        0,
+        1160,
+        0
+       ]
+      ],
+      "w": 5,
+      "o": 1
+     }
+    ],
+    "other": {
+     "x": 0,
+     "y": -1000,
+     "up": 80,
+     "hdg": 0,
+     "pitch": -2,
+     "size": 11,
+     "keys": [
+      [
+       0.1,
+       {
+        "y": -860,
+        "up": 72
+       },
+       9
+      ]
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@a1-0.1",
+       "@end"
+      ],
+      "text": "You",
+      "p": "you",
+      "dy": -70
+     },
+     {
+      "t": [
+       "@a1>You are on base. And there is-0.06",
+       "@end"
+      ],
+      "text": "Lower, on final",
+      "p": [
+       0,
+       -930,
+       160
+      ],
+      "dy": -30
+     },
+     {
+      "t": [
+       "@a1>You are on base. And there is another airplane, already on final, and lower than you. Two airplanes, one runway. Who goes first? The rule is short.-0.06",
+       "@end"
+      ],
+      "text": "The lower one goes first",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are on base. And there is another airplane, already on final, and lower than you. Two airplanes, one runway. Who goes first? The rule is short. The lower one goes first.",
+     "cite": [
+      "cfr-91-113",
+      "afh8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Not as a trick",
+   "about": "3D: from behind the other airplane on final",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -300,
+     "y": -1760,
+     "up": 130,
+     "hdg": 90,
+     "ias": 75,
+     "rpm": 1900,
+     "flaps": 20
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -300,
+      "y": -1760,
+      "up": 130,
+      "hdg": 90,
+      "ias": 75,
+      "rpm": 1900,
+      "flaps": 20
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -520,
+       -1900,
+       260
+      ],
+      "look": [
+       -60,
+       -1000,
+       60
+      ],
+      "fov": 44
+     }
+    ],
+    "size": 9,
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1200,
+        0
+       ]
+      ],
+      "w": 46,
+      "color": "#20282D",
+      "o": 1
+     },
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        40,
+        0
+       ],
+       [
+        0,
+        1160,
+        0
+       ]
+      ],
+      "w": 5,
+      "o": 1
+     }
+    ],
+    "other": {
+     "x": 0,
+     "y": -1000,
+     "up": 80,
+     "hdg": 0,
+     "pitch": -2,
+     "size": 9,
+     "keys": [
+      [
+       0.1,
+       {
+        "y": -800,
+        "up": 68
+       },
+       9
+      ]
+     ]
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>But nobody may use this rule as a trick.-0.06",
+       "@b1>But nobody may use this rule as a trick. You must not dive under somebody who is on final, only to be first. The same law says so.+0.04"
+      ],
+      "text": "Do not cut in front",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>But nobody may use this rule as a trick. You must not dive under somebody who is on final, only to be first. The same law says so. And if you are not sure whether the other pilot sees you,-0.26",
+       "@end"
+      ],
+      "text": "Not sure? Let them go",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "But nobody may use this rule as a trick. You must not dive under somebody who is on final, only to be first. The same law says so. And if you are not sure whether the other pilot sees you, let them go.",
+     "cite": [
+      "cfr-91-113"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Leave enough room",
+   "about": "3D from above: the other airplane on final passes, then you turn to base",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "pattern",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "base-22"
+     ],
+     [
+      "@c1>You see the airplane in front of you? Then follow it. Do not turn to base too early, or you will catch it on final. Wait until it has passed you, going the other way.+0.04",
+      "base"
+     ],
+     [
+      "@end",
+      "base+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       -520,
+       -500
+      ],
+      "h": 3500,
+      "lean": 16
+     }
+    ],
+    "size": 22,
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -20,
+        0
+       ],
+       [
+        0.0,
+        2270.0,
+        0
+       ],
+       [
+        -5.3,
+        2337.3,
+        0
+       ],
+       [
+        -21.0,
+        2402.9,
+        0
+       ],
+       [
+        -46.9,
+        2465.2,
+        0
+       ],
+       [
+        -82.1,
+        2522.7,
+        0
+       ],
+       [
+        -125.9,
+        2574.1,
+        0
+       ],
+       [
+        -177.3,
+        2617.9,
+        0
+       ],
+       [
+        -234.8,
+        2653.1,
+        0
+       ],
+       [
+        -297.1,
+        2679.0,
+        0
+       ],
+       [
+        -362.7,
+        2694.7,
+        0
+       ],
+       [
+        -430.0,
+        2700.0,
+        0
+       ],
+       [
+        -870.0,
+        2700.0,
+        0
+       ],
+       [
+        -937.3,
+        2694.7,
+        0
+       ],
+       [
+        -1002.9,
+        2679.0,
+        0
+       ],
+       [
+        -1065.2,
+        2653.1,
+        0
+       ],
+       [
+        -1122.7,
+        2617.9,
+        0
+       ],
+       [
+        -1174.1,
+        2574.1,
+        0
+       ],
+       [
+        -1217.9,
+        2522.7,
+        0
+       ],
+       [
+        -1253.1,
+        2465.2,
+        0
+       ],
+       [
+        -1279.0,
+        2402.9,
+        0
+       ],
+       [
+        -1294.7,
+        2337.3,
+        0
+       ],
+       [
+        -1300.0,
+        2270.0,
+        0
+       ],
+       [
+        -1300.0,
+        -1330.0,
+        0
+       ],
+       [
+        -1294.7,
+        -1397.3,
+        0
+       ],
+       [
+        -1279.0,
+        -1462.9,
+        0
+       ],
+       [
+        -1253.1,
+        -1525.2,
+        0
+       ],
+       [
+        -1217.9,
+        -1582.7,
+        0
+       ],
+       [
+        -1174.1,
+        -1634.1,
+        0
+       ],
+       [
+        -1122.7,
+        -1677.9,
+        0
+       ],
+       [
+        -1065.2,
+        -1713.1,
+        0
+       ],
+       [
+        -1002.9,
+        -1739.0,
+        0
+       ],
+       [
+        -937.3,
+        -1754.7,
+        0
+       ],
+       [
+        -870.0,
+        -1760.0,
+        0
+       ],
+       [
+        -430.0,
+        -1760.0,
+        0
+       ],
+       [
+        -362.7,
+        -1754.7,
+        0
+       ],
+       [
+        -297.1,
+        -1739.0,
+        0
+       ],
+       [
+        -234.8,
+        -1713.1,
+        0
+       ],
+       [
+        -177.3,
+        -1677.9,
+        0
+       ],
+       [
+        -125.9,
+        -1634.1,
+        0
+       ],
+       [
+        -82.1,
+        -1582.7,
+        0
+       ],
+       [
+        -46.9,
+        -1525.2,
+        0
+       ],
+       [
+        -21.0,
+        -1462.9,
+        0
+       ],
+       [
+        -5.3,
+        -1397.3,
+        0
+       ],
+       [
+        0.0,
+        -1330.0,
+        0
+       ],
+       [
+        0,
+        -20,
+        0
+       ]
+      ],
+      "w": 20,
+      "o": 0.85
+     },
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1200,
+        0
+       ]
+      ],
+      "w": 80,
+      "color": "#20282D",
+      "o": 1
+     },
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        40,
+        0
+       ],
+       [
+        0,
+        1160,
+        0
+       ]
+      ],
+      "w": 9,
+      "o": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>You see the airplane in front of you? Then follow it. Do not turn to base too early, or you will catch it on final.-0.06",
+       "@c1>You see the airplane in front of you? Then follow it. Do not turn to base too early, or you will catch it on final. Wait until it has passed you, going the other way.+0.04"
+      ],
+      "text": "Wait until it has passed",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>You see the airplane in front of you? Then follow it. Do not turn to base too early, or you will catch it on final. Wait until it has passed you, going the other way.-0.06",
+       "@end"
+      ],
+      "text": "Then turn to base",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ],
+    "other": {
+     "x": 0,
+     "y": -1650,
+     "up": 140,
+     "hdg": 0,
+     "size": 22,
+     "keys": [
+      [
+       0.1,
+       {
+        "y": -100,
+        "up": 12
+       },
+       12
+      ]
+     ]
+    }
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You see the airplane in front of you? Then follow it. Do not turn to base too early, or you will catch it on final. Wait until it has passed you, going the other way. Then you turn. You need this space, because it has to leave the runway first.",
+     "cite": [
+      "afh8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Then you go around",
+   "about": "3D: a go-around over the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "goAround",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "go-4"
+     ],
+     [
+      "@d1>And sometimes you do not land at all. A truck on the runway. An airplane that still rolls. The wrong number in front of you. You are too fast, too high, or not in line.+0.04",
+      "go"
+     ],
+     [
+      "@end",
+      "climb+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.4,
+      "tilt": 4,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       190,
+       730
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Something on the runway",
+        "t": "@d1>And sometimes you do not land at all.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "The wrong runway",
+        "t": "@d1>And sometimes you do not land at all. A truck on the runway. An airplane that still rolls.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Too fast, too high",
+        "t": "@d1>And sometimes you do not land at all. A truck on the runway. An airplane that still rolls. The wrong number in front of you.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Not in line",
+        "t": "@d1>And sometimes you do not land at all. A truck on the runway. An airplane that still rolls. The wrong number in front of you. You are too fast, too high,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And sometimes you do not land at all. A truck on the runway. An airplane that still rolls. The wrong number in front of you. You are too fast, too high, or not in line. Then you give full power, and climb.-0.06",
+       "@end"
+      ],
+      "text": "Go around",
+      "xy": [
+       1330,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And sometimes you do not land at all. A truck on the runway. An airplane that still rolls. The wrong number in front of you. You are too fast, too high, or not in line. Then you give full power, and climb. This is a go-around.",
+     "cite": [
+      "afh8",
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Good pilots go around",
+   "about": "3D: the climb after the go-around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "goAround",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "climb+4"
+     ],
+     [
+      "@end",
+      "flap0+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.5
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Many beginners are ashamed of it. But-0.06",
+       "@e1>Many beginners are ashamed of it. But no instructor and no examiner will ever be angry about a go-around. A bad landing that you try to save, that is the problem.+0.04"
+      ],
+      "text": "Nobody will be angry",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Many beginners are ashamed of it. But no instructor and no examiner will ever be angry about a go-around. A bad landing that you try to save, that is the problem.-0.06",
+       "@end"
+      ],
+      "text": "Decide early, then do it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Many beginners are ashamed of it. But no instructor and no examiner will ever be angry about a go-around. A bad landing that you try to save, that is the problem. So decide early, and then do it, all the way.",
+     "cite": [
+      "afh8",
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Land behind it; Go around. The answer: Go around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "pattern",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "flare-16"
+     ],
+     [
+      "@end",
+      "flare-9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "tilt": 5,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You are at {200|two hundred} feet, and the airplane before you still rolls on the runway. What do you do?-0.06",
+        "text": "Land behind it"
+       },
+       {
+        "t": "@g1>You are at {200|two hundred} feet, and the airplane before you still rolls on the runway. What do you do? Land behind it?-0.06",
+        "text": "Go around"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You are at {200|two hundred} feet, and the airplane before you still rolls on the runway. What do you do? Land behind it? Or go around?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Go around. It could stop there. Now fly the pattern yourself: you make the turns.",
+     "cite": [
+      "afh8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

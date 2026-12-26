@@ -1,0 +1,589 @@
+{
+ "id": "mn-12-v4",
+ "module": 12,
+ "n": 4,
+ "type": "Mistakes",
+ "title": "Too early, and pushed to the side",
+ "music": 1,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Pulled at 38 knots",
+   "about": "3D from the side: the nose comes up far too early",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "offEarly",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "pull-2"
+     ],
+     [
+      "@a1>Two things go wrong again and again. The first one is hurry. Someone wants to fly, and pulls at only {38|thirty-eight} knots.+0.04",
+      "pull"
+     ],
+     [
+      "@end",
+      "pull+2.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 84,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Two things go wrong again and again. The first one is hurry. Someone wants to fly, and pulls-0.06",
+       "@end"
+      ],
+      "text": "Too early!",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Two things go wrong again and again. The first one is hurry. Someone wants to fly, and pulls at only {38|thirty-eight} knots. The nose jumps up. And it feels good. But look.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "High nose, much drag",
+   "about": "3D from the side: the tail nearly on the runway, the speed grows slowly",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "offEarly",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "pull+2.6"
+     ],
+     [
+      "@end",
+      "off+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.15,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "ias",
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The nose is so high that it works-0.06",
+       "@b1>The nose is so high that it works like a brake. The airplane drags its tail along the runway, and gets faster only very slowly.+0.04"
+      ],
+      "text": "The nose is a brake",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>The nose is so high that it works like a brake. The airplane drags its tail along the runway, and gets faster only very slowly.-0.06",
+       "@end"
+      ],
+      "text": "In the air, but too slow",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The nose is so high that it works like a brake. The airplane drags its tail along the runway, and gets faster only very slowly. Then it hops into the air. Close to the ground, the air carries it. But higher up, it does not.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Nose down, stay low",
+   "about": "3D from behind: a few feet over the runway, much too slow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "offEarly",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "off+.6"
+     ],
+     [
+      "@end",
+      "sink"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@c1>The stall horn sounds, a few feet over the ground. Now there is only one way out.+0.04"
+      ],
+      "text": "The stall horn!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@c1>The stall horn sounds, a few feet over the ground. Now there is only one way out.-0.06",
+       "@c1>The stall horn sounds, a few feet over the ground. Now there is only one way out. Lower the nose a little, stay low, and let the speed grow.+0.04"
+      ],
+      "text": "Nose down a little, stay low",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>The stall horn sounds, a few feet over the ground. Now there is only one way out. Lower the nose a little, stay low, and let the speed grow. And next time,-0.06",
+       "@end"
+      ],
+      "text": "Next time: wait for 55 knots",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The stall horn sounds, a few feet over the ground. Now there is only one way out. Lower the nose a little, stay low, and let the speed grow. And next time, wait for {55|fifty-five} knots.",
+     "cite": [
+      "afh6",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The wind carries you away",
+   "about": "3D from behind: after lift off the airplane drifts to the right of the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "offWind",
+    "opt": {
+     "crab": false
+    },
+    "ground": "port",
+    "wind": [
+     290,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "off-1"
+     ],
+     [
+      "@end",
+      "fifty+8"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.35,
+      "tilt": 9
+     }
+    ],
+    "windy": {
+     "at": null,
+     "span": 500,
+     "up": 40,
+     "len": 30,
+     "w": 1.3,
+     "k": 4
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>The second one is the wind from the side. On the ground,-0.06",
+       "@d1>The second one is the wind from the side. On the ground, the wheels hold you.+0.04"
+      ],
+      "text": "On the ground: the wheels hold",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>The second one is the wind from the side. On the ground, the wheels hold you. But in the moment when you lift off, nothing holds you anymore.-0.06",
+       "@end"
+      ],
+      "text": "In the air: you drift away",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The second one is the wind from the side. On the ground, the wheels hold you. But in the moment when you lift off, nothing holds you anymore. The wind carries you away. Look at the runway: it slides to the left.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The crab",
+   "about": "3D from above: the nose points into the wind, the way goes straight along the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "offWind",
+    "opt": {
+     "crab": true
+    },
+    "ground": "port",
+    "wind": [
+     290,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "off"
+     ],
+     [
+      "@end",
+      "fifty+15"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.35,
+      "tilt": 9
+     },
+     {
+      "t": "@e1>The answer is simple. When you are in the air, turn the nose a little into the wind, and level the wings again.-0.01",
+      "mode": "free",
+      "p": [
+       0,
+       640,
+       330
+      ],
+      "look": [
+       0,
+       1180,
+       60
+      ],
+      "fov": 46
+     }
+    ],
+    "size": 2.2,
+    "words": [
+     {
+      "t": [
+       "@e1>The answer is simple. When you are in the air,-0.06",
+       "@e1>The answer is simple. When you are in the air, turn the nose a little into the wind, and level the wings again.+0.04"
+      ],
+      "text": "Nose a little into the wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@e1>The answer is simple. When you are in the air, turn the nose a little into the wind, and level the wings again. Now the nose points to one side,-0.06",
+       "@e1>The answer is simple. When you are in the air, turn the nose a little into the wind, and level the wings again. Now the nose points to one side, but you fly straight along the runway.+0.04"
+      ],
+      "text": "You fly straight",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>The answer is simple. When you are in the air, turn the nose a little into the wind, and level the wings again. Now the nose points to one side, but you fly straight along the runway. Pilots call this-0.06",
+       "@end"
+      ],
+      "text": "The crab",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The answer is simple. When you are in the air, turn the nose a little into the wind, and level the wings again. Now the nose points to one side, but you fly straight along the runway. Pilots call this the crab, because a crab also walks like this.",
+     "cite": [
+      "afh6",
+      "afh8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: A little to the right; A little to the left. The answer: A little to the right",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "off+2"
+     ],
+     [
+      "@end",
+      "fifty+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "tilt": 8,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You have just left the ground, and the wind comes from the right. Where does the nose go?-0.06",
+        "text": "A little to the right"
+       },
+       {
+        "t": "@g1>You have just left the ground, and the wind comes from the right. Where does the nose go? A little to the right?-0.06",
+        "text": "A little to the left"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You have just left the ground, and the wind comes from the right. Where does the nose go? A little to the right? Or a little to the left?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "To the right, into the wind. Then you stay over the line of the runway. Now fly your own takeoff in the exercise.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

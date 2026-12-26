@@ -1,0 +1,620 @@
+{
+ "id": "mn-12-v1",
+ "module": 12,
+ "n": 1,
+ "type": "Start here",
+ "title": "Which end, and which way?",
+ "music": 3,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two ends",
+   "about": "3D from high above: the runway with the wind from the north",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "wind": [
+     350,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "go"
+     ],
+     [
+      "@end",
+      "go+.1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       -60,
+       600
+      ],
+      "h": 1750,
+      "lean": 26
+     }
+    ],
+    "size": 9,
+    "windy": {
+     "at": [
+      0,
+      600
+     ],
+     "span": 1700,
+     "up": 60,
+     "len": 90,
+     "w": 4.5,
+     "k": 4
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A runway has-0.06",
+       "@a1>A runway has two ends, and you can take off from both. So where do you begin?+0.04"
+      ],
+      "text": "Two ends",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@a1>A runway has two ends, and you can take off from both. So where do you begin? You do not look at the runway. You look at the wind. An airplane takes off-0.06",
+       "@end"
+      ],
+      "text": "Into the wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A runway has two ends, and you can take off from both. So where do you begin? You do not look at the runway. You look at the wind. An airplane takes off into the wind. Always, when it can.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "10 knots for free",
+   "about": "3D from the side: the Cessna rolls against the wind; airspeed and speed over the ground",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "wind": [
+     360,
+     10
+    ],
+    "play": [
+     [
+      0,
+      "go+3"
+     ],
+     [
+      "@end",
+      "go+11"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1330,
+       180,
+       510
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "cols": 1,
+      "items": [
+       {
+        "k": "ias",
+        "t": "@b1>Why? The wing does not know how fast the wheels turn. It only feels the air.-0.06"
+       },
+       {
+        "k": "gs",
+        "t": "@b1>Why? The wing does not know how fast the wheels turn. It only feels the air.-0.06"
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Why? The wing does not know how fast the wheels turn.-0.06",
+       "@b1>Why? The wing does not know how fast the wheels turn. It only feels the air.+0.04"
+      ],
+      "text": "The wing only feels the air",
+      "xy": [
+       660,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>Why? The wing does not know how fast the wheels turn. It only feels the air. If the wind blows into your face with {10|ten} knots, the wing already has {10|ten} knots, and you have not moved yet.-0.06",
+       "@end"
+      ],
+      "text": "10 knots, for free",
+      "xy": [
+       660,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Why? The wing does not know how fast the wheels turn. It only feels the air. If the wind blows into your face with {10|ten} knots, the wing already has {10|ten} knots, and you have not moved yet. That is a present.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Earlier, shorter, steeper",
+   "about": "3D from the side of the runway: the takeoff into the wind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "wind": [
+     360,
+     10
+    ],
+    "play": [
+     [
+      0,
+      "rotate-2"
+     ],
+     [
+      "@end",
+      "fifty+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -70,
+       330,
+       8
+      ],
+      "follow": true,
+      "fov": 40,
+      "sx": 0.16
+     }
+    ],
+    "size": 1.2,
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1090,
+       190,
+       770
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "You lift off earlier",
+        "t": "@c1-0.1"
+       },
+       {
+        "k": "2",
+        "name": "Less runway",
+        "t": "@c1>So you lift off earlier.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Slower wheels",
+        "t": "@c1>So you lift off earlier. You need less runway.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "A steeper climb",
+        "t": "@c1>So you lift off earlier. You need less runway. The wheels turn slower.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So you lift off earlier. You need less runway. The wheels turn slower. And you climb steeper over everything that stands behind the runway. With the wind behind you, all of this is the other way around, and the runway gets very short.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "The number is the direction",
+   "about": "3D from above: the number 36 at the beginning of the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 8,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 8,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -6,
+       -34,
+       26
+      ],
+      "look": [
+       0,
+       34,
+       0
+      ],
+      "fov": 50
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The runway has a big number.-0.06",
+       "@d1>The runway has a big number. It is the direction, without the last zero. Runway {36|three six} goes to {360|three hundred sixty} degrees, exactly north. Runway {09|zero nine} goes to {90|ninety} degrees, east.+0.04"
+      ],
+      "text": "36: direction 360°",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>The runway has a big number. It is the direction, without the last zero. Runway {36|three six} goes to {360|three hundred sixty} degrees, exactly north. Runway {09|zero nine} goes to {90|ninety} degrees, east.-0.06",
+       "@end"
+      ],
+      "text": "Wind from the north: runway 36",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The runway has a big number. It is the direction, without the last zero. Runway {36|three six} goes to {360|three hundred sixty} degrees, exactly north. Runway {09|zero nine} goes to {90|ninety} degrees, east. If the wind comes from the north, you take runway {36|three six}.",
+     "cite": [
+      "afh6",
+      "phak5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "The last look",
+   "about": "3D from the seat on the runway; the heading indicator",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 2,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1210,
+       230,
+       600
+      ],
+      "t": "@e1>You are on the runway, on the white line. One last look. The number in front of you says {36|three six}.-0.16",
+      "fs": 32,
+      "k": "hi"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>You are on the runway, on the white line.-0.06",
+       "@e1>You are on the runway, on the white line. One last look. The number in front of you says {36|three six}.+0.04"
+      ],
+      "text": "One last look",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@e1>You are on the runway, on the white line. One last look. The number in front of you says {36|three six}. Does your heading indicator say-0.06",
+       "@end"
+      ],
+      "text": "Runway 36: heading 360",
+      "xy": [
+       660,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "You are on the runway, on the white line. One last look. The number in front of you says {36|three six}. Does your heading indicator say about {360|three six zero}? If not, you may be on the wrong runway. It has happened, even to airline pilots.",
+     "cite": [
+      "afh2",
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Runway 36, to the north; Runway 18, to the south. The answer: Runway 18, to the south",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "port",
+    "wind": [
+     180,
+     12
+    ],
+    "play": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       -60,
+       600
+      ],
+      "h": 1750,
+      "lean": 26,
+      "sx": 0.2
+     }
+    ],
+    "size": 9,
+    "windy": {
+     "at": [
+      0,
+      600
+     ],
+     "span": 1700,
+     "up": 60,
+     "len": 90,
+     "w": 4.5,
+     "k": 4
+    },
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The wind comes from the south. Which runway do you take? {36|three six},-0.06",
+        "text": "Runway 36, to the north"
+       },
+       {
+        "t": "@g1>The wind comes from the south. Which runway do you take? {36|three six}, to the north? Or {18|one eight},-0.06",
+        "text": "Runway 18, to the south"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The wind comes from the south. Which runway do you take? {36|three six}, to the north? Or {18|one eight}, to the south?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "{18|One eight}. You take off to the south, into the wind. Next: full power.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

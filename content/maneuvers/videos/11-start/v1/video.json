@@ -1,0 +1,727 @@
+{
+ "id": "mn-11-v1",
+ "module": 11,
+ "n": 1,
+ "type": "Start here",
+ "title": "Start the engine, safely",
+ "music": 2,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The propeller",
+   "about": "3D: the Cessna from the front, the propeller stands, then it turns",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 0,
+     "thr": 0,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 0,
+      "thr": 0,
+      "gnd": 2,
+      "trk": 0
+     },
+     {
+      "t": "@a1>Before you fly, you must wake up an engine. And right in front of you is the most dangerous part of the whole airplane: the propeller.-0.16",
+      "rpm": 900,
+      "d": 1.2
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 0.62,
+      "yaw": -14
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Before you fly, you must wake up an engine. And right in front of you is the most dangerous part of the whole airplane:-0.06",
+       "@a1>Before you fly, you must wake up an engine. And right in front of you is the most dangerous part of the whole airplane: the propeller.+0.04"
+      ],
+      "text": "The propeller",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>Before you fly, you must wake up an engine. And right in front of you is the most dangerous part of the whole airplane: the propeller. When it turns,-0.06",
+       "@end"
+      ],
+      "text": "When it turns, you nearly cannot see it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Before you fly, you must wake up an engine. And right in front of you is the most dangerous part of the whole airplane: the propeller. When it turns, you nearly cannot see it. People have walked into one.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Brakes, look, Clear!",
+   "about": "3D: the standing Cessna, the camera looks around it; three steps",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 0,
+     "thr": 0,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 0,
+      "thr": 0,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 1.05,
+      "yaw": -50,
+      "sx": 0.18,
+      "drift": {
+       "yaw": 5
+      }
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1090,
+       210,
+       770
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Brakes on",
+        "t": "@b1>So first,-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Look around",
+        "t": "@b1>So first, the brakes. Hold them, so that the airplane cannot roll away.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Call “Clear!”",
+        "t": "@b1>So first, the brakes. Hold them, so that the airplane cannot roll away. Then look around you, on both sides, and behind. Then open the window,-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Wait a moment",
+        "t": "@b1>So first, the brakes. Hold them, so that the airplane cannot roll away. Then look around you, on both sides, and behind. Then open the window, and call, very loud: Clear!-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So first, the brakes. Hold them, so that the airplane cannot roll away. Then look around you, on both sides, and behind. Then open the window, and call, very loud: Clear! And now wait a moment. Somebody may answer.",
+     "cite": [
+      "afh2",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Start, then 1,000",
+   "about": "3D: the propeller begins to turn; the number of turns",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 0,
+     "thr": 0,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 0,
+      "thr": 0,
+      "gnd": 2,
+      "trk": 0
+     },
+     {
+      "t": "@c1>Nobody there? Then turn the key to start.-0.06",
+      "rpm": 180,
+      "d": 0.5
+     },
+     {
+      "t": "@c1>Nobody there? Then turn the key to start. The propeller turns, slowly, and then-0.06",
+      "rpm": 1400,
+      "thr": 0.16,
+      "d": 0.8
+     },
+     {
+      "t": "@c1>Nobody there? Then turn the key to start. The propeller turns, slowly, and then the engine catches. Let the key go at once. And pull the throttle back,-0.06",
+      "rpm": 1000,
+      "thr": 0.08,
+      "d": 1.2
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 0.8,
+      "yaw": -24,
+      "sx": 0.12
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 84,
+      "cols": 1,
+      "items": [
+       {
+        "k": "rpm",
+        "t": "@c1>Nobody there? Then turn the key to start.-0.06"
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Nobody there? Then turn the key to start. The propeller turns, slowly, and then the engine catches.-0.06",
+       "@c1>Nobody there? Then turn the key to start. The propeller turns, slowly, and then the engine catches. Let the key go at once.+0.04"
+      ],
+      "text": "Let the key go",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>Nobody there? Then turn the key to start. The propeller turns, slowly, and then the engine catches. Let the key go at once. And pull the throttle back, to-0.06",
+       "@end"
+      ],
+      "text": "About 1,000 RPM",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Nobody there? Then turn the key to start. The propeller turns, slowly, and then the engine catches. Let the key go at once. And pull the throttle back, to about {1,000|one thousand} turns in a minute. A cold engine does not like to run fast.",
+     "cite": [
+      "afh2",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Oil pressure in 30 seconds",
+   "about": "The oil pressure gauge: the needle comes up into the green",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 0.9,
+      "yaw": -30,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "dial",
+      "box": [
+       1090,
+       200,
+       740
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "size": 740,
+      "min": 0,
+      "max": 120,
+      "name": "OIL PRESS",
+      "unit": "PSI",
+      "arcs": [
+       {
+        "a": 0,
+        "b": 20,
+        "c": "#D8352A"
+       },
+       {
+        "a": 50,
+        "b": 90,
+        "c": "#3FA45B"
+       },
+       {
+        "a": 115,
+        "b": 120,
+        "c": "#D8352A"
+       }
+      ],
+      "ticks": [
+       20,
+       50,
+       90,
+       115
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "v": 0
+       },
+       {
+        "t": "@d1>Now one needle is more important than all the others: the oil pressure.+0.14",
+        "v": 62,
+        "d": 2.2
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now one needle is more important than all the others: the oil pressure. It must come up within-0.06",
+       "@d1>Now one needle is more important than all the others: the oil pressure. It must come up within {30|thirty} seconds.+0.04"
+      ],
+      "text": "Within 30 seconds",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>Now one needle is more important than all the others: the oil pressure. It must come up within {30|thirty} seconds. Oil keeps the metal apart.-0.06",
+       "@end"
+      ],
+      "text": "Stays down? Engine off",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now one needle is more important than all the others: the oil pressure. It must come up within {30|thirty} seconds. Oil keeps the metal apart. If the needle stays down, turn the engine off. Even if it sounds good. Without oil, it can break in a minute.",
+     "cite": [
+      "afh2",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Read the checklist",
+   "about": "3D from the seat: the panel; the words: read it, line by line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -20,
+      "sy": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1-0.1",
+       "@e1>There are more switches than this. The mixture, the fuel pump, the lights. You find all of them in the checklist of your airplane.+0.04"
+      ],
+      "text": "More switches: the checklist",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@e1>There are more switches than this. The mixture, the fuel pump, the lights. You find all of them in the checklist of your airplane. Do not learn it by heart. Take it in your hand,-0.06",
+       "@end"
+      ],
+      "text": "Read it, line by line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "There are more switches than this. The mixture, the fuel pump, the lights. You find all of them in the checklist of your airplane. Do not learn it by heart. Take it in your hand, and read it, line by line. The best pilots do this every time.",
+     "cite": [
+      "afh2",
+      "acs-iic"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Turn the engine off; Give a little more power. The answer: Turn the engine off",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 1.1,
+      "yaw": -30,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The engine runs, and it sounds good. But after {30|thirty} seconds, the oil pressure is still zero. What do you do?-0.06",
+        "text": "Turn the engine off"
+       },
+       {
+        "t": "@g1>The engine runs, and it sounds good. But after {30|thirty} seconds, the oil pressure is still zero. What do you do? Turn it off?-0.06",
+        "text": "Give a little more power"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The engine runs, and it sounds good. But after {30|thirty} seconds, the oil pressure is still zero. What do you do? Turn it off? Or give a little more power?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Turn it off. More power without oil only breaks it faster. Next: how you drive this thing.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

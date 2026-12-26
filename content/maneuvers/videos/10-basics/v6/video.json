@@ -1,0 +1,575 @@
+{
+ "id": "mn-10-v6",
+ "module": 10,
+ "n": 6,
+ "type": "The why",
+ "title": "The trim: your third hand",
+ "music": 1,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Your arm gets tired",
+   "about": "3D from the side: the slow airplane, the nose a little high",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slow80",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "there-2"
+     ],
+     [
+      "@end",
+      "there+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You have slowed down to-0.06",
+       "@a1>You have slowed down to {75|seventy-five} knots. And now you must pull at the wheel all the time, or the nose falls.+0.04"
+      ],
+      "text": "75 knots: you must pull all the time",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@a1>You have slowed down to {75|seventy-five} knots. And now you must pull at the wheel all the time, or the nose falls. After a minute, your arm gets tired. After five minutes, you cannot think of anything else.-0.06",
+       "@end"
+      ],
+      "text": "There is help: the trim",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You have slowed down to {75|seventy-five} knots. And now you must pull at the wheel all the time, or the nose falls. After a minute, your arm gets tired. After five minutes, you cannot think of anything else. There is help.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A small plate at the tail",
+   "about": "3D: the tail of the Cessna from behind and close",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 75,
+     "up": 928,
+     "pitch": 4
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 75,
+      "up": 928,
+      "pitch": 4
+     },
+     {
+      "t": "@b1>Beside your knee is a small wheel, the trim wheel.+0.14",
+      "elev": 0.3,
+      "d": 1.4
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 0.62,
+      "yaw": 28,
+      "lift": 0.3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Beside your knee is a small wheel,-0.06",
+       "@b1>Beside your knee is a small wheel, the trim wheel.+0.04"
+      ],
+      "text": "The trim wheel, beside your knee",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>Beside your knee is a small wheel, the trim wheel. It moves-0.06",
+       "@b1>Beside your knee is a small wheel, the trim wheel. It moves a small plate at the back of the tail. This plate stands in the wind, and pushes the tail up or down.+0.04"
+      ],
+      "text": "A small plate, here",
+      "p": "tail",
+      "dy": -90
+     },
+     {
+      "t": [
+       "@b1>Beside your knee is a small wheel, the trim wheel. It moves a small plate at the back of the tail. This plate stands in the wind, and pushes the tail up or down.-0.06",
+       "@end"
+      ],
+      "text": "The wind does the work",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Beside your knee is a small wheel, the trim wheel. It moves a small plate at the back of the tail. This plate stands in the wind, and pushes the tail up or down. So the wind does the work of your arm.",
+     "cite": [
+      "phak6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Nose, wait, trim, look",
+   "about": "3D from the seat: the steps",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slow80",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "there-4"
+     ],
+     [
+      "@end",
+      "there+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       200,
+       800
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Put the nose right",
+        "t": "@c1>But there is an order. First,-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Hold it: speed steady",
+        "t": "@c1>But there is an order. First, put the nose where you want it, with the wheel in your hand.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Turn the trim wheel",
+        "t": "@c1>But there is an order. First, put the nose where you want it, with the wheel in your hand. Then hold it there, until the speed does not change anymore.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Let go, and look",
+        "t": "@c1>But there is an order. First, put the nose where you want it, with the wheel in your hand. Then hold it there, until the speed does not change anymore. Then turn the trim wheel, slowly, until your hand feels nothing. And at the end,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But there is an order. First, put the nose where you want it, with the wheel in your hand. Then hold it there, until the speed does not change anymore. Then turn the trim wheel, slowly, until your hand feels nothing. And at the end, let go for a moment. Does the nose stay? Then it is right.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Forward: nose down",
+   "about": "A drawing: the trim wheel turned forward, and back; beside each the airplane",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"150\" y=\"190\" width=\"770\" height=\"700\" rx=\"24\" fill=\"#fff\"/><rect x=\"1000\" y=\"190\" width=\"770\" height=\"700\" rx=\"24\" fill=\"#fff\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Which way?-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"240\" y=\"300\" width=\"180\" height=\"470\" rx=\"26\" fill=\"#2A3238\"/><rect x=\"268\" y=\"325\" width=\"124\" height=\"420\" rx=\"20\" fill=\"#59636B\"/><rect x=\"268\" y=\"345\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"387\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"429\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"471\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"513\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"555\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"597\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"639\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"681\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"268\" y=\"723\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><path d=\"M480 690V400M480 380l-34 54h68z\" stroke=\"#1D5FA8\" stroke-width=\"18\" fill=\"#1D5FA8\"/><g transform=\"translate(690 560) rotate(10) scale(0.8)\"><path d=\"M-204 -14L-232 -106H-190L-132 -32Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-222 -74L-232 -106H-190L-167 -74Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 22L156 58\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"159\" cy=\"68\" r=\"12\" fill=\"#16202B\"/><path d=\"M133.5 60q6.0 -15 27.0 -12.0q19.5 3.0 19.5 13.5q-3.0 9.0 -22.5 9.0h-12.0q-12.0 0 -12.0 -10.5z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30L-2 62\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"1\" cy=\"72\" r=\"15\" fill=\"#16202B\"/><path d=\"M-29.0 64q7.2 -18 32.4 -14.4q23.400000000000002 3.6 23.400000000000002 16.2q-3.6 10.799999999999999 -27.0 10.799999999999999h-14.4q-14.4 0 -14.4 -12.6z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-212 -18C-130 -34 -76 -44 -46 -54L-16 -86H54C74 -76 88 -56 98 -42L170 -32C192 -26 196 12 170 22L84 36H-30C-110 26 -172 8 -212 0Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-206 0C-110 26 -60 30 -30 34H84L170 20C178 16 184 10 186 2C80 12 -80 12 -206 0Z\" fill=\"#1D5FA8\"/><path d=\"M-8 -76L-34 -46H16V-76ZM28 -76V-46H86C78 -60 68 -74 54 -76Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#16202B\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"-46\" y=\"-104\" width=\"140\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-244\" y=\"-26\" width=\"74\" height=\"13\" rx=\"6.5\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M186 -26Q212 -8 186 10Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"198\" cy=\"-8\" rx=\"9\" ry=\"84\" fill=\"#16202B\" fill-opacity=\".16\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Which way? Turn the top of the wheel forward, and the nose goes down.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"1090\" y=\"300\" width=\"180\" height=\"470\" rx=\"26\" fill=\"#2A3238\"/><rect x=\"1118\" y=\"325\" width=\"124\" height=\"420\" rx=\"20\" fill=\"#59636B\"/><rect x=\"1118\" y=\"345\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"387\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"429\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"471\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"513\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"555\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"597\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"639\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"681\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><rect x=\"1118\" y=\"723\" width=\"124\" height=\"14\" fill=\"#14181B\" fill-opacity=\".45\"/><path d=\"M1330 380V670M1330 692l-34 -54h68z\" stroke=\"#FF5E1A\" stroke-width=\"18\" fill=\"#FF5E1A\"/><g transform=\"translate(1540 560) rotate(-10) scale(0.8)\"><path d=\"M-204 -14L-232 -106H-190L-132 -32Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-222 -74L-232 -106H-190L-167 -74Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 22L156 58\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"159\" cy=\"68\" r=\"12\" fill=\"#16202B\"/><path d=\"M133.5 60q6.0 -15 27.0 -12.0q19.5 3.0 19.5 13.5q-3.0 9.0 -22.5 9.0h-12.0q-12.0 0 -12.0 -10.5z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30L-2 62\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"1\" cy=\"72\" r=\"15\" fill=\"#16202B\"/><path d=\"M-29.0 64q7.2 -18 32.4 -14.4q23.400000000000002 3.6 23.400000000000002 16.2q-3.6 10.799999999999999 -27.0 10.799999999999999h-14.4q-14.4 0 -14.4 -12.6z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-212 -18C-130 -34 -76 -44 -46 -54L-16 -86H54C74 -76 88 -56 98 -42L170 -32C192 -26 196 12 170 22L84 36H-30C-110 26 -172 8 -212 0Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-206 0C-110 26 -60 30 -30 34H84L170 20C178 16 184 10 186 2C80 12 -80 12 -206 0Z\" fill=\"#1D5FA8\"/><path d=\"M-8 -76L-34 -46H16V-76ZM28 -76V-46H86C78 -60 68 -74 54 -76Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#16202B\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"-46\" y=\"-104\" width=\"140\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-244\" y=\"-26\" width=\"74\" height=\"13\" rx=\"6.5\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M186 -26Q212 -8 186 10Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"198\" cy=\"-8\" rx=\"9\" ry=\"84\" fill=\"#16202B\" fill-opacity=\".16\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Which way? Turn the top of the wheel forward,-0.06",
+       "@end"
+      ],
+      "text": "Forward: nose down",
+      "xy": [
+       535,
+       250
+      ],
+      "kind": "plain",
+      "fs": 54,
+      "color": "#1D5FA8"
+     },
+     {
+      "t": [
+       "@d1>Which way? Turn the top of the wheel forward, and the nose goes down. Turn it back,-0.06",
+       "@end"
+      ],
+      "text": "Back: nose up",
+      "xy": [
+       1385,
+       250
+      ],
+      "kind": "plain",
+      "fs": 54,
+      "color": "#C2410C"
+     },
+     {
+      "t": [
+       "@d1>Which way? Turn the top of the wheel forward, and the nose goes down. Turn it back, and the nose comes up. You must pull all the time? Then turn it back.-0.06",
+       "@end"
+      ],
+      "text": "You must push",
+      "xy": [
+       535,
+       840
+      ],
+      "kind": "plain",
+      "fs": 50,
+      "color": "#14181B"
+     },
+     {
+      "t": [
+       "@d1>Which way? Turn the top of the wheel forward, and the nose goes down. Turn it back, and the nose comes up.-0.06",
+       "@end"
+      ],
+      "text": "You must pull",
+      "xy": [
+       1385,
+       840
+      ],
+      "kind": "plain",
+      "fs": 50,
+      "color": "#14181B"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Which way? Turn the top of the wheel forward, and the nose goes down. Turn it back, and the nose comes up. You must pull all the time? Then turn it back. You must push? Then turn it forward.",
+     "cite": [
+      "phak6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Hands first, then trim",
+   "about": "3D: the climb begins, the speed changes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "nose-1"
+     ],
+     [
+      "@end",
+      "up+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>One mistake to avoid.-0.06",
+       "@e1>One mistake to avoid. Do not fly with the trim wheel. It is too slow for that, and you will always be behind the airplane.+0.04"
+      ],
+      "text": "Do not fly with the trim",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>One mistake to avoid. Do not fly with the trim wheel. It is too slow for that, and you will always be behind the airplane.-0.06",
+       "@e1>One mistake to avoid. Do not fly with the trim wheel. It is too slow for that, and you will always be behind the airplane. First fly with your hands. Then take the pressure away with the trim.+0.04"
+      ],
+      "text": "Hands first, then trim",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>One mistake to avoid. Do not fly with the trim wheel. It is too slow for that, and you will always be behind the airplane. First fly with your hands. Then take the pressure away with the trim. And do it again-0.06",
+       "@end"
+      ],
+      "text": "After every change: trim again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "One mistake to avoid. Do not fly with the trim wheel. It is too slow for that, and you will always be behind the airplane. First fly with your hands. Then take the pressure away with the trim. And do it again after every change: a new speed, more power, less power, or the flaps.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Before I raise the nose; After, when the speed is steady. The answer: After, when the speed is steady",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "up"
+     ],
+     [
+      "@end",
+      "up+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You want to climb with a new speed. When do you trim?-0.06",
+        "text": "Before I raise the nose"
+       },
+       {
+        "t": "@g1>You want to climb with a new speed. When do you trim? Before you raise the nose?-0.06",
+        "text": "After, when the speed is steady"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You want to climb with a new speed. When do you trim? Before you raise the nose? Or after, when the speed is steady?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "After. First your hands put the nose right, then the trim holds it. Now you know the four basics. Try them in the exercises, and fly them yourself.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

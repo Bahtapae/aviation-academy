@@ -1,0 +1,532 @@
+{
+ "id": "mn-16-v1",
+ "module": 16,
+ "n": 1,
+ "type": "Start here",
+ "title": "What a spin is",
+ "music": 2,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A spin",
+   "about": "3D from the side: the Cessna spins down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "opt": {
+     "how": "none"
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      6
+     ],
+     [
+      "@end",
+      16
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.4
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Look at this. The nose points down, and the airplane turns around and around, and falls.-0.06",
+       "@a1>Look at this. The nose points down, and the airplane turns around and around, and falls. This is a spin. It looks wild. But it does not come by chance.+0.04"
+      ],
+      "text": "A spin",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 100
+     },
+     {
+      "t": [
+       "@a1>Look at this. The nose points down, and the airplane turns around and around, and falls. This is a spin. It looks wild. But it does not come by chance.-0.06",
+       "@end"
+      ],
+      "text": "It needs two things",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Look at this. The nose points down, and the airplane turns around and around, and falls. This is a spin. It looks wild. But it does not come by chance. It needs two things, at the same time. Take one away, and there is no spin.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "A stall, and a swing",
+   "about": "3D from the side: slow, the stall, the nose swings to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      0.8
+     ],
+     [
+      "@b1>Thing one: the wing is stalled. You were too slow, or you pulled too hard, and the smooth air broke away.+0.04",
+      "drop-.5"
+     ],
+     [
+      "@end",
+      "drop+2.4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       260,
+       720
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "The wing is stalled",
+        "t": "@b1>Thing one:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "The nose swings aside",
+        "t": "@b1>Thing one: the wing is stalled. You were too slow, or you pulled too hard, and the smooth air broke away. Thing two: in this moment,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Thing one: the wing is stalled. You were too slow, or you pulled too hard, and the smooth air broke away. Thing two: in this moment, the nose swings to one side. Because of the rudder, or because you forgot your right foot.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One wing is stalled more",
+   "about": "3D from behind: the left wing falls, the right wing comes up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "spinL",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "drop-.6"
+     ],
+     [
+      "@end",
+      "drop+4.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.25
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Why does it go on turning? The nose swings to the left.-0.06",
+       "@end"
+      ],
+      "text": "Stalled more",
+      "p": "left",
+      "dy": -54
+     },
+     {
+      "t": [
+       "@c1>Why does it go on turning? The nose swings to the left. So the left wing moves back, and it is stalled more. It has less lift, and more drag.-0.06",
+       "@end"
+      ],
+      "text": "A little more lift",
+      "p": "right",
+      "dy": -54
+     },
+     {
+      "t": [
+       "@c1>Why does it go on turning? The nose swings to the left. So the left wing moves back, and it is stalled more. It has less lift, and more drag. The right wing has a little more lift. This difference keeps the airplane turning,-0.06",
+       "@end"
+      ],
+      "text": "It keeps turning",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Why does it go on turning? The nose swings to the left. So the left wing moves back, and it is stalled more. It has less lift, and more drag. The right wing has a little more lift. This difference keeps the airplane turning, like a wheel that nobody stops.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Two ways to be safe",
+   "about": "3D from the side: a normal stall, straight ahead",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "stall-2"
+     ],
+     [
+      "@end",
+      "down+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1190,
+       250,
+       560
+      ],
+      "t": [
+       "@d1>Now the good news.-0.16",
+       "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all.+0.04"
+      ],
+      "fs": 32,
+      "k": "tc"
+     },
+     {
+      "type": "checks",
+      "box": [
+       1040,
+       260,
+       820
+      ],
+      "t": "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all.-0.01",
+      "fs": 64,
+      "items": [
+       {
+        "t": "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all. So you have two ways to be safe.-0.06",
+        "name": "Do not stall",
+        "ok": true,
+        "vt": "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all. So you have two ways to be safe.-0.06"
+       },
+       {
+        "t": "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all. So you have two ways to be safe. Do not stall.-0.06",
+        "name": "Ball in the middle",
+        "ok": true,
+        "vt": "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all. So you have two ways to be safe. Do not stall.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is-0.06",
+       "@d1>Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all.+0.04"
+      ],
+      "text": "Ball in the middle: no spin",
+      "xy": [
+       1440,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now the good news. If the ball is in the middle when the wing stalls, there is usually no spin. The nose drops, straight ahead, and that is all. So you have two ways to be safe. Do not stall. And keep the ball in the middle.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The test asks, you do not fly it",
+   "about": "3D: normal flight; three questions",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      3
+     ],
+     [
+      "@end",
+      15
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1070,
+       230,
+       790
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "What makes it?",
+        "t": "@e1>On your flight test, nobody asks you to fly a spin. But the examiner asks what you know.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Where does it happen?",
+        "t": "@e1>On your flight test, nobody asks you to fly a spin. But the examiner asks what you know. What makes a spin,-0.06"
+       },
+       {
+        "k": "3",
+        "name": "How do you get out?",
+        "t": "@e1>On your flight test, nobody asks you to fly a spin. But the examiner asks what you know. What makes a spin, where it happens,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "On your flight test, nobody asks you to fly a spin. But the examiner asks what you know. What makes a spin, where it happens, and how you get out. So these four videos are for the test, too. And one day, maybe, for you.",
+     "cite": [
+      "acs-viid",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: A spin; A normal stall, straight ahead. The answer: A normal stall, straight ahead",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "powerOn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "horn-1"
+     ],
+     [
+      "@end",
+      "stall+.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The wing stalls, but the ball is exactly in the middle. What happens?-0.06",
+        "text": "A spin"
+       },
+       {
+        "t": "@g1>The wing stalls, but the ball is exactly in the middle. What happens? A spin?-0.06",
+        "text": "A normal stall, straight ahead"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The wing stalls, but the ball is exactly in the middle. What happens? A spin? Or a normal stall, straight ahead?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "A normal stall. One of the two things is missing. Next: how much height it costs, and a thing that only looks like a spin.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

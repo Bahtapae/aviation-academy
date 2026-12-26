@@ -6,6 +6,7 @@
 //   ACTS=locate,call   only these activities        PARTS=1,3   only these parts
 //   MIST=1   a wrong answer (or a bad call) before each right one, and a check that the page explains it
 //   TYPED=1  type the calls instead of pressing the pieces      PHONE=1  390 x 844 touch screen
+//   SLOW=8   waits eight times longer, for a computer that is busy with other work
 //   SHOTS=1  a picture of every card: test-output/aps-<activity>-<part>-<nn>.png
 const { open, OUT } = require('./guided-lib.cjs');
 const path = require('path');
@@ -49,7 +50,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     for (;;) {
       const st = await stat();
       if (errs.length) throw new Error('page error: ' + errs[0]);
-      if (st.seq == null || st.seq === last || st.kind === 'wait') { if (st.seq != null && st.kind === 'wait') last = st.seq; if (Date.now() - t0 > 120000) throw new Error(`stuck at "${st.title}" (${st.kind}${st.need ? ' ' + JSON.stringify(st.need) : ''})`); await sleep(60); continue; }
+      if (st.seq == null || st.seq === last || st.kind === 'wait') { if (st.seq != null && st.kind === 'wait') last = st.seq; if (Date.now() - t0 > 120000 * (+E.SLOW || 1)) throw new Error(`stuck at "${st.title}" (${st.kind}${st.need ? ' ' + JSON.stringify(st.need) : ''})`); await sleep(60); continue; }
       t0 = Date.now(); last = st.seq; steps++;
       if (SHOTS) { await sleep(PHONE ? 500 : 700); await p.screenshot({ path: path.join(OUT, `${pre}-${id}-${n}-${String(++k).padStart(2, '0')}.png`) }); shots++; }
       if (st.done === tag && (st.kind === 'next' || st.kind === 'end')) return { steps, mistSeen, mistExplained, title: st.title };

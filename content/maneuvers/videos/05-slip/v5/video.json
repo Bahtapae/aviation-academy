@@ -1,0 +1,616 @@
+{
+ "id": "mn-5-v5",
+ "module": 5,
+ "n": 5,
+ "type": "Your turn",
+ "title": "After the landing, and too much wind",
+ "music": 0,
+ "poster": 1,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Not finished yet",
+   "about": "3D from the side: the Cessna rolls after the landing",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "cross8",
+    "ground": "strip",
+    "wind": [
+     270,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "nose"
+     ],
+     [
+      "@end",
+      "nose+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1-0.1",
+       "@a1>The wheels are on the runway. Many students relax now, and let the wheel go.+0.04"
+      ],
+      "text": "The wheels are down",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>The wheels are on the runway. Many students relax now, and let the wheel go. But the wind is still there.-0.06",
+       "@end"
+      ],
+      "text": "The wind lifts the left wing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The wheels are on the runway. Many students relax now, and let the wheel go. But the wind is still there. It gets under the left wing, and wants to lift it. And you still roll with {50|fifty} knots.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "More and more into the wind",
+   "about": "3D from behind; the control wheel turns to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "cross8",
+    "ground": "strip",
+    "wind": [
+     270,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "nose+1"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1030,
+       200,
+       810
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@b1-0.1",
+        "text": "Wheel to the left"
+       },
+       {
+        "k": "yoke",
+        "t": "@b1>So turn the wheel into the wind, to the left. And as you get slower, turn it more and more,-0.06",
+        "text": "Slower: all the way"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So turn the wheel into the wind, to the left. And as you get slower, turn it more and more, until it is all the way over. Why more? The ailerons need moving air.-0.06",
+       "@end"
+      ],
+      "text": "Slower means more",
+      "xy": [
+       1430,
+       660
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So turn the wheel into the wind, to the left. And as you get slower, turn it more and more, until it is all the way over. Why more? The ailerons need moving air. The slower you roll, the less they do. So you need more of them.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Like a weather vane",
+   "about": "3D from above: the wind on the tail; the nose turns to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 420,
+     "up": 0,
+     "bank": 0,
+     "pitch": 0,
+     "hdg": 0,
+     "ias": 12,
+     "rpm": 800
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 420,
+      "up": 0,
+      "bank": 0,
+      "pitch": 0,
+      "hdg": 0,
+      "ias": 12,
+      "rpm": 800
+     },
+     {
+      "t": "@c1>And your feet are busy too. The tail is a big wall, and the wind pushes it to the side.+0.04",
+      "hdg": -16,
+      "d": 1.8
+     },
+     {
+      "t": "@c1>And your feet are busy too. The tail is a big wall, and the wind pushes it to the side. So the nose wants to turn into the wind, like a weather vane on a roof.+0.04",
+      "hdg": 0,
+      "d": 1.6
+     }
+    ],
+    "ground": "strip",
+    "views": [
+     {
+      "t": 0,
+      "mode": "over",
+      "h": 30,
+      "lean": 8,
+      "sx": 0.1
+     }
+    ],
+    "wind": [
+     270,
+     12
+    ],
+    "arrows": [
+     {
+      "t": [
+       "@c1>And your feet are busy too.-0.06",
+       null
+      ],
+      "kind": "wind",
+      "L": 7,
+      "off": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And your feet are busy too.-0.06",
+       "@c1>And your feet are busy too. The tail is a big wall, and the wind pushes it to the side.+0.04"
+      ],
+      "text": "The wind pushes the tail →",
+      "p": "tail",
+      "dy": 70
+     },
+     {
+      "t": [
+       "@c1>And your feet are busy too. The tail is a big wall, and the wind pushes it to the side. So the nose wants to turn into the wind,-0.06",
+       "@c1>And your feet are busy too. The tail is a big wall, and the wind pushes it to the side. So the nose wants to turn into the wind, like a weather vane on a roof.+0.04"
+      ],
+      "text": "Like a weather vane",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>And your feet are busy too. The tail is a big wall, and the wind pushes it to the side. So the nose wants to turn into the wind, like a weather vane on a roof.-0.06",
+       "@end"
+      ],
+      "text": "Hold it with your feet",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And your feet are busy too. The tail is a big wall, and the wind pushes it to the side. So the nose wants to turn into the wind, like a weather vane on a roof. Hold it straight with the pedals, until you stand.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Too much wind",
+   "about": "3D: from behind over the runway: the nose does not get straight",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 2,
+     "y": -430,
+     "up": 30,
+     "bank": -10,
+     "pitch": 1,
+     "hdg": -9,
+     "ias": 66,
+     "flaps": 30,
+     "rud": 1
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 2,
+      "y": -430,
+      "up": 30,
+      "bank": -10,
+      "pitch": 1,
+      "hdg": -9,
+      "ias": 66,
+      "flaps": 30,
+      "rud": 1
+     },
+     {
+      "t": 0.1,
+      "y": -120,
+      "up": 14,
+      "d": 20
+     }
+    ],
+    "ground": "strip",
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.35,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1030,
+       190,
+       810
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "rudder",
+        "t": "@d1>Sometimes, there is too much wind. How do you see that? On final, the wing is low, and-0.06",
+        "text": "Foot all the way down"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Sometimes, there is too much wind. How do you see that? On final, the wing is low, and your right foot is all the way down.-0.06",
+       "@d1>Sometimes, there is too much wind. How do you see that? On final, the wing is low, and your right foot is all the way down. But the nose still points to the left.+0.04"
+      ],
+      "text": "The nose is not straight",
+      "xy": [
+       1430,
+       520
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@d1>Sometimes, there is too much wind. How do you see that? On final, the wing is low, and your right foot is all the way down. But the nose still points to the left.-0.06",
+       "@end"
+      ],
+      "text": "Too much wind: go around",
+      "xy": [
+       1430,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Sometimes, there is too much wind. How do you see that? On final, the wing is low, and your right foot is all the way down. But the nose still points to the left. Then this runway does not work today. Do not try it. Full power, and go around.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Good answers",
+   "about": "Three lines beside the go-around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalOff",
+    "ground": "strip",
+    "play": [
+     [
+      0,
+      "off+2"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.4,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1080,
+       190,
+       780
+      ],
+      "t": 0.2,
+      "fs": 58,
+      "items": [
+       {
+        "t": "@e1>Then take-0.06",
+        "name": "Another runway",
+        "ok": true,
+        "vt": "@e1>Then take-0.06"
+       },
+       {
+        "t": "@e1>Then take another runway, one that points more into the wind.-0.06",
+        "name": "Another airport",
+        "ok": true,
+        "vt": "@e1>Then take another runway, one that points more into the wind.-0.06"
+       },
+       {
+        "t": "@e1>Then take another runway, one that points more into the wind. Or another airport,-0.06",
+        "name": "Another hour",
+        "ok": true,
+        "vt": "@e1>Then take another runway, one that points more into the wind. Or another airport,-0.06"
+       },
+       {
+        "t": "@e1>Then take another runway, one that points more into the wind. Or another airport, or wait an hour. All of these are good answers. And before every flight,-0.06",
+        "name": "Know your own limit",
+        "ok": true,
+        "vt": "@e1>Then take another runway, one that points more into the wind. Or another airport, or wait an hour. All of these are good answers. And before every flight,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Then take another runway, one that points more into the wind. Or another airport, or wait an hour. All of these are good answers. And before every flight, compare the wind with your own limit. Yours, not the limit of the airplane.",
+     "cite": [
+      "afh9",
+      "acs-ivb"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Make it straight; Turn it more to the left. The answer: Turn it more to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "cross8",
+    "ground": "strip",
+    "wind": [
+     270,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "nose+1"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You landed, and the wind comes from the left. You roll slower and slower. What do you do with the control wheel?-0.06",
+        "text": "Make it straight"
+       },
+       {
+        "t": "@g1>You landed, and the wind comes from the left. You roll slower and slower. What do you do with the control wheel? Make it straight?-0.06",
+        "text": "Turn it more to the left"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You landed, and the wind comes from the left. You roll slower and slower. What do you do with the control wheel? Make it straight? Or turn it more to the left?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "More to the left, until it is all the way over. Now press Study. There, you fly a forward slip yourself.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

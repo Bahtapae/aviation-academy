@@ -1,0 +1,615 @@
+{
+ "id": "mn-5-v3",
+ "module": 5,
+ "n": 3,
+ "type": "Step by step",
+ "title": "Read the handbook, then slip",
+ "music": 3,
+ "poster": 5,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "RULE",
+   "chapter": "What does the handbook say?",
+   "about": "A page with two lines, and the flaps of the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "bank": -10,
+     "hdg": 14,
+     "pitch": -5,
+     "kias": 65,
+     "flaps": 30
+    },
+    "poses": [
+     {
+      "t": 0,
+      "bank": -10,
+      "hdg": 14,
+      "pitch": -5,
+      "kias": 65,
+      "flaps": 30
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       230,
+       840
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Slip with flaps out: allowed?",
+        "t": "@a1>Before you fly your first slip, open the handbook of your airplane. Two things can stand there. The first one:-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Before you fly your first slip,-0.06",
+       "@end"
+      ],
+      "text": "Open the handbook",
+      "xy": [
+       1430,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Before you fly your first slip, open the handbook of your airplane. Two things can stand there. The first one: no slips with the flaps out. Some airplanes do not like that. Their tail gets bad air. So look at the handbook, and at the small signs in the cockpit.",
+     "cite": [
+      "afh9",
+      "acs-ivm"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The fuel moves",
+   "about": "A drawing: a fuel tank, level and then tilted: the pipe is in the air",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@b1>The second one: a time limit. The fuel moves to one side of the tank,+0.04"
+      ],
+      "svg": "<g transform=\"translate(960 560)\"><g transform=\"rotate(0)\"><path d=\"M-330 -130h660a30 30 0 0 1 30 30v200a30 30 0 0 1 -30 30h-660a30 30 0 0 1 -30 -30v-200a30 30 0 0 1 30 -30z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"10\"/><rect x=\"318\" y=\"96\" width=\"120\" height=\"30\" fill=\"#16202B\"/></g></g><g transform=\"translate(960 560) rotate(0)\"><clipPath id=\"tk0\"><rect x=\"-354\" y=\"-124\" width=\"708\" height=\"248\" rx=\"26\"/></clipPath><g clip-path=\"url(#tk0)\"><g transform=\"rotate(0)\"><rect x=\"-600\" y=\"58\" width=\"1200\" height=\"500\" fill=\"#2E7FC2\"/></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The second one: a time limit. The fuel moves to one side of the tank,-0.16",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 560)\"><g transform=\"rotate(-14)\"><path d=\"M-330 -130h660a30 30 0 0 1 30 30v200a30 30 0 0 1 -30 30h-660a30 30 0 0 1 -30 -30v-200a30 30 0 0 1 30 -30z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"10\"/><rect x=\"318\" y=\"96\" width=\"120\" height=\"30\" fill=\"#16202B\"/></g></g><g transform=\"translate(960 560) rotate(-14)\"><clipPath id=\"tk1\"><rect x=\"-354\" y=\"-124\" width=\"708\" height=\"248\" rx=\"26\"/></clipPath><g clip-path=\"url(#tk1)\"><g transform=\"rotate(14)\"><rect x=\"-600\" y=\"40\" width=\"1200\" height=\"500\" fill=\"#2E7FC2\"/></g></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The second one: a time limit. The fuel moves to one side of the tank, like water in a glass that you hold at an angle. If there is only a little fuel in it, the pipe to the engine-0.16",
+       "@end"
+      ],
+      "svg": "<circle cx=\"1330\" cy=\"585\" r=\"86\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"14\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The second one:-0.06",
+       "@b1>The second one: a time limit. The fuel moves to one side of the tank,+0.04"
+      ],
+      "text": "The second: a time limit",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>The second one: a time limit. The fuel moves to one side of the tank, like water in a glass that you hold at an angle. If there is only a little fuel in it, the pipe to the engine-0.06",
+       "@end"
+      ],
+      "text": "Air instead of fuel",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       0.3,
+       "@b1>The second one: a time limit. The fuel moves to one side of the tank,+0.04"
+      ],
+      "text": "Pipe to the engine",
+      "xy": [
+       1480,
+       800
+      ],
+      "kind": "big",
+      "fs": 48
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The second one: a time limit. The fuel moves to one side of the tank, like water in a glass that you hold at an angle. If there is only a little fuel in it, the pipe to the engine can suck air. And the engine stops.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Nose and sound, not only the needle",
+   "about": "3D: from the seat in the slip, the airspeed indicator beside it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slip",
+    "ground": "strip",
+    "wind": [
+     270,
+     8
+    ],
+    "play": [
+     [
+      0,
+      "slip+3"
+     ],
+     [
+      "@end",
+      "straight-1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -4,
+      "sy": 2
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1400,
+       610,
+       410
+      ],
+      "t": [
+       "@c1>In the slip,-0.16",
+       "@c1>In the slip, do not trust the airspeed too much. The air comes from the side, and the small holes that feel the pressure can be wrong.+0.04"
+      ],
+      "fs": 32,
+      "k": "asi"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>In the slip,-0.06",
+       "@c1>In the slip, do not trust the airspeed too much. The air comes from the side, and the small holes that feel the pressure can be wrong.+0.04"
+      ],
+      "text": "This number can be wrong",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>In the slip, do not trust the airspeed too much. The air comes from the side, and the small holes that feel the pressure can be wrong.-0.06",
+       "@c1>In the slip, do not trust the airspeed too much. The air comes from the side, and the small holes that feel the pressure can be wrong. So fly with the nose: hold it like in a normal glide.+0.04"
+      ],
+      "text": "Hold the nose",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>In the slip, do not trust the airspeed too much. The air comes from the side, and the small holes that feel the pressure can be wrong. So fly with the nose: hold it like in a normal glide.-0.06",
+       "@end"
+      ],
+      "text": "Listen to the wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "In the slip, do not trust the airspeed too much. The air comes from the side, and the small holes that feel the pressure can be wrong. So fly with the nose: hold it like in a normal glide. And listen. If the wind gets louder, you are getting faster.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -17,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The whole slip",
+   "about": "3D: from behind, down to the right path",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slip",
+    "ground": "strip",
+    "wind": [
+     270,
+     8
+    ],
+    "play": [
+     [
+      0,
+      "slip-1"
+     ],
+     [
+      "@d1>Now the whole slip. {1,100|one thousand one hundred} feet, power idle.+0.04",
+      "slip+.5"
+     ],
+     [
+      "@d1>Now the whole slip. {1,100|one thousand one hundred} feet, power idle. Left wing down, right foot. You sink fast. Your eyes stay on the runway. Is it still too low in the window, so too high for you? Then keep slipping.+0.04",
+      "straight-.4"
+     ],
+     [
+      "@end",
+      "straight+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "tilt": 6,
+      "sx": 0.06
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1330,
+       610,
+       520
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "cols": 1,
+      "items": [
+       "agl",
+       "vs"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now the whole slip. {1,100|one thousand one hundred} feet, power idle. Left wing down, right foot. You sink fast. Your eyes stay on the runway. Is it still too low in the window, so too high for you? Then keep slipping.-0.06",
+       "@end"
+      ],
+      "text": "The right path: stop the slip",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now the whole slip. {1,100|one thousand one hundred} feet, power idle. Left wing down, right foot. You sink fast. Your eyes stay on the runway. Is it still too low in the window, so too high for you? Then keep slipping. Now it looks right: wings and rudder back.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "On your point",
+   "about": "3D from beside the runway: the landing",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slip",
+    "ground": "strip",
+    "wind": [
+     270,
+     8
+    ],
+    "play": [
+     [
+      0,
+      "low"
+     ],
+     [
+      "@e1>And now a normal landing.+0.04",
+      "flare"
+     ],
+     [
+      "@e1>And now a normal landing. On the flight test, you name a point before, and you must touch down on it, or at most {400|four hundred} feet behind it.+0.04",
+      "nose+.5"
+     ],
+     [
+      "@end",
+      "nose+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -66,
+       170,
+       8
+      ],
+      "follow": true,
+      "fov": 26
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And now a normal landing. On the flight test, you name a point before, and you must touch down on it, or-0.06",
+       "@e1>And now a normal landing. On the flight test, you name a point before, and you must touch down on it, or at most {400|four hundred} feet behind it.+0.04"
+      ],
+      "text": "At most 400 feet behind your point",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>And now a normal landing. On the flight test, you name a point before, and you must touch down on it, or at most {400|four hundred} feet behind it. One more thing: without an engine,-0.06",
+       "@end"
+      ],
+      "text": "Without an engine: worth gold",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And now a normal landing. On the flight test, you name a point before, and you must touch down on it, or at most {400|four hundred} feet behind it. One more thing: without an engine, the slip is worth gold. It begins at once, and you can stop it at any moment.",
+     "cite": [
+      "acs-ivm",
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Take only the foot away; Wings and rudder together. The answer: Wings and rudder together",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "slip",
+    "ground": "strip",
+    "wind": [
+     270,
+     8
+    ],
+    "play": [
+     [
+      0,
+      "slip+6"
+     ],
+     [
+      "@h1+0.1",
+      "straight-.3"
+     ],
+     [
+      "@end",
+      "straight+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.4,
+      "tilt": 5,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You slip, and now the height is right. How do you stop the slip?-0.06",
+        "text": "Take only the foot away"
+       },
+       {
+        "t": "@g1>You slip, and now the height is right. How do you stop the slip? Take only the foot away?-0.06",
+        "text": "Wings and rudder together"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You slip, and now the height is right. How do you stop the slip? Take only the foot away? Or wings and rudder back, both together?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Both together, and softly. Then fly the normal glide. Next: the wind comes from the side, all the way to the runway.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

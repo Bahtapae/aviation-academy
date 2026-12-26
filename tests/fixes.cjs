@@ -357,6 +357,8 @@ async function failCase(mode, name) {
     const mid = await p.evaluate(() => ({ st: __fb3d.state, showing: __fb3d.showing, loading: !document.querySelector('#loading').hidden, prog: document.querySelector('#loading .fb3d-prog')?.textContent || '' }));
     ok(mid.st === 'loading' && !mid.showing && mid.loading, `12 s into a 17 s download the page is still waiting for it (state ${mid.st}, no fallback), though no piece has taken longer than the 6 s stall time`);
     ok(/MB/.test(mid.prog), `the loading screen shows the download's progress ("${mid.prog}")`);
+    // the download is what the short stall time was for; building the scene on a slow computer gets the site's own 30 s
+    await p.evaluate(() => { __fb3d.stallMs = 30000; });
     await p.waitForFunction(() => __fb3d.state === 'ready', null, { timeout: 240000 }).catch(() => {});
     const end = await p.evaluate(() => ({ st: __fb3d.state, showing: __fb3d.showing }));
     ok(end.st === 'ready' && !end.showing, 'once it has arrived, the 3D view starts and no fallback was shown');

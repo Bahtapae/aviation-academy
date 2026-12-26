@@ -1,0 +1,630 @@
+{
+ "id": "mn-5-v4",
+ "module": 5,
+ "n": 4,
+ "type": "Step by step",
+ "title": "Landing with wind from the side",
+ "music": 4,
+ "poster": 4,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Carried to the right",
+   "about": "3D from above: the airplane drifts away from the line to the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "crossDrift",
+    "ground": "strip",
+    "wind": [
+     270,
+     12
+    ],
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      27
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       30,
+       -1090
+      ],
+      "h": 1380,
+      "lean": 12
+     }
+    ],
+    "size": 9,
+    "windy": {
+     "at": [
+      0,
+      -1090
+     ],
+     "span": 1500,
+     "up": 160,
+     "len": 80,
+     "w": 4,
+     "k": 5
+    },
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -2200,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "w": 7,
+      "o": 0.85
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0.2,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 9
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Another day. Your height is right, and the flaps work. But-0.06",
+       "@a1>Another day. Your height is right, and the flaps work. But the wind comes from the left, with {12|twelve} knots.+0.04"
+      ],
+      "text": "Wind: 12 knots from the left →",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@a1>Another day. Your height is right, and the flaps work. But the wind comes from the left, with {12|twelve} knots. You point the nose exactly at the runway. And look: it does not work.-0.06",
+       "@end"
+      ],
+      "text": "You drift to the right",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Another day. Your height is right, and the flaps work. But the wind comes from the left, with {12|twelve} knots. You point the nose exactly at the runway. And look: it does not work. The wind carries you to the right, more and more.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The crab",
+   "about": "3D from above: the nose to the left, the way straight along the line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "cross8",
+    "ground": "strip",
+    "wind": [
+     270,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "low-22"
+     ],
+     [
+      "@end",
+      "low-10"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "over",
+      "h": 78,
+      "lean": 12
+     }
+    ],
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -2200,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "w": 5,
+      "o": 0.85
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>You know the answer from the rectangle.-0.06",
+       "@b1>You know the answer from the rectangle. Turn the nose a little into the wind, here about {10|ten} degrees to the left.+0.04"
+      ],
+      "text": "Nose into the wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>You know the answer from the rectangle. Turn the nose a little into the wind, here about {10|ten} degrees to the left. The nose points beside the runway. But the airplane flies exactly along its middle. This is called-0.06",
+       "@end"
+      ],
+      "text": "The crab",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "You know the answer from the rectangle. Turn the nose a little into the wind, here about {10|ten} degrees to the left. The nose points beside the runway. But the airplane flies exactly along its middle. This is called the crab.",
+     "cite": [
+      "afh9",
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Not with the wheels sideways",
+   "about": "3D from behind: just above the runway, the nose to the left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 120,
+     "up": 0.9,
+     "bank": 0,
+     "pitch": 3,
+     "hdg": -11,
+     "ias": 62,
+     "flaps": 30,
+     "thr": 0.1
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 120,
+      "up": 0.9,
+      "bank": 0,
+      "pitch": 3,
+      "hdg": -11,
+      "ias": 62,
+      "flaps": 30,
+      "thr": 0.1
+     },
+     {
+      "t": 0.1,
+      "y": 520,
+      "d": 17
+     }
+    ],
+    "ground": "strip",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.0,
+      "tilt": -4,
+      "su": 0.04
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But like this, you cannot land.-0.06",
+       "@c1>But like this, you cannot land. The wheels would touch the runway sideways. That is hard on them, and the airplane can tip over.+0.04"
+      ],
+      "text": "The wheels would touch sideways",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But like this, you cannot land. The wheels would touch the runway sideways. That is hard on them, and the airplane can tip over. So, before the landing, you change to something else.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Feet: nose straight. Hands: wing low",
+   "about": "3D: from behind: the nose gets straight, the left wing goes down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "cross8",
+    "ground": "strip",
+    "wind": [
+     270,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "low-1.5"
+     ],
+     [
+      "@d1>Your feet make the nose straight. A little right pedal, until the nose points along the runway. Now the wind would push you away again.+0.04",
+      "low+4"
+     ],
+     [
+      "@end",
+      "fifty-1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.35,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1030,
+       190,
+       810
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "rudder",
+        "t": "@d1>Your feet make the nose straight.-0.06",
+        "text": "Feet: the nose straight"
+       },
+       {
+        "k": "yoke",
+        "t": "@d1>Your feet make the nose straight. A little right pedal, until the nose points along the runway. Now the wind would push you away again.-0.06",
+        "text": "Hands: the wing low"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Your feet make the nose straight. A little right pedal, until the nose points along the runway. Now the wind would push you away again. So your hands put the left wing down a little, into the wind. The low wing pulls to the left, the wind pushes to the right.-0.06",
+       "@end"
+      ],
+      "text": "You stay in the middle",
+      "xy": [
+       1430,
+       660
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Your feet make the nose straight. A little right pedal, until the nose points along the runway. Now the wind would push you away again. So your hands put the left wing down a little, into the wind. The low wing pulls to the left, the wind pushes to the right. And you stay in the middle.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Left wheel first",
+   "about": "3D: from in front, near the ground: the left main wheel touches first",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "cross8",
+    "ground": "strip",
+    "wind": [
+     270,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "flare-1"
+     ],
+     [
+      "@e1>Keep the wing low, all the way to the ground. So+0.04",
+      "touch-.4"
+     ],
+     [
+      "@e1>Keep the wing low, all the way to the ground. So the left main wheel touches first.+0.04",
+      "touch+.5"
+     ],
+     [
+      "@end",
+      "nose+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.05,
+      "tilt": -5,
+      "su": 0.04
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Keep the wing low, all the way to the ground. So-0.06",
+       "@e1>Keep the wing low, all the way to the ground. So the left main wheel touches first.+0.04"
+      ],
+      "text": "1: Left main wheel",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Keep the wing low, all the way to the ground. So the left main wheel touches first.-0.06",
+       "@e1>Keep the wing low, all the way to the ground. So the left main wheel touches first. Then the right one.+0.04"
+      ],
+      "text": "2: Right main wheel",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Keep the wing low, all the way to the ground. So the left main wheel touches first. Then the right one.-0.06",
+       "@end"
+      ],
+      "text": "3: Nose wheel",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Keep the wing low, all the way to the ground. So the left main wheel touches first. Then the right one. Then the nose wheel. It looks strange. But for wind from the left, it is exactly right.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The left main wheel; The right main wheel. The answer: The right main wheel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "cross8",
+    "opt": {
+     "dir": 90
+    },
+    "ground": "strip",
+    "wind": [
+     90,
+     12
+    ],
+    "play": [
+     [
+      0,
+      "fifty"
+     ],
+     [
+      "@end",
+      "touch-1.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The wind comes from the right. You land with one wing low. Which main wheel touches first?-0.06",
+        "text": "The left main wheel"
+       },
+       {
+        "t": "@g1>The wind comes from the right. You land with one wing low. Which main wheel touches first? The left one?-0.06",
+        "text": "The right main wheel"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The wind comes from the right. You land with one wing low. Which main wheel touches first? The left one? Or the right one?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "The right one. The low wing always goes into the wind, and its wheel comes first. Next: the wheels are down. But you are not finished.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

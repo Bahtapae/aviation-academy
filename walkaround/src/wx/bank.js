@@ -1,4 +1,4 @@
-// Section 6, Weather: the 50 scored questions. Every question shows the evidence it rests on (a raw report, a chart,
+// Section 6, Weather: the scored questions. A test draws 50 of them: from every topic as many as its n says. Every question shows the evidence it rests on (a raw report, a chart,
 // a profile) and, after the answer, marks that evidence (rv). Test days are the cases A to H in data.js: all simulated.
 //   kind: 'official' = FAA sample question (PAR, 8/10/2021), used word for word with the FAA's order of choices. The
 //         FAA publishes no answer key; each answer is checked against the handbook section in `ref`.
@@ -8,6 +8,9 @@
 //   type: choice (c, ok) | token (in, ok) | group (in, ok) | cell (fb, ok) | pick (opts, ok). See ui.js.
 import { CASES, caseOf, ROUTES } from './data.js';
 import { routeIn, LANDMARKS } from './derive.js';
+import { orderList } from './pmap.js';
+
+export const TEST_N = 50;
 
 export const TOPICS = {
   FUND: { name: 'Fundamentals, fronts, clouds and stability', n: 7 },
@@ -20,6 +23,7 @@ export const TOPICS = {
 };
 
 const AWH = 'FAA-H-8083-28B';
+const NORTH = (o = {}) => ['pmap', { day: 'north', cap: 'A map of the air pressure, fictional', ...o }], NL = [['A', 120, 330], ['B', 455, 200], ['C', 1090, 200]];
 const seat = (from, o = {}) => ({ place: 'airport', views: ['seat'], from, ...o });
 const both = (from, ceil, o = {}) => ({ place: 'airport', views: ['seat', 'side'], all: ['seat', 'side'], from, mk: ['landmarks', ['layers', { ceil }], 'ground'], ...o });
 const band = (cid, id, routeId, extra) => { const a = caseOf(cid).adv.find((x) => x.id === id), p = routeIn(ROUTES[routeId], a.poly), nm = ROUTES[routeId].nm; return { id: 'alt#' + id, a: p[0] * nm, b: p[1] * nm, base: a.base || 0, top: a.top || 9000, cls: id, ...extra }; };
@@ -33,7 +37,7 @@ const F_PROF = (marks) => ['profile', { rows: CASES.F.profile, top: 12000, cloud
 
 export const BANK = [
   // ================================================================ 1. Fundamentals, fronts, clouds and stability (7)
-  { id: 'WX-FUND-01', topic: 'FUND', kind: 'official', par: 'Q55', ch: [10], secs: ['10.3.3', '10.5'], ref: `${AWH}, 10.3.3 Friction Force and 10.5 Surface Wind`, acs: 'PA.I.C.K3b', obj: 'Explain why the surface wind differs from the wind aloft', study: 'taf/3',
+  { id: 'WX-FUND-01', topic: 'FUND', kind: 'official', par: 'Q55', ch: [10], secs: ['10.3.3', '10.5'], ref: `${AWH}, 10.3.3 Friction Force and 10.5 Surface Wind`, acs: 'PA.I.C.K3b', obj: 'Explain why the surface wind differs from the wind aloft', study: 'pressure/2',
     type: 'choice', fixed: true, ok: 1, stem: 'The wind at 5,000 feet AGL is southwesterly while the surface wind is southerly. This difference in direction is primarily due to',
     c: [{ t: 'stronger pressure gradient at higher altitudes.', w: 'The pressure gradient drives the wind at every height. It does not explain why the direction changes near the ground.' },
       { t: 'friction between the wind and the surface.', w: '' },
@@ -443,4 +447,41 @@ export const BANK = [
       { t: 'Cross higher, at 9,500 ft, near the smooth lenticular clouds', w: 'The pilot report from 9,500 ft is the one with the 1,000 ft-per-minute downdraft. A 172S climbs at about 730 ft per minute at sea level and less higher up: it cannot outclimb that.' }],
     ex: 'Four products point the same way. Winds aloft: 35 knots straight across the ridge at 6,000 ft, well over the 20 knots that means moderate or greater turbulence. G-AIRMET Tango: moderate turbulence below 16,000 ft over the ridge and its lee. The pilot report: a 1,000 ft-per-minute downdraft east of the ridge. G-AIRMET Sierra: mountains obscured. The two VFR airport reports are true, and beside the point.',
     rv: { ev: ['map#tango', 'map#sierra', 'E.ua#rm', 'E.ua#tb', 'E.ua', 'alt#tango'], sc: MTN() } },
+  // ---------------------------------------------------------------- pressure, wind and the big maps (figures in pmap.js)
+  { id: 'WX-FUND-08', topic: 'FUND', kind: 'original', ch: [10], secs: ['10.3.1'], ref: `${AWH}, 10.3.1 Pressure Gradient Force`, acs: 'PA.I.C.K3b', obj: 'Find the strongest wind from the isobars', study: 'pressure/3',
+    pn: [NORTH({ letters: NL })],
+    type: 'pick', ok: 'pc#B', stem: 'At which letter is the wind strongest?',
+    opts: [['pc#A', 'at A', 'The lines at A are far apart. The pressure changes little there, so the wind is light.'], ['pc#B', 'at B', ''], ['pc#C', 'at C', 'The lines at C are far apart. The pressure changes little there, so the wind is light.']],
+    ex: 'Close isobars mean that the pressure changes a lot over a short distance, and that means a strong wind. The lines are closest at B, beside the low.', rv: { pn: [NORTH({ letters: NL, mode: 'ground' })] } },
+  { id: 'WX-FUND-09', topic: 'FUND', kind: 'original', ch: [10], secs: ['10.5'], ref: `${AWH}, 10.5 Surface Wind`, acs: 'PA.I.C.K3b', obj: 'Describe the wind around a low', study: 'pressure/2',
+    type: 'choice', ok: 1, stem: 'How does the wind near the ground move around a low in the Northern Hemisphere?',
+    c: [{ t: 'Clockwise, and out of it', w: 'That is the wind around a high.' }, { t: 'Counterclockwise, and into it', w: '' }, { t: 'Straight into it from all sides', w: 'The pressure alone would do that. The turning earth bends the wind to the right.' }, { t: 'Along the lines, never across them', w: 'That is true high up. Near the ground the wind is slowed and crosses the lines toward the low.' }],
+    ex: 'The pressure pushes the air toward the low, the turning earth bends it to the right, and the ground slows it. The result is a wind that turns counterclockwise and drifts into the low. The air that meets there must rise, and rising air makes cloud.', rv: { pn: [NORTH({ mode: 'ground' })] } },
+  { id: 'WX-FUND-10', topic: 'FUND', kind: 'original', ch: [8], secs: ['8.4'], ref: `${AWH}, 8.4 Altimetry; PHAK FAA-H-8083-25C, chapter 8`, acs: 'PA.I.C.K3a', obj: 'Work out the altimeter error after flying into lower pressure', study: 'pressure/5',
+    type: 'choice', ok: 0, stem: 'You leave with the altimeter set to 29.95 and never change it. At the destination the pressure is 29.55. Your altimeter shows 5,500 ft. Where are you really?',
+    c: [{ t: 'About 400 ft lower, at 5,100 ft', w: '' }, { t: 'About 400 ft higher, at 5,900 ft', w: 'You would be higher only after flying into higher pressure.' }, { t: 'About 40 ft lower, at 5,460 ft', w: 'One tenth of an inch is about 100 ft, not 10 ft.' }, { t: 'At 5,500 ft, as it shows', w: 'The altimeter is right only when it is set to the pressure of the place where you are.' }],
+    ex: 'The difference is 0.40 inches, and one inch is about 1,000 ft: 400 ft. From high to low pressure you are lower than the altimeter shows. That is why you set it again along the way.', rv: { pn: [['hilo', { k: 1, p0: 29.95, p1: 29.55, ind: 5500 }]] } },
+  { id: 'WX-FUND-11', topic: 'FUND', kind: 'original', ch: [10], secs: ['10.4', '10.5'], ref: `${AWH}, 10.4 Upper Air Wind and 10.5 Surface Wind`, acs: 'PA.I.C.K3b', obj: 'Predict the surface wind between a high and a low', study: 'pressure/4',
+    pn: [NORTH()],
+    type: 'choice', ok: 2, stem: 'KXYZ, the star, has a high to the north and a low to the south. Where does its wind on the ground come from?',
+    c: [{ t: 'From the west', w: 'That would be counterclockwise around the high and clockwise around the low: the wrong way around.' }, { t: 'Straight from the north, from the high to the low', w: 'The pressure pushes it that way, but the turning earth bends it to the right.' }, { t: 'From the east or north-east', w: '' }],
+    ex: 'Clockwise around the high means westward on its south side. Counterclockwise around the low means westward on its north side. Both agree, so the wind comes from the east. The ground lets it slip toward the low, so it comes from a little north of east.', rv: { pn: [NORTH({ mode: 'ground' })] } },
+  { id: 'WX-ADV-09', topic: 'ADV', kind: 'original', ch: [25, 27], secs: ['25.2', '27.10'], ref: `${AWH}, 27.10 Short-Range Surface Prognostic (Prog) Charts and 25.2 Surface Analysis`, acs: 'PA.I.C.K2, K2b', obj: 'Choose the map for tomorrow’s fronts', study: 'maps/1',
+    type: 'choice', ok: 3, stem: 'You want to see where the fronts and the rain are expected tomorrow at noon. Which map shows that?',
+    c: [{ t: 'The surface analysis', w: 'It shows fronts, but at a time that is already past. It is drawn from measurements.' }, { t: 'The METARs along the route', w: 'They tell what each airport measured, not what comes tomorrow.' }, { t: 'The low-level significant weather chart', w: 'It is a forecast, but it shows IFR areas, turbulence and freezing levels, not fronts and rain.' }, { t: 'The surface prog chart', w: '' }],
+    ex: 'The prog charts are the forecast version of the surface map: highs, lows, fronts and likely rain or snow, each for one moment in the future.', rv: { pn: [['pmap', { day: 'low', t: 12, rain: true, cap: 'A surface prog chart (fictional)' }]] } },
+  { id: 'WX-ADV-10', topic: 'ADV', kind: 'original', ch: [25], secs: ['25.2.3.4'], ref: `${AWH}, 25.2.3.4 Station Plots`, acs: 'PA.I.C.K2b', obj: 'Read a station plot', study: 'maps/3',
+    pn: [['station', { from: 45, kt: 15, t: 41, d: 38, sky: 1, cap: 'One town on the surface analysis, drawn large' }]],
+    type: 'choice', ok: 0, stem: 'What is the weather in this town?',
+    c: [{ t: 'Overcast, wind from the north-east at 15 knots, 41 °F', w: '' }, { t: 'Overcast, wind from the south-west at 15 knots, 41 °F', w: 'The line goes toward the place the wind comes from. Here it goes up and to the right: north-east.' }, { t: 'Clear, wind from the north-east at 15 knots, 41 °C', w: 'A black circle is an overcast sky, and the temperatures on this map are in Fahrenheit.' }, { t: 'Overcast, wind from the north-east at 25 knots, 38 °F', w: 'One long feather is 10 and one short feather is 5: 15 knots. The temperature is the number on top.' }],
+    ex: 'A black circle: overcast. The line goes to the north-east, where the wind comes from. One long and one short feather: 10 + 5 = 15 knots. On top the temperature, 41, and under it the dewpoint, 38: the air is close to fog.', rv: { ev: ['sp#dir', 'sp#spd', 'sp#sky'] } },
+  { id: 'WX-ADV-11', topic: 'ADV', kind: 'original', ch: [27], secs: ['27.9.1.2'], ref: `${AWH}, 27.9.1.2.3 Freezing Levels`, acs: 'PA.I.C.K2, K3k', obj: 'Read the freezing level between two lines', study: 'maps/5',
+    pn: [['pmap', { day: 'low', t: 12, sig: true, iso: false, fronts: false, apt: false, letters: [['A', 1010, 185]], cap: 'Low-level significant weather chart (fictional)' }]],
+    type: 'choice', ok: 1, stem: 'About how high is the freezing level at A, halfway between the two blue dashed lines?',
+    c: [{ t: '8,000 ft above the sea', w: 'That is the line above A on the map. A lies halfway to the next line.' }, { t: '10,000 ft above the sea', w: '' }, { t: '10,000 ft above the ground', w: 'The freezing levels on this map are heights above the sea.' }, { t: '1,000 ft above the sea', w: 'The numbers are in hundreds of feet: 80 is 8,000 ft and 120 is 12,000 ft.' }],
+    ex: 'The lines are marked 80 and 120: 8,000 and 12,000 ft above the sea. Halfway between them it freezes at about 10,000 ft.', rv: { ev: ['pc#frz80', 'pc#frz120'] } },
+  { id: 'WX-INT-05', topic: 'INT', kind: 'original', ch: [3], secs: ['3.3.1.1'], ref: `${AWH}, 3.3.1.1 Standard Briefing`, acs: 'PA.I.C.K1, S1', obj: 'Know what a standard briefing starts with', study: 'maps/7',
+    type: 'choice', ok: 2, stem: 'What does a standard briefing begin with?',
+    c: [{ t: 'The winds aloft, for your flight plan', w: 'They come near the end. You need them only if you go.' }, { t: 'The current weather at your departure airport', w: 'It comes later, after the adverse conditions and the big picture.' }, { t: 'Adverse conditions: anything that could make you cancel or change the flight', w: '' }, { t: 'The NOTAMs', w: 'They come last. But a closed airport is already named at the start, because it could stop the flight.' }],
+    ex: 'What could stop you comes first: dangerous weather, closed airports, long delays. Then come the warning about VFR, the big picture, the current weather, the forecasts for the route and the destination, the winds aloft and the NOTAMs.', rv: { pn: [['html', { html: orderList }]], ev: ['ord#adv'] } },
 ];

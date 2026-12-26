@@ -190,22 +190,24 @@ async function answer(p, bank, pickWrong) {
       const after = await shot(`34-${name}-clear-again.png`);
       // pixels: the storm darkens the storm sector; the sky to the right barely changes; afterwards it is clear again
       await p.evaluate(() => __cockpit.setLook(1.36, -0.07)); await still();
+      const sidePt2 = await sideProj();   // the card of this question has another size, and with it the view another width: the same piece of sky stands elsewhere
       const sideClear = await shot(`35-${name}-clear-right.png`);
       await p.evaluate(() => __cockpit.setLook(0, -9 * Math.PI / 180));
       const b64 = (f) => fs.readFileSync(f).toString('base64');
-      const lum = await p.evaluate(async ([files, pts, side]) => {
+      const lum = await p.evaluate(async ([files, pts, side, side2]) => {
         const load = (d) => new Promise((r) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); r({ g, sx: im.width / innerWidth }); }; im.src = 'data:image/png;base64,' + d; });
         const imgs = await Promise.all(files.map(load));
         const L = ({ g, sx }, x, y, r = 8) => { const d = g.getImageData(Math.round(x * sx) - r, Math.round(y * sx) - r, 2 * r + 1, 2 * r + 1).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; return s / (d.length / 4); };
         const med = (img) => { const v = pts.map((q) => L(img, q.x, q.y, 5)).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
-        return { before: med(imgs[0]), during: med(imgs[1]), after: med(imgs[2]), sideStorm: L(imgs[3], side.x, side.y, 6), sideClear: L(imgs[4], side.x, side.y, 6) };
-      }, [[before, during, after, sideStorm, sideClear].map(b64), posClear, sidePt]);
+        return { before: med(imgs[0]), during: med(imgs[1]), after: med(imgs[2]), sideStorm: L(imgs[3], side.x, side.y, 6), sideClear: L(imgs[4], side2.x, side2.y, 6) };
+      }, [[before, during, after, sideStorm, sideClear].map(b64), posClear, sidePt, sidePt2]);
       ok(lum.during < lum.before - 25 && Math.abs(lum.after - lum.before) < 8, `${name}: ahead, the view darkens with the storm and returns to clear (brightness ${lum.before.toFixed(0)} → ${lum.during.toFixed(0)} → ${lum.after.toFixed(0)})`);
       ok(lum.sideClear > 140 && Math.abs(lum.sideStorm - lum.sideClear) < 12, `${name}: looking away from the storm, the sky stays clear (brightness ${lum.sideClear.toFixed(0)} clear, ${lum.sideStorm.toFixed(0)} with the storm ahead)`);
 
       // restart: storm and its sound clear
+      // (on a phone a card in the middle covers the button: it is switched on at a question about the storm, whose card leaves the view free)
+      await p.evaluate(() => __cockpit.study.startWith(['PJR-WX-15', 'PJR-WX-16'], 'Restart test')); await p.waitForTimeout(600);
       await p.click('#sound');
-      await p.evaluate(() => __cockpit.study.startWith(['PJR-WX-15', 'PJR-WX-16'], 'Restart test'));
       await waitLevel(p, () => __cockpit.storm.level >= 0.999);
       await waitLevel(p, () => __cockpit.storm.flash > 0.5 || __cockpit.t > 1e9, 120000).catch(() => {});
       const hadSound = await p.evaluate(() => !!__cockpit.storm.audio.out);

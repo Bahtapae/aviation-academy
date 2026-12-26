@@ -8,7 +8,7 @@ import { wxOf, wxOfGroup } from './derive.js';
 import { marksFor } from './marks.js';
 import { pane, TABS, badge, sayCell } from './panes.js';
 import { LESSONS } from './lessons.js';
-import { BANK, TOPICS } from './bank.js';
+import { BANK, TOPICS, TEST_N } from './bank.js';
 import { initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
 import FBP from './fb-pics.json';
 import { passLine } from '../passline.js';
@@ -135,7 +135,7 @@ export function createUI() {
 
   // ---------------------------------------------------------------- questions (Study tasks and Test items share this)
   const HOW = { choice: Q.TODO.one, token: 'Click the part of the report that shows it.', group: 'Click the line of the forecast that shows it.', cell: 'Click the entry in the winds aloft table.', pick: 'Click it in the picture or in the reports, or pick it here.' };
-  const howOf = (q) => (q.type === 'pick' && !V.panes.length ? Q.TODO.one : HOW[q.type]);
+  const howOf = (q) => (q.type !== 'pick' ? HOW[q.type] : !V.panes.length ? Q.TODO.one : V.reports.length ? HOW.pick : 'Click it in the picture, or pick it here.');
   const okOf = (q) => [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0];
   // the answers of a question that has some to read: the four of a choice, or the names of what can be clicked in the picture
   function answersHTML() {
@@ -207,7 +207,8 @@ export function createUI() {
       <h2>${esc(l.title)}</h2><div class="steps" aria-label="Step ${cur.si + 1} of ${l.steps.length}">${l.steps.map((_, i) => `<i data-i="${i}" class="${stepDone(l, i) ? 'done' : ''} ${i === cur.si ? 'cur' : ''}"></i>`).join('')}</div>
       <span class="tag-k ${s.k}">${KIND[s.k]}</span><h3 style="margin-top:2px;color:var(--ink);font-size:15px">${esc(s.h)}</h3>${paras(s.t)}${taskBox(d)}
       <div id="after"></div><details class="srcd"><summary>Source</summary>${esc(s.src || l.src)}</details><div class="foot"><button id="prev">${cur.si ? 'Back' : 'Lessons'}</button><span class="lock" id="lock"></span><button class="primary" id="next"></button></div>`;
-    $panel.scrollTop = 0; inCard(); drawDock(); await showScene(s.sc || l.sc, d.ask && d.ask.rv && d.ask.rv.sc ? undefined : '<b>Work from the reports</b>Everything you need is in the reports and figures below.');
+    document.body.classList.toggle('sfig', !!s.fig);
+    $panel.scrollTop = 0; inCard(); drawDock(); await showScene(s.fig ? null : s.sc || l.sc, d.ask && d.ask.rv && d.ask.rv.sc ? undefined : '<b>Work from the reports</b>Everything you need is in the reports and figures below.');
     if (d.tap) { V.tap = { list: d.tap, done: new Set() }; V.opts = new Set(d.tap.map((x) => x[0])); $('#act').innerHTML = `<div class="qc-chips">${d.tap.map((x, k) => `<button type="button" data-tapk="${k}">${x[1]}</button>`).join('')}</div><p class="note" id="tapsay" hidden></p>`; paint(); }
     else if (d.ask) mountQ(d.ask, { study: true, done: () => finishStep() });
     else if (d.ctl) drawCtl(d);
@@ -222,9 +223,9 @@ export function createUI() {
   }
   function goStudy(lid, si = 0) { const li = typeof lid === 'number' ? lid : LESSONS.findIndex((l) => l.id === lid); cur = { li: Math.max(0, li), si: Math.max(0, Math.min(si, LESSONS[Math.max(0, li)].steps.length - 1)) }; history.replaceState(null, '', `#study/${LESSONS[cur.li].id}/${cur.si}`); return drawStep(); }
   function drawList() {
-    mode = 'list'; document.body.dataset.mode = 'study'; $start.hidden = true; $panel.hidden = false; $panel.classList.remove('qc-panel', 'qc-mid'); V.reports = []; V.panes = []; V.card = []; V.q = null; V.tap = null; drawDock(); history.replaceState(null, '', '#study');
+    mode = 'list'; document.body.dataset.mode = 'study'; $start.hidden = true; $panel.hidden = false; $panel.classList.remove('qc-panel', 'qc-mid'); document.body.classList.remove('sfig'); V.reports = []; V.panes = []; V.card = []; V.q = null; V.tap = null; drawDock(); history.replaceState(null, '', '#study');
     const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0), nx = LESSONS.findIndex((l) => lessonDone(l) < l.steps.length);
-    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Study · ${done} of ${STEPS_TOTAL} steps done</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>Twelve lessons, one airport</h2>
+    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Study · ${done} of ${STEPS_TOTAL} steps done</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>Fourteen lessons, one airport</h2>
       <p>Each lesson shows you an example first, then gives you one to try with a clue available, then one on your own. The blue line always tells you what to do.</p>
       <ul class="lessons">${LESSONS.map((l, i) => `<li class="${lessonDone(l) >= l.steps.length ? 'done' : ''}"><button data-lesson="${i}"><span class="n">${i + 1}</span><span><b>${esc(l.title)}</b><small>Handbook ch. ${l.ch.join(', ')} · ${esc(l.about)}</small></span><span class="pr">${lessonDone(l)}/${l.steps.length}</span></button></li>`).join('')}</ul>
       <div class="foot"><span class="grow"></span><button${nx < 0 ? ' class="primary"' : ''} id="gotest">Take the test</button>${nx >= 0 ? `<button class="primary" data-lesson="${nx}">${done ? 'Go on with' : 'Start'} lesson ${nx + 1}</button>` : ''}</div>`;
@@ -233,7 +234,8 @@ export function createUI() {
 
   // ---------------------------------------------------------------- Test
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function startTest(o = {}) { const ids = o.ids || shuffle(BANK.map((q) => q.id)); run = { order: ids, i: 0, ans: {}, perm: {}, at: Date.now() }; for (const id of ids) { const q = BANK.find((x) => x.id === id); if (q.type === 'choice') run.perm[id] = q.fixed ? q.c.map((_, i) => i) : shuffle(q.c.map((_, i) => i)); } save.run = run; store(); return drawQ(); }
+  function startTest(o = {}) { const ids = o.ids || shuffle(Object.keys(TOPICS).flatMap((k) => shuffle(BANK.filter((q) => q.topic === k).map((q) => q.id)).slice(0, TOPICS[k].n)));   // as many from each topic as its share of the test
+     run = { order: ids, i: 0, ans: {}, perm: {}, at: Date.now() }; for (const id of ids) { const q = BANK.find((x) => x.id === id); if (q.type === 'choice') run.perm[id] = q.fixed ? q.c.map((_, i) => i) : shuffle(q.c.map((_, i) => i)); } save.run = run; store(); return drawQ(); }
   async function drawQ() {
     mode = 'test'; document.body.dataset.mode = 'test'; history.replaceState(null, '', '#test'); const q = BANK.find((x) => x.id === run.order[run.i]), prev = run.ans[q.id];
     V.q = null; V.tap = null; V.cls = new Map(); V.decode = ''; V.say = false; V.locked = false; V.newReps = new Set(); V.reports = q.rp || []; V.panes = q.pn || []; V.tab = 0; $start.hidden = true; $panel.hidden = false;
@@ -250,21 +252,21 @@ export function createUI() {
   function drawResult() {
     mode = 'result'; document.body.dataset.mode = 'study'; history.replaceState(null, '', '#result'); const r = save.lastResult; $start.hidden = true; $panel.hidden = false; $panel.classList.remove('qc-panel', 'qc-mid'); V.reports = []; V.panes = []; V.card = []; drawDock(); if (!r) return drawList();
     const pct = Math.round((r.score / r.n) * 100);
-    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Test result</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>${r.score} of ${r.n} right</h2>${r.n === BANK.length ? passLine('weather', r.score, r.n) : ''}${save.best != null ? `<p>Best so far: ${Math.round(save.best * 100)}%.</p>` : ''}
+    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Test result</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>${r.score} of ${r.n} right</h2>${r.n === TEST_N ? passLine('weather', r.score, r.n) : ''}${save.best != null ? `<p>Best so far: ${Math.round(save.best * 100)}%.</p>` : ''}
       <div class="bars">${Object.keys(TOPICS).map((k) => { const t = r.byTopic[k] || [0, 0]; return `<div><div>${esc(TOPICS[k].name)}<span><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></span></div><div>${t[0]} of ${t[1]}</div></div>`; }).join('')}</div>
       ${r.missed.length ? `<h3>Missed, with the Study step for each</h3><ul class="result-list">${r.missed.map((id) => { const q = BANK.find((x) => x.id === id); if (!q) return ''; const [lid, si] = (q.study || '').split('/'), L = LESSONS.find((l) => l.id === lid); return `<li><b>${esc(q.stem.length > 110 ? q.stem.slice(0, 108) + '…' : q.stem)}</b>${esc(q.obj)}. ${L ? `<button class="link" data-study="${q.study}">${esc(L.title)}, step ${+si + 1}</button>` : ''}</li>`; }).join('')}</ul>` : '<p>Nothing missed.</p>'}
       <div class="foot"><button id="tolist">Study</button><span class="grow"></span><button class="primary" id="gotest">New test, reshuffled</button></div>`;
     showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'SCT', base: 5000 }], wind: { dir: 200, kt: 5 }, sunEl: 25 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
   }
   function finishTest() { const byTopic = {}, missed = []; let score = 0; for (const id of run.order) { const q = BANK.find((x) => x.id === id), a = run.ans[id]; const t = (byTopic[q.topic] ||= [0, 0]); t[1]++; if (a && a.ok) { t[0]++; score++; } else missed.push(id); }
-    save.lastResult = { score, n: run.order.length, byTopic, missed, at: Date.now() }; if (run.order.length === BANK.length) save.best = Math.max(save.best || 0, score / run.order.length); save.run = null; run = null; store(); drawResult(); }
+    save.lastResult = { score, n: run.order.length, byTopic, missed, at: Date.now() }; if (run.order.length === TEST_N) save.best = Math.max(save.best || 0, score / run.order.length); save.run = null; run = null; store(); drawResult(); }
 
   // ---------------------------------------------------------------- start page
   function drawStart() {
     mode = 'start'; document.body.dataset.mode = 'start'; $panel.hidden = true; V.reports = []; V.panes = []; V.card = []; document.body.classList.remove('reading'); drawDock(); $start.hidden = false; history.replaceState(null, '', location.pathname + location.search);
     const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0), ls = save.lastStudy, L = ls && LESSONS.find((l) => l.id === ls.id);
     $start.innerHTML = `<figure class="app-cover" style="--sky:#5AA5E3"><img src="../assets/home/sec-weather-s.webp" srcset="../assets/home/sec-weather-s.webp 560w, ../assets/home/sec-weather.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 6</span><h2 id="start-h">Weather and Weather Reports</h2><p>See the weather through the windshield, watch what the atmosphere is doing, read the report or chart for the same moment, and use that evidence to make the decision.</p>
-      <div class="go"><button class="primary" id="gostudy">Study<small>${done ? `${done} of ${STEPS_TOTAL} steps done${L ? ' · continue with ' + esc(L.title) : ''}` : '12 lessons, each with a worked example, a guided attempt and a fresh case'}</small></button><button id="gotest">${save.run ? 'Resume the test' : 'Test'}<small>${save.run ? `Question ${save.run.i + 1} of ${save.run.order.length}` : `${TF.line('weather')}${save.best != null ? ' · best ' + Math.round(save.best * 100) + '%' : ''}`}</small></button></div>
+      <div class="go"><button class="primary" id="gostudy">Study<small>${done ? `${done} of ${STEPS_TOTAL} steps done${L ? ' · continue with ' + esc(L.title) : ''}` : '14 lessons, each with a worked example, a guided attempt and a fresh case'}</small></button><button id="gotest">${save.run ? 'Resume the test' : 'Test'}<small>${save.run ? `Question ${save.run.i + 1} of ${save.run.order.length}` : `${TF.line('weather')}${save.best != null ? ' · best ' + Math.round(save.best * 100) + '%' : ''}`}</small></button></div>
       ${done ? '<p><button class="link" id="tolist">All lessons</button></p>' : ''}<p class="sim">Everything here is simulated for training. Aviationary Field (KXYZ), Cedar Flats (KXYW) and their weather are fictional; the formats and rules follow the FAA Aviation Weather Handbook (FAA-H-8083-28B). Never use this page to plan a real flight.</p>`;
     if (S) showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'SCT', base: 4500 }], wind: { dir: 250, kt: 8 }, sunEl: 35 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
   }

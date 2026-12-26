@@ -1,9 +1,10 @@
-// Section 6, Weather: the Study lessons. Twelve lessons in learning order, built on the priority chapters of the FAA
+// Section 6, Weather: the Study lessons. Fourteen lessons in learning order, built on the priority chapters of the FAA
 // Aviation Weather Handbook (FAA-H-8083-28B). Each major lesson has a worked example, a guided attempt and a fresh
 // case in the same workspace. Step: { k: see|worked|guided|fresh|try, h, t, sc (3D scene), rp (reports), pn (figures),
 // do: { tap | ask | ctl }, ok (what to take away), src }. All weather is simulated; Study uses the S days.
 import { FT, SM, fmtInt, zHM, local, tafAt, ceilingIndex, category, durText } from './codes.js';
 import { rep, caseOf, T, CASES, ROUTES } from './data.js';
+import { PRESSURE, MAPS } from './bigmaps.js';
 import { seenAt, routeIn, advOverlap, briefingAt, VERDICT, wxOfGroup } from './derive.js';
 
 const ap = (from, o = {}) => ({ place: 'airport', views: ['seat', 'side'], all: ['seat', 'side'], from, mk: ['landmarks', ['layers', { ceil: ceilingIndex(rep(from).sky) }], 'ground'], ...o });
@@ -120,6 +121,7 @@ export const LESSONS = [
           rv: { sc: ap('S4.s1631') } } } },
     ] },
   // ================================================================ 3
+  PRESSURE,
   { id: 'fronts', title: 'Fronts, clouds and stability', ch: [11, 12, 13, 25], about: 'Why air rises, where cloud forms, and what a front brings.', src: 'FAA-H-8083-28B, 11.3 (fronts), 12.2 and 12.3 (rising air), 13.2 and 13.3 (stability)',
     steps: [
       { k: 'worked', h: 'Follow a parcel of rising air', sc: { place: 'cloud', views: ['atmos'], p: { grow: 0, parcel: 150, baseM: 610 }, mk: ['parcel'] },
@@ -443,6 +445,7 @@ export const LESSONS = [
           ex: 'Area, altitude and time all include the flight. Then check the mechanism: ice needs cloud or precipitation. The specific evidence is OVC028 over a 1,450 ft field: a cloud base of 4,250 ft MSL, 750 ft above you. Stay out of it and Zulu’s hazard cannot reach the airplane.', rv: { ev: ['S9.m1753#sky0', 'map#zulu'] } } } },
     ] },
   // ================================================================ 10
+  MAPS,
   { id: 'charts', title: 'GFA and surface charts', ch: [28, 25], about: 'Start from the question, then pick the map that answers it.', src: 'FAA-H-8083-28B, 25.2 (surface analysis) and 28.2 (GFA tool)',
     steps: [
       { k: 'worked', h: 'Question: where is the front?', rp: ['S5.m1753'], sc: { place: 'front', views: ['atmos'], p: { front: 'cold' }, mk: [['frontCold', { apt: 48000 }]] }, pn: [['map', { cid: 'S5', ext: 'region', layers: [['front', {}]] }]],

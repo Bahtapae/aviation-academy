@@ -6,7 +6,8 @@
 // scene drawn for a report matches the report. --doc writes ../docs/weather.md.
 import fs from 'node:fs';
 import { CASES, caseOf, rep, T, fbOf, advOf, TERMS, CHAPTERS, PLACES, RIDGE, HILL, ROUTES, FIELD_FT } from './src/wx/data.js';
-import { BANK, TOPICS } from './src/wx/bank.js';
+import { BANK, TOPICS, TEST_N } from './src/wx/bank.js';
+import { wind, pressure, DAYS, APTS } from './src/wx/pmap.js';
 import { LESSONS } from './src/wx/lessons.js';
 import { wxOf, LANDMARKS, routeIn, inPoly, briefingAt, advOverlap, fbIndexAt, pirepPos, STALE_MIN } from './src/wx/derive.js';
 import { MARK_SETS } from './src/wx/marks.js';
@@ -86,13 +87,13 @@ const terms = (s) => [...String(s || '').matchAll(/\[\[(\w+)/g)].map((m) => m[1]
 const sceneOk = (sc, where) => { if (!sc) return; if (sc.from) ok(!!rep(sc.from), `${where}: scene report ${sc.from} exists`); if (sc.fromTaf) ok(!!rep(sc.fromTaf[0]).groups[sc.fromTaf[1]], `${where}: scene forecast group exists`); for (const m of sc.mk || []) { const n = Array.isArray(m) ? m[0] : m; if (!MARK_SETS.includes(n)) ok(false, `${where}: unknown marks ${n}`); } };
 
 // ================================================================ A. the bank's structure
-ok(BANK.length === 50, `50 scored questions (found ${BANK.length})`);
+ok(BANK.length === 58 && TEST_N === 50 && Object.values(TOPICS).reduce((n, t) => n + t.n, 0) === TEST_N, `${BANK.length} scored questions, a test draws ${TEST_N}`);
 ok(new Set(BANK.map((q) => q.id)).size === BANK.length, 'question ids are unique');
 ok(new Set(BANK.map((q) => q.stem)).size === BANK.length, 'question stems are unique');
-for (const k of Object.keys(WANT)) { const n = BANK.filter((q) => q.topic === k).length; ok(n === WANT[k] && TOPICS[k].n === WANT[k], `topic ${k}: ${n} questions (brief asks for ${WANT[k]})`); }
+for (const k of Object.keys(WANT)) { const n = BANK.filter((q) => q.topic === k).length; ok(n >= WANT[k] && TOPICS[k].n === WANT[k], `topic ${k}: ${n} questions, ${WANT[k]} of them in every test`); }
 BANK.forEach((q, i) => { const m = /^WX-([A-Z]+)-(\d\d)$/.exec(q.id); ok(m && m[1] === q.topic && +m[2] === BANK.filter((x, j) => x.topic === q.topic && j <= i).length, `${q.id}: id matches its topic and position`); });
 const kinds = { official: 0, adapted: 0, original: 0 }; for (const q of BANK) kinds[q.kind]++;
-ok(kinds.official === 6 && kinds.adapted === 1 && kinds.original === 43, `sources: ${kinds.official} official, ${kinds.adapted} adapted, ${kinds.original} original`);
+ok(kinds.official === 6 && kinds.adapted === 1 && kinds.original === 51, `sources: ${kinds.official} official, ${kinds.adapted} adapted, ${kinds.original} original`);
 // the FAA's words (PAR sample questions, 8/10/2021), as read in the FAA PDF; ’ stands for the PDF's backtick
 const FAA = {
   Q10: ['When speaking to a flight service weather briefer, you should state', ['the pilot in command’s full name and address.', 'a summary of your qualifications.', 'whether the flight is VFR or IFR.'], 2],
@@ -118,7 +119,8 @@ for (const q of BANK) {
   if (q.type === 'token' || q.type === 'group' || q.type === 'cell') { const keys = Object.keys(q.why || {}).filter((k) => k !== '_'); ok(keys.every((k) => opts.some((o) => o === k || o.split('#')[1] === k)) && (q.type !== 'token' || !!(q.why && q.why._)), `${W}: every "why not" belongs to a selectable group, and there is a default`); if (q.type === 'group') ok(opts.filter((o) => !okid.includes(o)).every((o) => q.why[o.split('#')[1]]), `${W}: each other forecast group has its own explanation`); }
   for (const id of q.rp || []) rep(id);
   const before = new Set([...(q.rp || []).flatMap((id) => [...repIds(id)]), ...paneIds(q.pn)]), rv = q.rv || {}, after = new Set([...(rv.rp || q.rp || []).flatMap((id) => [...repIds(id)]), ...paneIds(rv.pn || q.pn)]);
-  if (q.type !== 'choice') ok(opts.filter((o) => before.has(o)).length >= Math.min(opts.length, 2) && okid.every((o) => before.has(o)), `${W}: the answer is on the desk before the reveal`);
+  // (a pick question lists its answers in the card too)
+  if (q.type !== 'choice' && q.type !== 'pick') ok(opts.filter((o) => before.has(o)).length >= Math.min(opts.length, 2) && okid.every((o) => before.has(o)), `${W}: the answer is on the desk before the reveal`);
   ok((rv.ev || []).every((e) => after.has(e)), `${W}: every evidence mark exists after the reveal (${(rv.ev || []).filter((e) => !after.has(e)).join(', ') || (rv.ev || []).length + ' marks'})`);
   ok(!!(rv.ev && rv.ev.length) || !!rv.sc || !!rv.pn || q.type !== 'choice', `${W}: the reveal points at evidence (marks, a view or a figure)`);
   sceneOk(q.sc, W); sceneOk(rv.sc, W + ' reveal');
@@ -128,7 +130,7 @@ for (const q of BANK) {
 for (const c of PRIORITY) ok(BANK.some((q) => q.ch.includes(c)), `priority chapter ${c} (${CHAPTERS[c]}) contributes to ${BANK.filter((q) => q.ch.includes(c)).length} scored questions`);
 const types = {}; for (const q of BANK) types[q.type] = (types[q.type] || 0) + 1;
 const visual = BANK.filter((q) => q.type !== 'choice' || q.pn || q.rp).length;
-ok(types.token >= 6 && types.group >= 1 && types.cell >= 1 && types.pick >= 2, `task mix: ${Object.entries(types).map(([k, n]) => `${n} ${k}`).join(', ')}; ${visual} of 50 show a report or a figure to read`);
+ok(types.token >= 6 && types.group >= 1 && types.cell >= 1 && types.pick >= 2, `task mix: ${Object.entries(types).map(([k, n]) => `${n} ${k}`).join(', ')}; ${visual} of ${BANK.length} show a report or a figure to read`);
 
 // ================================================================ B. every answer, recomputed here
 const says = (id, re) => re.test(answerText(Q(id)));
@@ -206,9 +208,24 @@ const says = (id, re) => re.test(answerText(Q(id)));
   ok(Q('WX-HAZ-01').ok === 1 && Q('WX-HAZ-02').ok === 2 && Q('WX-FUND-01').ok === 1 && Q('WX-FUND-02').ok === 2 && Q('WX-FUND-03').ok === 0, 'official items: answers B, C, B, C, A match handbook 22.3, 20.3.10, 10.3.3, 5.8.3 and 18.1.1.1.3');
 }
 
+{ // the pressure maps: the wind and the pressure at the letters and at KXYZ, computed from the field that draws the map
+  const deg = (day, m = 'ground') => wind(day, ...APTS.KXYZ, 0, m).from, letters = (q) => q.pn[0][1].letters, kt = (day, [, x, y]) => wind(day, x, y).kt, best = (day, L) => L.slice().sort((a, b) => kt(day, b) - kt(day, a));
+  const nl = letters(Q('WX-FUND-08')), nb = best('north', nl); ok(Q('WX-FUND-08').ok === `pc#${nb[0][0]}` && kt('north', nb[0]) > 2 * kt('north', nb[1]), `WX-FUND-08: strongest wind at ${nb[0][0]} (${kt('north', nb[0]).toFixed(0)} kt, next ${kt('north', nb[1]).toFixed(0)} kt)`);
+  const ask = (lid, si) => LESSONS.find((l) => l.id === lid).steps[si], pl = ask('pressure', 3), pb = best('pair', pl.pn[0][1].letters); ok(pl.do.ask.ok === `pc#${pb[0][0]}` && kt('pair', pb[0]) > 1.5 * kt('pair', pb[1]), `pressure/3: strongest wind at ${pb[0][0]} (${kt('pair', pb[0]).toFixed(0)} kt, next ${kt('pair', pb[1]).toFixed(0)} kt)`);
+  const dn = deg('north'), dp = deg('pair'); ok(dn > 45 && dn < 100 && says('WX-FUND-11', /east or north-east/), `WX-FUND-11: the wind at KXYZ comes from ${dn}°`); ok(dp > 300 && dp < 340 && /north-west/.test(pl && ask('pressure', 4).do.ask.c[ask('pressure', 4).do.ask.ok].t), `pressure/4: the wind at KXYZ comes from ${dp}°`);
+  // around a low: counterclockwise and inward; around a high: clockwise and outward; high up along the lines
+  for (const s of DAYS.pair.sys) for (let a = 0; a < 360; a += 45) { const r = s.r * 0.9, x = s.x + r * Math.cos((a * Math.PI) / 180), y = s.y + r * Math.sin((a * Math.PI) / 180), w = wind('pair', x, y), up = wind('pair', x, y, 0, 'aloft'), ex = (x - s.x) / r, ey = (y - s.y) / r, out = w.e * ex + w.n * ey, turn = ex * w.n - ey * w.e;
+    if (!(s.k === 'L' ? out < 0 && turn > 0 : out > 0 && turn < 0)) ok(false, `wind around the ${s.k} at ${a}°: out ${out.toFixed(2)}, turn ${turn.toFixed(2)}`); const h = 3; if (Math.abs(pressure('pair', x + up.e * h, y + up.n * h) - pressure('pair', x - up.e * h, y - up.n * h)) > 0.02) ok(false, `the wind high up crosses the lines at ${a}° of the ${s.k}`); }
+  ok(true, 'the arrows turn clockwise and out of the high, counterclockwise and into the low; high up they follow the lines');
+  const front = (t) => { const L = DAYS.low.sys[0], f = DAYS.low.fronts[0].p, y = APTS.KXYZ[1] - (L.y + L.v[1] * t); for (let i = 1; i < f.length; i++) if (y >= f[i][1]) { const q = (y - f[i - 1][1]) / (f[i][1] - f[i - 1][1]); return APTS.KXYZ[0] - (L.x + L.v[0] * t + f[i - 1][0] + q * (f[i][0] - f[i - 1][0])); } return NaN; };
+  ok(near(front(0), 300, 30) && front(12) > 0 && front(12) < 60 && front(24) < -150, `maps/0 and /1: the cold front is ${front(0).toFixed(0)} NM west of KXYZ now, ${front(12).toFixed(0)} NM west 12 hours later, and ${(-front(24)).toFixed(0)} NM east after 24`);
+  ok(Math.round((30.1 - 29.8) * 1000) === 300 && /4,200/.test(ask('pressure', 6).do.ask.c[ask('pressure', 6).do.ask.ok].t) && Math.round((29.95 - 29.55) * 1000) === 400 && says('WX-FUND-10', /400 ft lower, at 5,100/), 'pressure/6 and WX-FUND-10: 0.30 inches is 300 ft, 0.40 inches is 400 ft, and lower');
+  ok((8000 + 12000) / 2 === 10000 && says('WX-ADV-11', /^10,000 ft above the sea/) && says('WX-ADV-10', /Overcast, wind from the north-east at 15 knots, 41/) && says('WX-ADV-09', /prog chart/) && says('WX-INT-05', /^Adverse/) && says('WX-FUND-09', /^Counterclockwise, and into/), 'WX-ADV-09, -10, -11, WX-INT-05 and WX-FUND-09: the answers fit the handbook');
+}
+
 // ================================================================ C. Study
 const steps = LESSONS.reduce((n, l) => n + l.steps.length, 0);
-ok(LESSONS.length === 12, `12 lessons, ${steps} steps`);
+ok(LESSONS.length === 14, `14 lessons, ${steps} steps`);
 for (const c of PRIORITY) ok(LESSONS.some((l) => l.ch.includes(c)), `priority chapter ${c} is studied in: ${LESSONS.filter((l) => l.ch.includes(c)).map((l) => l.title).join('; ')}`);
 for (const L of LESSONS) {
   const ks = L.steps.map((s) => s.k); ok(ks.some((k) => k === 'worked' || k === 'see') && ks.includes('guided') && (ks.includes('fresh') || L.id === 'flight'), `${L.id}: has a worked example, a guided attempt and a fresh case (${ks.join(' ')})`);

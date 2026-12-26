@@ -161,6 +161,7 @@ html #fade{background:#FFFFFF}
 /* ---------- the question card (assets/question.css): in front of the view, or beside it when a storm is outside ---------- */
 .study.qc-panel .sheet-handle{display:none}
 :is(.study.qc-panel,#_#_#_#_){padding:0!important;background:#fff;border-radius:12px}
+html .qc .qc-top .qc-snd{display:none}
 /* the way out stays clear above the veil behind a card in the middle */body:has(.study.qc-mid) :is(#title,#tools){z-index:5}
 .study.qc-panel .study-body{padding:16px 20px 0;border-radius:inherit}.study.qc-mid .study-body{padding:22px 30px 0}
 .study.qc-panel[data-mode=side]{bottom:auto;max-height:calc(100vh - 84px)}
@@ -172,6 +173,7 @@ html #fade{background:#FFFFFF}
 @media (max-width:759px){
   :is(.study.qc-panel[data-mode=sheet],#_#_#_#_){top:30vh!important;bottom:0!important;left:0!important;right:0!important;width:auto!important;max-height:none!important;border-radius:0;border:0;z-index:12}:is(.study.qc-mid[data-mode=sheet],#_#_#_#_){top:0!important}
   .study.qc-panel .study-body,.study.qc-mid .study-body{padding:12px 14px 0;flex:1;min-height:0}
+  html .sound-on .study.qc-mid .qc .qc-top .qc-snd{display:inline-flex}
   html:has(.study.qc-panel) :is(#title,#exit){display:none}
 }
 </style>

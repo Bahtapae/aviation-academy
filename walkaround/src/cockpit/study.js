@@ -231,7 +231,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     const where = nums.length > 1 ? `questions ${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}` : nums.length ? `question ${nums[0]}` : 'the next question';
     const ex = l.example;
     render(`<div class="qc">
-      <div class="qc-top"><p class="qc-n"><b>${review ? 'Lesson' : 'A short lesson first'}</b>${s?.kind === 'guided' ? ` <span>for ${where}</span>` : ''}</p>${review ? '' : `<button type="button" class="qc-stop" data-act="end">${Q.WORDS.stop}</button>`}</div>
+      <div class="qc-top"><p class="qc-n"><b>${review ? 'Lesson' : 'A short lesson first'}</b>${s?.kind === 'guided' ? ` <span>for ${where}</span>` : ''}</p><button type="button" class="qc-snd" data-act="sound">Sound on</button>${review ? '' : `<button type="button" class="qc-stop" data-act="end">${Q.WORDS.stop}</button>`}</div>
       <h2 class="qc-q" tabindex="-1" id="lh">${esc(l.title)}</h2>
       <div class="lesson">${l.body.map((p) => `<p>${p}</p>`).join('')}</div>
       <section class="qc-sit worked" aria-label="Worked example"><h3>Worked example</h3><p>${esc(ex.q)}</p><ol>${ex.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p><b>Answer:</b> ${esc(ex.a)}</p></section>
@@ -261,7 +261,7 @@ export function createStudy({ root, onEnv, onLayout }) {
       ${Q.source(q.refs.map((r) => `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; '))}
       <details class="qc-src about-q" id="source"><summary>About this question</summary>${refsHtml(q)}</details>` : '';
     render(`<div class="qc${storm ? ' has-pic' : ''}" ${checked ? 'data-done' : ''} data-qid="${esc(q.id)}">
-      ${Q.top({ n: s.i + 1, of: s.ids.length, done: s.i + (checked ? 1 : 0), facts: s.kind === 'exam' ? TF.first('judgment', s.ids.length) : '', stop: 'data-act="end"' })}
+      ${Q.top({ n: s.i + 1, of: s.ids.length, done: s.i + (checked ? 1 : 0), facts: s.kind === 'exam' ? TF.first('judgment', s.ids.length) : '', stop: 'data-act="end"', extra: '<button type="button" class="qc-snd" data-act="sound">Sound on</button>' })}
       ${Q.situation([sit])}${fig}
       ${Q.ask(ask, { id: 'stem' })}
       ${Q.todo(storm ? 'Look at the storm outside. Then pick one answer.' : Q.TODO.one)}

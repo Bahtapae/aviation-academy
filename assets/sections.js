@@ -61,7 +61,7 @@ window.AA_PAGES = {
     lead: 'See it through the windshield, read it in the report',
     videos: { mount: 'AAWeatherVideos', id: 'wx-videos', h: 'Videos: weather and weather reports' },
     watch: { text: 'How clouds, fog, fronts, ice and storms work, and how to read each report and forecast.' },
-    study: { text: 'Twelve lessons at one fictional airport. You see the view from the seat, what the air is doing, and what the report says about the same moment.', id: 'start-weather', href: 'weather/#study', label: 'Study' },
+    study: { text: 'Fourteen lessons at one fictional airport. You see the view from the seat, what the air is doing, and what the report says about the same moment.', id: 'start-weather', href: 'weather/#study', label: 'Study' },
     test: { text: 'In a new order every time. The raw report stays in view, and the evidence is marked after you answer.', id: 'test-weather', href: 'weather/#test', label: 'Test' },
     sources: ['<b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I Task C (weather information).',
       '<b>How weather works and how each product is read</b> come from the FAA <i>Aviation Weather Handbook</i> (FAA-H-8083-28B): chapters 3, 11 to 13, 16, 18 to 20, 22 and 24 to 28. Every lesson and every question names the section it rests on.',

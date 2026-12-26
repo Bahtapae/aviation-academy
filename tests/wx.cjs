@@ -2,7 +2,7 @@
 // Run: node tests/wx.cjs   (CHROME=/path/to/chrome if Playwright's own browser is not installed).
 //   QUICK=1 skips the second shuffled Test run; ONLY=course,study,test,keys,phone picks parts; LESSONS=metar,taf
 //   limits the Study walk; SHOTS=1 saves a picture of every step and question to test-output/wx-*.png.
-// Parts: 1 the course page leads to Section 6; 2 Study, every step of the 12 lessons as a student does it (groups
+// Parts: 1 the course page leads to Section 6; 2 Study, every step of the 14 lessons as a student does it (groups
 // selected on the desk, guided and fresh questions answered, controls moved); 3 the Test, all 50 questions through the
 // page (five answered wrong on purpose), with a reload in the middle, then a second, reshuffled run; 4 keyboard;
 // 5 a phone.
@@ -118,7 +118,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     ok(await p.locator('#start #gostudy').isVisible(), 'the start page offers Study and Test');
     await p.click('#gostudy'); await p.waitForSelector('.lessons li');
     const meta = await p.evaluate(() => ({ n: __wx.LESSONS.length, steps: __wx.stepsTotal, list: __wx.LESSONS.map((l) => ({ id: l.id, title: l.title, ch: l.ch, n: l.steps.length, kinds: l.steps.map((s) => s.k) })) }));
-    ok(meta.n === 12 && await p.locator('.lessons li').count() === 12, `Study lists 12 lessons (${meta.steps} steps)`);
+    ok(meta.n === 14 && await p.locator('.lessons li').count() === 14, `Study lists 14 lessons (${meta.steps} steps)`);
     const chapters = new Set(meta.list.flatMap((l) => l.ch)); ok([3, 11, 12, 13, 16, 18, 19, 20, 22, 24, 25, 26, 27, 28].every((c) => chapters.has(c)), 'every priority chapter has a lesson: ' + [...chapters].sort((a, b) => a - b).join(', '));
     ok(meta.list.every((l) => (l.id === 'flight' ? ['worked', 'guided', 'try'] : ['worked', 'guided', 'fresh']).every((k) => l.kinds.includes(k))), 'every lesson has a worked example, a guided attempt and a fresh case (the closing flight briefing is itself the fresh case: worked, guided, then a new departure time)');
     let walked = 0, smallest = 99, smallestAt = '';
@@ -149,7 +149,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
       // progress survives a reload, and the list shows it
       await p.reload(); await h.ready(); const saved = await p.evaluate(() => Object.values(__wx.state().save.lessons).reduce((n, e) => n + e.done.length, 0));
       ok(saved === meta.steps, `after a reload all ${meta.steps} steps are still marked done (${saved})`);
-      await p.evaluate(() => __wx.drawList()); ok(await p.locator('.lessons li.done').count() === 12, 'the lesson list shows all 12 lessons complete');
+      await p.evaluate(() => __wx.drawList()); ok(await p.locator('.lessons li.done').count() === 14, 'the lesson list shows all 14 lessons complete');
       // a term opens in place
       await p.evaluate(() => __wx.goStudy('ceiling', 1)); await h.settle(); const term = p.locator('#panel .term').first();
       if (await term.count()) { await term.click(); ok(await p.locator('#panel .def').count() === 1 && (await p.locator('#panel .def').textContent()).length > 30, 'an unfamiliar term opens its definition in place: ' + (await p.locator('#panel .def').textContent()).slice(0, 60)); await term.click(); ok(await p.locator('#panel .def').count() === 0, 'and closes again'); }
@@ -164,9 +164,9 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     const order1 = await p.evaluate(() => __wx.state().run.order.slice()), perm1 = await p.evaluate(() => JSON.parse(JSON.stringify(__wx.state().run.perm)));
     ok(order1.length === 50 && new Set(order1).size === 50, 'the Test has 50 different questions');
     const bank = await p.evaluate(() => __wx.BANK.map((q) => ({ id: q.id, topic: q.topic, kind: q.kind, type: q.type, ok: [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok), opts: __wx.optsOf(q), ev: ((q.rv || {}).ev || []), rvsc: !!(q.rv || {}).sc, sc: !!q.sc, study: q.study, fixed: !!q.fixed, ch: q.ch, stem: q.stem })));
-    const byT = {}; for (const q of bank) byT[q.topic] = (byT[q.topic] || 0) + 1;
+    const byT = {}, drawn = bank.filter((q) => order1.includes(q.id)); for (const q of drawn) byT[q.topic] = (byT[q.topic] || 0) + 1;
     ok(Object.keys(TOPIC_N).every((k) => byT[k] === TOPIC_N[k]), 'topic counts are 7, 7, 9, 8, 7, 8, 4: ' + JSON.stringify(byT));
-    ok(new Set(bank.map((q) => q.stem)).size === 50, 'no two questions share a stem');
+    ok(bank.length === 58 && new Set(bank.map((q) => q.stem)).size === 58, `no two of the ${bank.length} questions share a stem`);
     const WRONG = new Set([order1[3], order1[11], order1[19], order1[27], order1[41]]); let right = 0, smallest = 99, smallestAt = ''; const bad = [], seenTypes = new Set();
     for (let i = 0; i < 50; i++) {
       const id = order1[i], q = bank.find((x) => x.id === id), e0 = errs.length; seenTypes.add(q.type);
@@ -221,7 +221,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     if (!QUICK) {
       await p.click('#gotest'); await p.waitForFunction(() => __wx.state().mode === 'test' && __wx.V.q); const order2 = await p.evaluate(() => __wx.state().run.order.slice()), perm2 = await p.evaluate(() => __wx.state().run.perm);
       ok(JSON.stringify(order2) !== JSON.stringify(order1) && new Set(order2).size === 50, 'a new Test run is reshuffled: first five now ' + order2.slice(0, 5).join(', '));
-      const moved = bank.filter((q) => q.type === 'choice' && !q.fixed && JSON.stringify(perm1[q.id]) !== JSON.stringify(perm2[q.id])).length, fixedSame = bank.filter((q) => q.fixed).every((q) => JSON.stringify(perm2[q.id]) === JSON.stringify(q.opts.map((_, i) => i)));
+      const moved = bank.filter((q) => q.type === 'choice' && !q.fixed && perm1[q.id] && perm2[q.id] && JSON.stringify(perm1[q.id]) !== JSON.stringify(perm2[q.id])).length, fixedSame = bank.filter((q) => q.fixed && perm2[q.id]).every((q) => JSON.stringify(perm2[q.id]) === JSON.stringify(q.opts.map((_, i) => i)));
       ok(moved >= 8 && fixedSame, `choices are reshuffled too (${moved} questions changed order); FAA sample questions keep the FAA order A, B, C`);
       // answer all 50 correctly through the page API of a student: press and submit
       let allRight = 0; for (let i = 0; i < 50; i++) { await p.waitForFunction((i) => __wx.state().run && __wx.state().run.i === i && __wx.V.q && !__wx.V.locked, i, { timeout: 60000 }); const q = bank.find((x) => x.id === order2[i]); if (!(await h.press(q.ok[0]))) await p.evaluate((x) => __wx.pick(x), q.ok[0]); await p.waitForTimeout(120); if (/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || ''))) allRight++; await p.click('#panel #next'); }

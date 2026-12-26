@@ -2,7 +2,7 @@
 
 Built from `walkaround/src/wx/` into `weather/index.html` by `walkaround/build-wx.mjs`. This file is written by `node walkaround/check-wx.mjs --doc`.
 
-Result of the last run: **994 checks passed, 0 failed**.
+Result of the last run: **1109 checks passed, 0 failed**.
 
 Everything on the page is simulated for training. The airports KXYZ and KXYW, the reporting point XYZ and all their weather are fictional. Formats and rules follow the FAA Aviation Weather Handbook, FAA-H-8083-28B.
 
@@ -10,45 +10,47 @@ Everything on the page is simulated for training. The airports KXYZ and KXYW, th
 
 | Handbook chapter | Studied in | Scored questions |
 |---|---|---|
-| 3 Overview of Aviation Weather Information | 11 Briefings and data age; 12 The flight briefing | MET-02, TAF-07, ADV-05, INT-01, INT-02, INT-03 |
-| 11 Air Masses, Fronts, and the Wave Cyclone Model | 3 Fronts, clouds and stability | FUND-03, FUND-06, FUND-07 |
-| 12 Vertical Motion and Clouds | 3 Fronts, clouds and stability | FUND-04, FUND-05 |
-| 13 Atmospheric Stability | 3 Fronts, clouds and stability | FUND-02, FUND-04, HAZ-03 |
-| 16 Mountain Weather | 5 Mountains and turbulence; 12 The flight briefing | HAZ-06, HAZ-08, INT-04 |
-| 18 Weather and Obstructions to Visibility | 2 Ceiling, visibility and fog; 5 Mountains and turbulence | FUND-03, CLD-01, CLD-02, CLD-03, CLD-04, CLD-05, CLD-06, CLD-07, MET-08, ADV-02, INT-03 |
-| 19 Turbulence | 5 Mountains and turbulence | HAZ-05, HAZ-06, HAZ-08, HAZ-09, ADV-03, INT-04 |
-| 20 Icing | 6 Icing | HAZ-02, HAZ-07, MET-06, TAF-05, ADV-01 |
-| 22 Thunderstorms | 4 Thunderstorms | HAZ-01, HAZ-03, HAZ-04, HAZ-05, MET-05, TAF-03, ADV-04, ADV-05, ADV-08, INT-02 |
-| 24 Observations | 1 The airport report: METAR and SPECI; 2 Ceiling, visibility and fog; 7 Pilot reports, radar and satellite; 12 The flight briefing | FUND-06, CLD-01, CLD-02, CLD-05, CLD-06, MET-01, MET-02, MET-03, MET-04, MET-05, MET-06, MET-07, MET-08, ADV-01, ADV-05, ADV-06, INT-03, INT-04 |
-| 25 Analysis | 3 Fronts, clouds and stability; 10 GFA and surface charts | FUND-06, ADV-07 |
-| 26 Advisories | 9 SIGMETs and AIRMETs; 12 The flight briefing | HAZ-04, TAF-04, ADV-02, ADV-03, ADV-04, INT-02, INT-04 |
-| 27 Forecasts | 8 TAFs and winds aloft; 12 The flight briefing | FUND-07, HAZ-08, HAZ-09, TAF-01, TAF-02, TAF-03, TAF-04, TAF-05, TAF-06, TAF-07, ADV-08, INT-02 |
-| 28 Aviation Weather Tools | 10 GFA and surface charts; 12 The flight briefing | CLD-06, ADV-07 |
+| 3 Overview of Aviation Weather Information | 11 The big weather maps and the full briefing; 13 Briefings and data age; 14 The flight briefing | MET-02, TAF-07, ADV-05, INT-01, INT-02, INT-03, INT-05 |
+| 11 Air Masses, Fronts, and the Wave Cyclone Model | 4 Fronts, clouds and stability | FUND-03, FUND-06, FUND-07 |
+| 12 Vertical Motion and Clouds | 4 Fronts, clouds and stability | FUND-04, FUND-05 |
+| 13 Atmospheric Stability | 4 Fronts, clouds and stability | FUND-02, FUND-04, HAZ-03 |
+| 16 Mountain Weather | 6 Mountains and turbulence; 14 The flight briefing | HAZ-06, HAZ-08, INT-04 |
+| 18 Weather and Obstructions to Visibility | 2 Ceiling, visibility and fog; 6 Mountains and turbulence | FUND-03, CLD-01, CLD-02, CLD-03, CLD-04, CLD-05, CLD-06, CLD-07, MET-08, ADV-02, INT-03 |
+| 19 Turbulence | 6 Mountains and turbulence | HAZ-05, HAZ-06, HAZ-08, HAZ-09, ADV-03, INT-04 |
+| 20 Icing | 7 Icing | HAZ-02, HAZ-07, MET-06, TAF-05, ADV-01 |
+| 22 Thunderstorms | 5 Thunderstorms | HAZ-01, HAZ-03, HAZ-04, HAZ-05, MET-05, TAF-03, ADV-04, ADV-05, ADV-08, INT-02 |
+| 24 Observations | 1 The airport report: METAR and SPECI; 2 Ceiling, visibility and fog; 8 Pilot reports, radar and satellite; 14 The flight briefing | FUND-06, CLD-01, CLD-02, CLD-05, CLD-06, MET-01, MET-02, MET-03, MET-04, MET-05, MET-06, MET-07, MET-08, ADV-01, ADV-05, ADV-06, INT-03, INT-04 |
+| 25 Analysis | 4 Fronts, clouds and stability; 11 The big weather maps and the full briefing; 12 GFA and surface charts | FUND-06, ADV-07, ADV-09, ADV-10 |
+| 26 Advisories | 10 SIGMETs and AIRMETs; 14 The flight briefing | HAZ-04, TAF-04, ADV-02, ADV-03, ADV-04, INT-02, INT-04 |
+| 27 Forecasts | 9 TAFs and winds aloft; 11 The big weather maps and the full briefing; 14 The flight briefing | FUND-07, HAZ-08, HAZ-09, TAF-01, TAF-02, TAF-03, TAF-04, TAF-05, TAF-06, TAF-07, ADV-08, INT-02, ADV-09, ADV-11 |
+| 28 Aviation Weather Tools | 12 GFA and surface charts; 14 The flight briefing | CLD-06, ADV-07 |
 
-## Study: 12 lessons, 68 steps
+## Study: 14 lessons, 85 steps
 
 | # | Lesson | Chapters | Steps |
 |---|---|---|---|
 | 1 | The airport report: METAR and SPECI | 24 | 1 see: One moment, seen three ways<br>2 worked: Read it group by group<br>3 guided: Why a special report?<br>4 fresh: A new report, no help |
 | 2 | Ceiling, visibility and fog | 18, 24 | 1 worked: Which layer is the ceiling?<br>2 guided: Pick the ceiling<br>3 try: Experiment 1: lower the ceiling, keep the visibility<br>4 try: Experiment 2: lower the visibility, keep the cloud<br>5 fresh: Which one limits you?<br>6 try: Radiation fog: a clear, calm night<br>7 try: Advection fog: wind off the lake<br>8 fresh: Name the limit in the special |
-| 3 | Fronts, clouds and stability | 11, 12, 13, 25 | 1 worked: Follow a parcel of rising air<br>2 try: The same lift in stable air<br>3 guided: Estimate a cumulus base<br>4 worked: A cold front: the map and the side view together<br>5 guided: Find the front in the reports<br>6 worked: A warm front arrives slowly<br>7 fresh: Expect, then confirm |
-| 4 | Thunderstorms | 22 | 1 worked: Three stages of one cell<br>2 worked: From the cockpit, then from the side<br>3 worked: The same storm on radar, with the time<br>4 guided: How old is the picture?<br>5 see: A microburst on take-off<br>6 fresh: Pick the plan |
-| 5 | Mountains and turbulence | 16, 19, 18 | 1 see: One ridge, three views<br>2 guided: Predict: where will the wind hurt?<br>3 worked: The reports, with every height in MSL<br>4 guided: Which report was made at the ridge?<br>5 fresh: Is the pass open? |
-| 6 | Icing | 20 | 1 worked: Four pieces of evidence, one at a time<br>2 try: What ice does to the wing<br>3 guided: Which report matters to your flight?<br>4 fresh: What does “no icing” establish? |
-| 7 | Pilot reports, radar and satellite | 24 | 1 worked: Place a pilot report<br>2 guided: Above the ground, or above sea level?<br>3 worked: Radar and satellite at the same moment<br>4 guided: Choose the observation for the question<br>5 fresh: What does this report establish? |
-| 8 | TAFs and winds aloft | 27 | 1 worked: The parts of a TAF<br>2 try: Move your arrival along the forecast<br>3 guided: An 8:30 PM arrival<br>4 worked: Winds aloft: time, place, height<br>5 guided: Winds for a 2000Z flight<br>6 fresh: Another airport, another evening |
-| 9 | SIGMETs and AIRMETs | 26 | 1 worked: Read an advisory as four facts<br>2 try: Change the time or the route<br>3 guided: Which advisory is about seeing the terrain?<br>4 see: AIRMET, SIGMET, Convective SIGMET<br>5 fresh: Is Zulu relevant to this flight? |
-| 10 | GFA and surface charts | 28, 25 | 1 worked: Question: where is the front?<br>2 guided: Question: how far does the low cloud reach?<br>3 try: Observed now, forecast later<br>4 see: Question: could storms form today?<br>5 fresh: Question: turbulence over the ridge at 2100Z? |
-| 11 | Briefings and data age | 3 | 1 worked: Put everything on one clock<br>2 guided: Which item is out of date?<br>3 try: Ask for an update, and see what changed<br>4 guided: What applies when you land?<br>5 guided: Which briefing do you ask for?<br>6 fresh: What is an old observation worth? |
-| 12 | The flight briefing | 3, 16, 24, 26, 27, 28 | 1 see: The plan<br>2 worked: Read the briefing<br>3 guided: What applies when you land?<br>4 guided: Name the concern<br>5 guided: Point to the strongest evidence<br>6 guided: Decide<br>7 try: Same briefing, different departure time |
+| 3 | High and low pressure, and why the wind blows | 8, 10 | 1 try: Air has weight<br>2 worked: Highs, lows and the lines between them<br>3 try: Three things make the wind<br>4 guided: Find the strongest wind<br>5 guided: Which way does it blow at your airport?<br>6 try: From a high to a low, look out below<br>7 fresh: How high are you really?<br>8 fresh: What will tomorrow bring? |
+| 4 | Fronts, clouds and stability | 11, 12, 13, 25 | 1 worked: Follow a parcel of rising air<br>2 try: The same lift in stable air<br>3 guided: Estimate a cumulus base<br>4 worked: A cold front: the map and the side view together<br>5 guided: Find the front in the reports<br>6 worked: A warm front arrives slowly<br>7 fresh: Expect, then confirm |
+| 5 | Thunderstorms | 22 | 1 worked: Three stages of one cell<br>2 worked: From the cockpit, then from the side<br>3 worked: The same storm on radar, with the time<br>4 guided: How old is the picture?<br>5 see: A microburst on take-off<br>6 fresh: Pick the plan |
+| 6 | Mountains and turbulence | 16, 19, 18 | 1 see: One ridge, three views<br>2 guided: Predict: where will the wind hurt?<br>3 worked: The reports, with every height in MSL<br>4 guided: Which report was made at the ridge?<br>5 fresh: Is the pass open? |
+| 7 | Icing | 20 | 1 worked: Four pieces of evidence, one at a time<br>2 try: What ice does to the wing<br>3 guided: Which report matters to your flight?<br>4 fresh: What does “no icing” establish? |
+| 8 | Pilot reports, radar and satellite | 24 | 1 worked: Place a pilot report<br>2 guided: Above the ground, or above sea level?<br>3 worked: Radar and satellite at the same moment<br>4 guided: Choose the observation for the question<br>5 fresh: What does this report establish? |
+| 9 | TAFs and winds aloft | 27 | 1 worked: The parts of a TAF<br>2 try: Move your arrival along the forecast<br>3 guided: An 8:30 PM arrival<br>4 worked: Winds aloft: time, place, height<br>5 guided: Winds for a 2000Z flight<br>6 fresh: Another airport, another evening |
+| 10 | SIGMETs and AIRMETs | 26 | 1 worked: Read an advisory as four facts<br>2 try: Change the time or the route<br>3 guided: Which advisory is about seeing the terrain?<br>4 see: AIRMET, SIGMET, Convective SIGMET<br>5 fresh: Is Zulu relevant to this flight? |
+| 11 | The big weather maps and the full briefing | 25, 27, 3 | 1 worked: The whole country on one page<br>2 try: From now to tomorrow<br>3 guided: Pick your time<br>4 worked: A town in five signs<br>5 guided: Read three towns<br>6 worked: The map of trouble<br>7 fresh: Cross the brown area?<br>8 worked: A full briefing, in its order<br>9 fresh: VFR flight not recommended |
+| 12 | GFA and surface charts | 28, 25 | 1 worked: Question: where is the front?<br>2 guided: Question: how far does the low cloud reach?<br>3 try: Observed now, forecast later<br>4 see: Question: could storms form today?<br>5 fresh: Question: turbulence over the ridge at 2100Z? |
+| 13 | Briefings and data age | 3 | 1 worked: Put everything on one clock<br>2 guided: Which item is out of date?<br>3 try: Ask for an update, and see what changed<br>4 guided: What applies when you land?<br>5 guided: Which briefing do you ask for?<br>6 fresh: What is an old observation worth? |
+| 14 | The flight briefing | 3, 16, 24, 26, 27, 28 | 1 see: The plan<br>2 worked: Read the briefing<br>3 guided: What applies when you land?<br>4 guided: Name the concern<br>5 guided: Point to the strongest evidence<br>6 guided: Decide<br>7 try: Same briefing, different departure time |
 
-## Test: 50 scored questions
+## Test: 58 scored questions
 
-6 are FAA sample questions (PAR, 8/10/2021) used word for word; the FAA publishes no answer key, so each answer is checked against the handbook section listed. 1 is adapted from FAA sample question PAR Q12, whose figure could not be verified. 43 are original.
+6 are FAA sample questions (PAR, 8/10/2021) used word for word; the FAA publishes no answer key, so each answer is checked against the handbook section listed. 1 is adapted from FAA sample question PAR Q12, whose figure could not be verified. 51 are original.
 
 | ID | Source | Chapters and sections | ACS | Objective | Task | Correct answer | Study step |
 |---|---|---|---|---|---|---|---|
-| WX-FUND-01 | FAA sample, PAR Q55 | ch 10: 10.3.3, 10.5 | K3b | Explain why the surface wind differs from the wind aloft | choice | friction between the wind and the surface. | TAFs and winds aloft, step 4 |
+| WX-FUND-01 | FAA sample, PAR Q55 | ch 10: 10.3.3, 10.5 | K3b | Explain why the surface wind differs from the wind aloft | choice | friction between the wind and the surface. | High and low pressure, and why the wind blows, step 3 |
 | WX-FUND-02 | FAA sample, PAR Q57 | ch 13: 5.8.3, 13.3.1 | K3a, K3c | Recognize a temperature inversion | choice | an increase in temperature as altitude increases. | Fronts, clouds and stability, step 2 |
 | WX-FUND-03 | FAA sample, PAR Q58 | ch 18, 11: 18.1.1.1.3, 11.2.2 | K3a, K3f | Predict the cloud type from the stability of the air | choice | produces stratus type clouds. | Fronts, clouds and stability, step 2 |
 | WX-FUND-04 | Original | ch 13, 12: 13.2, 13.3, 12.3 | K3a | Judge stability by comparing a lifted parcel with the air around it | choice | Unstable air: the parcel keeps rising. Cumulus, bumpy air and possible showers, with good visibility outside them | Fronts, clouds and stability, step 1 |
@@ -98,6 +100,14 @@ Everything on the page is simulated for training. The airports KXYZ and KXYW, th
 | WX-INT-02 | Original | ch 3, 27, 26, 22: 3.3.1.1, 27.4.2.10.2, 26.2.4.2, 22.8.2 | R1b, S3 | Decide which products apply to a flight time and make a go or no-go decision | choice | Wait until the front and its storms have passed: from 0000Z the forecast is 31012KT P6SM SCT060. Confirm with a new report before going | The flight briefing, step 6 |
 | WX-INT-03 | Original | ch 3, 18, 24: 3.3.4, 3.3.4.2, 24.4.2, 18.1.1.1.2 | R1a, R2c | Use the newest observation for each place and choose a diversion | choice | Turn back to Cedar Flats, which last reported clear sky and 10 miles, and get updates by radio | Briefings and data age, step 3 |
 | WX-INT-04 | Original | ch 16, 19, 26, 24: 19.2.5.3, 16.2.5, 26.3.1.3, 24.5.1 | R1c, S2 | Combine terrain, wind, advisories and a pilot report into a route decision | choice | Do not cross the ridge today: wait for the wind to ease | Mountains and turbulence, step 5 |
+| WX-FUND-08 | Original | ch 10: 10.3.1 | K3b | Find the strongest wind from the isobars | pick | at B | High and low pressure, and why the wind blows, step 4 |
+| WX-FUND-09 | Original | ch 10: 10.5 | K3b | Describe the wind around a low | choice | Counterclockwise, and into it | High and low pressure, and why the wind blows, step 3 |
+| WX-FUND-10 | Original | ch 8: 8.4 | K3a | Work out the altimeter error after flying into lower pressure | choice | About 400 ft lower, at 5,100 ft | High and low pressure, and why the wind blows, step 6 |
+| WX-FUND-11 | Original | ch 10: 10.4, 10.5 | K3b | Predict the surface wind between a high and a low | choice | From the east or north-east | High and low pressure, and why the wind blows, step 5 |
+| WX-ADV-09 | Original | ch 25, 27: 25.2, 27.10 | K2, K2b | Choose the map for tomorrow’s fronts | choice | The surface prog chart | The big weather maps and the full briefing, step 2 |
+| WX-ADV-10 | Original | ch 25: 25.2.3.4 | K2b | Read a station plot | choice | Overcast, wind from the north-east at 15 knots, 41 °F | The big weather maps and the full briefing, step 4 |
+| WX-ADV-11 | Original | ch 27: 27.9.1.2 | K2, K3k | Read the freezing level between two lines | choice | 10,000 ft above the sea | The big weather maps and the full briefing, step 6 |
+| WX-INT-05 | Original | ch 3: 3.3.1.1 | K1, S1 | Know what a standard briefing starts with | choice | Adverse conditions: anything that could make you cancel or change the flight | The big weather maps and the full briefing, step 8 |
 
 ## Explanations
 
@@ -351,19 +361,59 @@ Answer: Do not cross the ridge today: wait for the wind to ease
 Four products point the same way. Winds aloft: 35 knots straight across the ridge at 6,000 ft, well over the 20 knots that means moderate or greater turbulence. G-AIRMET Tango: moderate turbulence below 16,000 ft over the ridge and its lee. The pilot report: a 1,000 ft-per-minute downdraft east of the ridge. G-AIRMET Sierra: mountains obscured. The two VFR airport reports are true, and beside the point.  
 Source: FAA-H-8083-28B, 19.2.5.3 Low-Level Mountain Flying, 16.2.5, 26.3 and 24.5.1; Cessna 172S POH (rate of climb)
 
+**WX-FUND-08.** At which letter is the wind strongest?  
+Answer: at B  
+Close isobars mean that the pressure changes a lot over a short distance, and that means a strong wind. The lines are closest at B, beside the low.  
+Source: FAA-H-8083-28B, 10.3.1 Pressure Gradient Force
+
+**WX-FUND-09.** How does the wind near the ground move around a low in the Northern Hemisphere?  
+Answer: Counterclockwise, and into it  
+The pressure pushes the air toward the low, the turning earth bends it to the right, and the ground slows it. The result is a wind that turns counterclockwise and drifts into the low. The air that meets there must rise, and rising air makes cloud.  
+Source: FAA-H-8083-28B, 10.5 Surface Wind
+
+**WX-FUND-10.** You leave with the altimeter set to 29.95 and never change it. At the destination the pressure is 29.55. Your altimeter shows 5,500 ft. Where are you really?  
+Answer: About 400 ft lower, at 5,100 ft  
+The difference is 0.40 inches, and one inch is about 1,000 ft: 400 ft. From high to low pressure you are lower than the altimeter shows. That is why you set it again along the way.  
+Source: FAA-H-8083-28B, 8.4 Altimetry; PHAK FAA-H-8083-25C, chapter 8
+
+**WX-FUND-11.** KXYZ, the star, has a high to the north and a low to the south. Where does its wind on the ground come from?  
+Answer: From the east or north-east  
+Clockwise around the high means westward on its south side. Counterclockwise around the low means westward on its north side. Both agree, so the wind comes from the east. The ground lets it slip toward the low, so it comes from a little north of east.  
+Source: FAA-H-8083-28B, 10.4 Upper Air Wind and 10.5 Surface Wind
+
+**WX-ADV-09.** You want to see where the fronts and the rain are expected tomorrow at noon. Which map shows that?  
+Answer: The surface prog chart  
+The prog charts are the forecast version of the surface map: highs, lows, fronts and likely rain or snow, each for one moment in the future.  
+Source: FAA-H-8083-28B, 27.10 Short-Range Surface Prognostic (Prog) Charts and 25.2 Surface Analysis
+
+**WX-ADV-10.** What is the weather in this town?  
+Answer: Overcast, wind from the north-east at 15 knots, 41 °F  
+A black circle: overcast. The line goes to the north-east, where the wind comes from. One long and one short feather: 10 + 5 = 15 knots. On top the temperature, 41, and under it the dewpoint, 38: the air is close to fog.  
+Source: FAA-H-8083-28B, 25.2.3.4 Station Plots
+
+**WX-ADV-11.** About how high is the freezing level at A, halfway between the two blue dashed lines?  
+Answer: 10,000 ft above the sea  
+The lines are marked 80 and 120: 8,000 and 12,000 ft above the sea. Halfway between them it freezes at about 10,000 ft.  
+Source: FAA-H-8083-28B, 27.9.1.2.3 Freezing Levels
+
+**WX-INT-05.** What does a standard briefing begin with?  
+Answer: Adverse conditions: anything that could make you cancel or change the flight  
+What could stop you comes first: dangerous weather, closed airports, long delays. Then come the warning about VFR, the big picture, the current weather, the forecasts for the route and the destination, the winds aloft and the NOTAMs.  
+Source: FAA-H-8083-28B, 3.3.1.1 Standard Briefing
+
 ## Checks
 
 ```
-ok   50 scored questions (found 50)
+ok   58 scored questions, a test draws 50
 ok   question ids are unique
 ok   question stems are unique
-ok   topic FUND: 7 questions (brief asks for 7)
-ok   topic CLD: 7 questions (brief asks for 7)
-ok   topic HAZ: 9 questions (brief asks for 9)
-ok   topic MET: 8 questions (brief asks for 8)
-ok   topic TAF: 7 questions (brief asks for 7)
-ok   topic ADV: 8 questions (brief asks for 8)
-ok   topic INT: 4 questions (brief asks for 4)
+ok   topic FUND: 11 questions, 7 of them in every test
+ok   topic CLD: 7 questions, 7 of them in every test
+ok   topic HAZ: 9 questions, 9 of them in every test
+ok   topic MET: 8 questions, 8 of them in every test
+ok   topic TAF: 7 questions, 7 of them in every test
+ok   topic ADV: 11 questions, 8 of them in every test
+ok   topic INT: 5 questions, 4 of them in every test
 ok   WX-FUND-01: id matches its topic and position
 ok   WX-FUND-02: id matches its topic and position
 ok   WX-FUND-03: id matches its topic and position
@@ -414,7 +464,15 @@ ok   WX-INT-01: id matches its topic and position
 ok   WX-INT-02: id matches its topic and position
 ok   WX-INT-03: id matches its topic and position
 ok   WX-INT-04: id matches its topic and position
-ok   sources: 6 official, 1 adapted, 43 original
+ok   WX-FUND-08: id matches its topic and position
+ok   WX-FUND-09: id matches its topic and position
+ok   WX-FUND-10: id matches its topic and position
+ok   WX-FUND-11: id matches its topic and position
+ok   WX-ADV-09: id matches its topic and position
+ok   WX-ADV-10: id matches its topic and position
+ok   WX-ADV-11: id matches its topic and position
+ok   WX-INT-05: id matches its topic and position
+ok   sources: 6 official, 1 adapted, 51 original
 ok   WX-FUND-01: FAA sample Q55 word for word, FAA order of choices, answer B
 ok   WX-FUND-02: FAA sample Q57 word for word, FAA order of choices, answer C
 ok   WX-FUND-03: FAA sample Q58 word for word, FAA order of choices, answer A
@@ -427,7 +485,7 @@ ok   PAR Q13: same words and answer as the copy in the Section 2 bank
 ok   WX-FUND-01: handbook chapters 10
 ok   WX-FUND-01: sections exist in FAA-H-8083-28B (all)
 ok   WX-FUND-01: ACS code, source, objective and explanation present
-ok   WX-FUND-01: Study link taf/3 points to a real step
+ok   WX-FUND-01: Study link pressure/2 points to a real step
 ok   WX-FUND-01: the answer (c1) is one of the things that can be selected
 ok   WX-FUND-01: 3 distinct choices, each wrong one with its own explanation
 ok   WX-FUND-01: every evidence mark exists after the reveal (2 marks)
@@ -508,7 +566,6 @@ ok   WX-CLD-02: ACS code, source, objective and explanation present
 ok   WX-CLD-02: Study link ceiling/3 points to a real step
 ok   WX-CLD-02: the answer (lm#mast) is one of the things that can be selected
 ok   WX-CLD-02: every wrong pick has its own explanation
-ok   WX-CLD-02: the answer is on the desk before the reveal
 ok   WX-CLD-02: every evidence mark exists after the reveal (1 marks)
 ok   WX-CLD-02: the reveal points at evidence (marks, a view or a figure)
 ok   WX-CLD-02: scene report B.m1753 exists
@@ -817,7 +874,6 @@ ok   WX-ADV-02: ACS code, source, objective and explanation present
 ok   WX-ADV-02: Study link advisories/2 points to a real step
 ok   WX-ADV-02: the answer (map#sierra) is one of the things that can be selected
 ok   WX-ADV-02: every wrong pick has its own explanation
-ok   WX-ADV-02: the answer is on the desk before the reveal
 ok   WX-ADV-02: every evidence mark exists after the reveal (1 marks)
 ok   WX-ADV-02: the reveal points at evidence (marks, a view or a figure)
 ok   WX-ADV-02: stem and choices are plain text
@@ -913,7 +969,79 @@ ok   WX-INT-04: 4 distinct choices, each wrong one with its own explanation
 ok   WX-INT-04: every evidence mark exists after the reveal (6 marks)
 ok   WX-INT-04: the reveal points at evidence (marks, a view or a figure)
 ok   WX-INT-04: stem and choices are plain text
-ok   priority chapter 3 (Overview of Aviation Weather Information) contributes to 6 scored questions
+ok   WX-FUND-08: handbook chapters 10
+ok   WX-FUND-08: sections exist in FAA-H-8083-28B (all)
+ok   WX-FUND-08: ACS code, source, objective and explanation present
+ok   WX-FUND-08: Study link pressure/3 points to a real step
+ok   WX-FUND-08: the answer (pc#B) is one of the things that can be selected
+ok   WX-FUND-08: every wrong pick has its own explanation
+ok   WX-FUND-08: every evidence mark exists after the reveal (0 marks)
+ok   WX-FUND-08: the reveal points at evidence (marks, a view or a figure)
+ok   WX-FUND-08: stem and choices are plain text
+ok   WX-FUND-09: handbook chapters 10
+ok   WX-FUND-09: sections exist in FAA-H-8083-28B (all)
+ok   WX-FUND-09: ACS code, source, objective and explanation present
+ok   WX-FUND-09: Study link pressure/2 points to a real step
+ok   WX-FUND-09: the answer (c1) is one of the things that can be selected
+ok   WX-FUND-09: 4 distinct choices, each wrong one with its own explanation
+ok   WX-FUND-09: every evidence mark exists after the reveal (0 marks)
+ok   WX-FUND-09: the reveal points at evidence (marks, a view or a figure)
+ok   WX-FUND-09: stem and choices are plain text
+ok   WX-FUND-10: handbook chapters 8
+ok   WX-FUND-10: sections exist in FAA-H-8083-28B (all)
+ok   WX-FUND-10: ACS code, source, objective and explanation present
+ok   WX-FUND-10: Study link pressure/5 points to a real step
+ok   WX-FUND-10: the answer (c0) is one of the things that can be selected
+ok   WX-FUND-10: 4 distinct choices, each wrong one with its own explanation
+ok   WX-FUND-10: every evidence mark exists after the reveal (0 marks)
+ok   WX-FUND-10: the reveal points at evidence (marks, a view or a figure)
+ok   WX-FUND-10: stem and choices are plain text
+ok   WX-FUND-11: handbook chapters 10
+ok   WX-FUND-11: sections exist in FAA-H-8083-28B (all)
+ok   WX-FUND-11: ACS code, source, objective and explanation present
+ok   WX-FUND-11: Study link pressure/4 points to a real step
+ok   WX-FUND-11: the answer (c2) is one of the things that can be selected
+ok   WX-FUND-11: 3 distinct choices, each wrong one with its own explanation
+ok   WX-FUND-11: every evidence mark exists after the reveal (0 marks)
+ok   WX-FUND-11: the reveal points at evidence (marks, a view or a figure)
+ok   WX-FUND-11: stem and choices are plain text
+ok   WX-ADV-09: handbook chapters 25, 27
+ok   WX-ADV-09: sections exist in FAA-H-8083-28B (all)
+ok   WX-ADV-09: ACS code, source, objective and explanation present
+ok   WX-ADV-09: Study link maps/1 points to a real step
+ok   WX-ADV-09: the answer (c3) is one of the things that can be selected
+ok   WX-ADV-09: 4 distinct choices, each wrong one with its own explanation
+ok   WX-ADV-09: every evidence mark exists after the reveal (0 marks)
+ok   WX-ADV-09: the reveal points at evidence (marks, a view or a figure)
+ok   WX-ADV-09: stem and choices are plain text
+ok   WX-ADV-10: handbook chapters 25
+ok   WX-ADV-10: sections exist in FAA-H-8083-28B (all)
+ok   WX-ADV-10: ACS code, source, objective and explanation present
+ok   WX-ADV-10: Study link maps/3 points to a real step
+ok   WX-ADV-10: the answer (c0) is one of the things that can be selected
+ok   WX-ADV-10: 4 distinct choices, each wrong one with its own explanation
+ok   WX-ADV-10: every evidence mark exists after the reveal (3 marks)
+ok   WX-ADV-10: the reveal points at evidence (marks, a view or a figure)
+ok   WX-ADV-10: stem and choices are plain text
+ok   WX-ADV-11: handbook chapters 27
+ok   WX-ADV-11: sections exist in FAA-H-8083-28B (all)
+ok   WX-ADV-11: ACS code, source, objective and explanation present
+ok   WX-ADV-11: Study link maps/5 points to a real step
+ok   WX-ADV-11: the answer (c1) is one of the things that can be selected
+ok   WX-ADV-11: 4 distinct choices, each wrong one with its own explanation
+ok   WX-ADV-11: every evidence mark exists after the reveal (2 marks)
+ok   WX-ADV-11: the reveal points at evidence (marks, a view or a figure)
+ok   WX-ADV-11: stem and choices are plain text
+ok   WX-INT-05: handbook chapters 3
+ok   WX-INT-05: sections exist in FAA-H-8083-28B (all)
+ok   WX-INT-05: ACS code, source, objective and explanation present
+ok   WX-INT-05: Study link maps/7 points to a real step
+ok   WX-INT-05: the answer (c2) is one of the things that can be selected
+ok   WX-INT-05: 4 distinct choices, each wrong one with its own explanation
+ok   WX-INT-05: every evidence mark exists after the reveal (1 marks)
+ok   WX-INT-05: the reveal points at evidence (marks, a view or a figure)
+ok   WX-INT-05: stem and choices are plain text
+ok   priority chapter 3 (Overview of Aviation Weather Information) contributes to 7 scored questions
 ok   priority chapter 11 (Air Masses, Fronts, and the Wave Cyclone Model) contributes to 3 scored questions
 ok   priority chapter 12 (Vertical Motion and Clouds) contributes to 2 scored questions
 ok   priority chapter 13 (Atmospheric Stability) contributes to 3 scored questions
@@ -923,11 +1051,11 @@ ok   priority chapter 19 (Turbulence) contributes to 6 scored questions
 ok   priority chapter 20 (Icing) contributes to 5 scored questions
 ok   priority chapter 22 (Thunderstorms) contributes to 10 scored questions
 ok   priority chapter 24 (Observations) contributes to 18 scored questions
-ok   priority chapter 25 (Analysis) contributes to 2 scored questions
+ok   priority chapter 25 (Analysis) contributes to 4 scored questions
 ok   priority chapter 26 (Advisories) contributes to 7 scored questions
-ok   priority chapter 27 (Forecasts) contributes to 12 scored questions
+ok   priority chapter 27 (Forecasts) contributes to 14 scored questions
 ok   priority chapter 28 (Aviation Weather Tools) contributes to 2 scored questions
-ok   task mix: 37 choice, 9 token, 2 pick, 1 cell, 1 group; 42 of 50 show a report or a figure to read
+ok   task mix: 44 choice, 9 token, 3 pick, 1 cell, 1 group; 46 of 58 show a report or a figure to read
 ok   WX-FUND-04: parcel from 25/15 reaches its dewpoint at 5450 ft MSL; at 8,000 ft it is 9.2 °C against 4 °C: unstable
 ok   WX-FUND-05: 25/15 gives 4,000 ft and the report has FEW040; 28/15 gives 5,200 ft above the airport (the 4.4 trap gives about 3,000)
 ok   WX-FUND-06: front 84.8 NM west at 1800Z, at the field 21:23Z; the 2137Z special is the first with a north-west wind (300°), 11 °C colder, PRESRR
@@ -975,8 +1103,16 @@ ok   WX-INT-03: the newest KXYZ observation (1418Z) is LIFR and 25 minutes newer
 ok   WX-INT-04: Tango and Sierra both cover the pass at 1800Z and 6,500 ft; 35 kt across the ridge; a 1,000 fpm downdraft reported
 ok   WX-INT-01: VFR or IFR (handbook 3.3.1 lists it among what a briefer needs)
 ok   official items: answers B, C, B, C, A match handbook 22.3, 20.3.10, 10.3.3, 5.8.3 and 18.1.1.1.3
-ok   12 lessons, 68 steps
-ok   priority chapter 3 is studied in: Briefings and data age; The flight briefing
+ok   WX-FUND-08: strongest wind at B (22 kt, next 1 kt)
+ok   pressure/3: strongest wind at A (26 kt, next 13 kt)
+ok   WX-FUND-11: the wind at KXYZ comes from 70°
+ok   pressure/4: the wind at KXYZ comes from 323°
+ok   the arrows turn clockwise and out of the high, counterclockwise and into the low; high up they follow the lines
+ok   maps/0 and /1: the cold front is 303 NM west of KXYZ now, 38 NM west 12 hours later, and 211 NM east after 24
+ok   pressure/6 and WX-FUND-10: 0.30 inches is 300 ft, 0.40 inches is 400 ft, and lower
+ok   WX-ADV-09, -10, -11, WX-INT-05 and WX-FUND-09: the answers fit the handbook
+ok   14 lessons, 85 steps
+ok   priority chapter 3 is studied in: The big weather maps and the full briefing; Briefings and data age; The flight briefing
 ok   priority chapter 11 is studied in: Fronts, clouds and stability
 ok   priority chapter 12 is studied in: Fronts, clouds and stability
 ok   priority chapter 13 is studied in: Fronts, clouds and stability
@@ -986,9 +1122,9 @@ ok   priority chapter 19 is studied in: Mountains and turbulence
 ok   priority chapter 20 is studied in: Icing
 ok   priority chapter 22 is studied in: Thunderstorms
 ok   priority chapter 24 is studied in: The airport report: METAR and SPECI; Ceiling, visibility and fog; Pilot reports, radar and satellite; The flight briefing
-ok   priority chapter 25 is studied in: Fronts, clouds and stability; GFA and surface charts
+ok   priority chapter 25 is studied in: Fronts, clouds and stability; The big weather maps and the full briefing; GFA and surface charts
 ok   priority chapter 26 is studied in: SIGMETs and AIRMETs; The flight briefing
-ok   priority chapter 27 is studied in: TAFs and winds aloft; The flight briefing
+ok   priority chapter 27 is studied in: TAFs and winds aloft; The big weather maps and the full briefing; The flight briefing
 ok   priority chapter 28 is studied in: GFA and surface charts; The flight briefing
 ok   metar: has a worked example, a guided attempt and a fresh case (see worked guided fresh)
 ok   metar/0: scene report S1.m1753 exists
@@ -1019,6 +1155,19 @@ ok   ceiling/7: scene report S4.s1631 exists
 ok   ceiling/7: the guided answer can be selected (S4.s1631#sky0)
 ok   ceiling/7: evidence marks exist (ok)
 ok   ceiling/7 reveal: scene report S4.s1631 exists
+ok   pressure: has a worked example, a guided attempt and a fresh case (try worked try guided guided try fresh fresh)
+ok   pressure/1: every group to select is on the desk (5 items)
+ok   pressure/3: the guided answer can be selected (pc#A)
+ok   pressure/3: evidence marks exist (ok)
+ok   pressure/4: the guided answer can be selected (c1)
+ok   pressure/4: each wrong choice explains itself
+ok   pressure/4: evidence marks exist (ok)
+ok   pressure/6: the guided answer can be selected (c0)
+ok   pressure/6: each wrong choice explains itself
+ok   pressure/6: evidence marks exist (ok)
+ok   pressure/7: the guided answer can be selected (c2)
+ok   pressure/7: each wrong choice explains itself
+ok   pressure/7: evidence marks exist (ok)
 ok   fronts: has a worked example, a guided attempt and a fresh case (worked try guided worked guided worked fresh)
 ok   fronts/2: the guided answer can be selected (c2)
 ok   fronts/2: each wrong choice explains itself
@@ -1086,6 +1235,22 @@ ok   advisories/2: evidence marks exist (ok)
 ok   advisories/4: the guided answer can be selected (c1)
 ok   advisories/4: each wrong choice explains itself
 ok   advisories/4: evidence marks exist (ok)
+ok   maps: has a worked example, a guided attempt and a fresh case (worked try guided worked guided worked fresh worked fresh)
+ok   maps/0: every group to select is on the desk (5 items)
+ok   maps/2: the guided answer can be selected (c1)
+ok   maps/2: each wrong choice explains itself
+ok   maps/2: evidence marks exist (ok)
+ok   maps/3: every group to select is on the desk (5 items)
+ok   maps/4: the guided answer can be selected (pc#st-east)
+ok   maps/4: evidence marks exist (ok)
+ok   maps/5: every group to select is on the desk (4 items)
+ok   maps/6: the guided answer can be selected (c2)
+ok   maps/6: each wrong choice explains itself
+ok   maps/6: evidence marks exist (ok)
+ok   maps/7: every group to select is on the desk (8 items)
+ok   maps/8: the guided answer can be selected (c0)
+ok   maps/8: each wrong choice explains itself
+ok   maps/8: evidence marks exist (ok)
 ok   charts: has a worked example, a guided attempt and a fresh case (worked guided try see fresh)
 ok   charts/0: every group to select is on the desk (2 items)
 ok   charts/1: scene report S4.s1631 exists

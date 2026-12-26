@@ -154,8 +154,10 @@ async function answer(p, bank, pickWrong) {
       // the head turns slowly on a slow machine: wait until the view stands still
       const still = async () => { let a = null; for (let k = 0; k < 60; k++) { await p.waitForTimeout(400); const b = JSON.stringify(await sideProj()); if (b === a) return; a = b; } };
       const sideProj = () => p.evaluate(() => {
-        const C = __cockpit, a = 80 * Math.PI / 180, e = 4 * Math.PI / 180, v = C.eye.clone().add(new C.eye.constructor(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)).multiplyScalar(60000));
-        const q = v.project(C.farCam); return { x: (q.x + 1) / 2 * innerWidth, y: (1 - q.y) / 2 * innerHeight };
+        // a small field of the sky, not one point: one point can lie on a cloud or in the haze when the card, and with it the view, has another size
+        const C = __cockpit, D = Math.PI / 180, out = [];
+        for (const a of [77, 79, 81, 83]) for (const e of [3, 4, 5, 6]) { const q = C.eye.clone().add(new C.eye.constructor(Math.cos(a * D) * Math.cos(e * D), Math.sin(e * D), Math.sin(a * D) * Math.cos(e * D)).multiplyScalar(60000)).project(C.farCam); out.push({ x: (q.x + 1) / 2 * innerWidth, y: (1 - q.y) / 2 * innerHeight }); }
+        return out;
       });
       // the brightness is measured on the view alone: the card, and the light veil behind it, stay out of the picture
       const shot = async (f) => { const file = path.join(OUT, f), v = await p.addStyleTag({ content: '.study{visibility:hidden!important}body::before{display:none!important}' }); await p.screenshot({ path: file }); await v.evaluate((n) => n.remove()); return file; };
@@ -199,11 +201,12 @@ async function answer(p, bank, pickWrong) {
         const load = (d) => new Promise((r) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); r({ g, sx: im.width / innerWidth }); }; im.src = 'data:image/png;base64,' + d; });
         const imgs = await Promise.all(files.map(load));
         const L = ({ g, sx }, x, y, r = 8) => { const d = g.getImageData(Math.round(x * sx) - r, Math.round(y * sx) - r, 2 * r + 1, 2 * r + 1).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; return s / (d.length / 4); };
-        const med = (img) => { const v = pts.map((q) => L(img, q.x, q.y, 5)).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
-        return { before: med(imgs[0]), during: med(imgs[1]), after: med(imgs[2]), sideStorm: L(imgs[3], side.x, side.y, 6), sideClear: L(imgs[4], side2.x, side2.y, 6) };
+        const med = (img, P = pts) => { const v = P.map((q) => L(img, q.x, q.y, 5)).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+        return { before: med(imgs[0]), during: med(imgs[1]), after: med(imgs[2]), sideStorm: med(imgs[3], side), sideClear: med(imgs[4], side2) };
       }, [[before, during, after, sideStorm, sideClear].map(b64), posClear, sidePt, sidePt2]);
       ok(lum.during < lum.before - 25 && Math.abs(lum.after - lum.before) < 8, `${name}: ahead, the view darkens with the storm and returns to clear (brightness ${lum.before.toFixed(0)} → ${lum.during.toFixed(0)} → ${lum.after.toFixed(0)})`);
-      ok(lum.sideClear > 140 && Math.abs(lum.sideStorm - lum.sideClear) < 12, `${name}: looking away from the storm, the sky stays clear (brightness ${lum.sideClear.toFixed(0)} clear, ${lum.sideStorm.toFixed(0)} with the storm ahead)`);
+      // the clouds drift and the edge of the storm reaches a little into this window: it must stay bright, and lose far less than the view ahead
+      ok(lum.sideClear > 140 && lum.sideStorm > 150 && lum.sideClear - lum.sideStorm < (lum.before - lum.during) / 3, `${name}: looking away from the storm, the sky stays clear (brightness ${lum.sideClear.toFixed(0)} clear, ${lum.sideStorm.toFixed(0)} with the storm ahead)`);
 
       // restart: storm and its sound clear
       // (on a phone a card in the middle covers the button: it is switched on at a question about the storm, whose card leaves the view free)

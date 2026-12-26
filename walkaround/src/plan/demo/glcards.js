@@ -4,12 +4,13 @@
 //   ev: [{ t, d, adc, ahrs, pfd, mfd, mark, dark, tvS, tvA, turn, slip }]    what works (at once), and the magenta lines (in d seconds)
 //   show: [{ t, d, ias, alt, vs, hdg, pitch, bank, rpm }]    the numbers; without it they are those of the airplane in the picture (world 'fly')
 //   trend: true         the magenta lines come from the flight in the picture: where it will be in 6 seconds
+//   bare: [a, b]        only the screens in this time, none of the boxes and lines below them
 //   hl: [{ t: [a, b], k: ['spd', 'adc'] }]      a frame around parts;   only: [{ t: [a, b], k: [...] }]    all other boxes and lines get pale
 import { GLASS } from '../../systems/glass.js';
 import { ease, seg, lerp } from './anim.js';
 import { span } from './wbcards.js';
 
-const BOX = { scr: '0 0 720 282', pfd: '0 0 354 282', mfd: '366 0 354 282', low: '0 300 720 166', left: '0 0 366 466', all: '0 0 720 466' }, num = (s) => (BOX[s] || s).split(' ').map(Number);
+const BOX = { scr: '0 0 720 282', pfd: '0 0 354 282', mfd: '366 0 354 282', low: '0 300 720 166', left: '-4 0 376 466', all: '0 0 720 466' }, num = (s) => (BOX[s] || s).split(' ').map(Number);
 const NUM = ['tvS', 'tvA', 'turn', 'slip'], REST = { ias: 106, alt: 4500, vs: 0, hdg: 340, pitch: 1.5, bank: 0, rpm: 2260 };
 const keys = (K, t, base) => { const o = { ...base }; for (const k of K || []) { if (t < k.t) break; const u = ease(seg(t, k.t, k.t + (k.d ?? .8))); for (const [n, v] of Object.entries(k)) if (n !== 't' && n !== 'd') o[n] = typeof v === 'number' ? lerp(o[n] ?? 0, v, u) : v; } return o; };
 
@@ -28,6 +29,7 @@ function glass(c, body, X) {
     GLASS.sync({ gl: g, ind: { ias: v.ias, alt: v.alt, vsi: v.vs }, air: { hdg: v.hdg, pitch: v.pitch, bank: v.bank }, e: { rpm: v.rpm || 2260, oilP: 74, oilT: 186 }, k: { fuelL: 21, fuelR: 20 } }, q, svg, { box: b.map((x) => +x.toFixed(2)).join(' ') });
     const hl = new Set((c.hl || []).filter((x) => { const s = span(x.t); return t >= s[0] && (s[1] == null || t <= s[1]); }).flatMap((x) => x.k)), on = (c.only || []).filter((x) => { const s = span(x.t); return t >= s[0] && (s[1] == null || t <= s[1]); }).flatMap((x) => x.k);
     for (const e of all) { e.classList.toggle('hl', hl.has(e.dataset.id)); e.classList.toggle('pale', on.length > 0 && !on.includes(e.dataset.id) && !e.classList.contains('gl-hit')); }
+    if (c.bare) { const s = span(c.bare), a = t < s[0] || (s[1] != null && t > s[1]) ? (s[1] != null ? ease(seg(t, s[1], s[1] + .8)) : 1) : 0; for (const e of all) if (!e.classList.contains('gl-hit') && !e.closest('.gl-scr')) e.style.opacity = a >= 1 ? '' : a.toFixed(2); }
     for (const e of flow) e.style.strokeDashoffset = (-t * 34 % 16).toFixed(1);
     const s = svg.outerHTML.length + '|' + t.toFixed(3); if (s !== last) { last = s; n++; }
   };
@@ -35,5 +37,5 @@ function glass(c, body, X) {
 }
 export const GLCARDS = { glass };
 export const GLCSS = `.wc-glass{background:none;border:0;padding:0;box-shadow:none}.wc-glass svg{font-family:Archivo,sans-serif;filter:drop-shadow(0 14px 24px rgba(20,40,60,.30))}.wc-glass .gl-paper{background:#fff;border-radius:22px;box-shadow:0 14px 30px rgba(20,40,60,.22);padding:24px}.wc-glass .gl-paper svg{filter:none}
-.wc-glass .b{fill:#fff;stroke:#7D8990;stroke-width:1.6}.wc-glass .gl-hit .b{fill:transparent;stroke:transparent}.wc-glass .bad .b{fill:#FBE7E6;stroke:#B3261E;stroke-width:2.8}.wc-glass .hl .b{stroke:#FF5E1A;stroke-width:4}.wc-glass .gl-hit.hl .b{fill:rgba(255,94,26,.12);stroke-width:4.4}
+.wc-glass .b{fill:#fff;stroke:#7D8990;stroke-width:1.6}.wc-glass .gl-hit .b{fill:transparent;stroke:transparent}.wc-glass .bad .b{fill:#FBE7E6;stroke:#B3261E;stroke-width:2.8}.wc-glass .hl .b{stroke:#FF5E1A;stroke-width:4}.wc-glass .gl-hit.hl .b{stroke-width:4.4}
 .wc-glass .wr path{fill:none}.wc-glass .halo{stroke:#fff}.wc-glass .fl{stroke:#fff;stroke-dasharray:5 11;opacity:.9}.wc-glass .dead .ln{opacity:.22}.wc-glass .dead .fl{display:none}.wc-glass .pale{opacity:.16}`;

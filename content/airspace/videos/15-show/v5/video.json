@@ -1,0 +1,747 @@
+{
+ "id": "as-15-v5",
+ "module": 15,
+ "n": 5,
+ "type": "What if",
+ "title": "Dropping things, and people who jump",
+ "music": 3,
+ "poster": 1,
+ "verify": [
+  "The land, the town and the flights are fictional training places. The biplane is our own model, not a real type. The figures are flown for the picture; this video does not teach how to fly them.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A bag of candy",
+   "about": "3D: a small bag on a parachute falls from the Cessna",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 121,
+     "hdg": 62,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 121,
+      "hdg": 62,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -26,
+       -44,
+       128
+      ],
+      "look": [
+       3,
+       0,
+       116
+      ],
+      "fov": 46
+     }
+    ],
+    "acts": [
+     {
+      "id": "bag",
+      "bag": true,
+      "p": [
+       1.5,
+       -1,
+       118
+      ],
+      "to": [
+       16,
+       -10
+      ],
+      "t0": "@a1>A child in your family has a birthday. You want to fly there,+0.24",
+      "t1": 24,
+      "size": 1.4
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>A child in your family has a birthday. You want to fly there, and drop a small bag of candy from the window. May you do that? Most students say: never. But the rule says something else.-0.06",
+       "@end"
+      ],
+      "text": "It depends on you",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A child in your family has a birthday. You want to fly there, and drop a small bag of candy from the window. May you do that? Most students say: never. But the rule says something else. It depends on you.",
+     "cite": [
+      "cfr-91-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "No danger for anybody",
+   "about": "3D: the bag comes down on an empty field",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -20,
+       -52,
+       24
+      ],
+      "look": [
+       0,
+       0,
+       22
+      ],
+      "fov": 52
+     }
+    ],
+    "acts": [
+     {
+      "id": "bag",
+      "bag": true,
+      "p": [
+       -6,
+       6,
+       62
+      ],
+      "to": [
+       2,
+       0
+      ],
+      "t0": 0,
+      "t1": 17,
+      "size": 2
+     }
+    ],
+    "you": false,
+    "words": [
+     {
+      "t": [
+       "@b1>The rule is short. Nothing may fall out of your airplane that is-0.06",
+       "@b1>The rule is short. Nothing may fall out of your airplane that is a danger for people, or for their things.+0.04"
+      ],
+      "text": "No danger for people or things",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>The rule is short. Nothing may fall out of your airplane that is a danger for people, or for their things. But if you make sure that nobody is hurt, and nothing breaks,-0.06",
+       "@end"
+      ],
+      "text": "Then you may drop it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The rule is short. Nothing may fall out of your airplane that is a danger for people, or for their things. But if you make sure that nobody is hurt, and nothing breaks, then you may drop it.",
+     "cite": [
+      "cfr-91-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Three questions",
+   "about": "3D: a party with many people; the bag comes down beside it; three questions",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -34,
+       -150,
+       74
+      ],
+      "look": [
+       14,
+       0,
+       22
+      ],
+      "fov": 52
+     }
+    ],
+    "acts": [
+     {
+      "id": "fair",
+      "crowd": "fair",
+      "p": [
+       -62,
+       40
+      ],
+      "r": 44,
+      "n": 200,
+      "size": 2.2
+     },
+     {
+      "id": "bag",
+      "bag": true,
+      "p": [
+       -40,
+       -20,
+       74
+      ],
+      "to": [
+       10,
+       -34
+      ],
+      "t0": 0,
+      "t1": 19,
+      "size": 2.2
+     }
+    ],
+    "you": false,
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       210,
+       800
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "What is it?",
+        "t": "@c1>So ask three questions, before you fly.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Where does it land?",
+        "t": "@c1>So ask three questions, before you fly. What is it? A soft bag on a little parachute is not a hammer.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "What does the wind do?",
+        "t": "@c1>So ask three questions, before you fly. What is it? A soft bag on a little parachute is not a hammer. Where does it come down? On an empty field, good.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So ask three questions, before you fly. What is it? A soft bag on a little parachute is not a hammer. Where does it come down? On an empty field, good. And what does the wind do? It carries the bag away. So right above the party: no.",
+     "cite": [
+      "cfr-91-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "outdoor",
+     "at": 0,
+     "gain_db": -28,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The parachute on the chart",
+   "about": "3D: three people come down under parachutes; the sign of the chart beside them",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -2,
+       -92,
+       246
+      ],
+      "look": [
+       9,
+       0,
+       240
+      ],
+      "fov": 46
+     }
+    ],
+    "acts": [
+     {
+      "id": "j0",
+      "jump": 0,
+      "p": [
+       14,
+       0,
+       252
+      ],
+      "t0": 0,
+      "v": 1.9,
+      "size": 2.1
+     },
+     {
+      "id": "j1",
+      "jump": 1,
+      "p": [
+       40,
+       24,
+       272
+      ],
+      "t0": 0,
+      "v": 1.9,
+      "size": 2.1
+     },
+     {
+      "id": "j2",
+      "jump": 2,
+      "p": [
+       31,
+       -6,
+       226
+      ],
+      "t0": 0,
+      "v": 1.9,
+      "size": 2.1
+     }
+    ],
+    "you": false,
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       "@d1>Now turn it around. Other people jump out of airplanes, for fun.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"170\" y=\"160\" width=\"520\" height=\"440\" rx=\"28\" fill=\"#fff\" stroke=\"#D6DEE3\" stroke-width=\"3\"/><g transform=\"translate(430 330)\"><path d=\"M-150 60C-150 -50 -80 -110 0 -110S150 -50 150 60Q112 30 75 60Q38 30 0 60Q-38 30 -75 60Q-112 30 -150 60Z\" fill=\"#A0286E\"/><path d=\"M-150 60L0 210L150 60M-75 60L0 210L75 60\" fill=\"none\" stroke=\"#A0286E\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now turn it around. Other people jump out of airplanes, for fun.-0.06",
+       "@end"
+      ],
+      "text": "On the chart",
+      "xy": [
+       430,
+       690
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now turn it around. Other people jump out of airplanes, for fun. On your chart, such a place has a small picture of a parachute. The Chart Supplement tells you more about it. And before they jump, their pilot says it on the radio, with the height and the place.",
+     "cite": [
+      "aim-3-5-4",
+      "cug-chute"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Listen, look up, stay away",
+   "about": "3D from below: people under parachutes above the land",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -4,
+       -78,
+       62
+      ],
+      "look": [
+       0,
+       0,
+       92
+      ],
+      "fov": 54
+     }
+    ],
+    "acts": [
+     {
+      "id": "j0",
+      "jump": 0,
+      "p": [
+       -16,
+       10,
+       120
+      ],
+      "t0": 0,
+      "v": 1.7,
+      "size": 2.4
+     },
+     {
+      "id": "j1",
+      "jump": 1,
+      "p": [
+       14,
+       40,
+       138
+      ],
+      "t0": 0,
+      "v": 1.7,
+      "size": 2.4
+     },
+     {
+      "id": "j2",
+      "jump": 2,
+      "p": [
+       2,
+       -6,
+       98
+      ],
+      "t0": 0,
+      "v": 1.7,
+      "size": 2.4
+     }
+    ],
+    "you": false,
+    "words": [
+     {
+      "t": [
+       "@e1>What do you do near such a place?-0.06",
+       "@e1>What do you do near such a place? Listen to its frequency.+0.04"
+      ],
+      "text": "Listen",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@e1>What do you do near such a place? Listen to its frequency.-0.06",
+       "@e1>What do you do near such a place? Listen to its frequency. Look up, not only ahead, because they come from above you.+0.04"
+      ],
+      "text": "Look up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@e1>What do you do near such a place? Listen to its frequency. Look up, not only ahead, because they come from above you.-0.06",
+       "@end"
+      ],
+      "text": "Stay away from their field",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "What do you do near such a place? Listen to its frequency. Look up, not only ahead, because they come from above you. And stay away from the field where they land. A person under a parachute is small and slow, and can hardly get out of your way.",
+     "cite": [
+      "aim-3-5-4",
+      "aim-4-4-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Yes, flowers are soft; Not above the people. The answer: Not above the people",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -10,
+       -140,
+       74
+      ],
+      "look": [
+       12,
+       0,
+       14
+      ],
+      "fov": 50
+     }
+    ],
+    "acts": [
+     {
+      "id": "fair",
+      "crowd": "fair",
+      "p": [
+       -40,
+       0
+      ],
+      "r": 44,
+      "n": 160,
+      "size": 2.4,
+      "seed": 3
+     }
+    ],
+    "you": false,
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>A friend gets married. You want to drop flowers, right above {100|one hundred} guests. What do you say?-0.06",
+        "text": "Yes, flowers are soft"
+       },
+       {
+        "t": "@g1>A friend gets married. You want to drop flowers, right above {100|one hundred} guests. What do you say? Yes, flowers are soft?-0.06",
+        "text": "Not above the people"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "A friend gets married. You want to drop flowers, right above {100|one hundred} guests. What do you say? Yes, flowers are soft? Or not above the people?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Not above the people. Can you be sure that nobody is hurt? Now open the lesson, and decide a few flights yourself.",
+     "cite": [
+      "cfr-91-15"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "outdoor",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and models (no AI footage). The biplane, the people and the parachutes are drawn larger than in real life. The voices are computer voices (Kokoro)."
+}

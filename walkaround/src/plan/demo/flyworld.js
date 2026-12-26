@@ -70,6 +70,7 @@ export async function makeFly(cfg) {
   const NEAR = .74; function look(v, q) {
     const o = { ...v, t: v.look, d: v.d * NEAR };
     if (v.mode === 'over') { const c = v.c || [q.x, q.y], z = c[2] ?? q.up, a = v.yaw * D, l = (90 - v.lean) * D; o.mode = 'free'; o.t = [c[0], c[1], z]; o.p = [c[0] - Math.sin(a) * v.h * Math.cos(l), c[1] - Math.cos(a) * v.h * Math.cos(l), z + v.h * Math.sin(l)]; }
+    if (v.track && acts) { const c = acts.at[v.track]; o.mode = 'free'; o.p = v.p.map((x, j) => x + c[j]); o.t = v.look.map((x, j) => x + c[j]); }   // the camera flies along with one of the actors
     Object.assign(V.view, o);
   }
   const acts = cfg.acts ? makeActs(V.scene, cfg.acts) : null; if (cfg.you === false) V.craft.visible = false;

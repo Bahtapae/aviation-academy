@@ -226,7 +226,7 @@
   {
    "kind": "CUES",
    "chapter": "The altitude, too",
-   "about": "The left screen, large: 4,500 in the box, the line goes down to 4,300",
+   "about": "The left screen, large: 4,500 in the box, the line goes down to 4,400",
    "demo": "rxf",
    "cfg": {
     "flat": "sky",
@@ -260,11 +260,11 @@
        },
        {
         "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet.+0.04",
-        "vs": -900,
+        "vs": -1000,
         "d": 1.4
        },
        {
-        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,300|four thousand three hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04",
+        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04",
         "vs": 0,
         "d": 1.6
        }
@@ -272,11 +272,11 @@
       "ev": [
        {
         "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet.-0.06",
-        "tvA": -200,
+        "tvA": -100,
         "d": 1.2
        },
        {
-        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,300|four thousand three hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04",
+        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04",
         "tvA": 0,
         "d": 1.6
        }
@@ -300,9 +300,9 @@
      {
       "t": [
        "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet.-0.06",
-       "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,300|four thousand three hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04"
+       "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04"
       ],
-      "text": "Soon: 4,300",
+      "text": "Soon: 4,400",
       "xy": [
        1540,
        520
@@ -312,7 +312,7 @@
      },
      {
       "t": [
-       "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,300|four thousand three hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.-0.06",
+       "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.-0.06",
        "@end"
       ],
       "text": "Stop it early",
@@ -338,7 +338,7 @@
    "lines": [
     {
      "id": "c1",
-     "text": "The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,300|four thousand three hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down. So you stop it, before it begins.",
+     "text": "The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down. So you stop it, before it begins.",
      "cite": [
       "phak-8-14"
      ]
@@ -482,6 +482,19 @@
       "t": 0,
       "mode": "seat",
       "sp": -5
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       600,
+       768,
+       1190
+      ],
+      "t": 0,
+      "fs": 32,
+      "view": "scr"
      }
     ],
     "words": [

@@ -3,7 +3,7 @@
 // pieces are plain HTML; assets/question.css draws them. A page keeps its own data attributes for its clicks (`at`), so the
 // questions, the scoring and the saved progress stay the page's own. The same words everywhere: WORDS.
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const WORDS = { right: 'Right.', wrong: 'Not quite.', check: 'Check', next: 'Next question', last: 'See your result', stop: 'Stop for now' };
+export const WORDS = { wait: 'Not finished yet.', right: 'Right.', wrong: 'Not quite.', check: 'Check', next: 'Next question', last: 'See your result', stop: 'Stop for now' };
 export const TODO = { one: 'Pick one answer.', many: 'Pick every answer that is right, then press Check.', number: 'Type the number, then press Check.', order: 'Click them in the right order.', plane: 'Click the part on the airplane, or pick its letter here.', say: 'Say your answer out loud first.' };
 export const LETTERS = 'ABCDEFGH';
 const I = { hand: '<path d="M8 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.2a1.5 1.5 0 0 1 3 0V10m0-.6a1.5 1.5 0 0 1 3 0V14c0 3-2 5-5 5h-1.2c-1.6 0-2.7-.7-3.6-2L4.6 13.2c-.9-1.4 1-2.7 2.1-1.5L8 13"/>',
@@ -36,9 +36,10 @@ export function answers(list, { at = 'data-choice', picked = null, done = false,
 // ok: right or not; mine: why the student's answer is wrong; letter: of the right answer (it is marked green right above), or
 // truth: the right answer in words, where there are no letters; why: the reason. All HTML.
 const plainWhy = (t) => t.replace(/^\s*(Right|Yes|Correct)[.:,]\s*(\S)/, (m, w, c) => c.toUpperCase());   // the card says "Right." itself
-export function result({ ok, mine = '', letter = '', truth = '', why = '', more = '', word = null }) {
-  why = plainWhy(why);
-  return `<section class="qc-res ${ok ? 'ok' : 'no'}" role="status"><p class="qc-v verdict ${ok ? 'ok' : 'no'}">${icon(ok ? 'ok' : 'no')}<b>${esc(word || (ok ? WORDS.right : WORDS.wrong))}</b></p>
+// wait: nothing is wrong yet, something is still to fill in
+export function result({ ok, mine = '', letter = '', truth = '', why = '', more = '', word = null, wait = false }) {
+  why = plainWhy(why); const k = wait ? 'wait' : ok ? 'ok' : 'no';
+  return `<section class="qc-res ${k}" role="status"><p class="qc-v verdict ${k}">${wait ? '' : icon(k)}<b>${esc(word || (wait ? WORDS.wait : ok ? WORDS.right : WORDS.wrong))}</b></p>
     ${!ok && mine ? `<p class="qc-mine">${mine}</p>` : ''}${!ok && truth ? `<p class="qc-truth"><b>The right answer:</b> ${truth}</p>` : ''}${why ? `<p class="qc-why">${!ok && letter ? `<b>${letter} is right.</b> ` : ''}${why}</p>` : ''}${more}</section>`;
 }
 // links: [{ t, href } or { t, at }] to the exercise or the video that teaches it
@@ -51,7 +52,7 @@ export function reveal(card, el = card?.querySelector('.qc-res')) {
   if (!card || !el) return; const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   let box = el.parentElement; while (box && box !== document.body && !(box.scrollHeight > box.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
   const page = !box || box === document.body, r = el.getBoundingClientRect(), f = card.querySelector('.qc-foot')?.getBoundingClientRect().height || 0;
-  const top = page ? 70 : box.getBoundingClientRect().top + 8, bottom = (page ? innerHeight : Math.min(innerHeight, box.getBoundingClientRect().bottom)) - f - 10;
+  const top = page ? Math.max(70, parseFloat(getComputedStyle(card).scrollMarginTop) || 0) : box.getBoundingClientRect().top + 8, bottom = (page ? innerHeight : Math.min(innerHeight, box.getBoundingClientRect().bottom)) - f - 10;
   if (r.bottom <= bottom && r.top >= top) return; const by = Math.min(r.bottom - bottom, r.top - top); (page ? window : box).scrollBy({ top: by, behavior: smooth });
 }
 // On the keyboard: A B C (or 1 2 3) picks an answer, Enter presses the orange button. Once for each page
@@ -60,7 +61,7 @@ export function keys() {
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select,[contenteditable]')) return;
     if (e.key === 'Enter') { if (e.target.closest?.('a,button,summary,[role=button],svg')) return; const b = [...document.querySelectorAll('.qc-foot .primary:not(:disabled)')].filter(seen).pop(); if (b) { e.preventDefault(); b.click(); } return; }
-    if (!/^[a-h1-9]$/i.test(e.key)) return; const box = [...document.querySelectorAll('.qc:not([data-done]) .qc-a')].filter(seen).pop(); if (!box) return;
+    if (!/^[a-h1-9]$/i.test(e.key)) return; const box = [...document.querySelectorAll('.qc:not([data-done]) .qc-a')].filter((x) => seen(x) && !x.closest('.qc-mini')).pop(); if (!box) return;
     const l = [...box.children], k = e.key.toUpperCase(), b = l.find((x) => x.querySelector('b')?.textContent === k) || (/\d/.test(k) ? l[k - 1] : null); if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
 }

@@ -82,6 +82,8 @@
 :is(.qc,#_#_#_) .qc-res{margin-top:14px;padding:13px 16px 15px;border-radius:9px;border:0;font-size:15.5px;line-height:1.5}
 :is(.qc,#_#_#_) .qc-res.ok{background:var(--qc-okb)}
 :is(.qc,#_#_#_) .qc-res.no{background:var(--qc-nob)}
+:is(.qc,#_#_#_) .qc-res.wait{background:#FFF3DC}
+:is(.qc,#_#_#_) .qc-res.wait .qc-v{color:#7A4A00}
 :is(.qc,#_#_#_) .qc-v{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:750;line-height:1.25}
 :is(.qc,#_#_#_) .qc-res.ok .qc-v{color:var(--qc-ok)}
 :is(.qc,#_#_#_) .qc-res.no .qc-v{color:var(--qc-no)}
@@ -98,6 +100,10 @@
 :is(.qc,#_#_#_) .qc-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:16px calc(-1*var(--qc-x,18px)) 0;padding:12px var(--qc-x,18px) 14px;background:#fff;border-top:1px solid #E3E9ED;border-radius:0 0 10px 10px}
 :is(.qc,#_#_#_) .qc-foot button{min-height:48px;padding:10px 22px;font-size:16px;min-width:0;border-radius:8px}
 :is(.qc,#_#_#_) .qc-foot button.primary{min-width:190px}
+/* two more buttons beside the orange one: small enough for one line */
+:is(.qc,#_#_#_) .qc-foot:has(>:nth-child(3)){flex-wrap:wrap}
+:is(.qc,#_#_#_) .qc-foot:has(>:nth-child(3)) button{white-space:nowrap;padding-inline:13px;font-size:15px}
+:is(.qc,#_#_#_) .qc-foot:has(>:nth-child(3)) button.primary{flex:1 1 auto;min-width:0;font-size:16px}
 :is(.qc,#_#_#_) :is(.qc-foot:empty,.qc-foot[hidden]){display:none}
 /* a number to type, with its Check */
 :is(.qc,#_#_#_) .qc-num{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
@@ -118,7 +124,7 @@
 :is(.qc,#_#_#_) .qc-clue{margin-top:12px;padding:11px 14px 12px;border-radius:9px;background:#FFF3DC;font-size:15px}
 :is(.qc,#_#_#_) .qc-clue ol,:is(.qc,#_#_#_) .qc-clue ul{padding-left:18px;margin:4px 0 0;display:grid;gap:4px}
 :is(.qc,#_#_#_) .qc-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-:is(.qc,#_#_#_) .qc-more button{min-height:42px;padding:8px 14px;font-size:14.5px;border-radius:8px}
+:is(.qc,#_#_#_) .qc-more button:not(.qc-link){min-height:42px;padding:8px 14px;font-size:14.5px;border-radius:8px}
 
 :is(.qc,#_#_#_) .qc-pop{animation:qc-pop .28s ease-out}
 @keyframes qc-pop{from{opacity:0;transform:translateY(6px)}}
@@ -152,3 +158,16 @@ body:has(.qc-panel.qc-mid)::before{content:"";position:fixed;inset:0;z-index:4;b
   :is(.qc-panel,#_#_#_).qc-mid{top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-height:none!important}
 }
 @media (prefers-reduced-motion:reduce){:is(.qc,#_#_#_) *{animation:none!important;transition:none!important}}
+/* text steps of a lesson inside the card (Sections 8 and 9): title, aim, words; links that look like buttons */
+:is(.qc.has-pic,#_#_#_) h2:not(.qc-q){margin:4px 0 8px;font-size:21px;line-height:1.25}
+:is(.qc.has-pic,#_#_#_) :is(.goal,.say,.lede){margin:0 0 10px}
+:is(.qc.has-pic,#_#_#_) .ticks{margin-top:12px}
+:is(.qc.has-pic,#_#_#_) .qc-foot a.btn{min-height:48px;padding:10px 20px;font-size:16px}
+/* ---------------------------------------------------------------- the bar over the picture on a phone (walkaround/src/qpic.js) */
+.qpic{display:none}
+@media (max-width:899px){
+  body:has(#panel .has-pic) .qpic{position:fixed;top:8px;right:8px;z-index:40;display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.95);box-shadow:0 3px 12px rgba(16,44,68,.28)}
+  :is(.qpic,#_#_#_) button{min-height:38px;min-width:0;padding:6px 11px;border:0;border-radius:8px;background:transparent;color:#1E2325;font:600 13px/1.2 "Archivo",system-ui,sans-serif;box-shadow:none}
+  :is(.qpic,#_#_#_) button[aria-pressed=true]:not([data-v=big]){background:#1565A8;color:#fff}
+  :is(.qpic,#_#_#_) button[data-v=big]{border-left:1px solid #D5DEE4;border-radius:0 8px 8px 0;margin-left:3px}
+}

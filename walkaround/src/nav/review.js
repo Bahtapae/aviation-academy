@@ -10,7 +10,9 @@
 // browser session (sessionStorage), so "the next visit" is really later, not the same list again a minute on.
 // Store: store.data.practice.review = { s: visit number, items: { key: { box, due, m } }, cleared, done: { key: true } }
 //   keys 'q:NV-08' (a Test question), 'quiz:2:fb' (a Study question, part 2, id fb).
-import { esc, factsHtml, choicesHtml, shuffle, reveal, focusQuiet } from '../airspace/ui-common.js';
+import { esc, factsHtml, shuffle, reveal, focusQuiet } from '../airspace/ui-common.js';
+import { Q } from './qhtml.js';
+import { showFig, figLink } from './figs.js';
 
 // a named mistake -> the idea, the Study step that teaches it, and a Test question on it (or practice, with no question)
 const IDEA = {
@@ -90,7 +92,7 @@ export function createReview(ctx) {
     void r;
   }
   function home(extra = sync()) {
-    const c = counts();
+    const c = counts(); showFig(null);
     ctx.scene({ chart: { view: 'all' }, world: { pose: 'overview' }, plotter: null });
     body.innerHTML = `<div class="phead"><span class="chip">Review</span><span class="count">${c.cleared} cleared</span></div>
       <h2 tabindex="-1">${c.all ? 'Done for this visit' : 'Nothing to review yet'}</h2>
@@ -108,29 +110,24 @@ export function createReview(ctx) {
     const it = itemOf(cur.key), r = R(), n = dueKeys().length + (cur.checked ? 1 : 0), box = r.items[cur.key]?.box ?? 0;
     if (!cur.order) { cur.order = shuffle(it.choices.length); if (it.scene) ctx.scene({ ...it.scene, chart: { ...(it.scene.chart || {}), feature: null }, plotter: null }); else ctx.scene({ chart: { view: 'all' }, world: { pose: 'overview' }, plotter: null }); }
     const right = cur.pick === it.answer, txt = (i) => (it.html ? it.choices[i][0] : esc(it.choices[i][0])), why = (i) => (it.html ? it.choices[i][1] : esc(it.choices[i][1]));
-    const ch = it.html
-      ? `<div class="choices-q" role="group" aria-label="Your answer">${cur.order.map((i, k) => { const cls = !cur.checked ? '' : i === it.answer ? 'right' : i === cur.pick ? 'wrong' : 'dim'; return `<button type="button" data-choice="${i}" data-k="${k}" class="${cls}" aria-pressed="${cur.pick === i}" ${cur.checked ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${txt(i)}</span>${cur.checked && i === it.answer ? '<em>Right answer</em>' : cur.checked && i === cur.pick ? '<em>Your answer</em>' : ''}</button>`; }).join('')}</div>`
-      : choicesHtml(it.q, cur.order, cur.pick, cur.checked);
-    body.innerHTML = `<div class="phead"><span class="chip">Review</span><span class="count">${n} due · ${box ? 'second time' : 'first time'}</span></div>
-      <div class="pmain"><span class="chip">${esc(it.topic)}</span>
-      ${it.fig ? `<div class="figure"><b>${esc(it.fig.title)}</b><br><a href="${esc(it.fig.url)}" target="_blank" rel="noopener">Open the FAA figure</a> <span class="muted">About 170 MB; it opens at the page.</span></div>` : ''}${factsHtml(it.facts)}
-      <h2 tabindex="-1" class="ask">${it.ask}</h2>${ch}
-      ${cur.checked ? `<div class="qresult ${right ? 'is-right' : 'is-wrong'}" tabindex="-1"><p class="verdict ${right ? 'ok' : 'no'}">${right ? 'Right.' : 'Not quite.'}</p><p>${String(why(cur.pick)).replace(/^Right[.!,:]\s*/, '')}</p>
-        ${right ? '' : `<p class="theanswer"><b>The right answer:</b> ${txt(it.answer)}</p>`}${it.ev?.text ? `<div class="ev"><span class="evtag">The idea</span><p>${esc(it.ev.text)}</p></div>` : ''}
-        <p class="say">${right ? (box >= 1 ? 'Cleared: right on two visits.' : 'It comes back once more on your next visit.') : 'It comes back on your next visit.'}</p>
-        <a class="study-link" href="${esc(ctx.stepHref(it.part, it.step))}">Review this step: Part ${esc(it.part)}, ${esc(it.step)}</a></div>` : ''}</div>
-      <div class="pfoot">${cur.checked ? `<button type="button" class="primary" data-act="rnext" data-primary>${dueKeys().length ? 'Next' : 'Finish this visit'}</button>` : `<button type="button" class="primary" data-act="rcheck" data-primary ${cur.pick == null ? 'disabled' : ''}>Check</button>`}</div>`;
+    const plain = (h) => String(h).replace(/^Right[.!,:]\s*/, ''); showFig(it.fig);
+    body.innerHTML = `<div class="qc has-pic" ${cur.checked ? 'data-done' : ''}><div class="phead"><a class="crumb" href="#study">‹ Study</a><span class="count">Review · ${n} due · ${box ? 'second time' : 'first time'}</span></div>
+      ${factsHtml(it.facts)}${Q.ask(it.ask, { id: 'ask', html: true })}${Q.todo(Q.TODO.one)}
+      ${Q.answers(cur.order.map((i) => ({ t: txt(i), k: i, right: i === it.answer, html: true })), { picked: cur.pick, done: cur.checked })}
+      ${cur.checked ? `${Q.result({ ok: right, mine: right ? '' : plain(why(cur.pick)), letter: Q.LETTERS[cur.order.indexOf(it.answer)], why: plain(why(it.answer)), more: `${it.ev?.text ? `<p class="qc-why"><b>The idea:</b> ${esc(it.ev.text)}</p>` : ''}<p class="qc-why">${right ? (box >= 1 ? 'Cleared: right on two visits.' : 'It comes back once more on your next visit.') : 'It comes back on your next visit.'}</p>` })}
+        ${right ? '' : Q.learn([{ t: `Part ${it.part}, ${it.step}`, href: ctx.stepHref(it.part, it.step) }])}${it.fig ? Q.source(figLink(it.fig), 'Figure') : ''}
+        ${Q.foot(Q.button(dueKeys().length ? Q.WORDS.next : 'Finish this visit', 'data-act="rnext" data-primary'))}` : ''}</div>`;
     ctx.sheetTitle?.('Review', `${n} due`);
   }
-  function pick(i) { if (!cur || cur.checked) return; cur.pick = i; card(); focusQuiet(body.querySelector(`[data-choice="${i}"]`)); }
-  function check() {
-    if (!cur || cur.checked || cur.pick == null) return;
+  // one click answers
+  function pick(i) {
+    if (!cur || cur.checked) return; cur.pick = i;
     const it = itemOf(cur.key), r = R(), x = r.items[cur.key]; cur.checked = true;
     if (x) { if (cur.pick === it.answer) { if (x.box >= 1) { delete r.items[cur.key]; r.cleared = (r.cleared || 0) + 1; } else { x.box = 1; x.due = r.s + 1; } } else { x.box = 0; x.due = r.s + 1; } }
     store.save();
     if (it.scene && it.ev) ctx.scene({ ...it.scene, chart: { ...(it.scene.chart || {}), feature: it.ev.feature ?? null, mark: it.ev.mark ?? it.scene.chart?.mark ?? null }, plotter: null });
     live.textContent = cur.pick === it.answer ? 'Right.' : 'Not quite.';
-    card(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));
+    card(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
   function nextCard() {
     const due = dueKeys(); cur = null;
@@ -141,15 +138,13 @@ export function createReview(ctx) {
     if (ctx.mode() !== 'review') return;
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.choice != null) return pick(+b.dataset.choice);
-    if (b.dataset.act === 'rcheck') check(); else if (b.dataset.act === 'rnext') nextCard();
+    if (b.dataset.act === 'rnext') nextCard();
   });
   function key(e) {
     if (!cur) return false;
-    const k = e.key.toLowerCase(), pos = ['1', '2', '3'].indexOf(k) >= 0 ? +k - 1 : ['a', 'b', 'c'].indexOf(k);
-    if (pos >= 0 && !cur.checked) { const b = body.querySelector(`.choices-q button[data-k="${pos}"]`); if (b) { pick(+b.dataset.choice); return true; } }
     if (e.key === 'Enter') { const b = body.querySelector('[data-primary]'); if (b && !b.disabled) { b.click(); return true; } }
     return false;
   }
   const state = () => { const r = R(); return { s: r.s, items: JSON.parse(JSON.stringify(r.items)), cleared: r.cleared || 0, due: dueKeys(), cur: cur ? { ...cur, answer: itemOf(cur.key).answer } : null }; };
-  return { show, addTest, sync, counts, key, state, answer: (i) => { pick(i); check(); }, next: nextCard, strip };
+  return { show, addTest, sync, counts, key, state, answer: pick, next: nextCard, strip };
 }

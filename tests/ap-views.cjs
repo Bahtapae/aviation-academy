@@ -11,7 +11,7 @@ const path = require('path');
   await p.reload();
   await p.waitForFunction(() => window.__ap && __ap.S, null, { timeout: 300000 });
   await p.click('#go');
-  await p.waitForFunction(() => /Find your airplane/.test((document.querySelector('#task h2') || {}).textContent || ''), null, { timeout: 120000 });
+  await p.waitForFunction(() => /Find your airplane/.test((document.querySelector('#task .qc-sit h3, #task h2') || {}).textContent || ''), null, { timeout: 120000 });
   const view3d = { x: 0, y: 0, width: 988, height: 900 };
   const snap = async (name, wait = 1800) => { await p.waitForTimeout(wait); await p.screenshot({ path: path.join(OUT, `apv-${name}.png`), clip: view3d }); console.log('saved apv-' + name); };
   const dgSnap = async (name) => { await p.click('#tabs [data-tab=diagram]').catch(() => {}); await p.waitForTimeout(300); await p.locator('#dgwrap').screenshot({ path: path.join(OUT, `apv-${name}.png`) }); console.log('saved apv-' + name); };

@@ -6,7 +6,7 @@
 /* Section 7, Airports and Radio Communication: the Study (ten activities) and the taxi warm-up. The 3D view (from the seat) fills the left; the
    panel on the right holds the task, then the radio, diagram, transcript and airport entry as tabs. Captions of every
    transmission run along the bottom of the 3D view. On a phone the 3D view stays on top and the panel scrolls below. */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2325;--mag:#BF3E00;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--glass:rgba(255,255,255,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;--pw:min(440px,calc(100vw - 24px))}
+:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2325;--mag:#BF3E00;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--glass:rgba(255,255,255,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;--pw:min(480px,40vw)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#B9C7D2;color:var(--ink);font:15px/1.45 "Archivo",system-ui,sans-serif;overflow:hidden}
@@ -161,7 +161,10 @@ a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
 #task table.deb{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0 8px}#task table.deb th,#task table.deb td{border:1px solid rgba(30,35,37,.16);padding:4px 6px;text-align:left;vertical-align:top}#task table.deb th{background:#EEF2F5}#task table.deb tr.no td:first-child{border-left:4px solid var(--no)}#task table.deb tr.ok td:first-child{border-left:4px solid var(--ok)}
 /* the question card (assets/question.css) in this section */
 #task .qc{padding-bottom:4px!important}.qfoot{position:sticky;bottom:0;z-index:3;margin-top:auto;padding:0!important}.qfoot .qc-foot{margin:0!important;border-radius:0!important}
-#task .qc-sit>*{margin:0 0 6px}#task .qc-sit>:last-child{margin-bottom:0}#task .qc-sit .quote{background:#fff}#task .qc-sit details{margin:0}
+:is(#task .qc-sit>*,#_#_#_#_){margin:0 0 6px}:is(#task .qc-sit>:last-child,#_#_#_#_){margin-bottom:0}#task .qc-sit .quote{background:#fff}#task .qc-sit details{margin:0}
+:is(#task .qc-sit .set,#_#_#_#_){font-size:12.5px;line-height:1.4;color:var(--muted)}#task .qc-sit dl{display:grid;gap:3px}
+#task .qc .step{margin:0 0 10px}#task .qc>h2{font-size:21px;margin:0 0 8px}
+@media (max-width:700px){#task .qc-sit .quote{font-size:13.5px;padding:7px 9px}}
 #task .evd{margin-top:12px;font-size:15px}#task .evd h3{font-size:15px;margin:0 0 3px}#task .evd .quote{margin:8px 0 0;background:#FFF9E8}
 #task .fb{margin:12px 0 0}#task .dirrow button,#task .tokrow button{min-height:44px;padding:8px 14px;font-size:14.5px}#task .dirrow,#task .tokrow{gap:8px;margin:12px 0 6px}
 #task .dirrow button[aria-pressed=true]{background:#1565A8;border-color:#1565A8}

@@ -6,6 +6,8 @@
 //   #test, #test/results                               the 30-question test (test.js)
 // Every Study step and Test question is a "scene" (BANK-FORMAT.md): applyScene moves both views to it and jumps the
 // Cessna there along an arc.
+import { Q } from './ui-common.js';
+import { picBar } from '../qpic.js';
 import { REGION } from './geo.js';
 import { createChart } from './chart.js';
 import { infoFor, KIND } from './info.js';
@@ -173,14 +175,14 @@ function route() {
   else { setMode('explore'); openPiece(PIECES.some((p) => p.id === h) ? h : h === 'explore' ? st.piece : 'all', { animate: !first }); }
 }
 window.addEventListener('hashchange', route);
-// keys in Study and Test: 1/2/3 (or a/b/c) pick a choice, Enter checks or moves on (unless a button or link has focus)
+// keys in Study and Test: A B C (or 1 2 3) picks an answer (qcard.js), Enter moves on (unless a button or link has focus)
+Q.keys();
+picBar();
 document.addEventListener('keydown', (e) => {
   if (st.mode === 'explore' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t.closest?.('input,textarea,select,[contenteditable]')) return;
-  const choice = t.closest?.('.choices-q button');
-  if (e.key === 'Enter' && choice && choice.getAttribute('aria-pressed') !== 'true') return;   // Enter on a choice picks it
-  if (e.key === 'Enter' && !choice && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]')) return;
+  if (e.key === 'Enter' && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]')) return;
   if (e.key !== 'Enter' && t.closest?.('#chart')) return;
   if ((st.mode === 'study' ? study : test).key(e)) e.preventDefault();
 });
@@ -208,7 +210,7 @@ window.__as = {
   chart, st, select, openPiece, setTower, setTfr, applyScene, evidence, ready: false, KIND, store, content: { BANK, PARTS },
   get mode() { return st.mode; },
   study: { open: (n) => go('study/' + n), home: () => go('study'), step: () => study.state(), next: study.next, back: study.back, more: study.more, pick: study.pick, check: study.check, clue: study.clue },
-  test: { start: test.start, answer: test.answer, pick: test.pick, check: test.check, next: test.next, state: test.state },
+  test: { start: test.start, answer: test.answer, pick: test.pick, stop: test.stop, resume: test.resume, next: test.next, state: test.state },
 };
 document.body.dataset.mode = 'explore';
 route();

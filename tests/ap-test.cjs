@@ -28,7 +28,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const shot = async (name, wait = 700) => { if (!SHOTS) return; await sleep(wait); await p.screenshot({ path: path.join(OUT, `${pre}-${name}.png`) }); };
   const tab = (t) => p.click(`#tabs [data-tab=${t}]`);
   const svgClick = (sel) => p.locator(sel).first().dispatchEvent('click');
-  const dot = async (sel) => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); const r = await l.boundingBox(); if (!r) throw new Error('not on screen: ' + sel); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
+  const dot = async (sel) => { const l = p.locator(sel).first(); await l.evaluate((e) => e.scrollIntoView({ block: 'center' })); const r = await l.boundingBox(); if (!r) throw new Error('not on screen: ' + sel); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
   const R = () => p.evaluate(() => { const r = __ap.radio.R; return { com1: { ...r.com1 }, com2: { ...r.com2 }, rx: { ...r.rx }, mic: r.mic }; });
   async function hearOn(khz, prefer = 'com2') {
     await tab('radio'); let r = await R(); let k = ['com1', 'com2'].find((x) => r[x].act === khz);
@@ -38,20 +38,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function micOn(khz) { const r = await R(); if (r[r.mic].act === khz) return; const k = await hearOn(khz, r.mic); await p.click(`[data-mic=${k}]`); }
   const stat = () => p.evaluate(() => { const q = __ap.q || {}; const f = (k) => (q[k] === undefined ? null : q[k]);
     return { seq: f('seq'), kind: f('kind'), correct: f('correct'), n: f('n'), good: f('good'), freq: f('freq'), want: f('want'), stop: f('stop'), need: f('need'), places: f('places'), slots: f('slots'), line: f('line'),
-      tq: window.__ap.tq || null, title: (document.querySelector('#task h2') || {}).textContent || '', hash: location.hash, page: !document.querySelector('#page').hidden }; });
+      tq: window.__ap.tq || null, title: (document.querySelector('#task .qc-sit h3, #task h2') || {}).textContent || '', hash: location.hash, page: !document.querySelector('#page').hidden }; });
   // the positions of everything that can move: yours and the other airplanes'
   const poses = () => p.evaluate(() => { const r = (o) => [o.x, o.y, o.z || 0, o.hdg].map((v) => Math.round(v * 10) / 10).join(','); const out = { you: r(__ap.S.pose) }; for (const [k, o] of Object.entries(__ap.S.others)) if (o.c.visible) out[k] = r(o.p); return out; });
 
   // answer whatever the card waits for. wrong: answer it wrongly (one answer only in the Test)
   async function act(st, { wrong = false } = {}) {
-    if (st.kind === 'next') { await p.click('#acts button.primary'); return; }
-    if (st.kind === 'ask') { const k = wrong ? (st.correct + 1) % st.n : st.correct; await p.locator('#acts .choice').nth(k).click(); return; }
+    if (st.kind === 'next') { await p.click('#qfoot button.primary'); return; }
+    if (st.kind === 'ask') { const k = wrong ? (st.correct + 1) % st.n : st.correct; await p.locator('#ans .qc-a button').nth(k).click(); return; }
     if (st.kind === 'compose') { if (st.freq) await micOn(st.freq); for (const i of st.good) await p.click(`#task [data-pc="${i}"]`); await p.keyboard.press('t'); return; }
-    if (st.kind === 'find') { await p.evaluate(() => { const t = __ap.q.at(), a = __ap.S.lookTo(t.x, t.y, t.z || 0); __ap.S.look(a.yaw, a.pitch); }); await sleep(150); await p.click('#acts [data-btn=sight]'); return; }
-    if (st.kind === 'locate') { const pl = wrong ? st.places.find((x) => x !== st.want.id) : st.want.id; await dot(`#dgwrap [data-place="${pl}"] .pdot`); await p.click(`#task .dirrow [data-dir="${st.want.hdg}"]`); await p.click('#acts button.primary'); return; }
-    if (st.kind === 'hold') { const h = wrong ? await p.evaluate((w) => [...document.querySelectorAll('.dg [data-hold]')].map((e) => e.dataset.hold).find((x) => x !== w), st.want) : st.want; await svgClick(`.dg [data-hold="${h}"]`); await p.click('#acts button.primary'); return; }
-    if (st.kind === 'trace') { const g = wrong ? st.good.slice(0, 1) : st.good; for (const e of g) await svgClick(`.dg [data-edge="${e}"]`); await svgClick(`.dg [data-hold="${st.stop}"]`); await p.click('#acts button.primary'); return; }
-    if (st.kind === 'board') { const free = st.slots.filter((s) => !Object.values(st.want).includes(s)); for (const [i, t] of Object.keys(st.want).entries()) { await p.click(`#task .tokrow [data-tok="${t}"]`); await dot(`#bdwrap [data-slot="${wrong && i === 0 ? free[0] : st.want[t]}"] .sdot`); } await p.click('#acts button.primary'); return; }
+    if (st.kind === 'find') { await p.evaluate(() => { const t = __ap.q.at(), a = __ap.S.lookTo(t.x, t.y, t.z || 0); __ap.S.look(a.yaw, a.pitch); }); await sleep(150); await p.click('#qfoot [data-btn=sight]'); return; }
+    if (st.kind === 'locate') { const pl = wrong ? st.places.find((x) => x !== st.want.id) : st.want.id; await dot(`#dgwrap [data-place="${pl}"] .pdot`); await p.click(`#task .dirrow [data-dir="${st.want.hdg}"]`); await p.click('#qfoot button.primary'); return; }
+    if (st.kind === 'hold') { const h = wrong ? await p.evaluate((w) => [...document.querySelectorAll('.dg [data-hold]')].map((e) => e.dataset.hold).find((x) => x !== w), st.want) : st.want; await svgClick(`.dg [data-hold="${h}"]`); await p.click('#qfoot button.primary'); return; }
+    if (st.kind === 'trace') { const g = wrong ? st.good.slice(0, 1) : st.good; for (const e of g) await svgClick(`.dg [data-edge="${e}"]`); await svgClick(`.dg [data-hold="${st.stop}"]`); await p.click('#qfoot button.primary'); return; }
+    if (st.kind === 'board') { const free = st.slots.filter((s) => !Object.values(st.want).includes(s)); for (const [i, t] of Object.keys(st.want).entries()) { await p.click(`#task .tokrow [data-tok="${t}"]`); await dot(`#bdwrap [data-slot="${wrong && i === 0 ? free[0] : st.want[t]}"] .sdot`); } await p.click('#qfoot button.primary'); return; }
     if (st.kind === 'radio') { const nd = st.need; if (!nd) return; if (nd.hear && !nd.mic) await hearOn(nd.hear); if (nd.mic) await micOn(nd.mic); return; }
     throw new Error(`the test does not know how to play "${st.kind}"`);
   }
@@ -72,17 +72,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     let st = await next('question'); const seen = { radioWaits: 0 };
     while (st.kind === 'radio') { seen.radioWaits++; await act(st); st = await next('question'); }
     seen.id = st.tq && st.tq.id; seen.kind = st.tq && st.tq.kind; seen.wrong = !!wrongIf(seen.kind, seen.id);
-    seen.facts = seen.factsQ = await p.locator('#task .facts, #task .facts1').count() > 0;
+    seen.facts = seen.factsQ = await p.locator('#task .qc-sit dl, #task .facts1, #task .qc-q').count() > 0;
     seen.kindQ = st.kind; await act(st, { wrong: seen.wrong });
     st = await next(seen.id + ' after the answer');
     if (st.kind === 'radio') { seen.radioWaits++; await act(st); st = await next(seen.id); }
-    seen.ev = await p.evaluate(() => { const e = document.querySelector('#fb .ev'); return e ? { text: e.textContent, src: !!e.querySelector('.src'), quote: !!e.querySelector('.quote') } : null; });
-    seen.verdict = await p.evaluate(() => (document.querySelector('#fb .vd') || {}).textContent || '');
+    seen.ev = await p.evaluate(() => { const e = document.querySelector('#fb .evd'); return e ? { text: e.textContent, src: !!e.querySelector('.qc-src'), quote: !!e.querySelector('.quote') } : null; });
+    seen.verdict = await p.evaluate(() => (document.querySelector('#fb .qc-v') || {}).textContent || '');
     seen.marks = await p.evaluate(() => ({ info: document.querySelectorAll('#info mark').length, mk: document.querySelectorAll('#over .mk.ev').length, evhi: document.querySelectorAll('.evhi').length, pulse: document.querySelectorAll('.dg .pulse').length, hi: document.querySelectorAll('#task .tq .qt span.hi').length }));
     seen.afterKind = st.kind; seen.st = st;
     return seen;
   }
-  const finishQ = async (st) => { if (st.kind === 'next') await p.click('#acts button.primary'); };
+  const finishQ = async (st) => { if (st.kind === 'next') await p.click('#qfoot button.primary'); };
 
   // =============================== the Test, all right ===============================
   let order1 = null;
@@ -99,7 +99,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     for (let i = 0; i < 50; i++) {
       let s;
       try { s = await question(); } catch (e) { ok(false, `question ${i + 1}: ${String(e.message).split('\n')[0]}`); await shot(`FAIL-${i + 1}`, 100); break; }
-      ids.push(s.id); if (!s.facts && !s.factsQ) noFacts.push(s.id); if (!s.ev) noEv.push(s.id); else if (!s.ev.src) noSrc.push(s.id); if (s.radioWaits) radio.push(s.id); if (!/Correct/.test(s.verdict)) notOk.push(`${s.id}:${s.verdict}`);
+      ids.push(s.id); if (!s.facts && !s.factsQ) noFacts.push(s.id); if (!s.ev) noEv.push(s.id); else if (!s.ev.src) noSrc.push(s.id); if (s.radioWaits) radio.push(s.id); if (!/^Right\.$/.test(s.verdict)) notOk.push(`${s.id}:${s.verdict}`);
       // every evidence shows something beyond its text: replayed words, a mark, a label, an outline, a pulse
       const m = s.marks; if (!(s.ev && s.ev.quote) && !m.info && !m.mk && !m.evhi && !m.pulse) noEvShown.push(s.id);
       if (SHOTS && ['AR-DIA-05', 'AR-SGN-04', 'AR-INT-01', 'AR-NT-08', 'AR-RAD-01'].includes(s.id)) await shot(`right-${s.id}`);
@@ -110,7 +110,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(!noFacts.length, `every question states its context (missing: ${noFacts.join(' ') || 'none'})`);
     ok(!noEv.length && !noSrc.length, `every answer shows its deciding evidence and its source (missing: ${[...noEv, ...noSrc].join(' ') || 'none'})`);
     ok(!radio.length, `no question needs the radios fixed before it can be heard (${radio.join(' ') || 'none'})`);
-    ok(!notOk.length, `every right answer was marked Correct (${notOk.join(' ') || 'all'})`);
+    ok(!notOk.length, `every right answer was marked Right (${notOk.join(' ') || 'all'})`);
     console.log(`     evidence with only text (no replay, mark, label or outline): ${noEvShown.length ? noEvShown.join(' ') : 'none'}`);
     await p.waitForFunction(() => location.hash === '#test/result' && !document.querySelector('#page').hidden, null, { timeout: 20000 });
     const r = await p.evaluate(() => __ap.result);
@@ -130,7 +130,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     let wrongN = 0; const wrongIds = [];
     for (let i = 0; i < 6; i++) {
       const s = await question((kind, id) => kind === 'choice' || WRONG.includes(id)); const w = s.wrong;
-      if (w) { wrongN++; wrongIds.push(s.id); ok(/Not this one/.test(s.verdict) && /The answer is|is pulsing|now shows|orange arrow/.test(await p.locator('#fb').textContent()) && s.ev, `${s.id}: a wrong answer is marked, the right one named, and the evidence shown`); if (SHOTS) await shot(`wrong-${s.id}`); }
+      if (w) { wrongN++; wrongIds.push(s.id); ok(/Not quite/.test(s.verdict) && /[A-D] is right|The answer is|is pulsing|now shows|orange arrow/.test(await p.locator('#fb').textContent()) && s.ev, `${s.id}: a wrong answer is marked, the right one named, and the evidence shown`); if (SHOTS) await shot(`wrong-${s.id}`); }
       await finishQ(s.st);
     }
     const saved = await p.evaluate(() => Object.keys(__ap.store.test.res).length);
@@ -157,7 +157,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (wrongIds.length) {
       await p.click(`#pagebody a[href="#test/review/${wrongIds[0]}"]`);
       const s = await question();
-      ok(/Correct/.test(s.verdict) && s.ev, `looking again at ${wrongIds[0]}: it can be answered, with the evidence`);
+      ok(/^Right\.$/.test(s.verdict) && s.ev, `looking again at ${wrongIds[0]}: it can be answered, with the evidence`);
       const r2 = await p.evaluate((id) => __ap.store.test.res[id].ok, wrongIds[0]);
       ok(r2 === false, 'looking again does not change the score');
       await finishQ(s.st); await p.waitForFunction(() => location.hash === '#test/result', null, { timeout: 20000 });
@@ -182,7 +182,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(after.late.length === 0 && after.busy !== 'g2' && after.cap, `after moving to another question, the old clearance stops at once and nothing of it plays or shows (${after.late.length} late events, busy: ${after.busy})`);
     // the flight's ATIS, then leaving the flight
     await p.evaluate(() => { __evs = []; location.hash = '#flight'; });
-    await p.waitForFunction(() => __ap.q && __ap.q.kind === 'next', null, { timeout: 60000 }); await p.click('#acts button.primary');
+    await p.waitForFunction(() => __ap.q && __ap.q.kind === 'next', null, { timeout: 60000 }); await p.click('#qfoot button.primary');
     await hearOn(125650);
     await p.waitForFunction(() => __evs.some((e) => e.ev === 'word' && e.id === 'atis'), null, { timeout: 60000 });
     const tl2 = await p.evaluate(() => { location.hash = '#study'; return performance.now(); }); await sleep(3000);
@@ -221,13 +221,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       }
       if (st.kind === 'stop') {
         // press Stop when the nose is 2 to 6 m before the solid lines
-        await p.waitForFunction((l) => __ap.S.pose.y >= l - 6, st.line, { timeout: 60000 }); const y = await p.evaluate(() => __ap.S.pose.y); await p.click('#acts button.primary'); stops = y; continue;
+        await p.waitForFunction((l) => __ap.S.pose.y >= l - 6, st.line, { timeout: 60000 }); const y = await p.evaluate(() => __ap.S.pose.y); await p.click('#qfoot button.primary'); stops = y; continue;
       }
       await act(st);
       if (SHOTS && /Trace your route|traffic picture/.test(st.title)) await shot(`flight-${String(++k).padStart(2, '0')}-checked`, 900);
       if (Date.now() - t0 > (+E.FLT_MAX || 40) * 60000) throw new Error(`the flight took more than ${+E.FLT_MAX || 40} minutes`);
     }
-    const fl = await p.evaluate(() => ({ deb: __ap.flight.deb, store: __ap.store.flight, ap: __ap.S.pose, rows: document.querySelectorAll('#task table.deb tr').length - 1, title: document.querySelector('#task h2').textContent }));
+    const fl = await p.evaluate(() => ({ deb: __ap.flight.deb, store: __ap.store.flight, ap: __ap.S.pose, rows: document.querySelectorAll('#task table.deb tr').length - 1, title: document.querySelector('#task .qc-sit h3, #task h2').textContent }));
     ok(/Parked at Cedar Flats/.test(fl.title), `the flight ends parked at Cedar Flats (${cards} cards, ${((Date.now() - t0) / 60000).toFixed(1)} min)`);
     ok(badRb && badRb.same && badRb.again, `a wrong readback gets Ground's correction and the airplane does not move (${badRb && JSON.stringify(badRb)})`);
     ok(stops != null, `the student stops the airplane at the hold line (nose at y ${stops && stops.toFixed(1)}, line at 962)`);

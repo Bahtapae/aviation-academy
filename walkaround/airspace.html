@@ -1,6 +1,7 @@
 <title>Airspace and the Rules of the Air: the 3D airspace and the chart | Section 8</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
+<link rel="stylesheet" href="../assets/question.css">
 <style>
 /* Section 8, Airspace and the rules of the air: the 3D airspace over the fictional region fills the left; the
    sectional-style chart of the same region sits on the right with a card. Three modes, switched from the title:
@@ -124,29 +125,8 @@ body:not([data-mode=explore]) #hint{bottom:18px}
 .facts dt{color:var(--muted);font:600 12px/1.55 var(--display)}
 .facts dd{margin:0}
 #panel h2.ask{font-size:17.5px;margin-top:4px}
-html #panel.qmode .choices-q{display:grid;gap:8px;margin-top:10px}
-html #panel.qmode .choices-q button{text-align:left;font:400 14.5px/1.4 "Archivo",system-ui,sans-serif;min-height:48px!important;padding:10px 12px!important;display:flex;gap:10px;align-items:center;border-radius:8px;border-width:1.5px;transition:background .12s,border-color .12s}
-html #panel.qmode .choices-q button:not(:disabled):hover{border-color:var(--blue)}
-html #panel.qmode .choices-q button b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12.5px var(--display);background:rgba(16,44,68,0.08)}
-html #panel.qmode .choices-q button[aria-pressed=true]{color:var(--ink);border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
-html #panel.qmode .choices-q button[aria-pressed=true] b{background:var(--blue);color:#FFFFFF}
-html #panel.qmode .choices-q button.right{border-color:var(--ok);box-shadow:none}
-html #panel.qmode .choices-q button.right b{background:var(--ok);color:#FFFFFF}
-html #panel.qmode .choices-q button.wrong{border-color:var(--no);box-shadow:none}
-html #panel.qmode .choices-q button.wrong b{background:var(--no);color:#FFFFFF}
-html #panel.qmode .choices-q button.dim:disabled{opacity:.55}
-html #panel.qmode .choices-q button:disabled{cursor:default}
-html #panel.qmode .choices-q button em{flex:none;margin-left:auto;padding-left:8px;font:700 11px var(--display);font-style:normal;white-space:nowrap;color:var(--ok)}
-html #panel.qmode .choices-q button.wrong em{color:var(--no)}
-.qresult{margin-top:12px;padding:10px 12px 11px;border-radius:8px;border:1px solid var(--line)}
-.qresult:focus{outline:none}
-.qresult.is-right{border-color:rgba(21,122,67,0.45)}
-.qresult.is-wrong{border-color:rgba(179,38,30,0.45)}
-#panel .qresult .verdict{margin:0;font:700 15px var(--display)}
 .verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
 .theanswer b{color:var(--ok);font-weight:700}
-.ev{margin-top:10px;padding:8px 11px;border-left:3px solid var(--mag);background:rgba(255,94,26,0.08);border-radius:0 8px 8px 0}
-.ev p{margin:3px 0 0!important}
 .evtag{font:700 12.5px var(--display);color:var(--muted)}
 #panel .src{font-size:12px;color:var(--muted);margin-top:8px}
 .src a{margin-left:4px}
@@ -181,8 +161,6 @@ html #panel.qmode .choices-q button.wrong em{color:var(--no)}
 .answerbox .evtag{color:var(--ok)}
 #panel .answerbox p{margin:3px 0 0}
 .clues{margin-top:10px;display:grid;gap:8px;justify-items:start}
-#panel .clue{margin:0;padding:8px 11px;border-radius:8px;background:rgba(232,160,0,0.1);border:1px solid rgba(122,86,0,0.4);font-size:13.5px;justify-self:stretch}
-.clue b{color:var(--amber);margin-right:6px;font-family:var(--display)}
 .howto{margin:8px 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
 #panel .best{font-size:14px}
 .bar{height:6px;border-radius:6px;background:rgba(16,44,68,0.08);overflow:hidden;margin:0 0 12px}
@@ -229,6 +207,22 @@ html #panel.qmode .choices-q button.wrong em{color:var(--no)}
 }
 @media (max-width:560px){
   #tools button{min-height:34px;padding:5px 11px;font-size:12px}
+}
+/* a question on a phone: the picture stays at the top (3D or chart, src/qpic.js), the card is under it */
+#panel:has(.qc){--qc-x:16px;padding:14px 16px 0}#panel:has(.qc) .qc-foot{bottom:-22px}#panel .qc-foot [data-act=back]{margin-right:auto}
+@media (max-width:899px){
+  body:has(#panel .has-pic){--pic:30vh}body.pic-big:has(#panel .has-pic){--pic:70vh}
+  body:has(#panel .has-pic) :is(#top,#note){display:none}
+  body:has(#panel .has-pic) #view{position:fixed;top:0;left:0;right:0;z-index:8;height:var(--pic);background:#0B3D75}
+  body:has(#panel .has-pic) #stage{height:100%}
+  body:has(#panel .has-pic) #side{padding:calc(var(--pic) + 8px) 8px 20px}
+  body:has(#panel .has-pic) #panel{scroll-margin-top:calc(var(--pic) + 8px)}#panel .qc{scroll-margin-top:calc(var(--pic) + 6px)}
+  body:has(#panel .has-pic) #chartcard{position:fixed;top:0;left:0;right:0;z-index:9;height:var(--pic);display:none;flex-direction:column;padding:0;border:0;border-radius:0}
+  body:is(.pic-chart,.no3d):has(#panel .has-pic) #chartcard{display:flex}
+  body:has(#panel .has-pic) #chartcard .head{display:none}body:has(#panel .has-pic) #chart{flex:1;aspect-ratio:auto;border-radius:0}
+  #panel:has(.qc) .qc-foot{bottom:0}#panel:has(.qc){padding:12px 14px 0}body:has(#panel .has-pic) #side{overflow:visible}
+  body[data-mode=test]:not(:has(#panel .has-pic)) #stage{height:26vh}
+  body.no3d .qpic [data-v="3d"]{display:none}
 }
 </style>
 <div id="view" aria-label="The airspace of the fictional region in 3D">

@@ -57,10 +57,13 @@ export function createTest(env) {
   // ---------------- the context of a question ----------------
   function factsHtml(q) {
     if (written(q)) return q.origin ? `<p class="facts1">${esc(q.origin)}.</p>` : '';
-    const rows = [['Airport', `${AP_NAME[q.ap]}: ${q.ap === 'KXYW' ? TOWER.none : TOWER[q.tower] || 'see the airport entry'}`], ['You', CS], ['Where', q.where]];
-    if (q.radio) rows.push(['Radio', q.radio]);
-    if (q.before) rows.push(['So far', q.before]);
+    const rows = [['Where', q.where]]; if (q.before) rows.push(['So far', q.before]);
     return `<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  }
+  // what is true for many questions: small, at the end of the grey box
+  function setHtml(q) {
+    if (written(q)) return ''; const l = [`${AP_NAME[q.ap]}: ${q.ap === 'KXYW' ? TOWER.none : TOWER[q.tower] || 'see the airport entry'}.`, `You: ${CS}.`]; if (q.radio) l.push(`Radio: ${q.radio}.`);
+    return `<p class="set">${l.map(esc).join(' ')}</p>`;
   }
   const quoteHtml = (id, c, keys) => `<p class="quote tq" data-line="${id}"><span class="who">${esc(LN[id].name || { gnd: 'Ground', twr: 'Tower', atis: 'ATIS', awos: 'AWOS', other: 'Cessna N127AV', me: 'You' }[LN[id].who] || 'Another pilot')} · ${c.fmt(LN[id].freq)}</span><span class="qt">“${c.spans(LN[id], keys)}”</span> <button class="link" data-play="${id}"${keys ? ` data-keys="${keys.join(',')}"` : ''}>▶ Replay</button></p>`;
 
@@ -90,12 +93,12 @@ export function createTest(env) {
     const facts = factsHtml(q);
     // the transmissions of the question play first; the card says so while they play
     if (q.hear && q.hear.length) {
-      L.say(q.title, `${facts}${q.html || ''}<p><b>Listen: the radio is about to speak.</b></p>`, { sit: true });
+      L.say(q.title, `${facts}${q.html || ''}<p><b>Listen: the radio is about to speak.</b></p>${setHtml(q)}`, { sit: true });
       await c.sleep(600);
       for (const id of q.hear) await L.hear(LN[id]);
     }
     const quotes = (q.hear || []).map((id) => quoteHtml(id, c)).join('');
-    const top = `${facts}${q.html || ''}${quotes}`;
+    const top = `${facts}${q.html || ''}${quotes}${setHtml(q)}`;
     window.__ap.tq = { id: q.id, kind: q.kind || 'choice', mode };
 
     // what was answered, and the evidence: shown under the verdict as soon as the answer is checked

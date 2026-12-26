@@ -190,7 +190,8 @@ export async function start() {
   const over = $('#over'), ring = $('#ring'), hud = $('#hud'); let marks = [], ringTol = 0, hudOn = true;
   function setMarks(list) { marks = list || []; over.textContent = ''; for (const m of marks) { const d = document.createElement('div'); d.className = 'mk ' + (m.cls || ''); d.innerHTML = `<span>${m.html || esc(m.text || '')}</span>`; over.appendChild(d); m.el = d; } }
   function drawOver() {
-    for (const m of marks) { const p = m.at ? m.at() : m; const q = p ? S.project(p.x, p.y, p.z || 0) : null; if (!q || !q.onScreen) { m.el.style.display = 'none'; continue; } m.el.style.display = ''; m.el.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`; }
+    for (const m of marks) { const p = m.at ? m.at() : m; const q = p ? S.project(p.x, p.y, p.z || 0) : null; if (!q || !q.onScreen) { m.el.style.display = 'none'; continue; } m.el.style.display = ''; m.el.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
+      const t = m.el.firstElementChild, half = (m.w ??= t.offsetWidth) / 2 + 6, W = stage.clientWidth, dx = q.x < half ? half - q.x : q.x > W - half ? W - half - q.x : 0; if (m.dx !== dx) { m.dx = dx; t.style.translate = dx ? `${dx.toFixed(0)}px 0` : ''; } }   // a name near the edge stays readable
     if (ringTol) { const r = ringTol * stage.clientWidth / (S.st.hfov || 74) * 1.08; ring.style.width = ring.style.height = (2 * r).toFixed(0) + 'px'; }
     if (hudOn) { const p = S.pose, h = Math.round(((p.hdg % 360) + 360) % 360) || 360, card = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(h / 45) % 8]; const txt = `Heading ${String(h).padStart(3, '0')}° (${card})` + (p.z > 3 ? ` · ${(Math.round((AP[apNow].elev_ft + p.z / 0.3048) / 10) * 10).toLocaleString('en-US')} ft` : ''); if (hud.textContent !== txt) hud.textContent = txt; }
   }
@@ -207,11 +208,11 @@ export async function start() {
   // paragraph marked class="do") is the biggest thing under it, then one line that says what to do, the answers, the result.
   // The orange button is always at the bottom of the panel (#qfoot), also when you scroll to the diagram.
   const card = $('#task'), foot = $('#qfoot');
-  let answer = null, list = null, picked = null;
+  let answer = null, list = null, picked = null, told = false; const tried = new Set();
   const push = (b, el) => { const n = document.createElement('button'); n.type = 'button'; n.className = b.primary ? 'primary' : ''; n.textContent = b.t; if (b.key) n.dataset.key = b.key; if (b.id) n.dataset.btn = b.id; n.addEventListener('click', b.go || (() => answer && answer({ button: b.id }))); el.appendChild(n); el.hidden = false; return n; };
-  const main = (b) => { foot.textContent = ''; foot.hidden = !b; return b ? push({ ...b, primary: true }, foot) : null; };
+  const main = (b) => { foot.textContent = ''; foot.hidden = !b; if (!b) return null; const el = push({ ...b, primary: true }, foot), res = $('#fb .qc-res', card); if (res) Q.reveal($('#panel'), res); return el; };
   const more = (b) => push(b, $('#more', card));
-  function drawAnswers(o = {}) { const el = $('#ans', card); if (el && list) el.innerHTML = Q.answers(list.map((x) => (!o.done && o.wrong?.has(x.k) ? { ...x, st: 'wrong', off: true } : x)), { at: 'data-i', picked: o.picked ?? null, done: !!o.done }); if (o.done) $('.qc', card)?.setAttribute('data-done', ''); }
+  function drawAnswers(o = {}) { const el = $('#ans', card); if (el && list) el.innerHTML = Q.answers(list.map((x) => (!o.done && o.wrong?.has(x.k) ? { ...x, st: 'wrong', off: true } : o.also != null ? { ...x, right: x.k === o.also } : x)), { at: 'data-i', picked: o.picked ?? null, done: !!o.done }); if (o.done) $('.qc', card)?.setAttribute('data-done', ''); }
   function show(o) {
     const t = document.createElement('div'); t.innerHTML = o.html || ''; const q = t.querySelector('.do'), step = o.stepHtml ? (/class="qc-top/.test(o.stepHtml) ? o.stepHtml : `<div class="step">${o.stepHtml}</div>`) : `<div class="step">${esc(o.step || '')}</div>`;
     let body = `<h2>${esc(o.title)}</h2>${o.html || ''}`;
@@ -222,7 +223,7 @@ export async function start() {
       body = `<section class="qc-sit"><h3>${esc(o.title)}</h3>${t.innerHTML}</section>${q ? Q.ask(ask, { html: true }) : ''}${q ? Q.todo(what, true) : ''}${rest}`;
     }
     card.innerHTML = `<div class="qc">${step}${body}<div class="acts" id="acts"><div id="ans"></div><div class="fb" id="fb" aria-live="polite"></div><div class="qc-more" id="more" hidden></div></div></div>`;
-    list = (o.choices || []).map((c, k) => ({ t: c.t, k, right: k === o.correct })); picked = null; if (list.length) drawAnswers();
+    list = (o.choices || []).map((c, k) => ({ t: c.t, k, right: k === o.correct })); picked = null; told = false; tried.clear(); if (list.length) drawAnswers();
     main(null); for (const b of o.buttons || []) (b.primary ? main : more)(b);
     if (o.after) o.after(card);
     card.scrollTop = 0; $('#panel').scrollTop = 0;
@@ -230,12 +231,12 @@ export async function start() {
   card.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b && !b.disabled && answer && b.closest('#ans')) { picked = +b.dataset.i; answer({ choice: picked }); } const g = e.target.closest('[data-goto]'); if (g) location.hash = g.dataset.goto; });
   // what the page says back: a verdict becomes the result of the card, everything else is a line of help
   const fb = (html, cls = '') => { const f = $('#fb', card); if (!f) return; const v = /^<b[^>]*>(?:Correct|Right|Not[^<]*)\.<\/b>\s*/.exec(html);
-    if (v) { const ok = cls === 'ok'; f.className = 'fb'; f.innerHTML = Q.result(ok ? { ok, why: html.slice(v[0].length) } : { ok, mine: html.slice(v[0].length) }); }
+    if (v) { const ok = cls === 'ok'; if (picked != null) { if (ok) { told = true; drawAnswers({ picked, done: true, also: picked }); } else { tried.add(picked); drawAnswers({ wrong: tried }); } } f.className = 'fb'; f.innerHTML = Q.result(ok ? { ok, why: html.slice(v[0].length) } : { ok, mine: html.slice(v[0].length) }); }
     else { f.className = 'fb ' + (/qc-res/.test(html) ? '' : cls); f.innerHTML = html; }
     if (html) Q.reveal($('#panel'), f); };
   const wait = () => new Promise((r) => { answer = (a) => { answer = null; r(a); }; });
   // after a decision: keep the explanation on screen until the student presses the orange button (Space or Enter)
-  async function cont(label = 'Continue') { if (!$('#acts', card)) return; $('#more', card).hidden = true; for (const b of $$('#ans button', card)) b.disabled = true; main({ t: label, id: 'cont' }).focus({ preventScroll: true }); await wait(); main(null); }
+  async function cont(label = 'Continue') { if (!$('#acts', card)) return; $('#more', card).hidden = true; if (tried.size && !told) drawAnswers({ picked, done: true }); for (const b of $$('#ans button', card)) b.disabled = true; main({ t: label, id: 'cont' }).focus({ preventScroll: true }); await wait(); main(null); }
   const openAnswer = (key) => { const l = $$('#ans button:not(:disabled)', card); return l.some((b) => b.querySelector('b')?.textContent === key.toUpperCase()) || (/^[1-9]$/.test(key) && l.length); };
   document.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;

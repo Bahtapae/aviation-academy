@@ -1,8 +1,8 @@
 // Section 8, Airspace: the Test. Every question in BANK once, in an order shuffled once per attempt (saved), with its
-// choices shuffled too. Each question moves the Cessna to its scene with nothing lit up; after Check the airspace it is
+// choices shuffled too. Each question moves the Cessna to its scene with nothing lit up; after the click the airspace it is
 // about lights up in 3D and on the chart, with the rule and its source. Progress is saved after every answer, so a
 // reload carries on where you were. The results list what you missed by skill, each with a link to its Study part.
-import { esc, factsHtml, choicesHtml, resultHtml, shuffle, reveal, focusQuiet, textOf } from './ui-common.js';
+import { Q, esc, factsHtml, choicesHtml, resultHtml, shuffle, reveal, focusQuiet, textOf } from './ui-common.js';
 import { passLine } from '../passline.js';
 import { marker } from '../mistakes.js';
 
@@ -11,7 +11,7 @@ export function createTest(ctx) {
   const byId = new Map(BANK.map((q) => [q.id, q]));
   const T = () => store.data.test;
   const mark = marker('airspace', BANK, (q) => ({ q: q.ask, d: (q.facts || []).map((f) => f.join(': ')).join('\n'), c: q.choices.map((c) => c[0]), a: q.answer, w: q.choices.map((c) => c[1]), why: q.ev?.text, src: [q.src, [].concat(q.srcUrl || [])[0]], go: `airspace/#study/${q.part}`, pic: true }));
-  let picked = null, confirmT = 0, reviewOpen = false;
+  let picked = null, confirmT = 0, reviewOpen = false, stopped = false;
   // a saved attempt is only good if it was made from these same questions
   { const t = T(); if (t && (!Array.isArray(t.order) || t.order.length !== BANK.length || t.order.some((id) => !byId.has(id)))) { store.data.test = null; store.save(); } }
 
@@ -21,20 +21,22 @@ export function createTest(ctx) {
   function start() {
     store.data.test = { order: shuffle(BANK.length).map((i) => BANK[i].id), choices: {}, answers: {}, at: 0, done: false, started: new Date().toISOString() };
     for (const q of BANK) store.data.test.choices[q.id] = shuffle(q.choices.length);
-    store.save(); picked = null; reviewOpen = false;
+    store.save(); picked = null; reviewOpen = false; stopped = false;
     if (location.hash !== '#test') ctx.go('test'); else question();
   }
   // #test: the start screen, or the question you were on
-  function show() { const t = T(); if (!t || t.done) intro(); else question(); }
+  function show() { const t = T(); if (!t || t.done || stopped) intro(); else question(); }
+  function stop() { stopped = true; intro(); }
+  function resume() { stopped = false; question(); focusQuiet(body.querySelector('h2')); }
   function intro() {
-    const t = T(), best = store.data.testBest, n = BANK.length;
+    const t = T(), best = store.data.testBest, n = BANK.length, open = t && !t.done;
     ctx.applyScene({ piece: 'all', plane: null, show: [] }, { hi: null });
     body.innerHTML = `<div class="phead"><span class="chip">Test</span><span class="count">${n} questions</span></div>
       <h2 tabindex="-1">Check yourself</h2>
       <p class="lede">${n} questions, the kind most likely on the FAA private pilot knowledge test. Each one puts the Cessna somewhere in this region and asks one thing. Nothing lights up until you answer; then the airspace it was about lights up in 3D and on the chart, with the rule and where it comes from.</p>
-      <ul class="howto"><li>Pick with the mouse, or press 1, 2 or 3. Enter checks your answer and moves on.</li><li>Your place is saved after every answer: you can stop and come back.</li></ul>
+      <ul class="howto"><li>One click answers. On the keyboard: A, B or C picks, Enter goes on.</li><li>Your place is saved after every answer: you can stop and come back.</li></ul>
       ${best != null ? `<p class="best">Your best so far: <b>${best} of ${n}</b>.</p>` : ''}
-      <div class="pfoot">${t && t.done ? '<a class="btn" href="#test/results">Your last results</a>' : ''}<button type="button" class="primary" data-act="start" data-primary>${t && t.done ? 'Take it again' : 'Start the test'}</button></div>`;
+      <div class="pfoot">${open ? `<button type="button" data-act="restart">Start over</button><button type="button" class="primary" data-act="resume" data-primary>Go on: question ${Math.min(t.at + 1, n)} of ${n}</button>` : `${t && t.done ? '<a class="btn" href="#test/results">Your last results</a>' : ''}<button type="button" class="primary" data-act="start" data-primary>${t && t.done ? 'Take it again' : 'Start the test'}</button>`}</div>`;
     focusQuiet(body.querySelector('h2')); ctx.top();
   }
   function question({ scene = true } = {}) {
@@ -42,26 +44,21 @@ export function createTest(ctx) {
     const n = t.order.length, at = Math.min(t.at, n - 1), q = byId.get(t.order[at]), a = t.answers[q.id], checked = a != null;
     if (scene) { picked = null; live.textContent = ''; ctx.applyScene(q.scene, checked ? { ev: q.ev || {} } : { hi: null }); queueMicrotask(ctx.top); }
     const sel = checked ? a : picked, last = at === n - 1;
-    const pct = Math.round(answered(t) / n * 100);
-    body.innerHTML = `<div class="phead"><span class="count" id="qnum">Question ${at + 1} of ${n}</span><button type="button" class="ghost small" data-act="restart">${confirmT ? 'Start over? Click again' : 'Restart'}</button></div>
-      <div class="bar" role="progressbar" aria-label="Answered" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${answered(t)}"><i style="width:${pct}%"></i></div>
-      <div class="pmain"><span class="chip">${esc(q.topic || 'Question')}</span>
-      ${factsHtml(q.facts, q.scene?.time)}
-      <h2 tabindex="-1" id="ask" class="ask">${esc(q.ask)}</h2>
-      ${choicesHtml(q, t.choices[q.id] || [0, 1, 2], sel, checked)}
-      ${checked ? resultHtml(q, a, { src: q.src, srcUrl: q.srcUrl }) : ''}</div>
-      <div class="pfoot">${checked ? `<button type="button" class="primary" data-act="next" data-primary>${last ? 'See your results' : 'Next question'}</button>`
-        : `<button type="button" class="primary" data-act="check" data-primary ${sel == null ? 'disabled' : ''}>Check</button>`}</div>`;
+    const order = t.choices[q.id] || [0, 1, 2], P = ctx.PARTS.find((x) => String(x.id) === String(q.part));
+    body.innerHTML = `<div class="qc has-pic" ${checked ? 'data-done' : ''}>${Q.top({ n: at + 1, of: n, done: answered(t), stop: 'data-act="stop"' })}
+      ${factsHtml(q.facts, q.scene?.time)}${Q.ask(q.ask, { id: 'ask' })}${Q.todo(Q.TODO.one)}
+      ${choicesHtml(q, order, sel, checked)}
+      ${checked ? resultHtml(q, a, { src: q.src, srcUrl: q.srcUrl, order, learn: P && { t: `Study part ${P.id}, ${P.title}`, href: `#study/${P.id}` } }) : ''}
+      ${checked ? Q.foot(Q.button(last ? Q.WORDS.last : Q.WORDS.next, 'data-act="next" data-primary')) : ''}</div>`;
   }
-  function pick(i) { const t = T(); if (!t || t.done) return; const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return; picked = i; question({ scene: false }); focusQuiet(body.querySelector(`[data-choice="${i}"]`)); }
-  function check() {
-    const t = T(); if (!t || t.done || picked == null) return;
-    const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return;
-    t.answers[q.id] = picked; store.save();
-    mark(picked === q.answer, q);
+  // one click answers: it is saved, the airspace lights up, and the reason stands right below
+  function pick(i) {
+    const t = T(); if (!t || t.done) return; const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return; picked = i;
+    t.answers[q.id] = i; store.save();
+    mark(i === q.answer, q);
     ctx.evidence(q.ev || {});
-    live.textContent = picked === q.answer ? 'Right.' : `Not quite. The right answer: ${textOf(q, q.answer)}`;
-    question({ scene: false }); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));
+    live.textContent = i === q.answer ? 'Right.' : `Not quite. The right answer: ${textOf(q, q.answer)}`;
+    question({ scene: false }); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
   function next() {
     const t = T(); if (!t) return;
@@ -72,7 +69,7 @@ export function createTest(ctx) {
     ctx.go('test/results');
   }
   function restart() {
-    if (!confirmT) { confirmT = setTimeout(() => { confirmT = 0; const b = body.querySelector('[data-act="restart"]'); if (b) b.textContent = 'Restart'; }, 4000); const b = body.querySelector('[data-act="restart"]'); if (b) b.textContent = 'Start over? Click again'; return; }
+    if (!confirmT) { confirmT = setTimeout(() => { confirmT = 0; const b = body.querySelector('[data-act="restart"]'); if (b) b.textContent = 'Start over'; }, 4000); const b = body.querySelector('[data-act="restart"]'); if (b) b.textContent = 'Start over? Click again'; return; }
     clearTimeout(confirmT); confirmT = 0; start();
   }
 
@@ -105,12 +102,10 @@ export function createTest(ctx) {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.choice != null) return pick(+b.dataset.choice);
     if (b.dataset.show) { showQ(b.dataset.show); for (const x of body.querySelectorAll('[data-show]')) x.classList.toggle('on', x === b); return; }
-    ({ start, check, next, restart, review: () => { reviewOpen = !reviewOpen; results(); focusQuiet(body.querySelector('[data-act="review"]')); } })[b.dataset.act]?.();
+    ({ start, stop, resume, next, restart, review: () => { reviewOpen = !reviewOpen; results(); focusQuiet(body.querySelector('[data-act="review"]')); } })[b.dataset.act]?.();
   });
   function key(e) {
     const t = T(); if (!t) return false;
-    const k = e.key.toLowerCase(), pos = ['1', '2', '3', '4'].indexOf(k) >= 0 ? +k - 1 : ['a', 'b', 'c', 'd'].indexOf(k);
-    if (pos >= 0) { const b = body.querySelector(`.choices-q button[data-k="${pos}"]:not(:disabled)`); if (b) { pick(+b.dataset.choice); return true; } return false; }
     if (e.key === 'Enter') { const b = body.querySelector('[data-primary]'); if (b && !b.disabled) { b.click(); return true; } }
     return false;
   }
@@ -119,6 +114,6 @@ export function createTest(ctx) {
     const q = byId.get(t.order[Math.min(t.at, t.order.length - 1)]);
     return { started: true, done: !!t.done, at: t.at, total: t.order.length, id: q.id, answer: q.answer, picked, answered: answered(t), answers: { ...t.answers }, order: [...t.order], choices: t.choices[q.id], score: score(t), best: store.data.testBest };
   }
-  // for the page's tests: answer(i) picks choice i (as in the content, not as shown) and checks it
-  return { show, start, results, key, state, pick, check, next, restart, answer: (i) => { pick(i); check(); } };
+  // for the page's tests: answer(i) clicks choice i (as in the content, not as shown)
+  return { show, start, stop, resume, results, key, state, pick, next, restart, answer: pick };
 }

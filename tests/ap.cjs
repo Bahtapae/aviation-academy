@@ -16,15 +16,15 @@ const SLOW = +(process.env.SLOW || 1), SHOTS = !!process.env.SHOTS, MIST = !!pro
   await p.addInitScript(() => { window.__AP_FAST = 1; });
   await p.reload();
   await p.waitForFunction(() => window.__ap && __ap.S, null, { timeout: 300000 });
-  const title = () => p.locator('#task h2').textContent();
-  const waitTitle = async (re, t = 240000) => { await p.waitForFunction((s) => new RegExp(s).test((document.querySelector('#task h2') || {}).textContent || ''), re.source, { timeout: t * SLOW, polling: 100 }); };
+  const title = () => p.locator('#task .qc-sit h3, #task h2').textContent();
+  const waitTitle = async (re, t = 240000) => { await p.waitForFunction((s) => new RegExp(s).test((document.querySelector('#task .qc-sit h3, #task h2') || {}).textContent || ''), re.source, { timeout: t * SLOW, polling: 100 }); };
   const piece = (id) => p.click(`#task [data-pc="${id}"]`);
   const tx = () => p.click('#ptt');
   const setSby = async (com, f) => { await p.click('#tabs [data-tab=radio]'); await p.fill(`[data-com=${com}] .sby`, f); await p.press(`[data-com=${com}] .sby`, 'Enter'); await p.$eval(`[data-com=${com}] .sby`, (e) => e.dispatchEvent(new Event('change', { bubbles: true }))); };
   const flip = (com) => p.click(`[data-com=${com}] [data-flip]`);
   const fbText = () => p.locator('#fb').textContent();
   // decisions leave their explanation up until Continue is pressed (Enter or Space)
-  const contin = async () => { await p.waitForSelector('#acts button.primary:has-text("Continue")', { timeout: 120000 }); await p.keyboard.press('Enter'); };
+  const contin = async () => { await p.waitForSelector('#qfoot button.primary:has-text("Continue")', { timeout: 120000 }); await p.keyboard.press('Enter'); };
 
   await p.evaluate(() => __ap.setFast(6));
   await p.click('#go');
@@ -49,9 +49,9 @@ const SLOW = +(process.env.SLOW || 1), SHOTS = !!process.env.SHOTS, MIST = !!pro
   await piece('ground'); await piece('cs'); await piece('ramp'); await piece('ready'); await piece('kilo'); await shot('03-call', 200); await tx();
   await waitTitle(/Trace your route/, 120000); await shot('04-trace', 400);
   for (const e of ['stub380', 'A:380-520', 'A:520-640']) await p.locator(`.dg [data-edge="${e}"]`).dispatchEvent('click');
-  if (MIST) { await p.locator('.dg [data-edge="C:A-bend"]').dispatchEvent('click'); await p.locator('.dg [data-hold="hold:C:9/27:S"]').dispatchEvent('click'); await p.click('#task .acts button.primary'); await p.waitForTimeout(300); ok(/Charlie was the other/.test(await fbText()), 'following Charlie on the diagram is caught'); await p.locator('.dg [data-edge="C:A-bend"]').dispatchEvent('click'); }
+  if (MIST) { await p.locator('.dg [data-edge="C:A-bend"]').dispatchEvent('click'); await p.locator('.dg [data-hold="hold:C:9/27:S"]').dispatchEvent('click'); await p.click('#qfoot button.primary'); await p.waitForTimeout(300); ok(/Charlie was the other/.test(await fbText()), 'following Charlie on the diagram is caught'); await p.locator('.dg [data-edge="C:A-bend"]').dispatchEvent('click'); }
   await p.locator('.dg [data-edge="A:640-962"]').dispatchEvent('click'); await p.locator('.dg [data-hold="hold:A:9/27:S"]').dispatchEvent('click');
-  await shot('05-traced', 300); await p.click('#task .acts button.primary');
+  await shot('05-traced', 300); await p.click('#qfoot button.primary');
   await waitTitle(/Read back the clearance/, 60000);
   if (MIST) { await piece('rwy18'); await piece('viaA'); await piece('cs'); await tx(); await waitTitle(/Read back the hold-short/); ok(true, 'missing hold-short readback: Ground asks for it'); await shot('06-readhold', 400); }
   await piece('rwy18'); await piece('viaA'); await piece('hold27'); await piece('cs'); await tx();
@@ -65,7 +65,7 @@ const SLOW = +(process.env.SLOW || 1), SHOTS = !!process.env.SHOTS, MIST = !!pro
   await p.waitForFunction(() => __ap.OWN.at(__ap.pos().own).y > 957, null, { timeout: 120000, polling: 30 });
   await p.keyboard.press('Space');
   await waitTitle(/Where you stopped|crossed the hold line/, 60000); const t9 = await title(); ok(/Where you stopped/.test(t9), 'stopped before the line: ' + (await p.locator('#task p').first().textContent()).slice(0, 80)); await shot('10-holdout', 1200);
-  await p.click('#task .acts button.primary');
+  await p.click('#qfoot button.primary');
   await waitTitle(/Who was that for/, 120000); await shot('11-similar', 300);
   if (MIST) { await p.keyboard.press('1'); ok(/Two Seven/.test(await fbText()), 'taking the other airplane\'s clearance is caught'); } else await p.keyboard.press('2');
   await contin();

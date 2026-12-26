@@ -2,7 +2,7 @@
 // panel: a few looks round the 3D view and the chart, a worked example that lights up step by step, a try with clues,
 // and a try on your own. Every step moves both views (ctx.applyScene) and lights what it is about (ctx.light).
 // Progress is saved per step; a part is done when its own try is answered.
-import { esc, factsHtml, choicesHtml, resultHtml, seeded, shuffle, reveal, focusQuiet } from './ui-common.js';
+import { Q as C, esc, factsHtml, choicesHtml, resultHtml, seeded, shuffle, reveal, focusQuiet } from './ui-common.js';
 
 export function createStudy(ctx) {
   const { body, live, store, PARTS } = ctx;
@@ -67,7 +67,7 @@ export function createStudy(ctx) {
       foot = `${back}<button type="button" class="primary" data-act="next" data-primary>Next</button>`;
     } else if (s.kind === 'worked') {
       const W = P.worked, n = W.steps.length, shown = Math.min(cur.shown, n), withAnswer = cur.shown > n;
-      main = `<span class="chip">Worked example</span><h2 tabindex="-1">${esc(W.ask)}</h2>${factsHtml(W.facts, W.scene?.time)}
+      main = `<span class="chip">Worked example</span>${factsHtml(W.facts, W.scene?.time)}${C.ask(W.ask, { id: '' })}
         <ol class="wsteps">${W.steps.slice(0, shown).map((x, i) => `<li class="${i === shown - 1 && !withAnswer ? 'now' : ''}"><span class="wn">Step ${i + 1}</span><p>${esc(x.say)}</p></li>`).join('')}</ol>
         ${withAnswer ? `<div class="answerbox"><span class="evtag">The answer</span><p>${esc(W.answer)}</p></div>` : ''}`;
       foot = `${back}${withAnswer ? '<button type="button" class="primary" data-act="next" data-primary>Next</button>'
@@ -75,13 +75,13 @@ export function createStudy(ctx) {
     } else if (s.kind === 'guided' || s.kind === 'own') {
       const Q = P[s.kind], a = pr[s.kind], checked = !!a, picked = checked ? a.pick : cur.picked;
       const clues = s.kind === 'guided' ? Q.clues || [] : [];
-      main = `<span class="chip">${s.kind === 'guided' ? 'Try it, with clues' : 'On your own'}</span><h2 tabindex="-1" id="ask">${esc(Q.ask)}</h2>${factsHtml(Q.facts, Q.scene?.time)}
+      main = `${factsHtml(Q.facts, Q.scene?.time)}${C.ask(Q.ask, { id: 'ask' })}${C.todo(C.TODO.one)}
         ${choicesHtml(Q, order(s.kind), picked, checked)}
-        ${clues.length && !checked ? `<div class="clues">${clues.slice(0, cur.clues).map((c, i) => `<p class="clue"><b>Clue ${i + 1}</b> ${esc(c)}</p>`).join('')}
-          ${cur.clues < clues.length ? `<button type="button" class="ghost" data-act="clue">Show a clue <span class="muted">(${cur.clues + 1} of ${clues.length})</span></button>` : ''}</div>` : ''}
-        ${checked ? resultHtml(Q, a.pick, { src: Q.src, srcUrl: Q.srcUrl }) : ''}`;
-      foot = `${back}${checked ? `<button type="button" data-act="again">Try again</button><button type="button" class="primary" data-act="next" data-primary>Next</button>`
-        : `<button type="button" class="primary" data-act="check" data-primary ${picked == null ? 'disabled' : ''}>Check</button>`}`;
+        ${clues.length && !checked ? `<div class="qc-clue">${clues.slice(0, cur.clues).map((c, i) => `<p><b>Clue ${i + 1}:</b> ${esc(c)}</p>`).join('')}
+          ${cur.clues < clues.length ? `<button type="button" class="qc-link" data-act="clue">Give me a clue (${cur.clues + 1} of ${clues.length})</button>` : ''}</div>` : ''}
+        ${checked ? resultHtml(Q, a.pick, { src: Q.src, srcUrl: Q.srcUrl, order: order(s.kind) }) : ''}
+        ${checked ? '' : `<div class="qc-more"><button type="button" class="qc-link" data-act="back">Back one step</button></div>`}`;
+      foot = checked ? `${back}<button type="button" data-act="again">Try again</button>${C.button('Continue', 'data-act="next" data-primary')}` : '';
     } else {
       const next = PARTS[PARTS.indexOf(P) + 1];
       const left = [['the worked example', pr.worked], ['the try with clues', pr.guided], ['the try on your own', pr.own]].filter(([, v]) => !v).map(([k]) => k);
@@ -90,7 +90,7 @@ export function createStudy(ctx) {
         ${ticks(pr)}`;
       foot = `${back}<a class="btn" href="#test">Take the test</a>${next ? `<a class="btn primary" href="#study/${esc(next.id)}" data-primary>Next part</a>` : '<a class="btn primary" href="#study" data-primary>All parts</a>'}`;
     }
-    body.innerHTML = `${head}<div class="pmain">${main}</div><div class="pfoot">${foot}</div>`;
+    body.innerHTML = `<div class="qc has-pic" ${/guided|own/.test(s.kind) && pr[s.kind] ? 'data-done' : ''}>${head}${main}${C.foot(foot)}</div>`;
   }
 
   // ---------------------------------------------------------------- actions
@@ -103,14 +103,14 @@ export function createStudy(ctx) {
     draw(); focusQuiet(body.querySelector('[data-primary]'));
     reveal(body.querySelector('.wsteps li:last-child, .answerbox'));
   }
-  function pick(i) { const s = steps()[cur.step]; if (!/guided|own/.test(s.kind) || prog(cur.part.id)[s.kind]) return; cur.picked = i; draw(); focusQuiet(body.querySelector(`[data-choice="${i}"]`)); }
-  function check() {
-    const s = steps()[cur.step]; if (!/guided|own/.test(s.kind) || cur.picked == null) return;
-    const Q = cur.part[s.kind], right = cur.picked === Q.answer;
+  // one click answers
+  function pick(i) {
+    const s = steps()[cur.step]; if (!/guided|own/.test(s.kind) || prog(cur.part.id)[s.kind]) return;
+    cur.picked = i; const Q = cur.part[s.kind], right = cur.picked === Q.answer;
     prog(cur.part.id)[s.kind] = { pick: cur.picked, right }; store.save();
     ctx.evidence(Q.ev || {});
     live.textContent = right ? 'Right. ' + (Array.isArray(Q.choices[Q.answer]) ? Q.choices[Q.answer][1] : '') : 'Not quite. The right answer: ' + (Array.isArray(Q.choices[Q.answer]) ? Q.choices[Q.answer][0] : '');
-    draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));
+    draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
   function again() { const s = steps()[cur.step]; delete prog(cur.part.id)[s.kind]; store.save(); cur.picked = null; cur.clues = 0; ctx.evidence(null); live.textContent = ''; draw(); focusQuiet(body.querySelector('h2')); }
   function clue() { const Q = cur.part.guided; if (cur.clues < (Q.clues || []).length) { cur.clues++; live.textContent = `Clue ${cur.clues}: ${Q.clues[cur.clues - 1]}`; draw(); focusQuiet(body.querySelector('[data-act="clue"]') || body.querySelector('[data-primary]')); } }
@@ -119,16 +119,14 @@ export function createStudy(ctx) {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.choice != null) return pick(+b.dataset.choice);
     if (b.dataset.go != null) return go(+b.dataset.go);
-    ({ next: () => go(cur.step + 1), back: () => go(cur.step - 1), more, check, again, clue })[b.dataset.act]?.();
+    ({ next: () => go(cur.step + 1), back: () => go(cur.step - 1), more, again, clue })[b.dataset.act]?.();
   });
-  // 1/2/3 or a/b/c choose, Enter does the main button
+  // Enter does the main button (A B C or 1 2 3 pick an answer: qcard.js keys)
   function key(e) {
     if (!cur.part) return false;
-    const k = e.key.toLowerCase(), pos = ['1', '2', '3', '4'].indexOf(k) >= 0 ? +k - 1 : ['a', 'b', 'c', 'd'].indexOf(k);
-    if (pos >= 0) { const b = body.querySelector(`.choices-q button[data-k="${pos}"]:not(:disabled)`); if (b) { pick(+b.dataset.choice); return true; } return false; }
     if (e.key === 'Enter') { const b = body.querySelector('[data-primary]'); if (b && !b.disabled) { b.click(); return true; } }
     return false;
   }
   const state = () => { if (!cur.part) return { home: true }; const s = steps()[cur.step]; return { part: cur.part.id, step: cur.step, steps: steps().length, kind: s.kind, shown: cur.shown, picked: cur.picked, clues: cur.clues, saved: { ...prog(cur.part.id) } }; };
-  return { home, open, key, state, next: () => go(cur.step + 1), back: () => go(cur.step - 1), go, more, pick, check, clue, again, get part() { return cur.part; } };
+  return { home, open, key, state, next: () => go(cur.step + 1), back: () => go(cur.step - 1), go, more, pick, clue, again, get part() { return cur.part; } };
 }

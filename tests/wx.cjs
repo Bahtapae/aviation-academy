@@ -237,12 +237,12 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     const okIdx = await p.evaluate(() => __wx.state().run.perm['WX-MET-01'].indexOf(0)); await p.keyboard.press(String(okIdx + 1)); ok((await h.st()).sel === 'c0', 'keyboard: a number key gives that answer'); await p.waitForTimeout(150);
     ok(/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'keyboard: it is told at once, and Enter goes on'); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 1 && __wx.V.q && !__wx.V.locked); await h.settle();
     // report groups can be reached with Tab and chosen with Enter
-    await p.locator('#dock .tk[data-opt]').first().focus(); let found = false; for (let i = 0; i < 16 && !found; i++) { found = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-opt') === 'B.m1753#sky1'); if (!found) await p.keyboard.press('Tab'); }
+    await p.locator(':is(#dock, .inrep) .tk[data-opt]').first().focus(); let found = false; for (let i = 0; i < 16 && !found; i++) { found = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-opt') === 'B.m1753#sky1'); if (!found) await p.keyboard.press('Tab'); }
     ok(found, 'keyboard: Tab moves through the groups of a report'); const ring = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); await p.keyboard.press('Enter'); ok((await h.st()).sel === 'B.m1753#sky1', 'keyboard: Enter picks the focused group'); ok(ring !== 'none', 'keyboard: the focused group shows a focus ring');
     await p.waitForTimeout(150); ok(/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'keyboard: the group answer is accepted'); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 2 && __wx.V.q && !__wx.V.locked);
     await p.keyboard.press('b'); ok((await h.st()).sel === 'c1', 'keyboard: letters A, B, C select on an FAA sample question'); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.waitForTimeout(120); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 3 && __wx.V.q && !__wx.V.locked); await h.settle();
     // a forecast line (SVG-free, a span) can be focused and chosen
-    const g = p.locator('#dock .ln[data-opt="G.taf#g3"]'); await g.focus(); await p.keyboard.press(' '); ok((await h.st()).sel === 'G.taf#g3', 'keyboard: a forecast group can be focused and chosen with Space');
+    const g = p.locator(':is(#dock, .inrep) .ln[data-opt="G.taf#g3"]'); await g.focus(); await p.keyboard.press(' '); ok((await h.st()).sel === 'G.taf#g3', 'keyboard: a forecast group can be focused and chosen with Space');
     await p.evaluate(() => __wx.drawStart()); errsAll.push(...errs); await b.close();
   }
 

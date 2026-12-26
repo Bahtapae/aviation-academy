@@ -209,7 +209,7 @@ async function start3d() {
 window.__as = {
   chart, st, select, openPiece, setTower, setTfr, applyScene, evidence, ready: false, KIND, store, content: { BANK, PARTS },
   get mode() { return st.mode; },
-  study: { open: (n) => go('study/' + n), home: () => go('study'), step: () => study.state(), next: study.next, back: study.back, more: study.more, pick: study.pick, check: study.check, clue: study.clue },
+  study: { open: (n) => go('study/' + n), home: () => go('study'), step: () => study.state(), next: study.next, back: study.back, more: study.more, pick: study.pick, clue: study.clue },
   test: { start: test.start, answer: test.answer, pick: test.pick, stop: test.stop, resume: test.resume, next: test.next, state: test.state },
 };
 document.body.dataset.mode = 'explore';

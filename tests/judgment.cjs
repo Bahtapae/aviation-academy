@@ -21,19 +21,20 @@ const scene = (p) => p.evaluate(() => ({ level: __cockpit.storm.level, target: _
 const waitLevel = (p, cond, ms = 180000) => p.waitForFunction(cond, null, { timeout: ms, polling: 100 });
 const watchErrors = (p, errs) => { p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/fonts|ERR_|Failed to load resource/.test(m.text())) errs.push(m.text().slice(0, 200)); }); };
 
-// answer the question on screen through the UI; returns what was shown
+// answer the question on screen through the UI (one click answers); returns what was shown
 async function answer(p, bank, pickWrong) {
   const id = await p.locator('#stem').getAttribute('data-qid'), q = bank.get(id);
   const key = pickWrong ? ['A', 'B', 'C'].find((k) => k !== q.answer) : q.answer;
-  await p.click(`.choice[data-key="${key}"]`);
-  const checkedOk = await p.locator(`.choice[data-key="${key}"]`).getAttribute('aria-checked') === 'true';
-  await p.click('#check');
-  const after = await p.evaluate(() => ({
-    best: [...document.querySelectorAll('.choice.is-answer')].map((b) => b.dataset.key),
-    whys: [...document.querySelectorAll('.why')].filter((w) => !w.hidden && w.textContent.trim().length > 8).length,
-    src: document.querySelector('#source')?.hidden === false ? document.querySelector('#source').textContent : '',
-    stillThere: !!document.querySelector('#stem'),
-  }));
+  const at0 = await p.evaluate(() => Math.round(document.querySelector('#stem').getBoundingClientRect().top + document.querySelector('#study-body').scrollTop));
+  await p.click(`.qc-a [data-key="${key}"]`);
+  const checkedOk = await p.locator(`.qc-a [data-key="${key}"]`).evaluate((b) => b.classList.contains('mine') && (b.classList.contains('right') || b.classList.contains('wrong')));
+  const after = await p.evaluate((y) => ({
+    best: [...document.querySelectorAll('.qc-a .right')].map((b) => b.dataset.key),
+    whys: document.querySelectorAll('.qc-res .qc-mine, .qc-res .qc-truth, .qc-res > .qc-why').length + document.querySelectorAll('.qc-res .rest p').length,
+    verdict: document.querySelector('.qc-res .verdict')?.textContent.trim(),
+    src: document.querySelector('#source')?.textContent || '',
+    stillThere: Math.abs(Math.round(document.querySelector('#stem').getBoundingClientRect().top + document.querySelector('#study-body').scrollTop) - y) < 3,
+  }), at0);
   return { id, q, key, checkedOk, after };
 }
 
@@ -69,7 +70,7 @@ async function answer(p, bank, pickWrong) {
         const r = await answer(p, bank, k++ % 2 === 1);
         seen.push(r.id); order.push(r.id);
         if ((r.q.env === 'storm') !== (shownEnv === 1)) envBad.push(r.id);
-        if (!r.checkedOk || r.after.best.length !== 1 || r.after.best[0] !== r.q.answer || r.after.whys !== 3 || !r.after.src.includes(`Question ID ${r.id}`) || !r.after.stillThere) problems.push(r.id);
+        if (!r.checkedOk || r.after.best.length !== 1 || r.after.best[0] !== r.q.answer || r.after.whys < 3 || r.after.verdict !== (r.key === r.q.answer ? 'Right.' : 'Not quite.') || !r.after.src.includes(`Question ID ${r.id}`) || !r.after.stillThere) problems.push(r.id);
         if (r.q.source === 'official' && !r.after.src.includes('The FAA published no answer key')) problems.push(r.id + ' (answer-key note)');
         await p.click('#next');
       }
@@ -80,7 +81,7 @@ async function answer(p, bank, pickWrong) {
     ok(uniq.size === seen.length, `no question was shown twice across the topics (${seen.length} shown)`);
     const missing = bankArr.filter((q) => !uniq.has(q.id)).map((q) => q.id);
     ok(uniq.size === bankArr.length && !missing.length, `every question in the bank was reached in the live interface: ${uniq.size} of ${bankArr.length}${missing.length ? ' missing ' + missing.join(', ') : ''}`);
-    ok(!problems.length, `each check kept the question in place, marked the best answer, explained all three choices and showed the source${problems.length ? ': ' + problems.slice(0, 8).join(', ') : ''}`);
+    ok(!problems.length, `each click kept the question in place, marked the best answer, explained all three choices and showed the source${problems.length ? ': ' + problems.slice(0, 8).join(', ') : ''}`);
     ok(!envBad.length, `each question showed the weather it is tagged for${envBad.length ? ': ' + envBad.join(', ') : ''}`);
     const scenarios = {}; order.forEach((id, i) => { const sc = bank.get(id).scenario; if (sc) (scenarios[sc] ||= []).push(i); });
     ok(Object.values(scenarios).every((ix) => ix.every((v, j) => !j || v === ix[j - 1] + 1)), `scenario questions stayed together and in order (${Object.keys(scenarios).join(', ')})`);
@@ -107,22 +108,16 @@ async function answer(p, bank, pickWrong) {
     const origIds = await p.evaluate(() => __cockpit.study.session.ids);
     ok(origIds.length >= 10 && origIds.every((id) => id.startsWith('PJR-')), `“Original” filter gives only original questions (${origIds.length} in a short session)`);
 
-    // keyboard: arrows and letters choose, Enter on Check reveals; focus is visible
-    await p.locator('.choice[data-key=A]').focus(); await p.keyboard.press('ArrowDown');
-    const afterArrow = await p.evaluate(() => document.activeElement?.dataset.key + ':' + document.activeElement?.getAttribute('aria-checked'));
+    // keyboard: a letter answers, Enter goes on to the next question; focus is visible
     await p.keyboard.press('c');
-    const afterLetter = await p.locator('.choice[data-key=C]').getAttribute('aria-checked');
-    await p.locator('#check').focus(); await p.keyboard.press('Enter');
-    const revealed = await p.locator('#source').isVisible();
+    const afterLetter = await p.locator('.qc-a [data-key=C]').evaluate((b) => b.classList.contains('mine'));
+    const revealed = await p.locator('#source').isVisible(), id1 = await p.locator('#stem').innerText();
     await p.keyboard.press('Tab');
     const outline = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle + ' ' + getComputedStyle(document.activeElement).outlineWidth);
-    ok(afterArrow === 'B:true' && afterLetter === 'true' && revealed, `keyboard: arrow keys and letters choose, Enter checks (${afterArrow}, C ${afterLetter})`);
+    ok(afterLetter && revealed, 'keyboard: the letter C answers, and the result stands below');
     ok(!/^none/.test(outline), `keyboard focus is visible (${outline})`);
-    // the choice can change before checking
-    await p.click('#next');
-    await p.click('.choice[data-key=A]'); await p.click('.choice[data-key=B]');
-    const sel = await p.$$eval('.choice', (bs) => bs.map((x) => x.getAttribute('aria-checked')).join(','));
-    ok(sel === 'false,true,false', 'a choice can be changed until “Check answer”');
+    await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
+    ok(await p.locator('#stem').innerText() !== id1 && !(await p.locator('.qc-res').count()), 'keyboard: Enter goes on to the next question, which is not answered yet');
     // resume
     await p.reload(); await p.waitForFunction(() => window.__cockpit && document.querySelector('[data-act=resume]'), null, { timeout: 120000 });
     await p.evaluate(() => { __cockpit.renderEvery = 1; }); await p.waitForTimeout(1500);
@@ -161,7 +156,7 @@ async function answer(p, bank, pickWrong) {
       });
       const shot = async (f) => { const file = path.join(OUT, f); await p.screenshot({ path: file }); return file; };
       const before = await shot(`31-${name}-clear.png`), posClear = await proj();
-      await p.click('.choice[data-key=A]'); await p.click('#check'); await p.click('#next');
+      await p.click('.qc-a [data-key=A]'); await p.click('#next');
       s = await scene(p);
       ok(s.target === 1 && s.visible, `${name}: the storm-tagged question loads the storm (${ids[1]})`);
       await waitLevel(p, () => __cockpit.storm.level >= 0.999);
@@ -178,12 +173,12 @@ async function answer(p, bank, pickWrong) {
       // hold the storm through the rest of the scenario
       let minLevel = 1, targets = new Set();
       for (let i = 2; i <= 4; i++) {
-        await p.click('.choice[data-key=B]'); await p.click('#check'); await p.click('#next');
+        await p.click('.qc-a [data-key=B]'); await p.click('#next');
         for (let j = 0; j < 5; j++) { const x = await scene(p); minLevel = Math.min(minLevel, x.level); targets.add(x.target); await p.waitForTimeout(150); }
         const id = await p.locator('#stem').getAttribute('data-qid'); if (id !== ids[i]) ok(false, `${name}: expected ${ids[i]}, got ${id}`);
       }
       ok(minLevel >= 0.999 && targets.size === 1 && targets.has(1), `${name}: consecutive questions in the same scenario share the storm (lowest level ${minLevel.toFixed(3)})`);
-      await p.click('.choice[data-key=C]'); await p.click('#check'); await p.click('#next');
+      await p.click('.qc-a [data-key=C]'); await p.click('#next');
       s = await scene(p);
       ok(s.target === 0, `${name}: the next clear-weather question calls for clear weather (${ids[5]})`);
       await waitLevel(p, () => __cockpit.storm.level === 0 && !__cockpit.storm.group.visible);
@@ -211,8 +206,7 @@ async function answer(p, bank, pickWrong) {
       await waitLevel(p, () => __cockpit.storm.level >= 0.999);
       await waitLevel(p, () => __cockpit.storm.flash > 0.5 || __cockpit.t > 1e9, 120000).catch(() => {});
       const hadSound = await p.evaluate(() => !!__cockpit.storm.audio.out);
-      // on a phone the End session button sits beside Check answer; on a desktop it sits beside the question number
-      await p.locator('[data-act=end], [data-act=end2]').locator('visible=true').first().click();
+      await p.click('[data-act=end]');
       const t0 = (await scene(p)).t;
       await waitLevel(p, () => __cockpit.storm.level === 0 && !__cockpit.storm.group.visible);
       const t1 = (await scene(p)).t;
@@ -246,12 +240,12 @@ async function answer(p, bank, pickWrong) {
       // a lesson, if this question starts a new concept
       if (await p.locator('#lh').count()) {
         const title = await p.locator('#lh').textContent();
-        const worked = await p.locator('.worked ol li').count(), ans = await p.locator('.worked .ans').count();
-        const lsrc = await p.$$eval('.lsrc a', (as) => as.map((a) => a.href));
+        const worked = await p.locator('.worked ol li').count(), ans = await p.locator('.worked > p', { hasText: 'Answer:' }).count();
+        const lsrc = await p.$$eval('.qc-src a', (as) => as.map((a) => a.href));
         if (!worked || !ans || !lsrc.length) problems.push('lesson ' + title + ' incomplete');
         lsrc.forEach((h) => links.add(h));
         const next = await p.locator('#lesson-go').textContent();
-        if (!next.includes(`Start question ${i + 1}`)) problems.push(`lesson ${title} button says “${next}”`);
+        if (!next.includes(`question ${i + 1}`)) problems.push(`lesson ${title} button says “${next}”`);
         await p.click('#lesson-go');
         lessonBefore[i] = title;
       }
@@ -268,20 +262,21 @@ async function answer(p, bank, pickWrong) {
       await nb.click();
       // answer: right on even questions, wrong on odd ones; feedback must match the choice
       const key = i % 2 ? ['A', 'B', 'C'].find((k) => k !== q.answer) : q.answer;
-      await p.click(`.choice[data-key="${key}"]`); await p.click('#check');
-      const res = await p.locator('#result').textContent();
+      await p.click(`.qc-a [data-key="${key}"]`);
+      const res = await p.locator('.qc-res').textContent();
       const fb = await p.evaluate(([qid, k]) => __cockpit.study.feedbackFor(qid, k), [id, key]);
       if (!fb || !res.includes(fb)) problems.push(id + ' feedback for ' + key);
       // the note still opens after answering
       await nb.click(); if (!(await p.locator('#study-note').isVisible())) problems.push(id + ' note after answering');
-      if (i === 4) {   // review the lesson from the note, then come back to the same answered question
+      if (await p.locator('#note-lesson').count() && !links.has('back')) { links.add('back');   // after a mistake: look at the lesson again, then come back to the same answered question
         await p.click('#note-lesson'); const t = await p.locator('#lh').textContent(); await p.click('#lesson-go');
-        const back = await p.locator('#stem').getAttribute('data-qid'), still = await p.locator('.choice.is-answer').count();
-        if (!t.includes('Who is in charge') || back !== id || !still) problems.push('review lesson from ' + id);
+        const back = await p.locator('#stem').getAttribute('data-qid'), still = await p.locator('.qc-a .right').count();
+        if (!t || back !== id || !still) problems.push('review lesson from ' + id);
       }
       await p.click('#next');
     }
     ok(JSON.stringify(seenOrder) === JSON.stringify(['FAA-PAR-08', 'FAA-PAR-10', 'FAA-PAR-11', 'FAA-PAR-13', 'FAA-PAR-22', 'FAA-PAR-34', 'FAA-PAR-37', 'FAA-PAR-41', 'FAA-PAR-45', 'FAA-PAR-47']), `guided start shows the first 10 questions in bank order (${seenOrder.join(', ')})`);
+    ok(links.delete('back'), 'after a mistake the lesson opens again from the card, and leads back to the same answered question');
     const want = Object.entries(expectLessons).map(([qid, t]) => [seenOrder.indexOf(qid), t]);
     ok(want.every(([i, t]) => lessonBefore[i]?.includes(t)) && Object.keys(lessonBefore).length === 8, `a lesson comes before each new concept, and only then (before questions ${Object.keys(lessonBefore).map((i) => +i + 1).join(', ')})`);
     ok(!lessonBefore[4] && !lessonBefore[7], 'questions 5 and 8 practice an earlier lesson instead of repeating it');

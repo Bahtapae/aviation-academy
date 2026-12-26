@@ -23,8 +23,8 @@ const say = (ok, t) => { if (!ok) bad++; console.log(ok ? 'ok ' : 'NO ', t); };
       while (!(got = await has()) && Date.now() < end) {
         n++; await click('[data-act=start],[data-act=tfull],a[data-go=new],#go-test,#start-test,[data-act=begin],[data-a=start]');
         await p.waitForTimeout(700);
-        if (sec === 'systems' && !(await p.$('.choices-q button'))) { await p.reload(); continue; }   // a question of another kind came first
-        await click('.choices-q button:nth-child(2), [data-tpick]:nth-child(2), [data-tchoice]:nth-child(2), .choices:not(#start .choices) button[data-c]:nth-child(2), .choices button[data-opt]:nth-child(2), .choice, .cands button, .rep .tk, .cell, .tok', '^(Study|Test)');
+        if (sec === 'systems' && !(await p.$('.qc-a button'))) { await p.reload(); continue; }   // a question of another kind came first
+        await click('.qc-a button:nth-child(2), [data-tpick]:nth-child(2), [data-tchoice]:nth-child(2), .choices:not(#start .choices) button[data-c]:nth-child(2), .choices button[data-opt]:nth-child(2), .choice, .cands button, .rep .tk, .cell, .tok', '^(Study|Test)');
         await p.evaluate(() => { const i = document.querySelector('#tans'); if (i && !i.disabled) { i.value = '1'; i.dispatchEvent(new Event('input', { bubbles: true })); } });
         await p.waitForTimeout(150);
         await click('[data-act=check],#check,#next[data-do=submit],[data-act=submit],[data-act=checkmulti]'); await p.waitForTimeout(300);

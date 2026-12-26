@@ -107,9 +107,9 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(!A.edgeOn && s.notes && s.notes.includes('edge'), `edge off the course line named (${s.notes}; ${A.angleOff.toFixed(1)}° off)`);
     ok(await p.locator('[data-act=showme]').count() === 1, 'after wrong tries, "Show me" is offered');
     await p.click('[data-act=clue]'); await p.click('[data-act=clue]');
-    ok((await st(p)).clues === 2 && await p.locator('.clue').count() === 2, 'two clues, one at a time');
+    ok((await st(p)).clues === 2 && await p.locator('.qc-clue p').count() === 2, 'two clues, one at a time');
     s = await answer(p, Math.round(L.tc), L.nm.toFixed(0));
-    ok(s.saved.guided && s.saved.guided.right && await p.locator('.qresult.is-right').count() === 1, `right answer ${Math.round(L.tc)}°T, ${L.nm.toFixed(0)} NM accepted and saved`);
+    ok(s.saved.guided && s.saved.guided.right && await p.locator('.qc-res.ok').count() === 1, `right answer ${Math.round(L.tc)}°T, ${L.nm.toFixed(0)} NM accepted and saved`);
     await b.close(); errs.push(...e);
   }
 
@@ -119,7 +119,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     const steps = await p.evaluate(() => __nav.PARTS[0].steps.map((s) => ({ kind: s.kind, mode: s.mode, name: s.name, need: s.task && s.task.need })));
     for (let i = 0; i < steps.length; i++) {
       const s = steps[i]; await go(p, i); await p.waitForTimeout(120);
-      if (s.kind === 'predict') { await p.check('[data-pick=lake]'); await p.check('[data-pick=hwy]'); await p.click('[data-act=reveal]'); ok(await p.locator('.pick4 label.ok').count() === 4, 'predict: lake and highway ticked, all four marked right after the fly-out'); }
+      if (s.kind === 'predict') { await p.click('[data-pick=lake]'); await p.click('[data-pick=hwy]'); await p.click('[data-act=reveal]'); ok(await p.locator('#panel .qc-a .right').count() === 2 && await p.locator('#panel .qc-a .wrong').count() === 0 && await p.locator('#panel .qc-res.ok').count() === 1, 'predict: lake and highway picked, both right after the fly-out'); }
       if (s.need) { for (const id of ['road:26', 'pass', 'lm:elevator']) await p.evaluate((id) => __nav.pick(id, 'chart'), id); const f = (await st(p)).found; ok(f.length === 3, `find three symbols: ${f.join(', ')}`); }
       if (s.kind === 'worked') { for (let k = 0; k < 7; k++) { await p.click('[data-act=more]'); await p.waitForTimeout(60); } ok((await st(p)).saved.worked && await p.locator('.answerbox').count() === 1, 'worked example: every step, then the answer'); }
       if (s.kind === 'measure' && s.mode === 'own') {
@@ -127,7 +127,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
         ok(r.saved.own && r.saved.own.right, `own leg ${l1.name}: ${Math.round(l1.tc)}°T ${l1.nm.toFixed(1)} NM right`);
         await p.click('[data-act=another]'); const l2 = (await st(p)).leg;
         ok(l2.name !== l1.name || l2.tc !== l1.tc, `"Another one" draws a new leg (${l2.name})`);
-        ok(await p.inputValue('#m-tc') === '' && await p.locator('.qresult.is-right').count() === 0, 'the new leg starts blank');
+        ok(await p.inputValue('#m-tc') === '' && await p.locator('.qc-res.ok').count() === 0, 'the new leg starts blank');
         r = await answer(p, Math.round(l2.tc), l2.nm.toFixed(1)); ok(r.saved.own.right && r.saved.ownLeg.n >= 2, 'and it can be answered too');
       }
       if (s.kind === 'measure' && s.mode === 'guided') { const l = (await st(p)).leg; await answer(p, Math.round(l.tc), l.nm.toFixed(1)); }
@@ -139,10 +139,10 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
         await p.click('[data-act=rankcheck]'); const r = (await st(p)).saved.rank;
         ok(r.checked && r.right && await p.locator('.rank li.ok').count() === 4, `checkpoints ranked ${r.order.join(' > ')}: right`);
       }
-      if (s.kind === 'real') { const k = await p.evaluate(() => document.querySelector('.choices-q button[data-choice="0"]').dataset.k); await p.click(`.choices-q button[data-k="${k}"]`); await p.click('[data-act=realcheck]');
-        ok((await st(p)).saved.real.right && /faa\.gov/.test(await p.getAttribute('.figure a', 'href')), 'real chart question answered, with the FAA figure linked'); }
+      if (s.kind === 'real') { await p.click('#panel [data-choice="0"]');
+        ok((await st(p)).saved.real.right && /faa\.gov/.test(await p.getAttribute('#panel .qc-src a[href*="faa.gov"]', 'href')), 'real chart question answered, with the FAA figure linked'); }
       if (s.kind === 'checkride') { await p.fill('#oral', 'I measured at the middle meridian.'); await p.click('[data-act=model]'); ok(await p.locator('.model li').count() >= 4, 'checkride corner: a model answer after the student\'s own'); }
-      if (s.kind === 'look' || s.kind === 'worked') ok(await p.locator('.src a[href^="https://www.faa.gov"], .src a[href^="https://aeronav.faa.gov"]').count() > 0, `${s.name}: FAA source linked`);
+      if (s.kind === 'look' || s.kind === 'worked') ok(await p.locator('#panel :is(.src, .qc-src) a:is([href^="https://www.faa.gov"], [href^="https://aeronav.faa.gov"])').count() > 0, `${s.name}: FAA source linked`);
     }
     const end = await st(p);
     ok(end.kind === 'end' && /You finished Part 1/.test(await p.textContent('#panel h2')), `the end step says Part 1 is finished ("${await p.textContent('#panel h2')}")`);
@@ -178,7 +178,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
       for (let i = 0; i < steps.length; i++) {
         const s = steps[i]; await go(p, i); await p.waitForTimeout(150);
         if (s.kind === 'predict') {
-          await p.click(`[data-pick1="${s.right}"]`); await p.click('[data-act=reveal]'); await p.waitForTimeout(300);
+          await p.click(`[data-pick1="${s.right}"]`); await p.waitForTimeout(300);
           const r = await st(p); ok(r.saved.predict && r.saved.predict.shown && r.saved.predict.pick === s.right, `Part ${pid} predict: picked, revealed and saved`);
           const w = await p.evaluate(() => __nav.wind.state());
           ok(w.flight && w.see && w.streaks, `Part ${pid} predict: the airplane flies with the wind drawn (track ${w.flight && w.flight.track.toFixed(1)}°T)`);
@@ -235,10 +235,10 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
           }
           ok(n >= (s.need || 2), `Part ${pid} on your own: ${n} problems right, new numbers each time`);
         }
-        if (s.kind === 'real') { const k = await p.evaluate(() => document.querySelector('.choices-q button[data-choice="0"]').dataset.k); await p.click(`.choices-q button[data-k="${k}"]`); await p.click('[data-act=realcheck]');
-          ok((await st(p)).saved.real.right && /faa\.gov/.test(await p.getAttribute('.figure a', 'href')), `Part ${pid} real chart question answered, the FAA figure linked`); }
+        if (s.kind === 'real') { await p.click('#panel [data-choice="0"]');
+          ok((await st(p)).saved.real.right && /faa\.gov/.test(await p.getAttribute('#panel .qc-src a[href*="faa.gov"]', 'href')), `Part ${pid} real chart question answered, the FAA figure linked`); }
         if (s.kind === 'checkride') { await p.fill('#oral', 'Wind first, then variation, then deviation.'); await p.click('[data-act=model]'); ok(await p.locator('.model li').count() >= 3, `Part ${pid} checkride corner: a model answer`); }
-        if (s.kind !== 'end') ok(await p.locator('#panel .src a[href^="https://www.faa.gov"], #panel .figure a[href^="https://www.faa.gov"]').count() > 0, `Part ${pid} ${s.name}: FAA source linked`);
+        if (s.kind !== 'end') ok(await p.locator('#panel :is(.src, .qc-src) a[href^="https://www.faa.gov"]').count() > 0, `Part ${pid} ${s.name}: FAA source linked`);
       }
       ok(new RegExp(`You finished Part ${pid}`).test(await p.textContent('#panel h2')), `the end step says Part ${pid} is finished`);
     }
@@ -380,7 +380,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await part('6');
     await go(p, 0); await p.waitForTimeout(500);
     ok(await p.evaluate(() => __nav.S.state().tfr && !!__nav.S.state().plane), 'Part 6 predict: the TFR and the airplane are in the 3D view');
-    await p.click('[data-pick1="divert"]'); await p.click('[data-act=reveal]'); await p.waitForTimeout(300);
+    await p.click('[data-pick1="divert"]'); await p.waitForTimeout(300);
     let s6 = await st(p); ok(s6.saved.predict && s6.saved.predict.pick === 'divert', 'Part 6 predict: divert is picked and saved');
     await go(p, await idx('6', "s.kind === 'calc' && s.mode === 'guided'")); await p.waitForTimeout(300);
     const fillC = async (o) => { for (const [k, v2] of Object.entries(o)) await p.fill(`#c-${k}`, String(v2)); await p.click('[data-act=calccheck]'); await p.waitForTimeout(200); return st(p); };
@@ -434,7 +434,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(s.d < 1e-6 && s.b < 1e-6, 'reduced motion: the plotter jumps to its place, no animation');
     await p.evaluate(() => { location.hash = 'study/2'; }); await p.waitForTimeout(400); await go(p, 0);
     await p.click('[data-pick1="south"]').catch(async () => { const ids = await p.$$eval('[data-pick1]', (a) => a.map((x) => x.dataset.pick1)); await p.click(`[data-pick1="${ids[ids.length - 1]}"]`); });
-    await p.click('[data-act=reveal]'); await p.waitForTimeout(100);
+    await p.waitForTimeout(100);
     const w = await p.evaluate(() => __nav.wind.state());
     ok(w.flight && w.flight.done && !w.flight.moving, 'reduced motion: the wind flight jumps to its end, no animation');
     await b.close(); errs.push(...e);
@@ -461,7 +461,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(await p.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
     await p.evaluate(() => { location.hash = 'study/2'; }); await p.waitForTimeout(400); await go(p, 0); await p.waitForTimeout(200);
     if (!(await p.evaluate(() => document.body.classList.contains('sheet-open')))) { await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); }
-    const ids = await p.$$eval('[data-pick1]', (a) => a.map((x) => x.dataset.pick1)); await p.tap(`[data-pick1="${ids[0]}"]`); await p.tap('[data-act=reveal]'); await p.waitForTimeout(400);
+    const ids = await p.$$eval('[data-pick1]', (a) => a.map((x) => x.dataset.pick1)); await p.tap(`[data-pick1="${ids[0]}"]`); await p.waitForTimeout(400);
     ok(await p.evaluate(() => !document.body.classList.contains('sheet-open') && !document.body.classList.contains('swapped')), 'phone: after Predict, the sheet lowers so the 3D flight shows');
     await p.tap('#navlog-btn'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const c = document.querySelector('.nl-card').getBoundingClientRect(); return c.left >= -1 && c.right <= innerWidth + 1 && document.scrollingElement.scrollWidth <= innerWidth + 1; }), 'phone: the nav log fits the width (its table scrolls inside)');
@@ -483,32 +483,31 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
       s = await ts(); const q = byId.get(s.id), wrong = i % 4 === 1;       // 10 wrong, 30 right
       if (s.choices.some((c, k) => c !== k)) shuffledChoices.push(s.id);
       const pickI = wrong ? (s.answer + 1) % 3 : s.answer; if (wrong) wrongIds.add(s.id);
-      const pre = await p.evaluate(() => ({ fig: document.querySelector('#panel .figure a')?.getAttribute('href') || null, chip: [...document.querySelectorAll('#panel .chip')].map((c) => c.textContent).join('|'), res: !!document.querySelector('.qresult'), btn: document.querySelectorAll('.choices-q button').length }));
-      if (q.fig ? pre.fig !== q.fig.url || !/FAA figure/.test(pre.chip) : pre.fig || !/Aviationary chart/.test(pre.chip)) bad.push(`${s.id} figure box/chip`);
-      if (pre.res || pre.btn !== 3) bad.push(`${s.id} before the answer: ${JSON.stringify(pre)}`);
-      if (i === 2 || i === 3) { const k = s.choices.indexOf(pickI); await p.keyboard.press(String(k + 1)); await p.keyboard.press('Enter'); }   // by keys: 1 to 3, then Enter
-      else {   // Check pressed in the page, timed in the page: from the press to the second frame drawn after it (the result painted)
-        await p.click(`.choices-q [data-choice="${pickI}"]`);
-        const dt = await p.evaluate(() => new Promise((res) => { const t0 = performance.now(); document.querySelector('[data-act=check]').click(); const ok = !!document.querySelector('.qresult'); requestAnimationFrame(() => requestAnimationFrame(() => res(ok ? performance.now() - t0 : 1e9))); }));
+      const pre = await p.evaluate(() => ({ fig: document.body.classList.contains('fig-on') ? document.querySelector('[data-fig] img, .figimg img')?.naturalWidth ?? 0 : null, ask: document.querySelector('#ask')?.textContent.length || 0, res: !!document.querySelector('#panel .qc-res, #panel .qc-foot'), btn: document.querySelectorAll('#panel .qc-a button').length }));
+      if (q.fig ? pre.fig === null : pre.fig !== null) bad.push(`${s.id} figure pane (${pre.fig})`);
+      if (pre.res || pre.btn !== 3 || pre.ask < 10) bad.push(`${s.id} before the answer: ${JSON.stringify(pre)}`);
+      if (i === 2 || i === 3) { const k = s.choices.indexOf(pickI); await p.keyboard.press(String(k + 1)); await p.waitForTimeout(60); }   // by keys: 1 to 3
+      else {   // the answer pressed in the page, timed in the page: from the press to the second frame drawn after it (the result painted)
+        const dt = await p.evaluate((i) => new Promise((res) => { const t0 = performance.now(); document.querySelector(`#panel [data-choice="${i}"]`).click(); const ok = !!document.querySelector('.qc-res'); requestAnimationFrame(() => requestAnimationFrame(() => res(ok ? performance.now() - t0 : 1e9))); }), pickI);
         if (dt > 1000) slow.push(`${s.id} ${Math.round(dt)} ms`); }
-      const r = await p.evaluate(() => { const q = document.querySelector('.qresult'); return q && { verdict: q.querySelector('.verdict')?.textContent, ev: q.querySelector('.ev')?.textContent.length || 0, src: [...q.querySelectorAll('.src a')].map((a) => a.href), acs: q.querySelector('.acs')?.textContent, link: q.querySelector('.study-link')?.getAttribute('href'), answer: !!q.querySelector('.theanswer'), sel: __nav.chart.featureId, w: __nav.W && __nav.W.highlighted }; });
+      const r = await p.evaluate(() => { const q = document.querySelector('#panel .qc-res'); return q && { verdict: q.querySelector('.verdict')?.textContent.trim(), ev: [...q.querySelectorAll('.qc-why')].reduce((a, x) => a + x.textContent.length, 0), src: [...document.querySelectorAll('#panel .qc-src a')].map((a) => a.href), link: document.querySelector('#panel .qc-learn a')?.getAttribute('href'), answer: !!document.querySelector('#panel .qc-a .right') && !!q.querySelector('.qc-mine'), sel: __nav.chart.featureId, w: __nav.W && __nav.W.highlighted }; });
       const sv = await ts();
       if (!r) { bad.push(`${s.id}: no result`); await p.evaluate(() => __nav.test.next()); continue; }
       const m = /#study\/(\d)\/([a-z0-9-]+)$/.exec(r.link || ''), si = m ? await p.evaluate(([a, b]) => __nav.stepIndex(a, b), [m[1], m[2]]) : null;
       const stepName = m ? await p.evaluate(([a, i]) => __nav.PARTS.find((P) => P.id === a).steps[i]?.name, [m[1], si]) : null;
       if ((sv.answers[s.id] === s.answer) === wrong) bad.push(`${s.id}: marked wrong`);
       if (wrong ? !/Not quite/.test(r.verdict) || !r.answer : !/^Right/.test(r.verdict)) bad.push(`${s.id}: verdict "${r.verdict}"`);
-      if (r.ev < 20 || !r.src.length || r.src.some((u) => !/^https:\/\/|\/(airspace|airports|performance)\//.test(u)) || !(r.acs || '').includes(q.acs)) bad.push(`${s.id}: evidence/sources/ACS`);
-      if (!m || +m[1] !== q.part || stepName !== q.step) bad.push(`${s.id}: step link ${r.link} -> ${stepName}`);
+      if (r.ev < 20 || !r.src.length || r.src.some((u) => !/^https:\/\/|\/(airspace|airports|performance)\//.test(u)) || r.src.length < (q.fig ? 2 : 1)) bad.push(`${s.id}: evidence/sources`);
+      if (wrong ? !m || +m[1] !== q.part || stepName !== q.step : r.link) bad.push(`${s.id}: step link ${r.link} -> ${stepName}`);
       if (q.feature && (r.sel !== q.feature || r.w !== q.feature)) bad.push(`${s.id}: evidence ${q.feature} not lit (chart ${r.sel}, 3D ${r.w})`);
       if (i === 19) {                                                  // a reload half way: the place and the answers come back
         await p.reload(); await ready(p); await p.waitForTimeout(300);
-        const s2 = await ts(); ok(s2.at === 19 && s2.answered === 20 && !!(await p.$('.qresult')), `Test: a reload half way comes back to question 20, answered and marked (${s2.answered} answered)`);
+        const s2 = await ts(); ok(s2.at === 19 && s2.answered === 20 && !!(await p.$('#panel .qc-res')), `Test: a reload half way comes back to question 20, answered and marked (${s2.answered} answered)`);
       }
       await p.click('[data-act=next]'); await p.waitForTimeout(40);
     }
-    ok(!bad.length, 'Test: all 40 questions shown with their figure box or chart chip, marked right or wrong, with evidence, sources, ACS code and a link to the exact Study step; the evidence lights up on the chart and in 3D', bad.slice(0, 6).join('; '));
-    ok(!slow.length, 'Test: from Check to the explanation painted, under 1 s on every question (software graphics)', slow.join(', '));
+    ok(!bad.length, 'Test: all 40 questions shown, the FAA figure in its pane where there is one, marked right or wrong, with evidence and sources, and after a mistake a link to the exact Study step; the evidence lights up on the chart and in 3D', bad.slice(0, 6).join('; '));
+    ok(!slow.length, 'Test: from the click to the explanation painted, under 1 s on every question (software graphics)', slow.join(', '));
     ok(shuffledChoices.length >= 20, `Test: the choices are shuffled too (${shuffledChoices.length} of 40 not in the written order)`);
     await p.waitForFunction(() => location.hash === '#test/results', null, { timeout: 5000 }).catch(() => {});
     s = await ts(); const sv = await saved(p);
@@ -534,8 +533,8 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     ok(rv.due.length === 10 && rv.due.every((k) => wrongIds.has(k.slice(2))), `Review: the 10 missed questions are due (${rv.due.length})`);
     const firstKey = rv.cur && rv.cur.key;
     for (let k = 0; k < 10; k++) { rv = await p.evaluate(() => __nav.review.state()); const a = rv.cur.answer, w = k === 0;
-      await p.click(`.choices-q [data-choice="${w ? (a + 1) % 3 : a}"]`); await p.click('[data-act=rcheck]'); await p.waitForTimeout(60);
-      if (k === 0) ok(/Not quite/.test(await p.textContent('.qresult .verdict')) && /next visit/.test(await p.textContent('.qresult')), 'Review: a wrong answer says it comes back next visit');
+      await p.click(`#panel [data-choice="${w ? (a + 1) % 3 : a}"]`); await p.waitForTimeout(60);
+      if (k === 0) ok(/Not quite/.test(await p.textContent('.qc-res .verdict')) && /next visit/.test(await p.textContent('.qc-res')), 'Review: a wrong answer says it comes back next visit');
       await p.click('[data-act=rnext]'); await p.waitForTimeout(60); }
     rv = await p.evaluate(() => __nav.review.state());
     ok(rv.due.length === 0 && /Done for this visit/.test(await p.textContent('#panel h2')) && Object.values(rv.items).filter((x) => x.box === 1).length === 9 && rv.items[firstKey].box === 0, 'Review: after one visit, 9 moved up a box and the one answered wrong stays in the first box; nothing more is due in this visit');
@@ -622,7 +621,7 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     await p.click('[data-x=fly]'); await p.waitForFunction(() => !__nav.explore.state().flying, null, { timeout: 20000 }).catch(() => {});
     ok(/Done: 3 legs/.test(await p.textContent('#panel')), 'reduced motion: Fly it in 3D jumps through the three legs at once');
     await p.evaluate(() => { location.hash = 'test'; }); await p.waitForTimeout(200); await p.click('[data-act=start]'); await p.waitForTimeout(200);
-    const t0 = Date.now(); await p.evaluate(() => __nav.test.answer(__nav.test.state().answer)); await p.waitForSelector('.qresult'); const dt = Date.now() - t0;
+    const t0 = Date.now(); await p.evaluate(() => __nav.test.answer(__nav.test.state().answer)); await p.waitForSelector('.qc-res'); const dt = Date.now() - t0;
     ok(dt < 1000 && await p.evaluate(() => !__nav.S || !__nav.S.state().busy), `reduced motion: the answer shows at once and the views jump, no animation (${dt} ms)`);
     await b.close(); errs.push(...e);
   }
@@ -633,8 +632,8 @@ const answer = async (p, tc, nm) => { await p.fill('#m-tc', String(tc)); await p
     const sx = () => p.evaluate(() => document.scrollingElement.scrollWidth - innerWidth);
     if (!(await p.evaluate(() => document.body.classList.contains('sheet-open')))) { await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); }
     await p.tap('[data-act=start]'); await p.waitForTimeout(300);
-    const s = await p.evaluate(() => __nav.test.state()); await p.tap(`.choices-q [data-choice="${s.answer}"]`); await p.tap('[data-act=check]'); await p.waitForTimeout(300);
-    ok(await p.isVisible('.qresult') && await sx() <= 0, 'phone 375: a Test question answered, no sideways scroll');
+    const s = await p.evaluate(() => __nav.test.state()); await p.tap(`#panel [data-choice="${s.answer}"]`); await p.waitForTimeout(300);
+    ok(await p.isVisible('.qc-res') && await sx() <= 0, 'phone 375: a Test question answered, no sideways scroll');
     await p.evaluate(() => { location.hash = 'explore/route'; }); await p.waitForTimeout(500);
     if (!(await p.evaluate(() => document.body.classList.contains('sheet-open')))) { await p.tap('#sheetbar .toggle'); await p.waitForTimeout(350); }
     await p.tap('[data-preset=three]'); await p.waitForTimeout(300);

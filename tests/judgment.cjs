@@ -150,6 +150,8 @@ async function answer(p, bank, pickWrong) {
         }
         return out;
       });
+      // the head turns slowly on a slow machine: wait until the view stands still
+      const still = async () => { let a = null; for (let k = 0; k < 60; k++) { await p.waitForTimeout(400); const b = JSON.stringify(await sideProj()); if (b === a) return; a = b; } };
       const sideProj = () => p.evaluate(() => {
         const C = __cockpit, a = 80 * Math.PI / 180, e = 4 * Math.PI / 180, v = C.eye.clone().add(new C.eye.constructor(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)).multiplyScalar(60000));
         const q = v.project(C.farCam); return { x: (q.x + 1) / 2 * innerWidth, y: (1 - q.y) / 2 * innerHeight };
@@ -167,7 +169,7 @@ async function answer(p, bank, pickWrong) {
       ok(pos.every((q) => q.inView), `${name}: the storm is ahead, in the part of the windshield the panel leaves visible (core at ${pos[4].x.toFixed(0)}, ${pos[4].y.toFixed(0)})`);
       const during = await shot(`32-${name}-storm.png`);
       // look right, away from the storm: that sky stays clear. Then look back.
-      await p.evaluate(() => __cockpit.setLook(1.36, -0.07)); await p.waitForTimeout(1500);
+      await p.evaluate(() => __cockpit.setLook(1.36, -0.07)); await still();
       const sidePt = await sideProj();
       const sideStorm = await shot(`33-${name}-storm-right.png`);
       await p.evaluate(() => __cockpit.setLook(0, -9 * Math.PI / 180)); await p.waitForTimeout(500);
@@ -187,7 +189,7 @@ async function answer(p, bank, pickWrong) {
       ok(s.sky === 0 && s.ground === 0 && !s.visible, `${name}: the storm fades out completely`);
       const after = await shot(`34-${name}-clear-again.png`);
       // pixels: the storm darkens the storm sector; the sky to the right barely changes; afterwards it is clear again
-      await p.evaluate(() => __cockpit.setLook(1.36, -0.07)); await p.waitForTimeout(1500);
+      await p.evaluate(() => __cockpit.setLook(1.36, -0.07)); await still();
       const sideClear = await shot(`35-${name}-clear-right.png`);
       await p.evaluate(() => __cockpit.setLook(0, -9 * Math.PI / 180));
       const b64 = (f) => fs.readFileSync(f).toString('base64');

@@ -12,7 +12,7 @@ export function createStudy({ body, live, store, go }) {
   function home() {
     X?.leave?.(); cur = X = null; const nextP = PARTS.find((P) => count(P) < P.steps.length);
     body.innerHTML = `<section class="hm"><h1 tabindex="-1">Study</h1><p class="lede">${META.list}</p>
-      <div class="mt" role="progressbar" aria-label="Exercises done" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${nDone()}"><i style="width:${nDone() / all * 100}%"></i></div><p class="small">${nDone()} of ${all} exercises done</p>
+      <div class="mt" role="progressbar" aria-label="Exercises done" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${nDone()}"><i style="width:${nDone() / all * 100}%"></i></div><p class="small">${nDone()} of ${all} exercises done</p>${nextP ? `<p class="go"><a class="btn primary big" href="#study/${nextP.id}">${nDone() ? 'Continue with' : 'Start'} part ${no(nextP)}</a></p>` : ''}
       <ol class="parts">${PARTS.map((P) => { const n = count(P), ok = n === P.steps.length; return `<li><a href="#study/${P.id}" class="pc ${ok ? 'done' : ''} ${P === nextP ? 'next' : ''}"><span class="pp">${PIC[P.pic]()}</span><span class="pt"><b>Part ${no(P)}</b><strong>${esc(P.title)}</strong><span>${esc(P.goal)}</span><em>${ok ? 'Finished' : n ? `${n} of ${P.steps.length} done` : `${P.steps.length} exercises`}</em></span></a></li>`; }).join('')}</ol>
       ${nDone() === all ? `<p class="fin">${META.end}</p>` : ''}</section>`;
     focus(body.querySelector('h1'));

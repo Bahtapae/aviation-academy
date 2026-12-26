@@ -127,7 +127,7 @@ const path = require('path');
   const nz = await st(), nrun = await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run || null);
   ok(nz.i === 0 && nz.score.asked === 0 && nz.ids.join() !== tdeck.join() && !nrun, '"Start a new test instead" starts question 1 of a new order and drops the paused one');
   await p.evaluate(() => __c172.basics.exit()); await arrive();
-  ok(await p.evaluate(() => document.querySelector('#bstart [data-mode=test] small').textContent) === 'One question per part', 'a new test left before any answer leaves nothing to resume');
+  ok(await p.evaluate(() => document.querySelector('#bstart [data-mode=test] small').textContent) === '55 questions, 39 right to pass, about 30 minutes', 'a new test left before any answer leaves nothing to resume');
 
   // ---------- Test: labels hidden until the answer ----------
   await p.click('#bstart [data-mode=test]');

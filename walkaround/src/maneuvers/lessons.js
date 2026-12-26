@@ -17,7 +17,7 @@ const bankFor = (kt, r) => Math.atan((kt * .514444) ** 2 / 9.80665 / r) / D, rad
 // the moment in a flight when the airplane passes a heading, for the slider of the roll-out
 const steepAt = (() => { let L; return (h) => { const F = flight('steepR'); L ||= (() => { const a = []; let s = 0, p = F.at(F.marks.in).hdg; for (let t = F.marks.in; t < F.marks.out + 3; t += .1) { const q = F.at(t); s += wrap(q.hdg - p); p = q.hdg; a.push([s, t]); } return a; })(); return (L.find((x) => x[0] >= h) || L[L.length - 1])[1]; }; })();
 
-export const META = { list: 'Seventeen parts. You begin with straight flight, the takeoff, the traffic pattern and the landing, and you end with the exercises of the FAA’s flight test. First you see an exercise flown, then you decide, then you fly it yourself. This does not replace one minute with a flight instructor. But in the real airplane, you will know what comes next, and why.',
+export const META = { list: 'Seventeen parts, from straight flight to the exercises of the FAA’s flight test. You see it flown, you decide, then you fly it. It does not replace a flight instructor: it gets you ready for one.',
   end: '<b>You have done all seventeen parts.</b> Now take the test. <a class="btn primary" href="#test">Go to the test</a>', next: ['#test', 'Go to the test'], video: '../course/maneuvers/#video-mn-', have: typeof __VIDS__ === 'undefined' ? null : __VIDS__, test: { sec: 'maneuvers', pre: 'mn', n: 45, about: 'questions about flying: the four basics, takeoff, traffic pattern, landing, slow flight, stalls, spins, wind, steep turns, short and soft fields, instruments and emergencies' } };
 
 export const PARTS = [

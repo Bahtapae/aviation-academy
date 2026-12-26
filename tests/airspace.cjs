@@ -126,6 +126,11 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) =
     s = await sstep(p);
     ok(part === '#study/1' && s.part === 1 && s.step === 0 && s.kind === 'look', `part 1 opens at its first look (${s.kind} ${s.step})`);
     ok(await p.evaluate(() => document.querySelector('#panel [data-act="back"]').disabled), 'first step: Back is off');
+    // every part begins with a guess: something to do first, then the text
+    const g0 = await p.evaluate(() => ({ n: document.querySelectorAll('#panel [data-guess]').length, say: document.querySelector('#panel').textContent.includes(__as.content.PARTS[0].intro[0].say), a: __as.content.PARTS.map((P) => P.guess && P.guess.c.length === 3 && P.guess.a >= 0 && P.guess.a < 3) }));
+    ok(g0.n === 3 && !g0.say && g0.a.every(Boolean), 'the first thing in part 1 is a question with 3 answers, the text is not there yet; all parts have one');
+    await p.click('#panel [data-guess="0"]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => /Not quite/.test(document.querySelector('#panel .verdict').textContent) && !!document.querySelector('#panel .qc-a .right') && !!document.querySelector('#panel .qc-a .wrong') && document.querySelector('#panel').textContent.includes(__as.content.PARTS[0].intro[0].say)), 'a wrong guess: the right one is marked, and the text is the reason');
     // the looks: each moves both views and lights its piece
     const looks = s.steps - 4;
     for (let i = 1; i < looks; i++) {
@@ -188,7 +193,7 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) =
     const sv = await saved(p);
     ok(sv && sv.v === 1 && sv.study['1'].worked === true && sv.study['1'].own.right === true, 'saved under aviation-academy-airspace-v1');
     // a step left half way is where a part opens again
-    await p.click('#panel .part:nth-child(2) .btn'); await settled(p, 200); await p.click('#panel [data-act="next"]'); await p.waitForTimeout(200);
+    await p.click('#panel .part:nth-child(2) .btn'); await settled(p, 200); await p.click('#panel [data-act="tell"]'); ok(await p.evaluate(() => document.querySelector('#panel .say').textContent === __as.content.PARTS[1].intro[0].say), '"Just tell me" shows the text without a guess'); await p.click('#panel [data-act="next"]'); await p.waitForTimeout(200);
     const at = (await sstep(p)).step;
     await p.reload(); await ready(p); await settled(p, 200);
     ok((await sstep(p)).part === 2 && (await sstep(p)).step === at, `a reload in part 2 opens it at step ${at + 1} again`);
@@ -289,7 +294,7 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) =
     ok(s.bar >= 36, `${w}x${h}: the buttons on the picture are ${Math.round(s.bar)} px tall`);
     await p.click('.qpic [data-v=chart]'); await p.waitForTimeout(250); const c = await look(); await p.click('.qpic [data-v=big]'); await p.waitForTimeout(250); const g = await look(); ok(c.chart > h * .25 && g.chart > h * .6, `${w}x${h}: the chart instead of the 3D view (${Math.round(c.chart)} px), and bigger (${Math.round(g.chart)} px)`);
     await p.click('.qpic [data-v=big]'); await p.click('.qpic [data-v="3d"]'); await p.waitForTimeout(250);
-    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : '#panel [data-act="next"]'); await p.waitForTimeout(120); }
+    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : k === 'look' && await shown(p, '#panel [data-act="tell"]') ? '#panel [data-act="tell"]' : '#panel [data-act="next"]'); await p.waitForTimeout(120); }
     s = await p.evaluate(() => ({ min: Math.min(...[...document.querySelectorAll('#panel .qc-a button')].map((x) => x.getBoundingClientRect().height)), over: document.documentElement.scrollWidth - innerWidth }));
     ok((await sstep(p)).kind === 'guided' && s.min >= 44 && s.over <= 0, `${w}x${h} Study: choices ${Math.round(s.min)} px tall, no sideways scroll`);
     await p.goto('http://site.test/airspace/#test'); await ready(p); await settled(p);
@@ -305,7 +310,7 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) =
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/airspace/#study/1'); await ready(p);
     ok(await p.evaluate(() => document.body.classList.contains('no3d')) && await shown(p, '#modes') && await shown(p, '#panel') && await shown(p, '#chartcard'), 'no WebGL, Study: title with the modes, the panel and the chart');
-    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : '#panel [data-act="next"]'); await p.waitForTimeout(80); }
+    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : k === 'look' && await shown(p, '#panel [data-act="tell"]') ? '#panel [data-act="tell"]' : '#panel [data-act="next"]'); await p.waitForTimeout(80); }
     const gk = await p.evaluate(() => __as.content.PARTS[0].guided.answer);
     await p.click(`#panel [data-choice="${gk}"]`); await p.waitForTimeout(200);
     const nHi = await p.evaluate(() => __as.content.PARTS[0].guided.ev.hi);

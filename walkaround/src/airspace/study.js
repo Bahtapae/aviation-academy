@@ -22,14 +22,16 @@ export function createStudy(ctx) {
     cur.part = null;
     ctx.applyScene({ piece: 'all', plane: null, show: [] }, { hi: null });
     const n = PARTS.length, done = PARTS.filter((P) => prog(P.id).own).length;
-    const best = store.data.testBest;
+    const best = store.data.testBest, began = (pr) => pr.step > 0 || pr.looks || pr.worked, next = PARTS.find((P) => !prog(P.id).own) || PARTS[0];
+    // the next part first: its orange button stands above the list. Only that part says more than its name.
     body.innerHTML = `<div class="phead"><span class="chip">Study</span><span class="count">${done} of ${n} parts done</span></div>
       <h2 tabindex="-1">Learn it a part at a time</h2>
-      <p class="lede">Each part shows you round the 3D airspace and the chart, works one example step by step, then lets you try one with clues and one on your own.</p>
-      <ol class="parts">${PARTS.map((P) => { const pr = prog(P.id), started = pr.step > 0 || pr.looks || pr.worked;
-        return `<li class="part ${pr.own ? 'done' : ''}"><div class="pt"><span class="pn">Part ${esc(P.id)}</span><h3>${esc(P.title)}</h3></div>
-          <p>${esc(P.goal)}</p>${ticks(pr)}
-          <a class="btn ${pr.own ? '' : 'primary'}" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${pr.own ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
+      <p class="lede">You see it, you try one with clues, then one on your own.</p>
+      <a class="btn primary go1" href="#study/${esc(next.id)}">${done === n ? 'Go over part 1 again' : `${began(prog(next.id)) ? 'Continue' : 'Start'} part ${esc(next.id)}`}</a>
+      <ol class="parts">${PARTS.map((P) => { const pr = prog(P.id), started = began(pr), now = P === next && done < n;
+        return `<li class="part ${pr.own ? 'done' : ''} ${now ? 'now' : 'brief'}"><div class="pt"><span class="pn">Part ${esc(P.id)}</span><h3>${esc(P.title)}</h3></div>
+          ${now ? `<p>${esc(P.goal)}</p>` : ''}${started ? ticks(pr) : ''}
+          <a class="btn" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${pr.own ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
       <div class="totest"><div><h3>Ready to check yourself?</h3><p>${best != null ? `Your best in the test: ${best} of ${ctx.BANK.length}.` : `The test has ${ctx.BANK.length} questions, the kind most likely on the FAA knowledge test.`}</p></div><a class="btn" href="#test">Take the test</a></div>`;
     focusQuiet(body.querySelector('h2')); ctx.top();
   }
@@ -62,9 +64,17 @@ export function createStudy(ctx) {
     let main = '', foot = '';
     const back = `<button type="button" data-act="back" ${cur.step === 0 ? 'disabled' : ''}>Back</button>`;
     if (s.kind === 'look') {
-      const nLooks = P.intro.length;
+      const nLooks = P.intro.length, G = s.i === 0 && P.guess, g = G ? pr.guess : null;
+      // every part begins with a guess: something to do first, then the text. A guess is not scored
+      if (G && !pr.looks && g == null) {
+        main = `<span class="chip">Your guess first</span>${C.ask(G.q, { id: 'ask' })}${C.todo('What do you think? Pick one answer. It does not count.')}${C.answers(G.c.map((t, k) => ({ t, k })), { at: 'data-guess', label: 'ask' })}`;
+        foot = `${back}<button type="button" data-act="tell">Just tell me</button>`;
+      } else if (G && g != null && g >= 0) {
+        main = `<span class="chip">Your guess first</span>${C.ask(G.q, { id: 'ask' })}${C.answers(G.c.map((t, k) => ({ t, k, right: k === G.a })), { at: 'data-guess', picked: g, done: true, label: 'ask' })}${C.result({ ok: g === G.a, mine: g === G.a ? '' : esc(G.c[g]), truth: g === G.a ? '' : esc(G.c[G.a]), why: esc(s.look.say) })}`;
+        foot = `${back}<button type="button" class="primary" data-act="next" data-primary>Next</button>`;
+      } else {
       main = `<span class="chip">Look ${s.i + 1} of ${nLooks}</span><h2 tabindex="-1">${esc(P.title)}</h2>${s.i === 0 ? `<p class="goal">${esc(P.goal)}</p>` : ''}<p class="say">${esc(s.look.say)}</p>`;
-      foot = `${back}<button type="button" class="primary" data-act="next" data-primary>Next</button>`;
+      foot = `${back}<button type="button" class="primary" data-act="next" data-primary>Next</button>`; }
     } else if (s.kind === 'worked') {
       const W = P.worked, n = W.steps.length, shown = Math.min(cur.shown, n), withAnswer = cur.shown > n;
       main = `<span class="chip">Worked example</span>${factsHtml(W.facts, W.scene?.time)}${C.ask(W.ask, { id: '' })}
@@ -90,7 +100,7 @@ export function createStudy(ctx) {
         ${ticks(pr)}`;
       foot = `${back}<a class="btn" href="#test">Take the test</a>${next ? `<a class="btn primary" href="#study/${esc(next.id)}" data-primary>Next part</a>` : '<a class="btn primary" href="#study" data-primary>All parts</a>'}`;
     }
-    body.innerHTML = `<div class="qc has-pic" ${/guided|own/.test(s.kind) && pr[s.kind] ? 'data-done' : ''}>${head}${main}${C.foot(foot)}</div>`;
+    body.innerHTML = `<div class="qc has-pic" ${/guided|own/.test(s.kind) && pr[s.kind] || s.kind === 'look' && pr.guess != null ? 'data-done' : ''}>${head}${main}${C.foot(foot)}</div>`;
   }
 
   // ---------------------------------------------------------------- actions
@@ -112,14 +122,20 @@ export function createStudy(ctx) {
     live.textContent = right ? 'Right. ' + (Array.isArray(Q.choices[Q.answer]) ? Q.choices[Q.answer][1] : '') : 'Not quite. The right answer: ' + (Array.isArray(Q.choices[Q.answer]) ? Q.choices[Q.answer][0] : '');
     draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
+  function guess(i) {
+    const G = cur.part.guess, pr = prog(cur.part.id); if (!G || pr.guess != null) return; pr.guess = i; store.save();
+    live.textContent = i < 0 ? '' : (i === G.a ? 'Right. ' : `Not quite. The right answer: ${G.c[G.a]}. `) + cur.part.intro[0].say;
+    draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
+  }
   function again() { const s = steps()[cur.step]; delete prog(cur.part.id)[s.kind]; store.save(); cur.picked = null; cur.clues = 0; ctx.evidence(null); live.textContent = ''; draw(); focusQuiet(body.querySelector('h2')); }
   function clue() { const Q = cur.part.guided; if (cur.clues < (Q.clues || []).length) { cur.clues++; live.textContent = `Clue ${cur.clues}: ${Q.clues[cur.clues - 1]}`; draw(); focusQuiet(body.querySelector('[data-act="clue"]') || body.querySelector('[data-primary]')); } }
   body.addEventListener('click', (e) => {
     if (ctx.mode() !== 'study' || !cur.part) return;
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.choice != null) return pick(+b.dataset.choice);
+    if (b.dataset.guess != null) return guess(+b.dataset.guess);
     if (b.dataset.go != null) return go(+b.dataset.go);
-    ({ next: () => go(cur.step + 1), back: () => go(cur.step - 1), more, again, clue })[b.dataset.act]?.();
+    ({ next: () => go(cur.step + 1), back: () => go(cur.step - 1), tell: () => guess(-1), more, again, clue })[b.dataset.act]?.();
   });
   // Enter does the main button (A B C or 1 2 3 pick an answer: qcard.js keys)
   function key(e) {
@@ -128,5 +144,5 @@ export function createStudy(ctx) {
     return false;
   }
   const state = () => { if (!cur.part) return { home: true }; const s = steps()[cur.step]; return { part: cur.part.id, step: cur.step, steps: steps().length, kind: s.kind, shown: cur.shown, picked: cur.picked, clues: cur.clues, saved: { ...prog(cur.part.id) } }; };
-  return { home, open, key, state, next: () => go(cur.step + 1), back: () => go(cur.step - 1), go, more, pick, clue, again, get part() { return cur.part; } };
+  return { home, open, key, state, next: () => go(cur.step + 1), back: () => go(cur.step - 1), go, more, pick, guess, clue, again, get part() { return cur.part; } };
 }

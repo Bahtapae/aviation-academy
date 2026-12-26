@@ -352,7 +352,7 @@ export function createUI() {
     if (d.tryat) { W.bagSel = null; return moveBag('duffel', d.tryat); }
     if (d.rec) return edit('rec', () => (W.S.record = d.rec));
     if (d.pset) { const [k, v] = d.pset.split(':'); return edit('pset:' + k, () => (W.P[k] = v === 'true' ? true : v === 'false' ? false : v)); }
-    if (d.term) { if (cur && !cur.st.extra.includes(d.term) && !(cur.step.terms || []).includes(d.term)) cur.st.extra.push(d.term); return renderStudy(); }
+    if (d.term) { if (cur) cur.st.defs = true; if (cur && !cur.st.extra.includes(d.term) && !(cur.step.terms || []).includes(d.term)) cur.st.extra.push(d.term); return renderStudy(); }
     if (d.step != null) return goStep(+d.step);
     if (d.calc != null) return calcChoose(+d.calc);
     if (d.pred != null) return predChoose(+d.pred);
@@ -565,11 +565,12 @@ export function createUI() {
     let h = `<div class="phead"><p class="eyebrow">Study · Skill ${L.n} of ${LESSONS.length}: ${esc(L.title)}</p><div class="pbtns">${cur.fromTest ? '<button type="button" data-act="backtest">Back to the test</button>' : ''}<button type="button" data-act="book">Handbook</button><button type="button" data-act="menu">All skills</button></div></div>`;
     h += `<ol class="steps" aria-label="Steps of this skill">${L.steps.map((x, k) => `<li><button type="button" data-step="${k}" class="${k === i ? 'now' : doneSet.has(k) ? 'done' : ''}" aria-label="Step ${k + 1}: ${esc(x.title)}${doneSet.has(k) ? ', done' : ''}" ${k === i ? 'aria-current="step"' : ''}>${k + 1}</button></li>`).join('')}</ol>`;
     h += `<span class="tag ${L.final ? 'final' : s.k}">${L.final ? 'Departure decision · ' : ''}${KIND[s.k]}</span><h2>${esc(s.title)}</h2>`;
-    if (i === 0) h += `<p class="intro">${esc(L.intro)}</p>`;
-    if (s.body) h += `<div class="body"><p>${terms(s.body)}</p></div>`;
+    // something to do comes before the text: on a step with a task on the airplane, the task stands first
+    const first = s.k === 'see' && s.task, text = `${i === 0 ? `<p class="intro">${esc(L.intro)}</p>` : ''}${s.body ? `<div class="body"><p>${terms(s.body)}</p></div>` : ''}`;
+    h += first ? `${kindHTML(s, st)}<h3 class="qc-step">What you see</h3>${text}` : text;
     const defs = [...(s.terms || []), ...st.extra];
-    if (defs.length) h += `<div class="defs" aria-label="Terms">${defs.map((k) => `<p><b>${esc(TERMS[k].t)}:</b> ${esc(TERMS[k].d)} <span class="pnote">(${esc(TERMS[k].src)})</span></p>`).join('')}</div>`;
-    h += kindHTML(s, st);
+    if (defs.length) h += `<details class="defs" ${st.extra.length || st.defs ? 'open' : ''}><summary>The words: ${defs.map((k) => esc(TERMS[k].t)).join(', ')}</summary>${defs.map((k) => `<p><b>${esc(TERMS[k].t)}:</b> ${esc(TERMS[k].d)} <span class="pnote">(${esc(TERMS[k].src)})</span></p>`).join('')}</details>`;
+    if (!first) h += kindHTML(s, st);
     h += editorsHTML();
     h += `<p class="src"><a href="https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf" target="_blank" rel="noopener">Private Pilot ACS (FAA-S-ACS-6C)</a>, task PA.I.F Performance and Limitations: ${L.acs}. Sources: ${srcHTML(LESSON_SRC[L.id] || [])}</p>`;
     const last = i + 1 >= L.steps.length, nextL = LESSONS[LESSONS.indexOf(L) + 1];

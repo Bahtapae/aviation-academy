@@ -23,6 +23,7 @@ export const PARTS = [
   // ================================================================ 1
   { id: 1, title: 'Airspace classes: A, B, C, D, E and G',
     goal: 'Find where each class starts and stops, read it on the chart, and know what you need to go in.',
+    guess: { q: 'You fly over open land, far away from any tower. Do you have to call someone on the radio first?', c: ['Yes, the nearest tower', 'No, nobody', 'Yes, and I have to wait for a clearance'], a: 1 },
     skills: ['class-e-g', 'class-d', 'class-c', 'class-b', 'veil', 'class-a'],
     srcs: [S('AIM 3-2 (Classes A to E)', AIM(3, 2)), S('AIM 3-3 (Class G)', AIM(3, 3)), S('14 CFR 91.129 (Class D)', CFR('91.129')),
       S('14 CFR 91.130 (Class C)', CFR('91.130')), S('14 CFR 91.131 (Class B)', CFR('91.131')), S('14 CFR 91.135 (Class A)', CFR('91.135')),
@@ -88,6 +89,7 @@ export const PARTS = [
   // ================================================================ 2
   { id: 2, title: 'VFR weather minimums',
     goal: 'Know how much visibility and how much room from the clouds you need in each class, and what changes near an airport.',
+    guess: { q: 'You fly at 4,500 feet, and there is a cloud above you. How far below it must you stay?', c: ['500 feet', '100 feet', '2,000 feet'], a: 0 },
     skills: ['wx-e', 'wx-cd', 'wx-b', 'wx-g', 'wx-high', 'wx-surface', 'svfr'],
     srcs: [S('14 CFR 91.155 and 91.157 (Part 91, Subpart B)', SUBB), S('AIM 3-1-4 (Basic VFR weather minimums)', AIM(3, 1))],
     intro: [
@@ -151,6 +153,7 @@ export const PARTS = [
   // ================================================================ 3
   { id: 3, title: 'Special use airspace and TFRs',
     goal: 'Tell prohibited, restricted, warning, military operations and alert areas apart, and plan round a temporary flight restriction.',
+    guess: { q: 'On the chart you see P-901, a prohibited area. May you fly through it?', c: ['Yes, when I tell them on the radio', 'Yes, but only by day', 'Not without an authorization'], a: 2 },
     skills: ['prohibited', 'restricted', 'warning', 'moa', 'alert', 'tfr'],
     srcs: [S('AIM 3-4 (Special use airspace)', AIM(3, 4)), S('AIM 3-5-3 (Temporary flight restrictions)', AIM(3, 5)), S('14 CFR 91.133 (restricted and prohibited areas)', CFR('91.133')),
       S('14 CFR 91.137 (TFRs)', CFR('91.137')), S('14 CFR Part 73 (special use airspace)', P73), S('14 CFR 91.159 (Part 91, Subpart B)', SUBB)],
@@ -215,6 +218,7 @@ export const PARTS = [
   // ================================================================ 4
   { id: 4, title: 'Rules that come with airspace: speed, cruising altitude, NOTAMs',
     goal: 'Know the speed limits, pick a VFR cruising altitude for your course, and check the NOTAMs before you go.',
+    guess: { q: 'You fly below 10,000 feet. Is there a speed limit?', c: ['No, the sky has no speed limits', 'Yes, 250 knots', 'Only close to an airport'], a: 1 },
     skills: ['speed', 'cruise-alt', 'notam'],
     srcs: [S('14 CFR 91.117 (speed limits)', CFR('91.117')), S('14 CFR 91.103 and 91.159 (Part 91, Subpart B)', SUBB), S('AIM 5-1-3 (the NOTAM system)', AIM(5, 1)),
       S('AIM 3-4-9 (special use airspace status)', AIM(3, 4)), S('AIM 3-5-3 (TFRs)', AIM(3, 5))],
@@ -279,6 +283,7 @@ export const PARTS = [
   // ================================================================ 5
   { id: 5, title: 'Boundary decisions: go, ask first, or stay out',
     goal: 'At each boundary, decide quickly: go, ask first, or stay out.',
+    guess: { q: 'In front of you is an alert area. What do you do before you fly in?', c: ['I may fly in without asking', 'I ask first', 'I stay out'], a: 0 },
     skills: ['decide-go', 'decide-ask', 'decide-out'],
     srcs: [S('AIM 3-2 (Classes A to E)', AIM(3, 2)), S('AIM 3-4 (Special use airspace)', AIM(3, 4)), S('14 CFR 91.129 (Class D)', CFR('91.129')),
       S('14 CFR 91.131 (Class B)', CFR('91.131')), S('14 CFR 91.133 (restricted and prohibited areas)', CFR('91.133')), S('14 CFR 91.135 (Class A)', CFR('91.135')),
@@ -341,6 +346,7 @@ export const PARTS = [
   // ================================================================ 6
   { id: 6, title: 'If a military airplane intercepts you',
     goal: 'Know the signals of the jet beside you, answer them, and do the four steps without waiting.',
+    guess: { q: 'A military jet flies up beside your wing. What do you do first?', c: ['I turn away from it, fast', 'I go down and land', 'I fly on calmly and watch it'], a: 2 },
     skills: ['intercept-signals', 'intercept-steps'],
     srcs: [S('AIM 5-6-13 (Interception Procedures)', AIM(5, 6)), S('AIM 5-6-14 (Interception Signals)', AIM(5, 6)), S('AIM 3-5-3 (Temporary Flight Restrictions)', AIM(3, 5)), S('AIM 3-5-7 and 3-5-8 (Special Flight Rules Areas)', AIM(3, 5)), S('14 CFR 91.161 (course for flights around Washington, DC)', 'https://www.ecfr.gov/current/title-14/section-91.161')],
     intro: [

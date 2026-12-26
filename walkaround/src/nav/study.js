@@ -81,17 +81,19 @@ export function createStudy(ctx) {
   function home() { showFig(null);
     stopAct(); cur.part = null; ctx.tools?.step(null, null, {});
     ctx.scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' }, plotter: null });
-    const live1 = PARTS.filter((p) => !p.soon), done = live1.filter((P) => isDone(P, prog(P.id))).length;
+    const live1 = PARTS.filter((p) => !p.soon), done = live1.filter((P) => isDone(P, prog(P.id))).length, next = live1.find((P) => !isDone(P, prog(P.id))) || PARTS[0], all = done === live1.length;
+    // the next part first: its orange button stands above the list. Only that part says more than its name.
     body.innerHTML = `<div class="phead"><span class="chip">Study</span><span class="count">${done} of ${PARTS.length} parts done</span></div>
       <h2 tabindex="-1">One trip, a part at a time</h2>
-      <p class="lede">Every part works on the same trip: Aviationary Field to Cedar Flats through Ridge Pass, with the chart and the land side by side.</p>
+      <p class="lede">One trip through all parts: from Aviationary Field to Cedar Flats.</p>
+      <a class="btn primary go1" href="#study/${esc(next.id)}">${all ? 'Go over part 1 again' : `${(prog(next.id).step || 0) > 0 ? 'Continue' : 'Start'} part ${esc(next.id)}`}<small>about ${next.minutes} minutes</small></a>
       <ol class="parts">${PARTS.map((P) => {
         if (P.soon) return `<li class="part soon"><div class="pt"><span class="pn">Part ${esc(P.id)}</span><h3>${esc(P.title)}</h3></div><p>${esc(P.goal)}</p><p class="muted">Being built: comes with ${esc(P.soon)}.</p></li>`;
-        const pr = prog(P.id), started = (pr.step || 0) > 0, fin = isDone(P, pr), at = P.steps[pr.step || 0];
-        return `<li class="part ${fin ? 'done' : ''}"><div class="pt"><span class="pn">Part ${esc(P.id)} · ${P.minutes} min</span><h3>${esc(P.title)}</h3></div>
-          <p>${esc(P.goal)}</p>${ticks(P, pr)}
+        const pr = prog(P.id), started = (pr.step || 0) > 0, fin = isDone(P, pr), at = P.steps[pr.step || 0], now = P === next && !all;
+        return `<li class="part ${fin ? 'done' : ''} ${now ? 'now' : 'brief'}"><div class="pt"><span class="pn">Part ${esc(P.id)} · ${P.minutes} min</span><h3>${esc(P.title)}</h3></div>
+          ${now ? `<p>${esc(P.goal)}</p>` : ''}${started || fin ? ticks(P, pr) : ''}
           ${started && !fin ? `<p class="muted">You stopped at step ${(pr.step || 0) + 1}: ${esc(at.name)}. ${minsSpent(pr) ? `${minsSpent(pr)} min so far.` : ''}</p>` : ''}
-          <a class="btn ${fin ? '' : 'primary'}" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${fin ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
+          <a class="btn" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${fin ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
       ${ctx.homeExtra ? ctx.homeExtra() : ''}
       <div class="totest"><div><h3>The words</h3><p>Course, heading, track, variation and the rest: short definitions with their FAA source.</p></div><a class="btn" href="#words">Words</a></div>
       <div class="totest"><div><h3>Look around first?</h3><p>In Explore, pick any symbol on the chart or anything in 3D: the other view finds it.</p></div><a class="btn" href="#explore">Explore</a></div>`;

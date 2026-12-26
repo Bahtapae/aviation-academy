@@ -149,6 +149,12 @@ body:not([data-mode=explore]) #hint{bottom:18px}
 #panel .part h3{margin:0;font:600 16px var(--display);color:var(--ink);text-transform:none;letter-spacing:-.01em}
 #panel .part p{margin:4px 0;font-size:13.5px;color:var(--ink)}
 #panel .part .btn{margin-top:2px}
+.go1{display:inline-flex;flex-direction:column;align-items:center;gap:1px;min-width:190px;margin:4px 0 2px}
+.go1 small{font-size:12px;font-weight:550;opacity:.85}
+.part.brief{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 12px}
+.part.brief .pt{gap:2px 10px}
+.part.brief .ticks,.part.brief p{grid-column:1/-1;order:3}
+#panel .part.brief .btn{margin:0;min-height:34px;padding:5px 12px;font-size:13px}
 .totest{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:rgba(21,101,168,0.08);border:1px solid rgba(21,101,168,0.25)}
 #panel .totest h3{margin:0;color:var(--ink);text-transform:none;letter-spacing:0;font-size:14.5px}
 #panel .totest p{margin:2px 0 0;font-size:13px;color:var(--muted)}

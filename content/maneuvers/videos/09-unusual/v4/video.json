@@ -1,0 +1,653 @@
+{
+ "id": "mn-9-v4",
+ "module": 9,
+ "n": 4,
+ "type": "The trap",
+ "title": "Nose low: power off, wings, then pull",
+ "music": 3,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "WARN",
+   "chapter": "It gets fast",
+   "about": "3D: nose low in the cloud, fast",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseLow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      5
+     ],
+     [
+      "@end",
+      "see+.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35,
+      "sx": 0.15
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       400,
+       470
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "alt",
+       "bank"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Now the dangerous one. The airspeed grows:-0.06",
+       "@a1>Now the dangerous one. The airspeed grows: {110|one hundred ten},-0.06"
+      ],
+      "text": "110 knots",
+      "xy": [
+       1605,
+       290
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>Now the dangerous one. The airspeed grows: {110|one hundred ten},-0.06",
+       "@end"
+      ],
+      "text": "120 knots",
+      "xy": [
+       1605,
+       290
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>Now the dangerous one. The airspeed grows: {110|one hundred ten}, {120|one hundred twenty}. The altimeter runs down. One wing is deep. The airplane goes down in a circle, tighter and tighter. This is-0.06",
+       "@end"
+      ],
+      "text": "The spiral",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now the dangerous one. The airspeed grows: {110|one hundred ten}, {120|one hundred twenty}. The altimeter runs down. One wing is deep. The airplane goes down in a circle, tighter and tighter. This is the spiral that you know from the steep turns.",
+     "cite": [
+      "afh5",
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Do not pull yet",
+   "about": "3D: the spiral from the side when the pilot only pulls",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "steepSpiral",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "pull-.5"
+     ],
+     [
+      "@end",
+      "end-2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35,
+      "sx": 0.15
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       200,
+       470
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "g",
+       "bank",
+       "alt"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@b1>What do your hands want to do? Pull. The ground comes closer, and everybody wants to pull. But while the wing is low, your pull goes to the side. The circle gets tighter,+0.04",
+         null
+        ],
+        "k": "g"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>What do your hands want to do? Pull. The ground comes closer, and everybody wants to pull.-0.06",
+       "@end"
+      ],
+      "text": "Do not pull yet!",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What do your hands want to do? Pull. The ground comes closer, and everybody wants to pull. But while the wing is low, your pull goes to the side. The circle gets tighter, the load grows, and you still go down.",
+     "cite": [
+      "afh5",
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Power off, wings level",
+   "about": "3D: power off, the wings come level",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseLow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "power-.8"
+     ],
+     [
+      "@c1>So you do it in this order.+0.04",
+      "power"
+     ],
+     [
+      "@c1>So you do it in this order. One: power off. The engine must not make you even faster.+0.04",
+      "wings"
+     ],
+     [
+      "@end",
+      "wings+3.2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.18
+     }
+    ],
+    "fog": 1,
+    "arrows": [
+     {
+      "t": [
+       "@c1>So you do it in this order. One: power off. The engine must not make you even faster. Two: level the wings.-0.06",
+       null
+      ],
+      "kind": "lift",
+      "L": 6
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       240,
+       800
+      ],
+      "t": 0.05,
+      "fs": 72,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Power off",
+        "t": "@c1>So you do it in this order. One:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Wings level",
+        "t": "@c1>So you do it in this order. One: power off. The engine must not make you even faster. Two:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So you do it in this order. One: power off. The engine must not make you even faster. Two: level the wings. Now your lift points up again, and not to the side.",
+     "cite": [
+      "ifh7",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Now pull, softly",
+   "about": "3D from the side: the nose comes up slowly",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseLow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "nose-.4"
+     ],
+     [
+      "@end",
+      "nose+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.4,
+      "sx": 0.15
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       200,
+       470
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "pitch",
+       "g",
+       "alt"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And only now, three: raise the nose.-0.06",
+       "@end"
+      ],
+      "text": "3: raise the nose, softly",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And only now, three: raise the nose. Softly! You are fast, and a hard pull can break the airplane. If you pull too hard, the wing can even stall at this high speed. Pull a little, and wait. The nose comes up, the altimeter gets slower, and stops.",
+     "cite": [
+      "ifh7",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "The two orders",
+   "about": "Two boxes, each with the Cessna (nose high, nose low) and the three steps in their order",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"150\" y=\"150\" width=\"770\" height=\"750\" rx=\"24\" fill=\"#fff\"/><rect x=\"1000\" y=\"150\" width=\"770\" height=\"750\" rx=\"24\" fill=\"#fff\"/><g transform=\"translate(535 425) rotate(-20) scale(0.85)\"><path d=\"M-204 -14L-232 -106H-190L-132 -32Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-222 -74L-232 -106H-190L-167 -74Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 22L156 58\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"159\" cy=\"68\" r=\"12\" fill=\"#16202B\"/><path d=\"M133.5 60q6.0 -15 27.0 -12.0q19.5 3.0 19.5 13.5q-3.0 9.0 -22.5 9.0h-12.0q-12.0 0 -12.0 -10.5z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30L-2 62\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"1\" cy=\"72\" r=\"15\" fill=\"#16202B\"/><path d=\"M-29.0 64q7.2 -18 32.4 -14.4q23.400000000000002 3.6 23.400000000000002 16.2q-3.6 10.799999999999999 -27.0 10.799999999999999h-14.4q-14.4 0 -14.4 -12.6z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-212 -18C-130 -34 -76 -44 -46 -54L-16 -86H54C74 -76 88 -56 98 -42L170 -32C192 -26 196 12 170 22L84 36H-30C-110 26 -172 8 -212 0Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-206 0C-110 26 -60 30 -30 34H84L170 20C178 16 184 10 186 2C80 12 -80 12 -206 0Z\" fill=\"#1D5FA8\"/><path d=\"M-8 -76L-34 -46H16V-76ZM28 -76V-46H86C78 -60 68 -74 54 -76Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#16202B\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"-46\" y=\"-104\" width=\"140\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-244\" y=\"-26\" width=\"74\" height=\"13\" rx=\"6.5\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M186 -26Q212 -8 186 10Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"198\" cy=\"-8\" rx=\"9\" ry=\"84\" fill=\"#16202B\" fill-opacity=\".16\"/></g><g transform=\"translate(1405 435) rotate(20) scale(0.85)\"><path d=\"M-204 -14L-232 -106H-190L-132 -32Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-222 -74L-232 -106H-190L-167 -74Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 22L156 58\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"159\" cy=\"68\" r=\"12\" fill=\"#16202B\"/><path d=\"M133.5 60q6.0 -15 27.0 -12.0q19.5 3.0 19.5 13.5q-3.0 9.0 -22.5 9.0h-12.0q-12.0 0 -12.0 -10.5z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30L-2 62\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"1\" cy=\"72\" r=\"15\" fill=\"#16202B\"/><path d=\"M-29.0 64q7.2 -18 32.4 -14.4q23.400000000000002 3.6 23.400000000000002 16.2q-3.6 10.799999999999999 -27.0 10.799999999999999h-14.4q-14.4 0 -14.4 -12.6z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-212 -18C-130 -34 -76 -44 -46 -54L-16 -86H54C74 -76 88 -56 98 -42L170 -32C192 -26 196 12 170 22L84 36H-30C-110 26 -172 8 -212 0Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-206 0C-110 26 -60 30 -30 34H84L170 20C178 16 184 10 186 2C80 12 -80 12 -206 0Z\" fill=\"#1D5FA8\"/><path d=\"M-8 -76L-34 -46H16V-76ZM28 -76V-46H86C78 -60 68 -74 54 -76Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#16202B\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"-46\" y=\"-104\" width=\"140\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-244\" y=\"-26\" width=\"74\" height=\"13\" rx=\"6.5\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M186 -26Q212 -8 186 10Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"198\" cy=\"-8\" rx=\"9\" ry=\"84\" fill=\"#16202B\" fill-opacity=\".16\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Nose high",
+      "xy": [
+       535,
+       225
+      ],
+      "kind": "plain",
+      "fs": 70,
+      "color": "#1D5FA8"
+     },
+     {
+      "t": [
+       "@e1>When the speed is normal again, bring the power back, and climb to your altitude. Look at the difference, and say it aloud. Nose high:-0.06",
+       "@end"
+      ],
+      "text": "1  Power in",
+      "xy": [
+       535,
+       630
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>When the speed is normal again, bring the power back, and climb to your altitude. Look at the difference, and say it aloud. Nose high:+0.59",
+       "@end"
+      ],
+      "text": "2  Nose down",
+      "xy": [
+       535,
+       735
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>When the speed is normal again, bring the power back, and climb to your altitude. Look at the difference, and say it aloud. Nose high:+1.14",
+       "@end"
+      ],
+      "text": "3  Wings level",
+      "xy": [
+       535,
+       840
+      ],
+      "kind": "big",
+      "fs": 60
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Nose low",
+      "xy": [
+       1385,
+       225
+      ],
+      "kind": "plain",
+      "fs": 70,
+      "color": "#C0392B"
+     },
+     {
+      "t": [
+       "@e1>When the speed is normal again, bring the power back, and climb to your altitude. Look at the difference, and say it aloud. Nose high: power in, nose, wings. Nose low:-0.06",
+       "@end"
+      ],
+      "text": "1  Power off",
+      "xy": [
+       1385,
+       630
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>When the speed is normal again, bring the power back, and climb to your altitude. Look at the difference, and say it aloud. Nose high: power in, nose, wings. Nose low:+0.64",
+       "@end"
+      ],
+      "text": "2  Wings level",
+      "xy": [
+       1385,
+       735
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@e1>When the speed is normal again, bring the power back, and climb to your altitude. Look at the difference, and say it aloud. Nose high: power in, nose, wings. Nose low:+1.24",
+       "@end"
+      ],
+      "text": "3  Nose up, softly",
+      "xy": [
+       1385,
+       840
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "When the speed is normal again, bring the power back, and climb to your altitude. Look at the difference, and say it aloud. Nose high: power in, nose, wings. Nose low: power off, wings, nose. The wings come before the pull, always.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Pull the nose up; Power off, wings level. The answer: Power off, wings level",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseLow",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      4
+     ],
+     [
+      "@g1$",
+      "power-.2"
+     ],
+     [
+      "@end",
+      "nose+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35,
+      "sx": 0.2
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The nose is low, the airspeed grows, and the right wing is deep down. What comes first?-0.06",
+        "text": "Pull the nose up"
+       },
+       {
+        "t": "@g1>The nose is low, the airspeed grows, and the right wing is deep down. What comes first? Pull?-0.06",
+        "text": "Power off, wings level"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The nose is low, the airspeed grows, and the right wing is deep down. What comes first? Pull? Or power off, and wings level?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Power off, and wings level. Only then you pull, and softly. Next: what if the small horizon is broken?",
+     "cite": [
+      "ifh7",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

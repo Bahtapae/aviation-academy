@@ -1,0 +1,668 @@
+{
+ "id": "mn-9-v3",
+ "module": 9,
+ "n": 3,
+ "type": "Step by step",
+ "title": "Nose high: power, nose, wings",
+ "music": 2,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "It gets slow",
+   "about": "3D: nose high in the cloud, the airspeed falls",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseHigh",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      5.4
+     ],
+     [
+      "@end",
+      "power-.1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.3,
+      "sx": 0.15
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       400,
+       470
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "pitch",
+       "bank"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The airspeed falls:-0.06",
+       "@a1>The airspeed falls: {60|sixty},-0.06"
+      ],
+      "text": "60 knots",
+      "xy": [
+       1605,
+       290
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>The airspeed falls: {60|sixty},-0.06",
+       "@a1>The airspeed falls: {60|sixty}, {50|fifty},-0.06"
+      ],
+      "text": "50 knots",
+      "xy": [
+       1605,
+       290
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>The airspeed falls: {60|sixty}, {50|fifty},-0.06",
+       "@end"
+      ],
+      "text": "45 knots",
+      "xy": [
+       1605,
+       290
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>The airspeed falls: {60|sixty}, {50|fifty}, {45|forty-five}. The nose points into the sky, and the right wing is low. If you do nothing, the wing stalls in a few seconds, and one side falls down. So everything you do now has one goal:-0.26",
+       "@end"
+      ],
+      "text": "You need speed",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The airspeed falls: {60|sixty}, {50|fifty}, {45|forty-five}. The nose points into the sky, and the right wing is low. If you do nothing, the wing stalls in a few seconds, and one side falls down. So everything you do now has one goal: speed.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Power, then the nose",
+   "about": "3D: full power, the nose goes down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseHigh",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "power-.6"
+     ],
+     [
+      "@b1",
+      "power"
+     ],
+     [
+      "@b1>One: full power. The engine pulls you forward. Two, almost at the same moment:+0.04",
+      "nose+.1"
+     ],
+     [
+      "@b1>One: full power. The engine pulls you forward. Two, almost at the same moment: push the nose down, to the horizon or a little below it.+0.04",
+      "nose+1.2"
+     ],
+     [
+      "@end",
+      "nose+3.4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.3,
+      "sx": 0.18
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       240,
+       800
+      ],
+      "t": 0.05,
+      "fs": 72,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Full power",
+        "t": "@b1>One:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Nose down",
+        "t": "@b1>One: full power. The engine pulls you forward. Two, almost at the same moment:-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "One: full power. The engine pulls you forward. Two, almost at the same moment: push the nose down, to the horizon or a little below it. Now the wing gets good air again. These two steps save you.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Then the wings",
+   "about": "3D: the wings come level",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseHigh",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "wings-.3"
+     ],
+     [
+      "@end",
+      "wings+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.18
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       240,
+       800
+      ],
+      "t": 0.05,
+      "fs": 72,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Full power",
+        "t": 0
+       },
+       {
+        "k": "2",
+        "name": "Nose down",
+        "t": 0
+       },
+       {
+        "k": "3",
+        "name": "Wings level",
+        "t": "@c1>Three:-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Three: level the wings, with the ball in the middle. Why only now? A wing that is low is not nice, but it does not stop you from flying. Too little speed does.-0.06",
+       "@end"
+      ],
+      "text": "Speed first",
+      "xy": [
+       1460,
+       760
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Three: level the wings, with the ball in the middle. Why only now? A wing that is low is not nice, but it does not stop you from flying. Too little speed does. So the speed comes first, and the wings can wait for a second.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Back to your altitude",
+   "about": "3D: level flight, the speed grows",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseHigh",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      13.2
+     ],
+     [
+      "@d1>And now look at your airspeed.+0.04",
+      14.0
+     ],
+     [
+      "@d1>And now look at your airspeed. {60|sixty},+0.04",
+      15.8
+     ],
+     [
+      "@d1>And now look at your airspeed. {60|sixty}, {70|seventy},+0.04",
+      20.4
+     ],
+     [
+      "@end",
+      "back+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.15
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1370,
+       200,
+       470
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "cols": 1,
+      "items": [
+       "ias",
+       "alt"
+      ],
+      "hot": [
+       {
+        "t": [
+         "@d1>And now look at your airspeed.+0.04",
+         null
+        ],
+        "k": "ias"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And now look at your airspeed. {60|sixty}, {70|seventy}, {80|eighty}. The airplane flies again.-0.06",
+       "@end"
+      ],
+      "text": "Softly back",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And now look at your airspeed. {60|sixty}, {70|seventy}, {80|eighty}. The airplane flies again. Do not hurry. Let it get faster, and then raise the nose softly, back to your altitude and your heading. Then take some power off.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Power, nose, wings",
+   "about": "The panel during the whole recovery",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseHigh",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      5.5
+     ],
+     [
+      "@e1>Once more, from the beginning, with all the instruments. Slow, nose high.+0.04",
+      "power"
+     ],
+     [
+      "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power! Nose down!+0.04",
+      "wings+.5"
+     ],
+     [
+      "@end",
+      "back+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       1010,
+       190,
+       850
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         0.2,
+         "@e1>Once more, from the beginning, with all the instruments. Slow, nose high.+0.04"
+        ],
+        "k": [
+         "asi"
+        ]
+       },
+       {
+        "t": [
+         "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power!+0.04",
+         "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power! Nose down! Wings level.+0.04"
+        ],
+        "k": [
+         "ai"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Once more, from the beginning, with all the instruments. Slow, nose high.-0.06",
+       "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power!+0.04"
+      ],
+      "text": "Power!",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power!-0.06",
+       "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power! Nose down!+0.04"
+      ],
+      "text": "Nose!",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power! Nose down!-0.06",
+       "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power! Nose down! Wings level. And back. It took {9|nine} seconds.+0.04"
+      ],
+      "text": "Wings!",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>Once more, from the beginning, with all the instruments. Slow, nose high. Power! Nose down! Wings level. And back. It took {9|nine} seconds. The words are easy to remember:-0.06",
+       "@end"
+      ],
+      "text": "Power, nose, wings",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Once more, from the beginning, with all the instruments. Slow, nose high. Power! Nose down! Wings level. And back. It took {9|nine} seconds. The words are easy to remember: power, nose, wings.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Level the wings; Full power, nose down. The answer: Full power, nose down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "noseHigh",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      4.5
+     ],
+     [
+      "@g1$",
+      "power-.2"
+     ],
+     [
+      "@end",
+      "wings+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35,
+      "sx": 0.2
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The nose is high, one wing is low, and the airspeed falls. What do you do first?-0.06",
+        "text": "Level the wings"
+       },
+       {
+        "t": "@g1>The nose is high, one wing is low, and the airspeed falls. What do you do first? Level the wings?-0.06",
+        "text": "Full power, nose down"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The nose is high, one wing is low, and the airspeed falls. What do you do first? Level the wings? Or full power, and the nose down?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Full power, and the nose down. The wings come after that. Next: the other one, with the nose low.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

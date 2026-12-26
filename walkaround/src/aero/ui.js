@@ -7,6 +7,7 @@ import { BANK } from './bank.js';
 import { srcHTML } from './sources.js';
 import { marker } from '../mistakes.js';
 import { passLine } from '../passline.js';
+import * as Q from '../../../assets/ready/qcard.js';
 
 const KEY = 'aviation-academy-flight-v1';
 const TEST_LEN = 12;
@@ -26,7 +27,7 @@ export function createUI(A) {
   let mode = 'start';
   let cur = null;          // Study: { x (STEPS entry), st, phase, order, picked, si (steps pressed), seg, checked }
   let test = null;         // Test: { queue, pool, i, right, results[], q, qs, order, picked, checked, followed:Set }
-  let backToResults = null;
+  let backTo = null;       // Study opened from a question or from the results: 'test' or 'results'
   let lastInset = '', lastGauges = '', acc = 0, toastT = 0;
 
   // ---------- the cards around the airplane ----------
@@ -73,19 +74,20 @@ export function createUI(A) {
   }
   const condIn = (list) => (list && list.length ? `<p class="pred cond-in"><b>Held the same:</b> ${list.map(esc).join(' · ')}</p>` : '');
   function say(text, ms = 3200) { toast.textContent = text; toast.hidden = false; toastT = ms / 1000; }
-  function clearScene() { inset.classList.remove('big'); panel.classList.remove('qmode', 'arriving'); panel.style.height = ''; document.body.classList.remove('qm'); A.hold(false); A.reset(); setCond(null); inset.hidden = true; inset.innerHTML = ''; lastInset = ''; gauges.hidden = true; lastGauges = ''; }
+  function clearScene() { inset.classList.remove('big'); panel.classList.remove('qmode', 'arriving', 'qc-panel', 'qc-mid'); panel.style.height = ''; document.body.classList.remove('qm'); A.hold(false); A.reset(); setCond(null); inset.hidden = true; inset.innerHTML = ''; lastInset = ''; gauges.hidden = true; lastGauges = ''; }
 
   // ---------- the start card ----------
   function showStart() {
-    mode = 'start'; cur = null; test = null; backToResults = null;
+    mode = 'start'; cur = null; test = null; backTo = null;
     clearScene(); A.set({ ias: 105, thr: 0.62, pitch: 2.5, path: 0 }); A.view('hero');
     panel.hidden = true; start.hidden = false;
     const p = load(), d = Object.keys(p.studied || {}).length;
     start.innerHTML = `<figure class="app-cover" style="--sky:#DCEEF8"><img src="../assets/home/sec-flight-s.webp" srcset="../assets/home/sec-flight-s.webp 560w, ../assets/home/sec-flight.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 3</span><h2 id="start-h">How Airplanes Fly</h2>
       <p>The Cessna 172S in steady flight. Nine short lessons show what the airplane does and why: forces, controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.</p>
-      <div class="choices"><button class="primary" id="go-study">Study<small>${d ? `${d} of ${LESSONS.length} lessons studied` : 'Nine lessons, in order'}</small></button><button id="go-test">Test<small>${p.best ? `Best ${p.best.right} of ${p.best.of}` : 'Fresh situations, shuffled'}</small></button></div>`;
+      <div class="choices"><button class="primary" id="go-study">Study<small>${d ? `${d} of ${LESSONS.length} lessons studied` : 'Nine lessons, in order'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : 'Fresh situations, shuffled'}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
     $('#go-study').onclick = () => showMenu();
-    $('#go-test').onclick = () => startTest();
+    $('#go-test').onclick = () => (resumeTest() || startTest());
+    if (p.run) $('#new-test').onclick = () => startTest();
     layout(); history.replaceState(null, '', location.pathname + location.search);
   }
 
@@ -138,26 +140,27 @@ export function createUI(A) {
     let body = '', foot = '';
     if (phase === 'predict') {
       const p = s.predict, picked = cur.picked;
-      body = `<span class="stage-tag">Predict</span><p class="qtext">${esc(p.q)}</p><div class="choices-q" role="group" aria-label="Your prediction">${cur.order.map((i, k) => `<button data-choice="${i}" ${picked != null ? 'disabled' : ''} class="${picked == null ? '' : i === p.answer ? 'right' : i === picked ? 'wrong' : ''}" aria-pressed="${picked === i}"><b>${LETTERS[k]}</b><span>${esc(p.choices[i])}</span></button>`).join('')}</div>`;
-      if (picked != null) body += `<p class="verdict ${picked === p.answer ? 'ok' : 'no'}">${picked === p.answer ? 'Good prediction.' : 'Not what happens. Try it and see.'}</p><p>${esc(p.why[picked])}</p>`;
-      foot = `<button class="primary" data-act="try" ${picked == null ? 'disabled' : ''}>Try it</button>`;
+      body = Q.ask(p.q) + Q.todo(picked == null ? 'What do you think will happen? Pick one answer.' : '') + Q.answers(cur.order.map((i) => ({ t: p.choices[i], k: i, right: i === p.answer })), { picked, done: picked != null })
+        + (picked == null ? '' : Q.result({ ok: picked === p.answer, word: picked === p.answer ? 'Right. Now try it.' : 'Not quite. Try it and see.', why: esc(p.why[picked]) }));
+      foot = picked == null ? '' : Q.button('Try it', 'data-act="try"');
     } else if (phase === 'try') {
       body = `<span class="stage-tag try">Try it</span>${s.predict && cur.picked != null ? `<p class="pred">Your prediction: ${esc(s.predict.choices[cur.picked])}</p>` : ''}<p class="watch">${esc(s.watch || '')}</p>${controlHTML(s.control)}`;
       foot = `${s.predict ? '<button data-act="back">Back</button>' : ''}<button class="primary" data-act="why" disabled>See why</button>`;
     } else if (phase === 'why') {
       const last = x.si === x.l.steps.length - 1;
       body = `<span class="stage-tag why">Why</span>${s.why}<div class="know"><h3>Remember</h3><p>${esc(s.remember)}</p></div><p class="src">Source: ${srcHTML(s.src || [])}</p>${x.si === 0 || last ? `<p class="acs">ACS: ${esc(x.l.acs)}</p>` : ''}`;
-      foot = backToResults ? `<button data-act="next">Next step</button><button class="primary" data-act="results">Back to your results</button>`
+      foot = backTo ? `<button data-act="next">Next step</button><button class="primary" data-act="${backTo === 'test' ? 'totest' : 'results'}">${backTo === 'test' ? 'Back to your test' : 'Back to your results'}</button>`
         : `<button data-act="retry">Try again</button><button class="primary" data-act="next">${last ? 'Review this lesson' : 'Next step'}</button>`;
     }
-    panel.innerHTML = header(x) + condIn(s.cond) + body + `<div class="foot">${foot}</div>`;
+    const asks = phase === 'predict'; panel.classList.toggle('qc-panel', asks);
+    panel.innerHTML = asks ? `${header(x)}${condIn(s.cond)}<div class="qc" ${cur.picked != null ? 'data-done' : ''}>${body}${Q.foot(foot)}</div>` : header(x) + condIn(s.cond) + body + `<div class="foot">${foot}</div>`;
     panel.scrollTop = 0;
     wireStudy();
     if (phase === 'try') updateTry(true);
   }
   function wireStudy() {
     const { x, st } = cur, c = x.s.control;
-    panel.querySelectorAll('[data-choice]').forEach((b) => (b.onclick = () => { cur.picked = +b.dataset.choice; renderStudy(); panel.querySelector('[data-act=try]')?.focus(); }));
+    panel.querySelectorAll('[data-choice]').forEach((b) => (b.onclick = () => { cur.picked = +b.dataset.choice; renderStudy(); panel.querySelector('[data-act=try]')?.focus({ preventScroll: true }); Q.reveal(panel); layout(); }));
     const r = $('#ctl-range');
     if (r) r.oninput = () => { const v = Number(r.value); c.input(A, st, v); $('#ctl-out').textContent = c.fmt(v); drawInset(); };
     panel.querySelectorAll('[data-seg]').forEach((b) => (b.onclick = () => {
@@ -188,9 +191,10 @@ export function createUI(A) {
   }
   function act(a) {
     if (a === 'home') return showStart();
-    if (a === 'menu') { backToResults = null; return showMenu(); }
+    if (a === 'menu') { backTo = null; return showMenu(); }
     if (a === 'first') return openStep(firstUnstudied());
     if (a === 'results') { test = savedTest; return showResults(); }
+    if (a === 'totest') { backTo = null; return resumeTest() || startTest(); }
     if (!cur) return;
     const { x, st } = cur;
     if (a === 'try') { cur.phase = 'try'; x.s.onTry?.(A, st); renderStudy(); drawInset(true); return; }
@@ -226,7 +230,7 @@ export function createUI(A) {
 
   // ---------- Test ----------
   function startTest(only) {
-    mode = 'test'; cur = null; backToResults = null; start.hidden = true; panel.hidden = false;
+    mode = 'test'; cur = null; backTo = null; start.hidden = true; panel.hidden = false;
     const p = load(), recent = new Set(p.recent || []);
     // one question per concept, preferring ones not seen in the last test; the rest stay in reserve for follow-ups
     const byC = {}; for (const q of BANK) (byC[q.concept] = byC[q.concept] || []).push(q);
@@ -244,46 +248,50 @@ export function createUI(A) {
     test = { queue, used, i: -1, right: 0, results: [], followed: new Set() };
     nextQuestion();
   }
+  // the student's place: saved with every question and every answer, gone when the test is finished
+  function keepRun() { const t = test, p = load(); p.run = { ids: t.queue.map((q) => q.id), i: t.i, results: t.results, followed: [...t.followed], order: t.order, picked: t.picked, checked: t.checked, note: t.followNote || null }; save(p); }
+  function dropRun() { const p = load(); if (p.run) { delete p.run; save(p); } }
+  function resumeTest() {
+    const r = load().run, queue = r?.ids?.map((id) => BANK.find((q) => q.id === id)); if (!queue?.length || queue.includes(undefined) || !queue[r.i] || r.order?.length !== queue[r.i].choices.length) return false;
+    mode = 'test'; cur = null; backTo = null; start.hidden = true; panel.hidden = false;
+    test = { queue, used: new Set(r.ids), i: r.i, right: r.results.filter((x) => x.ok).length, results: r.results, followed: new Set(r.followed) };
+    openQuestion(r); return true;
+  }
   function nextQuestion() {
     test.i++;
     if (test.i >= test.queue.length) return showResults();
-    const q = test.queue[test.i]; test.q = q; test.qs = { revealed: false }; test.order = shuffle(q.choices.map((_, i) => i)); test.picked = null; test.checked = false;
+    openQuestion();
+  }
+  // a question that says all in words needs no picture: its card stands in the middle, and the airplane rests behind it
+  const wordsOnly = (q) => q.kind === 'written' && !q.reveal && !q.inset && !q.gauges && !q.pick;
+  function openQuestion(saved = null) {
+    const q = test.queue[test.i]; test.q = q; test.qs = { revealed: false }; test.order = saved?.order || shuffle(q.choices.map((_, i) => i)); test.picked = saved?.checked ? saved.picked : null; test.checked = !!saved?.checked; test.followNote = saved?.note || null;
     clearScene(); if (q.env) A.env(q.env); A.view(q.view || 'side');
     q.setup?.(A, test.qs);
-    // the picture first: the question appears once the camera has framed what it asks about
-    test.arriving = 1.7;
-    setCond(q.cond); renderTest(); drawInset(true); drawGauges(); layout();
+    // the picture first: the answers appear once the camera has framed what the question asks about
+    test.arriving = wordsOnly(q) || test.checked ? 0 : 0.9;
+    if (test.checked) { test.qs.revealed = true; q.reveal?.(A, test.qs); }
+    renderTest(); drawInset(true); drawGauges(); layout(); keepRun();
     // an identification question can be answered on the picture itself: each half of a comparison is one choice
     const c = A.comparing; if (c && q.pick) c.onPick = (i) => { if (!test.checked && !test.arriving) choose(q.pick[i]); };
     history.replaceState(null, '', '#test');
   }
-  const trueText = (t) => { const x = t.replace(/^Right[.:,]?\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
   function renderTest() {
-    const { q, order, picked, checked } = test, n = test.queue.length, ok = picked === q.answer, last = test.i === n - 1;
-    const dots = n <= 20 ? `<span class="dots" aria-hidden="true">${test.queue.map((_, k) => `<i class="${k < test.results.length ? (test.results[k].ok ? 'ok' : 'no') : k === test.i ? 'now' : ''}"></i>`).join('')}</span>`
-      : `<span class="dots" aria-hidden="true"><span class="meter"><i style="width:${((test.i + (checked ? 1 : 0)) / n) * 100}%"></i></span></span>`;
-    const choices = `<div class="choices-q" role="group" aria-labelledby="qtext">${order.map((i, k) => `<button data-choice="${i}" ${checked ? 'disabled' : ''} aria-pressed="${picked === i}" class="${!checked ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim'}"><b>${q.pick ? k + 1 : LETTERS[k]}</b><span>${esc(q.choices[i])}</span>${checked && i === q.answer ? '<em>Correct answer</em>' : checked && i === picked ? '<em>Your answer</em>' : ''}</button>`).join('')}</div>`;
-    let body = `<p class="qtext" id="qtext">${esc(q.q)}</p>`;
-    if (!checked) body += `${q.pick ? `<p class="qhint">${esc(q.pickHint || 'Click the picture, or choose below.')}</p>` : ''}${choices}`;
-    else {
-      // the verdict comes first, so it is in view without scrolling on a phone; the marked choices follow it
-      body += `<div class="qresult" role="status"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Correct.' : `Not quite. The answer is ${q.pick ? esc(q.choices[q.answer].split(',')[0]) : LETTERS[order.indexOf(q.answer)]}.`}</p>`;
-      // a wrong answer gets the exact distinction that was missed, then what is true
-      if (!ok) body += `<p class="missed"><b>Your answer:</b> ${esc(q.why[picked])}</p><p><b>What is true:</b> ${esc(trueText(q.why[q.answer]))}</p>`; else body += `<p>${esc(q.why[q.answer])}</p>`;
-      body += q.explain ? q.explain : '';
-      if (q.revealNote) body += `<p class="watch">${esc(q.revealNote)}</p>`;
-      if (!ok && test.followNote) body += `<p class="pred">${esc(test.followNote)}</p>`;
-      body += `</div>${choices}<p class="src">Source: ${srcHTML(q.src || [])}</p>`;
-    }
-    panel.classList.add('qmode'); panel.classList.toggle('arriving', test.arriving > 0); document.body.classList.add('qm');
-    panel.innerHTML = `<div class="qhead"><p class="eyebrow">Question ${test.i + 1}<span> of ${n}</span></p>${dots}<button class="quit" data-act="quit">End test</button></div>${condIn(q.cond)}
-      <div class="qbody">${body}</div>${checked ? `<div class="foot"><button class="primary" data-act="nextq">${last ? 'Continue to results' : 'Continue'}</button></div>` : ''}`;
+    const { q, order, picked, checked } = test, n = test.queue.length, ok = picked === q.answer, last = test.i === n - 1, step = CONCEPTS[q.concept]?.step;
+    const body = Q.situation(q.cond) + Q.ask(q.q) + Q.todo(q.pick ? q.pickHint || 'Click the airplane in the picture, or pick its answer here.' : wordsOnly(q) ? Q.TODO.one : 'Look at the picture. Then pick one answer.')
+      + Q.answers(order.map((i) => ({ t: q.choices[i], k: i, right: i === q.answer })), { picked, done: checked, letters: q.pick ? '123' : true })
+      + (checked ? Q.result({ ok, mine: esc(q.why[picked]), letter: (q.pick ? 'Answer ' : '') + (q.pick ? '123' : Q.LETTERS)[order.indexOf(q.answer)], why: esc(q.why[q.answer]),
+        more: (q.explain || '') + (q.revealNote ? `<p>${esc(q.revealNote)}</p>` : '') + (!ok && test.followNote ? `<p>${esc(test.followNote)}</p>` : '') })
+        + (ok || !step ? '' : Q.learn([{ t: `Do the exercise: ${find(step)?.s.title || 'Study'}`, at: 'data-act="practise"' }])) + Q.source(srcHTML(q.src || [])) : '');
+    panel.classList.add('qmode', 'qc-panel'); panel.classList.toggle('qc-mid', wordsOnly(q)); panel.classList.toggle('arriving', test.arriving > 0); document.body.classList.add('qm');
+    panel.innerHTML = `<div class="qc" ${checked ? 'data-done' : ''}>${Q.top({ n: test.i + 1, of: n, done: test.results.length, stop: 'data-act="quit"' })}<div class="qbody">${body}</div>${Q.foot(checked ? Q.button(last ? Q.WORDS.last : Q.WORDS.next, 'data-act="nextq"') : '')}</div>`;
     panel.scrollTop = 0;
     panel.querySelectorAll('[data-choice]').forEach((b) => (b.onclick = () => choose(+b.dataset.choice)));
     panel.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => {
       const a = b.dataset.act;
       if (a === 'nextq') return nextQuestion();
-      if (a === 'quit') return test.results.length ? showResults() : showStart();
+      if (a === 'practise') { openStep(step); backTo = 'test'; return; }
+      if (a === 'quit') { showStart(); return say('Your place in the test is saved.'); }
     }));
   }
   // one action answers the question: a tap on a choice, a tap on the picture, or the letter on the keyboard
@@ -306,19 +314,18 @@ export function createUI(A) {
       const alt = shuffle(BANK.filter((b) => b.concept === q.concept && !test.used.has(b.id)))[0];
       if (alt) { test.followed.add(q.concept); test.used.add(alt.id); test.queue.splice(Math.min(test.queue.length, test.i + 3), 0, alt); test.followNote = 'This idea comes back later in the test, in a different situation.'; }
     }
-    // the result appears in the same panel and the picture keeps its framing: the panel keeps its size on a phone,
-    // and the camera's frame is held until the next question
-    A.hold(true); if (innerWidth <= 760) panel.style.height = Math.round(panel.getBoundingClientRect().height) + 'px';
+    // the result appears below the answers and the picture keeps its framing: the camera's frame is held until the next question
+    A.hold(true);
     const before = new Set(A.keys());
     test.qs.revealed = true;
     q.reveal?.(A, test.qs);
     // the evidence that has just been drawn is the clue: it pulses for a moment
     for (const k of new Set([...A.keys().filter((k) => !before.has(k)), ...(q.clue || (q.pick ? ['aoa', 'chord', 'rw'] : []))])) A.emph(k, 2.8);
-    renderTest(); drawInset(true); drawGauges();
-    panel.querySelector('[data-act=nextq]')?.focus({ preventScroll: true });
+    renderTest(); drawInset(true); drawGauges(); keepRun();
+    panel.querySelector('[data-act=nextq]')?.focus({ preventScroll: true }); Q.reveal(panel);
   }
   function showResults() {
-    mode = 'results'; cur = null;
+    mode = 'results'; cur = null; dropRun();
     const res = test?.results || [], right = res.filter((r) => r.ok).length, of = res.length, full = of >= 12 && of >= test.queue.length;
     if (of && !test.saved) {
       test.saved = true; const p = load(); const old = p.best?.of >= 12 ? p.best : null, better = !old || right / of > old.right / old.of || (right / of === old.right / old.of && of > old.of);
@@ -338,7 +345,7 @@ export function createUI(A) {
       ${good.length ? `<h3>Right</h3><ul>${good.map((c) => `<li>${esc(CONCEPTS[c]?.title || c)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><button data-act="menu">Study</button><button class="primary" data-act="again">Take another test</button></div>`;
     panel.scrollTop = 0;
-    panel.querySelectorAll('[data-practise]').forEach((b) => (b.onclick = () => { const st = CONCEPTS[b.dataset.practise]?.step; backToResults = true; openStep(st); }));
+    panel.querySelectorAll('[data-practise]').forEach((b) => (b.onclick = () => { const st = CONCEPTS[b.dataset.practise]?.step; openStep(st); backTo = 'results'; renderStudy(); }));
     panel.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => { const a = b.dataset.act; if (a === 'again') return startTest(); act(a); }));
     savedTest = test; layout();
   }
@@ -382,13 +389,13 @@ export function createUI(A) {
   const h = location.hash.slice(1);
   if (h.startsWith('study/') && find(h.slice(6))) openStep(h.slice(6));
   else if (h === 'study') showMenu();
-  else if (h === 'test') startTest();
+  else if (h === 'test') resumeTest() || startTest();
   else showStart();
 
   return {
     frame, layout,
     get mode() { return mode; },
-    state: () => ({ mode, step: cur?.x.s.id, phase: cur?.phase, picked: cur?.picked, q: test?.q?.id, qi: test?.i, n: test?.queue.length, answer: test?.q?.answer, order: test?.order, checked: test?.checked, right: test?.right, revealed: test?.qs?.revealed, backToResults: !!backToResults }),
+    state: () => ({ mode, step: cur?.x.s.id, phase: cur?.phase, picked: cur?.picked, q: test?.q?.id, qi: test?.i, n: test?.queue.length, answer: test?.q?.answer, order: test?.order, checked: test?.checked, right: test?.right, revealed: test?.qs?.revealed, backTo }),
     openStep, showMenu, startTest, showStart,
     get cur() { return cur; }, get test() { return test; },
   };

@@ -12,6 +12,7 @@
 // changes the best score). The start remembers the parts the last test missed.
 import { PARTS, CATEGORIES, SRC } from './parts.js';
 import { passLine } from '../passline.js';
+import * as Q from '../../../assets/ready/qcard.js';
 import { marker } from '../mistakes.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -61,7 +62,7 @@ export function createBasics(ctx) {
     <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>One question per part</small></button></div>
     <p class="where" hidden></p>
     <p class="best" hidden></p>`;
-  document.body.appendChild(startEl);
+  document.body.appendChild(startEl); Q.keys();
   startEl.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => start(b.dataset.mode)));
   startEl.addEventListener('click', (e) => { if (e.target.closest('[data-newtest]')) start('test', true); else if (e.target.closest('[data-review]')) start('study', false, missedIds()); });
   const missedIds = () => (Array.isArray(store.missed) ? store.missed.filter((id) => byId.has(id)) : []);
@@ -124,7 +125,7 @@ export function createBasics(ctx) {
   }
   function render(focus) {
     const card = deck[i];
-    let html = head(card);
+    let html = mode === 'study' ? head(card) : '';
     if (mode === 'study') {
       const demo = card.demo ? `<div class="demo"><p>${card.pip ? 'Try it. The small window shows what moves outside.' : 'Try it on the airplane:'}</p>${card.demo.map(([label], k) => `<button type="button" data-demo="${k}">${esc(label)}</button>`).join('')}</div>` : '';
       // where it is on the airplane, seen from above, with where you stand (drawn by the scene: locate())
@@ -132,16 +133,15 @@ export function createBasics(ctx) {
       html += `<header class="phead"><div><p class="eyebrow">${esc(CATEGORIES[card.cat])}</p><h2 id="ptitle" tabindex="-1">${esc(card.name)}</h2></div></header>${where}${studyHTML(card)}${demo}
         <div class="bnext"><button type="button" data-prev ${i === 0 ? 'disabled' : ''}>Previous</button><button type="button" class="primary" data-next>Next part</button></div>`;
     } else {
-      const q = card.q, done = answer !== null, L = 'ABCD';
-      const choices = order.map((c, k) => `<button type="button" data-c="${c}" ${done ? 'disabled' : ''} class="${done && c === q.answer ? 'right' : done && c === answer ? 'wrong' : ''}"><b>${L[k]}</b><span>${esc(q.choices[c])}</span></button>`).join('');
-      const result = done ? `<p class="verdict ${answer === q.answer ? 'ok' : 'no'}">${answer === q.answer ? 'Right.' : `Not quite. The answer is ${L[order.indexOf(q.answer)]}.`}</p>
-        <div class="reveal"><p class="eyebrow">${esc(CATEGORIES[card.cat])}</p><b>${esc(card.name)}</b></div><p class="lede">${esc(q.why)}</p>${sourcesHTML(card)}` : '';
-      html += `<p class="eyebrow">Question ${i + 1}</p><h2 id="ptitle" class="qtext" tabindex="-1">${esc(q.text)}</h2>
-        ${done ? '' : '<p class="qhint">Look at the highlighted part. Drag to look around it.</p>'}
-        <div class="choices-q" role="group" aria-label="Answers">${choices}</div><div id="bres" aria-live="polite">${result}</div>
-        <div class="bnext" ${done ? '' : 'hidden'}><button type="button" class="primary" data-next>${i + 1 === deck.length ? 'See your result' : 'Next'}</button></div>`;
+      const q = card.q, done = answer !== null, ok = answer === q.answer;
+      html = `<div class="qc" ${done ? 'data-done' : ''}>${Q.top({ n: i + 1, of: deck.length, done: score.asked, stop: 'data-exit', extra: '<button type="button" data-sw="study">Study</button>' })}
+        ${wrapped && i === 0 ? `<p class="wrap-note">You have been through all ${N} parts. Here they are again, in a new order.</p>` : ''}
+        ${Q.ask(q.text, { id: 'ptitle' })}${Q.todo('Look at the part that is lit up. Then pick one answer.')}
+        ${Q.answers(order.map((c) => ({ t: q.choices[c], k: c, right: c === q.answer })), { at: 'data-c', picked: answer, done, label: 'ptitle' })}
+        <div id="bres" aria-live="polite">${done ? Q.result({ ok, letter: Q.LETTERS[order.indexOf(q.answer)], why: esc(q.why), more: `<p class="qc-part">The part: <b>${esc(card.name)}</b> (${esc(CATEGORIES[card.cat].toLowerCase())})</p>` }) + sourcesHTML(card) : ''}</div>
+        ${Q.foot(done ? Q.button(i + 1 === deck.length ? Q.WORDS.last : Q.WORDS.next, 'data-next') : '')}</div>`;
     }
-    const p = showPanel(html, 'basics');
+    const p = showPanel(html, 'basics'); p.classList.toggle('qc-panel', mode === 'test');
     locate?.(mode === 'study' ? p.querySelector('.locmap canvas') : null, card.nodes, card.mapAt);
     p.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => { touch(card.demo[+b.dataset.demo][1]); ctx.sounds.detent(); }));
     p.querySelector('[data-next]')?.addEventListener('click', next);
@@ -150,7 +150,7 @@ export function createBasics(ctx) {
     p.querySelector('[data-sw]').addEventListener('click', (e) => start(e.currentTarget.dataset.sw, false, only));
     p.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => choose(+b.dataset.c)));
     if (focus === true) p.querySelector('#ptitle')?.focus({ preventScroll: true });
-    if (focus === 'next') p.querySelector('[data-next]')?.focus({ preventScroll: true });
+    if (focus === 'next') { p.querySelector('[data-next]')?.focus({ preventScroll: true }); Q.reveal(p); }
   }
   function choose(c) {
     if (mode !== 'test' || answer !== null) return;
@@ -170,13 +170,14 @@ export function createBasics(ctx) {
     show();
   }
   function prev() { if (mode === 'study' && i > 0) { i--; show(); } }
+  const plain = (html, k) => { const p = showPanel(html, k); p.classList.remove('qc-panel'); return p; };
   function results() {
     restore(); highlight(null); setLabels(true); seq++;
     const L = deck.length, full = !only, ids = [...score.missed];
     if (full) { store.best = store.best && store.best.right >= score.right ? store.best : { right: score.right, of: N }; delete store.run; }
     store.missed = ids; save(store);   // the start offers these for review until the next test
     const missed = ids.map((id) => byId.get(id)), n = missed.length;
-    const p = showPanel(`<div class="bhead"><span class="bprog">${full ? 'Test complete' : 'Review test complete'}</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
+    const p = plain(`<div class="bhead"><span class="bprog">${full ? 'Test complete' : 'Review test complete'}</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
       <h2 id="ptitle" tabindex="-1">${score.right} of ${L} right</h2>
       <p class="lede">${!n ? (full ? 'Every part, right first time.' : `All ${L} right this time.`) : `Parts to go over again: ${missed.map((m) => esc(m.name)).join(', ')}.`}</p>
       ${full ? passLine('basics', score.right, L) : '<p class="src">A review test does not change your best score.</p>'}
@@ -191,7 +192,7 @@ export function createBasics(ctx) {
   function reviewDone() {
     restore(); highlight(null); setLabels(true); seq++;
     const ids = deck.map((d) => d.id), n = ids.length;
-    const p = showPanel(`<div class="bhead"><span class="bprog">Review done</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
+    const p = plain(`<div class="bhead"><span class="bprog">Review done</span><span class="bbtns"><button type="button" data-exit>Exit</button></span></div>
       <h2 id="ptitle" tabindex="-1">You have gone over ${n === 1 ? 'the part' : `all ${n} parts`} you missed</h2>
       <p class="lede">Now test yourself on ${n === 1 ? 'it' : `just these ${n}, in a new order`}. A review test does not change your best score.</p>
       <div class="bnext"><button type="button" data-sw="study">Study all parts</button><button type="button" class="primary" data-retest>Test ${n === 1 ? 'it' : `these ${n}`}</button></div>`, 'basics');

@@ -50,6 +50,7 @@ function curve(c, body) {
 }
 const KEYI = {
   yoke: '<path d="M8 20v14a8 8 0 0 0 8 8h32a8 8 0 0 0 8-8V20M32 42v14" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>', rudder: '<rect x="8" y="12" width="18" height="40" rx="6" fill="currentColor"/><rect x="38" y="20" width="18" height="40" rx="6" fill="currentColor" opacity=".55"/>',
+  rudderR: '<rect x="8" y="20" width="18" height="40" rx="6" fill="currentColor" opacity=".55"/><rect x="38" y="12" width="18" height="40" rx="6" fill="currentColor"/>',
   power: '<circle cx="46" cy="32" r="14" fill="currentColor"/><rect x="4" y="27" width="34" height="10" rx="5" fill="currentColor"/>', brake: '<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="32" cy="32" r="9" fill="currentColor"/>',
   flaps: '<path d="M4 24c14-10 26-8 36-2l-2 10H8z" fill="currentColor"/><path d="M42 28l18 20-7 5-15-19z" fill="currentColor" opacity=".7"/>', eyes: '<path d="M4 32c14-22 42-22 56 0-14 22-42 22-56 0z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="10" fill="currentColor"/>',
   radio: '<rect x="8" y="24" width="48" height="32" rx="6" fill="currentColor"/><path d="M16 24L38 6" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>', trim: '<circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="9 7"/><path d="M32 14v36" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' };

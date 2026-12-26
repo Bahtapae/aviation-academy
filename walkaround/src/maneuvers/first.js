@@ -3,7 +3,7 @@
 // Their ids are 10 to 17, because 1 to 9 stand in the links and in the saved progress of the students who were here before.
 // Numbers of the airplane: Cessna 172S Information Manual (Revision 5, July 19, 2004); everything else: the FAA texts of `src`.
 import { flight, PATTERN, TAXI, patternLine } from '../fly/flights.js';
-import TRACK from '../fly/pattern-line.json';   // the way of the flight 'pattern' itself, with its heights: the airplane is on its line in every picture
+import TRACK from '../fly/pattern-line.json' with { type: 'json' };   // the way of the flight 'pattern' itself, with its heights: the airplane is on its line in every picture
 import { FIELD_FT, FT } from '../fly/pilot.js';
 const BACK = [['chase', 'Behind'], ['side', 'Beside'], ['seat', 'Your seat']], SEAT = [['seat', 'Your seat'], ['chase', 'Behind']], SIDE = [['side', 'Beside'], ['chase', 'Behind'], ['seat', 'Your seat']];
 const n0 = (v) => Math.round(v).toLocaleString('en-US'), T = TAXI, P = PATTERN;

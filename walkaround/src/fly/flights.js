@@ -76,7 +76,10 @@ function off(o, u, k, c) {
     if (c.steep) { u.pitch = 13; u.pitchRate = 7; return; } if (k.since('climb') < 0) { m.p ??= o.pitch; const want = clamp((1.4 - o.up) * 90, -120, 90); m.p = clamp(m.p + clamp((want - o.vs) * .012, -5, 4) / 60, -3, 9); u.pitch = clamp(m.p + (want - o.vs) * .010, -4, 10); u.pitchRate = 9; if (o.ias > c.kt) k.mark('climb'); return; } u.pitch = undefined; u.hold = Math.min(c.then, c.kt + k.since('climb') * 1.2); u.about = 7; u.pitchRate = 4; return; }
   if (k.since('rotate') < 0) { u.elev = .02; if (o.ias > c.rotate) { k.mark('rotate'); m.p = o.pitch; } return; } if (!o.onGround) k.mark('off'); u.elev = undefined; const v = c.clear && o.up * 3.28 < c.clear + 12 ? c.kt : (c.then || c.kt); if (v === c.then && c.clear) k.mark('vy');
   if (c.flat) { u.hold = undefined; m.p = clamp((m.p ?? 2) + clamp((clamp((3 - o.up) * 80, -200, 200) + (o.ias > c.kt - 4 ? 700 : 0) - o.vs) * .004, -3, 4) / 60, 0, 9); u.pitch = m.p; u.pitchRate = 6; return; }
-  if (k.since('off') < 1.2) { m.p = Math.min(c.clear ? 11 : 9, m.p + 5.5 / 60); u.pitch = m.p; return; } u.pitch = undefined; u.hold = v; u.about = c.clear ? 9 : 7; u.pitchRate = 4;
+  if (k.since('off') < 1.2) { m.p = Math.min(c.clear ? 11 : 9, m.p + 5.5 / 60); u.pitch = m.p; return; }
+  // a normal takeoff: the climb begins shallow, about 200 feet a minute, until the speed is there; the airplane does not sink back to the runway
+  if (!c.clear && !m.fast) { if (o.ias > v - 3) m.fast = 1; else { m.p = clamp(m.p + clamp((200 - o.vs) * .012, -5, 5) / 60, 2, 9); u.pitch = clamp(m.p + (200 - o.vs) * .006, 1, 10); u.pitchRate = 5; return; } }
+  u.pitch = undefined; u.hold = v; u.about = c.clear ? 9 : 7; u.pitchRate = 4;
 }
 // ---- on the instruments
 function climb(o, u, k, up, kt, thr) { const to = MSL(HI + up); u.bank = clamp(wrap(90 - o.hdg), -10, 10); if (k.t < 4) { u.alt = MSL(HI); u.spd = 95; return; } k.mark('up'); if (k.since('level') < 0) { u.alt = u.spd = undefined; u.thr = thr; u.hold = kt; u.about = 6; u.pitchRate = 2.2; if (to - o.alt < o.vs * .10) k.mark('level'); return; } u.hold = undefined; u.thr = o.ias < 93 && k.since('cruise') < 0 ? 1 : undefined; if (u.thr == null) k.mark('cruise'); u.spd = 95; u.alt = to; }

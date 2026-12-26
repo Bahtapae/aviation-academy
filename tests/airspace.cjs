@@ -215,7 +215,8 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) =
     ok(await p.evaluate(() => /Question 1 of/.test(document.querySelector('#panel .qc-n').textContent) && !document.querySelector('#panel .qc-foot')), '"Question 1 of N", no button until the answer');
     ok(!(await hl3(p)) && (await chartHl(p)).length === 0, 'an open question lights nothing');
     const pl = await p.evaluate(() => __as.st.scene.state().plane);
-    ok(!!pl, `the Cessna is in the question's scene (${pl && Math.round(pl.alt)} ft)`);
+    const wantPl = await p.evaluate((id) => !!__as.content.BANK.find((x) => x.id === id).scene.plane, ids[0]);   // some questions on parachutes and aerobatics have no Cessna
+    ok(!!pl === wantPl, `the Cessna is in the question's scene, if it belongs there (${ids[0]}: ${pl ? Math.round(pl.alt) + ' ft' : 'none'})`);
     // the first: wrong, by mouse
     const wrong = [0, 1, 2].find((i) => i !== t.answer);
     await p.click(`#panel [data-choice="${wrong}"]`); await settled(p, 200);
@@ -250,7 +251,7 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) =
     await p.click('#panel .review li.no [data-show]'); await settled(p, 200);
     const mq = await p.evaluate((id) => { const q = __as.content.BANK.find((x) => x.id === id); return { hi: q.ev.hi || null, plane: q.scene.plane }; }, sv.test.order[0]);
     const shownPl = await p.evaluate(() => __as.st.scene.state().plane);
-    ok(await hl3(p) === mq.hi && near(shownPl, mq.plane), `Show it: the missed question's scene, ${mq.hi || 'nothing'} lit (${await hl3(p)})`);
+    ok(await hl3(p) === mq.hi && (mq.plane ? near(shownPl, mq.plane) : !shownPl), `Show it: the missed question's scene, ${mq.hi || 'nothing'} lit (${await hl3(p)})`);
     // the Study link from the results
     await p.click('#panel [data-act="review"]'); await p.waitForTimeout(100);
     await p.click('#panel .missed a'); await p.waitForTimeout(300);

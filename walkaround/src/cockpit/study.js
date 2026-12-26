@@ -6,9 +6,10 @@
 // session, so a student can leave it and come back; 70 percent passes it and finishes Section 10.
 // Progress (answers, the current session, the test and its best score, the source filter) is saved in this browser's localStorage.
 import { QUESTIONS, SUBTOPICS, PHASES, SOURCE_LABELS, OBJECTIVES, LESSONS, GUIDED } from './bank/index.js';
-import { passLine, need } from '../passline.js';
+import { passLine } from '../passline.js';
 import { marker } from '../mistakes.js';
 import * as Q from '../../../assets/ready/qcard.js';
+import * as TF from '../../../assets/ready/testfacts.js';
 
 const KEY = 'aviation-academy-judgment-v1', SHORT = 10, TEST_LEN = 40;
 const BY = new Map(QUESTIONS.map((q) => [q.id, q]));
@@ -158,7 +159,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     const none = !P.length;
     // a new student begins with the first ten questions, everybody else with the test or where they stopped
     const fresh = !answered && !resumable && !ex && !best;
-    const testBtn = `<button type="button" class="mode test${resumable || fresh ? '' : ' primary'}" data-act="test"><b>${ex ? 'Go on with the test' : best ? 'Take the test again' : 'Take the test'}</b><span>${ex ? `Question ${ex.i + 1} of ${ex.ids.length}` : `${TEST_LEN} questions from all topics. ${need(TEST_LEN)} right finishes the section.`}${best ? ` Your best: ${best.right} of ${best.of}.` : ''}</span></button>`;
+    const testBtn = `<button type="button" class="mode test${resumable || fresh ? '' : ' primary'}" data-act="test"><b>${ex ? 'Go on with the test' : best ? 'Take the test again' : 'Take the test'}</b><span>${ex ? `Question ${ex.i + 1} of ${ex.ids.length}` : `${TF.line('judgment')}. From all topics. It finishes the section.`}${best ? ` Your best: ${best.right} of ${best.of}.` : ''}</span></button>`;
     const resumeBtn = resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : '';
     const guidedBtn = `<button type="button" class="mode guided${fresh ? ' primary' : ''}" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>`;
     render(`
@@ -260,7 +261,7 @@ export function createStudy({ root, onEnv, onLayout }) {
       ${Q.source(q.refs.map((r) => `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; '))}
       <details class="qc-src about-q" id="source"><summary>About this question</summary>${refsHtml(q)}</details>` : '';
     render(`<div class="qc${storm ? ' has-pic' : ''}" ${checked ? 'data-done' : ''} data-qid="${esc(q.id)}">
-      ${Q.top({ n: s.i + 1, of: s.ids.length, done: s.i + (checked ? 1 : 0), stop: 'data-act="end"' })}
+      ${Q.top({ n: s.i + 1, of: s.ids.length, done: s.i + (checked ? 1 : 0), facts: s.kind === 'exam' ? TF.first('judgment', s.ids.length) : '', stop: 'data-act="end"' })}
       ${Q.situation([sit])}${fig}
       ${Q.ask(ask, { id: 'stem' })}
       ${Q.todo(storm ? 'Look at the storm outside. Then pick one answer.' : Q.TODO.one)}

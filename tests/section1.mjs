@@ -16,7 +16,7 @@ const run = async (name, opt) => {
   ok(/start section 1/i.test(await txt('.start-card')) && (opt.hasTouch || /No experience needed/.test(await txt('.start-card'))), `${name}: it says where to start`);
   await press(p.locator('.start-btn')); await p.waitForURL(/course\/becoming\//); await p.waitForSelector('.step3');
   ok(await p.locator('.step3 h3').allInnerTexts().then((t) => t.map((x) => x.trim()).join() === 'Watch,Study,Test'), `${name}: three steps: Watch, Study, Test`);
-  ok(/50 exercises/.test(await txt('[data-step=study]')) && /70 percent to pass/.test(await txt('[data-step=test]')), `${name}: how much there is, and what passes`);
+  ok(/50 exercises/.test(await txt('[data-step=study]')) && /50 questions, 35 right to pass/.test(await txt('[data-step=test]')), `${name}: how much there is, and what passes`);
   await press(p.locator('#study-becoming')); await p.waitForURL(/becoming\/#study/); await p.waitForSelector('.pc'); ok(await p.locator('.pc.next').count() === 1 && /Part 1/.test(await txt('.pc.next')), `${name}: Study shows part 1 as the next one`);
   await press(p.locator('.pc').first()); await p.waitForSelector('.st'); ok(await p.locator('.item').count() === 1, `${name}: the first exercise is open`);
   // the first exercise, by the keyboard on a computer and by touch on a phone

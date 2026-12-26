@@ -2,6 +2,7 @@
 // Study: each step goes predict -> try -> why, with one clear primary button at a time. Test: fresh situations in a
 // shuffled order, the evidence stays hidden until the answer is checked, a missed concept comes back later in a
 // different situation, and the results send you to the exercise that teaches each missed concept.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { LESSONS, CONCEPTS } from './lessons.js';
 import { BANK } from './bank.js';
 import { srcHTML } from './sources.js';
@@ -84,7 +85,7 @@ export function createUI(A) {
     const p = load(), d = Object.keys(p.studied || {}).length;
     start.innerHTML = `<figure class="app-cover" style="--sky:#DCEEF8"><img src="../assets/home/sec-flight-s.webp" srcset="../assets/home/sec-flight-s.webp 560w, ../assets/home/sec-flight.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 3</span><h2 id="start-h">How Airplanes Fly</h2>
       <p>The Cessna 172S in steady flight. Nine short lessons show what the airplane does and why: forces, controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.</p>
-      <div class="choices"><button class="primary" id="go-study">Study<small>${d ? `${d} of ${LESSONS.length} lessons studied` : 'Nine lessons, in order'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : 'Fresh situations, shuffled'}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
+      <div class="choices"><button class="primary" id="go-study">Study<small>${d ? `${d} of ${LESSONS.length} lessons studied` : 'Nine lessons, in order'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : TF.line('flight')}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
     $('#go-study').onclick = () => showMenu();
     $('#go-test').onclick = () => (resumeTest() || startTest());
     if (p.run) $('#new-test').onclick = () => startTest();
@@ -284,7 +285,7 @@ export function createUI(A) {
         more: (q.explain || '') + (q.revealNote ? `<p>${esc(q.revealNote)}</p>` : '') + (!ok && test.followNote ? `<p>${esc(test.followNote)}</p>` : '') })
         + (ok || !step ? '' : Q.learn([{ t: `Do the exercise: ${find(step)?.s.title || 'Study'}`, at: 'data-act="practise"' }])) + Q.source(srcHTML(q.src || [])) : '');
     panel.classList.add('qmode', 'qc-panel'); panel.classList.toggle('qc-mid', wordsOnly(q)); panel.classList.toggle('arriving', test.arriving > 0); document.body.classList.add('qm');
-    panel.innerHTML = `<div class="qc" ${checked ? 'data-done' : ''}>${Q.top({ n: test.i + 1, of: n, done: test.results.length, stop: 'data-act="quit"' })}<div class="qbody">${body}</div>${Q.foot(checked ? Q.button(last ? Q.WORDS.last : Q.WORDS.next, 'data-act="nextq"') : '')}</div>`;
+    panel.innerHTML = `<div class="qc" ${checked ? 'data-done' : ''}>${Q.top({ n: test.i + 1, of: n, done: test.results.length, facts: TF.first('flight', n), stop: 'data-act="quit"' })}<div class="qbody">${body}</div>${Q.foot(checked ? Q.button(last ? Q.WORDS.last : Q.WORDS.next, 'data-act="nextq"') : '')}</div>`;
     panel.scrollTop = 0;
     panel.querySelectorAll('[data-choice]').forEach((b) => (b.onclick = () => choose(+b.dataset.choice)));
     panel.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => {

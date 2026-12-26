@@ -13,6 +13,7 @@
 import { PARTS, CATEGORIES, SRC } from './parts.js';
 import { passLine } from '../passline.js';
 import * as Q from '../../../assets/ready/qcard.js';
+import * as TF from '../../../assets/ready/testfacts.js';
 import { marker } from '../mistakes.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -59,7 +60,7 @@ export function createBasics(ctx) {
   startEl.innerHTML = `<figure class="app-cover" style="--sky:#8CCBF2"><img src="../assets/home/sec-basics-s.webp" srcset="../assets/home/sec-basics-s.webp 560w, ../assets/home/sec-basics.webp 1120w" sizes="430px" width="560" height="350" alt=""></figure>
     <span class="app-kick">Section 2</span><h2 id="bs-h">Airplane Basics</h2>
     <p>The ${N} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. Each one shown on the airplane itself, in a new order every time.</p>
-    <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>One question per part</small></button></div>
+    <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>${TF.line('basics')}</small></button></div>
     <p class="where" hidden></p>
     <p class="best" hidden></p>`;
   document.body.appendChild(startEl); Q.keys();
@@ -70,7 +71,7 @@ export function createBasics(ctx) {
   function placard() {
     const k = studiedSet().size, r = paused();
     startEl.querySelector('[data-mode=study] small').textContent = k > 0 && k < N ? `Continue: ${N - k} parts to go` : k >= N ? 'Go round again' : 'Learn each part';
-    startEl.querySelector('[data-mode=test] small').textContent = r ? (r.done >= N ? 'See your result' : `Resume at question ${r.done + 1}`) : 'One question per part';
+    startEl.querySelector('[data-mode=test] small').textContent = r ? (r.done >= N ? 'See your result' : `Resume at question ${r.done + 1}`) : TF.line('basics');
     const lines = [];
     if (k) lines.push(k < N ? `You have studied ${k} of ${N} parts. Study continues with the ones you have not seen yet.` : `You have studied all ${N} parts. Study goes round again, in a new order.`);
     if (r) lines.push(`Your test is paused after ${r.done} of ${N} questions (${r.score.right} right so far). <button type="button" class="link" data-newtest>Start a new test instead</button>`);
@@ -134,7 +135,7 @@ export function createBasics(ctx) {
         <div class="bnext"><button type="button" data-prev ${i === 0 ? 'disabled' : ''}>Previous</button><button type="button" class="primary" data-next>Next part</button></div>`;
     } else {
       const q = card.q, done = answer !== null, ok = answer === q.answer;
-      html = `<div class="qc" ${done ? 'data-done' : ''}>${Q.top({ n: i + 1, of: deck.length, done: score.asked, stop: 'data-exit', extra: '<button type="button" data-sw="study">Study</button>' })}
+      html = `<div class="qc" ${done ? 'data-done' : ''}>${Q.top({ n: i + 1, of: deck.length, done: score.asked, facts: TF.first('basics', deck.length), stop: 'data-exit', extra: '<button type="button" data-sw="study">Study</button>' })}
         ${wrapped && i === 0 ? `<p class="wrap-note">You have been through all ${N} parts. Here they are again, in a new order.</p>` : ''}
         ${Q.ask(q.text, { id: 'ptitle' })}${Q.todo('Look at the part that is lit up. Then pick one answer.')}
         ${Q.answers(order.map((c) => ({ t: q.choices[c], k: c, right: c === q.answer })), { at: 'data-c', picked: answer, done, label: 'ptitle' })}

@@ -1,5 +1,6 @@
 // Section 6, Weather and Weather Reports: the page. One engine runs Study steps and Test questions: both show a 3D
 // scene (or hide it), raw reports whose groups can be selected, and figures; both mark the evidence after an answer.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { createScene } from './scene.js';
 import { rep, caseOf, T, TERMS, CHAPTERS, fbOf } from './data.js';
 import { zHM, local, fmtInt } from './codes.js';
@@ -240,7 +241,7 @@ export function createUI() {
     // get the room of the picture (body.figs). A figure that comes with the answer stands below the reason.
     const pic = q.sc || q.rv?.sc, figs = V.panes.length; V.card = figs ? [] : V.reports; const about = V.card.length && q.type === 'choice', slot = '<div id="dockslot"></div>';
     document.body.classList.toggle('reading', !pic && !figs); document.body.classList.toggle('figs', !pic && !!figs); document.body.classList.toggle('later', !q.sc && !!pic && !figs);
-    $panel.innerHTML = `<div class="qc">${Q.top({ n: run.i + 1, of: run.order.length, done: Object.keys(run.ans).length, stop: 'id="stoptest"' })}${about ? '<div class="inrep"></div>' : ''}${Q.ask(q.stem)}${Q.todo(howOf(q))}${V.card.length && !about ? '<div class="inrep"></div>' : ''}${slot}<div id="act"></div><div id="dockslot2"></div>${Q.foot(Q.button(Q.WORDS.next, 'id="next"'))}</div>`;
+    $panel.innerHTML = `<div class="qc">${Q.top({ n: run.i + 1, of: run.order.length, done: Object.keys(run.ans).length, facts: TF.first('weather', run.order.length), stop: 'id="stoptest"' })}${about ? '<div class="inrep"></div>' : ''}${Q.ask(q.stem)}${Q.todo(howOf(q))}${V.card.length && !about ? '<div class="inrep"></div>' : ''}${slot}<div id="act"></div><div id="dockslot2"></div>${Q.foot(Q.button(Q.WORDS.next, 'id="next"'))}</div>`;
     $panel.classList.add('qc-panel'); $panel.classList.toggle('qc-mid', !pic && !figs);
     $panel.scrollTop = 0; inCard(); drawDock(); await showScene(q.sc || null, pic ? '<b>The picture comes after your answer</b>Answer from the question and its reports.' : '');
     mountQ(q, { order: run.perm[q.id], done: (ok, id) => { if (!run.ans[q.id]) mark(ok, q); run.ans[q.id] = { ok, pick: id }; save.run = run; store(); } });
@@ -263,7 +264,7 @@ export function createUI() {
     mode = 'start'; document.body.dataset.mode = 'start'; $panel.hidden = true; V.reports = []; V.panes = []; V.card = []; document.body.classList.remove('reading'); drawDock(); $start.hidden = false; history.replaceState(null, '', location.pathname + location.search);
     const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0), ls = save.lastStudy, L = ls && LESSONS.find((l) => l.id === ls.id);
     $start.innerHTML = `<figure class="app-cover" style="--sky:#5AA5E3"><img src="../assets/home/sec-weather-s.webp" srcset="../assets/home/sec-weather-s.webp 560w, ../assets/home/sec-weather.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 6</span><h2 id="start-h">Weather and Weather Reports</h2><p>See the weather through the windshield, watch what the atmosphere is doing, read the report or chart for the same moment, and use that evidence to make the decision.</p>
-      <div class="go"><button class="primary" id="gostudy">Study<small>${done ? `${done} of ${STEPS_TOTAL} steps done${L ? ' · continue with ' + esc(L.title) : ''}` : '12 lessons, each with a worked example, a guided attempt and a fresh case'}</small></button><button id="gotest">${save.run ? 'Resume the test' : 'Test'}<small>${save.run ? `Question ${save.run.i + 1} of ${save.run.order.length}` : `50 questions, reshuffled each time${save.best != null ? ' · best ' + Math.round(save.best * 100) + '%' : ''}`}</small></button></div>
+      <div class="go"><button class="primary" id="gostudy">Study<small>${done ? `${done} of ${STEPS_TOTAL} steps done${L ? ' · continue with ' + esc(L.title) : ''}` : '12 lessons, each with a worked example, a guided attempt and a fresh case'}</small></button><button id="gotest">${save.run ? 'Resume the test' : 'Test'}<small>${save.run ? `Question ${save.run.i + 1} of ${save.run.order.length}` : `${TF.line('weather')}${save.best != null ? ' · best ' + Math.round(save.best * 100) + '%' : ''}`}</small></button></div>
       ${done ? '<p><button class="link" id="tolist">All lessons</button></p>' : ''}<p class="sim">Everything here is simulated for training. Aviationary Field (KXYZ), Cedar Flats (KXYW) and their weather are fictional; the formats and rules follow the FAA Aviation Weather Handbook (FAA-H-8083-28B). Never use this page to plan a real flight.</p>`;
     if (S) showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'SCT', base: 4500 }], wind: { dir: 250, kt: 8 }, sunEl: 35 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
   }

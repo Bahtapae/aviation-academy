@@ -271,12 +271,13 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     const { b, p, errs } = await open({ url: 'systems/', w: 390, h: 844, touch: true });
     await p.waitForFunction(() => window.__sys && __sys.ui, null, { timeout: 300000 });
     await p.evaluate(() => __sys.ui.openLesson('elec', 3)); await p.waitForFunction(() => !__sys.A.moving, null, { timeout: 120000 }); await p.waitForTimeout(1500);
-    const m = await p.evaluate(() => ({ pan: document.querySelector('#panel').getBoundingClientRect().toJSON(), dg: document.querySelector('#diagram').getBoundingClientRect().toJSON(), free: __sys.A.freeRect(), H: innerHeight }));
-    ok(m.pan.top >= m.H * 0.55 && m.free.h >= 150 && m.free.y + m.free.h <= m.pan.top + 1 && m.free.y >= m.dg.bottom - 1, `phone: card on top (to ${Math.round(m.dg.bottom)} px), airplane in the middle (${Math.round(m.free.w)}×${Math.round(m.free.h)} px), lesson as a bottom sheet (from ${Math.round(m.pan.top)} px)`);
+    
+    // since Dec 26 the question comes first on a phone: the drawing stands whole above it, and the question and its first answers are on the screen
+    const seen = () => p.evaluate(() => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(), pan = r('#panel'), dg = r('#diagram'), svg = r('#diagram svg'), q = r('.qc-q'), b = [...document.querySelectorAll('.qc-a button')].map((x) => x.getBoundingClientRect().bottom); return { pan: Math.round(pan.top), dg: Math.round(dg.bottom), svg: Math.round(svg.height), whole: svg.bottom <= pan.top + 1, q: q.top >= pan.top && q.bottom < innerHeight, n: b.filter((y) => y <= innerHeight).length, of: b.length }; });
+    const v1 = await seen(); ok(v1.whole && v1.svg >= 100 && v1.q && v1.n >= 2, `phone, a lesson question: the whole drawing (${v1.svg} px) above the sheet (from ${v1.pan} px), the question and ${v1.n} of ${v1.of} answers on the screen`);
     await p.screenshot({ path: path.join(OUT, 'systems-phone-study.png') });
     await p.evaluate(() => __sys.ui.startTest(['pb-alt'])); await p.waitForFunction(() => !__sys.A.moving, null, { timeout: 120000 }); await p.waitForTimeout(1500);
-    const mq = await p.evaluate(() => ({ pan: document.querySelector('#panel').getBoundingClientRect().toJSON(), dg: document.querySelector('#diagram').getBoundingClientRect().toJSON(), free: __sys.A.freeRect() }));
-    ok(mq.free.h >= 150 && mq.free.y >= mq.dg.bottom - 1 && mq.free.y + mq.free.h <= mq.pan.top + 1, `phone, a Test question: the airplane keeps ${Math.round(mq.free.w)}×${Math.round(mq.free.h)} px between the card and the question`);
+    const v2 = await seen(); ok(v2.whole && v2.svg >= 100 && v2.q && v2.n === v2.of, `phone, a Test question: the whole drawing (${v2.svg} px) above the card (from ${v2.pan} px), the question and all ${v2.of} answers on the screen`);
     await p.screenshot({ path: path.join(OUT, 'systems-phone-test.png') });
     const a = await p.evaluate(() => __sys.ui.test.q.answer);
     await p.locator(`#panel [data-tchoice="${a}"]`).tap(); await p.waitForSelector('#panel .verdict');

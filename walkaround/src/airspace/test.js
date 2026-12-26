@@ -2,6 +2,7 @@
 // choices shuffled too. Each question moves the Cessna to its scene with nothing lit up; after the click the airspace it is
 // about lights up in 3D and on the chart, with the rule and its source. Progress is saved after every answer, so a
 // reload carries on where you were. The results list what you missed by skill, each with a link to its Study part.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { Q, esc, factsHtml, choicesHtml, resultHtml, shuffle, reveal, focusQuiet, textOf } from './ui-common.js';
 import { passLine } from '../passline.js';
 import { marker } from '../mistakes.js';
@@ -34,6 +35,7 @@ export function createTest(ctx) {
     body.innerHTML = `<div class="phead"><span class="chip">Test</span><span class="count">${n} questions</span></div>
       <h2 tabindex="-1">Check yourself</h2>
       <p class="lede">${n} questions, the kind most likely on the FAA private pilot knowledge test. Each one puts the Cessna somewhere in this region and asks one thing. Nothing lights up until you answer; then the airspace it was about lights up in 3D and on the chart, with the rule and where it comes from.</p>
+      ${TF.html('airspace')}
       <ul class="howto"><li>One click answers. On the keyboard: A, B or C picks, Enter goes on.</li><li>Your place is saved after every answer: you can stop and come back.</li></ul>
       ${best != null ? `<p class="best">Your best so far: <b>${best} of ${n}</b>.</p>` : ''}
       <div class="pfoot">${open ? `<button type="button" data-act="restart">Start over</button><button type="button" class="primary" data-act="resume" data-primary>Go on: question ${Math.min(t.at + 1, n)} of ${n}</button>` : `${t && t.done ? '<a class="btn" href="#test/results">Your last results</a>' : ''}<button type="button" class="primary" data-act="start" data-primary>${t && t.done ? 'Take it again' : 'Start the test'}</button>`}</div>`;

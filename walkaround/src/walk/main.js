@@ -676,7 +676,7 @@ function fbAlt(box) {
     <ol class="fbw-key">${v.pins.map((q, k) => `<li><button type="button" data-fbnode="${esc(q.node)}" aria-pressed="${q.id === sel}"><i>${k + 1}</i>${esc(q.name)}</button></li>`).join('')}</ol></div></div>`;
   fbLayout();
 }
-function fbBasicsKey() { const st = basics?.state, inCard = !ui.panel.hidden && (ui.panel.querySelector('.qtext') || ui.panel.querySelector('.phead')); return inCard && st?.card ? `b:${st.mode}:${st.card}:${st.answer !== null}` : 'b:start'; }
+function fbBasicsKey() { const st = basics?.state, inCard = !ui.panel.hidden && ui.panel.querySelector('.qc-q, .phead'); return inCard && st?.card ? `b:${st.mode}:${st.card}:${st.answer !== null}` : 'b:start'; }
 function fbBasics(box) {
   const st = basics?.state, inCard = fbBasicsKey() !== 'b:start', card = inCard ? PARTS.find((p) => p.id === st.card) : null;
   if (!card) {

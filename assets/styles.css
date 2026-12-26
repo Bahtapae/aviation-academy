@@ -885,6 +885,13 @@ a:hover .sc-pic img { transform: scale(1.035); }
 .bv-hd h2 { margin: 0; font-size: 1.5rem; }
 .bv-hd .small { color: var(--muted); font-size: .94rem; }
 .bv-body { margin-top: 18px; }
+.bv-way { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.bv-way button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; padding: 9px 16px; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: 400 1rem/1.25 var(--ui); text-align: left; cursor: pointer; }
+.bv-way button:hover { border-color: var(--ink); }
+.bv-way button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.bv-way button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.bv-way small { font-size: .88rem; opacity: .85; }
+.bv-must { font-style: normal; font-weight: 700; font-size: .74rem; margin-left: 8px; padding: 1px 6px; border-radius: 4px; background: var(--ink); color: #fff; white-space: nowrap; }
 .bv-mod { border-top: 1px solid var(--line); }
 .bv-mod:last-of-type { border-bottom: 1px solid var(--line); }
 .bv-mod summary { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; padding: 15px 34px 15px 0; cursor: pointer; list-style: none; position: relative; }
@@ -969,6 +976,9 @@ a:hover .sc-pic img { transform: scale(1.035); }
 .step3.done .s3-n { background: var(--green); color: #fff; }
 .step3 > p { margin: 0; font-size: 1.02rem; line-height: 1.45; }
 .s3-p { display: grid; gap: 7px; align-content: end; font-size: .92rem; color: var(--muted); }
+.s3-short { justify-self: start; min-height: 32px; padding: 2px 0; border: 0; background: none; color: var(--ink); font: 600 .92rem/1.35 var(--ui); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.s3-short:hover { text-decoration-thickness: 2px; }
+.s3-short:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .s3-p.miss { color: var(--red); font-weight: 650; }
 .step3.done .s3-p { color: var(--green); font-weight: 650; }
 .s3-bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }

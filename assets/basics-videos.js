@@ -7,6 +7,8 @@
 // The list: one closed row per part, with the part the student is in open. The player opens right under that part: its
 // title first (never under the top bar), captions on by default (WebVTT), speeds 1x / 1.25x / 1.5x, chapters, the
 // transcript, a "Next video" button, and a "Try it" link to the lesson that uses it. It goes on where the student stopped.
+// Two ways through the list: all videos, or the short way, which is the ones a student must see (content/short-way.json, written
+// into assets/video-counts.js). On the short way the list, "Next video" and "Continue" keep to those.
 // Saved in this browser, one key per section: { watched: { [id]: time }, pos: { [id]: seconds }, last: id, prefs }.
 // Section 11 keeps "watched" in its own store (aviation-academy-planning-v1, videos), because its steps show the same videos.
 (function () {
@@ -35,9 +37,15 @@
   const index = () => (indexP ||= fetch(BASE + 'index.json').then((r) => { if (!r.ok) throw new Error('index ' + r.status); return r.json(); }));
   const flat = (ix) => ix.modules.flatMap((m) => m.videos.map((v) => ({ m, v })));
   const isReady = (v) => v.status === 'ready';
+  // the short way: the videos a student must see
+  const SH = () => (window.AA_SHORT || {})[cfg.id] || { ids: [], min: 0 }, must = (id) => SH().ids.includes(id);
+  const onShort = () => prefs().way === 'short' && SH().ids.length > 0;
+  const onWay = (v) => isReady(v) && (!onShort() || must(v.id));
+  const short = () => ({ n: SH().ids.length, min: SH().min, seen: SH().ids.filter((id) => watchedAt(id)).length, on: onShort() });
+  const hours = (min) => (min < 60 ? `${min} minutes` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`);
   // the video to go on with: the one left in the middle, else the first one not watched, else the first
   function nextUp(ix) {
-    const all = flat(ix).filter((x) => isReady(x.v)), last = load().last, at = all.find((x) => x.v.id === last);
+    const all = flat(ix).filter((x) => onWay(x.v)), last = load().last, at = all.find((x) => x.v.id === last);
     if (at && !watchedAt(last) && posOf(last) > 3) return at;
     if (at && watchedAt(last)) { const i = all.indexOf(at), after = [...all.slice(i + 1), ...all.slice(0, i)].find((x) => !watchedAt(x.v.id)); if (after) return after; }
     return all.find((x) => !watchedAt(x.v.id)) || all[0];
@@ -61,13 +69,18 @@
 
   function fill(box, body, ix) {
     box.querySelector('.bv-count').textContent = count(ix);
+    const S = short(), ready = flat(ix).filter((x) => isReady(x.v)), all = Math.round(ready.reduce((t, x) => t + x.v.length, 0) / 60);
+    const way = (k, name, text) => `<button type="button" data-way="${k}" aria-pressed="${(k === 'short') === S.on}"><b>${name}</b><small>${text}</small></button>`;
+    const ways = S.n && S.n < ready.length ? `<div class="bv-way" role="group" aria-label="Which videos to show">${way('all', 'All videos', `${ready.length}, ${hours(all)}`)}${way('short', 'The short way', `the ${S.n} you must see, ${hours(S.min)}`)}</div>` : '';
     const cur = nextUp(ix);
     // a part with no video yet is only named at the end of the list
     const has = (m) => m.videos.some((v) => isReady(v)), coming = [...ix.modules.filter((m) => !has(m)), ...(ix.coming || [])];
-    body.innerHTML = ix.modules.filter(has).map((m) => `<details class="bv-mod" data-m="${m.n}" ${m === cur?.m ? 'open' : ''}><summary><h3 id="bv-m${m.n}"><span>Part ${m.n}</span> ${esc(m.name)}</h3><span class="bv-mn">${dots(m)}<span class="bv-ms">${partNote(m)}</span></span></summary>
+    const parts = ix.modules.filter(has).map((m) => ({ ...m, videos: S.on ? m.videos.filter(onWay) : m.videos })).filter((m) => m.videos.length);
+    body.innerHTML = ways + parts.map((m) => `<details class="bv-mod" data-m="${m.n}" ${m.n === cur?.m.n ? 'open' : ''}><summary><h3 id="bv-m${m.n}"><span>Part ${m.n}</span> ${esc(m.name)}</h3><span class="bv-mn">${dots(m)}<span class="bv-ms">${partNote(m)}</span></span></summary>
       <ol class="bv-list" aria-labelledby="bv-m${m.n}">${m.videos.map((v) => card(v)).join('')}</ol></details>`).join('')
       + (coming.length ? `<p class="small bv-coming">Still being made: ${coming.map((m) => `Part ${m.n}, ${esc(m.name)}`).join('; ')}.</p>` : '') + '<div class="bv-player" hidden></div>';
     body.querySelectorAll('.bv-card').forEach((b) => b.addEventListener('click', () => { const x = flat(ix).find((y) => y.v.id === b.dataset.v); open(box, ix, x.v, b, x.m); }));
+    body.querySelectorAll('[data-way]').forEach((b) => b.addEventListener('click', () => { stop(box); setPrefs({ way: b.dataset.way }); fill(box, body, ix); body.querySelector(`[data-way=${b.dataset.way}]`).focus(); opts.onWay?.(); }));
     // a part that is closed takes its player with it: pause
     body.querySelectorAll('.bv-mod').forEach((d) => d.addEventListener('toggle', () => { const pl = box.querySelector('.bv-player'); if (!d.open && pl.dataset.m === d.dataset.m) { stop(box); pl.hidden = true; } else if (d.open && pl.dataset.m === d.dataset.m) pl.hidden = false; }));
   }
@@ -78,22 +91,26 @@
     return `<li><button type="button" class="bv-card ${ready ? 'ready' : 'soon'} ${w ? 'watched' : ''}" data-v="${esc(v.id)}">
       <span class="bv-thumb">${ready ? `<img src="${BASE + esc(v.dir)}/poster.jpg" alt="" loading="lazy" decoding="async" width="320" height="180">` : '<span class="bv-ph" aria-hidden="true">▶</span>'}
         <span class="bv-len ${ready ? '' : 'soon'}">${ready ? mmss(v.length) : 'Script'}</span>${w ? TICK : ''}</span>
-      <span class="bv-type">${v.n}. ${esc(v.type)}</span><b class="bv-title">${esc(v.title)}</b></button></li>`;
+      <span class="bv-type">${v.n}. ${esc(v.type)}${ready && !onShort() && must(v.id) ? '<i class="bv-must">Must see</i>' : ''}</span><b class="bv-title">${esc(v.title)}</b></button></li>`;
   }
 
   function stop(box) { const vid = box.querySelector('video'); if (vid) vid.pause(); }
   const btnOf = (box, id) => box.querySelector(`.bv-card[data-v="${CSS.escape(id)}"]`);
 
   // go on with the right video (the "Watch" step at the top of the page)
-  async function resume(box) {
+  async function resume(box, way = null) {
     const ix = await index().catch(() => null); if (!ix) { box.scrollIntoView({ block: 'start' }); return; }
+    if (way && (way === 'short') !== onShort()) { setPrefs({ way }); fill(box, box.querySelector('.bv-body'), ix); }
     const x = nextUp(ix), b = x && btnOf(box, x.v.id); if (b) open(box, ix, x.v, b, x.m, { play: true });
   }
 
   // open one video by its id (a link such as course/airspace/#video-as-1-v2, or #video-as-1-v2@45 to start at second 45).
   // False when the list does not have it
   async function openId(box, id, from = null) {
-    const ix = await index().catch(() => null), x = ix && flat(ix).find((y) => y.v.id === id), b = x && btnOf(box, id); if (!b) return false;
+    const ix = await index().catch(() => null), x = ix && flat(ix).find((y) => y.v.id === id); let b = x && btnOf(box, id);
+    // a link to a video that is not on the short way: show all of them again
+    if (x && !b && onShort()) { setPrefs({ way: 'all' }); fill(box, box.querySelector('.bv-body'), ix); b = btnOf(box, id); }
+    if (!b) return false;
     open(box, ix, x.v, b, x.m, { from }); return true;
   }
 
@@ -114,9 +131,9 @@
       pl.querySelector('h4').focus({ preventScroll: true }); toTop(pl); return;
     }
     const src = BASE + v.dir + '/', sp = prefs().speed || 1;
-    const all = flat(ix).filter((x) => isReady(x.v)), at = all.findIndex((x) => x.v.id === v.id), nx = all[at + 1] || null;
+    const all = flat(ix).filter((x) => isReady(x.v)), at = all.findIndex((x) => x.v.id === v.id), nx = all.slice(at + 1).find((x) => onWay(x.v)) || null;
     const from = !watchedAt(v.id) || posOf(v.id) < 0.9 * v.length ? posOf(v.id) : 0, resumeAt = at0 != null ? Math.max(0, Math.min(at0, v.length - 6)) : from > 3 && from < v.length - 6 ? from : 0;
-    const nextBtn = (cls) => (nx ? `<button type="button" class="btn ${cls} bv-next"><span>Next video</span><small>${esc(nx.v.title)}</small></button>` : `<a class="btn ${cls} bv-next last" href="${esc(opts.study || cfg.tryHref)}"><span>Go to Study</span><small>That was the last video</small></a>`);
+    const nextBtn = (cls) => (nx ? `<button type="button" class="btn ${cls} bv-next"><span>Next video</span><small>${esc(nx.v.title)}</small></button>` : `<a class="btn ${cls} bv-next last" href="${esc(opts.study || cfg.tryHref)}"><span>Go to Study</span><small>${onShort() ? 'That was the last one of the short way' : 'That was the last video'}</small></a>`);
     pl.innerHTML = `<div class="bv-vp">
       <div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.title)}</h4><span class="small">Part ${mod.n}, ${esc(v.type)}. ${mmss(v.length)}</span></div>
       <div class="bv-stage"><video controls playsinline preload="none" poster="${src}poster.jpg" width="1920" height="1080">
@@ -180,9 +197,9 @@
   }
   addEventListener('pagehide', () => { document.querySelectorAll('.bv-player video').forEach((x) => x.pause()); });
 
-  return { mount, resume, openId, get index() { return IX; } };
+  return { mount, resume, openId, short, get index() { return IX; } };
  }
-  const sec = (id, name, tryHref, tryText = 'Try it in Study', more = {}) => player({ base: `content/${more.folder || id}/videos/`, key: `aviation-academy-${id}-videos-v1`, name, tryHref, tryText, ...more });
+  const sec = (id, name, tryHref, tryText = 'Try it in Study', more = {}) => player({ id, base: `content/${more.folder || id}/videos/`, key: `aviation-academy-${id}-videos-v1`, name, tryHref, tryText, ...more });
   window.AABecomingVideos = sec('becoming', 'Section 1', 'becoming/#study');
   window.AABasicsVideos = sec('basics', 'Airplane Basics', 'basics/', 'Try it on the 3D Cessna');
   window.AAFlightVideos = sec('flight', 'How Airplanes Fly', 'aero/');

@@ -108,9 +108,9 @@ const PAGES = {
       ok(await imgOK(p, `q-${id}`), `Section 7: a Test question shows its scene first (${id})`);
       await p.click('#tabs button[data-tab=diagram]'); // the Diagram tab in the panel
       ok(await p.isVisible('#dgwrap svg') || await p.isVisible('#bdwrap svg'), 'Section 7: the airport diagram is in the panel');
-      await p.click('#acts .choice >> nth=0');
-      await p.waitForSelector('#fb .ev', { timeout: 20000 });
-      ok(/deciding evidence/i.test(await p.textContent('#fb .ev')), 'Section 7: the question is answered and its deciding evidence shown');
+      await p.click('#acts .qc-a button >> nth=0');
+      await p.waitForSelector('#fb .evd', { timeout: 20000 });
+      ok(/What decides it/i.test(await p.textContent('#fb .evd')), 'Section 7: the question is answered and its deciding evidence shown');
       await p.evaluate(() => { location.hash = '#flight'; }); await p.waitForTimeout(1500);
       ok(/flight needs the 3D view/.test(await p.textContent('#fb3d')), 'Section 7: the flight says it needs 3D and offers Study and the Test');
     } },

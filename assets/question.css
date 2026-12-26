@@ -9,6 +9,7 @@
 :is(.qc,#_#_#_) .qc-n{margin-right:auto;font-size:14.5px;line-height:1.2;color:#4E5A63}
 :is(.qc,#_#_#_) .qc-n b{color:#14181B}
 :is(.qc,#_#_#_) .qc-top button{min-height:34px;padding:5px 11px;font-size:13px;font-weight:600;width:auto;min-width:0;border-radius:6px}
+:is(.qc,#_#_#_) .qc-facts{flex:0 0 100%;margin:0;font-size:14px;line-height:1.4;color:#3D4F5C}
 :is(.qc,#_#_#_) .qc-bar{flex:0 0 100%;height:6px;border-radius:3px;background:#E3E9ED;overflow:hidden}
 :is(.qc,#_#_#_) .qc-bar i{display:block;height:100%;border-radius:3px;background:#157A43;transition:width .3s}
 
@@ -173,3 +174,9 @@ body:has(.qc-panel.qc-mid)::before{content:"";position:fixed;inset:0;z-index:4;b
   :is(.qpic,#_#_#_) button[aria-pressed=true]:not([data-v=big]){background:#1565A8;color:#fff}
   :is(.qpic,#_#_#_) button[data-v=big]{border-left:1px solid #D5DEE4;border-radius:0 8px 8px 0;margin-left:3px}
 }
+
+/* The first screen of a test: how many questions, how many must be right, about how long (testfacts.js) */
+.tfacts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0;padding:12px 0;border-top:1px solid #CBD6DE;border-bottom:1px solid #CBD6DE;max-width:none}
+.tfacts li{margin:0;padding:0;font-size:15px;line-height:1.3;color:#3D4F5C;max-width:none}
+.tfacts li::before{content:none}
+.tfacts b{display:block;font-size:30px;line-height:1.05;font-weight:700;color:#0F2A3C;font-variant-numeric:tabular-nums}

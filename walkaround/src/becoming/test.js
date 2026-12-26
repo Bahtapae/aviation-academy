@@ -4,9 +4,10 @@ import { Q, choices, picked } from './card.js';
 import { BANK } from './bank.js';
 import { PARTS, META } from './lessons.js';
 import { cite } from './sources.js';
-import { passLine, need } from '../passline.js';
+import { passLine } from '../passline.js';
 import { marker } from '../mistakes.js';
-const { sec, pre, about } = META.test, q0 = (q) => ({ a: q.a, c: q.c.map((t, i) => [t, q.why[i]]) }), has = (q) => !META.have || META.have.includes(q.v.join('-v')), VT = (v) => `../course/${sec}/#video-${pre}-${v[0]}-v${v[1]}`;
+import * as TF from '../../../assets/ready/testfacts.js';
+const { sec, pre } = META.test, q0 = (q) => ({ a: q.a, c: q.c.map((t, i) => [t, q.why[i]]) }), has = (q) => !META.have || META.have.includes(q.v.join('-v')), VT = (v) => `../course/${sec}/#video-${pre}-${v[0]}-v${v[1]}`;
 const mark = marker(sec, BANK, (q) => ({ q: q.q, c: q.c, a: q.a, w: q.why, src: cite(q.src), go: `${sec}/#study/${q.p}/${q.s}`, v: { id: `${pre}-${q.v[0]}-v${q.v[1]}`, s: sec } }));
 export function createTest({ body, live, store, go }) {
   const by = new Map(BANK.map((q) => [q.id, q])), T = () => store.data.test, step = (q) => PARTS.find((P) => P.id === q.p)?.steps.find((s) => s.id === q.s); let sure = 0;
@@ -18,7 +19,7 @@ export function createTest({ body, live, store, go }) {
   function start() { store.data.test = { ids: draw(), order: Object.fromEntries(BANK.map((q) => [q.id, shuffle(3)])), answers: {}, at: 0, done: false, started: new Date().toISOString() }; store.save(); if (location.hash !== '#test') go('test'); else question(); }
   function intro() {
     const t = T(), best = store.data.testBest, open = t && !t.done;
-    body.innerHTML = `<section class="hm te"><h1 tabindex="-1">Test</h1><p class="lede">${n} ${about}.${n < BANK.length ? ` Every test takes other questions out of ${BANK.length}.` : ''} Three answers each, like on the FAA’s test. After every answer you see the reason and the rule.</p><p>You need 70 percent: ${need(n)} of ${n}. There is no clock. Your place is saved, so you can stop and come back.</p>
+    body.innerHTML = `<section class="hm te"><h1 tabindex="-1">Test</h1>${TF.html(sec)}<p class="lede">Three answers each, like on the FAA’s test.${n < BANK.length ? ` Every test takes other questions out of ${BANK.length}.` : ''} After every answer you see the reason and the rule.</p><p>There is no clock. Your place is saved, so you can stop and come back.</p>
       ${best != null ? `<p class="small">Your best test so far: <b>${best} of ${n}</b>.</p>` : ''}${open ? `<p>You stopped at question ${t.at + 1}. Your answers are kept.</p>` : ''}<p class="go">${open ? `<button type="button" class="primary big" data-act="on" data-primary>Go on with question ${t.at + 1}</button><button type="button" data-act="restart">Start over</button>` : `<button type="button" class="primary big" data-act="start" data-primary>${t?.done ? 'Take it again' : 'Start the test'}</button>`}${t?.done ? '<a class="btn" href="#test/results">See the last result</a>' : ''}</p></section>`; focus(body.querySelector('h1'));
   }
   const pageShow = () => { const t = T(); if (!t || t.done) intro(); else question(); };

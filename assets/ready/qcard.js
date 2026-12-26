@@ -11,9 +11,10 @@ const I = { hand: '<path d="M8 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.2a1.5 1.5 0 0 1 3
 export const icon = (k) => `<svg class="qc-i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 
 // n: this question, of: how many; stop: the button's attributes (null: no button) and its word; extra: more small buttons
-export function top({ n, of, what = 'Question', done = n - 1, stop = null, word = WORDS.stop, extra = '' }) {
+// facts: one line on the first question of a test (how many must be right, how long it takes), see testfacts.js
+export function top({ n, of, what = 'Question', done = n - 1, stop = null, word = WORDS.stop, extra = '', facts = '' }) {
   return `<div class="qc-top"><p class="qc-n"><b>${esc(what)} ${n}</b> <span>of ${of}</span></p>${extra}${stop ? `<button type="button" class="qc-stop" ${stop}>${esc(word)}</button>` : ''}
-    <div class="qc-bar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${done}"><i style="width:${(100 * done) / of}%"></i></div></div>`;
+    <div class="qc-bar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${done}"><i style="width:${(100 * done) / of}%"></i></div>${facts && n === 1 && !done ? `<p class="qc-facts">${esc(facts)}</p>` : ''}</div>`;
 }
 // facts: a list of sentences, or pairs [name, value]; html: pieces that are HTML already
 export function situation(facts, { title = 'The situation', html = false } = {}) {

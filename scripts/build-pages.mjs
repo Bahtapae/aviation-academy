@@ -4,12 +4,13 @@
 //   course/<id>/index.html   one page for each section, with its own title, description and share picture
 //   how-it-works/, sources/  the two text pages (their text is in this file and in assets/sections.js)
 //   about/, contact/, privacy/, terms/, story/   drafts for the owner of the site: their text is in content/pages/<name>.html
-//   assets/video-counts.js   how many videos each section has ready, for the progress lines
+//   assets/video-counts.js   how many videos each section has ready, for the progress lines, the short way, and the facts of the tests
 //   404.html                 what a wrong or old address shows
 //   sitemap.xml              every page, for search engines
 // The share pictures (assets/share/<id>.jpg) are made by walkaround/capture-share.cjs.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { SITE, NAME, shareTags as share } from './site.mjs';
+import { TESTS } from '../assets/ready/testfacts.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), at = (...p) => path.join(ROOT, ...p);
 const read = (...p) => fs.readFileSync(at(...p), 'utf8'), json = (...p) => JSON.parse(read(...p));
 const write = (rel, text) => { fs.mkdirSync(path.dirname(at(rel)), { recursive: true }); if (!fs.existsSync(at(rel)) || read(rel) !== text) { fs.writeFileSync(at(rel), text); console.log('wrote', rel); } };
@@ -24,7 +25,14 @@ const vdir = (id) => (id === 'planning' ? 'flight-planning' : id);
 const VIDEOS = Object.fromEntries(SECTIONS.map((s) => { const f = at('content', vdir(s.id), 'videos/index.json'); return [s.id, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { modules: [] }]; }));
 const ready = (id) => VIDEOS[id].modules.flatMap((m) => m.videos.filter((v) => v.status === 'ready'));
 const counts = Object.fromEntries(SECTIONS.map((s) => [s.id, ready(s.id).length])), total = Object.values(counts).reduce((a, b) => a + b, 0);
-write('assets/video-counts.js', `// made by scripts/build-pages.mjs from content/*/videos/index.json: how many videos each section has ready\nwindow.AA_VIDEO_COUNTS = ${JSON.stringify(counts)};\n`);
+// the short way: "part-video" in the order of the list, turned into the ids of the videos that are ready
+const WAY = json('content/short-way.json');
+const SHORT = Object.fromEntries(SECTIONS.map((s) => {
+  const want = WAY[s.id].split(' '), mods = VIDEOS[s.id].modules, later = new Set((VIDEOS[s.id].coming || []).map((m) => String(m.n)));
+  const vs = want.map((w) => { const [m, v] = w.split('-').map(Number), x = mods.find((y) => y.n === m)?.videos.find((y) => y.n === v); if (!x && !later.has(String(m))) throw new Error(`content/short-way.json: ${s.id} has no video ${w}`); return x; }).filter((x) => x && x.status === 'ready');
+  return [s.id, { ids: vs.map((v) => v.id), min: Math.round(vs.reduce((t, v) => t + v.length, 0) / 60) }];
+}));
+write('assets/video-counts.js', `// made by scripts/build-pages.mjs from content/*/videos/index.json: how many videos each section has ready\nwindow.AA_VIDEO_COUNTS = ${JSON.stringify(counts)};\n// from assets/ready/testfacts.js: questions, how many must be right, about how many minutes\nwindow.AA_TESTS = ${JSON.stringify(TESTS)};\n// from content/short-way.json: the videos a student must see, and about how many minutes they take\nwindow.AA_SHORT = ${JSON.stringify(SHORT)};\n`);
 
 // ---------- one page from the master ----------
 const MASTER = read('index.html');

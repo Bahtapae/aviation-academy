@@ -1,10 +1,10 @@
 // The one list of mistakes: every question of every section's test can be written on the list, and a wrong answer in the
 // test really gets there. Needs `python3 -m http.server 8765` at the root of the repo.
 //   node tests/mistakes.cjs [section ...]      DUMP=file writes all items, to read them (a file that is there is completed); FAST=1 only
-//   that; WAIT=ms how long a page may take on a slow machine
+//   that; BASE=http://localhost:8766/ another server; WAIT=ms how long a page may take on a slow machine
 const { chromium } = require('playwright'), fs = require('fs');
 const PAGES = { becoming: 'becoming/#test', basics: 'basics/#test', flight: 'aero/#test', systems: 'systems/#test', performance: 'performance/#test', weather: 'weather/#test', airports: 'airports/#test', airspace: 'airspace/#test', navigation: 'navigation/#test', judgment: 'cockpit/#test', planning: 'planning/', maneuvers: 'maneuvers/#test' };
-const only = process.argv.slice(2), base = 'http://localhost:8765/', all = {}; let bad = 0;
+const only = process.argv.slice(2), base = process.env.BASE || 'http://localhost:8765/', all = {}; let bad = 0;
 const say = (ok, t) => { if (!ok) bad++; console.log(ok ? 'ok ' : 'NO ', t); };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -24,7 +24,7 @@ const say = (ok, t) => { if (!ok) bad++; console.log(ok ? 'ok ' : 'NO ', t); };
         n++; await click('[data-act=start],[data-act=tfull],a[data-go=new],#go-test,#start-test,[data-act=begin],[data-a=start]');
         await p.waitForTimeout(700);
         if (sec === 'systems' && !(await p.$('.qc-a button'))) { await p.reload(); continue; }   // a question of another kind came first
-        await click('.qc-a button:nth-child(2), [data-tpick]:nth-child(2), [data-tchoice]:nth-child(2), .choices:not(#start .choices) button[data-c]:nth-child(2), .choices button[data-opt]:nth-child(2), .choice, .cands button, .rep .tk, .cell, .tok', '^(Study|Test)');
+        if (!await click('.qc-a button:nth-child(2)')) await click('[data-tpick]:nth-child(2), [data-tchoice]:nth-child(2), .choices:not(#start .choices) button[data-c]:nth-child(2), .choices button[data-opt]:nth-child(2), .choice, .cands button, .rep .tk, .cell, .tok', '^(Study|Test)');
         await p.evaluate(() => { const i = document.querySelector('#tans'); if (i && !i.disabled) { i.value = '1'; i.dispatchEvent(new Event('input', { bubbles: true })); } });
         await p.waitForTimeout(150);
         await click('[data-act=check],#check,#next[data-do=submit],[data-act=submit],[data-act=checkmulti]'); await p.waitForTimeout(300);

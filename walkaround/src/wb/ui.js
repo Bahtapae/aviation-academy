@@ -2,6 +2,7 @@
 // the airplane, the worksheet, the CG graph, the conditions card, the handbook table, the runway and the climb picture
 // are all drawn from it (sync), so they always agree. Study walks through it skill by skill; Test asks the 50 scored
 // questions with the computed answers hidden; the handbook drawer opens over the panel without touching what is typed.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { createScene, st2z } from './scene.js';
 import * as D from './data.js';
 import { LESSONS, TERMS, LOADS, lesson } from './lessons.js';
@@ -396,7 +397,7 @@ export function createUI() {
     const done = stepsDone(), run = store.run;
     start.innerHTML = `<figure class="app-cover" style="--sky:#FF8244"><img src="../assets/home/sec-performance-s.webp" srcset="../assets/home/sec-performance-s.webp 560w, ../assets/home/sec-performance.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 5</span><h2 id="start-h">Weight, Balance and Performance</h2>
       <p>The Cessna 172S is parked on the ramp with its loads beside it: four people, three bags and the fuel. Load it and check the balance, then work out whether today’s runway is long enough, and what to change when it is not.</p>
-      <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `50 scored questions${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
+      <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `${TF.line('performance')}${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
       <button type="button" class="ws" data-go="workspace">Open the loading workspace</button>
       <button type="button" class="ws try" data-go="try">Try it: move the 50 lb duffel forward</button>`;
     start.hidden = false; sync();
@@ -671,12 +672,13 @@ export function createUI() {
     const run = store.run, last = store.lastResult;
     setPanel(`<div class="phead"><p class="eyebrow">Section 5 · Test</p><div class="pbtns"><button type="button" data-act="book">Handbook</button><button type="button" data-act="home">Home</button></div></div>
       <h2>Scored questions</h2>
-      <p>50 questions in eight groups: datum and moment (6), worksheet and envelope (9), shifting weight (6), pressure and density altitude (7), takeoff (8), landing (5), climb and cruise (5) and the departure decision (4). Computed points, traces and readouts are hidden until you answer. Each question states its units, rounding and tolerance.</p>
-      <p>Every run is shuffled, and no question repeats within a run. Your place is saved: you can leave and come back.</p>
+      ${TF.html('performance')}
       ${run ? `<p><button type="button" class="primary" data-act="tresume">Continue: question ${run.i + 1} of ${run.ids.length}</button></p>` : ''}
       <div class="row btnrow"><button type="button" ${run ? '' : 'class="primary"'} data-act="tfull">${run ? 'Start over: ' : ''}All 50 questions</button><button type="button" data-act="tquick">Quick check: 16 (two from each group)</button></div>
       ${store.best?.full != null || store.best?.quick != null ? `<p class="hint">Best: ${store.best?.full != null ? `all 50, ${Math.round(store.best.full * 100)}%` : ''}${store.best?.full != null && store.best?.quick != null ? ' · ' : ''}${store.best?.quick != null ? `quick check, ${Math.round(store.best.quick * 100)}%` : ''}</p>` : ''}
       ${last ? `<p class="hint">Last run: ${last.right} of ${last.n}.</p>` : ''}
+      <p>50 questions in eight groups: datum and moment (6), worksheet and envelope (9), shifting weight (6), pressure and density altitude (7), takeoff (8), landing (5), climb and cruise (5) and the departure decision (4). Computed points, traces and readouts are hidden until you answer. Each question states its units, rounding and tolerance.</p>
+      <p>Every run is shuffled, and no question repeats within a run. Your place is saved: you can leave and come back.</p>
       <div class="foot"><button type="button" data-act="menu">Study</button><button type="button" data-act="ws">Workspace</button></div>`);
     sync();
   }
@@ -711,7 +713,7 @@ export function createUI() {
   function renderTestKeep() { if (mode === 'test') renderTest(); }
   function renderTest() {
     const q = test.q, a = q.a, run = store.run, n = run.ids.length, i = run.i, r = run.ans[q.id];
-    let h = `<div class="qc" ${r ? 'data-done' : ''}>${Q.top({ n: i + 1, of: n, done: Object.keys(run.ans).length, stop: 'data-act="quit"', extra: '<button type="button" data-act="book">Handbook</button>' })}`;
+    let h = `<div class="qc" ${r ? 'data-done' : ''}>${Q.top({ n: i + 1, of: n, done: Object.keys(run.ans).length, facts: TF.first('performance', n), stop: 'data-act="quit"', extra: '<button type="button" data-act="book">Handbook</button>' })}`;
     h += Q.situation(facts(q.assume)) + Q.ask(q.q) + Q.todo(howHTML(q), true) + (onFigure(a) ? DOCK_AT : '') + answerHTML(q, r) + (r ? resultHTML(q, r) : '') + (onFigure(a) ? '' : DOCK_AT);
     h += Q.foot(r ? Q.button(i + 1 < n ? Q.WORDS.next : Q.WORDS.last, 'data-act="tnext"') : oneClick(a) ? '' : Q.button(Q.WORDS.check, 'data-act="submit"', { off: !canSubmit() })) + '</div>';
     setPanel(h); panel.classList.add('qc-panel'); panel.classList.toggle('qc-mid', !q.setup);

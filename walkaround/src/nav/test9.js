@@ -7,6 +7,7 @@
 //   results: the score by part and by skill, every miss with its step, the best score saved, and the misses handed to
 //   the Review (review.js), so they come back later.
 // Store: store.data.test = { order, choices, answers, at, done, started, ended, score }, store.data.testBest.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { esc, factsHtml, choicesHtml, shuffle, reveal, focusQuiet, textOf, whyOf } from '../airspace/ui-common.js';
 import { Q, sources } from './qhtml.js';
 import { showFig, figLink } from './figs.js';
@@ -44,6 +45,7 @@ export function createNavTest(ctx) {
     body.innerHTML = `<div class="phead"><span class="chip">Test</span><span class="count">${n} questions</span></div>
       <h2 tabindex="-1">Check yourself</h2>
       <p class="lede">${n} questions in the style of the FAA private pilot knowledge test: three choices, one right. ${n - figs} are on this fictional region, with the chart and the 3D land; ${figs} are on real FAA chart figures from the Airman Knowledge Testing Supplement, which stand beside the question.</p>
+      ${TF.html('navigation')}
       <ul class="howto"><li>The plotter and the E6B are on the chart’s bar, as on the real test.</li><li>One click answers. On the keyboard: A, B or C picks, Enter goes on.</li><li>After each answer: why, the evidence in 3D and on the chart, the source, and a link to the Study step that teaches it.</li><li>Your place is saved after every answer: you can stop and come back.</li></ul>
       <p class="muted">The FAA does not publish its test questions. These are written from the ACS, the FAA’s sample questions and its handbooks.</p>
       ${best != null ? `<p class="best">Your best so far: <b>${best} of ${n}</b>.</p>` : ''}

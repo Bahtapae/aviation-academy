@@ -10,6 +10,7 @@ import { DOCS, SECTIONS, PASSAGES, passage, search, cite, LINKS } from './handbo
 import { DIAGRAMS, KIND, diagramSVG, makeQ } from './diagrams.js';
 import { passLine } from '../passline.js';
 import * as Q from '../../../assets/ready/qcard.js';
+import * as TF from '../../../assets/ready/testfacts.js';
 
 const KEY = 'aviation-academy-systems-v1';
 const REC = /[?&]rec=1\b/.test(location.search);
@@ -108,11 +109,12 @@ export function createUI(A, S) {
     if (!dgEl.hidden) {
       if (phone) {
         // on a phone the card, the airplane and the lesson sheet share the height: the card's drawing shrinks so the
-        // airplane keeps at least about 170 px between the card and the sheet (the sheet is at most 42% of the screen)
+        // airplane keeps about 170 px where there is room. A question comes first: it may be taller, and then the whole drawing
+        // still stands above it
         Object.assign(dgEl.style, { left: '8px', right: '8px', top: t.bottom + 6 + 'px', bottom: 'auto', maxHeight: '' });
         const svg = dgEl.querySelector('svg'); if (svg && !dgEl.classList.contains('min')) {
           svg.style.maxHeight = ''; const sheetTop = innerHeight - Math.min(innerHeight * 0.42, 400) - 8, natural = svg.getBoundingClientRect().height;
-          const room = sheetTop - 12 - 170 - (dgEl.getBoundingClientRect().bottom - natural);
+          const above = dgEl.getBoundingClientRect().bottom - natural, sheet = panel.hidden ? innerHeight : panel.getBoundingClientRect().top, room = Math.min(sheetTop - 12 - 170, Math.max(sheet - 6, above + 120)) - above;
           svg.style.maxHeight = Math.round(Math.max(120, Math.min(natural, room))) + 'px';
         }
       }
@@ -120,6 +122,8 @@ export function createUI(A, S) {
     }
   }
   addEventListener('resize', layout);
+  // on a phone the sheet grows when an answer comes: the drawing makes room for it
+  if (window.ResizeObserver) new ResizeObserver(() => { if (innerWidth <= 760 && !panel.hidden) layout(); }).observe(panel);
   function say(text, ms = 3600) { toast.textContent = text; toast.hidden = false; toastT = ms / 1000; }
 
   // =================================================================== start card and lesson list
@@ -130,7 +134,7 @@ export function createUI(A, S) {
     const p = load(), done = LESSONS.filter((l) => p.lessons?.[l.id]?.done).length;
     start.innerHTML = `<figure class="app-cover" style="--sky:#39454F"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 4</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
       <p>The Cessna 172S on the ramp, with its systems working. Switch things on in the cockpit, follow what happens behind the panel, and check it in the handbook: electrical, engine, fuel, starting, oil, pitot-static, instruments, flaps and brakes, cabin heat, and the manuals themselves.</p>
-      <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Ten lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : 'New situations, shuffled'}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
+      <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Ten lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : TF.line('systems')}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
     $('#go-study').onclick = () => { const p2 = load(); if (!Object.keys(p2.lessons || {}).length) return openLesson('elec', 0); showMenu(); };
     $('#go-test').onclick = () => (resumeTest() || startTest()); if (p.run) $('#new-test').onclick = () => startTest();
     layout(); history.replaceState(null, '', location.pathname + location.search);
@@ -622,7 +626,7 @@ export function createUI(A, S) {
   }
   function renderQ() {
     const { q, checked } = test, n = test.queue.length;
-    const todo = { choice: wordsOnly(q) ? Q.TODO.one : 'Look at the airplane. Then pick one answer.', multi: Q.TODO.many, pick: Q.TODO.plane, trace: `Click them in the right order, on the diagram or here. ${test.seq.length} of ${q.order?.length} done.`, book: q.choices ? 'Look it up in the handbook if you like. Then pick one answer.' : 'Open the handbook, find the line, and pick it there.', oral: test.oral ? 'Compare it with your own answer.' : 'Say your answer out loud, or in your head. Then look.' }[q.kind];
+    const todo = { choice: wordsOnly(q) ? Q.TODO.one : 'Look at the picture. Then pick one answer.', multi: Q.TODO.many, pick: Q.TODO.plane, trace: `Click them in the right order, on the diagram or here. ${test.seq.length} of ${q.order?.length} done.`, book: q.choices ? 'Look it up in the handbook if you like. Then pick one answer.' : 'Open the handbook, find the line, and pick it there.', oral: test.oral ? 'Compare it with your own answer.' : 'Say your answer out loud, or in your head. Then look.' }[q.kind];
     let body = Q.situation(q.given) + Q.ask(q.q) + Q.todo(todo);
     if (!checked) {
       if (q.kind === 'choice' || q.kind === 'multi' || (q.kind === 'book' && q.choices)) body += choicesHTML();
@@ -632,7 +636,7 @@ export function createUI(A, S) {
       if (q.kind === 'oral' && test.oral) body += `<section class="qc-model"><h3>A good answer</h3><p>${esc(q.model)}</p></section><p class="qc-self">Did your answer say this?</p>`;
     } else body += resultHTML();
     const foot = checked ? Q.button(test.i === n - 1 ? Q.WORDS.last : Q.WORDS.next, 'data-act="nextq"') : q.kind === 'multi' ? Q.button(Q.WORDS.check, 'data-act="checkmulti"', { off: !test.sel.size }) : q.kind === 'oral' ? (test.oral ? Q.button('No, I missed a part', 'data-self="0"', { main: false }) + Q.button('Yes, I had it', 'data-self="1"') : Q.button('Show a good answer', 'data-act="oralshow"')) : '';
-    panel.innerHTML = `<div class="qc" ${checked ? 'data-done' : ''}>${Q.top({ n: test.i + 1, of: n, done: test.results.length, stop: 'data-act="quit"' })}<div class="qbody">${body}</div>${Q.foot(foot)}</div>`;
+    panel.innerHTML = `<div class="qc" ${checked ? 'data-done' : ''}>${Q.top({ n: test.i + 1, of: n, done: test.results.length, facts: TF.first('systems', n), stop: 'data-act="quit"' })}<div class="qbody">${body}</div>${Q.foot(foot)}</div>`;
     panel.scrollTop = 0; wireQ();
   }
   function choicesHTML() {

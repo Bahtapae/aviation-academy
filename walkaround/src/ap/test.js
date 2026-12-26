@@ -5,6 +5,7 @@
 // the deciding evidence: the exact words replayed with the key words marked, the marking or light labelled in the
 // 3D view, the place pulsing on the diagram, or the line marked in the airport entry. The result gives a score for
 // each category and, for each skill, a link to the Study part that practises it.
+import * as TF from '../../../assets/ready/testfacts.js';
 import * as Q from '../../../assets/ready/qcard.js';
 import { BANK, CATS, SKILLS, LN } from './bank.js';
 import { makeLesson } from './study.js';
@@ -149,9 +150,10 @@ export function createTest(env) {
     page(`<p class="crumb"><a href="#study">‹ Section 7 activities</a></p>
       <h1>Section 7 Test · Airports and Radio</h1>
       <p class="lead">50 questions, in a new order each time you start a new test. Each one puts you in a real situation from the seat of Cessna N172AV, at one of the two fictional airports, and tells you what you need: the airport, whether the tower is open, where you are, what the radio is set to and what was said before.</p>
-      <ul class="tinfo"><li><b>One answer per question.</b> It is checked at once. Then the page shows the evidence that decides it: the words played again with the key words marked, the sign or marking labelled, or the place on the diagram.</li><li><b>Your answers are saved</b> as you go. You can leave and come back to the same question.</li><li><b>Sound on</b> helps (radio calls play aloud), but every word is also written out.</li><li>About 40 to 60 minutes. At the end you get a score for each topic, and a link to the Study part for each skill you missed.</li></ul>
-      <h3 aria-level="2">The 50 questions</h3><ol class="tcats">${cats}</ol>
+      ${TF.html('airports')}
       <div class="tbtns">${left ? `<a class="btn primary" href="#test/run" data-go="resume">Resume: question ${a + 1} of ${t.order.length}</a><a class="btn" href="#test/new" data-go="new">Start a new test</a>` : `<a class="btn primary" href="#test/new" data-go="new">Start the test</a>`}${t && t.done ? '<a class="btn" href="#test/result">Your last result</a>' : ''}</div>
+      <ul class="tinfo"><li><b>One answer per question.</b> It is checked at once. Then the page shows the evidence that decides it: the words played again with the key words marked, the sign or marking labelled, or the place on the diagram.</li><li><b>Your answers are saved</b> as you go. You can leave and come back to the same question.</li><li><b>Sound on</b> helps (radio calls play aloud), but every word is also written out.</li><li>At the end you get a score for each topic, and a link to the Study part for each skill you missed.</li></ul>
+      <h3 aria-level="2">The 50 questions</h3><ol class="tcats">${cats}</ol>
       ${store.testBest != null ? `<p class="small">Your best score so far: ${store.testBest} of 50.</p>` : ''}
       <p class="fict">Both airports are fictional and made for this course. Three questions are FAA sample knowledge-test questions, used word for word and marked as such; the other 47 were written for this course from the FAA sources named under each answer.</p>`);
   }

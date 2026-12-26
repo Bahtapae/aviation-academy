@@ -1,0 +1,609 @@
+{
+ "id": "mn-6-v3",
+ "module": 6,
+ "n": 3,
+ "type": "The why",
+ "title": "Steep or fast? Two ways to climb",
+ "music": 4,
+ "poster": 4,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "What would you do?",
+   "about": "3D: from the seat after lift off, the trees in front",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortFlat",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "rotate-4"
+     ],
+     [
+      "@end",
+      "off+.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.4,
+      "tilt": 3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The trees come closer. What would you do? Many people say:-0.06",
+       "@a1>The trees come closer. What would you do? Many people say: get as much speed as possible, and then pull up over them. It sounds good.+0.04"
+      ],
+      "text": "First fast, then up?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>The trees come closer. What would you do? Many people say: get as much speed as possible, and then pull up over them. It sounds good.-0.06",
+       "@end"
+      ],
+      "text": "Wrong!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The trees come closer. What would you do? Many people say: get as much speed as possible, and then pull up over them. It sounds good. But it is wrong. Let us look at both ways.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Fast and low",
+   "about": "3D from the side: the fast airplane reaches the trees far too low",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortFlat",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "rotate-2"
+     ],
+     [
+      "@b1>Pilot one stays low, and gets fast. {80|eighty} knots!+0.04",
+      "trees-2.4"
+     ],
+     [
+      "@end",
+      "trees-.35"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.7,
+      "sx": -0.1
+     },
+     {
+      "t": "@b1>Pilot one stays low, and gets fast. {80|eighty} knots!-0.01",
+      "mode": "free",
+      "p": [
+       -120,
+       455,
+       13
+      ],
+      "look": [
+       0,
+       558,
+       13
+      ],
+      "fov": 36
+     }
+    ],
+    "size": 1.4,
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       80,
+       180,
+       420
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "ias",
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Pilot one stays low, and gets fast. {80|eighty} knots! But look where the trees are. The speed took a lot of runway, and the airplane is still low. At the trees, it is-0.06",
+       "@end"
+      ],
+      "text": "Too low!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Pilot one stays low, and gets fast. {80|eighty} knots! But look where the trees are. The speed took a lot of runway, and the airplane is still low. At the trees, it is only a few feet high. That does not work.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "56 knots: steep over the trees",
+   "about": "3D from the same place: the slow airplane is over the trees",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortOff",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "off"
+     ],
+     [
+      "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height.+0.04",
+      "fifty-1.2"
+     ],
+     [
+      "@end",
+      "fifty+1.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.7,
+      "sx": -0.1
+     },
+     {
+      "t": "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height.-0.01",
+      "mode": "free",
+      "p": [
+       -120,
+       455,
+       13
+      ],
+      "look": [
+       0,
+       558,
+       13
+      ],
+      "fov": 36
+     }
+    ],
+    "size": 1.4,
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       80,
+       180,
+       420
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "ias",
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins-0.06",
+       "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height.+0.04"
+      ],
+      "text": "Much more height for every foot forward",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height. So it is over the trees, with room to spare. The idea behind it is called-0.06",
+       "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height. So it is over the trees, with room to spare. The idea behind it is called the best angle of climb.+0.04"
+      ],
+      "text": "Best angle of climb",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height. So it is over the trees, with room to spare. The idea behind it is called the best angle of climb.-0.01",
+       "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height. So it is over the trees, with room to spare. The idea behind it is called the best angle of climb. With the flaps up, its speed is {62|sixty-two} knots.+0.04"
+      ],
+      "text": "Flaps up: 62 knots",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height. So it is over the trees, with room to spare. The idea behind it is called the best angle of climb. With the flaps up, its speed is {62|sixty-two} knots.-0.01",
+       "@end"
+      ],
+      "text": "Flaps 10°: 56 knots",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Pilot two holds {56|fifty-six} knots. Slow, with the nose high. For every foot forward, this airplane wins much more height. So it is over the trees, with room to spare. The idea behind it is called the best angle of climb. With the flaps up, its speed is {62|sixty-two} knots. For this takeoff, with flaps {10|ten} degrees, the handbook says {56|fifty-six}.",
+     "cite": [
+      "afh6",
+      "poh-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Angle and rate",
+   "about": "A drawing: a steep way over the trees, a flatter way that goes higher in the same time",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"860\" width=\"1920\" height=\"220\" fill=\"#8FB26B\"/><rect x=\"60\" y=\"852\" width=\"700\" height=\"22\" fill=\"#59636B\"/><path d=\"M1010 862v-60\" stroke=\"#6B4A2F\" stroke-width=\"14\"/><circle cx=\"1010\" cy=\"775\" r=\"52\" fill=\"#3F7A3A\"/><path d=\"M1080 862v-60\" stroke=\"#6B4A2F\" stroke-width=\"14\"/><circle cx=\"1080\" cy=\"775\" r=\"52\" fill=\"#3F7A3A\"/><path d=\"M1150 862v-60\" stroke=\"#6B4A2F\" stroke-width=\"14\"/><circle cx=\"1150\" cy=\"775\" r=\"52\" fill=\"#3F7A3A\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Then there is a second speed:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M640 850L1700 560\" stroke=\"#1D5FA8\" stroke-width=\"16\" stroke-linecap=\"round\" fill=\"none\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M640 850L1290 590\" stroke=\"#FF5E1A\" stroke-width=\"16\" stroke-linecap=\"round\" fill=\"none\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "text": "56 knots: steep",
+      "xy": [
+       1080,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@d1>Then there is a second speed:-0.06",
+       "@end"
+      ],
+      "text": "74 knots: flatter, but faster up",
+      "xy": [
+       1420,
+       420
+      ],
+      "kind": "big",
+      "fs": 48
+     },
+     {
+      "t": [
+       "@d1>Then there is a second speed: {74|seventy-four} knots, the best rate of climb. With it, you win the most height in every minute. But you also go forward faster, so the way up is flatter.-0.06",
+       "@end"
+      ],
+      "text": "Angle for the trees, rate for the rest",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Then there is a second speed: {74|seventy-four} knots, the best rate of climb. With it, you win the most height in every minute. But you also go forward faster, so the way up is flatter. So: angle for the trees, rate for everything after.",
+     "cite": [
+      "afh6",
+      "poh-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Even slower does not help",
+   "about": "3D: the nose much too high, slow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortOff",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "off+3"
+     ],
+     [
+      "@end",
+      "fifty"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "tilt": 2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And what if you pull even more, below {56|fifty-six} knots? Then the drag grows, and-0.06",
+       "@e1>And what if you pull even more, below {56|fifty-six} knots? Then the drag grows, and you climb worse, not better.+0.04"
+      ],
+      "text": "Slower: you climb worse",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>And what if you pull even more, below {56|fifty-six} knots? Then the drag grows, and you climb worse, not better. Pull even further, and the wing stalls, a few feet over the ground.-0.06",
+       "@end"
+      ],
+      "text": "Trust the number",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And what if you pull even more, below {56|fifty-six} knots? Then the drag grows, and you climb worse, not better. Pull even further, and the wing stalls, a few feet over the ground. So trust the number, not your fear.",
+     "cite": [
+      "afh6",
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: 74 knots: the best rate; 56 knots: the short takeoff. The answer: 56 knots: the short takeoff",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortOff",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "off"
+     ],
+     [
+      "@end",
+      "fifty+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.5,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Trees behind a short runway. Which speed brings you over them?-0.06",
+        "text": "74 knots: the best rate"
+       },
+       {
+        "t": "@g1>Trees behind a short runway. Which speed brings you over them? {74|seventy-four} knots, the best rate of climb?-0.06",
+        "text": "56 knots: the short takeoff"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Trees behind a short runway. Which speed brings you over them? {74|seventy-four} knots, the best rate of climb? Or {56|fifty-six} knots, the handbook number for the short takeoff?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "{56|fifty-six} knots. It gives you the height before the trees, not behind them. Next: how you land on a field like this.",
+     "cite": [
+      "afh6",
+      "poh-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

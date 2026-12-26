@@ -1,0 +1,527 @@
+{
+ "id": "mn-6-v5",
+ "module": 6,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Stop, or go around",
+ "music": 1,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Now stop",
+   "about": "3D: after touchdown, from behind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortLand",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "touch-.4"
+     ],
+     [
+      "@end",
+      "touch+2.4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The main wheels are down, right behind your point.-0.06",
+       "@end"
+      ],
+      "text": "Now stop, and fast",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The main wheels are down, right behind your point. Now you must stop, and fast. The end of the runway comes closer. What do your hands and your feet do?",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Hard brakes, and pull",
+   "about": "3D from the side: the Cessna brakes hard",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortLand",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "nose"
+     ],
+     [
+      "@end",
+      "stop-1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.1,
+      "sx": 0.15
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1050,
+       180,
+       800
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "brake",
+        "t": "@b1>Let the nose wheel come down. Then-0.06",
+        "text": "Hard on both brakes"
+       },
+       {
+        "k": "yoke",
+        "t": "@b1>Let the nose wheel come down. Then step hard on both brakes, and-0.06",
+        "text": "Pull all the way back"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Let the nose wheel come down. Then step hard on both brakes, and pull the wheel all the way back. Why pull? The airplane leans forward when it brakes.-0.06",
+       "@end"
+      ],
+      "text": "More weight on the main wheels",
+      "xy": [
+       1440,
+       690
+      ],
+      "kind": "big",
+      "fs": 50
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Let the nose wheel come down. Then step hard on both brakes, and pull the wheel all the way back. Why pull? The airplane leans forward when it brakes. Your pull puts the weight back on the main wheels. And they are the ones with the brakes.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "It must not slide",
+   "about": "A drawing: a wheel that turns, and a wheel that slides and leaves a black line",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"750\" width=\"1920\" height=\"330\" fill=\"#59636B\"/><rect y=\"750\" width=\"1920\" height=\"10\" fill=\"#fff\"/><g transform=\"translate(560 560)\"><circle r=\"190\" fill=\"#23303B\"/><circle r=\"104\" fill=\"#E6EDF1\"/><circle r=\"26\" fill=\"#23303B\"/><path d=\"M104 0L0 0\" stroke=\"#23303B\" stroke-width=\"12\"/><path d=\"M52 90L0 0\" stroke=\"#23303B\" stroke-width=\"12\"/><path d=\"M-52 90L0 0\" stroke=\"#23303B\" stroke-width=\"12\"/><path d=\"M-104 0L0 0\" stroke=\"#23303B\" stroke-width=\"12\"/><path d=\"M-52 -90L0 0\" stroke=\"#23303B\" stroke-width=\"12\"/><path d=\"M52 -90L0 0\" stroke=\"#23303B\" stroke-width=\"12\"/><path d=\"M-150 -236a280 280 0 0 1 300 0\" fill=\"none\" stroke=\"#1E7A46\" stroke-width=\"16\"/><path d=\"M168 -262l-6 50l-44 -26z\" fill=\"#1E7A46\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Hard, but not too hard.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"700\" y=\"752\" width=\"620\" height=\"16\" fill=\"#0E151B\"/><g transform=\"translate(1360 560)\"><circle r=\"190\" fill=\"#23303B\"/><circle r=\"104\" fill=\"#E6EDF1\"/><circle r=\"26\" fill=\"#23303B\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "text": "It still turns: good",
+      "xy": [
+       560,
+       215
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Hard, but not too hard.-0.06",
+       "@end"
+      ],
+      "text": "It slides: bad",
+      "xy": [
+       1360,
+       215
+      ],
+      "kind": "big hot",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@c1>Hard, but not too hard. A wheel that stands still slides over the runway. Then it brakes badly, and the tire can break. If you feel it slide,-0.06",
+       "@end"
+      ],
+      "text": "Let go for a moment, press again",
+      "xy": [
+       960,
+       930
+      ],
+      "kind": "big",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Hard, but not too hard. A wheel that stands still slides over the runway. Then it brakes badly, and the tire can break. If you feel it slide, let go for a moment, and press again.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "When you give up",
+   "about": "3D: over the short runway, still in the air; three lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortOff",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "off+1"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.4,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1040,
+       170,
+       820
+      ],
+      "t": "@d1>And now the most important part: when do you give up?-0.66",
+      "fs": 54,
+      "items": [
+       {
+        "t": "@d1>And now the most important part: when do you give up?-0.06",
+        "name": "Much too fast",
+        "ok": false,
+        "vt": "@d1>And now the most important part: when do you give up?-0.06"
+       },
+       {
+        "t": "@d1>And now the most important part: when do you give up? If you cross the trees much too fast.-0.06",
+        "name": "A third is gone, still in the air",
+        "ok": false,
+        "vt": "@d1>And now the most important part: when do you give up? If you cross the trees much too fast.-0.06"
+       },
+       {
+        "t": "@d1>And now the most important part: when do you give up? If you cross the trees much too fast. If a third of the runway is gone, and you still float.-0.06",
+        "name": "Not sure",
+        "ok": false,
+        "vt": "@d1>And now the most important part: when do you give up? If you cross the trees much too fast. If a third of the runway is gone, and you still float.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And now the most important part: when do you give up? If you cross the trees much too fast. If a third of the runway is gone, and you still float. If you are not sure. Then do not try to save it.-0.06",
+       "@end"
+      ],
+      "text": "Full power, go around",
+      "xy": [
+       1450,
+       740
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And now the most important part: when do you give up? If you cross the trees much too fast. If a third of the runway is gone, and you still float. If you are not sure. Then do not try to save it. Full power, and go around.",
+     "cite": [
+      "afh9",
+      "acs-ivf"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Decide early",
+   "about": "3D from the seat: over the short runway, the trees at its end",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortLand",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "fifty-7"
+     ],
+     [
+      "@end",
+      "fifty+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1-0.1",
+       "@e1>Decide early, best before you are over the runway.+0.04"
+      ],
+      "text": "Decide early",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@e1>Decide early, best before you are over the runway. Because at the other end, there are trees again, and you need room to climb over them.-0.06",
+       "@end"
+      ],
+      "text": "A go-around is a good decision",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Decide early, best before you are over the runway. Because at the other end, there are trees again, and you need room to climb over them. A go around is not a mistake. It is a good decision, and the examiner sees it like this, too. Fly the pattern once more, and do it better.",
+     "cite": [
+      "afh9",
+      "acs-ivf"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Push the airplane down; Full power, go around. The answer: Full power, go around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "shortLand",
+    "ground": "short",
+    "play": [
+     [
+      0,
+      "fifty+1"
+     ],
+     [
+      "@end",
+      "touch-.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.4,
+      "tilt": 3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You float over the short runway. One third of it is already behind you, and the wheels are not down. What do you do?-0.06",
+        "text": "Push the airplane down"
+       },
+       {
+        "t": "@g1>You float over the short runway. One third of it is already behind you, and the wheels are not down. What do you do? Push the airplane down?-0.06",
+        "text": "Full power, go around"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You float over the short runway. One third of it is already behind you, and the wheels are not down. What do you do? Push the airplane down? Or full power, and go around?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Full power, and go around. The runway will not get longer. Now press Study: there, you fly the takeoff over the trees yourself.",
+     "cite": [
+      "afh9",
+      "acs-ivf"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

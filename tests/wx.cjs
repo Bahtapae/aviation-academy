@@ -24,7 +24,7 @@ function helpers(p) {
   const st = () => p.evaluate(() => { const s = __wx.state(); return { mode: s.mode, li: s.li, si: s.si, stepOk: s.stepOk, hash: location.hash, locked: __wx.V.locked, sel: __wx.V.sel }; });
   // press something on the report desk the way a student does: find it (in whichever tab holds it), scroll to it, click
   const press = async (id) => {
-    const find = () => p.evaluate((id) => { const el = [...document.querySelectorAll('#dock [data-opt], #panel [data-opt]')].find((e) => e.getAttribute('data-opt') === id); if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'nearest' }); const r = el.getBoundingClientRect(), svg = el instanceof SVGElement, line = /#g\d+$/.test(id), btn = el.tagName === 'BUTTON' && !!el.closest('.choices');
+    const find = () => p.evaluate((id) => { const el = [...document.querySelectorAll('#dock [data-opt], #panel [data-opt]')].find((e) => e.getAttribute('data-opt') === id); if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); const r = el.getBoundingClientRect(), svg = el instanceof SVGElement, line = /#g\d+$/.test(id), btn = el.tagName === 'BUTTON' && !!el.closest('.choices');
       // a point where a press lands on this thing and on nothing inside it that is a choice of its own
       const good = (x, y) => { const at = document.elementFromPoint(x, y); return !!at && el.contains(at) && (at === el || !at.closest('[data-opt]') || at.closest('[data-opt]') === el); };
       let pt = null; const tries = [[0.5, 0.5]]; for (let j = 1; j < 10; j++) for (let i = 1; i < 14; i++) tries.push([i / 14, j / 10]); if (line) tries.unshift([0.995, 0.5], [0.99, 0.2], [0.99, 0.8]); if (btn) tries.unshift([0.985, 0.88], [0.985, 0.5], [0.04, 0.5]);   // a choice holds words that open definitions: press its padding
@@ -44,19 +44,19 @@ function helpers(p) {
     const phone = matchMedia('(max-width:760px)').matches;
     if (document.documentElement.scrollWidth > W + 1) out.push('page scrolls sideways');
     if (vis(panel)) { const r = R(panel); if (r.right > W + 1 || r.left < -1) out.push('panel off screen'); if (panel.scrollWidth > panel.clientWidth + 2) out.push('panel content wider than the panel'); }
-    // a Test question with no picture is read like a page: the question in a centred column, the reports under it, no view
-    const reading = document.body.classList.contains('reading') && document.body.dataset.mode === 'test' && !phone;
-    if (vis(dock) && !phone) { const r = R(dock), s = R(stage), pr = R(panel); if (r.bottom > H + 1) out.push('desk below the window');
-      if (reading) { if (r.top < pr.bottom - 1) out.push('desk under the panel'); if (Math.abs((r.left + r.right) / 2 - W / 2) > 2 || Math.abs((pr.left + pr.right) / 2 - W / 2) > 2) out.push('reading column not centred'); }
-      else { if (r.top < s.bottom - 2) out.push('desk covers the view'); if (r.right > pr.left + 1) out.push('desk under the panel'); } }
+    // a Test question with no picture is read like a page: its card in the middle with the reports in it, and no view behind
+    const reading = document.body.classList.contains('reading') && document.body.dataset.mode === 'test' && !phone, figs = document.body.classList.contains('figs'), inCard = panel.contains(dock);
+    if (reading && Math.abs((R(panel).left + R(panel).right) / 2 - W / 2) > 2) out.push('the card is not in the middle');
+    if (vis(dock) && !phone && !inCard) { const r = R(dock), s = R(stage), pr = R(panel); if (r.bottom > H + 1) out.push('desk below the window');
+      { if (!figs && r.top < s.bottom - 2) out.push('desk covers the view'); if (r.right > pr.left + 1) out.push('desk under the panel'); } }
     if (vis(stage) && vis(panel) && !phone && !reading) { if (R(stage).right > R(panel).left + 1) out.push('view under the panel'); }
-    if (reading) { const v = document.querySelector('#veil'); if (!vis(v) || R(v).width < W - 2 || R(v).height < H - 2) out.push('the view shows behind a reading question'); }
+    if (reading) { const v = document.querySelector('#veil'); if (!vis(v) || R(v).right < R(stage).right - 1 || R(v).bottom < R(stage).bottom - 1) out.push('the view shows behind a reading question'); if (vis(v.firstElementChild)) out.push('words stand behind the card'); }
     for (const s of document.querySelectorAll('#vlabs span')) { const r = R(s), g = R(stage); if (r.left < g.left - 1 || r.right > g.right + 1 || r.top < g.top - 1 || r.bottom > g.bottom + 1) out.push('view label outside the view: ' + s.textContent); }
     if (vis(dock)) { for (const e of document.querySelectorAll('#dock .raw')) if (e.scrollWidth > e.clientWidth + 2) out.push('a report runs off its box');
       if (__wx.V.panes.length && !((document.querySelector('#dock #pane') || {}).innerHTML || '').length) out.push('the figure is missing from the desk');
-      if (__wx.V.reports.length !== document.querySelectorAll('#dock .rep').length) out.push('a report is missing from the desk');
-      for (const e of document.querySelectorAll('#dock svg.fig')) { const r = R(e); if (r.width < 200 || r.height < 80) out.push('a figure is too small: ' + Math.round(r.width) + 'x' + Math.round(r.height)); if (r.width > 620) out.push('a figure is stretched across the desk: ' + Math.round(r.width) + ' px wide'); } }
-    const nx = document.querySelector('#panel #next'); if (nx && vis(panel)) { const r = R(nx), pr = R(panel); if (!phone && (r.bottom > pr.bottom + 1 || r.top < pr.top)) out.push('the Next button is out of sight'); }
+      if (new Set([...__wx.V.reports, ...(__wx.V.card || [])]).size !== document.querySelectorAll('#dock .rep, .inrep .rep').length) out.push('a report is missing');
+      for (const e of document.querySelectorAll('#dock svg.fig')) { const r = R(e); if (r.width < 200 || r.height < 80) out.push('a figure is too small: ' + Math.round(r.width) + 'x' + Math.round(r.height)); if (r.width > (figs ? 940 : 620)) out.push('a figure is stretched across the desk: ' + Math.round(r.width) + ' px wide'); } }
+    const nx = document.querySelector('#panel #next'); if (vis(nx) && vis(panel)) { const r = R(nx), pr = R(panel); if (!phone && (r.bottom > pr.bottom + 1 || r.top < pr.top)) out.push('the Next button is out of sight'); }
     // smallest text drawn in a figure, in screen pixels
     let small = 99; for (const t of vis(dock) ? document.querySelectorAll('#dock svg.fig text') : []) { if (!t.textContent.trim()) continue; const fs = parseFloat(getComputedStyle(t).fontSize), svg = t.ownerSVGElement, vb = svg.viewBox.baseVal, k = vb && vb.width ? R(svg).width / vb.width : 1; small = Math.min(small, fs * k); }
     return { out, small: small === 99 ? null : +small.toFixed(1) };
@@ -171,19 +171,19 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     for (let i = 0; i < 50; i++) {
       const id = order1[i], q = bank.find((x) => x.id === id), e0 = errs.length; seenTypes.add(q.type);
       await p.waitForFunction((i) => __wx.state().run && __wx.state().run.i === i && __wx.V.q, i, { timeout: 60000 }); await h.settle(450);
-      const shown = await p.evaluate(() => ({ stem: document.querySelector('.qc-q').textContent, n: document.querySelector('.qc-n').textContent, marks: document.querySelectorAll('#dock .ev, #dock .right, #dock .wrong, #dock .on').length, say: document.querySelectorAll('#dock .tk.say').length, veil: !document.querySelector('#veil').hidden, decode: (document.querySelector('#decode') || {}).textContent || '', next: document.querySelector('.qc-foot').hidden }));
+      const shown = await p.evaluate(() => ({ stem: document.querySelector('.qc-q').textContent, n: document.querySelector('.qc-n').textContent, marks: document.querySelectorAll(':is(#dock, .inrep) :is(.ev, .right, .wrong, .on)').length, say: document.querySelectorAll(':is(#dock, .inrep) .tk.say').length, veil: !document.querySelector('#veil').hidden, decode: (document.querySelector('#decode') || {}).textContent || '', next: document.querySelector('.qc-foot').hidden }));
       if (shown.stem !== q.stem) bad.push(`${id}: wrong stem on the page`);
       if (shown.marks || shown.decode) bad.push(`${id}: teaching highlights are showing before the answer`);
       if (!shown.next) bad.push(`${id}: the orange button shows before anything is answered`);
       if (q.sc && shown.veil) bad.push(`${id}: its view is hidden`);
       const lay0 = await h.layout(); for (const o of lay0.out) bad.push(`${id}: ${o}`);
       // a group pressed before the answer must not decode itself
-      if (q.type !== 'choice') { const tk = p.locator('#dock .tk:not([data-opt])').first(); if (await tk.count()) { await tk.click(); const dec = await p.evaluate(() => (document.querySelector('#decode') || {}).textContent || ''); if (dec) bad.push(`${id}: a group decodes itself before the answer`); } }
+      if (q.type !== 'choice') { const tk = p.locator(':is(#dock, .inrep) .tk:not([data-opt])').first(); if (await tk.count()) { await tk.click(); const dec = await p.evaluate(() => (document.querySelector('#decode') || {}).textContent || ''); if (dec) bad.push(`${id}: a group decodes itself before the answer`); } }
       if (SHOTS || i === 0) await shot(p, `q-${id}a`);
       const wrong = WRONG.has(id), pick = wrong ? q.opts.find((o) => !q.ok.includes(o)) : q.ok[0];
       if (!(await h.press(pick))) { bad.push(`${id}: cannot press ${pick}`); await p.evaluate((x) => __wx.pick(x), pick); }
       await p.waitForTimeout(200); await h.settle(450);
-      const after = await p.evaluate(() => ({ verdict: (document.querySelector('#verdict') || {}).textContent || '', ev: [...document.querySelectorAll('#dock .ev')].map((e) => e.getAttribute('data-id')), right: [...document.querySelectorAll('#dock .right, #panel .qc-a .right')].length, wrongN: [...document.querySelectorAll('#dock .wrong, #panel .qc-a .wrong')].length, why: [...document.querySelectorAll('#fb .qc-mine, #fb .qc-why')].map((e) => e.textContent.length), study: (document.querySelector('#fb [data-study]') || {}).dataset?.study || '', src: [...document.querySelectorAll('#fb .qc-src')].map((e) => e.textContent).join(' '), veil: !document.querySelector('#veil').hidden }));
+      const after = await p.evaluate(() => ({ verdict: (document.querySelector('#verdict') || {}).textContent || '', ev: [...document.querySelectorAll(':is(#dock, .inrep) .ev')].map((e) => e.getAttribute('data-id')), right: [...document.querySelectorAll(':is(#dock, .inrep) .right, #panel .qc-a .right')].length, wrongN: [...document.querySelectorAll(':is(#dock, .inrep) .wrong, #panel .qc-a .wrong')].length, why: [...document.querySelectorAll('#panel .qc-mine, #panel .qc-why')].map((e) => e.textContent.length), study: (document.querySelector('#fb [data-study]') || {}).dataset?.study || '', src: [...document.querySelectorAll('#fb .qc-src')].map((e) => e.textContent).join(' '), veil: !document.querySelector('#veil').hidden }));
       if (wrong ? !/Not quite/.test(after.verdict) : !/Right\./.test(after.verdict)) bad.push(`${id}: verdict "${after.verdict}" for a ${wrong ? 'wrong' : 'right'} answer`);
       if (!wrong) right++;
       const needEv = q.ev.filter((e) => e !== pick && !q.ok.includes(e)); let missing = needEv.filter((e) => !after.ev.includes(e));

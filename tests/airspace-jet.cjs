@@ -1,5 +1,5 @@
 // Section 8, Study part 6: a military jet beside the airplane.   node tests/airspace-jet.cjs [computer|phone]
-// Checks: the part opens with nine steps; the jet is there on every step and moves; no airspace is drawn beside it; the
+// Checks: the part opens with ten steps; the jet is there on every step and moves; no airspace is drawn beside it; the
 // Cessna answers after the right answer; the jet, the clear sky and the airspace go back to normal when the part is
 // left; the part counts as done; no sideways scrolling; reduced motion shows a still picture.
 const { open, report } = require('./guided-lib.cjs');
@@ -9,7 +9,7 @@ const jet = (p) => p.evaluate(() => __as.st.scene.state().jet || {});
 (async () => {
   const { b, p, errs: e } = await open({ ...size, url: 'airspace/#study/6' });
   await p.waitForFunction(() => window.__as && __as.ready && __as.st.scene && __as.st.scene.state().planeLoaded, null, { timeout: 180000 });
-  let s = await p.evaluate(() => __as.study.step()); ok(s.part === 6 && s.steps === 9, `Study part 6 opens, nine steps (${s.steps})`);
+  let s = await p.evaluate(() => __as.study.step()); ok(s.part === 6 && s.steps === 10, `Study part 6 opens, ten steps (${s.steps})`);
   const acts = []; for (let i = 0; i < 5; i++) { acts.push((await jet(p)).act); if (i < 4) await p.evaluate(() => __as.study.next()); } ok(acts.join() === 'look,rock,away,land,cross', `the five looks show five movements (${acts})`);
   const x1 = await p.evaluate(() => __as.st.scene.state().jet.at), x2 = await p.waitForTimeout(700).then(() => p.evaluate(() => __as.st.scene.state().jet.at)); ok(x1.join() !== x2.join(), 'the jet moves');
   ok(await p.evaluate(() => __as.st.scene.state().shells === 0), 'no airspace is drawn beside the jet');
@@ -20,7 +20,7 @@ const jet = (p) => p.evaluate(() => __as.st.scene.state().jet || {});
   await p.evaluate(() => { __as.study.pick(0); }); ok(await p.evaluate(() => __as.st.scene.state().jet.you === 'follow'), 'after the right answer the Cessna rocks its wings and follows');
   await p.evaluate(() => __as.study.next()); await p.evaluate(() => { __as.study.pick(0); }); ok(await p.evaluate(() => __as.st.scene.state().jet.act === 'away' && __as.st.scene.state().jet.you === 'rock'), 'on your own: “You may proceed”, and the wings answer');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling');
-  await p.evaluate(() => __as.study.next()); s = await p.evaluate(() => __as.study.step()); ok(s.step === 8, 'the last page comes');
+  await p.evaluate(() => __as.study.next()); s = await p.evaluate(() => __as.study.step()); ok(s.step === 9, 'the last page comes');
   await p.evaluate(() => __as.study.open(1)); await p.waitForTimeout(400); ok(await p.evaluate(() => !__as.st.scene.state().jet && __as.st.scene.state().shells > 0), 'in part 1 the jet is gone and the airspace is back');
   errs.push(...e); await b.close();
   const r = await open({ ...size, url: 'airspace/#study/6', reduced: true }); await r.p.waitForFunction(() => window.__as && __as.ready && __as.st.scene && __as.st.scene.state().planeLoaded, null, { timeout: 180000 });

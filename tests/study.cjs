@@ -49,7 +49,7 @@ const path = require('path');
   ok(await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'keyboard: focus is clearly visible');
   await p.keyboard.press('Enter'); await p.waitForSelector('#jstudy .jhome'); await p.keyboard.press('Tab'); ok(await p.evaluate(() => document.activeElement.textContent) === 'Start the briefing', 'keyboard: from the heading, the next stop is Start the briefing');
   await p.keyboard.press('Enter'); await p.waitForSelector('#jstudy .jcard[data-card=flight]');
-  await p.evaluate(() => document.querySelector('#jstudy .jfig [data-pick="1"]').focus()); await p.keyboard.press('Enter'); ok(/^Yes\./.test(await p.locator('#jfb').textContent()), 'keyboard: a picture’s choices work with Enter');
+  await p.evaluate(() => document.querySelector('#jstudy .jfig [data-pick="1"]').focus()); await p.keyboard.press('Enter'); ok(/^\s*Right\./.test(await p.locator('#jfb').textContent()), 'keyboard: a picture’s choices work with Enter');
   await p.keyboard.press('Escape'); ok(await p.locator('#jstudy .jhome').count() === 1, 'keyboard: Escape leaves a card for the list'); await p.keyboard.press('Escape'); ok(!(await p.locator('#jstudy').isVisible()), 'and Escape again closes Study');
   await b.close();
 
@@ -67,7 +67,7 @@ const path = require('path');
   await p.locator('#jstudy .jidea .jterm').first().tap(); const pd = await p.evaluate(() => { const r = document.querySelector('#jstudy .jdef').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 0.5; });
   ok(pd, 'phone: a tapped definition fits the screen'); await p.keyboard.press('Escape');
   await p.locator('#jstudy .jshot.findable').scrollIntoViewIfNeeded(); const box = await p.locator('#jstudy .jshot.findable .jcue[data-cue="0"]').boundingBox();
-  await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); ok(/^Yes\./.test(await p.locator('#jfb').textContent()), 'phone: the photo task works by touch (the hold-short line on our cockpit view)');
+  await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); ok(/^\s*Right\./.test(await p.locator('#jfb').textContent()), 'phone: the photo task works by touch (the hold-short line on our cockpit view)');
   await shot('st-02-phone-taxi'); ok(errs.length === 0, 'no page errors (phone)'); await b.close();
 
   // ---------- reduced motion ----------

@@ -96,10 +96,10 @@ body:has(#panel .qc){--pw:min(480px,40vw)}
   #panel.qc-panel:not(.qc-mid){bottom:auto;max-height:calc(100vh - 22px)}
   body.figs:has(.qc-panel) #dock{grid-template-columns:minmax(0,1fr);height:auto;max-height:calc(100vh - 100px);bottom:auto;top:78px;overflow:auto}
   body.figs:has(.qc-panel) #dock svg.fig{max-height:56vh}
-  body.figs:has(.qc-panel) #veil{right:0;bottom:0}body.figs:has(.qc-panel) #veil>div{display:none}
+  body.figs:has(.qc-panel) #veil{right:0;bottom:0}body:is(.figs,.reading):has(.qc-panel) #veil>div{display:none}
 }
 /* ---------- the report desk ---------- */
-#dock{left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100vw - var(--pw) - 52px);height:var(--dh);z-index:5;padding:9px 12px 10px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:12px;overflow:hidden}
+#dock{left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100vw - var(--pw) - 52px);height:var(--dh);z-index:5;padding:9px 12px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px;overflow:hidden}
 #dock.one{grid-template-columns:minmax(0,1fr)}
 #dock .col{overflow:auto;overscroll-behavior:contain;padding-right:2px}
 .dh{margin:0 0 5px;font-size:12.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:center}

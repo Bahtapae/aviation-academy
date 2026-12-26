@@ -23,7 +23,7 @@ const watchErrors = (p, errs) => { p.on('pageerror', (e) => errs.push(e.message)
 
 // answer the question on screen through the UI (one click answers); returns what was shown
 async function answer(p, bank, pickWrong) {
-  const id = await p.locator('#stem').getAttribute('data-qid'), q = bank.get(id);
+  const id = await p.locator('#study-body .qc[data-qid]').getAttribute('data-qid'), q = bank.get(id);
   const key = pickWrong ? ['A', 'B', 'C'].find((k) => k !== q.answer) : q.answer;
   const at0 = await p.evaluate(() => Math.round(document.querySelector('#stem').getBoundingClientRect().top + document.querySelector('#study-body').scrollTop));
   await p.click(`.qc-a [data-key="${key}"]`);
@@ -175,7 +175,7 @@ async function answer(p, bank, pickWrong) {
       for (let i = 2; i <= 4; i++) {
         await p.click('.qc-a [data-key=B]'); await p.click('#next');
         for (let j = 0; j < 5; j++) { const x = await scene(p); minLevel = Math.min(minLevel, x.level); targets.add(x.target); await p.waitForTimeout(150); }
-        const id = await p.locator('#stem').getAttribute('data-qid'); if (id !== ids[i]) ok(false, `${name}: expected ${ids[i]}, got ${id}`);
+        const id = await p.locator('#study-body .qc[data-qid]').getAttribute('data-qid'); if (id !== ids[i]) ok(false, `${name}: expected ${ids[i]}, got ${id}`);
       }
       ok(minLevel >= 0.999 && targets.size === 1 && targets.has(1), `${name}: consecutive questions in the same scenario share the storm (lowest level ${minLevel.toFixed(3)})`);
       await p.click('.qc-a [data-key=C]'); await p.click('#next');
@@ -249,7 +249,7 @@ async function answer(p, bank, pickWrong) {
         await p.click('#lesson-go');
         lessonBefore[i] = title;
       }
-      const id = await p.locator('#stem').getAttribute('data-qid'); seenOrder.push(id); const q = bank.get(id);
+      const id = await p.locator('#study-body .qc[data-qid]').getAttribute('data-qid'); seenOrder.push(id); const q = bank.get(id);
       // study note: closed by default, opens before answering
       const nb = p.locator('#note-btn');
       if (!(await nb.count())) { problems.push(id + ' has no Study note button'); continue; }
@@ -270,7 +270,7 @@ async function answer(p, bank, pickWrong) {
       await nb.click(); if (!(await p.locator('#study-note').isVisible())) problems.push(id + ' note after answering');
       if (await p.locator('#note-lesson').count() && !links.has('back')) { links.add('back');   // after a mistake: look at the lesson again, then come back to the same answered question
         await p.click('#note-lesson'); const t = await p.locator('#lh').textContent(); await p.click('#lesson-go');
-        const back = await p.locator('#stem').getAttribute('data-qid'), still = await p.locator('.qc-a .right').count();
+        const back = await p.locator('#study-body .qc[data-qid]').getAttribute('data-qid'), still = await p.locator('.qc-a .right').count();
         if (!t || back !== id || !still) problems.push('review lesson from ' + id);
       }
       await p.click('#next');

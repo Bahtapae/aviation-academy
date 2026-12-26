@@ -146,6 +146,11 @@ export function createStudy({ root, onEnv, onLayout }) {
     const count = (f) => QUESTIONS.filter((q) => f === 'all' || q.source === f).length;
     const s = st.session, resumable = s && s.i < s.ids.length, ex = st.exam && !st.exam.done ? st.exam : null, best = st.testBest;
     const none = !P.length;
+    // a new student begins with the first ten questions, everybody else with the test or where they stopped
+    const fresh = !answered && !resumable && !ex && !best;
+    const testBtn = `<button type="button" class="mode test${resumable || fresh ? '' : ' primary'}" data-act="test"><b>${ex ? 'Go on with the test' : best ? 'Take the test again' : 'Take the test'}</b><span>${ex ? `Question ${ex.i + 1} of ${ex.ids.length}` : `${TEST_LEN} questions from all topics. ${need(TEST_LEN)} right finishes the section.`}${best ? ` Your best: ${best.right} of ${best.of}.` : ''}</span></button>`;
+    const resumeBtn = resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : '';
+    const guidedBtn = `<button type="button" class="mode guided${fresh ? ' primary' : ''}" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>`;
     render(`
       <figure class="app-cover ck-cover" style="--sky:#B7C2CB"><img src="../assets/home/sec-judgment-s.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w" sizes="420px" width="560" height="350" alt="The Cessna on the ramp facing a building thunderstorm"></figure>
       <span class="app-kick">Section 10 · Question bank</span>
@@ -156,9 +161,7 @@ export function createStudy({ root, onEnv, onLayout }) {
         ${FILTERS.map(([v, l]) => `<label><input type="radio" name="src" value="${v}" ${st.filter === v ? 'checked' : ''}><span>${l} <i>${count(v)}</i></span></label>`).join('')}
       </fieldset>
       <div class="modes">
-        <button type="button" class="mode test${resumable ? '' : ' primary'}" data-act="test"><b>${ex ? 'Go on with the test' : best ? 'Take the test again' : 'Take the test'}</b><span>${ex ? `Question ${ex.i + 1} of ${ex.ids.length}` : `${TEST_LEN} questions from all topics. ${need(TEST_LEN)} right finishes the section.`}${best ? ` Your best: ${best.right} of ${best.of}.` : ''}</span></button>
-        ${resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : ''}
-        <button type="button" class="mode guided" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>
+        ${fresh ? guidedBtn + testBtn : testBtn + resumeBtn + guidedBtn}
         <button type="button" class="mode" data-act="short" ${none ? 'disabled' : ''}><b>Short session</b><span>${Math.min(SHORT, P.length)} questions, new ones first</span></button>
         <button type="button" class="mode" data-act="all" ${none ? 'disabled' : ''}><b>All questions</b><span>All ${P.length}, new ones first. Stop any time and continue later.</span></button>
         <button type="button" class="mode" data-act="subs" ${none ? 'disabled' : ''}><b>Practice one topic</b><span>Choose from ${SUBTOPICS.filter((t) => P.some((q) => q.sub === t.id)).length} topics</span></button>

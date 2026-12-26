@@ -11,6 +11,7 @@ import { buildClouds } from './clouds.js';
 import { Drone } from './drone.js';
 import { buildStorm, StormSound } from './storm.js';
 import { createStudy } from './study.js';
+import { makeRenderer, initFallback, threeReady, isFallback } from '../fallback3d.js';
 
 const KT = 0.514444, CRUISE_KT = 110;                             // indicated airspeed
 const INDICATED_ALT = 3500;                                       // shown on the altimeter (field elevation ~1,500 ft)
@@ -25,7 +26,8 @@ const HOME = { yaw: 0, pitch: -9 * deg };
 const $ = (s) => document.querySelector(s);
 
 // ---------- renderer ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+// without WebGL a stand-in that draws nothing: the questions and the test still work, beside a picture of the view
+const renderer = makeRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
@@ -194,7 +196,7 @@ const study = createStudy({
     if (on && storm.target !== 1 && Math.abs(look.yawT) > 25 * deg) { look.yawT = HOME.yaw; look.pitchT = HOME.pitch; }   // face the storm
     storm.setTarget(on, { fast: !on && !q });
   },
-  onLayout: () => {},
+  onLayout: () => placePicture(),
 });
 
 // ---------- size ----------
@@ -213,7 +215,9 @@ function applyView(inR, inB) {
   }
   Object.assign(view, { r: inR, b: inB, w: W, h: H, z: zoom.v });
 }
-function resize() { renderer.setSize(innerWidth, innerHeight, false); const i = study.inset(); applyView(i.right, i.bottom); }
+function resize() { renderer.setSize(innerWidth, innerHeight, false); const i = study.inset(); applyView(i.right, i.bottom); placePicture(); }
+// no 3D: the picture fills the part of the window that the questions leave free
+function placePicture() { const el = document.getElementById('fb3d'); if (el && isFallback()) { const i = study.inset(); el.style.right = `${Math.round(i.right)}px`; el.style.bottom = `${Math.round(i.bottom)}px`; } }
 addEventListener('resize', resize); resize();
 
 // ---------- loop ----------
@@ -246,10 +250,13 @@ function frame() {
   disc.rotation.z = (disc.rotation.z - dt * 1.3) % (Math.PI * 2);   // slow stroboscopic sweep, not the true 40 rev/s
   applyState(plane, dt);
   if (frames % renderEvery === 0) { renderer.clear(); renderer.render(outside, farCam); renderer.clearDepth(); renderer.render(inside, nearCam); }
-  if (++frames === 3) { fade.classList.add('out'); setTimeout(() => (hintT = setTimeout(hideHint, 9000)), 0); }
+  if (++frames === 3) { threeReady(); fade.classList.add('out'); setTimeout(() => (hintT = setTimeout(hideHint, 9000)), 0); }
 }
 renderer.compile(outside, farCam); renderer.compile(inside, nearCam);
 frame();
+initFallback({ page: 'cockpit', host: document.body, cls: 'cp-fb', what: 'every question and the test',
+  alt: (box) => { box.innerHTML = '<figure><img src="seat.webp" width="1200" height="750" alt="The view from the left seat: the instruments below, and farmland under a blue sky ahead."><figcaption>What you would see from the left seat.</figcaption></figure>'; },
+  onShow: () => { fade.classList.add('out'); placePicture(); } });
 
 // test and debug hooks
 window.__cockpit = { look, VIEWS, zoom, flight, setZoom, scenery, plane, clouds, ground, storm, study, sky, eye: EYE, farCam, nearCam, speed: SPEED, get t() { return t; }, get view() { return { ...view }; }, set renderEvery(n) { renderEvery = Math.max(1, n | 0); }, setLook: (yaw, pitch) => { look.yaw = look.yawT = yaw; look.pitch = look.pitchT = pitch; } };

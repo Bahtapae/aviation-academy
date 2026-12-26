@@ -405,13 +405,13 @@ export function createUI() {
   function showMenu() {
     mode = 'menu'; cur = null; test = null; closeBook(true); W.panes = null; dock.hidden = true;
     applySetup({ S: LOADS.core, view: 'exterior' }); W.panes = null;
-    const last = store.lastStudy;
+    const last = store.lastStudy, nextL = LESSONS.find((L) => (store.lessons?.[L.id]?.done?.length || 0) < L.steps.length), all = !nextL;
     setPanel(`<div class="phead"><p class="eyebrow">Section 5 · Study</p><div class="pbtns"><button type="button" data-act="book">Handbook</button><button type="button" data-act="home">Home</button></div></div>
       <h2>Eight skills, in the order a departure is planned</h2>
       <p>Each skill has a worked example (tap any number to see where it comes from), a guided attempt with clues, an attempt on your own with fresh values, and a question about what the answer means. The last skill puts it all together.</p>
       ${last ? `<p><button type="button" class="primary" data-ref="${last}">Continue where you left off</button></p>` : ''}
       <ol class="lessons">${LESSONS.map((L) => { const d = store.lessons?.[L.id]?.done?.length || 0, all = d >= L.steps.length; return `<li><button type="button" data-open="${L.id}" class="${all ? 'done' : ''}"><i>${L.n}</i><span>${esc(L.title)}<br><small>${esc(L.intro)}</small></span><small>${all ? 'Done' : `${d}/${L.steps.length}`}</small></button></li>`; }).join('')}</ol>
-      <div class="foot"><button type="button" data-act="ws">Workspace</button><button type="button" class="primary" data-act="test">Test</button></div>`);
+      <div class="foot"><button type="button" data-act="ws">Workspace</button><button type="button"${all ? ' class="primary"' : ''} data-act="test">Test</button>${!all && !last ? `<button type="button" class="primary" data-open="${nextL.id}">Start skill ${nextL.n}</button>` : ''}</div>`);
     sync();
   }
   const WS_SETUP = () => ({ S: LOADS.core, P: { elev: 4500, altim: 29.82, oat: 30, kind: 'takeoff', rwy: 3800, obstacle: true, margin: 0.5 }, view: 'side', panes: ['ws', 'env'], ruler: true });

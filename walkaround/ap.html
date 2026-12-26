@@ -250,6 +250,8 @@ html #fb3d.ap-fb{background:#FFFFFF}
 html .fb-top #fb3d.ap-fb{background:transparent}
 html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);border:1px solid var(--line)}
 @media (max-width:760px){html #topleft #title:has(a.crs){flex-wrap:wrap}html .ap-cover{aspect-ratio:16/8;border-radius:10px}html #home h1,html #page h1{font-size:24px}}
+/* no 3D on a phone: the notice fills the upper part, above the panel */
+@media (max-width:760px){html :not(.fb-top) #fb3d.ap-fb,html #fb3d.ap-fb{right:0;bottom:auto;height:46vh;padding:90px 10px 8px;overflow:auto}html .fb-top #fb3d.ap-fb{height:auto;padding:8px 12px;overflow:hidden}}
 </style>
 <div id="stage" role="region" aria-label="3D view from the pilot's seat"></div>
 <div id="veil" hidden><div><b>Loading the airport…</b>Aviationary Field (fictional) and the Cessna 172S.</div></div>

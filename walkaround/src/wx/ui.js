@@ -211,11 +211,11 @@ export function createUI() {
   function goStudy(lid, si = 0) { const li = typeof lid === 'number' ? lid : LESSONS.findIndex((l) => l.id === lid); cur = { li: Math.max(0, li), si: Math.max(0, Math.min(si, LESSONS[Math.max(0, li)].steps.length - 1)) }; history.replaceState(null, '', `#study/${LESSONS[cur.li].id}/${cur.si}`); return drawStep(); }
   function drawList() {
     mode = 'list'; document.body.dataset.mode = 'study'; $start.hidden = true; $panel.hidden = false; V.reports = []; V.panes = []; V.q = null; V.tap = null; drawDock(); history.replaceState(null, '', '#study');
-    const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0);
+    const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0), nx = LESSONS.findIndex((l) => lessonDone(l) < l.steps.length);
     $panel.innerHTML = `<div class="phead"><p class="eyebrow">Study · ${done} of ${STEPS_TOTAL} steps done</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>Twelve lessons, one airport</h2>
       <p>Each lesson shows you an example first, then gives you one to try with a clue available, then one on your own. The yellow box always tells you what to do next.</p>
       <ul class="lessons">${LESSONS.map((l, i) => `<li class="${lessonDone(l) >= l.steps.length ? 'done' : ''}"><button data-lesson="${i}"><span class="n">${i + 1}</span><span><b>${esc(l.title)}</b><small>Handbook ch. ${l.ch.join(', ')} · ${esc(l.about)}</small></span><span class="pr">${lessonDone(l)}/${l.steps.length}</span></button></li>`).join('')}</ul>
-      <div class="foot"><span class="grow"></span><button class="primary" id="gotest">Take the test</button></div>`;
+      <div class="foot"><span class="grow"></span><button${nx < 0 ? ' class="primary"' : ''} id="gotest">Take the test</button>${nx >= 0 ? `<button class="primary" data-lesson="${nx}">${done ? 'Go on with' : 'Start'} lesson ${nx + 1}</button>` : ''}</div>`;
     showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'FEW', base: 6000 }], wind: { dir: 240, kt: 6 }, sunEl: 40 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
   }
 

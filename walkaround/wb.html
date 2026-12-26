@@ -581,6 +581,8 @@ html .fb3d-on #stage{background:#FFFFFF}
 /* a question without a row of buttons below it does not end at the very edge of the panel */
 #panel:not(:has(.foot:not([hidden])))::after{content:"";display:block;height:16px}
 @media (min-width:761px){html body #title a.crs{top:8px}}
+@media (max-width:760px){.foot button{min-width:0;padding-left:12px;padding-right:12px;flex:0 1 auto}}
+@media (max-width:760px){html #fb3d.wb-fb{top:calc(64px + env(safe-area-inset-top,0px));max-height:calc(38vh - 68px)}html body.trymode #fb3d.wb-fb{max-height:calc(30vh - 66px)}}
 </style>
 <div id="stage" role="region" aria-label="The Cessna 172S parked on the ramp, with its loads"></div>
 <div id="labels"></div>

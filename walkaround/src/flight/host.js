@@ -12,6 +12,7 @@ import { createLesson, PHASE_NAMES } from './lesson.js';
 import { createStudy, loadProgress, markReview } from '../judgment/study.js';
 import { CARDS, cardTitle } from '../judgment/cards.js';
 import { createDefs, markTerms } from '../judgment/terms.js';
+import { canWebGL } from '../fallback3d.js';
 
 const D = Math.PI / 180, $ = (s) => document.querySelector(s), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const GEAR = new THREE.Vector3(-3.0, 0, 0);          // the main wheels: the airplane pitches and turns about this point
@@ -184,17 +185,21 @@ export function createHost({ flight, lesson, figures = {} }) {
     study = study || createStudy({ root: ui.study, bank: lesson.bank, objectives: lesson.objectives || [], defs, onClose: (r) => { if (r && r.fly) startFlight(); else if (menuOpen) paintStart(); } });
     if (card) study.openCard(card, label ? { label } : null); else study.home();
   }
+  const has3d = canWebGL();
   function paintStart() {
     const P = loadProgress(), last = CARDS.find((c) => c.id === P.last), n = CARDS.filter((c) => P.cards[c.id]?.done).length, rev = CARDS.filter((c) => P.cards[c.id]?.review).length, log = flightLog();
     const res = $('#jresume'), note = $('#jstudy-note'), go = $('#jgo-fly'), re = $('#jrestart'), fnote = $('#jfly-note');
     res.hidden = !last; if (last) { res.textContent = `Resume at card ${CARDS.indexOf(last) + 1}: ${last.title}`; res.dataset.id = last.id; }
     note.hidden = !n && !rev; note.textContent = `${n ? `${n} of ${CARDS.length} cards done.` : ''}${rev ? ` ${rev} marked to review after your last flight.` : ''}`.trim();
     go.textContent = !started ? 'Start Guided Flight' : document.body.classList.contains('done') ? 'Back to the debrief' : 'Continue the flight'; re.hidden = !started;
+    // the flight is all 3D: say so before the student waits for an airplane that cannot come
+    if (!has3d) { go.disabled = true; re.hidden = true; fnote.hidden = false; fnote.textContent = 'The guided flight needs 3D, and this browser could not start it. Try another browser or another device. The briefing and the question bank work here without 3D.'; return; }
     fnote.hidden = started || !log.flights; fnote.textContent = log.flights ? `Last time: ${log.last} The flight starts again from the briefing.` : '';
   }
   function openMenu() { menuOpen = true; paintStart(); ui.start.hidden = false; document.body.classList.add('menu'); $('#jstart-h').focus({ preventScroll: true }); }
   function closeMenu() { menuOpen = false; ui.start.hidden = true; document.body.classList.remove('menu'); }
   function startFlight() {
+    if (!has3d) return;
     closeMenu(); if (started) return; if (!runner) { wantStart = true; return; }
     started = true; wantStart = false; runner.trigger('preflight.briefing') || refresh();
   }

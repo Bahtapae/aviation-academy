@@ -21,7 +21,7 @@ function steep({ bank = 45, dir = 1, both = false, secs, kt = 95 }) {
   } };
 }
 // the point (the crossroads) and the field, in metres
-export const POINT = { at: [0, 0], r: 450 }, RECT = { c: [805, 512], w: 1585, d: 1000, off: 800, rad: 420 };
+export const POINT = { at: [0, 0], r: 450 }, RECT = { c: [805, 512], w: 1585, d: 1000, off: 800, rad: 440 };
 // the rectangular course: a track with round corners outside the field, flown to the left. The wind blows from the west (270): the south
 // side is flown east (downwind), the east side north (base), the north side west (upwind), the west side south (crosswind)
 export function rectTrack(R = RECT) { const hw = R.w / 2 + R.off, hd = R.d / 2 + R.off, r = R.rad, [cx, cy] = R.c; return { hw, hd, r, legs: [
@@ -30,7 +30,7 @@ export function rectTrack(R = RECT) { const hw = R.w / 2 + R.off, hd = R.d / 2 +
 function rect(wind, crab) {
   const T = rectTrack(), L = T.legs; return { start: { ft: LOW, x: RECT.c[0] - T.hw + T.r, y: RECT.c[1] - T.hd, hdg: 90, kias: 95, settle: 24 }, wind: [270, wind], secs: 290, run(o, u, k) {
     u.alt = MSL(LOW); u.spd = 95; const m = k.mem; m.i ??= 0; const l = L[m.i % 4], next = L[(m.i + 1) % 4]; if (!m.turn) { k.mark(l.id + (m.i > 3 ? '2' : '')); u.rollRate = 12; u.bank = crab ? k.follow(l) : clamp(wrap(l.hdg - o.hdg) * 1.4, -25, 25); const lead = o.gs * KT * 1.2; if (l.end({ x: o.x + Math.sin(o.trk * D2R) * lead, y: o.y + Math.cos(o.trk * D2R) * lead })) { m.turn = true; k.mark('t' + l.id); } if (m.i > 3 && k.t - (m.t4 ??= k.t) > 12) k.stop(); return; }
-    u.rollRate = 16; if (crab) { u.bank = k.follow({ c: l.c, r: T.r, left: true }); if (Math.abs(wrap(o.trk - next.hdg)) < 6) { m.turn = false; m.i++; } } else { u.bank = -30; if (Math.abs(wrap(o.hdg - next.hdg)) < 14) { m.turn = false; m.i++; } } } };
+    u.rollRate = 16; if (crab) { u.bank = clamp(k.follow({ c: l.c, r: T.r, left: true }), -43, 43); if (Math.abs(wrap(o.trk - next.hdg)) < 6) { m.turn = false; m.i++; } } else { u.bank = -30; if (Math.abs(wrap(o.hdg - next.hdg)) < 14) { m.turn = false; m.i++; } } } };
 }
 // ---- the last part of a flight: down the final approach (runway along +y) to a stop
 const FINAL = { p: [0, 0], hdg: 0 };
@@ -132,11 +132,11 @@ const FLIGHTS = {
   // the same bank all the way around: with wind the circle does not close, the airplane drifts downwind
   pointSame: ({ wind = 15, bank = 30 }) => ({ start: { ft: LOW, x: -POINT.r, y: -500, hdg: 0, kias: 95, settle: 24 }, wind: [180, wind], secs: 95, run(o, u, k) { u.alt = MSL(LOW); u.spd = 95; if (k.since('turn') < 0) { u.bank = k.follow({ p: [-POINT.r, 0], hdg: 0 }); if (o.y >= -40) k.mark('turn'); return; } u.bank = bank; } }),
   // half circles across the road x = 0: the wind blows along +x (from the west), first turn to the left
-  sturn: ({ wind = 15, r = 480 }) => ({ start: { ft: LOW, x: -900, y: -r * 2, hdg: 90, kias: 95, settle: 24 }, wind: [270, wind], secs: 130, run(o, u, k) {
+  sturn: ({ wind = 15, r = 540 }) => ({ start: { ft: LOW, x: -900, y: -r * 2, hdg: 90, kias: 95, settle: 24 }, wind: [270, wind], secs: 130, run(o, u, k) {
     u.alt = MSL(LOW); u.spd = 95; const m = k.mem; m.n ??= 0; if (!m.n) { u.bank = k.follow({ p: [0, -r * 2], hdg: 90 }); if (o.x > -10) { m.n = 1; k.mark('road0'); } return; }
     if (m.n > 3) { u.bank = k.follow({ p: [0, m.y], hdg: 90 }, .08, .8, 25); if (k.t - m.end > 6) k.stop(); return; }
     // half circle n: centre on the road, r further along the road (+y) each time; first above (east of) the road, then west of it
-    const c = [0, -r * 2 + r * (2 * m.n - 1)], left = m.n % 2 === 1; u.rollRate = 22; u.bank = k.follow({ c, r, left }); const past = left ? o.x < 25 : o.x > -25; if (past && Math.abs(o.y - (c[1] + r)) < r * .7) { k.mark('road' + m.n); m.n++; m.y = -r * 2 + r * 2 * (m.n - 1); m.end = k.t; } } }),
+    const c = [0, -r * 2 + r * (2 * m.n - 1)], left = m.n % 2 === 1; u.rollRate = 22; const most = left ? 41 : clamp(21 + (k.t - m.end - 9) * 1.5, 21, 41); u.bank = clamp(k.follow({ c, r, left }), -most, most); const past = left ? o.x < 25 : o.x > -25; if (past && Math.abs(o.y - (c[1] + r)) < r * .7) { k.mark('road' + m.n); m.n++; m.y = -r * 2 + r * 2 * (m.n - 1); m.end = k.t; } } }),
 
   // ---------------------------------------------------------------- 5 slips and crosswinds, 6 short fields, 7 soft fields (the runway begins at [0, 0])
   // too high on final, power idle: wing down into the wind, opposite rudder; the airplane comes down fast and does not get faster

@@ -197,6 +197,11 @@ html .study .source{background:rgba(16,44,68,0.032)}
 html .study .study-note{background:rgba(232,160,0,0.08);border-color:rgba(122,86,0,0.35)}
 html .study .missed li{border-color:var(--line)}
 html #fade{background:#FFFFFF}
+/* no 3D: a picture of the view, in the part of the window that the questions leave free */
+#fb3d.cp-fb{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;padding:100px 14px 14px;background:#E8F1F8;transition:none}
+#fb3d.cp-fb img{display:block;width:100%;height:auto;border-radius:10px}
+.fb3d-on #views,.fb3d-on #hint,.fb3d-on #sound{display:none!important}.fb3d-on #title{z-index:2}
+@media (max-width:760px){#fb3d.cp-fb{padding:72px 10px 8px}}
 </style>
 <div id="stage"></div>
 <div class="placard" id="title"><a class="crs" href="../course/judgment/" aria-label="Back to the course">Course</a><h1>Pilot judgment and risk</h1><p>Cruising at 3,500 feet, 110 knots. You’re in the left seat.</p></div>

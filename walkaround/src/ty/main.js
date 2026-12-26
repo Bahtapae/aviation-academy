@@ -1086,4 +1086,4 @@ function setupTouch(input) {
   });
 }
 
-start().catch((e) => { console.error(e); const v = document.getElementById('veil'); if (v) { v.hidden = false; v.innerHTML = '<div><b>Something went wrong.</b>' + String((e && e.message) || e) + '</div>'; } });
+start().catch((e) => { console.error(e); const v = document.getElementById('veil'); if (!v) return; v.hidden = false; const no3d = /WebGL/i.test(String((e && e.message) || e)); v.innerHTML = no3d ? '<div><b>This flight needs 3D.</b>This browser could not start it. Try another browser or another device. The course, the videos and the practice test work here without 3D.<br><a href="../" style="display:inline-block;margin-top:14px;pointer-events:auto">Back to the course</a></div>' : '<div><b>Something went wrong.</b>' + String((e && e.message) || e) + '</div>'; });

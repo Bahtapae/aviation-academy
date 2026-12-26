@@ -228,6 +228,8 @@ html .wx-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
 /* a question without a row of buttons below it does not end at the very edge of the panel */
 #panel:not(:has(.foot:not([hidden])))::after{content:"";display:block;height:16px}
 @media (min-width:761px){html body #title a.crs{top:7px}}
+/* no 3D on a phone: the notice fills the upper part, above the panel */
+@media (max-width:760px){html #fb3d.wx-fb{right:0;bottom:auto;height:var(--sh);padding:62px 10px 8px;overflow:auto}}
 </style>
 <div id="stage" role="region" aria-label="The view from the Cessna 172S and the atmosphere beside it"></div>
 <div id="over"><div id="vlabs"></div><div id="illus" hidden></div></div>

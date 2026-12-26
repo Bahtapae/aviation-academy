@@ -1,0 +1,700 @@
+{
+ "id": "mn-8-v2",
+ "module": 8,
+ "n": 2,
+ "type": "How to",
+ "title": "Always back to the middle",
+ "music": 0,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "The small horizon",
+   "about": "3D in the cloud; the panel, a ring around the attitude indicator",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-3"
+     ],
+     [
+      "@end",
+      "in+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       1010,
+       190,
+       850
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         "@a1>Six instruments, and you have two eyes. Where do you look? Here is the one that helps you most.+0.04",
+         null
+        ],
+        "k": [
+         "ai"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Six instruments, and you have two eyes. Where do you look? Here is the one that helps you most.-0.06",
+       "@end"
+      ],
+      "text": "Attitude indicator",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Six instruments, and you have two eyes. Where do you look? Here is the one that helps you most. The attitude indicator, on top, in the middle. It is a small window with its own horizon. Blue is the sky, brown is the ground.",
+     "cite": [
+      "ifh6",
+      "phak8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Middle, out, middle",
+   "about": "The panel; the ring jumps from the middle to the others and back",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrLevel",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      18
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.22
+     }
+    ],
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       880,
+       150,
+       980
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         3.6,
+         4.58
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         4.65,
+         5.630000000000001
+        ],
+        "k": [
+         "alt"
+        ]
+       },
+       {
+        "t": [
+         5.7,
+         6.68
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         6.75,
+         7.73
+        ],
+        "k": [
+         "hi"
+        ]
+       },
+       {
+        "t": [
+         7.800000000000001,
+         8.780000000000001
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         8.85,
+         9.83
+        ],
+        "k": [
+         "asi"
+        ]
+       },
+       {
+        "t": [
+         9.9,
+         10.88
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         10.950000000000001,
+         11.930000000000001
+        ],
+        "k": [
+         "vsi"
+        ]
+       },
+       {
+        "t": [
+         12.0,
+         12.98
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         13.05,
+         14.030000000000001
+        ],
+        "k": [
+         "alt"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Imagine a wheel with spokes. The attitude indicator is the middle. From there, your eyes go out to one other instrument, for a moment,-0.06",
+       "@end"
+      ],
+      "text": "Middle, out, middle",
+      "xy": [
+       440,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Imagine a wheel with spokes. The attitude indicator is the middle. From there, your eyes go out to one other instrument, for a moment, and then back to the middle. Out to the next one, and back again.",
+     "cite": [
+      "ifh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "One look, one question",
+   "about": "The panel; four questions, each with a ring around its instrument",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrLevel",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      20
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       950,
+       260,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         "@c1>Every look answers one question.+0.04",
+         "@c1>Every look answers one question. Am I still at my altitude? The altimeter.-0.06"
+        ],
+        "k": [
+         "alt"
+        ]
+       },
+       {
+        "t": [
+         "@c1>Every look answers one question. Am I still at my altitude? The altimeter.+0.04",
+         "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator.-0.06"
+        ],
+        "k": [
+         "hi"
+        ]
+       },
+       {
+        "t": [
+         "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator.+0.04",
+         "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator. Do I get faster? The airspeed indicator.-0.06"
+        ],
+        "k": [
+         "asi"
+        ]
+       },
+       {
+        "t": [
+         "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator. Do I get faster? The airspeed indicator.+0.04",
+         null
+        ],
+        "k": [
+         "vsi"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Every look answers one question.-0.06",
+       "@c1>Every look answers one question. Am I still at my altitude? The altimeter.+0.04"
+      ],
+      "text": "My altitude?",
+      "xy": [
+       1400,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Every look answers one question. Am I still at my altitude? The altimeter.-0.06",
+       "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator.+0.04"
+      ],
+      "text": "My heading?",
+      "xy": [
+       1400,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator.-0.06",
+       "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator. Do I get faster? The airspeed indicator.+0.04"
+      ],
+      "text": "Faster, slower?",
+      "xy": [
+       1400,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator. Do I get faster? The airspeed indicator.-0.06",
+       "@end"
+      ],
+      "text": "Up or down?",
+      "xy": [
+       1400,
+       140
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Every look answers one question. Am I still at my altitude? The altimeter. Do I still fly to the east? The heading indicator. Do I get faster? The airspeed indicator. Do I climb or sink? The vertical speed indicator.",
+     "cite": [
+      "ifh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Three mistakes",
+   "about": "Three lines: staring, leaving one out, only the favorite",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrFix",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      4
+     ],
+     [
+      "@end",
+      30
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       220,
+       850
+      ],
+      "t": 0.05,
+      "fs": 68,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Stare at one",
+        "t": "@d1>And there are three mistakes that everybody makes. One:-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Leave one out",
+        "t": "@d1>And there are three mistakes that everybody makes. One: you stare at one needle, and forget the others. Two:-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Only the favorite",
+        "t": "@d1>And there are three mistakes that everybody makes. One: you stare at one needle, and forget the others. Two: you leave one out. You turn, and never look at the heading. Three:-0.06"
+       }
+      ]
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And there are three mistakes that everybody makes. One: you stare at one needle, and forget the others. Two: you leave one out. You turn, and never look at the heading. Three: you believe only your favorite one, and never check it.",
+     "cite": [
+      "ifh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two fingers, small moves",
+   "about": "3D in the cloud, small corrections; two rows",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrDescend",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "down-3"
+     ],
+     [
+      "@end",
+      "down+16"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1010,
+       230,
+       850
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@e1>And your hands? Move little. Hold the control wheel with-0.06",
+        "text": "Two fingers, not a fist"
+       },
+       {
+        "k": "eyes",
+        "t": "@e1>And your hands? Move little. Hold the control wheel with two fingers, not with a fist. When you must correct, do it once, small, on the attitude indicator.-0.06",
+        "text": "Correct a little, then look"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And your hands? Move little. Hold the control wheel with two fingers, not with a fist. When you must correct, do it once, small, on the attitude indicator. Then wait, and look if it was enough. In a cloud,-0.06",
+       "@end"
+      ],
+      "text": "Small moves",
+      "xy": [
+       1430,
+       660
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And your hands? Move little. Hold the control wheel with two fingers, not with a fist. When you must correct, do it once, small, on the attitude indicator. Then wait, and look if it was enough. In a cloud, big moves are the enemy.",
+     "cite": [
+      "afh18",
+      "ifh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Nothing; It turns, and I do not see it. The answer: It turns, and I do not see it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrFix",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      34
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>In a cloud, you look at the altimeter for a long time, because it must not move. What can happen in this time?-0.06",
+        "text": "Nothing"
+       },
+       {
+        "t": "@g1>In a cloud, you look at the altimeter for a long time, because it must not move. What can happen in this time? Nothing?-0.06",
+        "text": "It turns, and I do not see it"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "In a cloud, you look at the altimeter for a long time, because it must not move. What can happen in this time? Nothing? Or does the airplane turn, and you do not see it?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "It turns, and you do not see it. One look, then back to the middle. Next: how you turn, only with the instruments.",
+     "cite": [
+      "ifh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

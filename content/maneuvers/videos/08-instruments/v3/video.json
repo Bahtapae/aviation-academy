@@ -1,0 +1,637 @@
+{
+ "id": "mn-8-v3",
+ "module": 8,
+ "n": 3,
+ "type": "Step by step",
+ "title": "Turn in the cloud: 3 degrees a second",
+ "music": 1,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Standard rate: 3 degrees a second",
+   "about": "3D in the cloud: a turn; the numbers",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady-1"
+     ],
+     [
+      "@end",
+      "steady+16"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       250,
+       800
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "3 degrees a second",
+        "t": "@a1>You must turn, and you see nothing outside. How steep, and how long? In a cloud, everybody uses the same turn. It is called the standard rate turn.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Full circle: 2 minutes",
+        "t": "@a1>You must turn, and you see nothing outside. How steep, and how long? In a cloud, everybody uses the same turn. It is called the standard rate turn. {3|three} degrees in every second.-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You must turn, and you see nothing outside. How steep, and how long? In a cloud, everybody uses the same turn. It is called-0.06",
+       "@end"
+      ],
+      "text": "Standard rate turn",
+      "xy": [
+       1460,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You must turn, and you see nothing outside. How steep, and how long? In a cloud, everybody uses the same turn. It is called the standard rate turn. {3|three} degrees in every second. So a full circle takes {2|two} minutes.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The mark on the turn coordinator",
+   "about": "The turn coordinator, large: the small wing goes to the mark",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-2"
+     ],
+     [
+      "@b1>The turn coordinator shows it to you. That is the instrument with the small airplane. Do you see the short lines beside the wings?+0.04",
+      "in+1.5"
+     ],
+     [
+      "@end",
+      "steady+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1130,
+       200,
+       640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "tc",
+      "ring": [
+       "@b1>The turn coordinator shows it to you. That is the instrument with the small airplane. Do you see the short lines beside the wings?+0.04",
+       null
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1-0.1",
+       "@b1>The turn coordinator shows it to you. That is the instrument with the small airplane. Do you see the short lines beside the wings?+0.04"
+      ],
+      "text": "Turn coordinator",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The turn coordinator shows it to you. That is the instrument with the small airplane. Do you see the short lines beside the wings?-0.06",
+       "@end"
+      ],
+      "text": "Wing on the mark",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The turn coordinator shows it to you. That is the instrument with the small airplane. Do you see the short lines beside the wings? When the small wing touches the lower line, you turn with exactly {3|three} degrees a second.",
+     "cite": [
+      "ifh7",
+      "phak8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "15 degrees at 100 knots",
+   "about": "The rule step by step: 100, 10, 10 plus 5, 15 degrees",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady"
+     ],
+     [
+      "@end",
+      "steady+17"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.18
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>How much bank is that? There is a quick rule. Take your speed:-0.06",
+       "@end"
+      ],
+      "text": "100 knots",
+      "xy": [
+       1430,
+       230
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>How much bank is that? There is a quick rule. Take your speed: {100|one hundred} knots. Leave out the last zero.-0.06",
+       "@end"
+      ],
+      "text": "10",
+      "xy": [
+       1430,
+       370
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>How much bank is that? There is a quick rule. Take your speed: {100|one hundred} knots. Leave out the last zero. That gives {10|ten}.-0.06",
+       "@end"
+      ],
+      "text": "10 + 5",
+      "xy": [
+       1430,
+       510
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@c1>How much bank is that? There is a quick rule. Take your speed: {100|one hundred} knots. Leave out the last zero. That gives {10|ten}. Add half of it, {5|five}. So:-0.06",
+       "@end"
+      ],
+      "text": "15 degrees of bank",
+      "xy": [
+       1430,
+       650
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "How much bank is that? There is a quick rule. Take your speed: {100|one hundred} knots. Leave out the last zero. That gives {10|ten}. Add half of it, {5|five}. So: {15|fifteen} degrees. The slower you fly, the less bank you need.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "East to south",
+   "about": "3D in the cloud; the panel in the turn",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-1.5"
+     ],
+     [
+      "@end",
+      "in+15"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       1010,
+       190,
+       850
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees.+0.04",
+         "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees. Look at the attitude indicator,+0.04"
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees. Look at the attitude indicator,+0.04",
+         "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees. Look at the attitude indicator, then the heading,+0.04"
+        ],
+        "k": [
+         "hi"
+        ]
+       },
+       {
+        "t": [
+         "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees. Look at the attitude indicator, then the heading,+0.04",
+         "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees. Look at the attitude indicator, then the heading, then back.+0.04"
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees. Look at the attitude indicator, then the heading, then back.+0.04",
+         null
+        ],
+        "k": [
+         "alt"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now fly it. You want to go from east to south. That is-0.06",
+       "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds.+0.04"
+      ],
+      "text": "90 degrees: 30 seconds",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@d1>Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to-0.06",
+       "@end"
+      ],
+      "text": "15 degrees",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now fly it. You want to go from east to south. That is {90|ninety} degrees, so it takes {30|thirty} seconds. Roll in slowly to {15|fifteen} degrees. Look at the attitude indicator, then the heading, then back. And pull a tiny bit, so that the altitude stays.",
+     "cite": [
+      "ifh7",
+      "acs-viii"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Begin before the heading",
+   "about": "The heading indicator, large: roll out before south",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "out-9"
+     ],
+     [
+      "@e1>And how do you stop on south? Not when you see it. That is too late, because the airplane keeps turning while you roll out.+0.04",
+      "out-.5"
+     ],
+     [
+      "@end",
+      "level+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1130,
+       200,
+       640
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "hi",
+      "ring": [
+       "@e1>And how do you stop on south? Not when you see it. That is too late, because the airplane keeps turning while you roll out.+0.04",
+       "@e1>And how do you stop on south? Not when you see it. That is too late, because the airplane keeps turning while you roll out. Begin about {7|seven} degrees before it: half of your bank.+0.04"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And how do you stop on south? Not when you see it. That is too late, because the airplane keeps turning while you roll out.-0.06",
+       "@e1>And how do you stop on south? Not when you see it. That is too late, because the airplane keeps turning while you roll out. Begin about {7|seven} degrees before it: half of your bank.+0.04"
+      ],
+      "text": "About 7° before",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>And how do you stop on south? Not when you see it. That is too late, because the airplane keeps turning while you roll out. Begin about {7|seven} degrees before it: half of your bank. On the flight test,-0.06",
+       "@end"
+      ],
+      "text": "Heading: 10 degrees",
+      "xy": [
+       1450,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And how do you stop on south? Not when you see it. That is too late, because the airplane keeps turning while you roll out. Begin about {7|seven} degrees before it: half of your bank. On the flight test, you may miss the heading by {10|ten} degrees, not more.",
+     "cite": [
+      "ifh7",
+      "acs-viii"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: About 14 degrees; 30 degrees. The answer: About 14 degrees",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrTurn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "steady"
+     ],
+     [
+      "@end",
+      "steady+20"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You fly {90|ninety} knots, in a cloud, and you want a standard turn. How much bank do you need?-0.06",
+        "text": "About 14 degrees"
+       },
+       {
+        "t": "@g1>You fly {90|ninety} knots, in a cloud, and you want a standard turn. How much bank do you need? About {14|fourteen} degrees?-0.06",
+        "text": "30 degrees"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You fly {90|ninety} knots, in a cloud, and you want a standard turn. How much bank do you need? About {14|fourteen} degrees? Or {30|thirty}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "About {14|fourteen}: {9|nine}, plus half of it. Never steep in a cloud. Next: up and down with the instruments.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

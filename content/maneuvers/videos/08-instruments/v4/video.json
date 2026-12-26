@@ -1,0 +1,640 @@
+{
+ "id": "mn-8-v4",
+ "module": 8,
+ "n": 4,
+ "type": "Step by step",
+ "title": "Up, down, and level again",
+ "music": 2,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Straight and level",
+   "about": "3D in the cloud; the panel: three rings, one after the other",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrLevel",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      20
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.25,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       1010,
+       190,
+       850
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         "@a1>First, just fly straight. It sounds easy, but it is work.+0.04",
+         "@a1>First, just fly straight. It sounds easy, but it is work. The wings level on the attitude indicator.+0.04"
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         "@a1>First, just fly straight. It sounds easy, but it is work. The wings level on the attitude indicator.+0.04",
+         "@a1>First, just fly straight. It sounds easy, but it is work. The wings level on the attitude indicator. The heading stands still.+0.04"
+        ],
+        "k": [
+         "hi"
+        ]
+       },
+       {
+        "t": [
+         "@a1>First, just fly straight. It sounds easy, but it is work. The wings level on the attitude indicator. The heading stands still.+0.04",
+         "@a1>First, just fly straight. It sounds easy, but it is work. The wings level on the attitude indicator. The heading stands still. The altitude stands still.+0.04"
+        ],
+        "k": [
+         "alt"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>First, just fly straight. It sounds easy, but it is work. The wings level on the attitude indicator. The heading stands still. The altitude stands still. If a needle begins to walk,-0.06",
+       "@end"
+      ],
+      "text": "A little, and at once",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "First, just fly straight. It sounds easy, but it is work. The wings level on the attitude indicator. The heading stands still. The altitude stands still. If a needle begins to walk, correct it a little, and at once.",
+     "cite": [
+      "ifh7",
+      "acs-viii"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Climb",
+   "about": "3D: the climb in the cloud; the panel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrClimb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "up-1.5"
+     ],
+     [
+      "@end",
+      "up+17"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       1010,
+       190,
+       850
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         "@b1>Now you want to climb {500|five hundred} feet.+0.04",
+         "@b1>Now you want to climb {500|five hundred} feet. Raise the nose on the small horizon, only a little, and give full power.+0.04"
+        ],
+        "k": [
+         "ai"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Now you want to climb {500|five hundred} feet. Raise the nose on the small horizon, only a little, and give full power.+0.04",
+         "@b1>Now you want to climb {500|five hundred} feet. Raise the nose on the small horizon, only a little, and give full power. The speed goes down to {85|eighty-five} knots, and stays there.+0.04"
+        ],
+        "k": [
+         "asi"
+        ]
+       },
+       {
+        "t": [
+         "@b1>Now you want to climb {500|five hundred} feet. Raise the nose on the small horizon, only a little, and give full power. The speed goes down to {85|eighty-five} knots, and stays there.+0.04",
+         null
+        ],
+        "k": [
+         "ai"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Now you want to climb {500|five hundred} feet.-0.06",
+       "@b1>Now you want to climb {500|five hundred} feet. Raise the nose on the small horizon, only a little, and give full power.+0.04"
+      ],
+      "text": "Nose up, full power",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big",
+      "fs": 58
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now you want to climb {500|five hundred} feet. Raise the nose on the small horizon, only a little, and give full power. The speed goes down to {85|eighty-five} knots, and stays there. Wings level. Always look back to the middle.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "10 percent before",
+   "about": "The altimeter, large; the rule",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrClimb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "level-8"
+     ],
+     [
+      "@c1>Do not wait until you are there. The airplane keeps climbing for a moment when you lower the nose. So begin a bit earlier. The rule: {10|ten} percent of your climb. You climb {600|six hundred} feet in a minute,+0.04",
+      "level"
+     ],
+     [
+      "@end",
+      "level+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1360,
+       420,
+       500
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "alt"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Do not wait until you are there. The airplane keeps climbing for a moment when you lower the nose.-0.06",
+       "@c1>Do not wait until you are there. The airplane keeps climbing for a moment when you lower the nose. So begin a bit earlier. The rule: {10|ten} percent of your climb.+0.04"
+      ],
+      "text": "Begin earlier: 10 percent",
+      "xy": [
+       1390,
+       130
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>Do not wait until you are there. The airplane keeps climbing for a moment when you lower the nose. So begin a bit earlier. The rule: {10|ten} percent of your climb.-0.06",
+       "@end"
+      ],
+      "text": "Climb: 600 a minute",
+      "xy": [
+       1390,
+       130
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@c1>Do not wait until you are there. The airplane keeps climbing for a moment when you lower the nose. So begin a bit earlier. The rule: {10|ten} percent of your climb. You climb {600|six hundred} feet in a minute,-0.06",
+       "@end"
+      ],
+      "text": "Begin 60 feet before",
+      "xy": [
+       1390,
+       270
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Do not wait until you are there. The airplane keeps climbing for a moment when you lower the nose. So begin a bit earlier. The rule: {10|ten} percent of your climb. You climb {600|six hundred} feet in a minute, so begin {60|sixty} feet before.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Nose, speed, power, trim",
+   "about": "3D: level off; four rows",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrClimb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "level-.5"
+     ],
+     [
+      "@end",
+      "cruise+8"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1060,
+       170,
+       800
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Nose: level",
+        "t": "@d1>Then-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Speed: 95 knots",
+        "t": "@d1>Then lower the nose to level. And wait with the power.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Power: a little off",
+        "t": "@d1>Then lower the nose to level. And wait with the power. First the speed must come back. At {95|ninety-five} knots,-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Trim",
+        "t": "@d1>Then lower the nose to level. And wait with the power. First the speed must come back. At {95|ninety-five} knots, you take some power off. So the order is always the same: nose, speed, power.-0.06"
+       }
+      ]
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Then lower the nose to level. And wait with the power. First the speed must come back. At {95|ninety-five} knots, you take some power off. So the order is always the same: nose, speed, power. And then trim, so that your hands can rest.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Descend",
+   "about": "3D: the descent in the cloud; the panel",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrDescend",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "down-1"
+     ],
+     [
+      "@e1>Down is the same, only the other way around. Less power, the nose a little down, {500|five hundred} feet in a minute, not more.+0.04",
+      "level-1.5"
+     ],
+     [
+      "@end",
+      "level+8"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "panel",
+      "box": [
+       1010,
+       190,
+       850
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "mark": [
+       {
+        "t": [
+         "@e1>Down is the same, only the other way around. Less power, the nose a little down,+0.04",
+         "@e1>Down is the same, only the other way around. Less power, the nose a little down, {500|five hundred} feet in a minute, not more.+0.04"
+        ],
+        "k": [
+         "vsi"
+        ]
+       },
+       {
+        "t": [
+         "@e1>Down is the same, only the other way around. Less power, the nose a little down, {500|five hundred} feet in a minute, not more.+0.04",
+         null
+        ],
+        "k": [
+         "alt"
+        ]
+       }
+      ],
+      "only": [],
+      "fail": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Down is the same, only the other way around. Less power, the nose a little down,-0.06",
+       "@e1>Down is the same, only the other way around. Less power, the nose a little down, {500|five hundred} feet in a minute, not more. And {50|fifty} feet before your altitude, you bring the nose and the power back.+0.04"
+      ],
+      "text": "500 feet a minute, at most",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@e1>Down is the same, only the other way around. Less power, the nose a little down, {500|five hundred} feet in a minute, not more. And {50|fifty} feet before your altitude, you bring the nose and the power back.-0.06",
+       "@end"
+      ],
+      "text": "200 feet, 10 knots",
+      "xy": [
+       500,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "fog": 1
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Down is the same, only the other way around. Less power, the nose a little down, {500|five hundred} feet in a minute, not more. And {50|fifty} feet before your altitude, you bring the nose and the power back. In training, stay within {200|two hundred} feet and {10|ten} knots.",
+     "cite": [
+      "ifh7",
+      "acs-viii",
+      "afh18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: At 5,000 feet; At 4,930 feet. The answer: At 4,930 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "ifrClimb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "up+10"
+     ],
+     [
+      "@end",
+      "level+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "fog": 1,
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You climb with {700|seven hundred} feet a minute, up to {5,000|five thousand}. When do you begin to lower the nose?-0.06",
+        "text": "At 5,000 feet"
+       },
+       {
+        "t": "@g1>You climb with {700|seven hundred} feet a minute, up to {5,000|five thousand}. When do you begin to lower the nose? At {5,000|five thousand} feet?-0.06",
+        "text": "At 4,930 feet"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You climb with {700|seven hundred} feet a minute, up to {5,000|five thousand}. When do you begin to lower the nose? At {5,000|five thousand} feet? Or at {4,930|four thousand nine hundred thirty}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "At {4,930|four thousand nine hundred thirty}. {10|ten} percent of {700|seven hundred} is {70|seventy} feet. Next: you are not in training, and suddenly, there is a real cloud.",
+     "cite": [
+      "ifh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

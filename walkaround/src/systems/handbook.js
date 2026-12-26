@@ -11,15 +11,17 @@
 //       30 May 2000, filed in an NTSB public docket (linked).
 //   n3  Cessna 172S NAV III (G1000) Pilot's Information Manual, Section 7 (cited by page for the mechanical systems the two
 //       versions share; never for the instrument panel).
-//   phak FAA-H-8083-25C, chapters 7, 8 and 9.   aim  Aeronautical Information Manual 8-1-4.
+//   phak FAA-H-8083-25C, chapters 2, 7, 8 and 9.   afh  FAA-H-8083-3C, chapters 2 and 18.   aim  Aeronautical Information Manual 8-1-4.
 export const DOCS = {
   im: { name: 'Cessna Model 172S Information Manual', ver: 'Revision 5, 19 July 2004', applies: 'Cessna Model 172S. An information manual is for study; it is not the handbook of one particular airplane. In a real airplane use that airplane’s own POH/AFM: its title page carries that airplane’s serial number and registration (PHAK p. 9-2).' },
   s7: { name: 'Cessna Model 172S, Section 7: Airplane and Systems Descriptions', ver: 'round-gauge pages dated 8 July 1998 and 30 May 2000 (from an NTSB public docket)', link: 'https://data.ntsb.gov/Docket/Document/docBLOB?ID=40362299&FileExtension=.PDF&FileName=Excerpts+from+Cessna+Model+172S+Manual+%28Section+7%3A+Airplane+and+Systems+Descriptions%29-Master.PDF', applies: 'Cessna Model 172S with the round-gauge panel, the airplane on this page.' },
   n3: { name: 'Cessna 172S NAV III Pilot’s Information Manual, Section 7', ver: 'G1000 version', applies: 'A later 172S with the G1000 glass panel. Used here only for parts built the same way as in the round-gauge 172S; nothing on the instrument panel is taken from it.' },
   phak: { name: 'Pilot’s Handbook of Aeronautical Knowledge', ver: 'FAA-H-8083-25C', applies: 'FAA guidance for all airplanes, not specific to the 172S. The airplane’s own handbook wins where they differ.' },
+  afh: { name: 'Airplane Flying Handbook', ver: 'FAA-H-8083-3C', applies: 'FAA guidance for all airplanes, not specific to the 172S.' },
   aim: { name: 'Aeronautical Information Manual', ver: 'FAA, current edition', applies: 'FAA guidance for all pilots.' },
 };
 export const LINKS = {
+  phak2: 'https://www.faa.gov/sites/faa.gov/files/04_phak_ch2.pdf', afh18: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf',
   phak7: 'https://www.faa.gov/sites/faa.gov/files/09_phak_ch7.pdf', phak8: 'https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf', phak9: 'https://www.faa.gov/sites/faa.gov/files/11_phak_ch9.pdf',
   aim8: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap8_section_1.html', s7: DOCS.s7.link,
   acs: 'https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf',
@@ -215,6 +217,26 @@ add({ id: 'phak-gyro', sec: 'F', doc: 'phak', page: '8-15 to 8-17', link: 'phak8
   parts: ['Turn_Coordinator', 'Attitude_Indicator'],
   lines: [['src', 'Gyroscopic instruments are driven by vacuum (suction) or by electricity; in many airplanes the attitude and heading indicators are vacuum-driven and the turn coordinator is electric (p. 8-15).'],
     ['vac', 'A vacuum pump draws air through the instruments, spinning their gyros; the suction gauge shows whether the system is working (pp. 8-16 to 8-17).']] });
+add({ id: 'phak-efd', sec: 'F', doc: 'phak', page: '8-12 to 8-14, 8-20', link: 'phak8', title: 'Electronic flight display (glass cockpit)', kind: 'summary', keys: 'glass cockpit electronic flight display efd pfd mfd primary flight multi-function screen tape ahrs adc air data computer trend vector magenta slip skid turn rate magnetometer reversion',
+  parts: [],
+  lines: [['pfd', 'The primary flight display (PFD) puts the flight instruments on one screen. The place of each reading can differ from maker to maker (p. 8-12).'],
+    ['tapes', 'Speed is a tape on the left, altitude a tape on the right; the number that counts now stands in the box in the middle (pp. 8-12 to 8-13).'],
+    ['adc', 'The air data computer (ADC) takes the pitot and static pressure and works out the airspeed and the altitude for the screen (p. 8-14).'],
+    ['ahrs', 'The attitude and heading reference system (AHRS) replaces the spinning gyros: it sends pitch and bank to the screen, and the heading that a magnetometer finds (p. 8-20).'],
+    ['slip', 'The bar under the roll pointer works like the ball: one bar width off is the same as one ball width (p. 8-13).'],
+    ['trend', 'The magenta trend lines beside the speed and the altitude show where they will be in 6 seconds (p. 8-14).'],
+    ['rev', 'The engine speed stands on the multi-function display (MFD). If one screen fails, it is shown on the other screen, together with the flight instruments (p. 8-13).']] });
+add({ id: 'phak-auto', sec: 'F', doc: 'phak', page: '2-26, 2-31', link: 'phak2', title: 'Living with automation', kind: 'summary', keys: 'automation glass moving map complacency trust monitor autopilot risk eyes outside backup skills',
+  parts: [],
+  lines: [['map', 'The moving map is so good that many pilots fall into the trap of using nothing else to find their way (p. 2-26). Flight manuals forbid it as the main source for navigation (p. 2-31).'],
+    ['watch', 'People are poor at watching a machine that almost never fails: the more reliable it is, the less they notice (p. 2-31).'],
+    ['skill', 'The screens do not replace basic flying knowledge and skill (p. 2-31).']] });
+add({ id: 'afh-glass', sec: 'F', doc: 'afh', page: '18-15 (and 2-5)', link: 'afh18', title: 'Failures in a glass cockpit', kind: 'summary', keys: 'glass failure red x backup standby instruments share same pitot static blocked ice efis electronic flight instrument adc ahrs preflight',
+  parts: ['Pitot_Tube', 'Static_Port'],
+  lines: [['x', 'On the ground, before the engine data arrive, the screens show an X where a reading is missing; the X goes away when its sensor starts to work (Chapter 2, p. 2-5).'],
+    ['share', 'In many light airplanes the backup instruments use the same pitot tube and static ports as the screens. A blockage there can make both wrong (p. 18-15).'],
+    ['differ', 'How a failure looks is not the same on every system (p. 18-15).'],
+    ['learn', 'So every pilot must learn the failures of the equipment in their own airplane, from its own books (pp. 18-15 to 18-16).']] });
 add({ id: 'phak-poh', sec: 'F', doc: 'phak', page: '9-2 to 9-5', link: 'phak9', title: 'The POH/AFM', kind: 'summary', keys: 'poh afm pilots operating handbook flight manual sections nine title page serial number registration information manual general study supplements placards',
   parts: ['Placard_Operating_Limitations'],
   lines: [['what', 'The POH/AFM is written for one make and model and kept current for the particular airplane; it has nine standard sections (pp. 9-2 to 9-3).'],

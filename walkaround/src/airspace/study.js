@@ -22,7 +22,7 @@ export function createStudy(ctx) {
     cur.part = null;
     ctx.applyScene({ piece: 'all', plane: null, show: [] }, { hi: null });
     const n = PARTS.length, done = PARTS.filter((P) => prog(P.id).own).length;
-    const best = store.data.testBest, began = (pr) => pr.step > 0 || pr.looks || pr.worked, next = PARTS.find((P) => !prog(P.id).own) || PARTS[0];
+    const best = store.data.testBest, test30 = ctx.BANK.filter((q) => !q.extra).length, began = (pr) => pr.step > 0 || pr.looks || pr.worked, next = PARTS.find((P) => !prog(P.id).own) || PARTS[0];
     // the next part first: its orange button stands above the list. Only that part says more than its name.
     body.innerHTML = `<div class="phead"><span class="chip">Study</span><span class="count">${done} of ${n} parts done</span></div>
       <h2 tabindex="-1">Learn it a part at a time</h2>
@@ -32,7 +32,7 @@ export function createStudy(ctx) {
         return `<li class="part ${pr.own ? 'done' : ''} ${now ? 'now' : 'brief'}"><div class="pt"><span class="pn">Part ${esc(P.id)}</span><h3>${esc(P.title)}</h3></div>
           ${now ? `<p>${esc(P.goal)}</p>` : ''}${started ? ticks(pr) : ''}
           <a class="btn" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${pr.own ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
-      <div class="totest"><div><h3>Ready to check yourself?</h3><p>${best != null ? `Your best in the test: ${best} of ${ctx.BANK.length}.` : `The test has ${ctx.BANK.length} questions, the kind most likely on the FAA knowledge test.`}</p></div><a class="btn" href="#test">Take the test</a></div>`;
+      <div class="totest"><div><h3>Ready to check yourself?</h3><p>${best != null ? `Your best in the test: ${best} of ${test30}.` : `The test has ${test30} questions, most of them the kind that the FAA knowledge test likes to ask.`}</p></div><a class="btn" href="#test">Take the test</a></div>`;
     focusQuiet(body.querySelector('h2')); ctx.top();
   }
 

@@ -7,7 +7,7 @@
 const { open, report, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errsAll = [];
-const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
+const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); if (process.env.LIVE) console.log('  ..', res.at(-1)); };   // LIVE=1: each check at once, too
 const QUICK = !!process.env.QUICK;
 const PARTS = (process.env.PARTS || '1,2,3,4,6').split(','), part = (n) => PARTS.includes(String(n));
 const shot = (p, name) => p.screenshot({ path: path.join(OUT, `wb-${name}.png`) });

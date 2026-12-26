@@ -5,7 +5,7 @@
 const { open, report, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errsAll = [];
-const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
+const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); if (process.env.LIVE) console.log('  ..', res.at(-1)); };   // LIVE=1: each check at once, too
 const QUICK = !!process.env.QUICK;
 const shot = (p, name) => p.screenshot({ path: path.join(OUT, `systems-${name}.png`) });
 const near = (a, b, d) => Math.abs(a - b) <= d;
@@ -20,7 +20,7 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ n: l.querySelector('.wp')?.textContent, t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
     ok(rows[3].t === 'Aircraft systems and manuals' && rows[3].open, `Section 4 is listed and open (“${rows[3].t}”)`);
-    ok(rows[3].s === '1 of 10 Study lessons', `Section 4 shows saved progress, not counting the final challenge as a lesson (“${rows[3].s}”)`);
+    ok(rows[3].s === '1 of 11 Study lessons', `Section 4 shows saved progress, not counting the final challenge as a lesson (“${rows[3].s}”)`);
     await p.goto('http://site.test/index.html#/course/4'); await p.waitForSelector('#start-systems');
     ok((await p.getAttribute('#start-systems', 'href')) === 'systems/#study', 'Section 4 page links to systems/');
     ok(/Section 4/.test(await p.textContent('.crumbs')), 'Section 4 page is numbered 4');
@@ -262,7 +262,7 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
         await p.waitForTimeout(150);
       }
     }
-    ok(!bad.length, `every moment of the 10 lessons and the challenge opens with a task${bad.length ? ': failed ' + bad.join(', ') : ''}`);
+    ok(!bad.length, `every moment of the 11 lessons and the challenge opens with a task${bad.length ? ': failed ' + bad.join(', ') : ''}`);
   }
   errsAll.push(...errs); await b.close();
 

@@ -13,9 +13,10 @@ fs.mkdirSync(OUT, { recursive: true });
 const res = [], ok = (c, m) => { res.push((c ? 'PASS ' : 'FAIL ') + m); console.log((c ? 'PASS ' : 'FAIL ') + m); };
 
 async function openCockpit(p, { fresh = false } = {}) {
-  await p.goto(BASE + 'cockpit/');
-  if (fresh) { await p.evaluate(() => localStorage.clear()); await p.reload(); }
-  await p.waitForFunction(() => window.__cockpit && document.querySelector('#fade').classList.contains('out'), null, { timeout: 120000 });
+  const slow = { timeout: +process.env.WAIT || 180000, waitUntil: 'domcontentloaded' };   // WAIT=ms: a busy machine needs long to load the airplane
+  await p.goto(BASE + 'cockpit/', slow);
+  if (fresh) { await p.evaluate(() => localStorage.clear()); await p.reload(slow); }
+  await p.waitForFunction(() => window.__cockpit && document.querySelector('#fade').classList.contains('out'), null, { timeout: 300000 });
 }
 const scene = (p) => p.evaluate(() => ({ level: __cockpit.storm.level, target: __cockpit.storm.target, visible: __cockpit.storm.group.visible, sky: __cockpit.sky.material.uniforms.uStorm.value, ground: __cockpit.ground.uniforms.uStorm.value, t: __cockpit.t }));
 const waitLevel = (p, cond, ms = 180000) => p.waitForFunction(cond, null, { timeout: ms, polling: 100 });

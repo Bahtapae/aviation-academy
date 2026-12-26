@@ -55,6 +55,8 @@ export function createSys(np, A) {
   const vac = { suction: 0, l: 0, r: 0, gyro: 0 };
   const ann = { lowL: false, lowR: false, oil: false, vacL: false, vacR: false, volts: false };
   const lines = { pt: psAt(550), ps: psAt(550), ptAmb: psAt(550), psAmb: psAt(550) };
+  // the glass cockpit of the lesson about two screens (glass.js): what works, and numbers for a still example. The Cessna itself has round dials
+  const GL0 = { adc: true, ahrs: true, pfd: true, mfd: true, dark: false, mark: true, still: false, show: null, tvS: 0, tvA: 0, turn: 0, slip: 0 }, gl = { ...GL0 };
   const ind = { ias: 0, alt: 550, vsi: 0, aiP: 0, aiB: 0, hi: 340, tc: 0, fqL: 0, fqR: 0, flaps: 0, driftB: 0, driftP: 0, driftH: 0, lastAlt: 550 };
   let frozen = false, timeScale = 1;
   const listeners = new Set();
@@ -257,6 +259,7 @@ export function createSys(np, A) {
     Object.assign(air, { on: false, altTrue: 4500, ias: 105, tas: 113, vs: 0, pitch: 1.5, bank: 0, hdg: 340, script: null, climbScale: 1, levelAt: null });
     Object.assign(e, { running: false, rpm: 0, starting: 0, sinceStart: 0, oilP: 0, oilT: 60, egt: 0, ff: 0, fires: 0 });
     Object.assign(el, { amps: 0, chg: 0 }); Object.assign(vac, { suction: 0, gyro: 0 }); Object.assign(ind, { driftB: 0, driftP: 0, driftH: 0, flaps: 0 });
+    Object.assign(gl, GL0, extra.gl || {});
     frozen = false; timeScale = 1;
     const running = (rpmThr = 0.2) => { Object.assign(c, { bat: 1, alt: 1, avn: 1, beacon: 1, key: 3, mix: 1, thr: rpmThr }); e.rpm = 650 + rpmThr * 1700; Object.assign(e, { running: true, sinceStart: 600, oilP: 26 + (e.rpm / 2700) * 63, oilT: 120 + (e.rpm / 2700) * 75 + 10 }); vac.suction = 4.9; vac.gyro = 1; el.chg = 0.5; };
     if (name === 'cold') { /* everything off, engine stopped, parked */ }
@@ -294,7 +297,7 @@ export function createSys(np, A) {
   }
 
   const api = {
-    c, k, air, e, el, vac, ann, ind, lines,
+    c, k, air, e, el, vac, ann, ind, lines, gl,
     step: (dt, t) => { step(dt, t); push(); }, afterStep, setup, set, toggle,
     listen: (f) => { listeners.add(f); return () => listeners.delete(f); },
     freeze(v = true) { frozen = !!v; }, get frozen() { return frozen; },

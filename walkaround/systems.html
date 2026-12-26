@@ -227,6 +227,13 @@ svg .pick.on .hit{stroke:rgba(255,94,26,.25)}
 #diagram .dnote{margin:3px 0 0;font-size:10.5px;line-height:1.35;color:var(--muted)}
 #diagram.min svg,#diagram.min .leg,#diagram.min .dnote{display:none}
 svg.dg{display:block;width:100%;height:auto;font-family:"Archivo",system-ui,sans-serif;overflow:visible}
+/* the two screens of the glass cockpit: large, over the airplane */
+svg.dg.gl .gl-hit .b{fill:transparent;stroke:transparent}
+svg.dg.gl .gl-hit.pick:hover .b{fill:rgba(0,166,214,.12);stroke:#00A6D6}
+svg.dg.gl .gl-hit.hl .b{fill:rgba(0,166,214,.18);stroke:#00A6D6;stroke-width:3.4}
+svg.dg.gl .gl-hit.traced .b{fill:rgba(255,94,26,.2);stroke:#FF5E1A;stroke-width:3.4}
+svg.dg.gl .nd text{pointer-events:none}
+@media (max-width:760px){svg.dg.gl{overflow:hidden}}
 svg.dg .t{fill:#1E2326}
 svg.dg .t.mute{fill:#55616A}
 svg.dg .t.tag{fill:#BF3E00;font-weight:700}

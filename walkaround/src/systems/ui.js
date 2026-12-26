@@ -50,6 +50,8 @@ const CTL = {
   leak: { label: 'Scenario', kind: 'btn', scenario: true, text: (S, st) => (st.leak ? 'Oil is leaking…' : 'Start the oil leak'), run: (S, st) => { st.leak = true; }, tick: (S, st, dt) => { if (st.leak && !S.frozen) S.k.oilQt = Math.max(1.5, S.k.oilQt - dt * 0.5 * S.timeScale / 6); } },
   climb: { label: 'Elevator', kind: 'btn', text: (S, st) => (S.air.vs > 0 ? 'Climbing at 500 ft/min…' : `Climb ${st.climbFt || 300} feet`), run: (S, st) => { if (S.air.vs) return; S.air.vs = 500; S.air.levelAt = S.air.altTrue + (st.climbFt || 300); } },
   icePitot: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.k.pitotIn ? 'Pitot inlet and drain hole blocked' : 'Ice blocks the pitot inlet and drain hole'), run: (S) => { S.k.pitotIn = true; S.k.pitotDrain = true; } },
+  failAhrs: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.gl.ahrs ? 'Stop the AHRS' : 'The AHRS has stopped'), run: (S) => { S.gl.ahrs = false; } },
+  failPfd: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.gl.pfd ? 'Switch the left screen off' : 'The left screen is dark'), run: (S) => { S.gl.pfd = false; } },
   failVac: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.k.pumpL || S.k.pumpR ? 'Fail both vacuum pumps' : 'Both vacuum pumps failed'), run: (S) => { S.k.pumpL = false; S.k.pumpR = false; } },
   pause: { label: 'Picture', kind: 'btn', text: (S) => (S.frozen ? 'Resume' : 'Pause the picture'), run: (S) => S.freeze(!S.frozen) },
   crack: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.k.crack ? 'The muffler is cracked' : 'Crack the muffler'), run: (S) => { S.k.crack = true; } },
@@ -65,6 +67,7 @@ export function createUI(A, S) {
   // =================================================================== the schematic card
   let dg = null;     // { id, root, q, d }
   function showDiagram(id, { quiz = false } = {}) {
+    dgEl.classList.toggle('big', !!DIAGRAMS[id]?.big);
     if (!id || !DIAGRAMS[id]) { dg = null; dgEl.hidden = true; dgEl.innerHTML = ''; layout(); return; }
     if (dg && dg.id === id) { dg.root.classList.toggle('quiz', quiz); return; }
     const d = DIAGRAMS[id];
@@ -118,7 +121,7 @@ export function createUI(A, S) {
           svg.style.maxHeight = Math.round(Math.max(120, Math.min(natural, room))) + 'px';
         }
       }
-      else { const pr = panel.hidden ? null : panel.getBoundingClientRect(); Object.assign(dgEl.style, { left: '14px', right: 'auto', top: t.bottom + 8 + 'px', bottom: 'auto', width: '' }); if (pr && pr.left < 460) dgEl.style.width = Math.max(240, pr.left - 40) + 'px'; }
+      else { const pr = panel.hidden ? null : panel.getBoundingClientRect(); Object.assign(dgEl.style, { left: '14px', right: 'auto', top: t.bottom + 8 + 'px', bottom: 'auto', width: '' }); if (dg?.d.big) dgEl.style.width = Math.min(780, (pr ? pr.left : innerWidth) - 28, (innerHeight - t.bottom - 120) * 1.55) + 'px'; else if (pr && pr.left < 460) dgEl.style.width = Math.max(240, pr.left - 40) + 'px'; }
     }
   }
   addEventListener('resize', layout);
@@ -134,7 +137,7 @@ export function createUI(A, S) {
     const p = load(), done = LESSONS.filter((l) => p.lessons?.[l.id]?.done).length;
     start.innerHTML = `<figure class="app-cover" style="--sky:#39454F"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 4</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
       <p>The Cessna 172S on the ramp, with its systems working. Switch things on in the cockpit, follow what happens behind the panel, and check it in the handbook: electrical, engine, fuel, starting, oil, pitot-static, instruments, flaps and brakes, cabin heat, and the manuals themselves.</p>
-      <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Ten lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : TF.line('systems')}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
+      <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Eleven lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : TF.line('systems')}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
     $('#go-study').onclick = () => { const p2 = load(); if (!Object.keys(p2.lessons || {}).length) return openLesson('elec', 0); showMenu(); };
     $('#go-test').onclick = () => (resumeTest() || startTest()); if (p.run) $('#new-test').onclick = () => startTest();
     layout(); history.replaceState(null, '', location.pathname + location.search);
@@ -235,7 +238,9 @@ export function createUI(A, S) {
 
   // a task: what is asked (big) and what to do (the line with the hand), as on every question of the course
   const TB = (main, how, { id = '', label = '' } = {}) => `${label ? `<p class="qc-step">${label}</p>` : ''}${Q.ask(main, { id, html: true, tag: 'h3' })}${Q.todo(how, true)}`;
-  const onWhat = () => `on the airplane${dg ? ' or on the diagram' : ''}`;
+  // what an "explore" task tells about each part, and where a part can be clicked (the glass cockpit is only on its drawing)
+  const lab2 = (T) => T.lab || ['Information from', 'Power'];
+  const onWhat = () => (dg?.d.big ? 'on the picture' : `on the airplane${dg ? ' or on the diagram' : ''}`);
   function taskHTML() {
     const T = curTask(); if (!T) return '';
     const tk = cur.tk;
@@ -253,13 +258,13 @@ export function createUI(A, S) {
     if (T.t === 'explore') {
       const last = tk.last ? T.cands[tk.last] : null;
       return `<div class="task qc">${TB(T.ask, `Choose each one in the list below or ${onWhat()}. ${T.need.filter((x) => tk.seen.has(x)).length} of the ${T.need.length} needed so far.`)}<div class="cands qc-chips">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.seen.has(id) ? 'done' : ''}">${esc(c.label)}</button>`).join('')}</div>
-        ${last ? `<div class="pred"><b>${esc(last.label)}</b><br>Information from: ${esc(last.info)}<br>Power: ${esc(last.power)}</div>` : ''}</div>`;
+        ${last ? `<div class="pred"><b>${esc(last.label)}</b><br>${lab2(T)[0]}: ${esc(last.info)}<br>${lab2(T)[1]}: ${esc(last.power)}</div>` : ''}</div>`;
     }
-    if (T.t === 'terms') { const keys = Object.keys(cur.L.moments[cur.mi].terms); return `<div class="task qc">${TB('Choose each underlined word in the text above.', `Each one is shown on the airplane${dg ? ' and on the diagram' : ''}. ${keys.filter((k) => tk.seen.has(k)).length} of ${keys.length} done.`)}</div>`; }
+    if (T.t === 'terms') { const keys = Object.keys(cur.L.moments[cur.mi].terms); return `<div class="task qc">${TB('Choose each underlined word in the text above.', `Each one is shown ${dg?.d.big ? 'on the picture' : `on the airplane${dg ? ' and on the diagram' : ''}`}. ${keys.filter((k) => tk.seen.has(k)).length} of ${keys.length} done.`)}</div>`; }
     if (T.t === 'trace') {
       const names = T.names || {}, ids = shuffle(Object.keys(names)), done = T.order.slice(0, tk.seq);
       tk.btnOrder = tk.btnOrder || ids;
-      return `<div class="task qc">${TB(esc(T.ask), `Choose them one at a time, in order: on the diagram${T.parts ? ', on the airplane' : ''} or in the list below. ${tk.seq} of ${T.order.length} done.`)}
+      return `<div class="task qc">${TB(esc(T.ask), `Choose them one at a time, in order: on the ${dg?.d.big ? 'picture' : 'diagram'}${T.parts ? ', on the airplane' : ''} or in the list below. ${tk.seq} of ${T.order.length} done.`)}
         <div class="cands qc-chips">${tk.btnOrder.map((id) => `<button type="button" data-trace="${id}" class="${done.includes(id) ? 'done' : ''}" ${done.includes(id) ? 'disabled' : ''}>${esc(names[id])}</button>`).join('')}</div>${done.length ? `<p class="hint">So far: ${done.map((d) => esc(names[d])).join(', ')}</p>` : ''}</div>`;
     }
     if (T.t === 'choice') {
@@ -348,7 +353,7 @@ export function createUI(A, S) {
     if (t.book) { openBook(t.book === 'toc' ? { at: 'toc' } : { at: 'psg:' + t.book.split(':')[0], mark: t.book }); }
     else {
       if (t.view) A.view(t.view);
-      A.hl('term', t.parts, { xray: true, color: '#00A6D6' }); A.label('term', { text: t.label, at: t.parts[0], color: '#00A6D6', sub: t.sub });
+      if (t.parts) { A.hl('term', t.parts, { xray: true, color: '#00A6D6' }); A.label('term', { text: t.label, at: t.parts[0], color: '#00A6D6', sub: t.sub }); } else if (t.sub) say(`${t.label}: ${t.sub}`, 7000);
       clearNodeMarks('hl'); for (const n of [].concat(t.node || [])) markNode(n, 'hl');
     }
     panel.querySelectorAll(`[data-term="${k}"]`).forEach((b) => b.classList.add('seen'));
@@ -388,17 +393,17 @@ export function createUI(A, S) {
   function pickChoose(id) {
     const T = curTask(); if (!T || (T.t !== 'pick' && T.t !== 'explore')) return; const c = T.cands[id]; if (!c) return;
     if (T.t === 'explore') {
-      cur.tk.seen.add(id); cur.tk.last = id; A.hl('cand', c.parts, { xray: false, color: '#00A6D6' }); A.label('cand', { text: c.label, at: c.parts[0], color: '#00A6D6', sub: c.power });
-      if (T.need.every((x) => cur.tk.seen.has(x))) { rec(`<ul class="res">${[...cur.tk.seen].map((k) => `<li><b class="y">${esc(T.cands[k].label)}</b>: ${esc(T.cands[k].info)}. Power: ${esc(T.cands[k].power)}.</li>`).join('')}</ul>`); return doneTask(); }
+      cur.tk.seen.add(id); cur.tk.last = id; if (c.parts) { A.hl('cand', c.parts, { xray: false, color: '#00A6D6' }); A.label('cand', { text: c.label, at: c.parts[0], color: '#00A6D6', sub: c.power }); } else { clearNodeMarks('hl'); for (const n of [].concat(c.node || [])) markNode(n, 'hl'); }
+      if (T.need.every((x) => cur.tk.seen.has(x))) { rec(`<ul class="res">${[...cur.tk.seen].map((k) => `<li><b class="y">${esc(T.cands[k].label)}</b>: ${esc(T.cands[k].info)}. ${lab2(T)[1]}: ${esc(T.cands[k].power)}.</li>`).join('')}</ul>`); return doneTask(); }
       return renderLesson();
     }
     const ans = [].concat(T.answer);
     if (!ans.includes(id)) {
       cur.tk.wrong.add(id); cur.tk.fb = `<p class="verdict no">${esc(T.wrong?.[id] || 'Not that one.')}</p>`;
-      A.hl('wrong', c.parts, { color: '#B3261E', pulse: false, opacity: 0.45 }); setTimeout(() => A.hl('wrong', null), 900);
+      if (c.parts) { A.hl('wrong', c.parts, { color: '#B3261E', pulse: false, opacity: 0.45 }); setTimeout(() => A.hl('wrong', null), 900); }
       return renderLesson();
     }
-    cur.tk.picked.add(id); A.hl('cand:' + id, c.parts, { color: '#1E7A46', pulse: false, opacity: 0.45 });
+    cur.tk.picked.add(id); if (!c.parts) for (const n of [].concat(c.node || [])) markNode(n, 'hl'); else A.hl('cand:' + id, c.parts, { color: '#1E7A46', pulse: false, opacity: 0.45 });
     if (!ans.every((x) => cur.tk.picked.has(x))) { cur.tk.fb = '<p class="verdict ok">Yes. There is one more.</p>'; return renderLesson(); }
     for (const k of Object.keys(T.cands)) { A.label('cand:' + k, {}); if (!ans.includes(k)) A.hl('cand:' + k, null); }
     try { T.onRight?.(A, S, cur.st); } catch (e) { console.error(e); }

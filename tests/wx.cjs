@@ -45,7 +45,7 @@ function helpers(p) {
     if (document.documentElement.scrollWidth > W + 1) out.push('page scrolls sideways');
     if (vis(panel)) { const r = R(panel); if (r.right > W + 1 || r.left < -1) out.push('panel off screen'); if (panel.scrollWidth > panel.clientWidth + 2) out.push('panel content wider than the panel'); }
     // a Test question with no picture is read like a page: its card in the middle with the reports in it, and no view behind
-    const reading = document.body.classList.contains('reading') && document.body.dataset.mode === 'test' && !phone, figs = document.body.classList.contains('figs'), inCard = panel.contains(dock);
+    const reading = document.body.classList.contains('reading') && document.body.dataset.mode === 'test' && !phone, figs = document.body.classList.contains('figs') || document.body.classList.contains('sfig'), inCard = panel.contains(dock);
     if (reading && Math.abs((R(panel).left + R(panel).right) / 2 - W / 2) > 2) out.push('the card is not in the middle');
     if (vis(dock) && !phone && !inCard) { const r = R(dock), s = R(stage), pr = R(panel); if (r.bottom > H + 1) out.push('desk below the window');
       { if (!figs && r.top < s.bottom - 2) out.push('desk covers the view'); if (r.right > pr.left + 1) out.push('desk under the panel'); } }

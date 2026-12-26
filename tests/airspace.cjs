@@ -206,7 +206,7 @@ const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) =
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/#test' });
     await ready(p); await settled(p);
     const N = await p.evaluate(() => __as.test.state().total);
-    ok(N === 30 && await p.evaluate(() => __as.content.PARTS.length === 6 && [1, 2, 3, 4, 5].every((n) => __as.content.BANK.some((q) => q.part === n))), `exactly 30 questions (${N}), 6 Study parts, parts 1 to 5 tested`);
+    ok(N === 30 && await p.evaluate(() => __as.content.PARTS.length === 7 && [1, 2, 3, 4, 5, 7].every((n) => __as.content.BANK.some((q) => q.part === n))), `exactly 30 questions (${N}), 7 Study parts, parts 1 to 5 and 7 tested`);
     ok(await p.evaluate(() => /Check yourself/.test(document.querySelector('#panel h2').textContent) && !!document.querySelector('#panel [data-act="start"]')), `Test start screen (${N} questions)`);
     await p.click('#panel [data-act="start"]'); await settled(p);
     let t = await tst(p);

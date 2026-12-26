@@ -102,9 +102,9 @@ function safeTop() {
 }
 function clearExtras() {
   st.show = null; st.cur = null; hover(null);
-  chart.setRoute?.(null); chart.setMark?.(null);
+  chart.setRoute?.(null); chart.setMark?.(null); chart.setAirway?.(null);
   const S = st.scene; if (!S) return;
-  S.setClouds?.([]); S.setVis?.(null); S.setRoute?.(null); S.setClearance?.(null); S.setMood?.('day'); S.setJet?.(null);
+  S.setClouds?.([]); S.setVis?.(null); S.setRoute?.(null); S.setClearance?.(null); S.setMood?.('day'); S.setJet?.(null); S.setShow?.(null);
 }
 // night look for a scene: its own `mood`, or from its clock time (8 PM to 6 AM)
 function moodOf(sc) {
@@ -129,13 +129,14 @@ function applyScene(sc = {}, { animate = true, hi = null, ev = null } = {}) {
   chart.setView(vb, { animate: anim });
   chart.setPlane(plane);
   chart.setRoute?.(sc.route || null, { label: sc.routeLabel ?? true }); chart.setMark?.(sc.mark || null);
+  chart.setAirway?.([].concat(sc.things || []).find((q) => q.airway) || null);
   $('#chart-h').textContent = piece.id === 'all' && !sc.view ? 'The sectional chart' : `The chart: ${SHORT[piece.id] || piece.title}`;
   const S = st.scene;
   if (S) {
     S.resize?.(); S.setSafe?.(safeTop());
     S.setView(sc.pose || piece.id, { animate: anim });
     S.setPlane(plane, { animate: anim });   // after setView, which would fly the piece's own airplane
-    S.setClouds?.(sc.clouds || []); S.setVis?.(sc.vis ?? null); S.setRoute?.(sc.route || null); S.setMood?.(moodOf(sc), { animate: anim }); S.setJet?.(sc.jet || null);
+    S.setClouds?.(sc.clouds || []); S.setVis?.(sc.vis ?? null); S.setRoute?.(sc.route || null); S.setMood?.(moodOf(sc), { animate: anim }); S.setJet?.(sc.jet || null); S.setShow?.(sc.things || null, sc.calm);
   }
   st.show = (sc.show && sc.show[0]) || null;
   if (ev) evidence(ev); else { select(hi); S?.setClearance?.(null); }
@@ -143,7 +144,8 @@ function applyScene(sc = {}, { animate = true, hi = null, ev = null } = {}) {
 }
 const light = (id) => select(id || null);
 // after Check: the airspace the answer is about, and in 3D the cloud distances when the question has them
-function evidence(ev) { if (st.cur) st.cur.ev = ev || null; select(ev?.hi || null); st.scene?.setClearance?.(ev?.clear || null); const j = st.cur?.sc.jet; if (j) st.scene?.setJet?.({ ...j, you: ev?.you || null }); }
+function evidence(ev) { if (st.cur) st.cur.ev = ev || null; select(ev?.hi || null); st.scene?.setClearance?.(ev?.clear || null); const j = st.cur?.sc.jet; if (j) st.scene?.setJet?.({ ...j, you: ev?.you || null });
+  const T = st.cur?.sc.things; if (T || ev?.things) st.scene?.setShow?.([...(T || []), ...(ev?.things || [])], st.cur.sc.calm); }
 
 // ---------------------------------------------------------------- modes and the address
 const store = createStore();
@@ -209,7 +211,7 @@ async function start3d() {
 window.__as = {
   chart, st, select, openPiece, setTower, setTfr, applyScene, evidence, ready: false, KIND, store, content: { BANK, PARTS },
   get mode() { return st.mode; },
-  study: { open: (n) => go('study/' + n), home: () => go('study'), step: () => study.state(), next: study.next, back: study.back, more: study.more, pick: study.pick, clue: study.clue },
+  study: { open: (n) => go('study/' + n), home: () => go('study'), step: () => study.state(), next: study.next, back: study.back, more: study.more, pick: study.pick, clue: study.clue, go: study.go },
   test: { start: test.start, answer: test.answer, pick: test.pick, stop: test.stop, resume: test.resume, next: test.next, state: test.state },
 };
 document.body.dataset.mode = 'explore';

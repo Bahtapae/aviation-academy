@@ -63,7 +63,7 @@ for (const L of ALL) {
     if (!MOMENT_NAMES[m.k]) errs.push(`${at}: unknown moment`);
     for (const k of ['title', 'enter', 'sum']) if (!m[k]) errs.push(`${at}: no ${k}`);
     if (!m.tasks?.length) errs.push(`${at}: no task`);
-    if (m.terms) for (const [k, v] of Object.entries(m.terms)) { if (!m.body?.includes(`[[${k}|`)) errs.push(`${at}: term ${k} not in the text`); if (v.book) { if (v.book !== 'toc' && !lineOk(v.book)) errs.push(`${at}: term ${k} book ${v.book} not found`); } else if (!v.parts?.length) errs.push(`${at}: term ${k} has no parts`); for (const n of [].concat(v.node || [])) if (!hasNode(m.diagram || L.diagram, n)) errs.push(`${at}: term ${k} node ${n} not on ${m.diagram || L.diagram}`); }
+    if (m.terms) for (const [k, v] of Object.entries(m.terms)) { if (!m.body?.includes(`[[${k}|`)) errs.push(`${at}: term ${k} not in the text`); if (v.book) { if (v.book !== 'toc' && !lineOk(v.book)) errs.push(`${at}: term ${k} book ${v.book} not found`); } else if (!v.parts?.length && !DIAGRAMS[m.diagram ?? L.diagram]?.big) errs.push(`${at}: term ${k} has no parts`); for (const n of [].concat(v.node || [])) if (!hasNode(m.diagram || L.diagram, n)) errs.push(`${at}: term ${k} node ${n} not on ${m.diagram || L.diagram}`); }
     for (const t of m.tasks || []) {
       nTasks++;
       if (!TASKS.includes(t.t)) errs.push(`${at}: task kind ${t.t}`);
@@ -74,7 +74,7 @@ for (const L of ALL) {
       }
       if (t.t === 'terms' && !m.terms) errs.push(`${at}: terms task without terms`);
       if (t.t === 'do' && !(t.ask && (t.until || (t.steps?.length && t.steps.every((x) => x.ask && x.until))))) errs.push(`${at}: do task needs ask and until (or steps that have them)`);
-      if (t.t === 'pick') { if (!t.cands) errs.push(`${at}: pick without candidates`); for (const a of [].concat(t.answer)) if (!t.cands?.[a]) errs.push(`${at}: pick answer ${a} not a candidate`); for (const [k, c] of Object.entries(t.cands || {})) if (!c.parts?.length) errs.push(`${at}: candidate ${k} has no parts`); }
+      if (t.t === 'pick') { if (!t.cands) errs.push(`${at}: pick without candidates`); for (const a of [].concat(t.answer)) if (!t.cands?.[a]) errs.push(`${at}: pick answer ${a} not a candidate`); for (const [k, c] of Object.entries(t.cands || {})) if (!c.parts?.length && !DIAGRAMS[m.diagram ?? L.diagram]?.big) errs.push(`${at}: candidate ${k} has no parts`); }
       if (t.t === 'trace') { const d = DIAGRAMS[t.diagram || m.diagram || L.diagram]; for (const n of t.order) { if (!d.nodes.some((x) => x.id === n)) errs.push(`${at}: trace node ${n} not on ${d.title}`); if (!t.names?.[n]) errs.push(`${at}: trace node ${n} has no name`); } }
       if (t.t === 'book') {
         for (const r of t.target || []) if (r !== 'applies' && !lineOk(r)) errs.push(`${at}: book target ${r} not found`);

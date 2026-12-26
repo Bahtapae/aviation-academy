@@ -424,8 +424,8 @@ window.AACourse = (() => {
     airspace: v1('aviation-academy-airspace-v1'), navigation: v1('aviation-academy-navigation-v1'), judgment: () => read('aviation-academy-judgment-v1'), planning: planningProgress, maneuvers: v1('aviation-academy-maneuvers-v1'),
   };
   // how much Study there is in each app (the apps count the same)
-  const BECOMING_STEPS = 50, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 10 /* the final challenge is not counted */, PERFORMANCE_STEPS = 53, WEATHER_STEPS = 85, AIRPORTS_PARTS = 39;
-  const AIRSPACE_PARTS = 6, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 168, MANEUVER_QS = 45;
+  const BECOMING_STEPS = 50, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 11 /* the final challenge is not counted */, PERFORMANCE_STEPS = 53, WEATHER_STEPS = 85, AIRPORTS_PARTS = 39;
+  const AIRSPACE_PARTS = 7, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 168, MANEUVER_QS = 45;
   const stepsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
   const systemsDone = (f) => Object.entries(f.lessons || {}).filter(([k, x]) => x && x.done && k !== 'challenge').length;
 

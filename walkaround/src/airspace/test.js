@@ -1,5 +1,5 @@
-// Section 8, Airspace: the Test. Every question in BANK once, in an order shuffled once per attempt (saved), with its
-// choices shuffled too. Each question moves the Cessna to its scene with nothing lit up; after the click the airspace it is
+// Section 8, Airspace: the Test: 30 questions, in an order shuffled once per attempt (saved), with their choices
+// shuffled too. BANK has a few more (extra: true, Study part 7): each attempt takes two of them and 28 of the other 30. Each question moves the Cessna to its scene with nothing lit up; after the click the airspace it is
 // about lights up in 3D and on the chart, with the rule and its source. Progress is saved after every answer, so a
 // reload carries on where you were. The results list what you missed by skill, each with a link to its Study part.
 import * as TF from '../../../assets/ready/testfacts.js';
@@ -9,19 +9,21 @@ import { marker } from '../mistakes.js';
 
 export function createTest(ctx) {
   const { body, live, store, BANK } = ctx;
-  const byId = new Map(BANK.map((q) => [q.id, q]));
+  const byId = new Map(BANK.map((q) => [q.id, q])), CORE = BANK.filter((q) => !q.extra), EXTRA = BANK.filter((q) => q.extra), N = CORE.length;
+  const some = (list, k) => shuffle(list.length).slice(0, k).map((i) => list[i]);
   const T = () => store.data.test;
   const mark = marker('airspace', BANK, (q) => ({ q: q.ask, d: (q.facts || []).map((f) => f.join(': ')).join('\n'), c: q.choices.map((c) => c[0]), a: q.answer, w: q.choices.map((c) => c[1]), why: q.ev?.text, src: [q.src, [].concat(q.srcUrl || [])[0]], go: `airspace/#study/${q.part}`, pic: true }));
   let picked = null, confirmT = 0, reviewOpen = false, stopped = false;
   // a saved attempt is only good if it was made from these same questions
-  { const t = T(); if (t && (!Array.isArray(t.order) || t.order.length !== BANK.length || t.order.some((id) => !byId.has(id)))) { store.data.test = null; store.save(); } }
+  { const t = T(); if (t && (!Array.isArray(t.order) || t.order.length !== N || t.order.some((id) => !byId.has(id)))) { store.data.test = null; store.save(); } }
 
   const score = (t) => t.order.filter((id) => t.answers[id] === byId.get(id).answer).length;
   const answered = (t) => t.order.filter((id) => t.answers[id] != null).length;
 
   function start() {
-    store.data.test = { order: shuffle(BANK.length).map((i) => BANK[i].id), choices: {}, answers: {}, at: 0, done: false, started: new Date().toISOString() };
-    for (const q of BANK) store.data.test.choices[q.id] = shuffle(q.choices.length);
+    const ask = [...some(CORE, N - 2), ...some(EXTRA, 2)];
+    store.data.test = { order: shuffle(N).map((i) => ask[i].id), choices: {}, answers: {}, at: 0, done: false, started: new Date().toISOString() };
+    for (const q of ask) store.data.test.choices[q.id] = shuffle(q.choices.length);
     store.save(); picked = null; reviewOpen = false; stopped = false;
     if (location.hash !== '#test') ctx.go('test'); else question();
   }
@@ -30,11 +32,11 @@ export function createTest(ctx) {
   function stop() { stopped = true; intro(); }
   function resume() { stopped = false; question(); focusQuiet(body.querySelector('h2')); }
   function intro() {
-    const t = T(), best = store.data.testBest, n = BANK.length, open = t && !t.done;
+    const t = T(), best = store.data.testBest, n = N, open = t && !t.done;
     ctx.applyScene({ piece: 'all', plane: null, show: [] }, { hi: null });
     body.innerHTML = `<div class="phead"><span class="chip">Test</span><span class="count">${n} questions</span></div>
       <h2 tabindex="-1">Check yourself</h2>
-      <p class="lede">${n} questions, the kind most likely on the FAA private pilot knowledge test. Each one puts the Cessna somewhere in this region and asks one thing. Nothing lights up until you answer; then the airspace it was about lights up in 3D and on the chart, with the rule and where it comes from.</p>
+      <p class="lede">${n} questions, most of them the kind that the FAA private pilot knowledge test likes to ask. Each one puts the Cessna somewhere in this region and asks one thing. Nothing lights up until you answer; then the airspace it was about lights up in 3D and on the chart, with the rule and where it comes from.</p>
       ${TF.html('airspace')}
       <ul class="howto"><li>One click answers. On the keyboard: A, B or C picks, Enter goes on.</li><li>Your place is saved after every answer: you can stop and come back.</li></ul>
       ${best != null ? `<p class="best">Your best so far: <b>${best} of ${n}</b>.</p>` : ''}
@@ -112,7 +114,7 @@ export function createTest(ctx) {
     return false;
   }
   function state() {
-    const t = T(); if (!t) return { started: false, total: BANK.length, best: store.data.testBest };
+    const t = T(); if (!t) return { started: false, total: N, best: store.data.testBest };
     const q = byId.get(t.order[Math.min(t.at, t.order.length - 1)]);
     return { started: true, done: !!t.done, at: t.at, total: t.order.length, id: q.id, answer: q.answer, picked, answered: answered(t), answers: { ...t.answers }, order: [...t.order], choices: t.choices[q.id], score: score(t), best: store.data.testBest };
   }

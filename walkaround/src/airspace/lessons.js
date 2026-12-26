@@ -1,4 +1,4 @@
-// Section 8, Airspace and the rules of the air: the six Study parts (BANK-FORMAT.md). Each part has a few looks round
+// Section 8, Airspace and the rules of the air: the seven Study parts (BANK-FORMAT.md). Each part has a few looks round
 // the 3D airspace and the chart, a worked example (one sentence per step), a try with two clues and a try on your own.
 // Every rule here was read on the FAA page named in `src` (the AIM, or 14 CFR on eCFR) in December 2026; the numbers of
 // the region (floors, ceilings, hours) are fictional and come from region.json. Positions: NM east (x) and north (y)
@@ -12,11 +12,16 @@ const CFR = (s) => `https://www.ecfr.gov/current/title-14/section-${s}`;
 const SUBB = 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-B';   // 91.103, 91.155, 91.157, 91.159
 const P71 = 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-71';
 const P73 = 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-73';
+const PHAK = 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak';
 const S = (label, url) => ({ label, url });
 // the Northfork close-up (no piece of region.json frames it)
 // an interception, close up: 11 miles south of Cedar Flats at 4,000 ft, seen from behind the right wing (Part 6; the jet is scene3d-jet.js)
 const JETAT = { x: -25, y: -8.6, alt: 4000, hdg: 350 };
 const beside = (jet, more = {}) => ({ piece: 'all', view: [-36, -15, -14, 6], plane: { ...JETAT }, pose: { target: [-25.25, -8.25, 4300], az: 142, el: 12, dist: 5.2 }, show: [], jet, ...more });
+// Part 7, close up over empty land in the west, without any airspace drawn; and its fictional airway
+const AT = { x: -33, y: -8, alt: 5000, hdg: 90 };
+const loops = (things, more = {}) => ({ piece: 'eg', view: [-40, -16, -20, 6], pose: { target: [-33, -8, 5200], az: 180, el: 6, dist: 5.2 }, plane: null, calm: true, things, time: '10:00 AM', show: [], ...more });
+const AIRWAY = { airway: [[.9, -.7], [-42, 3]], half: 4, name: 'V90', at: .62 };
 const NORTHFORK = { view: [-14, 12, 8, 30], pose: { target: [-3, 21, 2000], az: 200, el: 22, dist: 38 } };
 
 export const PARTS = [
@@ -406,4 +411,76 @@ export const PARTS = [
       answer: 0,
       ev: { hi: null, you: 'rock', text: 'Signal: a sudden break away, a climbing turn of 90 degrees or more that does not cross your path. It means “You may proceed.” Answer: rock your wings.' },
       src: 'AIM 5-6-14, table 5-6-1, series 2', srcUrl: [AIM(5, 6)] } },
+  // ================================================================ 7
+  // Things that are not on the FAA's list for the test (ACS), but that a pilot meets: 14 CFR 91.303, 91.307 and 91.15.
+  // The scenes are made of `things` (scene3d-show.js). The airway V90 is fictional, like the region.
+  { id: 7, title: 'Aerobatics, parachutes and dropping things',
+    goal: 'Know where a loop or a roll is allowed, when everybody needs a parachute, and what may fall out of an airplane.',
+    guess: { q: 'You sit in an airplane made for loops. A friend sits beside you. What do you need before the first loop?', c: ['Only enough height', 'The right place, enough height, and a parachute for each of you', 'A radio call to the nearest tower'], a: 1 },
+    skills: ['aerobatics', 'parachutes', 'dropping'],
+    srcs: [S('14 CFR 91.303 (Aerobatic flight)', CFR('91.303')), S('14 CFR 91.307 (Parachutes)', CFR('91.307')), S('14 CFR 91.15 (Dropping objects)', CFR('91.15')), S('AIM 8-1-7 (Aerobatic Flight)', AIM(8, 1)), S('AIM 3-5-4 (Parachute Jump Aircraft Operations)', AIM(3, 5)), S('PHAK Chapter 5 (Aerodynamics of Flight)', PHAK)],
+    intro: [
+      { scene: loops([{ stunt: 'loop', big: true, ...AT, tag: 'A loop' }]), hi: null,
+        say: 'A loop, a roll, a hard pull straight up: the FAA calls this aerobatic flight. It means that you do it on purpose, and that it is a sudden change of attitude, an unusual attitude, or an unusual acceleration that normal flight does not need. Most airplanes that people learn in are not built for it. In an airplane of the normal category, aerobatics are not allowed at all.',
+        src: '14 CFR 91.303; PHAK Chapter 5, load factors' },
+      { scene: loops([{ stunt: 'up', big: true, ...AT, tag: 'A hard pull up' }]), hi: null,
+        say: 'Your body feels it too. When you pull up hard, your blood goes down, away from your head. First you see only a narrow circle, then gray, then black, and then you are not awake any more. That is why people learn aerobatics with an instructor, step by step.',
+        src: 'AIM 8-1-7' },
+      { scene: { piece: 'eg', view: [-40, -14, -14, 12], pose: { target: [-29.4, -5, 2300], az: 205, el: 30, dist: 19 }, plane: null, things: [{ crowd: 'town', x: -28.2, y: 2.3, r: 1.2, tag: 'A town: no' }, { crowd: 'show', x: -30.5, y: -6.5, r: .9, tag: 'A fair with people: no' }, { stunt: 'roll', x: -34, y: -8.5, alt: 4500, hdg: 80, tag: 'Empty land: here' }], time: '10:00 AM', show: [] }, hi: null,
+        say: 'Where is it allowed? First rule: nobody under you. Not over the crowded part of a city, a town or a village. And not over people who stand together in the open, like at a fair or a game.',
+        src: '14 CFR 91.303(a), (b)' },
+      { scene: { piece: 'all', view: [-42, -34, 52, 30], pose: { target: [-2, -3, 2500], az: 200, el: 42, dist: 92 }, plane: null, things: [{ ...AIRWAY, at: .5 }], time: '10:00 AM', show: [] }, hi: null,
+        say: 'Second rule: not where the traffic is. Not inside the circle at the bottom of a Class B, C or D, and not in a Class E that starts at the ground around an airport. That counts at any height above the circle. And not within 4 nautical miles of the middle line of a Federal airway. An airway is a road in the sky between radio stations; on a real chart it is a line with a V and a number.',
+        src: '14 CFR 91.303(c), (d)' },
+      { scene: { piece: 'eg', view: [-40, -16, -20, 6], pose: { target: [-32, -7.4, 4300], az: 205, el: 14, dist: 16 }, plane: null, things: [{ floor: 1500, x: -33, y: -8, r: 2.6 }, { stunt: 'loop', x: -33, y: -8, alt: 4700, hdg: 80, tag: 'Never lower than the orange disc' }], vis: 3, time: '10:00 AM', show: [] }, hi: null,
+        say: 'Third rule: high enough, and clear air. The whole loop stays at least 1,500 feet above the ground, also its lowest point. And you must be able to see at least 3 statute miles.',
+        src: '14 CFR 91.303(e), (f)' },
+      { scene: loops([{ stunt: 'bank', big: true, ...AT, x: AT.x - .35, tag: 'Bank: more than 60 degrees' }, { stunt: 'up', big: true, ...AT, x: AT.x + .75, tag: 'Nose: more than 30 degrees up' }]), hi: null,
+        say: 'Now the parachutes. Is somebody with you who is not a part of the crew? Then everybody on board wears an approved parachute before you bank more than 60 degrees, or point the nose more than 30 degrees up or down, on purpose. Two times it is not needed: on the test flight for a license, and when a flight instructor teaches you spins and other maneuvers that a license asks for.',
+        src: '14 CFR 91.307(c), (d)' },
+      { scene: loops([{ chutes: 3, big: true, ...AT, alt: 4900, tag: 'Look out for them' }], { mark: { x: AT.x, y: AT.y, text: 'Parachute jumping area', tone: 'ink' } }), hi: null,
+        say: 'A parachute that you carry for an emergency must be packed again and again by a person with a license for it, a rigger. Nylon and other man-made cloth: within the last 180 days. Silk and other natural cloth: within the last 60 days. And other people jump for fun: the chart shows a small parachute where they do, and the Chart Supplement has a list. Listen to the radio frequency of that airport, and stay away.',
+        src: '14 CFR 91.307(a); AIM 3-5-4; Chart Users’ Guide' },
+      { scene: { piece: 'eg', view: [-40, -14, -20, 4], pose: { target: [-32, -8, 2350], az: 215, el: 13, dist: 7.5 }, plane: { x: -32, y: -8, alt: 2900, hdg: 80 }, things: [{ drop: true, x: -32, y: -8, alt: 2900, r: .42, field: 'An empty field' }], time: '10:00 AM', show: [] }, hi: null,
+        say: 'May something fall out of your airplane? Yes, if it is no danger. You must take care that it cannot hurt a person or break something: an empty field, nobody near, and a thing that falls slowly. A thing that could hurt somebody may never be dropped.',
+        src: '14 CFR 91.15' },
+    ],
+    worked: {
+      scene: { piece: 'eg', view: [-42, -14, -16, 12], pose: { target: [-31.5, -1.5, 2600], az: 200, el: 30, dist: 27 }, plane: null, things: [{ ...AIRWAY, at: .86 }, { stunt: 'roll', x: -33, y: -.2, alt: 4500, hdg: 85, tag: 'You' }], time: 'Saturday, 10:00 AM', show: [] },
+      facts: [['Your airplane', 'Made for aerobatics. You are alone'], ['Altitude', '4,500 ft MSL. The ground here: 1,700 ft MSL'], ['Below you', 'Fields. No houses, no people'], ['Visibility', '10 SM'], ['On the chart', 'The middle line of airway V90 is 2.4 NM north of you']],
+      ask: 'May you practice rolls here?',
+      steps: [
+        { hi: null, say: 'People: only fields below, no town and nobody in the open. Good.', src: '14 CFR 91.303(a), (b)' },
+        { hi: 'e1200', say: 'Airspace: this is Class E high above the ground, not a circle that starts at the ground around an airport. Good.', src: '14 CFR 91.303(c)' },
+        { hi: null, say: 'Height: 4,500 minus 1,700 is 2,800 feet above the ground. You need 1,500. Good.', src: '14 CFR 91.303(e)' },
+        { hi: null, say: 'Visibility: 10 statute miles. You need 3. Good.', src: '14 CFR 91.303(f)' },
+        { hi: null, say: 'Airway: its middle line is only 2.4 nautical miles away. You need 4. That is the one that stops you.', src: '14 CFR 91.303(d)' },
+      ],
+      answer: 'No, not here: too close to the airway. Fly south, until its middle line is more than 4 nautical miles away. There the other four are fine too.',
+      src: '14 CFR 91.303' },
+    guided: {
+      scene: { piece: 'eg', view: [-40, -16, -20, 6], pose: { target: [-33, -8, 2750], az: 205, el: 13, dist: 13 }, plane: null, things: [{ stunt: 'bank', x: -33, y: -8, alt: 3000, hdg: 80, tag: 'You: 3,000 ft MSL' }], time: 'Saturday, 11:00 AM', show: [] },
+      facts: [['Your airplane', 'Made for aerobatics. You are alone'], ['Altitude', '3,000 ft MSL'], ['The ground here', '1,900 ft MSL, fields, nobody there'], ['Visibility', '10 SM'], ['Airway', 'The nearest one is 10 NM away']],
+      ask: 'May you start a loop from here?',
+      choices: [
+        ['Yes. 3,000 feet is higher than 1,500 feet.', 'The 1,500 feet count from the ground, not from sea level. The ground is at 1,900 feet here, so you are only 1,100 feet above it.'],
+        ['No. First climb until the whole loop stays at 3,400 ft MSL or higher.', 'Right. The ground is at 1,900 feet. 1,900 plus 1,500 is 3,400 feet: no part of the loop may be lower.'],
+        ['No. Aerobatics are never allowed in Class E.', 'Class E is not the problem. Only a Class E that starts at the ground around an airport is closed for aerobatics.'],
+      ],
+      answer: 1,
+      clues: ['Your altimeter counts from sea level. From where does the rule count?', 'How high are you above the ground: 3,000 minus 1,900?'],
+      ev: { hi: null, things: [{ floor: 1500, x: -33, y: -8, r: 2.4 }], text: 'Aerobatic flight is not allowed below 1,500 feet above the surface. The surface here is at 1,900 ft MSL: 1,900 + 1,500 = 3,400 ft MSL.' },
+      src: '14 CFR 91.303(e)', srcUrl: [CFR('91.303')] },
+    own: {
+      scene: loops([{ stunt: 'loop', big: true, ...AT, tag: 'The loop you want to do' }], { time: 'Sunday, 2:00 PM' }),
+      facts: [['Your airplane', 'Made for aerobatics, two seats'], ['With you', 'A friend who is not a pilot'], ['Parachutes', 'Two, made of nylon. One was packed 100 days ago, the other one 200 days ago']],
+      ask: 'May you two fly a loop today?',
+      choices: [
+        ['Yes. There is a parachute for each of us.', 'Two parachutes are right, but one of them is too old: nylon must be packed within the last 180 days. The one from 200 days ago may not even be carried for an emergency.'],
+        ['Yes, if I, the pilot, wear the good one.', 'With somebody on board who is not a part of the crew, every person needs an approved parachute, not only the pilot.'],
+        ['No. First a rigger must pack the older parachute again.', 'Right. A nylon parachute must be packed within the last 180 days. And in a loop the nose points more than 30 degrees up, so both of you must wear one.'],
+      ],
+      answer: 2,
+      ev: { hi: null, text: 'With a person on board who is not a crewmember, a nose up or down of more than 30 degrees or a bank of more than 60 degrees needs an approved parachute on everyone. Synthetic cloth: packed within the preceding 180 days.' },
+      src: '14 CFR 91.307(a)(1), (c)', srcUrl: [CFR('91.307')] } },
 ];

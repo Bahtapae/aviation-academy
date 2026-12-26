@@ -5,7 +5,7 @@ const mat = (c, r = .5, o = {}) => new THREE.MeshStandardMaterial({ color: c, ro
 const inside = (L, t) => (L || []).find((q) => t >= q[0] && (q[1] == null || t < q[1]));
 
 /** a skin over cross sections [x, middle height, half width, half height, roundness (2 = ellipse, 6 = box)]; a0, a1: only a part of the way around (degrees, 0 = right, 90 = up) */
-function loft(S, m, { n = 36, a0 = 0, a1 = 360, k = 1, z = 0 } = {}) {
+export function loft(S, m, { n = 36, a0 = 0, a1 = 360, k = 1, z = 0 } = {}) {
   const P = [], I = [], w = n + 1; for (const [x, cy, hw, hh, e = 2] of S) for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * D, c = Math.cos(a), s = Math.sin(a), q = 2 / e; P.push(x, cy + k * hh * Math.sign(s) * Math.abs(s) ** q, z + k * hw * Math.sign(c) * Math.abs(c) ** q); }
   for (let r = 0; r < S.length - 1; r++) for (let i = 0; i < n; i++) { const a = r * w + i; I.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
@@ -13,13 +13,13 @@ function loft(S, m, { n = 36, a0 = 0, a1 = 360, k = 1, z = 0 } = {}) {
   return new THREE.Mesh(g, m);
 }
 /** a wing or a fin: a thin airfoil between a root and a tip; each { le: [x, y, z], c: chord, th } with the chord along -x; up: the direction of its thickness */
-function blade(A, B, m, up = [0, 1, 0]) {
+export function blade(A, B, m, up = [0, 1, 0]) {
   const prof = [[0, 0], [.03, .55], [.12, .9], [.35, 1], [.7, .55], [1, .06]], ring = (Q) => [...prof.map(([u, v]) => [u, v]), ...prof.slice(1).reverse().map(([u, v]) => [u, -v])].map(([u, v]) => Q.le.map((p, i) => p - (i === 0 ? u * Q.c : 0) + up[i] * v * Q.th / 2)), a = ring(A), b = ring(B), n = a.length, P = [], tri = (...q) => q.forEach((v) => P.push(...v));
   for (let i = 0; i < n; i++) { const j = (i + 1) % n; tri(a[i], b[i], b[j]); tri(a[i], b[j], a[j]); } for (let i = 1; i < n - 1; i++) { tri(b[0], b[i], b[i + 1]); tri(a[0], a[i + 1], a[i]); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); return new THREE.Mesh(g, m);
 }
-const tube = (a, b, r, m) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 12), m); o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); return o; };
-const ball = (r, m, p, s) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), m); o.position.set(...p); if (s) o.scale.set(...s); return o; };
+export const tube = (a, b, r, m) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 12), m); o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); return o; };
+export const ball = (r, m, p, s) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), m); o.position.set(...p); if (s) o.scale.set(...s); return o; };
 
 export function fighter(q = {}) {
   const G = new THREE.Group(), top = mat('#8593A2', .55), low = mat('#A9B5C1', .55), dark = mat('#3A434C', .45), nose = mat('#5C6771', .5), metal = mat('#6B6258', .35, { metalness: .5 }), navs = [], stripe = mat('#1D5FA8', .5), white = mat('#F4F6F8', .4), add = (...o) => { o.forEach((x) => G.add(x)); return o[0]; };

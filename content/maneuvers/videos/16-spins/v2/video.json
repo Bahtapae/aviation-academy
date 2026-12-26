@@ -134,7 +134,7 @@
        0.05,
        "@end"
       ],
-      "svg": "<rect y=\"900\" width=\"1920\" height=\"180\" fill=\"#8FB26B\"/><rect x=\"900\" y=\"892\" width=\"860\" height=\"16\" fill=\"#3A4248\"/>"
+      "svg": "<rect y=\"900\" width=\"1920\" height=\"180\" fill=\"#8FB26B\"/><rect x=\"1180\" y=\"892\" width=\"640\" height=\"16\" fill=\"#3A4248\"/>"
      },
      {
       "type": "html",
@@ -150,7 +150,7 @@
        "@b1>Now think of the traffic pattern. There, you are only {1,000|one thousand} feet high.-0.06",
        "@end"
       ],
-      "svg": "<rect x=\"760\" y=\"390\" width=\"190\" height=\"510\" rx=\"10\" fill=\"#D8352A\"/>"
+      "svg": "<rect x=\"860\" y=\"390\" width=\"190\" height=\"510\" rx=\"10\" fill=\"#D8352A\"/>"
      }
     ],
     "words": [
@@ -174,7 +174,7 @@
       ],
       "text": "Two turns: 1,500 feet",
       "xy": [
-       930,
+       955,
        335
       ],
       "kind": "big hot",
@@ -293,7 +293,7 @@
   {
    "kind": "RULE",
    "chapter": "The airspeed tells you",
-   "about": "3D: the spin with its airspeed indicator, low and steady; then the spiral, growing",
+   "about": "3D: the spin with its airspeed indicator, low and steady",
    "demo": "rxf",
    "cfg": {
     "world": "fly",
@@ -338,7 +338,7 @@
      {
       "t": [
        "@d1>How do you know which one it is? Look at one instrument: the airspeed.-0.06",
-       "@d1>How do you know which one it is? Look at one instrument: the airspeed. In a spin, it is low, and it stays low.+0.04"
+       "@end"
       ],
       "text": "Spin: low, and it stays",
       "xy": [
@@ -347,10 +347,75 @@
       ],
       "kind": "big hot",
       "fs": 60
-     },
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How do you know which one it is? Look at one instrument: the airspeed. In a spin, it is low, and it stays low.",
+     "cite": [
+      "afh5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "In a spiral, it grows",
+   "about": "3D from behind: the spiral with its airspeed indicator, the needle climbs",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "descent",
+    "opt": {
+     "bank": 40
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "fast-9"
+     ],
+     [
+      "@end",
+      "fast+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1190,
+       230,
+       620
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "k": "asi"
+     }
+    ],
+    "words": [
      {
       "t": [
-       "@d1>How do you know which one it is? Look at one instrument: the airspeed. In a spin, it is low, and it stays low.-0.06",
+       "@d2>In a spiral,-0.06",
        "@end"
       ],
       "text": "Spiral: it grows",
@@ -365,8 +430,8 @@
    },
    "lines": [
     {
-     "id": "d1",
-     "text": "How do you know which one it is? Look at one instrument: the airspeed. In a spin, it is low, and it stays low. In a spiral, it grows and grows, and it presses you into your seat.",
+     "id": "d2",
+     "text": "In a spiral, it grows and grows, and it presses you into your seat.",
      "cite": [
       "afh5"
      ]

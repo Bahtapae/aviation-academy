@@ -109,35 +109,66 @@
   {
    "kind": "TEACH",
    "chapter": "10 knots for free",
-   "about": "3D from the side: the Cessna rolls against the wind; airspeed and speed over the ground",
+   "about": "3D from the side: the Cessna stands on the runway, the wind blows from the front: airspeed 10, groundspeed 0",
    "demo": "rxf",
    "cfg": {
     "world": "fly",
     "cam": {},
-    "flight": "normalOff",
+    "pose": {
+     "x": 0,
+     "y": 60,
+     "up": 0,
+     "hdg": 0,
+     "ias": 10,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 900,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 60,
+      "up": 0,
+      "hdg": 0,
+      "ias": 10,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 900,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
     "ground": "port",
-    "wind": [
-     360,
-     10
-    ],
-    "play": [
-     [
-      0,
-      "go+3"
-     ],
-     [
-      "@end",
-      "go+11"
-     ]
-    ],
     "views": [
      {
       "t": 0,
       "mode": "side",
       "d": 1.35,
-      "sx": 0.1
+      "sx": 0.16
      }
     ],
+    "wind": [
+     360,
+     10
+    ],
+    "windy": {
+     "at": [
+      0,
+      60
+     ],
+     "span": 60,
+     "up": 9,
+     "len": 7,
+     "w": 0.3,
+     "k": 2
+    },
     "cards": [
      {
       "type": "hud",
@@ -236,18 +267,12 @@
     "views": [
      {
       "t": 0,
-      "mode": "free",
-      "p": [
-       -70,
-       330,
-       8
-      ],
-      "follow": true,
-      "fov": 40,
-      "sx": 0.16
+      "mode": "side",
+      "d": 1.75,
+      "sx": 0.2,
+      "tilt": 3
      }
     ],
-    "size": 1.2,
     "cards": [
      {
       "type": "letters",

@@ -24,7 +24,8 @@ export function situation(facts, { title = 'The situation', html = false } = {})
 // "The wind is from the right. Which heading tracks it?": the last sentence is the question, what stands before it the situation
 const whole = (h) => ['b', 'i', 'span'].every((t) => (h.match(new RegExp(`<${t}[ >]`, 'g')) || []).length === (h.match(new RegExp(`</${t}>`, 'g')) || []).length);
 export function split(h) {
-  h = String(h).trim(); const i = Math.max(h.lastIndexOf('. '), h.lastIndexOf('.” ') + 1); if (!/\?$/.test(h) || i < 1) return ['', h];
+  h = String(h).trim(); const n = /^(.*\?) \(([^()]*\d[^()]{20,})\)$/.exec(h); if (n) return [n[2], n[1]];   // the numbers in brackets after the question
+  const i = Math.max(h.lastIndexOf('. '), h.lastIndexOf('.” ') + 1); if (!/\?$/.test(h) || i < 1) return ['', h];
   const a = h.slice(0, i + 1), b = h.slice(i + 2).trim(); return whole(a) && whole(b) ? [a, b] : ['', h];
 }
 export const ask = (q, { id = 'qtext', html = false, tag = 'h2' } = {}) => `<${tag} class="qc-q"${id ? ` id="${id}"` : ''} tabindex="-1">${html ? q : esc(q)}</${tag}>`;

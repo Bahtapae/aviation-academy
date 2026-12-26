@@ -186,15 +186,15 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     ok(q2 !== q.ids.join(','), 'a second test is shuffled differently');
     // the pitot benchmark: the conditions beside the picture, hidden pressures, then the reveal
     await p.evaluate(() => __sys.ui.startTest(['pb-descend', 'sb-climb'])); await settle(1200);
-    const b0 = await p.evaluate(() => ({ given: [...document.querySelectorAll('#panel ul.conds li')].map((e) => e.textContent).join(' | '), quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), vals: [...document.querySelectorAll('#diagram .t.val')].filter((e) => getComputedStyle(e).visibility !== 'hidden' && e.textContent.trim()).length, frozen: __sys.sys.frozen }));
+    const b0 = await p.evaluate(() => ({ given: document.querySelector('#panel .qc-sit')?.textContent || '', quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), vals: [...document.querySelectorAll('#diagram .t.val')].filter((e) => getComputedStyle(e).visibility !== 'hidden' && e.textContent.trim()).length, frozen: __sys.sys.frozen }));
     ok(/drain/i.test(b0.given) && /(inlet|opening)/i.test(b0.given), `the pitot benchmark states the blocked opening and the drain state beside the picture`);
     ok(b0.quiz && b0.vals === 0, 'before answering, the card hides its readings and pressures');
     await shot(p, 'test-benchmark');
     const ans = await p.evaluate(() => __sys.ui.test.q.answer);
     await p.keyboard.press('abcdef'[(await p.evaluate(() => __sys.ui.test.order)).indexOf(ans)]);
     await p.waitForSelector('#panel .verdict'); await p.waitForTimeout(400);
-    const b1 = await p.evaluate(() => ({ right: __sys.ui.state().right, quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), paths: [...__sys.things.keys()].filter((k) => /^p|press|ps/.test(k)).length, why: document.querySelectorAll('#panel ul.res li').length }));
-    ok(b1.right && !b1.quiz, 'answered from the keyboard; after the answer the card shows the pressures');
+    const b1 = await p.evaluate(() => ({ right: __sys.ui.state().right, quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), paths: [...__sys.things.keys()].filter((k) => /^p|press|ps/.test(k)).length, why: document.querySelectorAll('#panel .qc-why').length }));
+    ok(b1.right && !b1.quiz && b1.why === 1, 'answered from the keyboard; after the answer the card shows the pressures');
     ok(b1.paths > 0, 'after the answer, the pressure paths are drawn on the airplane');
     await until(() => !__sys.A.moving, null, 60000); await p.waitForTimeout(2500); await shot(p, 'test-benchmark-reveal');
     // a wrong answer: the specific mistake, a link to the worked example, another question on the same idea

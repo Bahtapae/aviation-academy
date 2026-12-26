@@ -24,13 +24,13 @@ const path = require('path');
   const msg = await p.evaluate(() => [...document.querySelectorAll('#jstudy .jfig [data-pick]')].map((e) => e.textContent));
   ok(msg.length === 2 && msg.some((m) => /noon/.test(m)), 'the picture is a passenger text with a deadline in it, not the flight’s own message');
   await p.locator('#jstudy .jfig [data-pick="0"]').click(); const no = await txt('#jfb'); await p.locator('#jstudy .jfig [data-pick="1"]').click(); const yes = await txt('#jfb');
-  ok(/^Not this one/.test(no) && /^Yes\./.test(yes), 'the student taps the phrase that creates the pressure; a wrong tap is explained');
+  ok(/^\s*Not quite\./.test(no) && /^\s*Right\./.test(yes), 'the student taps the phrase that creates the pressure; a wrong tap is explained');
   await shot('st-01-pressure-card');
   await p.click('#jstudy details.jdeep summary'); ok(await p.locator('#jstudy details.jdeep a').count() >= 1, 'More from the FAA opens the wider reading, with links');
   await p.click('#jlib'); await p.waitForSelector('#jstudy .jlesson');
-  const stem = await txt('#jstudy .jstem'), bankId = await p.evaluate((s) => __flight.lesson.bank.find((q) => q.stem === s)?.id, stem);
+  const stem = await txt('#jstudy #jqh'), bankId = await p.evaluate((s) => __flight.lesson.bank.find((q) => q.stem.endsWith(s))?.id, stem);
   ok(bankId && !FLIGHT_QUESTIONS.has(bankId), `the deeper lesson’s practice question (${bankId}) is not one the flight asks`);
-  await p.locator('#jstudy #jq .jopt').first().click(); ok(/Source/.test(await txt('#jqfb')) && await p.evaluate(() => [...document.querySelectorAll('#jqfb .jcite a')].every((a) => /faa\.gov|ecfr\.gov/.test(a.href))), 'it is answered with its objective and an official source');
+  await p.locator('#jstudy #jq .qc-a button').first().click(); ok(/Source/.test(await txt('#jqfb')) && await p.evaluate(() => [...document.querySelectorAll('#jqfb .qc-src a')].every((a) => /faa\.gov|ecfr\.gov/.test(a.href))), 'it is answered with its objective and an official source');
   ok((await txt('#jbackc')) === 'Back to the card: External pressure', 'and leads back to the card'); await p.click('#jbackc'); await p.waitForSelector('#jstudy .jcard[data-card=pressure]');
 
   // ---------- progress ----------

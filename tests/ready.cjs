@@ -45,7 +45,7 @@ const PARTS = {
         if (n === 0 && k === 3) await s.pic('question'); if (k < 59 && want) await p.click('[data-go=next]'); if (!want) break;
       }
       ok(!bad, `${T} test ${n + 1}: every question with three answers and its figure (${bad} wrong)`);
-      await p.click('[data-go=hand]'); await p.waitForSelector('.pt-over'); if (n === 1) ok(await p.locator('.pt-grid .marked').count() === 1, `${T} the marked question is marked in the list`); await s.fits('list of questions'); await p.click('[data-go=finish]'); await p.waitForSelector('.pt-score');
+      if (phone) await p.click('[data-go=over]'); await p.click('[data-go=hand]:visible'); await p.waitForSelector('.pt-over'); if (n === 1) ok(await p.locator('.pt-grid .marked').count() === 1, `${T} the marked question is marked in the list`); await s.fits('list of questions'); await p.click('[data-go=finish]'); await p.waitForSelector('.pt-score');
       const t = await p.innerText('.pt-score'); ok(t.includes(`${want} of 60 right`) && t.includes(`${Math.floor(want / .6)}%`) && /Passed/.test(t) === (want >= 42) && /Not passed/.test(t) === (want < 42), `${T} ${want} right: ${want >= 42 ? 'passed' : 'not passed'}`);
       ok(await p.locator('.pt-res > .pt-miss > .pt-item').count() === 60 - want && await p.locator('.pt-res > .pt-miss .qc-learn a[href*="#video-"]').count() === 60 - want, `${T} ${60 - want} mistakes, each with its video`);
       ok((await p.locator('.pt-topics .r').allInnerTexts()).reduce((a, x) => a + +x.split(' of ')[1], 0) === 60, `${T} the topics add up to 60`); await s.fits('result'); if (n === 0 || n === 2) await s.pic(`result${n}`); await p.click('.pt-res [data-go=home]'); await p.waitForSelector('.pt-start');

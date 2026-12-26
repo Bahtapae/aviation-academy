@@ -136,13 +136,13 @@ const path = require('path');
     await p.waitForTimeout(80);
     const before = await p.evaluate(() => {
       const c = __c172, s = c.basics.state, card = c.PARTS.find((x) => x.id === s.card), txt = document.querySelector('#panel').textContent;
-      return { id: card.id, name: card.name, labels: c.labelNodes.filter((n) => n.visible).map((n) => n.name), extra: (card.hideTest || []).filter((n) => c.np.byName(n)?.visible), named: txt.toLowerCase().includes(card.name.toLowerCase()), next: !document.querySelector('#panel .bnext').hidden, tip: !document.querySelector('#tip').hidden, answer: card.q.answer };
+      return { id: card.id, name: card.name, labels: c.labelNodes.filter((n) => n.visible).map((n) => n.name), extra: (card.hideTest || []).filter((n) => c.np.byName(n)?.visible), named: txt.toLowerCase().includes(card.name.toLowerCase()), next: !!document.querySelector('#panel [data-next]'), tip: !document.querySelector('#tip').hidden, answer: card.q.answer };
     });
     if (before.labels.length || before.extra.length || before.named || before.next || before.tip) leaks.push(`${before.id}: ${[before.labels.length && 'labels ' + before.labels.join(' '), before.named && 'the panel names it', before.next && 'Next shown early', before.tip && 'a name under the pointer'].filter(Boolean).join(', ')}`);
     if (k === 0) { await arrive(); await shot('ab-06-test-question', 600); ok(await p.locator('#panel .locmap').count() === 0, 'Test shows no map: it would give the part away'); }
     const choice = k % 4 === 1 ? (before.answer + 1) % 4 : before.answer; if (choice === before.answer) right++;
     await p.click(`#panel [data-c="${choice}"]`);
-    const after = await p.evaluate((name) => ({ labels: __c172.labelNodes.every((n) => n.visible), named: document.querySelector('#panel .reveal').textContent.includes(name), why: document.querySelector('#panel .lede').textContent.length > 20, nexts: document.querySelectorAll('#panel [data-next]').length, nextShown: !document.querySelector('#panel .bnext').hidden, marked: document.querySelectorAll('#panel .choices-q .right').length === 1 }), before.name);
+    const after = await p.evaluate((name) => ({ labels: __c172.labelNodes.every((n) => n.visible), named: document.querySelector('#panel .qc-part').textContent.includes(name), why: document.querySelector('#panel .qc-why').textContent.length > 20, nexts: document.querySelectorAll('#panel [data-next]').length, nextShown: document.querySelector('#panel .qc-foot [data-next]').getBoundingClientRect().height > 30, marked: document.querySelectorAll('#panel .qc-a .right').length === 1 }), before.name);
     if (!(after.labels && after.named && after.why && after.nexts === 1 && after.nextShown && after.marked)) afterBad.push(before.id + ': ' + JSON.stringify(after));
     if (k === 1) { await arrive(); await shot('ab-07-test-answered', 400); }
     await p.click('#panel [data-next]');

@@ -104,8 +104,8 @@ function helpers(p) {
           const ans = await p.evaluate(() => { const c = __wb.cur, s = c.step; return s.k === 'solo' ? c.st.gen.ans : s.ans(__wb.X); });
           if (s.k === 'guided') {
             await p.fill('#ans', String(Math.round(ans * 1.6 + 37))); await p.press('#ans', 'Enter');
-            const v = await p.textContent('#panel .verdict'); const clues = (await p.$$('#panel .clues li')).length;
-            if (!/Not yet/.test(v) || clues < 1) stepFails.push(`${tag}: a wrong answer gave “${v}” and ${clues} clue(s)`);
+            const v = await p.textContent('#panel .verdict'); const clues = (await p.$$('#panel .qc-clue li')).length;
+            if (!/Not quite/.test(v) || clues < 1) stepFails.push(`${tag}: a wrong answer gave “${v}” and ${clues} clue(s)`);
             if (!firsts.guided) { firsts.guided = { v, clues }; await shot(p, 'study-guided-clue'); }
             // the handbook drawer opens over the panel and closing it keeps what was typed
             if (typedKept == null) { await p.fill('#ans', '12.5'); await p.click('#panel [data-act=book]'); await p.waitForSelector('#book:not([hidden]) .bb'); await p.fill('#book input[type=search]', 'baggage'); await p.waitForTimeout(500); await p.click('#book [data-bk=close]'); typedKept = (await p.inputValue('#ans')) === '12.5' && (await p.evaluate(() => __wb.cur.st.typed)) === '12.5'; }
@@ -113,7 +113,7 @@ function helpers(p) {
           await p.fill('#ans', String(+ans.toFixed(4))); await p.press('#ans', 'Enter');
           const v2 = await p.textContent('#panel .verdict');
           if (!/^Right/.test(v2)) stepFails.push(`${tag}: the right answer ${ans} gave “${v2}”`);
-          if (!(await p.$('#panel .sol li'))) stepFails.push(`${tag}: no worked solution after the right answer`);
+          if (!(await p.$('#panel .qc-sol li'))) stepFails.push(`${tag}: no worked solution after the right answer`);
         } else if (s.k === 'predict') {
           const okIdx = s.oks.indexOf(true), wrongIdx = s.oks.indexOf(false);
           const pick = s.L === 'shift' ? wrongIdx : okIdx; // one wrong prediction, to see the comparison
@@ -130,7 +130,7 @@ function helpers(p) {
             ok(before.w === 2451 && after.w === 2451, `moving the bag keeps the weight: ${before.w} lb before, ${after.w} lb after`);
             ok(near(before.cg, 47.6, 0.01) && near(after.cg, 47.02, 0.01) && after.ok && before.cg > 47.3, `the CG moves from ${before.cg.toFixed(2)} in (outside) to ${after.cg.toFixed(2)} in, inside, and every check passes`);
             ok(after.prev && after.chg >= 2, `the graph keeps a hollow “Before” point and the worksheet crosses out the changed values (${after.chg})`);
-            ok(/Your prediction was/.test(await p.textContent('#panel')), 'a wrong prediction is compared with what happened');
+            ok(/What happened:/.test(await p.textContent('#panel')), 'a wrong prediction is compared with what happened');
             await shot(p, 'example-bag-move');
           } else if (tag === 'takeoff/7') {
             await p.fill('#ec-oat', '35'); await h.settle();
@@ -174,7 +174,7 @@ function helpers(p) {
       ok(walked === 53, `Study walked every step: ${walked} of 53`);
       ok(!stepFails.length, `every step done the way a student does it${stepFails.length ? ': ' + stepFails.join('; ') : ''}`);
       ok(worked.lines > 30 && worked.lit === worked.lines, `worked examples: every number lights up where it comes from (${worked.lit} of ${worked.lines} lines)`);
-      ok(firsts.guided && /Not yet/.test(firsts.guided.v) && firsts.guided.clues === 1, 'a wrong guided answer says which way it is off and gives a clue');
+      ok(firsts.guided && /Not quite/.test(firsts.guided.v) && firsts.guided.clues === 1, 'a wrong guided answer says which way it is off and gives a clue');
       ok(solo.n === 7 && solo.fresh === 7, `each independent attempt offers fresh values (${solo.fresh} of ${solo.n})`);
       ok(typedKept === true, 'opening the handbook and searching it keeps the typed answer');
       const tr = firsts.trace || {};
@@ -204,7 +204,7 @@ function helpers(p) {
         const q = await p.evaluate(() => { const t = __wb.test, a = t.q.a; return { id: t.q.id, i: __wb.store.run.i, kind: a.kind, on: a.on || null, multi: !!a.multi, opts: a.options ? a.options.map((o) => ({ id: o.id, label: o.label })) : null, right: a.right ?? null, v: a.v, cg: a.cg, w: a.w, ci: a.i, cj: a.j, cc: a.c, okIdx: a.choices ? a.choices.findIndex((c) => c.ok) : -1, order: t.order, study: t.q.study, hide: __wb.W.hide }; });
         seen.push(q.id);
         // before answering: the computed things are hidden
-        const pre = await p.evaluate(() => { const a = __wb.test.q.a, c = __wb.X.c, to = !!document.querySelector('#dock .envsvg [data-ev="point:takeoff"]'), givesAnswer = a.kind === 'env' && Math.abs(c.takeoff.cg - a.cg) <= a.tolCG && Math.abs(c.takeoff.w - a.w) <= a.tolW; return { trace: document.querySelectorAll('#dock .steps-list li, #dock .ptab td.hit').length, pt: (to && givesAnswer) || !!document.querySelector('#dock .envsvg [data-ev="point:landing"], #dock .envsvg [data-ev="point:answer"]'), res: !!document.querySelector('#panel .qresult') }; });
+        const pre = await p.evaluate(() => { const a = __wb.test.q.a, c = __wb.X.c, to = !!document.querySelector('#dock .envsvg [data-ev="point:takeoff"]'), givesAnswer = a.kind === 'env' && Math.abs(c.takeoff.cg - a.cg) <= a.tolCG && Math.abs(c.takeoff.w - a.w) <= a.tolW; return { trace: document.querySelectorAll('#dock .steps-list li, #dock .ptab td.hit').length, pt: (to && givesAnswer) || !!document.querySelector('#dock .envsvg [data-ev="point:landing"], #dock .envsvg [data-ev="point:answer"]'), res: !!document.querySelector('#panel .qc-res') }; });
         if (pre.res) hiddenFails.push(`${q.id}: result shown before answering`);
         if (pre.trace) hiddenFails.push(`${q.id}: table trace shown before answering`);
         if (q.kind === 'env' && pre.pt) hiddenFails.push(`${q.id}: the computed point is drawn before answering`);
@@ -253,17 +253,17 @@ function helpers(p) {
             if (await btn.isVisible().catch(() => false)) { await btn.click(); hotClicked = true; } else await p.click(`#panel [data-tpick="${right[0]}"]`);
           } else if (q.on === 'cond') { for (const r of right) await p.click(`#dock .ci[data-ev="${r}"]`); }
           else await p.click(`#dock [data-ev="${right[0]}"]`);
-          await p.click('#panel [data-act=submit]');
+          if (q.multi) await p.click('#panel [data-act=submit]'); // one thing on the picture: the click is the answer
         } else if (q.kind === 'cell') {
           const cell = q.id === 'WB5-02' ? [q.ci, q.cj, 1] : [q.ci, q.cj, q.cc]; // WB5-02 wrong: the total instead of the ground roll
           await p.click(`#dock [data-cell="${cell.join(',')}"]`);
           await p.click('#panel [data-act=submit]');
         }
-        await p.waitForSelector('#panel .qresult', { timeout: 20000 }).catch(() => {});
-        const r = await p.evaluate((id) => ({ ans: __wb.store.run.ans[id], verdict: document.querySelector('#panel .qresult .verdict')?.className || '', sol: document.querySelectorAll('#panel .qresult .sol li').length, ref: document.querySelector('#panel .qresult [data-ref]')?.dataset.ref, fb: document.querySelector('#panel .qresult')?.textContent || '', right: document.querySelectorAll('#dock td.right').length, wrong: document.querySelectorAll('#dock td.wrong').length, pt: !!document.querySelector('#dock .envsvg [data-ev="point:takeoff"], #dock .envsvg .ans, #dock .envsvg [data-ev="point:answer"]') }), q.id);
+        await p.waitForSelector('#panel .qc-res', { timeout: 20000 }).catch(() => {});
+        const r = await p.evaluate((id) => ({ ans: __wb.store.run.ans[id], verdict: document.querySelector('#panel .qc-res .verdict')?.className || '', sol: document.querySelectorAll('#panel .qc-sol li, #panel .qc-why').length, ref: document.querySelector('#panel .qc-learn [data-ref]')?.dataset.ref, fb: document.querySelector('#panel .qc-res')?.textContent || '', right: document.querySelectorAll('#dock td.right').length, wrong: document.querySelectorAll('#dock td.wrong').length, pt: !!document.querySelector('#dock .envsvg [data-ev="point:takeoff"], #dock .envsvg .ans, #dock .envsvg [data-ev="point:answer"]') }), q.id);
         const expectOk = !wrong;
         if (!r.ans || r.ans.ok !== expectOk) qFails.push(`${q.id} (${q.kind}${q.on ? ':' + q.on : ''}) graded ${r.ans ? r.ans.ok : 'not at all'}, expected ${expectOk}`);
-        if (!/(^| )(ok|no)( |$)/.test(r.verdict) || r.sol < 1 || r.ref !== q.study) qFails.push(`${q.id}: feedback incomplete (verdict ${r.verdict}, ${r.sol} solution lines, study link ${r.ref})`);
+        if (!/(^| )(ok|no)( |$)/.test(r.verdict) || r.sol < 1 || (wrong ? r.ref !== q.study : r.ref)) qFails.push(`${q.id}: feedback incomplete (verdict ${r.verdict}, ${r.sol} solution lines, study link ${r.ref})`);
         if (q.id === 'WB5-04') { fb.dist = r; await h.settle(); await shot(p, 'example-feedback'); }
         if (q.id === 'WB5-02') { fb.cell = r; await shot(p, 'test-cell-wrong'); }
         if (q.id === 'WB2-04') { fb.env = r; await shot(p, 'test-env-wrong'); }
@@ -274,7 +274,7 @@ function helpers(p) {
       }
       ok(seen.length === 50 && new Set(seen).size === 50, `all 50 questions were shown, each once (${new Set(seen).size})`);
       ok(!hiddenFails.length, `before an answer, computed points, traces and results are hidden${hiddenFails.length ? ': ' + hiddenFails.join('; ') : ''}`);
-      ok(!qFails.length, `every question graded as answered through the page, with a solution and a Study link${qFails.length ? ': ' + qFails.join('; ') : ''}`);
+      ok(!qFails.length, `every question graded as answered through the page, with a solution, and with a Study link after a mistake${qFails.length ? ': ' + qFails.join('; ') : ''}`);
       ok(fb.dist && /ground roll/.test(fb.dist.fb) && fb.dist.right === 4 && fb.dist.wrong === 4, `a wrong distance (1,300 ft, the ground roll) is named and both sets of entries are marked (${fb.dist && fb.dist.right} right, ${fb.dist && fb.dist.wrong} wrong)`);
       ok(fb.cell && fb.cell.right === 1 && fb.cell.wrong === 1 && /ground roll/.test(fb.cell.fb), 'a wrong cell: the chosen cell and the right one are both marked, with the reason');
       ok(fb.env && fb.env.pt && /aft of/.test(fb.env.fb), 'a wrong point: the answer point appears and the miss is described');

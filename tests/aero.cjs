@@ -81,7 +81,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
       const pick = !wrongOnce ? (ans === 0 ? 1 : 0) : ans;
       await p.click(`[data-choice="${pick}"]`);
       const v = await p.textContent('.verdict');
-      if (!wrongOnce) { ok(/Not what happens/.test(v) && (await p.locator('.choices-q .right').count()) === 1, `a wrong prediction (${id}) is marked, the right one shown, and explained`); wrongOnce = true; }
+      if (!wrongOnce) { ok(/Not quite/.test(v) && (await p.locator('.qc-a .right').count()) === 1 && (await p.textContent('.qc-res')).length > 60, `a wrong prediction (${id}) is marked, the right one shown, and explained`); wrongOnce = true; }
       await p.click('[data-act=try]');
     }
     await settle();
@@ -234,7 +234,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     const rb = q0.rs[1]; await p.mouse.click(rb.x + rb.w / 2, rb.y + rb.h * 0.75);
     await p.waitForSelector('#panel .verdict', { timeout: 60000 }); await settle(4);
     const q1 = await p.evaluate(() => ({ s: { ...__aero.ui.state(), picked: __aero.ui.test.picked }, mark: __aero.cmp.mark, chordShown: __aero.things.get('chord').obj.g.visible, free: { ...__aero.free }, verdict: document.querySelector('#panel .verdict').textContent, btns: [...document.querySelectorAll('#panel .foot button')].map((b) => b.textContent), cam: __aero.nearCam.position.toArray() }));
-    ok(q1.s.checked && q1.s.picked === q1.s.answer && /Correct/.test(q1.verdict), 'two-airplane question: clicking airplane B in the picture answers it, and the result shows in the same panel');
+    ok(q1.s.checked && q1.s.picked === q1.s.answer && /Right/.test(q1.verdict), 'two-airplane question: clicking airplane B in the picture answers it, and the result shows in the same panel');
     ok(q1.chordShown && q1.mark === 1, 'after answering: the chord line and relative wind are drawn on both wings and the larger angle (B) is marked');
     ok(JSON.stringify(q1.free) === JSON.stringify(q0.free) && q1.cam.every((v, i) => Math.abs(v - q0.cam[i]) < 0.02), 'after answering: the picture keeps its framing (the camera does not move)');
     ok(q1.btns.length === 1 && /Continue/.test(q1.btns[0]), `after answering: one button, “${q1.btns[0]}”`);

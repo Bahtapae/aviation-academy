@@ -241,6 +241,7 @@ async function fillSheet(p, E) {
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'robots-none.html' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/planning/#/7/load'); await ready(p); await p.waitForTimeout(1500);
+    await p.waitForFunction(() => { const e = document.querySelector('.smap [data-drop=front]'), t = performance.now(); if (window.__sm !== e) { window.__sm = e; window.__smt = t; } return e && t - window.__smt > 2500; });   // the map is drawn once more when the airplane's picture is there
     ok(await p.evaluate(() => { const f = document.getElementById('fb3d'); return f && !f.hidden && !!f.querySelector('.smap [data-drop=front]') && /Retry 3D/.test(f.textContent); }), 'no WebGL: a seat map stands in for the 3D, with Retry 3D');
     await dragTo(p, 'maya', '.smap [data-drop=front]'); await dragTo(p, 'you', '.smap [data-drop=pilot]');
     ok(await p.evaluate(() => __plan.wb.L.seat.maya === 'front' && /Maya/.test(document.querySelector('.smap [data-drop=front]').textContent)), 'no WebGL: people drag onto the seat map');

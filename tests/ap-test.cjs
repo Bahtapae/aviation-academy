@@ -25,6 +25,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.addInitScript(() => { if (!sessionStorage.getItem('apSlow')) window.__AP_FAST = 1; });
   await p.reload();
   await p.waitForFunction(() => window.__ap && __ap.S && !document.querySelector('#home').hidden, null, { timeout: 300000 });
+  // NOREND=1: no 3D pictures, except to find something in the view (a slow computer draws less than one a second, and the airplane and the voices wait for them)
+  const draw = (on) => p.evaluate((x) => { __ap.S.st.noRender = !x; }, on); if (E.NOREND) await draw(false);
   const shot = async (name, wait = 700) => { if (!SHOTS) return; await sleep(wait); await p.screenshot({ path: path.join(OUT, `${pre}-${name}.png`) }); };
   const tab = (t) => p.click(`#tabs [data-tab=${t}]`);
   const svgClick = (sel) => p.locator(sel).first().dispatchEvent('click');
@@ -47,7 +49,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (st.kind === 'next') { await p.click('#qfoot button.primary'); return; }
     if (st.kind === 'ask') { const k = wrong ? (st.correct + 1) % st.n : st.correct; await p.locator('#ans .qc-a button').nth(k).click(); return; }
     if (st.kind === 'compose') { if (st.freq) await micOn(st.freq); for (const i of st.good) await p.click(`#task [data-pc="${i}"]`); await p.keyboard.press('t'); return; }
-    if (st.kind === 'find') { await p.evaluate(() => { const t = __ap.q.at(), a = __ap.S.lookTo(t.x, t.y, t.z || 0); __ap.S.look(a.yaw, a.pitch); }); await sleep(150); await p.click('#qfoot [data-btn=sight]'); return; }
+    if (st.kind === 'find') { if (E.NOREND) { await draw(true); await sleep(2500); } await p.evaluate(() => { const t = __ap.q.at(), a = __ap.S.lookTo(t.x, t.y, t.z || 0); __ap.S.look(a.yaw, a.pitch); }); await sleep(150); await p.click('#qfoot [data-btn=sight]'); if (E.NOREND) await draw(false); return; }
     if (st.kind === 'locate') { const pl = wrong ? st.places.find((x) => x !== st.want.id) : st.want.id; await dot(`#dgwrap [data-place="${pl}"] .pdot`); await p.click(`#task .dirrow [data-dir="${st.want.hdg}"]`); await p.click('#qfoot button.primary'); return; }
     if (st.kind === 'hold') { const h = wrong ? await p.evaluate((w) => [...document.querySelectorAll('.dg [data-hold]')].map((e) => e.dataset.hold).find((x) => x !== w), st.want) : st.want; await svgClick(`.dg [data-hold="${h}"]`); await p.click('#qfoot button.primary'); return; }
     if (st.kind === 'trace') { const g = wrong ? st.good.slice(0, 1) : st.good; for (const e of g) await svgClick(`.dg [data-edge="${e}"]`); await svgClick(`.dg [data-hold="${st.stop}"]`); await p.click('#qfoot button.primary'); return; }
@@ -128,7 +130,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   if (ONLY.includes('resume')) {
     await p.evaluate(() => { location.hash = '#test'; }); await p.waitForSelector('#page:not([hidden]) a[data-go="new"]');
     if (!order1) { await p.click('#pagebody a[data-go="new"]'); await next('a first test'); order1 = await p.evaluate(() => __ap.store.test.order.slice()); await p.evaluate(() => { location.hash = '#test'; }); await p.waitForSelector('#page:not([hidden]) a[data-go="new"]'); }
-    await p.click('#pagebody a[data-go="new"]');
+    const seed1 = await p.evaluate(() => __ap.store.test.seed); await p.click('#pagebody a[data-go="new"]'); await p.waitForFunction((x) => __ap.store.test.seed !== x, seed1);
     const order2 = await p.evaluate(() => __ap.store.test.order.slice());
     if (order1) ok(order2.join() !== order1.join(), 'a new test comes in a new order');
     let wrongN = 0; const wrongIds = [];
@@ -141,7 +143,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(saved === 6, `6 answers saved (${saved})`);
     // leave in the middle of question 7 and come back later
     await next('question 7'); const q7 = await p.evaluate(() => __ap.tq && __ap.tq.id);
-    await p.reload(); await p.waitForFunction(() => window.__ap && __ap.S, null, { timeout: 300000 });
+    await p.reload(); await p.waitForFunction(() => window.__ap && __ap.S, null, { timeout: 300000 }); if (E.NOREND) await draw(false);
     await p.evaluate(() => { location.hash = '#test'; }); await p.waitForSelector('#page:not([hidden]) a[data-go="resume"]');
     ok(/question 7 of 50/.test(await p.locator('#pagebody a[data-go="resume"]').textContent()), 'the Test page offers to resume at question 7');
     await p.click('#pagebody a[data-go="resume"]');
@@ -198,8 +200,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // =============================== the flight ===============================
   if (ONLY.includes('flight')) {
-    // NOREND=1: no 3D pictures (a slow computer draws less than one a second, and the airplane and the voices wait for them)
-    if (E.NOREND) await p.evaluate(() => { __ap.S.st.noRender = true; });
     await p.evaluate(() => { __ap.q = null; location.hash = '#flight'; });
     let cards = 0, still = [], moved = [], badRb = null, stops = null, t0 = Date.now(), k = 0;
     const DECIDE = ['ask', 'compose', 'trace', 'board', 'find'];

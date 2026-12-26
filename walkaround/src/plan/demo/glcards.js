@@ -10,12 +10,13 @@ import { GLASS } from '../../systems/glass.js';
 import { ease, seg, lerp } from './anim.js';
 import { span } from './wbcards.js';
 
-const BOX = { scr: '0 0 720 282', pfd: '0 0 354 282', mfd: '366 0 354 282', low: '0 300 720 166', left: '-4 0 376 466', all: '0 0 720 466' }, num = (s) => (BOX[s] || s).split(' ').map(Number);
+const BOX = { scr: '0 0 720 282', pfd: '0 0 354 282', mfd: '366 0 354 282', low: '0 300 720 166', left: '-4 0 365 466', all: '0 0 720 466' }, num = (s) => (BOX[s] || s).split(' ').map(Number);
 const NUM = ['tvS', 'tvA', 'turn', 'slip'], REST = { ias: 106, alt: 4500, vs: 0, hdg: 340, pitch: 1.5, bank: 0, rpm: 2260 };
 const keys = (K, t, base) => { const o = { ...base }; for (const k of K || []) { if (t < k.t) break; const u = ease(seg(t, k.t, k.t + (k.d ?? .8))); for (const [n, v] of Object.entries(k)) if (n !== 't' && n !== 'd') o[n] = typeof v === 'number' ? lerp(o[n] ?? 0, v, u) : v; } return o; };
 
 function glass(c, body, X) {
-  const w = c.box[2], v0 = num(c.view || c.views?.[0]?.[1] || 'scr'), h = c.h || Math.round(w * v0[3] / v0[2]); body.innerHTML = GLASS.svg(); const svg = body.firstElementChild; svg.style.cssText = `display:block;width:${w}px;height:${h}px;overflow:hidden`; svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); if (c.paper) body.classList.add('gl-paper');
+  const w = c.box[2] - (c.paper ? 48 : 0), v0 = num(c.view || c.views?.[0]?.[1] || 'scr'), h = (!c.paper && c.h) || Math.round(w * v0[3] / v0[2]);   // on white paper: the margin of 24 all round is inside the box
+  body.innerHTML = GLASS.svg(); const svg = body.firstElementChild; svg.style.cssText = `display:block;width:${w}px;height:${h}px;overflow:hidden`; svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); if (c.paper) body.classList.add('gl-paper');
   const $ = (id) => svg.querySelector('#' + id), part = (id) => [...svg.querySelectorAll(`[data-id="${id}"]`)], all = [...svg.querySelectorAll('[data-id]')], flow = [...svg.querySelectorAll('.fl')];
   const q = { text: (id, s) => { const e = $(id); if (e && e.textContent !== s) e.textContent = s; }, bad: (id, on) => part(id).forEach((e) => e.classList.toggle('bad', !!on)), live: (id, on) => part(id).forEach((e) => e.classList.toggle('dead', !on)) };
   const ON = { adc: true, ahrs: true, pfd: true, mfd: true, dark: false, mark: true, still: false, tvS: 0, tvA: 0, turn: 0, slip: 0 };

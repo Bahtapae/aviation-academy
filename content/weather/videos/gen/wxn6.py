@@ -26,12 +26,12 @@ def fair(t=0, o=1): return [{'id': 'cu5', 'x': -7.0, 'y': 3.2, 'z': -2, 'w': 1.6
 
 def v1():
     v = WX(F + '/v1', 'wx-6-v1', 6, 1, 'Why it matters', 'Why the wind blows', music=0, poster=62); S, E = v.S, v.E
-    a1 = v.line('a1', 'Air feels like nothing. But there are miles of it above you, and all of it has weight. That weight presses on the ground, on the airplane, and on you. We call it air pressure.', 'awh-8-2', 'awh-8-4')
+    a1 = v.line('a1', 'Air feels like nothing. But there are miles of it above you, and all of it has weight. That weight presses on the ground, on the airplane, and on you. We call it air pressure. At sea level it is almost 15 pounds on every square inch.', 'awh-8-2', 'awh-8-4')
     v.sh('SCENE', 'Air has weight', '3D from the side: the airport under a see-through column of air that reaches out of the picture; arrows press down on the ground',
          scene(land=PLAIN, cam=WIDE, mood='day', clouds=[{'id': 'cu2', 'x': -7, 'y': 3.6, 'z': -4, 'w': 3}, {'id': 'cu3', 'x': 7.5, 'y': 3.4, 'z': -4, 'w': 3}],
                mass=[slab(-1.7, 1.7, 0, 9, HI, .30, S('a1', 'there are miles'))],
                flow=[flow([(x, 5.6, 1.4), (x, 3.0, 1.4), (x, .35, 1.4)], t=[S('a1', 'That weight'), '@end'], n=6, sp=2.6, w=13, len=1.2, wob=.03, color=HI) for x in (-1.1, 0, 1.1)],
-               words=[word([S('a1', 'miles of it'), S('a1', 'That weight')], 'Miles of air', (1.7, 4.6, 1), dx=300, dy=-30, kind='big'), word([S('a1', 'air pressure'), '@end'], 'Air pressure', (1.7, 1.6, 1), dx=320, dy=-60, kind='big hot')]), [a1], sfx=QUIET)
+               words=[word([S('a1', 'miles of it'), S('a1', 'That weight')], 'Miles of air', (1.7, 4.6, 1), dx=300, dy=-30, kind='big'), word([S('a1', 'air pressure'), '@end'], 'Air pressure', (1.7, 1.6, 1), dx=320, dy=-60, kind='big hot'), word([S('a1', 'almost 15 pounds', -.1), '@end'], 'Almost 15 pounds<br>on every square inch', (-1.7, 1.6, 1), dx=-380, dy=-60, kind='big')]), [a1], sfx=QUIET)
     b1 = v.line('b1', 'Climb, and less air is left above you. So the pressure goes down, by about 1 inch of mercury for every 1,000 feet.', 'awh-8-4', 'phak-8-4')
     b2 = v.line('b2', 'Your altimeter is built on exactly that. It measures the pressure, and shows it to you as a height.', 'awh-8-11')
     v.sh('TEACH', 'Climb, and it falls', '3D from the side: the Cessna climbs beside a scale of heights; the number for the pressure falls with every thousand feet',
@@ -47,7 +47,7 @@ def v1():
                flow=[flow([(-3.4, y, z), (0, y * .9, z), (3.6, y * .8, z)], t=[S('c2', 'air always'), '@end'], n=8, sp=3.6, w=13, len=1.5, wob=.1, color='#1D6FD0') for y, z in ((.5, 1.8), (1.1, 1.2), (.8, .3))],
                socks=[sock((.1, 0, 1.9), .9, frm=270, kt=3, to=[{'t': [S('c2', 'air always', .4), S('c2', 'from the high', .8)], 'from': 270, 'kt': 22}])],
                words=[word([S('c1', 'that is a high'), '@end'], 'High', (-4.9, 4.9, 0), dy=-30, line=False, kind='big'), word([S('c1', 'that is a low'), '@end'], 'Low', (4.9, 2.1, 0), dy=-30, line=False, kind='big no'), word([S('c2', 'That moving'), '@end'], 'Wind', (0, 1.7, 1.2), dy=-60, line=False, kind='big hot')]), [c1, c2], sfx=GUSTY)
-    d1 = v.line('d1', 'On a weather map you see it from above. Each of these lines joins places that have the same pressure. It is called an isobar.', 'awh-25-7')
+    d1 = v.line('d1', 'On a weather map you see it from above. Each of these lines joins places that have the same pressure. It is called an isobar. Follow one of them with your finger, and the pressure stays the same, all the way.', 'awh-25-7')
     d2 = v.line('d2', 'Look here: the lines are close together. The pressure changes fast, like on a steep hill. So the push is strong, and the wind is strong.', 'awh-10-2')
     d3 = v.line('d3', 'And here they are far apart. The hill is almost flat, and the wind is light. So if you want to know where the wind is strong today, look for the lines that are close together.', 'awh-10-2')
     p, q = M(760, 410), M(120, 120)
@@ -70,7 +70,7 @@ def v2():
     v.sh('TEACH', 'Two: the turning earth', 'The same map; the arrows turn to the right until they run along the lines',
          mapshot(bigmap(at={'iso': -1, 'wind': -1}, mode=[[0, 'pgf'], [S('b1', 'to the right'), 'aloft']]),
                  words=[word([S('b1', 'to the right'), S('b1', 'So high up')], '2. The earth turns: bend right', xy=[960, 990], kind='big hot'), word([S('b1', 'So high up'), '@end'], 'High up: along the lines', xy=[960, 990], kind='big hot')]), [b1], sfx=QUIET)
-    c1 = v.line('c1', 'Near the ground there are hills, trees and houses. They slow the wind down. A slower wind bends less. So down here it crosses the lines at an angle, toward the low.', 'awh-10-5', 'awh-10-7')
+    c1 = v.line('c1', 'Near the ground there are hills, trees and houses. They slow the wind down. A slower wind bends less. So down here it crosses the lines at an angle, toward the low. That is why the wind at the airport is not the wind up high.', 'awh-10-5', 'awh-10-7')
     m = S('c1', 'A slower wind')
     v.sh('TEACH', 'Three: the ground', '3D from the side first: wind slows down over trees and houses; then the map: the arrows cross the lines at an angle',
          scene(land=FIELD, cam={'pos': [0, 1.2, 13], 'at': [0, 1.35, 0], 'fov': 27}, mood='day', clouds=[{'id': 'cu3', 'x': 5, 'y': 3.4, 'z': -8, 'w': 4}],
@@ -111,7 +111,7 @@ def v3():
          scene(land=PLAIN, cam=SIDEV, mood='day', clouds=[{'id': 'cu2', 'x': -6, 'y': 4.6, 'z': -6, 'w': 3.4}, {'id': 'cu3', 'x': 6, 'y': 4.4, 'z': -6, 'w': 3}],
                planes=[plane((0, (-4.6, 3.5, .8), {'yaw': 0}), ('@end', (4.4, 2.35, .8), {'yaw': 0, 'pitch': -1}), k=2.8)], marks=[level([.6, '@end'], 3.5, x0=-5.6, x1=5.6)],
                words=[word([S('a1', '3,500'), '@end'], 'Altimeter', xy=[400, 130], num='3,500 ft', kind='big'), word([S('a1', 'lower and'), '@end'], 'Lower and lower', (2.6, 2.75, .8), dy=150, line=False, kind='big no')]), [a1], sfx=CRUISE)
-    b1 = v.line('b1', 'The altimeter does not see the ground. It only feels the air pressure. And you told it, on the ground, what the pressure at sea level was. Today: 30.20.', 'awh-8-11', 'phak-8-4')
+    b1 = v.line('b1', 'The altimeter does not see the ground. It only feels the air pressure. And you told it, on the ground, what the pressure at sea level was. Today: 30.20. That number is the altimeter setting.', 'awh-8-11', 'phak-8-4')
     b2 = v.line('b2', 'Think of the air as layers. Each layer has one pressure. At 3,500 feet you sit on one of them. The altimeter says: same layer, same height.', 'awh-8-12')
     tilt = lambda y, t, tilted=0: {'pts': [[-22, y + .06 + tilted], [22, y + .06 - tilted], [22, y - .06 - tilted], [-22, y - .06 + tilted]], 'top': 2, 'z': [2.2, -7], 'color': HI, 'o': .55, 't': t}
     v.sh('TEACH', 'Layers of air', '3D from the side: thin blue layers of equal pressure lie flat over the land; the Cessna flies along one of them',
@@ -139,7 +139,7 @@ def v3():
 
 def v4():
     v = WX(F + '/v4', 'wx-6-v4', 6, 4, 'Example', 'Read the big weather map', music=3, poster=30); S, E = v.S, v.E
-    a1 = v.line('a1', 'Before you look at one airport, look at the whole country. This map is called the surface analysis. It shows the weather at the ground at one moment that has already passed.', 'awh-25-1', 'awh-25-7')
+    a1 = v.line('a1', 'Before you look at one airport, look at the whole country. This map is called the surface analysis. It shows the weather at the ground at one moment that has already passed. So first, read the time that is printed on it.', 'awh-25-1', 'awh-25-7')
     v.sh('SCENE', 'Surface analysis', 'A large weather map: lines of equal pressure, a low, a high, a blue and a red front, and the airport as a star',
          mapshot(bigmap('low', at={'iso': .1, 'fronts': .6, 'apt': 1.0}), words=[word([S('a1', 'the surface analysis'), S('a1', 'It shows')], 'Surface analysis', xy=[960, 990], kind='big hot'), word([S('a1', 'already passed'), '@end'], 'What was', xy=[960, 990], kind='big')]), [a1], sfx=QUIET)
     b1 = v.line('b1', 'Read it in this order. First the low: the bad weather turns around it.', 'awh-25-7')
@@ -156,7 +156,7 @@ def v4():
     v.sh('TEACH', 'Prog charts', 'The map moves on: the low and its fronts travel east, a green band of rain crosses the airport and leaves it',
          mapshot(bigmap('low', at={'iso': -1, 'fronts': -1, 'apt': -1, 'rain': S('c1', 'Green means')}, hrs=[[0, 0], [S('c2', 'the front'), 12, 2.6], [S('c3', 'the front'), 24, 2.6]]),
                  words=[word([S('c1', 'a forecast'), S('c1', 'Green means')], 'Prog chart: a forecast', xy=[960, 990], kind='big hot'), word([S('c1', 'Green means'), S('c2')], 'Green: rain', xy=[960, 990], kind='big ok'), word([S('c2', '12 hours'), S('c3')], 'In', xy=[960, 990], num='12 hours', kind='big no'), word([S('c3', '24 hours'), '@end'], 'In', xy=[960, 990], num='24 hours', kind='big ok')]), [c1, c2, c3], sfx=QUIET)
-    d1 = v.line('d1', 'One mistake you can avoid: a prog chart is a photo, not a film. It is true for one moment. For the hours in between, and for one airport, you read the T A F.', 'awh-27-48', 'awh-27-4')
+    d1 = v.line('d1', 'One mistake you can avoid: a prog chart is a photo, not a film. It is true for one moment. For the hours in between, and for one airport, you read the T A F. The map tells you why the weather comes. The T A F tells you when it reaches your airport.', 'awh-27-48', 'awh-27-4')
     v.sh('MISTAKE', 'A photo, not a film', 'A board with two lines: the prog chart shows one moment for the whole country, the TAF shows every hour for one airport',
          board('Which one do you need?', [item(S('d1', 'a prog chart'), 'Prog chart', 'the whole country, one moment'), item(S('d1', 'you read the'), 'TAF', 'one airport, hour by hour')], cols=2), [d1], demo='wboard')
     v.save()

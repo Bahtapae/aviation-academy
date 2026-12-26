@@ -5,7 +5,7 @@ electrical), Cessna 172S section 2 (163, 105, 110 and 85 knots) and section 3 (f
 from mn import *
 from mn11 import HO, BI, PK, gnd
 DN = lambda play, *views, **kw: fl(kw.pop('name', 'descent'), play, *views, **kw)
-HU = lambda items, **kw: hud([1360, 180, 480], items, fs=kw.pop('fs', 66), **kw)
+HU = lambda items, **kw: hud([1320, 180, 540], items, fs=kw.pop('fs', 66), **kw)
 WI = [snd('wind', -19)]
 
 
@@ -14,7 +14,7 @@ def v1():
     a1 = v.n('a1', 'Normally, you go down 500 feet in a minute. From 8,000 feet, that takes 16 minutes. But what if there is smoke in the cabin? Or somebody on board needs a doctor? Then you want to be on the ground now. For this, there is the emergency descent.', 'afh18e', 'acs-ixa')
     v.sh('SCENE', 'No 16 minutes', '3D from behind: the Cessna high above the fields', DN([(0, 0), ('@end', 'power-.2')], V(0, 'quarter', d=1.3, drift={'yaw': 3}), words=[BI([S('a1', '16 minutes', -.1), S('a1', 'But what')], '16 minutes', 92), HO([S('a1', 'the emergency descent', -.1), '@end'], 'The emergency descent', 84)]), [a1], sfx=AIRS)
     b1 = v.n('b1', 'First, power to idle. Now the propeller works like a brake. Then roll into a turn, with 30 to 45 degrees of bank. And then the nose down, up to the speed you want. We take 120 knots. Look at the altimeter! 2,500 feet and more, in one minute.', 'afh18e', 'acs-ixa')
-    v.sh('LIST', 'Power, turn, nose', '3D: the descent begins; the steps', DN([(0, 'power-.5'), (S('b1', 'Then roll'), 'bank'), (S('b1', 'We take'), 'fast-2'), ('@end', 'fast+6')], V(0, 'chase', d=1.25, sx=-.17), cards=[letters([90, 170, 700], [L('1', 'Power idle', S('b1', 'power to idle', -.1)), L('2', 'Turn: 30 to 45°', S('b1', 'Then roll', -.1)), L('3', 'Nose down', S('b1', 'And then the nose', -.1)), L('4', '120 knots', S('b1', 'We take', -.1))], fs=58), hud([90, 770, 700], ['ias', 'alt'], fs=50, cols=2)]), [b1], sfx=WI)
+    v.sh('LIST', 'Power, turn, nose', '3D: the descent begins; the steps', DN([(0, 'power-.5'), (S('b1', 'Then roll'), 'bank'), (S('b1', 'We take'), 'fast-2'), ('@end', 'fast+6')], V(0, 'chase', d=1.25, sx=-.17), cards=[letters([90, 170, 700], [L('1', 'Power idle', S('b1', 'power to idle', -.1)), L('2', 'Turn: 30 to 45°', S('b1', 'Then roll', -.1)), L('3', 'Nose down', S('b1', 'And then the nose', -.1)), L('4', '120 knots', S('b1', 'We take', -.1))], fs=58), hud([90, 860, 700], ['ias', 'alt'], fs=50, cols=2)]), [b1], sfx=WI)
     c1 = v.n('c1', 'Why a turn? You see what is under you: other airplanes, and a place to land. And there is one more reason. If you only push the nose down, everything in the cabin begins to fly, and you, too. In the turn, you stay pressed into your seat.', 'afh18e')
     v.sh('TEACH', 'Why in a turn', '3D from the seat: the land is in the side window', DN([(0, 'fast+1'), ('@end', 'level-4')], V(0, 'seat', sp=-5, sy=2, yaw=-22), words=[HO([S('c1', 'You see what', -.1), S('c1', 'And there is')], 'You see what is under you', 80), BI([S('c1', 'In the turn', -.1), '@end'], 'You stay in your seat', 84)]), [c1], sfx=WI)
     d1 = v.n('d1', 'How fast may you go? Never over the red line. In this Cessna, that is 163 knots. The flaps are in. With flaps, the limits are much lower. And if the air gets rough, slow down to 105 knots, the maneuvering speed. An airplane that breaks does not help you.', 'poh-2l', 'afh18e')

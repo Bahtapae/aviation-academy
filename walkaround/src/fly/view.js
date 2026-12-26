@@ -95,7 +95,9 @@ export async function createView({ canvas, labels, base, art, low = false }) {
     for (const m of FG.children) {
       const u = m.userData, k = (u.k + t * (u.smoke ? .55 : 1.7) + u.a) % 1, L = u.smoke ? lerp(1.2, 15, go) : lerp(.35, 2.6 + .9 * burn[0], go), sd = side[u.b > .5 ? 1 : 0], low = u.c < .6;
       // out of the cooling air opening below, and at the seams of the hood on both sides
-      _w.set(nose.x - .95 - k * L * go - u.a * .5, nose.y + (low ? -.52 : .12 + .2 * u.a) + (u.smoke ? k * lerp(4.2, .9, go) : k * lerp(1.1, .16, go)) + (u.b - .5) * .3 * k * 3, nose.z + (low ? (u.b - .5) * .7 : sd * .56) + (u.a - .5) * k * (u.smoke ? 1.9 : .5) + sd * k * .5 * go); craft.localToWorld(_w); m.position.copy(_w);
+      // flames stay below the windows and outside of the cabin: the fire is in the engine
+      if (u.smoke) _w.set(nose.x - .95 - k * L * go - u.a * .5, nose.y + (low ? -.52 : .12 + .2 * u.a) + k * lerp(4.2, .9, go) + (u.b - .5) * .3 * k * 3, nose.z + (low ? (u.b - .5) * .7 : sd * .56) + (u.a - .5) * k * 1.9 + sd * k * .5 * go);
+      else _w.set(nose.x - .8 - k * L * go - u.a * .4, nose.y + (low ? -.6 : -.12 - .1 * u.a) + k * lerp(1.1, low ? -.05 : -.12, go) + (u.b - .5) * .3 * k * (1 - go), nose.z + (low ? (u.b - .5) * .7 : sd * .62) + (u.a - .5) * k * .3 + sd * k * .34 * go); craft.localToWorld(_w); m.position.copy(_w);
       m.scale.setScalar((u.smoke ? .5 + k * lerp(2.2, 3.4, go) : (.62 - .4 * k) * (.55 + .6 * burn[0])) * size); m.material.rotation = u.b * 6 + t * (u.a - .5) * 1.6; m.material.opacity = (u.smoke ? burn[1] * .9 * Math.min(1, k * 7) * (1 - k) ** 1.2 : burn[0] * .95 * Math.min(1, k * 9) * (1 - k) ** .8);
     }
     dirty = true;

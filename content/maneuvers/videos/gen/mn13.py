@@ -7,7 +7,7 @@ from mn import *
 from mn11 import HO, BI, IDLE
 # the pattern of fly/flights1.js, in metres: downwind x -1300, base y -1760, crosswind y 2700, corners with 430 m
 PX_, PB, PC, PR = -1300, -1760, 2700, 430
-PLINE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pattern-line.json')))  # the way of the flight 'pattern' itself, so that the airplane stays on its white line
+PLINE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../walkaround/src/fly/pattern-line.json')))  # the way of the flight 'pattern' itself, so that the airplane stays on its white line
 RUNWAY = [{'t': 0, 'path': PLINE, 'ground': False, 'w': 15, 'o': .9}, {'t': 0, 'path': [[0, 0, 0], [0, 1200, 0]], 'w': 62, 'color': '#20282D', 'o': 1}, {'t': 0, 'path': [[0, 40, 0], [0, 1160, 0]], 'w': 7, 'o': 1}]
 RW2 = [{'t': 0, 'path': [[0, 0, 0], [0, 1200, 0]], 'w': 46, 'color': '#20282D', 'o': 1}, {'t': 0, 'path': [[0, 40, 0], [0, 1160, 0]], 'w': 5, 'o': 1}]
 def PT(play, *views, small=False, size=None, lines=None, words=(), **kw):

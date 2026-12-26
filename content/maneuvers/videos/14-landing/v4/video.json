@@ -1,0 +1,601 @@
+{
+ "id": "mn-14-v4",
+ "module": 14,
+ "n": 4,
+ "type": "Step by step",
+ "title": "The round out: the last 20 feet",
+ "music": 3,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "From down to level",
+   "about": "3D from the side: the last seconds of the approach",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "flare-7"
+     ],
+     [
+      "@end",
+      "flare+.4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "agl",
+       "vs"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You go down {350|three hundred fifty} feet every minute. If you do nothing, you hit the runway, and with the nose wheel first. So you must change the way: from down to level, just above the ground. This is called-0.06",
+       "@end"
+      ],
+      "text": "The round out",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You go down {350|three hundred fifty} feet every minute. If you do nothing, you hit the runway, and with the nose wheel first. So you must change the way: from down to level, just above the ground. This is called the round out.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "10 to 20 feet",
+   "about": "3D from the side: the nose comes up slowly over the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "flare-1.4"
+     ],
+     [
+      "@b1>When do you begin? At about {10|ten} to {20|twenty} feet. That is as high as the first floor of a house.+0.04",
+      "flare"
+     ],
+     [
+      "@end",
+      "touch-2.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.15,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "agl",
+       "thr"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>When do you begin? At about-0.06",
+       "@b1>When do you begin? At about {10|ten} to {20|twenty} feet. That is as high as the first floor of a house.+0.04"
+      ],
+      "text": "10 to 20 feet",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@b1>When do you begin? At about {10|ten} to {20|twenty} feet. That is as high as the first floor of a house.-0.06",
+       "@end"
+      ],
+      "text": "Power out, nose up slowly",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "When do you begin? At about {10|ten} to {20|twenty} feet. That is as high as the first floor of a house. Take the power out, and raise the nose, slowly. Not in one pull. It should take some seconds, like an elevator that stops softly.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Where your eyes go",
+   "about": "3D from the seat: too close, too far, right",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "flare-1"
+     ],
+     [
+      "@end",
+      "touch-1.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -17,
+      "sy": 2
+     },
+     {
+      "t": "@c1>And your eyes? If you look directly in front of the wheel, everything flies past, and you see only gray.-0.06",
+      "mode": "seat",
+      "sp": 4,
+      "sy": 2,
+      "glide": 0.8
+     },
+     {
+      "t": "@c1>And your eyes? If you look directly in front of the wheel, everything flies past, and you see only gray. If you look to the end of the world, you do not feel the height.-0.06",
+      "mode": "seat",
+      "sp": -5,
+      "sy": 1,
+      "yaw": -5,
+      "glide": 0.8
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And your eyes? If you look directly in front of the wheel,-0.06",
+       "@c1>And your eyes? If you look directly in front of the wheel, everything flies past, and you see only gray.+0.04"
+      ],
+      "text": "Too close",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@c1>And your eyes? If you look directly in front of the wheel, everything flies past, and you see only gray.-0.06",
+       "@c1>And your eyes? If you look directly in front of the wheel, everything flies past, and you see only gray. If you look to the end of the world, you do not feel the height.+0.04"
+      ],
+      "text": "Too far",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@c1>And your eyes? If you look directly in front of the wheel, everything flies past, and you see only gray. If you look to the end of the world, you do not feel the height.-0.06",
+       "@end"
+      ],
+      "text": "Ahead, and a little to the side",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 74
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And your eyes? If you look directly in front of the wheel, everything flies past, and you see only gray. If you look to the end of the world, you do not feel the height. So look ahead, and a little to the side, some way down the runway.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Too early, too late",
+   "about": "3D from the side: the round out came too late, the wheels hit hard",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "bounce",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hit-3"
+     ],
+     [
+      "@end",
+      "hit+.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.2,
+      "sx": 0.1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@d1>Too early, and you are slow, but still {30|thirty} feet high. Then the airplane falls the rest.+0.04"
+      ],
+      "text": "Too early: you fall",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Too early, and you are slow, but still {30|thirty} feet high. Then the airplane falls the rest.-0.06",
+       "@d1>Too early, and you are slow, but still {30|thirty} feet high. Then the airplane falls the rest. Too late, and you have no room left, and you hit hard.+0.04"
+      ],
+      "text": "Too late: you hit hard",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Too early, and you are slow, but still {30|thirty} feet high. Then the airplane falls the rest. Too late, and you have no room left, and you hit hard.-0.06",
+       "@end"
+      ],
+      "text": "Faster down: begin earlier",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Too early, and you are slow, but still {30|thirty} feet high. Then the airplane falls the rest. Too late, and you have no room left, and you hit hard. The faster you come down, the earlier you begin.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The runway gets wide",
+   "about": "3D from the seat: the runway opens like a fan",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "flare-6"
+     ],
+     [
+      "@end",
+      "flare+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Every beginner asks: how do I know that it is {15|fifteen} feet? You do not know it, you see it. The runway suddenly-0.26",
+       "@e1>Every beginner asks: how do I know that it is {15|fifteen} feet? You do not know it, you see it. The runway suddenly gets wide, and the grass begins to move fast at the sides.+0.04"
+      ],
+      "text": "Suddenly, it gets wide",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Every beginner asks: how do I know that it is {15|fifteen} feet? You do not know it, you see it. The runway suddenly gets wide, and the grass begins to move fast at the sides. For this moment, your instructor will fly with you-0.06",
+       "@end"
+      ],
+      "text": "Practice, with an instructor",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Every beginner asks: how do I know that it is {15|fifteen} feet? You do not know it, you see it. The runway suddenly gets wide, and the grass begins to move fast at the sides. For this moment, your instructor will fly with you again and again. That is normal.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: 60 feet; 15 feet. The answer: 15 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "flare-5"
+     ],
+     [
+      "@end",
+      "flare"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.4,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You are over the runway. At what height do you begin to raise the nose?-0.06",
+        "text": "60 feet"
+       },
+       {
+        "t": "@g1>You are over the runway. At what height do you begin to raise the nose? At {60|sixty} feet?-0.06",
+        "text": "15 feet"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You are over the runway. At what height do you begin to raise the nose? At {60|sixty} feet? Or at {15|fifteen} feet?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "At about {15|fifteen}. At {60|sixty}, you would be slow, and much too high. Next: two feet above the ground, and what your hands do there.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

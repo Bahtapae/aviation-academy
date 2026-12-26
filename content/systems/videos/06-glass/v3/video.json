@@ -1,0 +1,680 @@
+{
+ "id": "sy-6-v3",
+ "module": 6,
+ "n": 3,
+ "type": "Step by step",
+ "title": "The magenta line: 6 seconds ahead",
+ "music": 0,
+ "poster": 2,
+ "verify": [
+  "A teaching drawing of two screens, not one real make: where each reading stands, and how a failure looks, differs from maker to maker. The Cessna in the picture is this site's own model.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A line that grows",
+   "about": "3D: the Cessna pushes its nose down and gets faster; the magenta line beside the speed grows",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "pushDown",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "push-1.5"
+     ],
+     [
+      "@end",
+      "push+8.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.55,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@a1>The screen can do something that no round dial can do.-0.06",
+         "@a1>The screen can do something that no round dial can do. Look beside the speed. A thin line grows out of the box. It is magenta, a color between red and purple.+0.04"
+        ],
+        "k": [
+         "spd"
+        ]
+       }
+      ],
+      "trend": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The screen can do something that no round dial can do. Look beside the speed. A thin line grows out of the box. It is magenta, a color between red and purple.-0.06",
+       "@end"
+      ],
+      "text": "A look ahead",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The screen can do something that no round dial can do. Look beside the speed. A thin line grows out of the box. It is magenta, a color between red and purple. This line looks into the future.",
+     "cite": [
+      "phak-8-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "In 6 seconds",
+   "about": "The left screen, large: 90 in the box, the line grows up to 100, then the speed follows",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       110,
+       90,
+       1080
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@b1>The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes. An example.-0.06",
+         "@end"
+        ],
+        "k": [
+         "spd"
+        ]
+       }
+      ],
+      "show": [
+       {
+        "t": 0,
+        "ias": 90
+       },
+       {
+        "t": "@b1>The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes. An example. The box says {90|ninety}. The line goes up to {100|one hundred}.+0.34",
+        "ias": 100,
+        "d": 4
+       }
+      ],
+      "ev": [
+       {
+        "t": "@b1>The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes. An example. The box says {90|ninety}.-0.06",
+        "tvS": 10,
+        "d": 1
+       },
+       {
+        "t": "@b1>The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes. An example. The box says {90|ninety}. The line goes up to {100|one hundred}.+0.34",
+        "tvS": 0,
+        "d": 4
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The computer looks at how fast your speed changes. And it draws where you will be-0.06",
+       "@b1>The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes.+0.04"
+      ],
+      "text": "6 seconds ahead",
+      "xy": [
+       1540,
+       300
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@b1>The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes. An example.-0.06",
+       "@end"
+      ],
+      "text": "Now: 90",
+      "xy": [
+       1540,
+       380
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes. An example. The box says {90|ninety}.-0.06",
+       "@end"
+      ],
+      "text": "Soon: 100",
+      "xy": [
+       1540,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The computer looks at how fast your speed changes. And it draws where you will be in {6|six} seconds, if nothing changes. An example. The box says {90|ninety}. The line goes up to {100|one hundred}. So in {6|six} seconds, you will have {100|one hundred} knots.",
+     "cite": [
+      "phak-8-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The altitude, too",
+   "about": "The left screen, large: 4,500 in the box, the line goes down to 4,400",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       110,
+       90,
+       1080
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@c1-0.1",
+         "@end"
+        ],
+        "k": [
+         "alt"
+        ]
+       }
+      ],
+      "show": [
+       {
+        "t": 0,
+        "ias": 106
+       },
+       {
+        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet.+0.04",
+        "vs": -1000,
+        "d": 1.4
+       },
+       {
+        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04",
+        "vs": 0,
+        "d": 1.6
+       }
+      ],
+      "ev": [
+       {
+        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet.-0.06",
+        "tvA": -100,
+        "d": 1.2
+       },
+       {
+        "t": "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04",
+        "tvA": 0,
+        "d": 1.6
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>The altitude has such a line, too.-0.06",
+       "@end"
+      ],
+      "text": "Now: 4,500",
+      "xy": [
+       1540,
+       380
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet.-0.06",
+       "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.+0.04"
+      ],
+      "text": "Soon: 4,400",
+      "xy": [
+       1540,
+       520
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down.-0.06",
+       "@end"
+      ],
+      "text": "Stop it early",
+      "xy": [
+       1540,
+       520
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The altitude has such a line, too. You want to stay at {4,500|four thousand five hundred} feet. But a line grows down, to {4,400|four thousand four hundred}. You are still at {4,500|four thousand five hundred}. But you already know: I am going down. So you stop it, before it begins.",
+     "cite": [
+      "phak-8-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Make the line short",
+   "about": "3D: the Cessna climbs; when the line is gone, the speed stays",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "climb",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "nose-1"
+     ],
+     [
+      "@d1>How do you use it? You want to climb with {80|eighty} knots, but the line goes down. So lower the nose a little. The line gets shorter.+0.04",
+      "up+5"
+     ],
+     [
+      "@end",
+      "up+12"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.55,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@d1>How do you use it? You want to climb with {80|eighty} knots,-0.06",
+         "@d1>How do you use it? You want to climb with {80|eighty} knots, but the line goes down. So lower the nose a little. The line gets shorter. And when it is gone, the speed stays.+0.04"
+        ],
+        "k": [
+         "spd"
+        ]
+       }
+      ],
+      "trend": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>How do you use it? You want to climb with {80|eighty} knots, but the line goes down. So lower the nose a little. The line gets shorter.-0.06",
+       "@d1>How do you use it? You want to climb with {80|eighty} knots, but the line goes down. So lower the nose a little. The line gets shorter. And when it is gone, the speed stays.+0.04"
+      ],
+      "text": "No line: it stays",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>How do you use it? You want to climb with {80|eighty} knots, but the line goes down. So lower the nose a little. The line gets shorter. And when it is gone, the speed stays. It is like the brake lights of the car in front of you.-0.06",
+       "@end"
+      ],
+      "text": "Early, and gently",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How do you use it? You want to climb with {80|eighty} knots, but the line goes down. So lower the nose a little. The line gets shorter. And when it is gone, the speed stays. It is like the brake lights of the car in front of you. You act early, and gently.",
+     "cite": [
+      "phak-8-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Do not hunt it",
+   "about": "3D from the seat: the real horizon in the front window",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      15
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       600,
+       768,
+       1190
+      ],
+      "t": 0,
+      "fs": 32,
+      "view": "scr"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>But be careful. The line is quick, and many beginners hunt it, up and down, up and down.-0.06",
+       "@e1>But be careful. The line is quick, and many beginners hunt it, up and down, up and down. Do not do that. Put the nose in its right place, at the real horizon outside.+0.04"
+      ],
+      "text": "Nose to the real horizon",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>But be careful. The line is quick, and many beginners hunt it, up and down, up and down. Do not do that. Put the nose in its right place, at the real horizon outside.-0.06",
+       "@end"
+      ],
+      "text": "The line only helps",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "But be careful. The line is quick, and many beginners hunt it, up and down, up and down. Do not do that. Put the nose in its right place, at the real horizon outside. Then wait. The line only helps you to check.",
+     "cite": [
+      "phak-8-14",
+      "afh-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: 6 seconds ago I had 70; In 6 seconds I will have 70. The answer: In 6 seconds I will have 70",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       60,
+       200,
+       900
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         0,
+         null
+        ],
+        "k": [
+         "spd"
+        ]
+       }
+      ],
+      "show": [
+       {
+        "t": 0,
+        "ias": 80
+       }
+      ],
+      "ev": [
+       {
+        "t": 0,
+        "tvS": -10
+       }
+      ]
+     },
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The box says {80|eighty} knots, and the magenta line goes down to {70|seventy}. What does it tell you?-0.06",
+        "text": "6 seconds ago I had 70"
+       },
+       {
+        "t": "@g1>The box says {80|eighty} knots, and the magenta line goes down to {70|seventy}. What does it tell you? Six seconds ago you had {70|seventy}?-0.06",
+        "text": "In 6 seconds I will have 70"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ],
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The box says {80|eighty} knots, and the magenta line goes down to {70|seventy}. What does it tell you? Six seconds ago you had {70|seventy}? Or in {6|six} seconds you will have {70|seventy}?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "In {6|six} seconds you will have {70|seventy}, if you do nothing. Next: a red cross on the screen.",
+     "cite": [
+      "phak-8-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "enddemo": "wend",
+ "course": "systems",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model (no AI footage). The two screens are a teaching drawing; their numbers are those of the flight in the picture, or an example. The voices are computer voices (Kokoro)."
+}

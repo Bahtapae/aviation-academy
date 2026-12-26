@@ -1,0 +1,637 @@
+{
+ "id": "sy-6-v5",
+ "module": 6,
+ "n": 5,
+ "type": "The trap",
+ "title": "The screen is not the window",
+ "music": 2,
+ "poster": 1,
+ "verify": [
+  "A teaching drawing of two screens, not one real make: where each reading stands, and how a failure looks, differs from maker to maker. The Cessna in the picture is this site's own model.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Your eyes want to stay inside",
+   "about": "3D from the seat: another airplane crosses in front",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 928,
+     "hdg": 0,
+     "ias": 106
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 928,
+      "hdg": 0,
+      "ias": 106
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -4
+     }
+    ],
+    "other": {
+     "x": -110,
+     "y": 200,
+     "up": 936,
+     "hdg": 80,
+     "size": 1.5,
+     "keys": [
+      [
+       0,
+       {
+        "x": 62,
+        "y": 170
+       },
+       19
+      ]
+     ]
+    },
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       600,
+       768,
+       1190
+      ],
+      "t": 0,
+      "fs": 32,
+      "view": "scr",
+      "show": [
+       {
+        "t": 0,
+        "hdg": 360
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Two screens, many colors, and a map with your own airplane on it. It is beautiful. And this is the problem.-0.06",
+       "@a1>Two screens, many colors, and a map with your own airplane on it. It is beautiful. And this is the problem. Your eyes want to stay inside.+0.04"
+      ],
+      "text": "Eyes inside: the trap",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>Two screens, many colors, and a map with your own airplane on it. It is beautiful. And this is the problem. Your eyes want to stay inside. But look.-0.06",
+       "@end"
+      ],
+      "text": "Look out!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Two screens, many colors, and a map with your own airplane on it. It is beautiful. And this is the problem. Your eyes want to stay inside. But look. There is another airplane, and it is in your window.",
+     "cite": [
+      "afh-3",
+      "phak-2-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Out, one number, out",
+   "about": "3D from the seat: level flight over the fields",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      2
+     ],
+     [
+      "@end",
+      15
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -7
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       600,
+       700,
+       1190
+      ],
+      "t": 0,
+      "fs": 32,
+      "view": "scr"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So the old rule is still the rule.-0.06",
+       "@b1>So the old rule is still the rule. Most of the time, you look outside.+0.04"
+      ],
+      "text": "Mostly outside",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>So the old rule is still the rule. Most of the time, you look outside.-0.06",
+       "@b1>So the old rule is still the rule. Most of the time, you look outside. Then one short look at the screen, for one number.+0.04"
+      ],
+      "text": "One number",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>So the old rule is still the rule. Most of the time, you look outside. Then one short look at the screen, for one number.-0.06",
+       "@end"
+      ],
+      "text": "Out again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So the old rule is still the rule. Most of the time, you look outside. Then one short look at the screen, for one number. And out again. The horizon in the window is bigger than every screen in the world.",
+     "cite": [
+      "afh-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "The map helps, you decide",
+   "about": "3D: the land from above; the right screen with its map",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      3
+     ],
+     [
+      "@end",
+      16
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": 0.05,
+      "fs": 32,
+      "view": "mfd",
+      "hl": [
+       {
+        "t": [
+         "@c1-0.1",
+         "@end"
+        ],
+        "k": [
+         "map"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>The second trap is the map. It is so good that many pilots use nothing else. But the flight manuals of these airplanes-0.06",
+       "@c1>The second trap is the map. It is so good that many pilots use nothing else. But the flight manuals of these airplanes forbid it as your main source.+0.04"
+      ],
+      "text": "Not your main source",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     },
+     {
+      "t": [
+       "@c1>The second trap is the map. It is so good that many pilots use nothing else. But the flight manuals of these airplanes forbid it as your main source.-0.06",
+       "@end"
+      ],
+      "text": "Compare",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The second trap is the map. It is so good that many pilots use nothing else. But the flight manuals of these airplanes forbid it as your main source. So compare. The map shows a river? Then find the river outside, too.",
+     "cite": [
+      "phak-2-26",
+      "phak-2-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Say it before you look",
+   "about": "3D: a right turn; the heading on the screen grows",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "turn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-5"
+     ],
+     [
+      "@end",
+      "steady+7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "sx": 0.24
+     }
+    ],
+    "cards": [
+     {
+      "type": "glass",
+      "box": [
+       905,
+       150,
+       960
+      ],
+      "t": "@d1>The third trap is trust. People are bad at watching a machine that almost never fails. So play a little game. Before you look at the screen, say what it must show.-0.16",
+      "fs": 32,
+      "view": "pfd",
+      "hl": [
+       {
+        "t": [
+         "@d1>The third trap is trust. People are bad at watching a machine that almost never fails. So play a little game. Before you look at the screen, say what it must show. You turn right, to the east?-0.06",
+         "@end"
+        ],
+        "k": [
+         "hdg"
+        ]
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The third trap is trust. People are bad at watching a machine that almost never fails. So play a little game. Before you look at the screen,-0.06",
+       "@d1>The third trap is trust. People are bad at watching a machine that almost never fails. So play a little game. Before you look at the screen, say what it must show.+0.04"
+      ],
+      "text": "Say it first, then look",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@d1>The third trap is trust. People are bad at watching a machine that almost never fails. So play a little game. Before you look at the screen, say what it must show. You turn right, to the east?-0.06",
+       "@end"
+      ],
+      "text": "It must grow",
+      "xy": [
+       470,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The third trap is trust. People are bad at watching a machine that almost never fails. So play a little game. Before you look at the screen, say what it must show. You turn right, to the east? Then the heading must grow. If it does not, something is wrong.",
+     "cite": [
+      "phak-2-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Learn it on the ground",
+   "about": "3D: the Cessna stands on the ramp",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 0,
+     "thr": 0,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 0,
+      "thr": 0,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 1.0,
+      "yaw": -40,
+      "drift": {
+       "yaw": 6
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And-0.06",
+       "@e1>And learn your screens on the ground.+0.04"
+      ],
+      "text": "On the ground",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@e1>And learn your screens on the ground. Every maker puts things in other places. A failure looks different, too.-0.06",
+       "@end"
+      ],
+      "text": "With the book of this airplane",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And learn your screens on the ground. Every maker puts things in other places. A failure looks different, too. So sit in the airplane, with its book, and find every number and every button. The air is the wrong place to search.",
+     "cite": [
+      "afh-18-15",
+      "phak-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Believe the map; Check where I really am. The answer: Check where I really am",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "level",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      3
+     ],
+     [
+      "@end",
+      16
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.5,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The map says that you are over the town. But outside is only forest. What do you do?-0.06",
+        "text": "Believe the map"
+       },
+       {
+        "t": "@g1>The map says that you are over the town. But outside is only forest. What do you do? Believe the map?-0.06",
+        "text": "Check where I really am"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The map says that you are over the town. But outside is only forest. What do you do? Believe the map? Or check where you really are?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Check. Look at the land, the time and your heading. Now open the lesson, and find the broken box yourself.",
+     "cite": [
+      "phak-2-31"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Aircraft Systems and Manuals",
+ "enddemo": "wend",
+ "course": "systems",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model (no AI footage). The two screens are a teaching drawing; their numbers are those of the flight in the picture, or an example. The voices are computer voices (Kokoro)."
+}

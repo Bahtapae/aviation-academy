@@ -21,8 +21,10 @@ const shown = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s
 const saved = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-airspace-v1') || 'null'));
 const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.y) < 0.05 && Math.abs(a.alt - b.alt) < 5;
 
+// ONLY=explore,nogl,sizes,study,test,phone,nogl2 runs just those blocks
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null, want = (k) => !ONLY || ONLY.includes(k);
 (async () => {
-  { // desktop
+  if (want('explore')) { // desktop
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/' });
     await ready(p);
     ok(!(await p.evaluate(() => __as.no3d)), '3D view built');
@@ -87,7 +89,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(links.length >= 2 && links.every((h) => /^https:\/\/www\.(faa\.gov|ecfr\.gov)\//.test(h)), `card sources are FAA/eCFR links (${links.length})`);
     errs.push(...e); await b.close();
   }
-  { // no WebGL: the chart and the cards still work
+  if (want('nogl')) { // no WebGL: the chart and the cards still work
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'about:blank' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/airspace/#c'); await ready(p);
@@ -97,7 +99,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(await p.evaluate(() => /Restricted area R-9001/.test(document.querySelector('#info h2').textContent)), 'no WebGL: a chart pick fills the card');
     errs.push(...e.filter((x) => !/WebGL|webgl/.test(x))); await b.close();
   }
-  for (const [w, h] of [[390, 844], [360, 740], [820, 1180]]) { // phone and tablet
+  if (want('sizes')) for (const [w, h] of [[390, 844], [360, 740], [820, 1180]]) { // phone and tablet
     const { b, p, errs: e } = await open({ w, h, url: 'airspace/#b', touch: true });
     await ready(p); await settled(p);
     const s = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, stage: document.querySelector('#stage').getBoundingClientRect().height, top: document.querySelector('#title').getBoundingClientRect().bottom, stageTop: document.querySelector('#stage').getBoundingClientRect().top, chartW: document.querySelector('#chart').getBoundingClientRect().width }));
@@ -109,7 +111,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     errs.push(...e); await b.close();
   }
 
-  { // Study, on a desktop
+  if (want('study')) { // Study, on a desktop
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/#study' });
     await ready(p); await settled(p);
     const P = await p.evaluate(() => __as.store && JSON.parse(JSON.stringify({ n: document.querySelectorAll('#panel .part').length })));
@@ -124,6 +126,11 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     s = await sstep(p);
     ok(part === '#study/1' && s.part === 1 && s.step === 0 && s.kind === 'look', `part 1 opens at its first look (${s.kind} ${s.step})`);
     ok(await p.evaluate(() => document.querySelector('#panel [data-act="back"]').disabled), 'first step: Back is off');
+    // every part begins with a guess: something to do first, then the text
+    const g0 = await p.evaluate(() => ({ n: document.querySelectorAll('#panel [data-guess]').length, say: document.querySelector('#panel').textContent.includes(__as.content.PARTS[0].intro[0].say), a: __as.content.PARTS.map((P) => P.guess && P.guess.c.length === 3 && P.guess.a >= 0 && P.guess.a < 3) }));
+    ok(g0.n === 3 && !g0.say && g0.a.every(Boolean), 'the first thing in part 1 is a question with 3 answers, the text is not there yet; all parts have one');
+    await p.click('#panel [data-guess="0"]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => /Not quite/.test(document.querySelector('#panel .verdict').textContent) && !!document.querySelector('#panel .qc-a .right') && !!document.querySelector('#panel .qc-a .wrong') && document.querySelector('#panel').textContent.includes(__as.content.PARTS[0].intro[0].say)), 'a wrong guess: the right one is marked, and the text is the reason');
     // the looks: each moves both views and lights its piece
     const looks = s.steps - 4;
     for (let i = 1; i < looks; i++) {
@@ -140,7 +147,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(s.kind === 'worked' && s.saved.looks === true, 'after the looks: the worked example, looks saved');
     const wplane = await p.evaluate(() => __as.st.scene.state().plane), wwant = await p.evaluate(() => __as.content.PARTS[0].worked.scene.plane);
     ok(wplane && Math.abs(wplane.alt - wwant.alt) < 5 && Math.abs(wplane.x - wwant.x) < 0.05 && Math.abs(wplane.y - wwant.y) < 0.05, `worked example: the Cessna jumped to its scene (${wplane && Math.round(wplane.alt)} ft)`);
-    ok(await p.evaluate(() => document.querySelectorAll('#panel .facts dt').length >= 2 && !__as.st.scene.state().highlight), 'worked example: facts shown, nothing lit yet');
+    ok(await p.evaluate(() => document.querySelectorAll('#panel .qc-sit :is(dt,li,p)').length >= 2 && !__as.st.scene.state().highlight), 'worked example: facts shown, nothing lit yet');
     let n = 0;
     while ((await sstep(p)).kind === 'worked' && !(await shown(p, '#panel .answerbox')) && n < 9) { await p.click('#panel [data-act="more"]'); n++; await p.waitForTimeout(120);
       if (n === 1) ok((await p.evaluate(() => document.querySelectorAll('#panel .wsteps li').length)) === 1 && !!(await hl3(p)), `worked step 1 shown and lit (${await hl3(p)})`); }
@@ -149,34 +156,33 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     // the try with clues
     await p.click('#panel [data-act="next"]'); await settled(p, 300);
     s = await sstep(p);
-    ok(s.kind === 'guided' && await p.evaluate(() => document.querySelector('#panel [data-act="check"]').disabled && document.querySelectorAll('#panel .choices-q button').length === 3), 'try with clues: 3 choices, Check off until you pick');
-    ok(!(await hl3(p)) && (await chartHl(p)).length === 0, 'try with clues: nothing lit before Check');
+    ok(s.kind === 'guided' && await p.evaluate(() => !document.querySelector('#panel [data-act="check"]') && document.querySelectorAll('#panel .qc-a button').length === 3), 'try with clues: 3 answers, one click answers');
+    ok(!(await hl3(p)) && (await chartHl(p)).length === 0, 'try with clues: nothing lit before the answer');
     await p.click('#panel [data-act="clue"]'); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => document.querySelectorAll('#panel .clue').length === 1), 'Show a clue: one clue shown');
+    ok(await p.evaluate(() => document.querySelectorAll('#panel .qc-clue p').length === 1), 'Give me a clue: one clue shown');
     // pick a wrong one by keyboard: the shown position of a choice that is not the answer
     const gA = await p.evaluate(() => __as.content.PARTS[0].guided.answer);
-    const gAnswer = await p.evaluate(() => [...document.querySelectorAll('#panel .choices-q button')].map((b) => +b.dataset.choice));
+    const gAnswer = await p.evaluate(() => [...document.querySelectorAll('#panel .qc-a button')].map((b) => +b.dataset.choice));
     const wrongK = gAnswer.findIndex((i) => i !== gA), rightK = gAnswer.indexOf(gA);
-    await p.keyboard.press(String(wrongK + 1)); await p.waitForTimeout(120);
-    ok((await sstep(p)).picked === gAnswer[wrongK], `key ${wrongK + 1} picks choice ${'ABC'[wrongK]}`);
-    await p.keyboard.press('Enter'); await settled(p, 300);
+    await p.keyboard.press(String(wrongK + 1)); await settled(p, 300);
+    ok((await sstep(p)).picked === gAnswer[wrongK], `key ${wrongK + 1} gives answer ${'ABC'[wrongK]}`);
     s = await sstep(p);
-    ok(s.saved.guided && s.saved.guided.right === false && await shown(p, '#panel .qresult.is-wrong') && await shown(p, '#panel .qresult .theanswer'), 'Enter checks: wrong, with why and the right answer, saved');
+    ok(s.saved.guided && s.saved.guided.right === false && await shown(p, '#panel .qc-res.no') && await shown(p, '#panel .qc-mine') && await shown(p, '#panel .qc-a .right'), 'wrong, with why and the right answer, saved');
     const gHi = await p.evaluate(() => __as.content.PARTS[0].guided.ev.hi);
-    ok(await hl3(p) === gHi && (await chartHl(p)).length > 0, `after Check the evidence lights up: 3D ${await hl3(p)}, chart ${(await chartHl(p)).join(',')}`);
+    ok(await hl3(p) === gHi && (await chartHl(p)).length > 0, `after the answer the evidence lights up: 3D ${await hl3(p)}, chart ${(await chartHl(p)).join(',')}`);
     ok(await p.evaluate(() => /Not quite/.test(document.querySelector('#panel-live').textContent)), 'the result is read out (aria-live)');
     await p.click('#panel [data-act="again"]'); await p.waitForTimeout(150);
-    await p.click(`#panel .choices-q button[data-k="${rightK}"]`); await p.click('#panel [data-act="check"]'); await p.waitForTimeout(200);
-    ok((await sstep(p)).saved.guided.right === true && await shown(p, '#panel .qresult.is-right'), 'Try again, then right');
+    await p.click(`#panel [data-choice="${gAnswer[rightK]}"]`); await p.waitForTimeout(200);
+    ok((await sstep(p)).saved.guided.right === true && await shown(p, '#panel .qc-res.ok'), 'Try again, then right');
     // on your own
     await p.keyboard.press('Enter'); await settled(p, 300);
     s = await sstep(p);
     ok(s.kind === 'own' && !(await shown(p, '#panel [data-act="clue"]')), 'on your own: no clues');
     const own = await p.evaluate(() => __as.content.PARTS[0].own);
-    const oAns = await p.evaluate((a) => [...document.querySelectorAll('#panel .choices-q button')].findIndex((b) => +b.dataset.choice === a), own.answer);
-    await p.keyboard.press('abc'[oAns]); await p.keyboard.press('Enter'); await settled(p, 300);
+    const oAns = await p.evaluate((a) => [...document.querySelectorAll('#panel .qc-a button')].findIndex((b) => +b.dataset.choice === a), own.answer);
+    await p.keyboard.press('abc'[oAns]); await settled(p, 300);
     s = await sstep(p);
-    ok(s.saved.own && s.saved.own.right === true && await hl3(p) === (own.ev.hi || null), `key ${'abc'[oAns]} then Enter: right, ${own.ev.hi} lit (${await hl3(p)})`);
+    ok(s.saved.own && s.saved.own.right === true && await hl3(p) === (own.ev.hi || null), `key ${'abc'[oAns]}: right, ${own.ev.hi} lit (${await hl3(p)})`);
     await p.keyboard.press('Enter'); await p.waitForTimeout(200);
     s = await sstep(p);
     ok(s.kind === 'end' && await p.evaluate(() => /finished part 1/.test(document.querySelector('#panel h2').textContent) && !!document.querySelector('#panel a[href="#study/2"]') && !!document.querySelector('#panel a[href="#test"]')), 'end of part: Next part and Take the test');
@@ -187,7 +193,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     const sv = await saved(p);
     ok(sv && sv.v === 1 && sv.study['1'].worked === true && sv.study['1'].own.right === true, 'saved under aviation-academy-airspace-v1');
     // a step left half way is where a part opens again
-    await p.click('#panel .part:nth-child(2) .btn'); await settled(p, 200); await p.click('#panel [data-act="next"]'); await p.waitForTimeout(200);
+    await p.click('#panel .part:nth-child(2) .btn'); await settled(p, 200); await p.click('#panel [data-act="tell"]'); ok(await p.evaluate(() => document.querySelector('#panel .say').textContent === __as.content.PARTS[1].intro[0].say), '"Just tell me" shows the text without a guess'); await p.click('#panel [data-act="next"]'); await p.waitForTimeout(200);
     const at = (await sstep(p)).step;
     await p.reload(); await ready(p); await settled(p, 200);
     ok((await sstep(p)).part === 2 && (await sstep(p)).step === at, `a reload in part 2 opens it at step ${at + 1} again`);
@@ -196,37 +202,38 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(await p.evaluate(() => __as.mode === 'explore') && await shown(p, '#info') && await shown(p, '#pieces') && await shown(p, '#t-day') && !(await shown(p, '#panel')), 'Explore: card, pieces and clock back, panel hidden');
     errs.push(...e); await b.close();
   }
-  { // Test, on a desktop
+  if (want('test')) { // Test, on a desktop
     const { b, p, errs: e } = await open({ w: 1440, h: 900, url: 'airspace/#test' });
     await ready(p); await settled(p);
     const N = await p.evaluate(() => __as.test.state().total);
-    ok(N === 30 && await p.evaluate(() => __as.content.PARTS.length === 6 && [1, 2, 3, 4, 5].every((n) => __as.content.BANK.some((q) => q.part === n))), `exactly 30 questions (${N}), 6 Study parts, parts 1 to 5 tested`);
+    ok(N === 30 && await p.evaluate(() => __as.content.PARTS.length === 7 && [1, 2, 3, 4, 5, 7].every((n) => __as.content.BANK.some((q) => q.part === n))), `exactly 30 questions (${N}), 7 Study parts, parts 1 to 5 and 7 tested`);
     ok(await p.evaluate(() => /Check yourself/.test(document.querySelector('#panel h2').textContent) && !!document.querySelector('#panel [data-act="start"]')), `Test start screen (${N} questions)`);
     await p.click('#panel [data-act="start"]'); await settled(p);
     let t = await tst(p);
     const ids = await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-airspace-v1')).test.order);
     ok(t.started && t.at === 0 && t.total === N && ids.length === N && new Set(ids).size === N, `the test holds every question once (${N})`);
-    ok(await p.evaluate(() => /Question 1 of/.test(document.querySelector('#qnum').textContent) && document.querySelector('#panel [data-act="check"]').disabled), '"Question 1 of N", Check off until you pick');
+    ok(await p.evaluate(() => /Question 1 of/.test(document.querySelector('#panel .qc-n').textContent) && !document.querySelector('#panel .qc-foot')), '"Question 1 of N", no button until the answer');
     ok(!(await hl3(p)) && (await chartHl(p)).length === 0, 'an open question lights nothing');
     const pl = await p.evaluate(() => __as.st.scene.state().plane);
-    ok(!!pl, `the Cessna is in the question's scene (${pl && Math.round(pl.alt)} ft)`);
+    const wantPl = await p.evaluate((id) => !!__as.content.BANK.find((x) => x.id === id).scene.plane, ids[0]);   // some questions on parachutes and aerobatics have no Cessna
+    ok(!!pl === wantPl, `the Cessna is in the question's scene, if it belongs there (${ids[0]}: ${pl ? Math.round(pl.alt) + ' ft' : 'none'})`);
     // the first: wrong, by mouse
     const wrong = [0, 1, 2].find((i) => i !== t.answer);
-    await p.click(`#panel [data-choice="${wrong}"]`); await p.click('#panel [data-act="check"]'); await settled(p, 200);
+    await p.click(`#panel [data-choice="${wrong}"]`); await settled(p, 200);
     t = await tst(p);
-    const ev = await p.evaluate(() => ({ right: document.querySelector('#panel .choices-q button.right') && +document.querySelector('#panel .choices-q button.right').dataset.choice, wrong: !!document.querySelector('#panel .choices-q button.wrong'), ev: !!document.querySelector('#panel .qresult .ev'), src: [...document.querySelectorAll('#panel .qresult .src a')].map((a) => a.href), live: document.querySelector('#panel-live').textContent }));
-    ok(t.answered === 1 && ev.right === t.answer && ev.wrong && ev.ev, 'Check: wrong marked, the right answer marked, why and evidence shown');
+    const ev = await p.evaluate(() => ({ right: document.querySelector('#panel .qc-a .right') && +document.querySelector('#panel .qc-a .right').dataset.choice, wrong: !!document.querySelector('#panel .qc-a .wrong'), ev: !!document.querySelector('#panel .qc-res .qc-mine') && document.querySelectorAll('#panel .qc-res .qc-why').length >= 1, learn: !!document.querySelector('#panel .qc-learn a[href^="#study/"]'), src: [...document.querySelectorAll('#panel .qc-src a')].map((a) => a.href), live: document.querySelector('#panel-live').textContent }));
+    ok(t.answered === 1 && ev.right === t.answer && ev.wrong && ev.ev && ev.learn, 'one click: wrong marked, the right answer marked, why and evidence shown, and the Study part that teaches it');
     ok(ev.src.length >= 1 && ev.src.every((h) => /^https:\/\/www\.(faa\.gov|ecfr\.gov)\//.test(h)) && /Not quite/.test(ev.live), `evidence sources are FAA/eCFR links (${ev.src.length}); result read out`);
     // the rest: right, by keyboard (1/2/3 and Enter), with a reload in the middle
     await p.keyboard.press('Enter'); await settled(p, 200);
     for (let k = 1; k < N; k++) {
       t = await tst(p);
       if (k === 2) { const before = t; await p.reload(); await ready(p); await settled(p, 200); t = await tst(p);
-        ok(t.at === before.at && t.answered === before.answered && JSON.stringify(t.order) === JSON.stringify(before.order) && await p.evaluate((n) => document.querySelector('#qnum').textContent === `Question ${n} of ${__as.test.state().total}`, k + 1), `a reload mid-test carries on at question ${t.at + 1} with ${t.answered} answered`); }
-      const pos = await p.evaluate((a) => +document.querySelector(`#panel [data-choice="${a}"]`).dataset.k, t.answer);
-      ok(!(await hl3(p)), `question ${k + 1}: nothing lit before Check`);
-      await p.keyboard.press(String(pos + 1)); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
-      ok(await shown(p, '#panel .qresult.is-right'), `question ${k + 1}: key ${pos + 1} + Enter, right`);
+        ok(t.at === before.at && t.answered === before.answered && JSON.stringify(t.order) === JSON.stringify(before.order) && await p.evaluate((n) => document.querySelector('#panel .qc-n').textContent === `Question ${n} of ${__as.test.state().total}`, k + 1), `a reload mid-test carries on at question ${t.at + 1} with ${t.answered} answered`); }
+      const pos = await p.evaluate((a) => [...document.querySelectorAll('#panel [data-choice]')].findIndex((b) => +b.dataset.choice === a), t.answer);
+      ok(!(await hl3(p)), `question ${k + 1}: nothing lit before the answer`);
+      await p.keyboard.press(String(pos + 1)); await p.waitForTimeout(150);
+      ok(await shown(p, '#panel .qc-res.ok'), `question ${k + 1}: key ${pos + 1}, right`);
       await p.keyboard.press('Enter'); await p.waitForTimeout(150);
     }
     await p.waitForFunction(() => location.hash === '#test/results'); await settled(p, 200);
@@ -244,7 +251,7 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     await p.click('#panel .review li.no [data-show]'); await settled(p, 200);
     const mq = await p.evaluate((id) => { const q = __as.content.BANK.find((x) => x.id === id); return { hi: q.ev.hi || null, plane: q.scene.plane }; }, sv.test.order[0]);
     const shownPl = await p.evaluate(() => __as.st.scene.state().plane);
-    ok(await hl3(p) === mq.hi && near(shownPl, mq.plane), `Show it: the missed question's scene, ${mq.hi || 'nothing'} lit (${await hl3(p)})`);
+    ok(await hl3(p) === mq.hi && (mq.plane ? near(shownPl, mq.plane) : !shownPl), `Show it: the missed question's scene, ${mq.hi || 'nothing'} lit (${await hl3(p)})`);
     // the Study link from the results
     await p.click('#panel [data-act="review"]'); await p.waitForTimeout(100);
     await p.click('#panel .missed a'); await p.waitForTimeout(300);
@@ -254,10 +261,11 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     await p.click('#panel [data-act="start"]'); await p.waitForTimeout(300);
     t = await tst(p);
     ok(t.at === 0 && t.answered === 0 && t.best === N - 1, 'Take it again: from question 1, best kept');
-    // Restart needs two clicks
-    await p.click(`#panel [data-choice="${t.answer}"]`); await p.click('#panel [data-act="check"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    // Stop keeps the place; Start over needs two clicks
+    await p.click(`#panel [data-choice="${t.answer}"]`); await p.waitForTimeout(150); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    await p.click('#panel [data-act="stop"]'); await p.waitForTimeout(150); ok(await p.evaluate(() => /Go on: question 2 of/.test(document.querySelector('#panel [data-act="resume"]').textContent)), 'Stop for now keeps the place: “Go on: question 2”');
     await p.click('#panel [data-act="restart"]'); await p.waitForTimeout(100);
-    ok((await tst(p)).at === 1, 'one click on Restart only asks');
+    ok((await tst(p)).at === 1, 'one click on Start over only asks');
     await p.click('#panel [data-act="restart"]'); await p.waitForTimeout(200);
     ok((await tst(p)).at === 0 && (await tst(p)).answered === 0, 'a second click starts over');
     // a scene's weather, route and time reach both views (the 3D ones only where the 3D view offers them)
@@ -277,38 +285,42 @@ const near = (a, b) => a && b && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.
     ok(!xs.night.has || (xs.night.mood === 'night' && xs.night.tower === false && xs.day === 'day'), `a scene at 11:10 PM turns the 3D view to night, tower closed (${xs.night.mood}, back to ${xs.day})`);
     errs.push(...e); await b.close();
   }
-  for (const [w, h] of [[390, 844], [360, 740]]) { // Study and Test on a phone
+  if (want('phone')) for (const [w, h] of [[390, 844], [360, 740]]) { // Study and Test on a phone
     const { b, p, errs: e } = await open({ w, h, url: 'airspace/#study/1', touch: true });
     await ready(p); await settled(p);
-    let s = await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, stage: r('#stage').bottom, panel: r('#panel').top, chart: r('#chartcard').top, modes: Math.min(...[...document.querySelectorAll('#modes a')].map((a) => a.getBoundingClientRect().height)) }; });
-    ok(s.over <= 0 && s.panel >= s.stage - 1 && s.chart > s.panel, `${w}x${h} Study: 3D, then the panel, then the chart; no sideways scroll (${s.over})`);
-    ok(s.modes >= 40, `${w}x${h}: mode buttons ${Math.round(s.modes)} px tall`);
-    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : '#panel [data-act="next"]'); await p.waitForTimeout(120); }
-    s = await p.evaluate(() => ({ min: Math.min(...[...document.querySelectorAll('#panel .choices-q button')].map((x) => x.getBoundingClientRect().height)), over: document.documentElement.scrollWidth - innerWidth }));
+    // the picture stays at the top, the question is under it; the bar on the picture changes it to the chart and back
+    const look = () => p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, view: r('#view').bottom, vh: r('#view').height, panel: r('#panel').top, chart: r('#chartcard').height, bar: Math.min(...[...document.querySelectorAll('.qpic button')].map((a) => a.getBoundingClientRect().height)) }; });
+    let s = await look();
+    ok(s.over <= 0 && s.vh > h * .25 && s.panel >= s.view - 1 && s.chart === 0, `${w}x${h} Study: the 3D picture on top (${Math.round(s.vh)} px), the card under it; no sideways scroll (${s.over})`);
+    ok(s.bar >= 36, `${w}x${h}: the buttons on the picture are ${Math.round(s.bar)} px tall`);
+    await p.click('.qpic [data-v=chart]'); await p.waitForTimeout(250); const c = await look(); await p.click('.qpic [data-v=big]'); await p.waitForTimeout(250); const g = await look(); ok(c.chart > h * .25 && g.chart > h * .6, `${w}x${h}: the chart instead of the 3D view (${Math.round(c.chart)} px), and bigger (${Math.round(g.chart)} px)`);
+    await p.click('.qpic [data-v=big]'); await p.click('.qpic [data-v="3d"]'); await p.waitForTimeout(250);
+    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : k === 'look' && await shown(p, '#panel [data-act="tell"]') ? '#panel [data-act="tell"]' : '#panel [data-act="next"]'); await p.waitForTimeout(120); }
+    s = await p.evaluate(() => ({ min: Math.min(...[...document.querySelectorAll('#panel .qc-a button')].map((x) => x.getBoundingClientRect().height)), over: document.documentElement.scrollWidth - innerWidth }));
     ok((await sstep(p)).kind === 'guided' && s.min >= 44 && s.over <= 0, `${w}x${h} Study: choices ${Math.round(s.min)} px tall, no sideways scroll`);
     await p.goto('http://site.test/airspace/#test'); await ready(p); await settled(p);
     await p.click('#panel [data-act="start"]'); await settled(p, 200);
     const t = await tst(p);
-    await p.click(`#panel [data-choice="${t.answer}"]`); await p.click('#panel [data-act="check"]'); await p.waitForTimeout(900);
-    s = await p.evaluate(() => { const r = document.querySelector('#panel .qresult').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, ih: innerHeight, over: document.documentElement.scrollWidth - innerWidth }; });
-    ok(s.top < s.ih && s.bottom > 0 && s.over <= 0, `${w}x${h} Test: after Check the answer and evidence are in view (top ${Math.round(s.top)} of ${s.ih})`);
+    await p.click(`#panel [data-choice="${t.answer}"]`); await p.waitForTimeout(900);
+    s = await p.evaluate(() => { const r = document.querySelector('#panel .qc-res').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, ih: innerHeight, over: document.documentElement.scrollWidth - innerWidth }; });
+    ok(s.top < s.ih && s.bottom > 0 && s.over <= 0, `${w}x${h} Test: after the click the answer and evidence are in view (top ${Math.round(s.top)} of ${s.ih})`);
     errs.push(...e); await b.close();
   }
-  { // no WebGL: Study and Test work with the chart and the cards
+  if (want('nogl2')) { // no WebGL: Study and Test work with the chart and the cards
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'about:blank' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/airspace/#study/1'); await ready(p);
     ok(await p.evaluate(() => document.body.classList.contains('no3d')) && await shown(p, '#modes') && await shown(p, '#panel') && await shown(p, '#chartcard'), 'no WebGL, Study: title with the modes, the panel and the chart');
-    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : '#panel [data-act="next"]'); await p.waitForTimeout(80); }
-    const gk = await p.evaluate(() => +document.querySelector(`#panel [data-choice="${__as.content.PARTS[0].guided.answer}"]`).dataset.k);
-    await p.click(`#panel .choices-q button[data-k="${gk}"]`); await p.click('#panel [data-act="check"]'); await p.waitForTimeout(200);
+    for (let i = 0; i < 20 && (await sstep(p)).kind !== 'guided'; i++) { const k = (await sstep(p)).kind; await p.click(k === 'worked' && !(await shown(p, '#panel .answerbox')) ? '#panel [data-act="more"]' : k === 'look' && await shown(p, '#panel [data-act="tell"]') ? '#panel [data-act="tell"]' : '#panel [data-act="next"]'); await p.waitForTimeout(80); }
+    const gk = await p.evaluate(() => __as.content.PARTS[0].guided.answer);
+    await p.click(`#panel [data-choice="${gk}"]`); await p.waitForTimeout(200);
     const nHi = await p.evaluate(() => __as.content.PARTS[0].guided.ev.hi);
-    ok((!nHi || (await chartHl(p)).length > 0) && await shown(p, '#panel .qresult.is-right'), `no WebGL, Study: Check lights the chart (${(await chartHl(p)).join(',')})`);
+    ok((!nHi || (await chartHl(p)).length > 0) && await shown(p, '#panel .qc-res.ok'), `no WebGL, Study: the answer lights the chart (${(await chartHl(p)).join(',')})`);
     await p.click('#modes a[data-mode="test"]'); await p.waitForTimeout(200);
     await p.click('#panel [data-act="start"]'); await p.waitForTimeout(200);
     const t = await tst(p);
-    await p.click(`#panel [data-choice="${t.answer}"]`); await p.click('#panel [data-act="check"]'); await p.waitForTimeout(200);
-    ok(await shown(p, '#panel .qresult.is-right') && (await tst(p)).answered === 1, 'no WebGL, Test: a question answered with its evidence');
+    await p.click(`#panel [data-choice="${t.answer}"]`); await p.waitForTimeout(200);
+    ok(await shown(p, '#panel .qc-res.ok') && (await tst(p)).answered === 1, 'no WebGL, Test: a question answered with its evidence');
     errs.push(...e.filter((x) => !/WebGL|webgl/.test(x))); await b.close();
   }
   process.exitCode = report(res, errs) ? 1 : 0;

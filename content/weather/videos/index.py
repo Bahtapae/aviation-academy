@@ -18,6 +18,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODULES = [(1, '01-metar', 'METAR and SPECI', 'metar/0'),
            (2, '02-ceiling', 'Ceiling, visibility and fog', 'ceiling/0'),
+           (6, '06-pressure', 'Pressure, wind and the big maps', 'pressure/0'),
            (3, '03-fronts', 'Clouds, fronts and thunderstorms', 'fronts/0'),
            (4, '04-hazards', 'Mountains, icing and pilot reports', 'mountain/0'),
            (5, '05-forecasts', 'Forecasts, advisories and the briefing', 'taf/0')]

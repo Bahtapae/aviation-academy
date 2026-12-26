@@ -2,6 +2,7 @@
 // the airplane, the worksheet, the CG graph, the conditions card, the handbook table, the runway and the climb picture
 // are all drawn from it (sync), so they always agree. Study walks through it skill by skill; Test asks the 50 scored
 // questions with the computed answers hidden; the handbook drawer opens over the panel without touching what is typed.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { createScene, st2z } from './scene.js';
 import * as D from './data.js';
 import { LESSONS, TERMS, LOADS, lesson } from './lessons.js';
@@ -12,6 +13,7 @@ import { renderPane, PANES, paneOf } from './panes.js';
 import { initFallback, isFallback, refreshFallback, fail as fail3d } from '../fallback3d.js';
 import SIDE from '../../../assets/wb/side.json';
 import { passLine } from '../passline.js';
+import * as Q from '../../../assets/ready/qcard.js';
 import { marker } from '../mistakes.js';
 
 const KEY = 'aviation-academy-performance-v1';
@@ -21,9 +23,7 @@ const loadStore = () => { try { return JSON.parse(localStorage.getItem(KEY)) || 
 const saveStore = (p) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode: progress is not kept */ } };
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const LET = 'ABCDEF';
 const KIND = { see: 'Look and try', worked: 'Worked example', guided: 'Guided attempt', solo: 'On your own', predict: 'Predict, then try', judge: 'Decide', evidence: 'Find the evidence' };
-const TYPE = { numeric: 'Calculation', written: 'Written', visual: 'On the picture', chart: 'Chart reading', envelope: 'Plot the point' };
 const STEPS_TOTAL = LESSONS.reduce((s, L) => s + L.steps.length, 0);
 const FAMS = [{ left: ['ws'], right: ['env', 'lg'] }, { left: ['cond', 'table'], right: ['rwy', 'da'] }, { left: ['climbtab', 'tfd', 'cruise'], right: ['climb'] }];
 const WS_LEFT = ['ws', 'cond', 'table', 'climbtab', 'tfd', 'cruise'], WS_RIGHT = ['env', 'rwy', 'da', 'climb', 'lg'];
@@ -196,7 +196,8 @@ export function createUI() {
     });
   }
   function placeDock() {
-    if (phone() && !panel.hidden && !dock.hidden) { const f = [...panel.children].find((c) => c.classList.contains('foot')); if (dock.parentElement !== panel || dock.nextElementSibling !== f) { if (f) panel.insertBefore(dock, f); else panel.appendChild(dock); } }
+    // on a phone the tables and graphs stand in the card: at its mark (.dockat), or above its last row
+    if (phone() && !panel.hidden && !dock.hidden) { const f = panel.querySelector('.dockat') || [...panel.children].find((c) => c.classList.contains('foot')); if (dock.parentElement !== (f?.parentElement || panel) || dock.nextElementSibling !== (f || null)) { if (f) f.before(dock); else panel.appendChild(dock); } }
     else if (dock.parentElement !== document.body) document.body.appendChild(dock);
   }
   addEventListener('resize', () => placeDock());
@@ -254,8 +255,8 @@ export function createUI() {
   // =================================================================== the panel
   function setPanel(html) {
     const ae = document.activeElement, fid = ae && panel.contains(ae) ? ae.id || (ae.dataset.act ? 'act:' + ae.dataset.act : null) : null, sel = ae?.selectionStart;
-    if (dock.parentElement === panel) document.body.appendChild(dock);
-    panel.innerHTML = html; panel.hidden = false; start.hidden = true; panel.classList.remove('trying');
+    if (panel.contains(dock)) document.body.appendChild(dock);
+    panel.innerHTML = html; panel.hidden = false; start.hidden = true; panel.classList.remove('trying', 'qc-panel', 'qc-mid');
     placeDock();
     if (fid) { const el = fid.startsWith('act:') ? panel.querySelector(`[data-act="${fid.slice(4)}"]`) : panel.querySelector('#' + CSS.escape(fid)); if (el && !el.disabled) { el.focus({ preventScroll: true }); if (sel != null && el.setSelectionRange && el.type === 'text') try { el.setSelectionRange(sel, sel); } catch { /* number inputs */ } } }
   }
@@ -351,7 +352,7 @@ export function createUI() {
     if (d.tryat) { W.bagSel = null; return moveBag('duffel', d.tryat); }
     if (d.rec) return edit('rec', () => (W.S.record = d.rec));
     if (d.pset) { const [k, v] = d.pset.split(':'); return edit('pset:' + k, () => (W.P[k] = v === 'true' ? true : v === 'false' ? false : v)); }
-    if (d.term) { if (cur && !cur.st.extra.includes(d.term) && !(cur.step.terms || []).includes(d.term)) cur.st.extra.push(d.term); return renderStudy(); }
+    if (d.term) { if (cur) cur.st.defs = true; if (cur && !cur.st.extra.includes(d.term) && !(cur.step.terms || []).includes(d.term)) cur.st.extra.push(d.term); return renderStudy(); }
     if (d.step != null) return goStep(+d.step);
     if (d.calc != null) return calcChoose(+d.calc);
     if (d.pred != null) return predChoose(+d.pred);
@@ -396,7 +397,7 @@ export function createUI() {
     const done = stepsDone(), run = store.run;
     start.innerHTML = `<figure class="app-cover" style="--sky:#FF8244"><img src="../assets/home/sec-performance-s.webp" srcset="../assets/home/sec-performance-s.webp 560w, ../assets/home/sec-performance.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 5</span><h2 id="start-h">Weight, Balance and Performance</h2>
       <p>The Cessna 172S is parked on the ramp with its loads beside it: four people, three bags and the fuel. Load it and check the balance, then work out whether today’s runway is long enough, and what to change when it is not.</p>
-      <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `50 scored questions${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
+      <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `${TF.line('performance')}${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
       <button type="button" class="ws" data-go="workspace">Open the loading workspace</button>
       <button type="button" class="ws try" data-go="try">Try it: move the 50 lb duffel forward</button>`;
     start.hidden = false; sync();
@@ -564,47 +565,53 @@ export function createUI() {
     let h = `<div class="phead"><p class="eyebrow">Study · Skill ${L.n} of ${LESSONS.length}: ${esc(L.title)}</p><div class="pbtns">${cur.fromTest ? '<button type="button" data-act="backtest">Back to the test</button>' : ''}<button type="button" data-act="book">Handbook</button><button type="button" data-act="menu">All skills</button></div></div>`;
     h += `<ol class="steps" aria-label="Steps of this skill">${L.steps.map((x, k) => `<li><button type="button" data-step="${k}" class="${k === i ? 'now' : doneSet.has(k) ? 'done' : ''}" aria-label="Step ${k + 1}: ${esc(x.title)}${doneSet.has(k) ? ', done' : ''}" ${k === i ? 'aria-current="step"' : ''}>${k + 1}</button></li>`).join('')}</ol>`;
     h += `<span class="tag ${L.final ? 'final' : s.k}">${L.final ? 'Departure decision · ' : ''}${KIND[s.k]}</span><h2>${esc(s.title)}</h2>`;
-    if (i === 0) h += `<p class="intro">${esc(L.intro)}</p>`;
-    if (s.body) h += `<div class="body"><p>${terms(s.body)}</p></div>`;
+    // something to do comes before the text: on a step with a task on the airplane, the task stands first
+    const first = s.k === 'see' && s.task, text = `${i === 0 ? `<p class="intro">${esc(L.intro)}</p>` : ''}${s.body ? `<div class="body"><p>${terms(s.body)}</p></div>` : ''}`;
+    h += first ? `${kindHTML(s, st)}<h3 class="qc-step">What you see</h3>${text}` : text;
     const defs = [...(s.terms || []), ...st.extra];
-    if (defs.length) h += `<div class="defs" aria-label="Terms">${defs.map((k) => `<p><b>${esc(TERMS[k].t)}:</b> ${esc(TERMS[k].d)} <span class="pnote">(${esc(TERMS[k].src)})</span></p>`).join('')}</div>`;
-    h += kindHTML(s, st);
+    if (defs.length) h += `<details class="defs" ${st.extra.length || st.defs ? 'open' : ''}><summary>The words: ${defs.map((k) => esc(TERMS[k].t)).join(', ')}</summary>${defs.map((k) => `<p><b>${esc(TERMS[k].t)}:</b> ${esc(TERMS[k].d)} <span class="pnote">(${esc(TERMS[k].src)})</span></p>`).join('')}</details>`;
+    if (!first) h += kindHTML(s, st);
     h += editorsHTML();
     h += `<p class="src"><a href="https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf" target="_blank" rel="noopener">Private Pilot ACS (FAA-S-ACS-6C)</a>, task PA.I.F Performance and Limitations: ${L.acs}. Sources: ${srcHTML(LESSON_SRC[L.id] || [])}</p>`;
     const last = i + 1 >= L.steps.length, nextL = LESSONS[LESSONS.indexOf(L) + 1];
-    h += `<div class="foot"><button type="button" data-act="prev" ${i === 0 && L.n === 1 ? 'disabled' : ''}>Back</button><button type="button" class="primary" data-act="next">${last ? (nextL ? `Next skill: ${esc(nextL.title)}` : 'Finish') : 'Next'}</button></div>`;
+    h += `<div class="foot"><button type="button" data-act="prev" ${i === 0 && L.n === 1 ? 'disabled' : ''}>Back</button><button type="button" class="primary" data-act="next">${last ? (nextL ? 'Next skill' : 'Finish') : 'Next'}</button></div>`;
     setPanel(h);
   }
-  // the yellow "Your task" box, the same in Sections 4, 5 and 6: what to do (the question, in a <p>) and how to do it
-  const TB = (kind, main, how, label = 'Your task') => `<div class="taskbox"><span class="tl">${label}${kind ? ' · ' + kind : ''}</span><p class="tq">${main}</p>${how ? `<small>${how}</small>` : ''}</div>`;
+  // the question or the task, and how to do it: the same as in every section (assets/ready/qcard.js)
+  const TB = (main, how, label = '') => `${label ? `<p class="qc-step">${label}</p>` : ''}${Q.ask(main, { id: '', html: true, tag: 'h3' })}${Q.todo(how, true)}`;
+  const solHTML = (sol) => `<ul class="qc-sol">${sol.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   function kindHTML(s, st) {
     const x = X || ctx();
-    if (s.k === 'worked') return `${TB('Worked example', 'Follow the example one line at a time.', 'Tap each line below to see where its number comes from: it lights up on the airplane, the worksheet, the graph or the table. Then press Next.')}<div class="calc" role="list">${s.calc.map((c, k) => `<button type="button" role="listitem" data-calc="${k}" class="${st.calc === k ? 'on' : ''} ${c.res ? 'res' : ''}"><span>${esc(c.t)}</span><b>${esc(c.v)}</b>${c.small ? `<small>${esc(c.small)}</small>` : ''}</button>`).join('')}</div>`;
+    if (s.k === 'worked') return `<div class="qc">${TB('Follow the example one line at a time.', 'Click each line. Its number lights up where it comes from.')}</div><div class="calc" role="list">${s.calc.map((c, k) => `<button type="button" role="listitem" data-calc="${k}" class="${st.calc === k ? 'on' : ''} ${c.res ? 'res' : ''}"><span>${esc(c.t)}</span><b>${esc(c.v)}</b>${c.small ? `<small>${esc(c.small)}</small>` : ''}</button>`).join('')}</div>`;
     if (s.k === 'guided' || s.k === 'solo') {
       const g = s.k === 'solo' ? st.gen : s, ans = s.k === 'solo' ? g.ans : s.ans(x), sol = s.k === 'solo' ? g.sol : s.sol(x);
-      const how = s.k === 'guided' ? `Work it out, type your answer in ${esc(g.unit)} and press Check. A wrong answer gives you a clue.` : `This time there are no clues. Type your answer in ${esc(g.unit)} and press Check; after two tries you can see the solution. “New values” gives you a fresh case.`;
-      let h = `<div class="ask">${TB(KIND[s.k], terms(g.ask), how)}<div class="row"><input type="text" inputmode="decimal" id="ans" autocomplete="off" aria-label="Your answer, in ${esc(g.unit)}" value="${esc(st.typed || '')}" ${st.right ? 'disabled' : ''}><span class="unit">${esc(g.unit)}</span><button type="button" class="primary" data-act="check" ${st.right ? 'disabled' : ''}>Check</button></div>
-        <p class="hint">Accepted within ±${fmt(g.tol, g.tol < 0.1 ? 2 : g.tol < 1 ? 1 : 0)} ${esc(g.unit)}.</p>`;
-      if (st.msg) h += `<p class="verdict ${st.right ? 'ok' : 'no'}">${esc(st.msg)}</p>`;
-      if (s.k === 'guided' && st.clues) h += `<ul class="clues">${s.clues.slice(0, st.clues).map((c) => `<li>${terms(c)}</li>`).join('')}</ul>`;
-      if (st.right || st.shown) h += `<ul class="sol">${sol.map((l, k) => `<li class="${k === sol.length - 1 ? 'key' : ''}">${esc(l)}</li>`).join('')}</ul>${st.shown && !st.right ? `<p class="hint">Answer: ${fmt(ans, g.tol < 0.1 ? 2 : g.tol < 1 ? 1 : 0)} ${esc(g.unit)}.</p>` : ''}`;
-      h += `</div><div class="row btnrow">${s.k === 'guided' && !st.right && (st.clues || 0) < s.clues.length ? `<button type="button" data-act="clue">${st.clues ? 'Another clue' : 'Clue'}</button>` : ''}${st.tries >= 2 && !st.right && !st.shown ? '<button type="button" data-act="show">Show the solution</button>' : ''}${s.k === 'solo' ? '<button type="button" data-act="fresh">New values</button>' : ''}</div>`;
-      return h;
+      const how = s.k === 'guided' ? 'Work it out and type your answer. If it is wrong, you get a clue.' : 'Work it out and type your answer. No clues this time.', dp = g.tol < 0.1 ? 2 : g.tol < 1 ? 1 : 0;
+      let h = `<div class="qc ask" ${st.right ? 'data-done' : ''}>${TB(terms(g.ask), how)}<div class="qc-num ${st.right ? 'ok' : ''}"><input type="text" inputmode="decimal" id="ans" autocomplete="off" aria-label="Your answer, in ${esc(g.unit)}" value="${esc(st.typed || '')}" ${st.right ? 'disabled' : ''}><span class="qc-unit">${esc(g.unit)}</span>${st.right ? '' : `<button type="button" class="primary" data-act="check">${Q.WORDS.check}</button>`}</div>
+        <p class="qc-hint">A difference of up to ${fmt(g.tol, dp)} ${esc(g.unit)} is fine.</p>`;
+      if (st.right) h += Q.result({ ok: true, why: esc(st.msg), more: solHTML(sol) });
+      else if (st.msg) h += Q.result({ ok: false, mine: esc(st.msg), more: st.shown ? `<p class="qc-truth"><b>The right answer:</b> ${fmt(ans, dp)} ${esc(g.unit)}</p>${solHTML(sol)}` : '' });
+      if (s.k === 'guided' && st.clues && !st.right) h += `<div class="qc-clue"><b>${st.clues > 1 ? 'Your clues' : 'A clue'}</b><ul>${s.clues.slice(0, st.clues).map((c) => `<li>${terms(c)}</li>`).join('')}</ul></div>`;
+      const more = `${s.k === 'guided' && !st.right && (st.clues || 0) < s.clues.length ? `<button type="button" data-act="clue">${st.clues ? 'Another clue' : 'Give me a clue'}</button>` : ''}${st.tries >= 2 && !st.right && !st.shown ? '<button type="button" data-act="show">Show me the solution</button>' : ''}${s.k === 'solo' ? '<button type="button" data-act="fresh">Try it with new numbers</button>' : ''}`;
+      return h + (more ? `<div class="qc-more">${more}</div>` : '') + '</div>';
     }
+    const list = () => st.order.map((k) => ({ t: s.choices[k].t, k, right: s.choices[k].ok }));
     if (s.k === 'predict') {
-      let h = `<div class="ask">${TB('Predict', terms(s.ask), st.pred == null ? 'Choose what you expect to happen. Then you will try it on the airplane and see.' : 'Your prediction is locked in. Now try it: the step below.')}<div class="choices">${st.order.map((k, n) => { const c = s.choices[k], rev = st.done; return `<button type="button" data-pred="${k}" aria-pressed="${st.pred === k}" class="${rev && c.ok ? 'right' : rev && st.pred === k && !c.ok ? 'wrong' : ''}" ${st.pred != null ? 'disabled' : ''}><b>${LET[n]}</b><span>${esc(c.t)}</span>${rev && st.pred === k ? '<em>Yours</em>' : ''}</button>`; }).join('')}</div></div>`;
-      if (st.pred != null) h += taskHTML(s.task, st, 'Then');
+      const c = s.choices[st.pred], right = s.choices.find((x) => x.ok);
+      let h = `<div class="qc ask" ${st.pred != null ? 'data-done' : ''}>${TB(terms(s.ask), 'What do you think? Pick one answer. Then you try it and see.')}${Q.answers(list(), { at: 'data-pred', picked: st.pred, lock: st.pred != null, done: !!st.done, label: '' })}${st.done ? Q.result({ ok: c.ok, mine: `What happened: ${esc(right.t)}`, why: c.ok ? 'What you expected is what happened.' : '' }) : ''}</div>`;
+      if (st.pred != null) h += taskHTML(s.task, st, 'Now try it');
       return h;
     }
-    if (s.k === 'judge') return `<div class="ask">${TB('Decide', terms(s.ask), st.done ? '' : 'Choose one. If it is not the best answer, you will see why and can choose again.')}<div class="choices">${st.order.map((k, n) => { const c = s.choices[k], picked = st.picked.includes(k); return `<button type="button" data-judge="${k}" class="${picked ? (c.ok ? 'right' : 'wrong') : ''}" ${st.done || picked ? 'disabled' : ''}><b>${LET[n]}</b><span>${esc(c.t)}${picked && c.why ? `<small class="why">${esc(c.why)}</small>` : ''}</span></button>`; }).join('')}</div></div>`;
-    if (s.k === 'evidence') return `<div class="ask">${TB('Find the evidence', terms(s.ask), st.done ? '' : 'Click the row of the worksheet, or the point or limit line on the graph, that shows it. With a keyboard: Tab to it, then Enter.')}${st.done ? `<div class="know"><b>Right.</b> ${esc(s.why)}</div>` : `${st.last ? `<p class="verdict no">${esc(st.last)}</p>` : ''}`}</div>`;
+    if (s.k === 'judge') {
+      const last = s.choices[st.picked[st.picked.length - 1]];
+      return `<div class="qc ask" ${st.done ? 'data-done' : ''}>${TB(terms(s.ask), Q.TODO.one)}${Q.answers(list().map((x) => (st.picked.includes(x.k) && !x.right ? { ...x, st: 'wrong', off: true } : x)), { at: 'data-judge', picked: new Set(st.picked), done: !!st.done, label: '' })}${!last ? '' : st.done ? Q.result({ ok: true, why: esc(last.why || '') }) : Q.result({ ok: false, mine: `${esc(last.why || '')} Pick another answer.` })}</div>`;
+    }
+    if (s.k === 'evidence') return `<div class="qc ask" ${st.done ? 'data-done' : ''}>${TB(terms(s.ask), 'Click the row in the table, or the point or the limit line on the graph.')}${DOCK_AT}${st.done ? Q.result({ ok: true, why: esc(s.why) }) : st.last ? Q.result({ ok: false, mine: esc(st.last) }) : ''}</div>`;
     if (s.k === 'see' && s.task) return taskHTML(s.task, st);
     return '';
   }
-  function taskHTML(T, st, label = 'Your task') {
-    return `<div class="ask task">${TB('Try it', esc(T.ask), st.done ? '' : `Do it on the airplane or in the worksheet${editorsOn() ? ', or with the boxes below' : ''}; every panel follows each change. Undo goes back one step.`, label)}${st.done ? `<div class="know"><b>Done.</b> ${esc(T.done)}</div>${cur.step.k === 'predict' ? predictVerdict() : ''}` : ''}</div>`;
+  function taskHTML(T, st, label = '') {
+    return `<div class="qc ask task" ${st.done ? 'data-done' : ''}>${TB(esc(T.ask), `Do it on the airplane or in the table${editorsOn() ? ', or with the boxes below' : ''}.`, label)}${st.done ? `<div class="know">${Q.result({ ok: true, word: 'Done.', why: esc(T.done) })}</div>` : ''}</div>`;
   }
-  function predictVerdict() { const s = cur.step, c = s.choices[cur.st.pred]; const right = s.choices.find((x) => x.ok); return c.ok ? '<p class="verdict ok">Your prediction was right.</p>' : `<p class="verdict no">Your prediction was “${esc(c.t.replace(/\.$/, ''))}”. What happened: ${esc(right.t)}</p>`; }
   function calcChoose(k) {
     const c = cur.step.calc[k]; cur.st.calc = k; W.emph = c.from || null;
     // a chart traced step by step: each line adds its part (table, row, column, cells), and the last line shows the
@@ -618,22 +625,22 @@ export function createUI() {
   }
   function predChoose(k) { cur.st.pred = k; renderStudy(); sync(); }
   function judgeChoose(k) {
-    const st = cur.st, c = cur.step.choices[k]; if (!st.picked.includes(k)) st.picked.push(k);
+    if (cur.st.done) return; const st = cur.st, c = cur.step.choices[k]; if (!st.picked.includes(k)) st.picked.push(k);
     if (c.ok) { st.done = true; markDone(); }
-    renderStudy();
+    renderStudy(); Q.reveal(panel);
   }
   function studyCheck() {
     const s = cur.step, st = cur.st, g = s.k === 'solo' ? st.gen : s, v = parseNum(st.typed);
     if (v == null) { st.msg = 'Type a number first.'; return renderStudy(); }
     const ans = s.k === 'solo' ? g.ans : s.ans(X || ctx());
     st.tries++;
-    if (Math.abs(v - ans) <= g.tol + 1e-9) { st.right = true; st.msg = `Right: ${fmt(ans, g.tol < 0.1 ? 2 : g.tol < 1 ? 1 : 0)} ${g.unit}.`; markDone(); if (W.hide && Object.keys(W.hide).length) { W.hide = {}; } sync(); }
+    if (Math.abs(v - ans) <= g.tol + 1e-9) { st.right = true; st.msg = `The answer is ${fmt(ans, g.tol < 0.1 ? 2 : g.tol < 1 ? 1 : 0)} ${g.unit}.`; markDone(); if (W.hide && Object.keys(W.hide).length) { W.hide = {}; } sync(); }
     else {
       const off = v - ans, big = Math.abs(off) > Math.abs(ans) * 0.5;
-      st.msg = `Not yet: ${fmt(v, 2)} is ${big ? 'far' : 'a little'} ${off > 0 ? 'too high' : 'too low'}.${s.k === 'guided' && (st.clues || 0) < s.clues.length ? ' A clue follows.' : ''}`;
+      st.msg = `${fmt(v, Math.min(4, String(v).split('.')[1]?.length || 0))} is ${big ? 'far' : 'a little'} ${off > 0 ? 'too high' : 'too low'}.`;
       if (s.k === 'guided') st.clues = Math.min((st.clues || 0) + 1, s.clues.length);
     }
-    renderStudy();
+    renderStudy(); Q.reveal(panel, panel.querySelector('.qc-clue') || undefined);
   }
   function studyTick() {
     const s = cur?.step, st = cur?.st; if (!s || !st || st.done) return;
@@ -646,8 +653,8 @@ export function createUI() {
     if (mode === 'test') return testEvidence(id);
     if (mode !== 'study' || !cur || cur.step.k !== 'evidence' || cur.st.done) return;
     const s = cur.step;
-    if (s.right.includes(id)) { cur.st.done = true; W.evRight = [id]; W.evPick = false; W.hide = {}; markDone(); renderStudy(); sync(); return; }
-    W.evWrong = id; cur.st.last = evSay(id); renderStudy(); sync(); say(cur.st.last);
+    if (s.right.includes(id)) { cur.st.done = true; W.evRight = [id]; W.evPick = false; W.hide = {}; markDone(); renderStudy(); sync(); Q.reveal(panel); return; }
+    W.evWrong = id; cur.st.last = evSay(id); renderStudy(); sync(); Q.reveal(panel);
   }
   function evSay(id) {
     const c = X.c, [k, v] = id.split(':');
@@ -666,12 +673,13 @@ export function createUI() {
     const run = store.run, last = store.lastResult;
     setPanel(`<div class="phead"><p class="eyebrow">Section 5 · Test</p><div class="pbtns"><button type="button" data-act="book">Handbook</button><button type="button" data-act="home">Home</button></div></div>
       <h2>Scored questions</h2>
-      <p>50 questions in eight groups: datum and moment (6), worksheet and envelope (9), shifting weight (6), pressure and density altitude (7), takeoff (8), landing (5), climb and cruise (5) and the departure decision (4). Computed points, traces and readouts are hidden until you answer. Each question states its units, rounding and tolerance.</p>
-      <p>Every run is shuffled, and no question repeats within a run. Your place is saved: you can leave and come back.</p>
+      ${TF.html('performance')}
       ${run ? `<p><button type="button" class="primary" data-act="tresume">Continue: question ${run.i + 1} of ${run.ids.length}</button></p>` : ''}
       <div class="row btnrow"><button type="button" ${run ? '' : 'class="primary"'} data-act="tfull">${run ? 'Start over: ' : ''}All 50 questions</button><button type="button" data-act="tquick">Quick check: 16 (two from each group)</button></div>
       ${store.best?.full != null || store.best?.quick != null ? `<p class="hint">Best: ${store.best?.full != null ? `all 50, ${Math.round(store.best.full * 100)}%` : ''}${store.best?.full != null && store.best?.quick != null ? ' · ' : ''}${store.best?.quick != null ? `quick check, ${Math.round(store.best.quick * 100)}%` : ''}</p>` : ''}
       ${last ? `<p class="hint">Last run: ${last.right} of ${last.n}.</p>` : ''}
+      <p>50 questions in eight groups: datum and moment (6), worksheet and envelope (9), shifting weight (6), pressure and density altitude (7), takeoff (8), landing (5), climb and cruise (5) and the departure decision (4). Computed points, traces and readouts are hidden until you answer. Each question states its units, rounding and tolerance.</p>
+      <p>Every run is shuffled, and no question repeats within a run. Your place is saved: you can leave and come back.</p>
       <div class="foot"><button type="button" data-act="menu">Study</button><button type="button" data-act="ws">Workspace</button></div>`);
     sync();
   }
@@ -706,53 +714,63 @@ export function createUI() {
   function renderTestKeep() { if (mode === 'test') renderTest(); }
   function renderTest() {
     const q = test.q, a = q.a, run = store.run, n = run.ids.length, i = run.i, r = run.ans[q.id];
-    let h = `<div class="phead"><p class="eyebrow">Test · Question ${i + 1} of ${n}</p><div class="pbtns"><button type="button" data-act="book">Handbook</button><button type="button" data-act="quit">Pause</button></div></div>`;
-    h += `<div class="qhead"><div class="dots" aria-hidden="true">${run.ids.map((id, k) => `<i class="${run.ans[id] ? (run.ans[id].ok ? 'ok' : 'no') : ''}${k === i ? ' now' : ''}"></i>`).join('')}</div></div>`;
-    h += `<p class="qmeta">${q.id} · ${esc(GROUPS[q.g])} · ${TYPE[q.type]}</p><p class="qtext">${esc(q.q)}</p><p class="qmeta"><b>Assume:</b> ${esc(q.assume)}</p>`;
-    h += answerHTML(q, r);
-    if (r) h += resultHTML(q, r);
-    h += `<div class="foot">${r ? `<button type="button" class="primary" data-act="tnext">${i + 1 < n ? 'Next question' : 'See the results'}</button>` : a.kind === 'choice' ? '' : `<button type="button" class="primary" data-act="submit" ${canSubmit() ? '' : 'disabled'}>Submit</button>`}</div>`;
-    setPanel(h);
+    let h = `<div class="qc" ${r ? 'data-done' : ''}>${Q.top({ n: i + 1, of: n, done: Object.keys(run.ans).length, facts: TF.first('performance', n), stop: 'data-act="quit"', extra: '<button type="button" data-act="book">Handbook</button>' })}`;
+    h += Q.situation(facts(q.assume)) + Q.ask(q.q) + Q.todo(howHTML(q), true) + (onFigure(a) ? DOCK_AT : '') + answerHTML(q, r) + (r ? resultHTML(q, r) : '') + (onFigure(a) ? '' : DOCK_AT);
+    h += Q.foot(r ? Q.button(i + 1 < n ? Q.WORDS.next : Q.WORDS.last, 'data-act="tnext"') : oneClick(a) ? '' : Q.button(Q.WORDS.check, 'data-act="submit"', { off: !canSubmit() })) + '</div>';
+    setPanel(h); panel.classList.add('qc-panel'); panel.classList.toggle('qc-mid', !q.setup);
+  }
+  // asked on the table or the graph: on a phone it stands right under the question
+  const DOCK_AT = '<div class="dockat" hidden></div>', onFigure = (a) => a.kind === 'env' || a.kind === 'cell' || (a.kind === 'pick' && !a.options);
+  // what the question gives: one line for each sentence. How exact the answer must be stands under its box, not here
+  const facts = (t) => String(t || '').split(/(?<=[a-z0-9)°CM%]\.)\s+(?=[A-Z±°]|fpm|ft\/)/).filter((x) => !/^(±|°C, |Answer |Exact|Inches, |Feet, |Gallons, |NM, |fpm, |ft\/NM, |Moment index \(|Tolerance|Select both|PHAK chapter)/.test(x));
+  // one click answers: a choice, or one thing on the picture. A number, a place on the graph, a cell and "all that apply" have Check
+  const oneClick = (a) => a.kind === 'choice' || (a.kind === 'pick' && !a.multi);
+  function howHTML(q) {
+    const a = q.a;
+    if (a.kind === 'num') return Q.TODO.number;
+    if (a.kind === 'choice') return Q.TODO.one;
+    if (a.kind === 'env') return 'Click the place on the graph, then press Check.';
+    if (a.kind === 'cell') return 'Click the number in the handbook table, then press Check.';
+    if (a.on === 'hot') return 'Click the letter on the airplane, or pick it here.';
+    if (a.on === 'cond') return a.multi ? 'Pick every value that is right, then press Check.' : 'Click the value on the card, or pick it here.';
+    return a.options ? 'Click it on the picture, or pick it here.' : 'Click it in the table or on the graph.';
   }
   function answerHTML(q, r) {
-    const a = q.a;
-    if (a.kind === 'num') return `<div class="ask"><div class="row"><input type="text" inputmode="decimal" id="tans" autocomplete="off" aria-label="Your answer, in ${esc(a.unit)}" value="${esc(test.typed || '')}" ${r ? 'disabled' : ''}><span class="unit">${esc(a.unit)}</span></div><p class="hint">In ${esc(a.unit)}${a.dp === 0 ? ', to the nearest whole number' : `, to ${a.dp} decimal place${a.dp > 1 ? 's' : ''}`}. Accepted within ±${fmt(a.tol, a.tol < 0.1 ? 2 : a.tol < 1 ? 1 : 0)}.</p></div>`;
-    if (a.kind === 'choice') return `<div class="choices">${test.order.map((k, n) => { const c = a.choices[k], chosen = r && r.given === k; return `<button type="button" data-tch="${k}" class="${r ? (c.ok ? 'right' : chosen ? 'wrong' : '') : ''}" ${r ? 'disabled' : ''}><b>${LET[n]}</b><span>${esc(c.t)}</span>${r && chosen ? `<em>${c.ok ? 'Your answer' : 'Your answer'}</em>` : r && c.ok ? '<em>Right answer</em>' : ''}</button>`; }).join('')}</div>${r ? '' : '<p class="hint">Choose one: it is your answer. Keys A to D work too.</p>'}`;
-    if (a.kind === 'env') return `<div class="ask"><p class="hint">Click the CG graph where the point goes. With a keyboard: Tab to the graph, move with the arrow keys (Shift for bigger steps), Enter to place it.</p><p>${test.guess ? `Your point: <b>${fmt(test.guess.cg, 2)} in, ${fmt(test.guess.w)} lb</b>` : 'No point yet.'}</p></div>`;
+    const a = q.a, mark = (t, none) => `<p class="qc-mark ${t ? 'on' : ''}">${t || none}</p>`;
+    if (a.kind === 'num') return `<div class="qc-num ${r ? (r.ok ? 'ok' : 'no') : ''}"><input type="text" inputmode="decimal" id="tans" autocomplete="off" aria-label="Your answer, in ${esc(a.unit)}" value="${esc(test.typed || '')}" ${r ? 'disabled' : ''}><span class="qc-unit">${esc(a.unit)}</span></div><p class="qc-hint">${a.dp === 0 ? 'To the nearest whole number' : `To ${a.dp} decimal place${a.dp > 1 ? 's' : ''}`}. A difference of up to ${fmt(a.tol, a.tol < 0.1 ? 2 : a.tol < 1 ? 1 : 0)} is fine.</p>`;
+    if (a.kind === 'choice') return Q.answers(test.order.map((k) => ({ t: a.choices[k].t, k, right: a.choices[k].ok })), { at: 'data-tch', picked: r ? r.given : null, done: !!r });
+    if (a.kind === 'env') return mark(test.guess && `Your point: <b>${fmt(test.guess.cg, 2)} in, ${fmt(test.guess.w)} lb</b>`, 'No point on the graph yet.');
     if (a.kind === 'pick') {
       const right = [].concat(a.right), opts = a.on === 'cond' ? a.options.map((o) => ({ ...o, label: COND_NAMES[o.id] })) : a.options;
-      const isOn = (id) => (a.multi ? test.multi.has(id) : test.sel === id);
-      const where = a.on === 'hot' ? 'Click a letter on the airplane, or choose it here.' : a.on === 'cond' ? `Click the values on the conditions card, or choose them here.${a.multi ? ' Choose all that apply, then Submit.' : ''}` : opts ? 'Click it on the figure, or choose it here.' : 'Click the evidence in the worksheet or on the graph (Tab and Enter work too), then Submit.';
-      let h = `<div class="ask"><p class="hint">${where}</p>`;
-      if (opts) h += `<div class="chips" role="group" aria-label="Choices">${opts.map((o) => `<button type="button" data-tpick="${o.id}" aria-pressed="${isOn(o.id)}" class="${r ? (right.includes(o.id) ? 'right' : (a.multi ? r.given.includes(o.id) : r.given === o.id) ? 'wrong' : '') : ''}" ${r ? 'disabled' : ''}>${esc(o.label)}</button>`).join('')}</div>`;
-      else h += `<p>${test.sel ? `Selected: <b>${esc(evName(test.sel))}</b>` : 'Nothing selected yet.'}</p>`;
-      return h + '</div>';
+      if (!opts) return mark(r && !r.ok && `You clicked: <b>${esc(evName(r.given))}</b>`, r ? 'Your click is marked in the picture.' : 'Nothing clicked yet.');
+      const given = r ? new Set([].concat(r.given)) : a.multi ? test.multi : new Set([test.sel]), letter = opts.every((o) => o.label.length === 1);
+      return Q.answers(opts.map((o) => ({ t: letter ? '' : o.label, say: letter ? `Letter ${o.label}` : '', k: o.id, right: right.includes(o.id) })), { at: 'data-tpick', picked: given, done: !!r, multi: a.multi, letters: letter ? opts.map((o) => o.label) : a.on === 'hot' ? false : true, cls: letter ? 'qc-tiles' : opts.every((o) => o.label.length < 14) ? 'qc-short' : '' });
     }
-    if (a.kind === 'cell') { const t = D.TABLES[a.tab], s = test.cellSel; return `<div class="ask"><p class="hint">Click the number in the handbook table (in the dock below the airplane). Each cell is one number: the ground roll on the left of each pair, the total to clear 50 ft on the right.</p><p>${s ? `Selected: <b>${t.pa[s[0]] === 0 ? 'sea level' : fmt(t.pa[s[0]]) + ' ft'}, ${t.t[s[1]]} °C, ${s[2] ? 'total to clear 50 ft' : 'ground roll'}: ${fmt(t.rows[s[0]][s[1]][s[2]])} ft</b>` : 'Nothing selected yet.'}</p></div>`; }
+    if (a.kind === 'cell') { const t = D.TABLES[a.tab], s = test.cellSel; return mark(s && `Your number: <b>${fmt(t.rows[s[0]][s[1]][s[2]])} ft</b> (${t.pa[s[0]] === 0 ? 'sea level' : fmt(t.pa[s[0]]) + ' ft'}, ${t.t[s[1]]} °C, ${s[2] ? 'total to clear 50 ft' : 'ground roll'})`, 'No number picked yet. Left in each pair: ground roll. Right: total to clear 50 ft.'); }
     return '';
   }
   const evName = (id) => { const [k, v] = id.split(':'); if (k === 'row') return (X?.c.rows.find((r) => r.id === v)?.name || { ramp: 'Ramp weight row', takeoff: 'Takeoff weight row', cg: 'Takeoff CG row', taxi: 'Taxi allowance row', burn: 'Fuel used row', landing: 'Landing weight row', lcg: 'Landing CG row' }[v] || v); if (k === 'point') return `the ${v} point on the graph`; if (k === 'lim') return `the ${v === 'fwd' ? 'forward' : v === 'aft' ? 'aft' : 'maximum weight'} limit line`; return id; };
   function resultHTML(q, r) {
     const a = q.a; let ansT = '';
-    if (a.kind === 'num') ansT = `${fmt(a.v, a.dp)} ${a.unit} (accepted ±${fmt(a.tol, a.tol < 0.1 ? 2 : a.tol < 1 ? 1 : 0)})`;
+    if (a.kind === 'num') ansT = `${fmt(a.v, a.dp)} ${a.unit}`;
     else if (a.kind === 'choice') ansT = a.choices.find((c) => c.ok).t;
-    else if (a.kind === 'env') ansT = `${fmt(a.cg, 2)} in at ${fmt(a.w)} lb (accepted ±${a.tolCG} in, ±${a.tolW} lb)`;
+    else if (a.kind === 'env') ansT = `${fmt(a.cg, 2)} in at ${fmt(a.w)} lb`;
     else if (a.kind === 'pick') ansT = [].concat(a.right).map((id) => COND_NAMES[id] || a.options?.find((o) => o.id === id)?.label || evName(id)).join(' and ');
     else if (a.kind === 'cell') { const t = D.TABLES[a.tab]; ansT = `${t.pa[a.i] === 0 ? 'sea level' : fmt(t.pa[a.i]) + ' ft'}, ${t.t[a.j]} °C, ${a.c ? 'total to clear 50 ft' : 'ground roll'}: ${fmt(t.rows[a.i][a.j][a.c])} ft`; }
     let given = '';
     if (a.kind === 'num') given = `You answered ${fmt(r.given, Math.max(a.dp, String(r.given).split('.')[1]?.length || 0))} ${a.unit}.`;
-    if (a.kind === 'env' && r.given) given = `Your point: ${fmt(r.given.cg, 2)} in, ${fmt(r.given.w)} lb.`;
     const [lid, n] = q.study.split('/'), L = lesson(lid), st = L?.steps[+n];
-    return `<div class="qresult" role="status"><p class="verdict ${r.ok ? 'ok' : 'no'}">${r.ok ? 'Right.' : 'Not right.'} ${esc(given)}</p>${r.fb ? `<p>${esc(r.fb)}</p>` : ''}<p><b>Answer:</b> ${esc(ansT)}</p>
-      <ul class="sol">${q.sol.map((l, k) => `<li class="${k === q.sol.length - 1 ? 'key' : ''}">${esc(l)}</li>`).join('')}</ul>
-      ${L ? `<p><button type="button" class="link" data-ref="${q.study}">Review it in Study: ${esc(L.title)}, step ${+n + 1} (${esc(st?.title || '')})</button></p>` : ''}
-      <p class="src">Objective: ${esc(q.obj)} Source: ${srcHTML(q.src)}.${q.data === 'transcribed' ? ' This question rests on transcribed data (see the handbook drawer).' : ''}</p></div>`;
+    const one = a.kind === 'pick' && !a.multi && a.options?.find((o) => o.id === [].concat(a.right)[0]);
+    const letter = a.kind === 'choice' ? Q.LETTERS[test.order.findIndex((k) => a.choices[k].ok)] : one ? (one.label.length === 1 ? one.label : a.on === 'hot' ? '' : Q.LETTERS[a.options.indexOf(one)]) : '';
+    return `<div class="after">${Q.result({ ok: r.ok, mine: `${esc(given)} ${esc(r.fb || '')}`.trim(), truth: letter || (a.kind === 'pick' && a.options) ? '' : esc(ansT), letter, why: letter && q.sol.length === 1 ? esc(q.sol[0]) : letter && !r.ok ? 'This is why:' : '', more: letter && q.sol.length === 1 ? '' : solHTML(q.sol) })}
+      ${L && !r.ok ? Q.learn([{ t: `${L.title}: ${st?.title || ''}`, at: `data-ref="${q.study}"` }]) : ''}
+      ${Q.source(`${srcHTML(q.src)}.${q.data === 'transcribed' ? ' This question rests on transcribed data (see the handbook drawer).' : ''}`)}</div>`;
   }
   function testChoose(k) { if (store.run?.ans[test.q.id]) return; test.choice = k; grade(); }
   function pickChoose(id) {
     if (store.run?.ans[test.q.id]) return; const a = test.q.a;
     if (a.multi) { if (test.multi.has(id)) test.multi.delete(id); else test.multi.add(id); W.condSel = [...test.multi]; }
-    else { test.sel = id; W.evSel = id; }
+    else { test.sel = id; W.evSel = id; return grade(); }
     renderTest(); sync();
   }
   function testEvidence(id) {
@@ -792,7 +810,7 @@ export function createUI() {
     run.ans[q.id] = { ok, given, fb, trapCells }; saveStore(store); mark(ok, q);
     reveal(); renderTest();
     panel.querySelector('[data-act=tnext]')?.focus({ preventScroll: true });
-    panel.querySelector('.qresult')?.scrollIntoView({ block: 'nearest' });
+    Q.reveal(panel);
   }
   function reveal() {
     const q = test.q, a = q.a, r = store.run.ans[q.id]; if (!r) return;
@@ -822,7 +840,7 @@ export function createUI() {
       <p class="score">${right} of ${ids.length}</p><p>${right === ids.length ? 'Every question right.' : `${miss.length} to review. Each one links to the Study step that teaches it.`}</p>
       ${run.kind === 'full' ? passLine('performance', right, ids.length) : ''}
       <h3>By group</h3><ul class="result-list">${byG}</ul>
-      ${miss.length ? `<h3>To review</h3><ul class="result-list">${miss.map((id) => { const q = question(id), [lid, n] = q.study.split('/'), L = lesson(lid); return `<li><b class="n">${id}</b> ${esc(q.q)}<br><button type="button" class="link" data-ref="${q.study}">Study: ${esc(L.title)}, step ${+n + 1}</button></li>`; }).join('')}</ul>` : ''}
+      ${miss.length ? `<h3>To review</h3><ul class="result-list">${miss.map((id) => { const q = question(id), [lid, n] = q.study.split('/'), L = lesson(lid); return `<li>${esc(q.q)}<br><button type="button" class="link" data-ref="${q.study}">Study: ${esc(L.title)}, step ${+n + 1}</button></li>`; }).join('')}</ul>` : ''}
       <div class="foot"><button type="button" data-act="menu">Study</button><button type="button" class="primary" data-act="tfull">Test again</button></div>`);
     history.replaceState(null, '', '#test'); sync();
   }
@@ -891,12 +909,8 @@ export function createUI() {
   // =================================================================== keyboard and routes
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (!zoom.hidden) { e.preventDefault(); return closeZoom(); } if (bk.open) { e.preventDefault(); return closeBook(); } }
-    const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (mode === 'test' && test && !store.run?.ans[test.q.id] && test.q.a.kind === 'choice' && !bk.open) {
-      const k = 'abcd'.indexOf(e.key.toLowerCase()), n = '1234'.indexOf(e.key), idx = k >= 0 ? k : n;
-      if (idx >= 0 && idx < test.order.length) { e.preventDefault(); testChoose(test.order[idx]); }
-    }
   });
+  Q.keys();
   function go(h) { if (location.hash.slice(1) !== h) history.pushState(null, '', h ? '#' + h : location.pathname + location.search); route(h); }
   function route(h = location.hash.slice(1)) {
     const m = h.match(/^study\/(\w+)\/(\d+)$/);

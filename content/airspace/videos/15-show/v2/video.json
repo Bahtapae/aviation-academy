@@ -1,0 +1,729 @@
+{
+ "id": "as-15-v2",
+ "module": 15,
+ "n": 2,
+ "type": "The map",
+ "title": "Four places where it is never allowed",
+ "music": 0,
+ "poster": 2,
+ "verify": [
+  "The land, the town and the flights are fictional training places. The biplane is our own model, not a real type. The figures are flown for the picture; this video does not teach how to fly them.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where?",
+   "about": "3D: the biplane rolls over the fields; a town lies in the distance",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -30,
+       -170,
+       236
+      ],
+      "look": [
+       20,
+       0,
+       205
+      ],
+      "fov": 48
+     }
+    ],
+    "acts": [
+     {
+      "id": "bi",
+      "fly": "roll",
+      "p": [
+       0,
+       0,
+       210
+      ],
+      "hdg": 90,
+      "t0": 7,
+      "T": 6,
+      "v": 14,
+      "size": 3
+     },
+     {
+      "id": "town",
+      "crowd": "town",
+      "p": [
+       240,
+       520
+      ],
+      "r": 150,
+      "color": "#7D8990"
+     }
+    ],
+    "you": false,
+    "words": [
+     {
+      "t": [
+       "@a1>You have the right airplane, and you have learned it. Where may you fly your loop? There are-0.06",
+       "@a1>You have the right airplane, and you have learned it. Where may you fly your loop? There are four places where it is never allowed.+0.04"
+      ],
+      "text": "4 places: never",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@a1>You have the right airplane, and you have learned it. Where may you fly your loop? There are four places where it is never allowed. And behind all of them is the same thought:-0.06",
+       "@end"
+      ],
+      "text": "Because of somebody else",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You have the right airplane, and you have learned it. Where may you fly your loop? There are four places where it is never allowed. And behind all of them is the same thought: somebody else. People on the ground, or other airplanes.",
+     "cite": [
+      "cfr-91-303"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "1: above houses",
+   "about": "3D: a town in the fields with a red ring around it",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -40,
+       -430,
+       250
+      ],
+      "look": [
+       20,
+       0,
+       10
+      ],
+      "fov": 46
+     }
+    ],
+    "acts": [
+     {
+      "id": "town",
+      "crowd": "town",
+      "p": [
+       0,
+       0
+      ],
+      "r": 170,
+      "n": 90
+     }
+    ],
+    "you": false,
+    "words": [
+     {
+      "t": [
+       "@b1>Place one:-0.06",
+       "@b1>Place one: above a town. The rule says: a congested area. That means houses, streets and people, close together.+0.04"
+      ],
+      "text": "1: above houses",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>Place one: above a town. The rule says: a congested area. That means houses, streets and people, close together. It can be a big city. But the rule also names a settlement, and that can be small.-0.06",
+       "@end"
+      ],
+      "text": "Go where there are only fields",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Place one: above a town. The rule says: a congested area. That means houses, streets and people, close together. It can be a big city. But the rule also names a settlement, and that can be small. So go where there are only fields.",
+     "cite": [
+      "cfr-91-303"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "2: above people in the open",
+   "about": "3D: many people and tents in a field, a red ring around them; the camera looks from above",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -26,
+       -150,
+       92
+      ],
+      "look": [
+       4,
+       0,
+       2
+      ],
+      "fov": 46
+     }
+    ],
+    "acts": [
+     {
+      "id": "fair",
+      "crowd": "fair",
+      "p": [
+       0,
+       0
+      ],
+      "r": 62,
+      "n": 420,
+      "size": 2.4
+     }
+    ],
+    "you": false,
+    "words": [
+     {
+      "t": [
+       "@c1>Place two:-0.06",
+       "@c1>Place two: above people in the open. A football game, a market, a concert in a park.+0.04"
+      ],
+      "text": "2: above people in the open",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>Place two: above people in the open. A football game, a market, a concert in a park.-0.06",
+       "@end"
+      ],
+      "text": "At any height",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Place two: above people in the open. A football game, a market, a concert in a park. And there is no height in this rule. If they are under you, you may not do it. Not low, and not a mile up.",
+     "cite": [
+      "cfr-91-303"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "outdoor",
+     "at": 0,
+     "gain_db": -25,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -34,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "3: above such an airport",
+   "about": "3D: a blue can of airspace around the airport; an airplane high above it, inside its edge",
+   "demo": "rxf",
+   "cfg": {
+    "world": "region",
+    "cam": {
+     "p": [
+      -9.6,
+      -14.2,
+      6300
+     ],
+     "t": [
+      0.2,
+      0,
+      3250
+     ],
+     "hfov": 56
+    },
+    "air": [
+     {
+      "id": "d-xyz",
+      "t": "@d1>Place three: at an airport, where the airspace B, C, D or E begins at the ground.-0.16",
+      "grow": 1.4
+     }
+    ],
+    "planes": {
+     "you": {
+      "k": 1.4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2.6,
+         -1.4,
+         4900
+        ],
+        "hdg": 80
+       },
+       {
+        "t": 24,
+        "p": [
+         1.6,
+         -0.8,
+         4900
+        ],
+        "hdg": 80
+       }
+      ],
+      "drop": true,
+      "t": [
+       "@d1>Place three: at an airport, where the airspace B, C, D or E begins at the ground. Think of a can around the airport. And here is the trap.-0.26",
+       null
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@d1>Place three:-0.06",
+       "@d1>Place three: at an airport, where the airspace B, C, D or E begins at the ground. Think of a can around the airport.+0.04"
+      ],
+      "text": "3: B, C, D or E from the ground up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Place three: at an airport, where the airspace B, C, D or E begins at the ground. Think of a can around the airport. And here is the trap. You are high above the lid of the can. Is it allowed now?-0.06",
+       "@end"
+      ],
+      "text": "Also not above the lid",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Place three: at an airport, where the airspace B, C, D or E begins at the ground. Think of a can around the airport. And here is the trap. You are high above the lid of the can. Is it allowed now? No. The rule looks at the edge on the map, not at the lid.",
+     "cite": [
+      "cfr-91-303"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "4: near an airway",
+   "about": "A drawing from above: the blue line of an airway, 4 nautical miles to both sides",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"0\" width=\"1920\" height=\"1080\" fill=\"#CFE0B5\"/><path d=\"M0 120L520 0H0ZM700 1080L1100 760L1500 1080ZM1400 0L1920 240V0Z\" fill=\"#BFD6A0\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And place four: near an airway. This is a road in the sky. Many airplanes fly on it. On your chart, it is a blue line.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"0\" y=\"260\" width=\"1920\" height=\"600\" fill=\"#1D5FA8\" fill-opacity=\".2\"/><path d=\"M0 260H1920M0 860H1920\" stroke=\"#1D5FA8\" stroke-width=\"6\" stroke-dasharray=\"26 18\"/><g stroke=\"#14181B\" stroke-width=\"8\" fill=\"none\"><path d=\"M1560 552V272M1540 300L1560 270L1580 300\"/><path d=\"M1560 568V848M1540 820L1560 850L1580 820\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>And place four: near an airway. This is a road in the sky. Many airplanes fly on it. On your chart,-0.16",
+       "@end"
+      ],
+      "svg": "<path d=\"M0 560H1920\" stroke=\"#1D5FA8\" stroke-width=\"12\"/><g transform=\"translate(330 560)\"><rect x=\"-74\" y=\"-34\" width=\"148\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#1D5FA8\" stroke-width=\"6\"/><text y=\"17\" text-anchor=\"middle\" font-family=\"Archivo\" font-weight=\"800\" font-size=\"46\" fill=\"#1D5FA8\">V90</text></g>"
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@e1>And place four: near an airway. This is a road in the sky.-0.36",
+       null
+      ],
+      "svg": "<g transform=\"scale(0.95)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 420,
+        "y": 612,
+        "rot": 90
+       },
+       {
+        "t": "@end",
+        "x": 1330,
+        "y": 612,
+        "rot": 90
+       }
+      ],
+      "lin": true
+     },
+     {
+      "type": "sprite",
+      "t": [
+       "@e1>And place four: near an airway. This is a road in the sky.+0.34",
+       null
+      ],
+      "svg": "<g transform=\"scale(0.95)\"><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M0-52c6 0 9 8 9 22v10l58 18v13L9 4v26l18 13v9L0 45l-27 7v-9l18-13V4l-58 7V-2L-9-20v-10c0-14 3-22 9-22z\" fill=\"#FF5E1A\" stroke=\"#14181B\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/></g>",
+      "keys": [
+       {
+        "t": 0,
+        "x": 1500,
+        "y": 508,
+        "rot": 270
+       },
+       {
+        "t": "@end",
+        "x": 560,
+        "y": 508,
+        "rot": 270
+       }
+      ],
+      "lin": true
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And place four:-0.06",
+       "@e1>And place four: near an airway. This is a road in the sky. Many airplanes fly on it. On your chart, it is a blue line.+0.04"
+      ],
+      "text": "4: near an airway",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>And place four: near an airway. This is a road in the sky. Many airplanes fly on it. On your chart, it is a blue line. From its middle, stay more than-0.06",
+       "@end"
+      ],
+      "text": "4 NM",
+      "xy": [
+       1690,
+       420
+      ],
+      "kind": "big hot",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@e1>And place four: near an airway. This is a road in the sky. Many airplanes fly on it. On your chart, it is a blue line. From its middle, stay more than {4|four} nautical miles away,-0.06",
+       "@end"
+      ],
+      "text": "4 NM",
+      "xy": [
+       1690,
+       700
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And place four: near an airway. This is a road in the sky. Many airplanes fly on it. On your chart, it is a blue line. From its middle, stay more than {4|four} nautical miles away, on both sides. So wide is the airway itself.",
+     "cite": [
+      "cfr-91-303",
+      "ifh-1"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Yes, there are no people; No. The answer: No",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       20,
+       -190,
+       236
+      ],
+      "look": [
+       40,
+       0,
+       205
+      ],
+      "fov": 48
+     }
+    ],
+    "acts": [
+     {
+      "id": "bi",
+      "fly": "roll",
+      "p": [
+       -30,
+       0,
+       210
+      ],
+      "hdg": 90,
+      "t0": 9,
+      "T": 6,
+      "v": 11,
+      "size": 3
+     }
+    ],
+    "you": false,
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>Under you are only fields. The middle of an airway is {3|three} nautical miles away. May you fly a loop here?-0.06",
+        "text": "Yes, there are no people"
+       },
+       {
+        "t": "@g1>Under you are only fields. The middle of an airway is {3|three} nautical miles away. May you fly a loop here? Yes, there are no people?-0.06",
+        "text": "No"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Under you are only fields. The middle of an airway is {3|three} nautical miles away. May you fly a loop here? Yes, there are no people? Or no?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "No. You are too near to the airway. It must be more than {4|four}. Next: how high you must be.",
+     "cite": [
+      "cfr-91-303"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and models (no AI footage). The biplane, the people and the parachutes are drawn larger than in real life. The voices are computer voices (Kokoro)."
+}

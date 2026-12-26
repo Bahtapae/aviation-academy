@@ -3,7 +3,7 @@
 // Nobody judges the answer: the page looks for words when it has a text (typed, or written down by the browser's own speech
 // recognition, which the student has to turn on), and the student can change every tick.
 // Saved in this browser: aviation-academy-oral-v1 = { seen: { id: time }, run: the open exam, hist: the finished ones, mute, mic }
-import { esc, $, $$, get, set, plural, shuffle, NOTICE, day, srcHTML, learnHTML } from './lib.js';
+import { esc, $, $$, get, set, plural, shuffle, NOTICE, day, srcHTML, videoHref, secOf, Q, questionHTML } from './lib.js';
 import { hits } from './hear.js';
 import { wrong, right, load as mistakes } from './store.js';
 
@@ -66,20 +66,20 @@ function start() {
 const kindName = (k) => (k === 'short' ? 'Short exam' : k === 'long' ? 'Long exam' : topicOf[k]?.name || 'Exam'), pc = (a, b) => (b ? Math.round((100 * a) / b) : 0);
 
 // ---------- the exam ----------
-const bar = (r) => `<div class="pt-bar"><b>Question ${r.at + 1} <span>of ${r.ids.length}</span></b><span class="pt-time or-topic">${esc(topicOf[byId[r.ids[r.at]].t].name)}</span><button class="btn small ghost" type="button" data-go="mute" aria-pressed="${S.mute}">${S.mute ? 'Voice is off' : 'Voice is on'}</button><button class="btn small ghost" type="button" data-go="pause">Pause</button></div>`;
+const head = (r) => Q.top({ n: r.at + 1, of: r.ids.length, done: Object.keys(r.res).length, extra: `<span class="qc-from">${esc(topicOf[byId[r.ids[r.at]].t].name)}</span><button type="button" data-go="mute" aria-pressed="${S.mute}">${S.mute ? 'Voice is off' : 'Voice is on'}</button>`, stop: 'data-go="pause"' });
+const learn = (q) => { const v = D.v[q.v]; return Q.learn([v.go && { t: `Section ${secOf(v.s).n}, ${secOf(v.s).title}`, href: v.go }, { t: `Video: ${v.t}`, href: videoHref(D, q.v) }]); };
+const sources = (q) => `${srcHTML(q.src, q.e)}${q.also ? `<p class="qc-src">Also: ${q.also.map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(', ')}</p>` : ''}`;
 function hello() {
-  exam(true); box.innerHTML = `<div class="or-room">${picture('listen')}<div class="or-side"><h2 class="ms-q" tabindex="-1">${HELLO.split('. ').slice(0, 2).join('. ')}.</h2><p>${HELLO.split('. ').slice(2).join('. ')}</p><p class="btn-row"><button class="btn go big" type="button" data-go="ask">I am ready</button></p></div></div>`;
-  $('.ms-q', box).focus({ preventScroll: true }); top(); say('hello');
+  exam(true); box.innerHTML = `<div class="or-room">${picture('listen')}<section class="qc rd-card or-side"><h2 class="qc-q" tabindex="-1">${HELLO.split('. ').slice(0, 2).join('. ')}.</h2><p class="pt-say">${HELLO.split('. ').slice(2).join('. ')}</p>${Q.foot(Q.button('I am ready', 'data-go="ask"'))}</section></div>`;
+  $('.qc-q', box).focus({ preventScroll: true }); top(); say('hello');
 }
 function ask() {
   const r = S.run, q = byId[r.ids[r.at]]; exam(true); if (r.res[q.id]) return look(false);
-  box.innerHTML = `${bar(r)}<div class="or-room">${picture('listen')}<div class="or-side"><h2 class="ms-q" tabindex="-1">${esc(q.q)}</h2>${q.d ? `<pre class="pt-data">${esc(q.d)}</pre>` : ''}
-    <p class="or-hear"><button class="link-btn" type="button" data-hear="${q.id}q">Hear the question again</button></p>
-    <p class="or-now"><b>Now answer out loud.</b> Say everything that you know about it.</p>
-    <div class="or-write">${Rec ? '<p><button class="btn small ghost or-mic" type="button" data-go="mic" aria-pressed="false">Write down what I say</button></p><p class="or-micnote" role="status"></p>' : ''}
-      <label for="or-said">${Rec ? 'Or type your answer.' : 'If you like, type your answer.'} With a text the page can look for the points by itself.</label><textarea id="or-said" rows="4" spellcheck="false">${esc(r.draft || '')}</textarea></div>
-    <p class="btn-row"><button class="btn go big" type="button" data-go="look">I have answered</button><button class="btn ghost" type="button" data-go="dunno">I do not know it</button></p></div></div>`;
-  micShow(); $('#or-said', box).addEventListener('input', (e) => { heard = e.target.value; }); $('.ms-q', box).focus({ preventScroll: true }); top();
+  box.innerHTML = `<div class="or-room">${picture('listen')}<section class="qc rd-card or-side" aria-labelledby="qtext">${head(r)}${questionHTML(q)}
+    ${Q.todo('Say your answer out loud. Say everything that you know about it.')}<p class="or-hear"><button class="qc-link" type="button" data-hear="${q.id}q">Hear the question again</button></p>
+    <div class="or-write"><label for="or-said">${Rec ? 'You can also type your answer, or let the browser write it down.' : 'You can also type your answer.'} Then the page looks for the points by itself.</label><textarea id="or-said" rows="3" spellcheck="false">${esc(r.draft || '')}</textarea>${Rec ? '<p><button class="or-mic" type="button" data-go="mic" aria-pressed="false">Write down what I say</button></p><p class="or-micnote" role="status"></p>' : ''}</div>
+    ${Q.foot(`${Q.button('I do not know it', 'data-go="dunno"', { main: false })}${Q.button('I have answered', 'data-go="look"')}`)}</section></div>`;
+  micShow(); $('#or-said', box).addEventListener('input', (e) => { heard = e.target.value; }); $('.qc-q', box).focus({ preventScroll: true }); top();
   say(`${q.id}q`, { then: () => { if (S.mic && Rec) micOn(); } }); new Image().src = `${DIR}examiner/notes.webp`;
 }
 function answered(dunno) {
@@ -88,15 +88,14 @@ function answered(dunno) {
 }
 function look(first) {
   const r = S.run, q = byId[r.ids[r.at]], a = r.res[q.id]; hush();
-  box.innerHTML = `${bar(r)}<div class="or-room done">${picture('notes')}<div class="or-side"><h2 class="ms-q" tabindex="-1">${esc(q.q)}</h2>
-    <h3>What a good answer has in it</h3><p class="or-how">${a.by === 'words' ? 'The page looked for these points in your words. It can be wrong. Change a tick where it is.' : a.by === 'none' ? 'Read the points. Next time you know them.' : 'Tick every point that you said. Be strict with yourself.'}</p>
+  box.innerHTML = `<div class="or-room done">${picture('notes')}<section class="qc rd-card or-side" aria-labelledby="qtext">${head(r)}${questionHTML(q)}
+    <h3 class="or-h">What a good answer has in it</h3><p class="or-how">${a.by === 'words' ? 'The page looked for these points in your words. It can be wrong. Change a tick where it is.' : a.by === 'none' ? 'Read the points. Next time you know them.' : 'Tick every point that you said. Be strict with yourself.'}</p>
     <ul class="or-points">${q.p.map((p, i) => `<li><label><input type="checkbox" data-p="${i}" ${a.got[i] ? 'checked' : ''}><span>${esc(p.t)}</span></label></li>`).join('')}</ul>
-    <p class="or-count" role="status"></p></div>
-    <div class="or-more">${a.said ? `<h3>What you said</h3><blockquote class="or-said">${esc(a.said)}</blockquote>` : ''}
-      <h3>A good answer</h3><div class="ms-show"><p>${esc(q.g)}</p></div><p class="or-hear"><button class="link-btn" type="button" data-hear="${q.id}a">Hear the good answer</button></p>
-      ${srcHTML(q.src, q.e)}${q.also ? `<p class="rd-src">Also: ${q.also.map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(', ')}</p>` : ''}${learnHTML(D, q)}
-      <div class="pt-nav"><button class="btn go" type="button" data-go="next">${r.at + 1 < r.ids.length ? 'Next question' : 'See how it went'}</button></div></div></div>`;
-  count(); if (first) { $('.ms-q', box).focus({ preventScroll: true }); top(); }
+    <p class="or-count" role="status"></p>
+    ${a.said ? `<h3 class="or-h">What you said</h3><blockquote class="or-said">${esc(a.said)}</blockquote>` : ''}
+    <section class="qc-model"><h3>A good answer</h3><p>${esc(q.g)}</p><p class="or-hear"><button class="qc-link" type="button" data-hear="${q.id}a">Hear the good answer</button></p></section>
+    ${learn(q)}${sources(q)}${Q.foot(Q.button(r.at + 1 < r.ids.length ? Q.WORDS.next : Q.WORDS.last, 'data-go="next"'))}</section></div>`;
+  count(); if (first) { $('.qc-q', box).focus({ preventScroll: true }); top(); }
 }
 function count() {
   const a = S.run.res[S.run.ids[S.run.at]], miss = a.got.filter((g) => !g).length;
@@ -119,7 +118,7 @@ function finish() {
   box.innerHTML = `<div class="pt-score or-score"><div><h2 tabindex="-1">You said</h2><p class="pt-big">${got} of ${of}</p><p>points of a good answer, in ${plural(done.ids.length, 'question')}. That is ${pc(got, of)} percent.</p></div>${picture('listen')}</div>
     <p class="pt-next">${weak.length ? `Work on ${weak.length > 1 ? 'these subjects' : 'this subject'} next: <b>${esc(weak.join(', '))}</b>.` : got === of ? 'Nothing was missing. Try the subjects that did not come today.' : 'No subject was weak. Look at the points below that were missing.'} ${bad.length ? `${plural(bad.length, 'question')} with two or more missing points ${bad.length === 1 ? 'is' : 'are'} on <a href="mistakes/">your list of mistakes</a>.` : ''}</p>
     <h2>By subject</h2><ul class="pt-topics or-bars">${D.topics.filter((t) => by[t.id]).map((t) => { const [g, n] = by[t.id]; return `<li class="${g / n < .6 ? 'weak' : ''}"><span>${esc(t.name)}</span><span class="b"><i style="width:${pc(g, n)}%"></i></span><span class="r">${g} of ${n}</span></li>`; }).join('')}</ul>
-    <h2>Question by question</h2><ul class="ms-list">${done.ids.map((id) => { const q = byId[id], a = done.res[id], miss = q.p.filter((_, i) => !a.got[i]); return `<li><details><summary><span class="q">${esc(q.q)}</span><span class="w">${q.p.length - miss.length} of ${q.p.length}</span></summary><div class="ms-more">${miss.length ? `<p><b>You left out:</b></p><ul class="or-miss">${miss.map((p) => `<li>${esc(p.t)}</li>`).join('')}</ul>` : '<p>Nothing was missing.</p>'}<div class="ms-show"><p>${esc(q.g)}</p></div>${srcHTML(q.src, q.e)}${learnHTML(D, q)}</div></details></li>`; }).join('')}</ul>
+    <h2>Question by question</h2><ul class="ms-list">${done.ids.map((id) => { const q = byId[id], a = done.res[id], miss = q.p.filter((_, i) => !a.got[i]); return `<li><details><summary><span class="q">${esc(q.q)}</span><span class="w">${q.p.length - miss.length} of ${q.p.length}</span></summary><div class="ms-more">${miss.length ? `<p><b>You left out:</b></p><ul class="or-miss">${miss.map((p) => `<li>${esc(p.t)}</li>`).join('')}</ul>` : '<p>Nothing was missing.</p>'}<div class="qc" data-done><section class="qc-model"><h3>A good answer</h3><p>${esc(q.g)}</p></section>${learn(q)}${sources(q)}</div></div></details></li>`; }).join('')}</ul>
     <p class="btn-row"><button class="btn go" type="button" data-kind="${done.kind}">${topicOf[done.kind] ? 'The same subject again' : 'Next exam, other questions'}</button><button class="btn ghost" type="button" data-go="home">Back to the start</button></p>`;
   $('h2', box).focus({ preventScroll: true }); top(); say('bye');
 }
@@ -135,6 +134,7 @@ box.addEventListener('click', (e) => {
   if (go === 'mic') { if (wantRec) micOff(); else { if (speaking) { hush(); face('listen'); } S.mic = true; save(); micOn(); } }
 });
 box.addEventListener('change', (e) => { const p = e.target.dataset?.p; if (p == null) return; S.run.res[S.run.ids[S.run.at]].got[+p] = e.target.checked; save(); count(); });
+Q.keys();
 addEventListener('pagehide', () => { const t = $('#or-said', box); if (t && S.run) { S.run.draft = t.value; save(); } });
 window.AAOral = { state: S, get data() { return D; } };
 

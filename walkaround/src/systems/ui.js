@@ -9,6 +9,8 @@ import { BANK } from './bank.js';
 import { DOCS, SECTIONS, PASSAGES, passage, search, cite, LINKS } from './handbook.js';
 import { DIAGRAMS, KIND, diagramSVG, makeQ } from './diagrams.js';
 import { passLine } from '../passline.js';
+import * as Q from '../../../assets/ready/qcard.js';
+import * as TF from '../../../assets/ready/testfacts.js';
 
 const KEY = 'aviation-academy-systems-v1';
 const REC = /[?&]rec=1\b/.test(location.search);
@@ -48,6 +50,8 @@ const CTL = {
   leak: { label: 'Scenario', kind: 'btn', scenario: true, text: (S, st) => (st.leak ? 'Oil is leaking…' : 'Start the oil leak'), run: (S, st) => { st.leak = true; }, tick: (S, st, dt) => { if (st.leak && !S.frozen) S.k.oilQt = Math.max(1.5, S.k.oilQt - dt * 0.5 * S.timeScale / 6); } },
   climb: { label: 'Elevator', kind: 'btn', text: (S, st) => (S.air.vs > 0 ? 'Climbing at 500 ft/min…' : `Climb ${st.climbFt || 300} feet`), run: (S, st) => { if (S.air.vs) return; S.air.vs = 500; S.air.levelAt = S.air.altTrue + (st.climbFt || 300); } },
   icePitot: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.k.pitotIn ? 'Pitot inlet and drain hole blocked' : 'Ice blocks the pitot inlet and drain hole'), run: (S) => { S.k.pitotIn = true; S.k.pitotDrain = true; } },
+  failAhrs: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.gl.ahrs ? 'Stop the AHRS' : 'The AHRS has stopped'), run: (S) => { S.gl.ahrs = false; } },
+  failPfd: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.gl.pfd ? 'Switch the left screen off' : 'The left screen is dark'), run: (S) => { S.gl.pfd = false; } },
   failVac: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.k.pumpL || S.k.pumpR ? 'Fail both vacuum pumps' : 'Both vacuum pumps failed'), run: (S) => { S.k.pumpL = false; S.k.pumpR = false; } },
   pause: { label: 'Picture', kind: 'btn', text: (S) => (S.frozen ? 'Resume' : 'Pause the picture'), run: (S) => S.freeze(!S.frozen) },
   crack: { label: 'Scenario', kind: 'btn', scenario: true, text: (S) => (S.k.crack ? 'The muffler is cracked' : 'Crack the muffler'), run: (S) => { S.k.crack = true; } },
@@ -63,6 +67,7 @@ export function createUI(A, S) {
   // =================================================================== the schematic card
   let dg = null;     // { id, root, q, d }
   function showDiagram(id, { quiz = false } = {}) {
+    dgEl.classList.toggle('big', !!DIAGRAMS[id]?.big);
     if (!id || !DIAGRAMS[id]) { dg = null; dgEl.hidden = true; dgEl.innerHTML = ''; layout(); return; }
     if (dg && dg.id === id) { dg.root.classList.toggle('quiz', quiz); return; }
     const d = DIAGRAMS[id];
@@ -107,31 +112,34 @@ export function createUI(A, S) {
     if (!dgEl.hidden) {
       if (phone) {
         // on a phone the card, the airplane and the lesson sheet share the height: the card's drawing shrinks so the
-        // airplane keeps at least about 170 px between the card and the sheet (the sheet is at most 42% of the screen)
+        // airplane keeps about 170 px where there is room. A question comes first: it may be taller, and then the whole drawing
+        // still stands above it
         Object.assign(dgEl.style, { left: '8px', right: '8px', top: t.bottom + 6 + 'px', bottom: 'auto', maxHeight: '' });
         const svg = dgEl.querySelector('svg'); if (svg && !dgEl.classList.contains('min')) {
           svg.style.maxHeight = ''; const sheetTop = innerHeight - Math.min(innerHeight * 0.42, 400) - 8, natural = svg.getBoundingClientRect().height;
-          const room = sheetTop - 12 - 170 - (dgEl.getBoundingClientRect().bottom - natural);
+          const above = dgEl.getBoundingClientRect().bottom - natural, sheet = panel.hidden ? innerHeight : panel.getBoundingClientRect().top, room = Math.min(sheetTop - 12 - 170, Math.max(sheet - 6, above + 120)) - above;
           svg.style.maxHeight = Math.round(Math.max(120, Math.min(natural, room))) + 'px';
         }
       }
-      else { const pr = panel.hidden ? null : panel.getBoundingClientRect(); Object.assign(dgEl.style, { left: '14px', right: 'auto', top: t.bottom + 8 + 'px', bottom: 'auto', width: '' }); if (pr && pr.left < 460) dgEl.style.width = Math.max(240, pr.left - 40) + 'px'; }
+      else { const pr = panel.hidden ? null : panel.getBoundingClientRect(); Object.assign(dgEl.style, { left: '14px', right: 'auto', top: t.bottom + 8 + 'px', bottom: 'auto', width: '' }); if (dg?.d.big) dgEl.style.width = Math.min(780, (pr ? pr.left : innerWidth) - 28, (innerHeight - t.bottom - 120) * 1.55) + 'px'; else if (pr && pr.left < 460) dgEl.style.width = Math.max(240, pr.left - 40) + 'px'; }
     }
   }
   addEventListener('resize', layout);
+  // on a phone the sheet grows when an answer comes: the drawing makes room for it
+  if (window.ResizeObserver) new ResizeObserver(() => { if (innerWidth <= 760 && !panel.hidden) layout(); }).observe(panel);
   function say(text, ms = 3600) { toast.textContent = text; toast.hidden = false; toastT = ms / 1000; }
 
   // =================================================================== start card and lesson list
-  function clearAll() { closeBook(true); A.clear(); S.freeze(false); S.timeScale = 1; showDiagram(null); panel.classList.remove('qmode'); document.body.classList.remove('qm', 'study'); }
+  function clearAll() { closeBook(true); A.clear(); S.freeze(false); S.timeScale = 1; showDiagram(null); panel.classList.remove('qmode', 'qc-panel', 'qc-mid'); document.body.classList.remove('qm', 'study'); }
   function showStart() {
     mode = 'start'; cur = null; test = null; savedTest = null; clearAll(); S.setup('cold'); A.view('hero');
     panel.hidden = true; start.hidden = false;
     const p = load(), done = LESSONS.filter((l) => p.lessons?.[l.id]?.done).length;
     start.innerHTML = `<figure class="app-cover" style="--sky:#39454F"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 4</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
       <p>The Cessna 172S on the ramp, with its systems working. Switch things on in the cockpit, follow what happens behind the panel, and check it in the handbook: electrical, engine, fuel, starting, oil, pitot-static, instruments, flaps and brakes, cabin heat, and the manuals themselves.</p>
-      <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Ten lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.best ? `Best ${p.best.right} of ${p.best.of}` : 'New situations, shuffled'}</small></button></div>`;
+      <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Eleven lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : TF.line('systems')}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
     $('#go-study').onclick = () => { const p2 = load(); if (!Object.keys(p2.lessons || {}).length) return openLesson('elec', 0); showMenu(); };
-    $('#go-test').onclick = () => startTest();
+    $('#go-test').onclick = () => (resumeTest() || startTest()); if (p.run) $('#new-test').onclick = () => startTest();
     layout(); history.replaceState(null, '', location.pathname + location.search);
   }
   function showMenu() {
@@ -202,6 +210,7 @@ export function createUI(A, S) {
   // ---------- the panel ----------
   const termHTML = (html) => String(html || '').replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, k, t) => `<button type="button" class="term${cur.tk?.seen?.has(k) ? ' seen' : ''}" data-term="${k}">${t}</button>`);
   function renderLesson() {
+    panel.classList.add('qc-panel'); panel.classList.remove('qc-mid');
     const { L, mi } = cur, M = L.moments[mi], n = L.moments.length;
     const isCh = L === CHALLENGE;
     const strip = `<ol class="moments" aria-label="Moments of this lesson">${L.moments.map((m, i) => `<li><button type="button" title="${esc(MOMENT_HELP[m.k] || '')}" data-moment="${i}" class="${i < mi || (i === mi && cur.finished) ? 'done' : i === mi ? 'now' : ''}" ${i <= mi || load().lessons?.[L.id]?.m > i ? '' : 'disabled'} aria-current="${i === mi ? 'step' : 'false'}">${esc(MOMENT_NAMES[m.k] || m.title)}</button></li>`).join('')}</ol>`;
@@ -227,44 +236,46 @@ export function createUI(A, S) {
   function condsHTML() { const M = cur.L.moments[cur.mi]; let list = []; try { list = M.conds ? M.conds(S, cur.st) : []; } catch { list = []; } return list.map((c) => `<li>${esc(c)}</li>`).join(''); }
   const srcLink = (id) => { const p = passage(id); if (!p) return esc(id); const d = DOCS[p.doc], href = p.link ? LINKS[p.link] : d.link; const t = `${d.name} (${d.ver}), p. ${p.page}: ${p.title}`; return `<button type="button" class="linkish" data-src="${id}">${esc(t)}</button>${href ? ` <a href="${href}" target="_blank" rel="noopener">(open)</a>` : ''}`; };
 
-  // the yellow "Your task" box: what to do now (bold) and how to do it (small), the same on every task and in Section 6
-  const TB = (kind, main, how, { id = '', label = 'Your task' } = {}) => `<div class="taskbox"><span class="tl">${label}${kind ? ' · ' + kind : ''}</span><b${id ? ` id="${id}"` : ''}>${main}</b>${how ? `<small>${how}</small>` : ''}</div>`;
-  const onWhat = () => `on the airplane${dg ? ' or on the diagram' : ''}`;
+  // a task: what is asked (big) and what to do (the line with the hand), as on every question of the course
+  const TB = (main, how, { id = '', label = '' } = {}) => `${label ? `<p class="qc-step">${label}</p>` : ''}${Q.ask(main, { id, html: true, tag: 'h3' })}${Q.todo(how, true)}`;
+  // what an "explore" task tells about each part, and where a part can be clicked (the glass cockpit is only on its drawing)
+  const lab2 = (T) => T.lab || ['Information from', 'Power'];
+  const onWhat = () => (dg?.d.big ? 'on the picture' : `on the airplane${dg ? ' or on the diagram' : ''}`);
   function taskHTML() {
     const T = curTask(); if (!T) return '';
     const tk = cur.tk;
     if (T.t === 'predict') {
       const sel = tk.sel || new Set();
-      const how = T.multi ? (nextDo() ? 'Choose every answer you expect (more than one can be right). Then do the step under the answers to see what really happens.' : 'Choose every answer you expect.') : 'Choose one answer. It locks in your prediction, and then you see what really happens.';
-      return `<div class="task" role="group" aria-labelledby="tq">${TB('Predict', esc(T.q), how, { id: 'tq' })}
-        <div class="choices-q">${T.choices.map((c, i) => `<button type="button" data-pchoice="${i}" aria-pressed="${sel.has(i)}"><b>${LETTERS[i]}</b><span>${esc(c)}</span></button>`).join('')}</div></div>${T.multi ? nextDoHTML() : ''}`;
+      const how = T.multi ? (nextDo() ? 'Choose every answer you expect (more than one can be right). Then do the step under the answers to see what really happens.' : 'Choose every answer you expect.') : 'What do you think? Pick one answer. Then you see what really happens.';
+      return `<div class="task qc" role="group" aria-labelledby="tq">${TB(esc(T.q), how, { id: 'tq' })}
+        ${Q.answers(T.choices.map((c, i) => ({ t: c, k: i })), { at: 'data-pchoice', picked: sel, label: 'tq', multi: T.multi })}</div>${T.multi ? nextDoHTML() : ''}`;
     }
     if (T.t === 'do') return doHTML(T);
     if (T.t === 'pick') {
-      return `<div class="task">${TB('Find it', T.ask, T.show ? 'It is highlighted on the airplane. Click it there, or choose it in the list below.' : `Click it ${onWhat()}, or choose it in the list below.`)}
-        <div class="cands">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.wrong.has(id) ? 'wrong' : tk.picked.has(id) ? 'right' : ''}">${esc(c.label)}</button>`).join('')}</div><div id="tfb">${tk.fb || ''}</div></div>`;
+      return `<div class="task qc">${TB(T.ask, T.show ? 'It is highlighted on the airplane. Click it there, or choose it in the list below.' : `Click it ${onWhat()}, or choose it in the list below.`)}
+        <div class="cands qc-chips">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.wrong.has(id) ? 'wrong' : tk.picked.has(id) ? 'right' : ''}">${esc(c.label)}</button>`).join('')}</div><div id="tfb">${tk.fb || ''}</div></div>`;
     }
     if (T.t === 'explore') {
       const last = tk.last ? T.cands[tk.last] : null;
-      return `<div class="task">${TB('Explore', T.ask, `Choose each one in the list below or ${onWhat()}. ${T.need.filter((x) => tk.seen.has(x)).length} of the ${T.need.length} needed so far.`)}<div class="cands">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.seen.has(id) ? 'done' : ''}">${esc(c.label)}</button>`).join('')}</div>
-        ${last ? `<div class="pred"><b>${esc(last.label)}</b><br>Information from: ${esc(last.info)}<br>Power: ${esc(last.power)}</div>` : ''}</div>`;
+      return `<div class="task qc">${TB(T.ask, `Choose each one in the list below or ${onWhat()}. ${T.need.filter((x) => tk.seen.has(x)).length} of the ${T.need.length} needed so far.`)}<div class="cands qc-chips">${Object.entries(T.cands).map(([id, c]) => `<button type="button" data-cand="${id}" class="${tk.seen.has(id) ? 'done' : ''}">${esc(c.label)}</button>`).join('')}</div>
+        ${last ? `<div class="pred"><b>${esc(last.label)}</b><br>${lab2(T)[0]}: ${esc(last.info)}<br>${lab2(T)[1]}: ${esc(last.power)}</div>` : ''}</div>`;
     }
-    if (T.t === 'terms') { const keys = Object.keys(cur.L.moments[cur.mi].terms); return `<div class="task">${TB('Learn the words', 'Choose each underlined word in the text above.', `Each one is shown on the airplane${dg ? ' and on the diagram' : ''}. ${keys.filter((k) => tk.seen.has(k)).length} of ${keys.length} done.`)}</div>`; }
+    if (T.t === 'terms') { const keys = Object.keys(cur.L.moments[cur.mi].terms); return `<div class="task qc">${TB('Choose each underlined word in the text above.', `Each one is shown ${dg?.d.big ? 'on the picture' : `on the airplane${dg ? ' and on the diagram' : ''}`}. ${keys.filter((k) => tk.seen.has(k)).length} of ${keys.length} done.`)}</div>`; }
     if (T.t === 'trace') {
       const names = T.names || {}, ids = shuffle(Object.keys(names)), done = T.order.slice(0, tk.seq);
       tk.btnOrder = tk.btnOrder || ids;
-      return `<div class="task">${TB('Follow the path', esc(T.ask), `Choose them one at a time, in order: on the diagram${T.parts ? ', on the airplane' : ''} or in the list below. ${tk.seq} of ${T.order.length} done.`)}
-        <div class="cands">${tk.btnOrder.map((id) => `<button type="button" data-trace="${id}" class="${done.includes(id) ? 'done' : ''}" ${done.includes(id) ? 'disabled' : ''}>${esc(names[id])}</button>`).join('')}</div>${done.length ? `<p class="hint">So far: ${done.map((d) => esc(names[d])).join(', ')}</p>` : ''}</div>`;
+      return `<div class="task qc">${TB(esc(T.ask), `Choose them one at a time, in order: on the ${dg?.d.big ? 'picture' : 'diagram'}${T.parts ? ', on the airplane' : ''} or in the list below. ${tk.seq} of ${T.order.length} done.`)}
+        <div class="cands qc-chips">${tk.btnOrder.map((id) => `<button type="button" data-trace="${id}" class="${done.includes(id) ? 'done' : ''}" ${done.includes(id) ? 'disabled' : ''}>${esc(names[id])}</button>`).join('')}</div>${done.length ? `<p class="hint">So far: ${done.map((d) => esc(names[d])).join(', ')}</p>` : ''}</div>`;
     }
     if (T.t === 'choice') {
       const sel = tk.sel || new Set();
-      return `<div class="task" role="group" aria-labelledby="tq">${TB('Check yourself', esc(T.q), T.multi ? 'Choose all that apply, then press Check.' : 'Choose one answer.' + (T.book ? ' The handbook is open to you.' : ''), { id: 'tq' })}
-        <div class="choices-q">${T.choices.map((c, i) => `<button type="button" data-cchoice="${i}" aria-pressed="${sel.has(i)}"><b>${LETTERS[i]}</b><span>${esc(c)}</span></button>`).join('')}</div>
-        ${T.multi ? '<div class="foot" style="position:static;margin:8px 0 0;padding:0;background:none"><button class="primary" data-act="checkmulti">Check</button></div>' : ''}${T.book ? '<p><button type="button" data-act="booktoc">Open the handbook</button></p>' : ''}</div>`;
+      return `<div class="task qc" role="group" aria-labelledby="tq">${TB(esc(T.q), T.multi ? Q.TODO.many : Q.TODO.one + (T.book ? ' The handbook is open to you.' : ''), { id: 'tq' })}
+        ${Q.answers(T.choices.map((c, i) => ({ t: c, k: i })), { at: 'data-cchoice', picked: sel, label: 'tq', multi: T.multi })}
+        ${T.multi ? '<div class="qc-check"><button class="primary" data-act="checkmulti">Check</button></div>' : ''}${T.book ? '<p><button type="button" data-act="booktoc">Open the handbook</button></p>' : ''}</div>`;
     }
-    if (T.t === 'book') return `<div class="task">${TB('Look it up', esc(T.ask), T.guided ? 'Press “Open the handbook”. This first look-up is guided, one step at a time.' : 'Press “Open the handbook”, then use its contents or the search box.')}<p><button type="button" class="primary" data-act="booktask">Open the handbook</button></p></div>`;
+    if (T.t === 'book') return `<div class="task qc">${TB(esc(T.ask), T.guided ? 'Press “Open the handbook”. This first look-up is guided, one step at a time.' : 'Press “Open the handbook”, then use its contents or the search box.')}<p><button type="button" class="primary" data-act="booktask">Open the handbook</button></p></div>`;
     if (T.t === 'match') {
-      return `<div class="task">${TB('Match', esc(T.ask), 'For each line, choose the answer that goes with it.')}${T.items.map(([q, a], i) => `<div class="cw"><span>${esc(q)}</span><div class="seg" role="group" aria-label="${esc(q)}">${T.options.map((o) => `<button type="button" data-match="${i}:${o}" aria-pressed="${tk.match?.[i] === o}" class="${tk.match?.[i] === o ? (o === a ? 'right' : 'wrong') : ''}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;
+      return `<div class="task qc">${TB(esc(T.ask), 'For each line, choose the answer that goes with it.')}${T.items.map(([q, a], i) => `<div class="cw"><span>${esc(q)}</span><div class="seg" role="group" aria-label="${esc(q)}">${T.options.map((o) => `<button type="button" data-match="${i}:${o}" aria-pressed="${tk.match?.[i] === o}" class="${tk.match?.[i] === o ? (o === a ? 'right' : 'wrong') : ''}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;
     }
     return '';
   }
@@ -273,7 +284,7 @@ export function createUI(A, S) {
   function doHTML(T, early = false) {
     const steps = T.steps ? `<ol class="sub">${T.steps.map((s, i) => `<li class="${i < cur.tk.step ? 'ok' : i === cur.tk.step ? 'now' : ''}">${esc(s.ask)}</li>`).join('')}</ol>` : '';
     const n = [].concat(T.ctl || []).length, how = `${T.steps ? 'Work through the steps in order. ' : ''}Use the ${n > 1 ? 'controls' : 'control'} below${CTL_PARTS(T) ? ', or click it on the airplane' : ''}. The lesson goes on by itself once it has happened.`;
-    return `<div class="task${early ? ' early' : ''}">${TB('Try it', T.ask, how, { label: early ? 'Then' : 'Your task' })}${steps}<div class="ctls">${[].concat(T.ctl || []).map((id) => ctlHTML(id)).join('')}</div></div>`;
+    return `<div class="task qc${early ? ' early' : ''}">${TB(T.ask, how, { label: early ? 'Then' : '' })}${steps}<div class="ctls">${[].concat(T.ctl || []).map((id) => ctlHTML(id)).join('')}</div></div>`;
   }
   const CTL_PARTS = (T) => [].concat(T.ctl || []).some((id) => CTL[id]?.parts);
   function ctlHTML(id) {
@@ -342,7 +353,7 @@ export function createUI(A, S) {
     if (t.book) { openBook(t.book === 'toc' ? { at: 'toc' } : { at: 'psg:' + t.book.split(':')[0], mark: t.book }); }
     else {
       if (t.view) A.view(t.view);
-      A.hl('term', t.parts, { xray: true, color: '#00A6D6' }); A.label('term', { text: t.label, at: t.parts[0], color: '#00A6D6', sub: t.sub });
+      if (t.parts) { A.hl('term', t.parts, { xray: true, color: '#00A6D6' }); A.label('term', { text: t.label, at: t.parts[0], color: '#00A6D6', sub: t.sub }); } else if (t.sub) say(`${t.label}: ${t.sub}`, 7000);
       clearNodeMarks('hl'); for (const n of [].concat(t.node || [])) markNode(n, 'hl');
     }
     panel.querySelectorAll(`[data-term="${k}"]`).forEach((b) => b.classList.add('seen'));
@@ -358,10 +369,15 @@ export function createUI(A, S) {
   // the prediction is marked once the student has seen what happens
   function resolvePrediction() {
     const p = cur.pending; if (!p) return; cur.pending = null; const T = p.T, ans = [].concat(T.answer);
-    const items = T.choices.map((c, i) => { const chose = p.sel.has(i), right = ans.includes(i); return T.multi || chose || right ? `<li><b class="${right ? 'y' : 'n'}">${right ? 'Yes' : 'No'}</b> ${esc(c)}${chose ? '<i>you predicted it</i>' : T.multi ? '' : '<i>what happens</i>'}<br><small>${esc(T.why[i])}</small></li>` : ''; }).join('');
     const ok = ans.length === p.sel.size && ans.every((i) => p.sel.has(i));
     cur.rec = cur.rec.filter((r) => !r.startsWith('<p class="pred">Your prediction'));
-    rec(`<p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Your prediction was right.' : 'Compare your prediction with what happened:'}</p><ul class="res">${items}</ul>`);
+    rec(answered(T, p.sel, ok, ok ? 'You were right.' : 'It went another way.'));
+  }
+  // an answered question as it stays on the page: the same answers in the same places, and the reasons below
+  const whys = (T) => T.choices.map((c, i) => `<li><b>${LETTERS[i]}:</b> ${esc(T.why[i])}</li>`).join('');
+  function answered(T, sel, ok, word = null) {
+    const ans = [].concat(T.answer), mine = [...sel].find((i) => !ans.includes(i));
+    return `<div class="qc" data-done>${Q.ask(T.q, { id: '', tag: 'h3' })}${Q.answers(T.choices.map((c, i) => ({ t: c, k: i, right: ans.includes(i) })), { picked: sel, done: true, label: '' })}${Q.result({ ok, word, mine: T.multi || mine == null ? '' : esc(T.why[mine]), letter: T.multi ? '' : LETTERS[ans[0]], why: T.multi ? '' : esc(T.why[ans[0]]), more: T.multi ? `<ul class="qc-list">${whys(T)}</ul>` : '' })}</div>`;
   }
   function choiceChoose(i) {
     const T = curTask(); if (!T || T.t !== 'choice') return; const sel = cur.tk.sel || (cur.tk.sel = new Set());
@@ -370,25 +386,24 @@ export function createUI(A, S) {
   }
   function finishChoice(T, sel) {
     const ans = [].concat(T.answer), ok = ans.length === sel.size && ans.every((i) => sel.has(i));
-    const items = T.choices.map((c, i) => (T.multi || sel.has(i) || ans.includes(i) ? `<li><b class="${ans.includes(i) ? 'y' : 'n'}">${ans.includes(i) ? (T.multi ? 'Yes' : 'Answer') : T.multi ? 'No' : 'Not this'}</b> ${esc(c)}${sel.has(i) ? '<i>your choice</i>' : ''}<br><small>${esc(T.why[i])}</small></li>` : '')).join('');
-    rec(`<p class="ask">${esc(T.q)}</p><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Right.' : 'Not quite.'}</p><ul class="res">${items}</ul>`);
+    rec(answered(T, sel, ok));
     try { T.then?.(A, S, cur.st); } catch (e) { console.error(e); }
     doneTask();
   }
   function pickChoose(id) {
     const T = curTask(); if (!T || (T.t !== 'pick' && T.t !== 'explore')) return; const c = T.cands[id]; if (!c) return;
     if (T.t === 'explore') {
-      cur.tk.seen.add(id); cur.tk.last = id; A.hl('cand', c.parts, { xray: false, color: '#00A6D6' }); A.label('cand', { text: c.label, at: c.parts[0], color: '#00A6D6', sub: c.power });
-      if (T.need.every((x) => cur.tk.seen.has(x))) { rec(`<ul class="res">${[...cur.tk.seen].map((k) => `<li><b class="y">${esc(T.cands[k].label)}</b>: ${esc(T.cands[k].info)}. Power: ${esc(T.cands[k].power)}.</li>`).join('')}</ul>`); return doneTask(); }
+      cur.tk.seen.add(id); cur.tk.last = id; if (c.parts) { A.hl('cand', c.parts, { xray: false, color: '#00A6D6' }); A.label('cand', { text: c.label, at: c.parts[0], color: '#00A6D6', sub: c.power }); } else { clearNodeMarks('hl'); for (const n of [].concat(c.node || [])) markNode(n, 'hl'); }
+      if (T.need.every((x) => cur.tk.seen.has(x))) { rec(`<ul class="res">${[...cur.tk.seen].map((k) => `<li><b class="y">${esc(T.cands[k].label)}</b>: ${esc(T.cands[k].info)}. ${lab2(T)[1]}: ${esc(T.cands[k].power)}.</li>`).join('')}</ul>`); return doneTask(); }
       return renderLesson();
     }
     const ans = [].concat(T.answer);
     if (!ans.includes(id)) {
       cur.tk.wrong.add(id); cur.tk.fb = `<p class="verdict no">${esc(T.wrong?.[id] || 'Not that one.')}</p>`;
-      A.hl('wrong', c.parts, { color: '#B3261E', pulse: false, opacity: 0.45 }); setTimeout(() => A.hl('wrong', null), 900);
+      if (c.parts) { A.hl('wrong', c.parts, { color: '#B3261E', pulse: false, opacity: 0.45 }); setTimeout(() => A.hl('wrong', null), 900); }
       return renderLesson();
     }
-    cur.tk.picked.add(id); A.hl('cand:' + id, c.parts, { color: '#1E7A46', pulse: false, opacity: 0.45 });
+    cur.tk.picked.add(id); if (!c.parts) for (const n of [].concat(c.node || [])) markNode(n, 'hl'); else A.hl('cand:' + id, c.parts, { color: '#1E7A46', pulse: false, opacity: 0.45 });
     if (!ans.every((x) => cur.tk.picked.has(x))) { cur.tk.fb = '<p class="verdict ok">Yes. There is one more.</p>'; return renderLesson(); }
     for (const k of Object.keys(T.cands)) { A.label('cand:' + k, {}); if (!ans.includes(k)) A.hl('cand:' + k, null); }
     try { T.onRight?.(A, S, cur.st); } catch (e) { console.error(e); }
@@ -584,8 +599,19 @@ export function createUI(A, S) {
     test = { queue, used, i: -1, right: 0, results: [] };
     nextQuestion();
   }
+  // the student's place: saved with every question and every answer, gone when the test is finished
+  function keepRun() { const t = test, p = load(); p.run = { ids: t.queue.map((q) => q.id), i: t.i, results: t.results, order: t.order, pool: t.pool, checked: t.checked, picked: t.picked, sel: [...t.sel], seq: t.seq, book: t.bookSel || null }; save(p); }
+  function dropRun() { const p = load(); if (p.run) { delete p.run; save(p); } }
+  function resumeTest() {
+    const r = load().run, queue = r?.ids?.map((id) => BANK.find((q) => q.id === id)); if (!queue?.length || queue.includes(undefined) || !queue[r.i] || (r.order?.length || 0) !== (queue[r.i].choices?.length || 0)) return false;
+    mode = 'test'; cur = null; savedTest = null; clearAll(); start.hidden = true; panel.hidden = false; document.body.classList.remove('study');
+    test = { queue, used: new Set(r.ids), i: r.i, right: r.results.filter((x) => x.ok).length, results: r.results, q: queue[r.i], order: r.order || null, pool: r.pool || null, picked: r.checked ? r.picked : null, sel: new Set(r.checked ? r.sel : []), seq: r.checked ? r.seq : [], bookSel: r.book, oral: 0, checked: r.checked };
+    setupQuestion(); if (test.checked) grade0(); else renderQ(); layout(); history.replaceState(null, '', '#test'); return true;
+  }
+  // a question that says all in words needs no picture: its card stands in the middle, and the airplane rests behind it
+  const wordsOnly = (q) => (q.written && !q.reveal && !q.revealDiagram && q.kind !== 'pick' && q.kind !== 'trace') || q.kind === 'oral' && !q.setup;
   function setupQuestion() {
-    const q = test.q; clearAll(); document.body.classList.add('qm'); panel.classList.add('qmode');
+    const q = test.q; clearAll(); document.body.classList.add('qm'); panel.classList.add('qmode', 'qc-panel'); panel.classList.toggle('qc-mid', wordsOnly(q));
     test.qs = { revealed: false };
     if (q.written) { S.setup('cold'); A.view('hero'); }
     else { try { q.setup?.(A, S, test.qs); } catch (e) { console.error(e); } if (q.view) A.view(q.view); }
@@ -601,44 +627,41 @@ export function createUI(A, S) {
     test.i++; if (test.i >= test.queue.length) return showResults();
     test.q = test.queue[test.i]; test.picked = null; test.sel = new Set(); test.order = test.q.choices ? shuffle(test.q.choices.map((_, i) => i)) : null; test.checked = false; test.seq = []; test.oral = 0; test.pool = test.q.pool ? shuffle(test.q.pool) : null;
     if (test.q.keepOrder) test.order = test.q.choices.map((_, i) => i);
-    setupQuestion(); renderQ(); layout(); history.replaceState(null, '', '#test');
+    setupQuestion(); renderQ(); layout(); keepRun(); history.replaceState(null, '', '#test');
   }
   function renderQ() {
     const { q, checked } = test, n = test.queue.length;
-    const dots = `<span class="dots" aria-hidden="true">${test.queue.map((_, k) => `<i class="${k < test.results.length ? (test.results[k].ok ? 'ok' : 'no') : k === test.i ? 'now' : ''}"></i>`).join('')}</span>`;
-    const kindName = { choice: q.written ? 'Written, exam style' : 'Cockpit situation', multi: 'Choose all that apply', pick: 'Find it on the airplane', trace: 'Trace the path', book: 'Open book: use the handbook', oral: 'Oral: say it out loud' }[q.kind] || '';
-    let body = `<span class="qkind">${esc(kindName)}</span><p class="qtext" id="qtext">${esc(q.q)}</p>${q.given ? `<ul class="conds">${q.given.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}`;
+    const todo = { choice: wordsOnly(q) ? Q.TODO.one : 'Look at the picture. Then pick one answer.', multi: Q.TODO.many, pick: Q.TODO.plane, trace: `Click them in the right order, on the diagram or here. ${test.seq.length} of ${q.order?.length} done.`, book: q.choices ? 'Look it up in the handbook if you like. Then pick one answer.' : 'Open the handbook, find the line, and pick it there.', oral: test.oral ? 'Compare it with your own answer.' : 'Say your answer out loud, or in your head. Then look.' }[q.kind];
+    let body = Q.situation(q.given) + Q.ask(q.q) + Q.todo(todo);
     if (!checked) {
-      if (q.kind === 'choice' || q.kind === 'book' && q.choices) body += choicesHTML();
-      if (q.kind === 'multi') body += choicesHTML(true) + '<div class="self"><button class="primary" data-act="checkmulti">Check</button></div>';
-      if (q.kind === 'pick') body += `<p class="qhint">Click the part on the airplane, or choose a letter.</p><div class="choices-q">${q.cands.map((c, i) => `<button type="button" data-tchoice="${i}"><b>${LETTERS[i]}</b><span>Part ${LETTERS[i]}</span></button>`).join('')}</div>`;
-      if (q.kind === 'trace') body += `<p class="qhint">Choose them on the diagram or here, in order (${test.seq.length} of ${q.order.length}).</p><div class="cands">${test.pool.map((id) => `<button type="button" data-ttrace="${id}" ${test.seq.includes(id) ? 'disabled class="done"' : ''}>${esc(q.names[id])}</button>`).join('')}</div>${test.seq.length ? `<p class="hint">Your order: ${test.seq.map((s) => esc(q.names[s])).join(', ')} <button type="button" data-act="undo">Undo</button></p>` : ''}`;
-      if (q.kind === 'book') body += q.choices ? '<p><button type="button" data-act="tbook">Open the handbook</button></p><p class="hint">Open book: look it up if you like, then choose an answer.</p>' : `<p><button type="button" class="primary" data-act="tbook">Open the handbook</button></p><p class="hint">Find the line, select it, then submit it from the drawer.</p>`;
-      if (q.kind === 'oral') body += test.oral ? `<div class="model"><b>A good answer:</b> ${esc(q.model)}</div><p>Did your answer cover this?</p><div class="self"><button data-self="1" class="primary">Yes, I had it</button><button data-self="0">No, I missed part</button></div>` : '<p class="hint">Answer out loud or in your head first.</p><div class="self"><button class="primary" data-act="oralshow">Show a good answer</button></div>';
+      if (q.kind === 'choice' || q.kind === 'multi' || (q.kind === 'book' && q.choices)) body += choicesHTML();
+      if (q.kind === 'pick') body += partsHTML();
+      if (q.kind === 'trace') body += `<div class="cands qc-chips">${test.pool.map((id) => { const k = test.seq.indexOf(id); return `<button type="button" data-ttrace="${id}" ${k >= 0 ? 'disabled class="done"' : ''}>${k >= 0 ? `<b>${k + 1}</b>` : ''}${esc(q.names[id])}</button>`; }).join('')}${test.seq.length ? '<button type="button" class="qc-link" data-act="undo">Take the last one back</button>' : ''}</div>`;
+      if (q.kind === 'book') body += `<p class="qc-open"><button type="button" class="${q.choices ? '' : 'primary'}" data-act="tbook">Open the handbook</button></p>`;
+      if (q.kind === 'oral' && test.oral) body += `<section class="qc-model"><h3>A good answer</h3><p>${esc(q.model)}</p></section><p class="qc-self">Did your answer say this?</p>`;
     } else body += resultHTML();
-    panel.innerHTML = `<div class="qhead"><p class="eyebrow">Question ${test.i + 1}<span> of ${n}</span></p>${dots}<button class="quit" data-act="quit">End test</button></div><div class="qbody">${body}</div>${checked ? `<div class="foot">${test.altFor ? '' : ''}<button class="primary" data-act="nextq">${test.i === n - 1 ? 'See results' : 'Next question'}</button></div>` : ''}`;
+    const foot = checked ? Q.button(test.i === n - 1 ? Q.WORDS.last : Q.WORDS.next, 'data-act="nextq"') : q.kind === 'multi' ? Q.button(Q.WORDS.check, 'data-act="checkmulti"', { off: !test.sel.size }) : q.kind === 'oral' ? (test.oral ? Q.button('No, I missed a part', 'data-self="0"', { main: false }) + Q.button('Yes, I had it', 'data-self="1"') : Q.button('Show a good answer', 'data-act="oralshow"')) : '';
+    panel.innerHTML = `<div class="qc" ${checked ? 'data-done' : ''}>${Q.top({ n: test.i + 1, of: n, done: test.results.length, facts: TF.first('systems', n), stop: 'data-act="quit"' })}<div class="qbody">${body}</div>${Q.foot(foot)}</div>`;
     panel.scrollTop = 0; wireQ();
   }
-  function choicesHTML(multi = false) {
-    const { q, order } = test;
-    return `<div class="choices-q" role="group" aria-labelledby="qtext">${order.map((i, k) => `<button type="button" data-tchoice="${i}" aria-pressed="${test.sel.has(i)}"><b>${LETTERS[k]}</b><span>${esc(q.choices[i])}</span></button>`).join('')}</div>${multi ? '' : ''}`;
+  function choicesHTML() {
+    const { q, order } = test, ans = [].concat(q.answer), multi = q.kind === 'multi';
+    return Q.answers(order.map((i) => ({ t: q.choices[i], k: i, right: ans.includes(i) })), { at: 'data-tchoice', picked: test.sel, done: test.checked, multi, });
   }
+  const partsHTML = () => { const { q, checked } = test; return Q.answers(q.cands.map((c, i) => ({ t: checked && c.name ? `Part ${LETTERS[i]}: ${c.name}` : `Part ${LETTERS[i]}`, k: i, right: i === q.answer })), { at: 'data-tchoice', picked: test.picked, done: checked, cls: 'qc-short' }); };
   function resultHTML() {
-    const { q } = test, r = test.results[test.results.length - 1], ok = r.ok;
-    let h = `<div class="qresult" role="status"><p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Correct.' : 'Not quite.'}</p>`;
+    const { q } = test, r = test.results[test.results.length - 1], ok = r.ok, o = { ok, more: q.explain ? `<p>${q.explain}</p>` : '' }; let h = '';
     if (q.kind === 'choice' || q.kind === 'multi' || (q.kind === 'book' && q.choices)) {
-      const ans = [].concat(q.answer);
-      h += `<ul class="res">${test.order.map((i, k) => (q.kind === 'multi' || test.sel.has(i) || ans.includes(i) ? `<li><b class="${ans.includes(i) ? 'y' : 'n'}">${LETTERS[k]}</b> ${esc(q.choices[i])}${test.sel.has(i) ? '<i>your answer</i>' : ''}${ans.includes(i) && q.kind !== 'multi' ? '<i>correct</i>' : ''}<br><small>${esc(q.why[i])}</small></li>` : '')).join('')}</ul>`;
+      const ans = [].concat(q.answer); h = choicesHTML();
+      if (q.kind === 'multi') o.more = `<ul class="qc-list">${test.order.map((i, k) => `<li><b>${LETTERS[k]}:</b> ${esc(q.why[i])}</li>`).join('')}</ul>${o.more}`;
+      else { o.mine = esc(q.why[test.picked]); o.letter = LETTERS[test.order.indexOf(ans[0])]; o.why = esc(q.why[ans[0]]); }
     }
-    if (q.kind === 'pick') h += `<p>${ok ? '' : `You chose ${LETTERS[test.picked]}${q.cands[test.picked]?.name ? ` (${esc(q.cands[test.picked].name)})` : ''}. `}The answer is ${LETTERS[q.answer]}: ${esc(q.cands[q.answer].name)}.</p>${!ok && q.cands[test.picked]?.why ? `<p><b>Your choice:</b> ${esc(q.cands[test.picked].why)}</p>` : ''}`;
-    if (q.kind === 'trace') h += `<p><b>Your order:</b> ${test.seq.map((s) => esc(q.names[s])).join(', ')}</p><p><b>The path:</b> ${q.order.map((s) => esc(q.names[s])).join(', ')}</p>`;
-    if (q.kind === 'book' && !q.choices) h += `<p><b>You selected:</b> ${esc(test.bookSel ? selText(test.bookSel) : 'nothing')}</p><p><b>The passage:</b> ${esc(selText([].concat(q.target)[0]))} (${esc(cite([].concat(q.target)[0].split(':')[0]))})</p>`;
-    if (q.kind === 'oral') h += `<div class="model"><b>A good answer:</b> ${esc(q.model)}</div>`;
-    if (q.explain) h += `<p>${q.explain}</p>`;
-    h += `</div><p class="src">Source: ${(q.src || []).map((id) => srcLink(id)).join('; ')}</p>`;
+    if (q.kind === 'pick') { h = partsHTML(); o.mine = q.cands[test.picked]?.why ? esc(q.cands[test.picked].why) : ''; }
+    if (q.kind === 'trace') { o.mine = `You clicked: ${test.seq.map((s) => esc(q.names[s])).join(', ')}.`; o[ok ? 'why' : 'truth'] = `${q.order.map((s) => esc(q.names[s])).join(', then ')}.`; }
+    if (q.kind === 'book' && !q.choices) { const t = [].concat(q.target)[0]; o.mine = `You picked: ${esc(test.bookSel ? selText(test.bookSel) : 'nothing')}`; o[ok ? 'why' : 'truth'] = `${esc(selText(t))} (${esc(cite(t.split(':')[0]))})`; }
+    if (q.kind === 'oral') { h = `<section class="qc-model"><h3>A good answer</h3><p>${esc(q.model)}</p></section>`; o.word = ok ? 'You had it.' : 'You missed a part.'; }
     const alt = BANK.find((b) => b.concept === q.concept && !test.used.has(b.id));
-    h += `<div class="self"><button type="button" data-act="worked">See the worked example</button>${alt ? '<button type="button" data-act="another">Try another on this idea</button>' : ''}</div>`;
-    return h;
+    return h + Q.result(o) + Q.learn([{ t: 'See the worked example', at: 'data-act="worked"' }, alt && { t: 'Try another question on this', at: 'data-act="another"' }]) + Q.source((q.src || []).map((id) => srcLink(id)).join('; '));
   }
   function wireQ() {
     panel.querySelectorAll('[data-tchoice]').forEach((b) => (b.onclick = () => testChoose(+b.dataset.tchoice)));
@@ -648,18 +671,18 @@ export function createUI(A, S) {
     panel.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => {
       const a = b.dataset.act;
       if (a === 'nextq') return nextQuestion();
-      if (a === 'quit') return test.results.length ? showResults() : showStart();
+      if (a === 'quit') { showStart(); return say('Your place in the test is saved.'); }
       if (a === 'checkmulti') { test.picked = null; return grade([].concat(test.q.answer).length === test.sel.size && [].concat(test.q.answer).every((i) => test.sel.has(i))); }
       if (a === 'tbook') return test.q.choices ? openBook({ at: 'toc' }) : openBook({ at: 'toc', task: test.q, test: true });
       if (a === 'oralshow') { test.oral = 1; return renderQ(); }
       if (a === 'undo') { test.seq.pop(); markTrace(); return renderQ(); }
-      if (a === 'another') { const alt = shuffle(BANK.filter((x) => x.concept === test.q.concept && !test.used.has(x.id)))[0]; if (alt) { test.used.add(alt.id); test.queue.splice(test.i + 1, 0, alt); say('Next: another question on the same idea.'); b.disabled = true; } return; }
+      if (a === 'another') { const alt = shuffle(BANK.filter((x) => x.concept === test.q.concept && !test.used.has(x.id)))[0]; if (alt) { test.used.add(alt.id); test.queue.splice(test.i + 1, 0, alt); keepRun(); say('Next: another question on the same idea.'); b.disabled = true; } return; }
       if (a === 'worked') return goWorked();
     }));
   }
   function testChoose(i) {
     if (!test || test.checked) return; const q = test.q;
-    if (q.kind === 'multi') { test.sel.has(i) ? test.sel.delete(i) : test.sel.add(i); panel.querySelectorAll('[data-tchoice]').forEach((b) => b.setAttribute('aria-pressed', String(test.sel.has(+b.dataset.tchoice)))); return; }
+    if (q.kind === 'multi') { test.sel.has(i) ? test.sel.delete(i) : test.sel.add(i); panel.querySelectorAll('[data-tchoice]').forEach((b) => b.setAttribute('aria-pressed', String(test.sel.has(+b.dataset.tchoice)))); const c = panel.querySelector('[data-act=checkmulti]'); if (c) c.disabled = !test.sel.size; return; }
     if (q.kind === 'pick') { test.picked = i; return grade(i === q.answer); }
     test.sel = new Set([i]); test.picked = i; grade(i === q.answer);
   }
@@ -685,8 +708,8 @@ export function createUI(A, S) {
     A.pickable(null);
     if (q.kind === 'pick') q.cands.forEach((c, i) => { A.label('pin' + i, { text: `${LETTERS[i]}: ${c.name}`, at: c.at || c.parts[0], color: i === q.answer ? '#1E7A46' : i === test.picked ? '#B3261E' : '#5B6770' }); if (i === q.answer) A.hl('ans', c.parts, { color: '#1E7A46', pulse: true }); });
     try { q.reveal?.(A, S, test.qs); } catch (e) { console.error(e); }
-    renderQ();
-    panel.querySelector('[data-act=nextq]')?.focus({ preventScroll: true });
+    renderQ(); keepRun();
+    panel.querySelector('[data-act=nextq]')?.focus({ preventScroll: true }); Q.reveal(panel);
   }
   function goWorked() {
     const at = CONCEPTS[test.q.concept]?.at; if (!at) return; savedTest = test;
@@ -699,7 +722,7 @@ export function createUI(A, S) {
   // re-show an answered question as it was (after a visit to the worked example)
   function grade0() { test.qs.revealed = true; if (test.q.revealDiagram) showDiagram(test.q.revealDiagram); if (dg) { dg.root.classList.remove('quiz'); dg.root.querySelectorAll('.wr.later').forEach((w) => w.classList.remove('later')); } A.pickable(null); try { test.q.reveal?.(A, S, test.qs); } catch (e) { console.error(e); } renderQ(); }
   function showResults() {
-    mode = 'results'; const res = test?.results || [], right = res.filter((r) => r.ok).length, of = res.length, full = of >= 16 && of >= test.queue.length;
+    mode = 'results'; dropRun(); const res = test?.results || [], right = res.filter((r) => r.ok).length, of = res.length, full = of >= 16 && of >= test.queue.length;
     if (of && !test.saved) {
       test.saved = true; const p = load(); const old = p.best?.of >= 16 ? p.best : null, better = !old || right / of > old.right / old.of || (right / of === old.right / old.of && of > old.of);
       if (full && better) p.best = { right, of };   // only a test done to the end counts, and it replaces an old short one
@@ -769,7 +792,7 @@ export function createUI(A, S) {
   const m = h.match(/^study\/(\w+)\/(\d)$/);
   if (m && lessonById(m[1])) openLesson(m[1], +m[2]);
   else if (h === 'study') showMenu();
-  else if (h === 'test') startTest();
+  else if (h === 'test') resumeTest() || startTest();
   else showStart();
 
   Object.assign(U, { say, showDiagram });

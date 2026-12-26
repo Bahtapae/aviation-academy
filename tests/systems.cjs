@@ -5,7 +5,7 @@
 const { open, report, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errsAll = [];
-const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
+const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); if (process.env.LIVE) console.log('  ..', res.at(-1)); };   // LIVE=1: each check at once, too
 const QUICK = !!process.env.QUICK;
 const shot = (p, name) => p.screenshot({ path: path.join(OUT, `systems-${name}.png`) });
 const near = (a, b, d) => Math.abs(a - b) <= d;
@@ -20,7 +20,7 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ n: l.querySelector('.wp')?.textContent, t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
     ok(rows[3].t === 'Aircraft systems and manuals' && rows[3].open, `Section 4 is listed and open (“${rows[3].t}”)`);
-    ok(rows[3].s === '1 of 10 Study lessons', `Section 4 shows saved progress, not counting the final challenge as a lesson (“${rows[3].s}”)`);
+    ok(rows[3].s === '1 of 11 Study lessons', `Section 4 shows saved progress, not counting the final challenge as a lesson (“${rows[3].s}”)`);
     await p.goto('http://site.test/index.html#/course/4'); await p.waitForSelector('#start-systems');
     ok((await p.getAttribute('#start-systems', 'href')) === 'systems/#study', 'Section 4 page links to systems/');
     ok(/Section 4/.test(await p.textContent('.crumbs')), 'Section 4 page is numbered 4');
@@ -186,15 +186,15 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     ok(q2 !== q.ids.join(','), 'a second test is shuffled differently');
     // the pitot benchmark: the conditions beside the picture, hidden pressures, then the reveal
     await p.evaluate(() => __sys.ui.startTest(['pb-descend', 'sb-climb'])); await settle(1200);
-    const b0 = await p.evaluate(() => ({ given: [...document.querySelectorAll('#panel ul.conds li')].map((e) => e.textContent).join(' | '), quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), vals: [...document.querySelectorAll('#diagram .t.val')].filter((e) => getComputedStyle(e).visibility !== 'hidden' && e.textContent.trim()).length, frozen: __sys.sys.frozen }));
+    const b0 = await p.evaluate(() => ({ given: document.querySelector('#panel .qc-sit')?.textContent || '', quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), vals: [...document.querySelectorAll('#diagram .t.val')].filter((e) => getComputedStyle(e).visibility !== 'hidden' && e.textContent.trim()).length, frozen: __sys.sys.frozen }));
     ok(/drain/i.test(b0.given) && /(inlet|opening)/i.test(b0.given), `the pitot benchmark states the blocked opening and the drain state beside the picture`);
     ok(b0.quiz && b0.vals === 0, 'before answering, the card hides its readings and pressures');
     await shot(p, 'test-benchmark');
     const ans = await p.evaluate(() => __sys.ui.test.q.answer);
     await p.keyboard.press('abcdef'[(await p.evaluate(() => __sys.ui.test.order)).indexOf(ans)]);
     await p.waitForSelector('#panel .verdict'); await p.waitForTimeout(400);
-    const b1 = await p.evaluate(() => ({ right: __sys.ui.state().right, quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), paths: [...__sys.things.keys()].filter((k) => /^p|press|ps/.test(k)).length, why: document.querySelectorAll('#panel ul.res li').length }));
-    ok(b1.right && !b1.quiz, 'answered from the keyboard; after the answer the card shows the pressures');
+    const b1 = await p.evaluate(() => ({ right: __sys.ui.state().right, quiz: document.querySelector('#diagram svg')?.classList.contains('quiz'), paths: [...__sys.things.keys()].filter((k) => /^p|press|ps/.test(k)).length, why: document.querySelectorAll('#panel .qc-why').length }));
+    ok(b1.right && !b1.quiz && b1.why === 1, 'answered from the keyboard; after the answer the card shows the pressures');
     ok(b1.paths > 0, 'after the answer, the pressure paths are drawn on the airplane');
     await until(() => !__sys.A.moving, null, 60000); await p.waitForTimeout(2500); await shot(p, 'test-benchmark-reveal');
     // a wrong answer: the specific mistake, a link to the worked example, another question on the same idea
@@ -262,7 +262,7 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
         await p.waitForTimeout(150);
       }
     }
-    ok(!bad.length, `every moment of the 10 lessons and the challenge opens with a task${bad.length ? ': failed ' + bad.join(', ') : ''}`);
+    ok(!bad.length, `every moment of the 11 lessons and the challenge opens with a task${bad.length ? ': failed ' + bad.join(', ') : ''}`);
   }
   errsAll.push(...errs); await b.close();
 
@@ -271,12 +271,13 @@ const near = (a, b, d) => Math.abs(a - b) <= d;
     const { b, p, errs } = await open({ url: 'systems/', w: 390, h: 844, touch: true });
     await p.waitForFunction(() => window.__sys && __sys.ui, null, { timeout: 300000 });
     await p.evaluate(() => __sys.ui.openLesson('elec', 3)); await p.waitForFunction(() => !__sys.A.moving, null, { timeout: 120000 }); await p.waitForTimeout(1500);
-    const m = await p.evaluate(() => ({ pan: document.querySelector('#panel').getBoundingClientRect().toJSON(), dg: document.querySelector('#diagram').getBoundingClientRect().toJSON(), free: __sys.A.freeRect(), H: innerHeight }));
-    ok(m.pan.top >= m.H * 0.55 && m.free.h >= 150 && m.free.y + m.free.h <= m.pan.top + 1 && m.free.y >= m.dg.bottom - 1, `phone: card on top (to ${Math.round(m.dg.bottom)} px), airplane in the middle (${Math.round(m.free.w)}×${Math.round(m.free.h)} px), lesson as a bottom sheet (from ${Math.round(m.pan.top)} px)`);
+    
+    // since Dec 26 the question comes first on a phone: the drawing stands whole above it, and the question and its first answers are on the screen
+    const seen = () => p.evaluate(() => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(), pan = r('#panel'), dg = r('#diagram'), svg = r('#diagram svg'), q = r('.qc-q'), b = [...document.querySelectorAll('.qc-a button')].map((x) => x.getBoundingClientRect().bottom); return { pan: Math.round(pan.top), dg: Math.round(dg.bottom), svg: Math.round(svg.height), whole: svg.bottom <= pan.top + 1, q: q.top >= pan.top && q.bottom < innerHeight, n: b.filter((y) => y <= innerHeight).length, of: b.length }; });
+    const v1 = await seen(); ok(v1.whole && v1.svg >= 100 && v1.q && v1.n >= 2, `phone, a lesson question: the whole drawing (${v1.svg} px) above the sheet (from ${v1.pan} px), the question and ${v1.n} of ${v1.of} answers on the screen`);
     await p.screenshot({ path: path.join(OUT, 'systems-phone-study.png') });
     await p.evaluate(() => __sys.ui.startTest(['pb-alt'])); await p.waitForFunction(() => !__sys.A.moving, null, { timeout: 120000 }); await p.waitForTimeout(1500);
-    const mq = await p.evaluate(() => ({ pan: document.querySelector('#panel').getBoundingClientRect().toJSON(), dg: document.querySelector('#diagram').getBoundingClientRect().toJSON(), free: __sys.A.freeRect() }));
-    ok(mq.free.h >= 150 && mq.free.y >= mq.dg.bottom - 1 && mq.free.y + mq.free.h <= mq.pan.top + 1, `phone, a Test question: the airplane keeps ${Math.round(mq.free.w)}×${Math.round(mq.free.h)} px between the card and the question`);
+    const v2 = await seen(); ok(v2.whole && v2.svg >= 100 && v2.q && v2.n === v2.of, `phone, a Test question: the whole drawing (${v2.svg} px) above the card (from ${v2.pan} px), the question and all ${v2.of} answers on the screen`);
     await p.screenshot({ path: path.join(OUT, 'systems-phone-test.png') });
     const a = await p.evaluate(() => __sys.ui.test.q.answer);
     await p.locator(`#panel [data-tchoice="${a}"]`).tap(); await p.waitForSelector('#panel .verdict');

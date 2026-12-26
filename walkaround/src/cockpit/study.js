@@ -1,12 +1,15 @@
 // The study panel for Pilot Judgment and Risk: a side panel on wide screens, a bottom sheet on phones.
-// One question at a time. The choice can change until "Check answer"; then the question stays put, the best answer is
-// marked, every choice gets its explanation, and the source sits right below. The student moves on when ready.
+// One question at a time, on the question card of the whole course (assets/ready/qcard.js): one click answers, then the reason,
+// the lesson or the video for it, and the source stand right below. The card is large in the middle; only when a question puts
+// the airplane near a storm it stands beside the windshield, because then the view is part of the question.
 // The section's test (cockpit/#test) is 40 questions from all the topics. It has a place of its own, apart from the practice
 // session, so a student can leave it and come back; 70 percent passes it and finishes Section 10.
 // Progress (answers, the current session, the test and its best score, the source filter) is saved in this browser's localStorage.
 import { QUESTIONS, SUBTOPICS, PHASES, SOURCE_LABELS, OBJECTIVES, LESSONS, GUIDED } from './bank/index.js';
-import { passLine, need } from '../passline.js';
+import { passLine } from '../passline.js';
 import { marker } from '../mistakes.js';
+import * as Q from '../../../assets/ready/qcard.js';
+import * as TF from '../../../assets/ready/testfacts.js';
 
 const KEY = 'aviation-academy-judgment-v1', SHORT = 10, TEST_LEN = 40;
 const BY = new Map(QUESTIONS.map((q) => [q.id, q]));
@@ -14,6 +17,9 @@ const OBJ = new Map(OBJECTIVES.map((o) => [o.code, o.text]));
 const SUB = new Map(SUBTOPICS.map((s) => [s.id, s.name]));
 const LESSON = new Map(LESSONS.map((l) => [l.id, l]));
 const FILTERS = [['all', 'All'], ['official', 'FAA samples'], ['original', 'Original']];
+// the videos that teach a topic: the first one of its module (content/judgment/videos/index.json)
+const VIDEO = { MIN: [4, 'Your own limits: personal minimums'], ATT: [8, 'Five dangerous thoughts'], PRS: [7, 'Pressure, and a plan with a way out'], FIT: [3, 'Are you fit to fly?'], WX: [6, 'The weather: go or no-go'], FUEL: [13, 'Fuel, time and landing somewhere else'], WORK: [11, 'Too much to do: workload in the cockpit'], ACFT: [5, 'Is the airplane ready?'], LAND: [14, 'The landing: stable, or go around'], EMER: [15, 'When something breaks'], TOOL: [9, 'Decide step by step: 5P, 3P and DECIDE'], CHAIN: [1, 'Start here: you, risk and the chain'], NIGHT: [16, 'Flying at night'], STORM: [12, 'Storms and low clouds on the way'] };
+const videoOf = (q) => { const v = VIDEO[q.env === 'storm' ? 'STORM' : q.sub]; return v ? { t: `Videos: ${v[1]}`, href: `../course/judgment/#video-jd-${v[0]}-v1` } : null; };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -64,14 +70,16 @@ export function createStudy({ root, onEnv, onLayout }) {
   function layout() {
     root.dataset.mode = isSheet() ? 'sheet' : 'side'; label();
     const open = st.ui.open !== false, de = document.documentElement;
-    de.style.setProperty('--panel-w', !isSheet() && open ? root.offsetWidth + 24 + 'px' : '0px');
+    de.style.setProperty('--panel-w', !isSheet() && open && !mid() ? root.offsetWidth + 24 + 'px' : '0px');
     de.dataset.sheet = isSheet() ? (open ? 'open' : 'closed') : 'none';
     onLayout?.();
   }
   handle.addEventListener('click', () => setOpen(!(st.ui.open !== false), { focus: true }));
   addEventListener('resize', layout);
   // what the panel covers, so the camera can keep the windshield centred in the part you can see
+  const mid = () => root.classList.contains('qc-mid');                        // the card stands in front of the view, not beside it
   function inset() {
+    if (mid()) return { right: 0, bottom: 0 };
     const r = root.getBoundingClientRect();
     if (isSheet()) return { right: 0, bottom: Math.max(0, innerHeight - r.top) };
     return { right: st.ui.open !== false ? Math.max(0, innerWidth - r.left) : 0, bottom: 0 };
@@ -105,7 +113,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     if (fresh || !st.exam || st.exam.done) { st.exam = { kind: 'exam', label: 'Section 10 test', ids: drawTest(), i: 0, pick: {}, result: {}, done: false }; save(); }
     showQuestion();
   }
-  const leave = () => { if (!inTest) st.session = null; inTest = false; save(); showMenu(); };
+  const leave = () => { inTest = false; save(); showMenu(); };          // the place is kept: the menu offers to go on
 
   function start(kind, arg) {
     inTest = false;
@@ -133,8 +141,11 @@ export function createStudy({ root, onEnv, onLayout }) {
   }
 
   // ---------- screens ----------
-  function render(html, { focus = 'h2' } = {}) {
-    body.innerHTML = html; body.scrollTop = 0;
+  // card: the question card, 'mid' in front of the view or 'side' beside it; stay: do not scroll back to the top
+  function render(html, { focus = 'h2', card = '', stay = false } = {}) {
+    const at = body.scrollTop; if (card && st.ui.open === false) setOpen(true);
+    root.classList.toggle('qc-panel', !!card); root.classList.toggle('qc-mid', card === 'mid');
+    body.innerHTML = html; body.scrollTop = stay ? at : 0;
     label();
     if (focus && st.ui.open !== false) body.querySelector(focus)?.focus({ preventScroll: true });
     layout();
@@ -148,7 +159,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     const none = !P.length;
     // a new student begins with the first ten questions, everybody else with the test or where they stopped
     const fresh = !answered && !resumable && !ex && !best;
-    const testBtn = `<button type="button" class="mode test${resumable || fresh ? '' : ' primary'}" data-act="test"><b>${ex ? 'Go on with the test' : best ? 'Take the test again' : 'Take the test'}</b><span>${ex ? `Question ${ex.i + 1} of ${ex.ids.length}` : `${TEST_LEN} questions from all topics. ${need(TEST_LEN)} right finishes the section.`}${best ? ` Your best: ${best.right} of ${best.of}.` : ''}</span></button>`;
+    const testBtn = `<button type="button" class="mode test${resumable || fresh ? '' : ' primary'}" data-act="test"><b>${ex ? 'Go on with the test' : best ? 'Take the test again' : 'Take the test'}</b><span>${ex ? `Question ${ex.i + 1} of ${ex.ids.length}` : `${TF.line('judgment')}. From all topics. It finishes the section.`}${best ? ` Your best: ${best.right} of ${best.of}.` : ''}</span></button>`;
     const resumeBtn = resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : '';
     const guidedBtn = `<button type="button" class="mode guided${fresh ? ' primary' : ''}" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>`;
     render(`
@@ -173,7 +184,7 @@ export function createStudy({ root, onEnv, onLayout }) {
       </details>
       <div class="foot"><button type="button" class="linkish" data-act="reset">Reset my progress</button></div>`);
     body.querySelectorAll('input[name=src]').forEach((r) => r.addEventListener('change', () => { st.filter = r.value; save(); showMenu(); body.querySelector(`input[value="${r.value}"]`)?.focus(); }));
-    body.querySelector('[data-act=resume]')?.addEventListener('click', () => showQuestion());
+    body.querySelector('[data-act=resume]')?.addEventListener('click', () => { inTest = false; showQuestion(); });
     body.querySelector('[data-act=test]').addEventListener('click', () => startTest());
     body.querySelector('[data-act=guided]').addEventListener('click', () => start('guided'));
     body.querySelector('[data-act=short]').addEventListener('click', () => start('short'));
@@ -219,95 +230,58 @@ export function createStudy({ root, onEnv, onLayout }) {
     const s = st.session, nums = l.practice.map((id) => s.ids.indexOf(id) + 1).filter((n) => n > 0);
     const where = nums.length > 1 ? `questions ${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}` : nums.length ? `question ${nums[0]}` : 'the next question';
     const ex = l.example;
-    render(`
-      <p class="eyebrow-lesson">${review ? 'Lesson' : 'Before the next question'}</p>
-      <h2 tabindex="-1" id="lh">${esc(l.title)}</h2>
+    render(`<div class="qc">
+      <div class="qc-top"><p class="qc-n"><b>${review ? 'Lesson' : 'A short lesson first'}</b>${s?.kind === 'guided' ? ` <span>for ${where}</span>` : ''}</p><button type="button" class="qc-snd" data-act="sound">Sound on</button>${review ? '' : `<button type="button" class="qc-stop" data-act="end">${Q.WORDS.stop}</button>`}</div>
+      <h2 class="qc-q" tabindex="-1" id="lh">${esc(l.title)}</h2>
       <div class="lesson">${l.body.map((p) => `<p>${p}</p>`).join('')}</div>
-      <section class="worked" aria-labelledby="wh"><h3 id="wh">Worked example</h3><p>${esc(ex.q)}</p><ol>${ex.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="ans"><b>Answer:</b> ${esc(ex.a)}</p></section>
-      <p class="uses">${s.kind === 'guided' ? `You’ll use this in ${where}.` : ''}</p>
-      <p class="lsrc">Source: ${l.sources.map((r) => `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; ')}</p>
-      <div class="actions"><button type="button" class="primary" id="lesson-go">${review ? 'Back to the question' : `Start question ${s.i + 1}`}</button></div>`, { focus: '#lh' });
+      <section class="qc-sit worked" aria-label="Worked example"><h3>Worked example</h3><p>${esc(ex.q)}</p><ol>${ex.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p><b>Answer:</b> ${esc(ex.a)}</p></section>
+      ${Q.source(l.sources.map((r) => `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; '))}
+      ${Q.foot(`<button type="button" class="primary" id="lesson-go">${review ? 'Back to the question' : `Go to question ${s.i + 1}`}</button>`)}</div>`, { focus: '#lh', card: 'mid' });
+    body.querySelector('[data-act=end]')?.addEventListener('click', leave);
     body.querySelector('#lesson-go').addEventListener('click', () => { if (!review) { s.seen[l.id] = true; save(); } showQuestion(); });
   }
 
-  function showQuestion() {
+  const last = (s) => s.i === s.ids.length - 1;
+  // fresh: the student has just answered this question (the card stays where it is and shows the result)
+  function showQuestion(fresh = false) {
     const s = run(); if (!s) return showMenu();
     if (s.i >= s.ids.length) return showEnd();
     if (s.kind === 'guided') { const l = LESSONS.find((x) => x.before === s.ids[s.i]); if (l && !s.seen?.[l.id]) return showLesson(l); }
     screen = 'q'; const q = BY.get(s.ids[s.i]), pick = s.pick[q.id]; checked = q.id in s.result;
     onEnv(q.env, q);
-    const fig = q.figure ? `<figure class="report"><figcaption>${esc(q.figure.title)}</figcaption><pre>${q.figure.lines.map(esc).join('\n')}</pre>${q.figure.note ? `<small>${esc(q.figure.note)}</small>` : ''}</figure>` : '';
-    render(`
-      <div class="qtop"><h2 tabindex="-1" id="qh">Question ${s.i + 1} of ${s.ids.length}</h2><button type="button" class="linkish" data-act="end">${inTest ? 'Leave, and go on later' : 'End session'}</button></div>
-      <div class="prog" aria-hidden="true"><i style="width:${(100 * s.i / s.ids.length).toFixed(1)}%"></i></div>
-      <p class="chips"><span class="chip">${esc(PHASES[q.phase])}</span><span class="chip src-${q.source}">${esc(SOURCE_LABELS[q.source])}</span>${q.env === 'storm' ? '<span class="chip wx">Storm ahead</span>' : ''}<span class="chip sub">${esc(SUB.get(q.sub))}</span></p>
-      ${fig}
-      <p class="stem" id="stem" data-qid="${esc(q.id)}">${esc(q.stem)}</p>
-      <div class="choices" role="radiogroup" aria-labelledby="stem" id="choices">
-        ${q.choices.map((c) => `<div class="choice-wrap"><button type="button" role="radio" class="choice" data-key="${c.key}" aria-checked="${pick === c.key}" tabindex="${(pick ? pick === c.key : c.key === 'A') ? 0 : -1}"><span class="letter" aria-hidden="true">${c.key}</span><span class="ctext">${esc(c.text)}</span><span class="verdict"></span></button><p class="why" hidden></p></div>`).join('')}
-      </div>
-      ${q.note && !inTest ? `<div class="note-wrap"><button type="button" class="note-btn" id="note-btn" aria-expanded="false" aria-controls="study-note">Study note</button>
-        <section class="study-note" id="study-note" hidden aria-label="Study note">
-          <p>${esc(q.note.rule)}</p>
-          <p><b>Here:</b> ${esc(q.note.here)}</p>
-          <p><b>Remember:</b> ${esc(q.note.remember)}</p>
-          <p class="nsrc"><b>Source:</b> ${q.note.sources.map((r) => `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; ')}</p>
-          ${q.lesson ? `<button type="button" class="linkish" id="note-lesson">Review the lesson: ${esc(LESSON.get(q.lesson).title)}</button>` : ''}
-        </section></div>` : ''}
-      <p class="result" id="result" role="status" tabindex="-1"></p>
-      <div class="actions"><button type="button" class="linkish end-alt" data-act="end2">${inTest ? 'Leave, and go on later' : 'End session'}</button><button type="button" class="primary" id="check" ${pick ? '' : 'disabled'}>Check answer</button></div>
-      <section class="source" id="source" hidden aria-label="Source"></section>`, { focus: '#qh' });
-    const choices = [...body.querySelectorAll('.choice')];
-    const select = (key, focus) => {
-      if (checked) return;
-      s.pick[q.id] = key; save();
-      choices.forEach((b) => { const on = b.dataset.key === key; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
-      body.querySelector('#check').disabled = false;
-    };
-    choices.forEach((b, i) => {
-      b.addEventListener('click', () => select(b.dataset.key, true));
-      b.addEventListener('keydown', (e) => {
-        if (checked) return;
-        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-        if (d) { e.preventDefault(); select(choices[(i + d + 3) % 3].dataset.key, true); }
-      });
-    });
-    body.querySelector('#check').addEventListener('click', () => reveal(true));
+    const [sit, ask] = Q.split(q.stem), storm = q.env === 'storm', ok = s.result[q.id], right = q.choices.find((c) => c.key === q.answer), mine = q.choices.find((c) => c.key === pick);
+    const fb = checked && q.feedback?.[pick], rest = q.choices.filter((c) => c.key !== q.answer && c.key !== pick);
+    const fig = q.figure ? Q.situation(q.figure.lines, { title: q.figure.title }).replace('</section>', q.figure.note ? `<small>${esc(q.figure.note)}</small></section>` : '</section>') : '';
+    const note = q.note && !inTest ? `<div class="qc-more"><button type="button" class="qc-link" id="note-btn" aria-expanded="false" aria-controls="study-note">Study note: the rule behind it</button></div>
+        <section class="qc-clue study-note" id="study-note" hidden aria-label="Study note"><p>${esc(q.note.rule)}</p><p><b>Here:</b> ${esc(q.note.here)}</p><p><b>Remember:</b> ${esc(q.note.remember)}</p>
+          <p class="nsrc">Source: ${q.note.sources.map((r) => `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; ')}</p></section>` : '';
+    const why = checked ? `${Q.result({ ok, mine: ok ? '' : esc(fb || mine.why), letter: q.answer, why: esc(ok && fb ? fb : right.why),
+        more: `<details class="rest"><summary>${rest.length > 1 ? 'Why not the other two?' : 'And the other answer?'}</summary>${rest.map((c) => `<p><b>${c.key}:</b> ${esc(c.why)}</p>`).join('')}</details>` })}
+      ${ok ? '' : Q.learn([q.lesson && { t: `Lesson: ${LESSON.get(q.lesson).title}`, at: 'id="note-lesson"' }, videoOf(q)])}
+      ${Q.source(q.refs.map((r) => `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; '))}
+      <details class="qc-src about-q" id="source"><summary>About this question</summary>${refsHtml(q)}</details>` : '';
+    render(`<div class="qc${storm ? ' has-pic' : ''}" ${checked ? 'data-done' : ''} data-qid="${esc(q.id)}">
+      ${Q.top({ n: s.i + 1, of: s.ids.length, done: s.i + (checked ? 1 : 0), facts: s.kind === 'exam' ? TF.first('judgment', s.ids.length) : '', stop: 'data-act="end"', extra: '<button type="button" class="qc-snd" data-act="sound">Sound on</button>' })}
+      ${Q.situation([sit])}${fig}
+      ${Q.ask(ask, { id: 'stem' })}
+      ${Q.todo(storm ? 'Look at the storm outside. Then pick one answer.' : Q.TODO.one)}
+      ${Q.answers(q.choices.map((c) => ({ t: c.text, k: c.key, right: c.key === q.answer })), { at: 'data-key', picked: pick, done: checked, label: 'stem' })}
+      ${why}${note}
+      ${checked ? Q.foot(Q.button(last(s) ? Q.WORDS.last : Q.WORDS.next, 'id="next"')) : ''}</div>`, { focus: fresh ? null : '#stem', card: storm ? 'side' : 'mid', stay: fresh });
+    body.querySelectorAll('.qc-a [data-key]').forEach((b) => b.addEventListener('click', () => answer(b.dataset.key)));
     const nb = body.querySelector('#note-btn');
     nb?.addEventListener('click', () => { const open = nb.getAttribute('aria-expanded') !== 'true'; nb.setAttribute('aria-expanded', String(open)); body.querySelector('#study-note').hidden = !open; });
     body.querySelector('#note-lesson')?.addEventListener('click', () => showLesson(LESSON.get(q.lesson), { review: true }));
-    body.querySelectorAll('[data-act=end],[data-act=end2]').forEach((b) => b.addEventListener('click', leave));
-    if (checked) reveal(false);
+    body.querySelector('[data-act=end]').addEventListener('click', leave);
+    body.querySelector('#next')?.addEventListener('click', () => { s.i++; save(); showQuestion(); });
+    if (fresh) { body.querySelector('#next').focus({ preventScroll: true }); Q.reveal(body.querySelector('.qc')); }
   }
-
-  function reveal(fresh) {
-    const s = run(), q = BY.get(s.ids[s.i]), pick = s.pick[q.id], ok = pick === q.answer;
-    checked = true;
-    if (fresh) {
-      mark(ok, q);
-      s.result[q.id] = ok;
-      const prev = st.answers[q.id]; st.answers[q.id] = { last: pick, ok, n: (prev?.n || 0) + 1, t: Date.now() }; save();
-    }
-    const right = q.choices.find((c) => c.key === q.answer);
-    body.querySelectorAll('.choice').forEach((b) => {
-      const c = q.choices.find((x) => x.key === b.dataset.key), isAns = c.key === q.answer, isPick = c.key === pick;
-      b.disabled = true; b.classList.add(isAns ? 'is-answer' : isPick ? 'is-wrong' : 'is-other');
-      b.querySelector('.verdict').textContent = isAns ? 'Best answer' : isPick ? 'Your choice' : '';
-      const why = b.parentElement.querySelector('.why'); why.textContent = c.why; why.hidden = false; if (fresh && !reduced()) why.classList.add('in');
-    });
-    const res = body.querySelector('#result');
-    const fb = q.feedback?.[pick];
-    res.innerHTML = fb
-      ? (s.result[q.id] ? `<b>Correct.</b> ${esc(fb)}` : `<b>Not this time.</b> The best answer is ${q.answer}. ${esc(fb)}`)
-      : (s.result[q.id] ? '<b>Correct.</b> Read the reasons for the other two as well.' : `<b>Not this time.</b> The best answer is ${q.answer}: ${esc(right.text)}`);
-    res.className = 'result ' + (s.result[q.id] ? 'ok' : 'no');
-    const src = body.querySelector('#source'); src.innerHTML = `<h3>Source</h3>${refsHtml(q)}`; src.hidden = false;
-    const last = s.i === s.ids.length - 1;
-    body.querySelector('.actions').innerHTML = `<button type="button" class="linkish end-alt" data-act="end2">${inTest ? 'Leave, and go on later' : 'End session'}</button><button type="button" class="primary" id="next">${last ? (inTest ? 'See your score' : 'See results') : 'Next question'}</button>`;
-    body.querySelector('#next').addEventListener('click', () => { s.i++; save(); showQuestion(); });
-    body.querySelector('[data-act=end2]').addEventListener('click', leave);
-    if (fresh) res.focus({ preventScroll: true });
-    if (fresh && !reduced()) res.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  // one click answers
+  function answer(pick) {
+    const s = run(), q = BY.get(s.ids[s.i]); if (checked) return; const ok = pick === q.answer;
+    s.pick[q.id] = pick; mark(ok, q); s.result[q.id] = ok;
+    const prev = st.answers[q.id]; st.answers[q.id] = { last: pick, ok, n: (prev?.n || 0) + 1, t: Date.now() }; save();
+    showQuestion(true);
   }
 
   // the end of the test: passed or not, and the topics to go over
@@ -338,7 +312,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     render(`
       <h2 tabindex="-1">Session complete</h2>
       <p class="score"><b>${right}</b> of ${total} right.</p>
-      ${missed.length ? `<p>To look at again:</p><ul class="missed">${missed.map((id) => `<li><span>${esc(BY.get(id).stem.slice(0, 110))}${BY.get(id).stem.length > 110 ? '…' : ''}</span><i>${esc(id)}</i></li>`).join('')}</ul>` : '<p>Nothing missed. Well flown.</p>'}
+      ${missed.length ? `<p>To look at again:</p><ul class="missed">${missed.map((id) => `<li><span>${esc(BY.get(id).stem.slice(0, 110))}${BY.get(id).stem.length > 110 ? '…' : ''}</span></li>`).join('')}</ul>` : '<p>Nothing missed. Well flown.</p>'}
       <div class="modes">
         ${missed.length ? '<button type="button" class="mode primary" data-act="again"><b>Review the ones you missed</b><span>Straight away, while they’re fresh</span></button>' : ''}
         <button type="button" class="mode" data-act="menu"><b>Back to the menu</b><span>Start another session or pick a topic</span></button>
@@ -347,12 +321,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     body.querySelector('[data-act=menu]').addEventListener('click', () => { st.session = null; save(); showMenu(); });
   }
 
-  // letters choose, Enter checks: only while focus is inside the panel
-  root.addEventListener('keydown', (e) => {
-    if (screen !== 'q' || checked || e.altKey || e.ctrlKey || e.metaKey) return;
-    const k = e.key.toUpperCase();
-    if (['A', 'B', 'C'].includes(k) && !e.target.closest('input')) { e.preventDefault(); body.querySelector(`.choice[data-key="${k}"]`)?.click(); }
-  });
+  Q.keys();   // A B C picks, Enter goes on
 
   // start
   root.dataset.open = String(st.ui.open !== false);

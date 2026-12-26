@@ -6,13 +6,14 @@
 // All names, airports and weather here are invented for the lesson.
 import { markTerms } from './terms.js';
 import { cardTitle } from './cards.js';
+import { Q, opts, tell, said, setDone } from './qc.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // every display string goes through markTerms, so its hard words open a definition beside them. Each block of text
 // marks a word once; text inside a button marks it as a span (a tap on it still opens the definition).
 const T = (s, seen = new Set()) => markTerms(s, seen), TC = (s, seen = new Set()) => markTerms(s, seen, { inControl: true });
 // after a missed decision: open the study card that prepared it (ctl.study), and mark that card for review
-const review = (card) => `<button type="button" class="sreview" data-card="${card}">Review this concept: ${esc(cardTitle(card))}</button>`;
-function wireReview(el) { if (el.dataset.review) return; el.dataset.review = '1'; el.addEventListener('click', (e) => { const b = e.target.closest('.sreview'); if (b) ctl.study?.(b.dataset.card); }); }
+const review = (card) => Q.learn([{ t: `Study card: ${cardTitle(card)}`, at: `data-card="${card}" data-learn` }]);
+function wireReview(el) { if (el.dataset.review) return; el.dataset.review = '1'; el.addEventListener('click', (e) => { const b = e.target.closest('[data-learn]'); if (b) ctl.study?.(b.dataset.card); }); }
 const missed = (card) => ctl.miss?.(card);
 const cfr = (n) => `https://www.ecfr.gov/current/title-14/section-${n}`;
 const RMH = 'https://www.faa.gov/sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf', PHAK2 = 'https://www.faa.gov/sites/faa.gov/files/04_phak_ch2.pdf', AIM7 = 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html';
@@ -59,48 +60,55 @@ function wireDocs(el, onAll) {
 const lines = (arr, hot) => { const sn = new Set(); return `<ul class="slines">${arr.map((l, i) => `<li>${hot ? `<button type="button" class="jhot" data-i="${i}">${TC(l.text, sn)}</button>` : T(l.text || l, sn)}</li>`).join('')}</ul>`; };
 const minsHtml = () => { const sn = new Set(); return `<p class="snote">${T('Maya’s personal minimums. Maya, private pilot, 85 hours. Written in March with her instructor.', sn)}</p><ul class="smins">${MINIMUMS.map(([k, n, v]) => `<li data-min="${k}"><span>${T(n, sn)}</span><b>${T(v, sn)}</b></li>`).join('')}</ul>`; };
 const msgHtml = (hot) => `<div class="jphone"><p class="who">Sam <span>9:12 AM</span></p><p class="bubble">${MESSAGE.map((p, i) => (hot && p.text.trim() && (p.ok || p.why) ? `<button type="button" class="jhot inline" data-i="${i}">${esc(p.text)}</button>` : esc(p.text))).join('')}</p></div>`;
-const fb = (ok, text, card) => `<div class="jfb ${ok ? 'ok' : 'no'}" role="status"><b>${ok ? 'Yes.' : 'Not this one.'}</b> ${T(text)}${!ok && card ? `<span class="sfoot">${review(card)}</span>` : ''}</div>`;
+// ok: true, false or 'mid'
+const fb = (ok, text, card, more = '') => said(ok, T(text), { more: more + (ok !== true && card ? review(card) : '') });
+const next = (t, id = 'snext', off = false) => Q.foot(`<button type="button" class="primary" id="${id}" ${off ? 'disabled' : ''}>${t}</button>`);
+// what the student is asked now: the question, and what to do
+const asks = (q, todo) => `${Q.ask(q, { id: null, tag: 'h3' })}${Q.todo(T(todo), true)}`;
+// one of a few plans, once: the picked one keeps its blue line, no right or wrong before the text says what it did
+function picked(step, b) { step.querySelectorAll('.qc-a button').forEach((x) => { x.disabled = true; x.classList.add(x === b ? 'mine' : 'dim'); }); setDone(step); }
+function show_(step, html, foot) { const c = step.closest('.qc'); c.querySelector('.qc-foot')?.remove(); step.querySelector('#sfb').innerHTML = html; if (foot) c.insertAdjacentHTML('beforeend', foot); const go = c.querySelector('.qc-foot .primary'); go?.focus({ preventScroll: true }); Q.reveal(c, step.querySelector('.qc-res')); return go; }
+// a line of a document that was clicked
+const line = (b, ok) => { b.classList.remove('right', 'wrong'); b.classList.add(ok ? 'right' : 'wrong'); };
 
 // ---------- 1. Before departure: the briefing, the minimums, the message ----------
 function briefing({ el, head, done }) {
   const tabs = () => [{ id: 'wx', label: 'Weather briefing', html: lines(BRIEFING) }, { id: 'min', label: 'Maya’s minimums', html: minsHtml() }, { id: 'msg', label: 'Message from Sam', html: msgHtml(false) }];
-  el.innerHTML = `${head}<h2 tabindex="-1">The lunch flight</h2><p class="cue">${T('You are Maya. You are flying Sam to a family lunch at Ridgeview. Before you walk out to the airplane, read all three. Tap any underlined word to see what it means.')}</p>${docs(tabs())}<div id="sstep"></div>`; wireReview(el);
+  el.innerHTML = `<div class="qc has-pic">${head}<h2 tabindex="-1">The lunch flight</h2><p class="cue">${T('You are Maya. You are flying Sam to a family lunch at Ridgeview. Before you walk out to the airplane, read all three. Tap any underlined word to see what it means.')}</p>${docs(tabs())}<div id="sstep"></div>${next('Open each tab first', 'snext', true)}</div>`; wireReview(el);
   const step = el.querySelector('#sstep'), pane = (id) => el.querySelector('#sp-' + id);
-  let show = wireDocs(el, () => { const b = step.querySelector('#snext'); if (b) { b.disabled = false; b.textContent = 'I have read all three'; } });
-  step.innerHTML = '<div class="actions"><button type="button" class="primary" id="snext" disabled>Open each tab first</button></div>';
-  step.querySelector('#snext').addEventListener('click', spotWx);
+  let show = wireDocs(el, () => { const b = el.querySelector('#snext'); if (b) { b.disabled = false; b.textContent = 'I have read all three'; } });
+  el.querySelector('#snext').addEventListener('click', spotWx);
   el.querySelector('h2').focus({ preventScroll: true });
 
   function spotWx() {
     show('wx'); pane('wx').innerHTML = lines(BRIEFING, true);
-    step.innerHTML = `<p class="sprompt"><b>Find the concern.</b> ${T('Click the line of the briefing that breaks one of Maya’s written minimums.')}</p><div id="sfb"></div>`;
+    el.querySelector('.qc-foot')?.remove(); step.innerHTML = `${asks('Which line breaks one of Maya’s written minimums?', 'Click that line of the briefing above.')}<div id="sfb"></div>`;
     pane('wx').querySelectorAll('.jhot').forEach((b) => b.addEventListener('click', () => {
-      const ok = !!BRIEFING[+b.dataset.i].ok; if (S.wxCue === null) S.wxCue = ok; b.classList.add(ok ? 'right' : 'wrong');
+      const ok = !!BRIEFING[+b.dataset.i].ok; if (S.wxCue === null) S.wxCue = ok; line(b, ok);
       if (!ok) missed('minimums');
-      step.querySelector('#sfb').innerHTML = fb(ok, ok ? 'Thunderstorms forecast on the route and at the destination, around the time you would arrive. Maya’s written limit is none forecast within 20 miles of her route. The ceiling, visibility and wind are all inside her numbers; this one line is not.' : 'That line is inside Maya’s limits. Compare each line with her list: one of her minimums is about a kind of weather, not a number.', 'minimums') + (ok ? '<div class="actions"><button type="button" class="primary" id="snext">Next: Sam’s message</button></div>' : '');
-      if (ok) { pane('min').querySelector('[data-min=ts]').classList.add('hit'); pane('wx').querySelectorAll('.jhot').forEach((x) => (x.disabled = true)); step.querySelector('#snext').addEventListener('click', spotMsg); step.querySelector('#snext').focus({ preventScroll: true }); }
+      const go = show_(step, fb(ok, ok ? 'Thunderstorms forecast on the route and at the destination, around the time you would arrive. Maya’s written limit is none forecast within 20 miles of her route. The ceiling, visibility and wind are all inside her numbers; this one line is not.' : 'That line is inside Maya’s limits. Compare each line with her list: one of her minimums is about a kind of weather, not a number.', 'minimums'), ok && next('Next: Sam’s message'));
+      if (ok) { pane('min').querySelector('[data-min=ts]').classList.add('hit'); pane('wx').querySelectorAll('.jhot').forEach((x) => (x.disabled = true)); go.addEventListener('click', spotMsg); }
     }));
   }
   function spotMsg() {
     show('msg'); pane('msg').innerHTML = msgHtml(true);
-    step.innerHTML = `<p class="sprompt"><b>Hear the pressure.</b> ${T('Click the sentence in Sam’s message that is pushing on the decision.')}</p><div id="sfb"></div>`;
+    el.querySelector('.qc-foot')?.remove(); step.innerHTML = `${asks('Which sentence is pushing on the decision?', 'Click that sentence in Sam’s message above.')}<div id="sfb"></div>`;
     pane('msg').querySelectorAll('.jhot').forEach((b) => b.addEventListener('click', () => {
-      const p = MESSAGE[+b.dataset.i], ok = !!p.ok; if (S.pressureCue === null) S.pressureCue = ok; b.classList.add(ok ? 'right' : 'wrong');
+      const p = MESSAGE[+b.dataset.i], ok = !!p.ok; if (S.pressureCue === null) S.pressureCue = ok; line(b, ok);
       if (!ok) missed('pressure');
-      step.querySelector('#sfb').innerHTML = fb(ok, ok ? 'A fixed time and people waiting. That is an external pressure: it does not change the weather, it changes how hard it is to say no to it.' : p.why, 'pressure') + (ok ? '<div class="actions"><button type="button" class="primary" id="snext">Next: choose a plan</button></div>' : '');
-      if (ok) { step.querySelector('#snext').addEventListener('click', plan); step.querySelector('#snext').focus({ preventScroll: true }); }
+      const go = show_(step, fb(ok, ok ? 'A fixed time and people waiting. That is an external pressure: it does not change the weather, it changes how hard it is to say no to it.' : p.why, 'pressure'), ok && next('Next: choose a plan'));
+      if (ok) go.addEventListener('click', plan);
     }));
   }
   function plan() {
-    step.innerHTML = `<p class="sprompt"><b>Choose a plan.</b> It is 9:20. What does Maya do?</p><div class="splans">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="jopt" data-plan="${k}"><b>${esc(p.label)}</b> ${TC(p.text)}</button>`).join('')}</div><div id="sfb"></div>`;
+    el.querySelector('.qc-foot')?.remove(); step.innerHTML = `${asks('It is 9:20. What does Maya do?', 'Choose a plan.')}${opts(Object.entries(PLANS).map(([k, p]) => ({ k, t: `<strong>${esc(p.label)}.</strong> ${TC(p.text)}` })), 'data-plan')}<div id="sfb"></div>`; Q.reveal(el.querySelector('.qc'), step);
     step.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => {
-      const k = b.dataset.plan; S.plan = k; step.querySelectorAll('[data-plan]').forEach((x) => { x.disabled = true; x.classList.toggle('sel', x === b); });
+      const k = b.dataset.plan; S.plan = k; picked(step, b);
       const out = { go: ['no', 'You tell Sam you will be there by 11:40. The flight is now measured against a promise, and the forecast says the storms and your arrival will meet. Nothing has gone wrong yet. You have fewer ways out than you had a minute ago.', 'Walk out to the airplane'],
         revised: ['mid', 'You tell Sam you may land at Cedar Flats, and Sam agrees to have the family ready to drive. That takes most of the pressure off, and you have an alternate and a decision point. You are still departing against a limit you wrote down, which the Risk Management Handbook says not to adjust to complete a specific flight.', 'Walk out to the airplane'],
         delay: ['ok', 'You call Sam: “There is a line of storms on our route at lunchtime. We go this afternoon once it has passed, or we drive now.” Sam is disappointed for about a minute, then calls the family. This is the plan working. The decision cost a phone call.', 'See the debrief'] }[k];
       const rc = { go: 'plans', revised: 'minimums' }[k]; if (rc) missed(rc);
-      step.querySelector('#sfb').innerHTML = `<div class="jfb ${out[0] === 'ok' ? 'ok' : out[0] === 'mid' ? 'mid' : 'no'}" role="status">${T(out[1])}${rc ? `<span class="sfoot">${review(rc)}</span>` : ''}</div><div class="actions"><button type="button" class="primary" id="sgo">${out[2]}</button></div>`;
-      const go = step.querySelector('#sgo'); go.focus({ preventScroll: true });
+      const go = show_(step, fb(out[0] === 'ok' ? true : out[0] === 'mid' ? 'mid' : false, out[1], rc), next(out[2], 'sgo'));
       go.addEventListener('click', () => { if (k === 'delay') ctl.debrief('ground', () => { S.practice = true; done({ ok: true, plan: k }); }); else done({ ok: k === 'revised', plan: k }); });
     }));
   }
@@ -109,33 +117,31 @@ function briefing({ el, head, done }) {
 // ---------- 2. En route: the update, the original plan, the alternate ----------
 function update({ el, head, done }) {
   const planText = S.plan === 'revised' && !S.practice ? ['Direct to Ridgeview, arriving about 11:40.', 'Alternate: Cedar Flats. Decision point: level-off.', 'Sam knows you may land short, and the family can drive.'] : ['Direct to Ridgeview, arriving about 11:40.', 'No alternate chosen.', 'Sam was told you would be there by 11:40.'];
-  el.innerHTML = `${head}<h2 tabindex="-1">The weather has moved</h2><p class="cue">${T('Look through the windshield: the line of storms is across your course. Then read the update and compare it with your plan.')}</p>
-    ${docs([{ id: 'upd', label: 'Update', html: lines(UPDATE) }, { id: 'plan', label: 'Your plan', html: lines(planText) + `<p class="snote">${T('Maya’s limit: no thunderstorms within 20 miles of her route.')}</p>` }, { id: 'alt', label: 'Alternate', html: lines(ALTERNATE) }])}<div id="sstep"></div>`;
+  el.innerHTML = `<div class="qc has-pic">${head}<h2 tabindex="-1">The weather has moved</h2><p class="cue">${T('Look through the windshield: the line of storms is across your course. Then read the update and compare it with your plan.')}</p>
+    ${docs([{ id: 'upd', label: 'Update', html: lines(UPDATE) }, { id: 'plan', label: 'Your plan', html: lines(planText) + `<p class="snote">${T('Maya’s limit: no thunderstorms within 20 miles of her route.')}</p>` }, { id: 'alt', label: 'Alternate', html: lines(ALTERNATE) }])}<div id="sstep"></div>${next('Open each tab first', 'snext', true)}</div>`;
   const step = el.querySelector('#sstep'), pane = (id) => el.querySelector('#sp-' + id);
-  const show = wireDocs(el, () => { const b = step.querySelector('#snext'); if (b) { b.disabled = false; b.textContent = 'I have compared them'; } });
-  step.innerHTML = '<div class="actions"><button type="button" class="primary" id="snext" disabled>Open each tab first</button></div>';
-  step.querySelector('#snext').addEventListener('click', spot); el.querySelector('h2').focus({ preventScroll: true }); wireReview(el);
+  const show = wireDocs(el, () => { const b = el.querySelector('#snext'); if (b) { b.disabled = false; b.textContent = 'I have compared them'; } });
+  el.querySelector('#snext').addEventListener('click', spot); el.querySelector('h2').focus({ preventScroll: true }); wireReview(el);
   function spot() {
     show('upd'); pane('upd').innerHTML = lines(UPDATE, true);
-    step.innerHTML = `<p class="sprompt"><b>What changed?</b> ${T('Click the line of the update that matters most for Maya’s written limit.')}</p><div id="sfb"></div>`;
+    el.querySelector('.qc-foot')?.remove(); step.innerHTML = `${asks('What changed? Which line matters most for Maya’s written limit?', 'Click that line of the update above.')}<div id="sfb"></div>`;
     pane('upd').querySelectorAll('.jhot').forEach((b) => b.addEventListener('click', () => {
-      const u = UPDATE[+b.dataset.i], ok = !!u.ok; if (S.updateCue === null) S.updateCue = ok; b.classList.add(ok ? 'right' : 'wrong');
+      const u = UPDATE[+b.dataset.i], ok = !!u.ok; if (S.updateCue === null) S.updateCue = ok; line(b, ok);
       if (!ok) missed('reassess');
-      step.querySelector('#sfb').innerHTML = fb(ok, ok ? 'Twenty-five miles, closing. Between its speed and yours, the gap shrinks by about two miles every minute, so you will be inside your 20-mile limit in two or three minutes. This is the decision point.' : u.why, 'reassess') + (ok ? '<div class="actions"><button type="button" class="primary" id="snext">Decide</button></div>' : '');
-      if (ok) { step.querySelector('#snext').addEventListener('click', decide); step.querySelector('#snext').focus({ preventScroll: true }); }
+      const go = show_(step, fb(ok, ok ? 'Twenty-five miles, closing. Between its speed and yours, the gap shrinks by about two miles every minute, so you will be inside your 20-mile limit in two or three minutes. This is the decision point.' : u.why, 'reassess'), ok && next('Decide'));
+      if (ok) go.addEventListener('click', decide);
     }));
   }
   function decide() {
-    const opts = { cont: ['Continue toward Ridgeview', 'Hold the course and see how it looks closer in.'], divert: ['Divert to Cedar Flats now', 'Turn left for the alternate while it is an easy turn in clear air.'], under: ['Go under the line', 'Stay on course and duck under where the cloud base looks lightest.'] };
-    step.innerHTML = `<p class="sprompt"><b>Decide.</b> What does Maya do now?</p><div class="splans">${Object.entries(opts).map(([k, o]) => `<button type="button" class="jopt" data-go="${k}"><b>${TC(o[0])}</b> ${TC(o[1])}</button>`).join('')}</div><div id="sfb"></div>`;
+    const WAYS = { cont: ['Continue toward Ridgeview', 'Hold the course and see how it looks closer in.'], divert: ['Divert to Cedar Flats now', 'Turn left for the alternate while it is an easy turn in clear air.'], under: ['Go under the line', 'Stay on course and duck under where the cloud base looks lightest.'] };
+    el.querySelector('.qc-foot')?.remove(); step.innerHTML = `${asks('What does Maya do now?', 'Decide.')}${opts(Object.entries(WAYS).map(([k, o]) => ({ k, t: `<strong>${TC(o[0])}.</strong> ${TC(o[1])}` })), 'data-go')}<div id="sfb"></div>`; Q.reveal(el.querySelector('.qc'), step);
     step.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
-      const k = b.dataset.go; S.enroute = k; step.querySelectorAll('[data-go]').forEach((x) => { x.disabled = true; x.classList.toggle('sel', x === b); });
+      const k = b.dataset.go; S.enroute = k; picked(step, b);
       const out = { divert: ['ok', 'You tell Sam, “We are landing at Cedar Flats. Your family can meet us there.” It is an easy left turn in clear air, with the storm behind your wing and three hours of fuel.', 'Turn for Cedar Flats'],
         cont: ['no', 'You hold your course. Each minute brings the line two miles closer and takes away room to turn. The AIM’s guidance is to stay at least 20 miles from a storm like this one.', 'Keep flying'],
         under: ['no', 'You hold your course and pick the lightest patch under the base. The AIM says plainly: do not try to fly under a thunderstorm, even if you can see through to the other side. Every minute also brings the line two miles closer.', 'Keep flying'] }[k];
       const rc = { cont: 'reassess', under: 'storms' }[k]; if (rc) missed(rc);
-      step.querySelector('#sfb').innerHTML = `<div class="jfb ${out[0]}" role="status">${T(out[1])}${rc ? `<span class="sfoot">${review(rc)}</span>` : ''}</div><div class="actions"><button type="button" class="primary" id="sgo">${out[2]}</button></div>`;
-      const go = step.querySelector('#sgo'); go.focus({ preventScroll: true });
+      const go = show_(step, fb(out[0] === 'ok', out[1], rc), next(out[2], 'sgo'));
       go.addEventListener('click', () => { if (k === 'divert') { ctl.skip('storm-late'); ctl.jumpTo('enroute.turnAway', -1.5, () => done({ ok: true, enroute: k })); } else { ctl.approach(true); done({ ok: false, enroute: k }); } });
     }));
   }
@@ -143,15 +149,14 @@ function update({ el, head, done }) {
 
 // ---------- 3. Later and closer, if the student pressed on ----------
 function late({ el, head, done }) {
-  el.innerHTML = `${head}<h2 tabindex="-1">Ten miles from the line</h2><p class="cue">${T('The storm fills the windshield. The air is rough, there is lightning to your right, and the ground ahead is in shadow. Sam has stopped talking.')}</p>
-    <p class="sprompt"><b>Decide again.</b> You have less room than you had three minutes ago.</p><div class="splans"><button type="button" class="jopt" data-l="turn"><b>${TC('Turn for Cedar Flats now')}</b> A steeper turn than it would have been, but still in clear air.</button><button type="button" class="jopt" data-l="push"><b>Keep going a little longer</b> ${TC('Ridgeview is only fifteen minutes beyond the line.')}</button></div><div id="sfb"></div>`;
+  el.innerHTML = `<div class="qc has-pic">${head}<h2 tabindex="-1">Ten miles from the line</h2><p class="cue">${T('The storm fills the windshield. The air is rough, there is lightning to your right, and the ground ahead is in shadow. Sam has stopped talking.')}</p>
+    <div id="sstep">${asks('You have less room than you had three minutes ago. What now?', 'Decide again.')}${opts([{ k: 'turn', t: `<strong>${TC('Turn for Cedar Flats now')}.</strong> A steeper turn than it would have been, but still in clear air.` }, { k: 'push', t: `<strong>Keep going a little longer.</strong> ${TC('Ridgeview is only fifteen minutes beyond the line.')}` }], 'data-l')}<div id="sfb"></div></div></div>`;
   el.querySelector('h2').focus({ preventScroll: true }); wireReview(el);
   el.querySelectorAll('[data-l]').forEach((b) => b.addEventListener('click', () => {
-    const k = b.dataset.l; S.late = k; el.querySelectorAll('[data-l]').forEach((x) => { x.disabled = true; x.classList.toggle('sel', x === b); });
+    const k = b.dataset.l; S.late = k; const step = el.querySelector('#sstep'); picked(step, b);
     const text = k === 'turn' ? 'You turn. It works, with less margin than the same turn had three minutes ago: closer to the storm, rougher air, and a passenger who is now frightened.' : 'This is where the guided flight takes the decision out of your hands. In the real airplane nobody does. You are well inside the 20 miles the AIM gives for a storm like this, heading for an airport that is reporting a thunderstorm. The flight turns for Cedar Flats now.';
     missed('reassess');
-    el.querySelector('#sfb').innerHTML = `<div class="jfb ${k === 'turn' ? 'mid' : 'no'}" role="status">${T(text)}<span class="sfoot">${review('reassess')}</span></div><div class="actions"><button type="button" class="primary" id="sgo">Turn for Cedar Flats</button></div>`;
-    const go = el.querySelector('#sgo'); go.focus({ preventScroll: true }); go.addEventListener('click', () => done({ ok: k === 'turn', late: k }));
+    const go = show_(step, fb(k === 'turn' ? 'mid' : false, text, 'reassess'), next('Turn for Cedar Flats', 'sgo')); go.addEventListener('click', () => done({ ok: k === 'turn', late: k }));
   }));
 }
 
@@ -167,19 +172,17 @@ const CHECKS = [
 ];
 function arrival({ el, head, done }) {
   const sn = new Set();
-  el.innerHTML = `${head}<h2 tabindex="-1">Before you descend</h2><p class="cue">${T('You are headed for an airport you did not plan to use. This is a decision point: run the 5P check again (plan, plane, pilot, passengers, programming) before the workload rises.', sn)}</p>
-    <p class="sprompt"><b>Choose three.</b> ${T('Which of these are worth your attention before you enter the pattern?', sn)}</p>
-    <div class="schecks">${CHECKS.map((c, i) => `<button type="button" class="jopt" aria-pressed="false" data-i="${i}">${TC(c.text, sn)}</button>`).join('')}</div><div id="sfb"></div>
-    <div class="actions"><button type="button" class="primary" id="scheck" disabled>Choose three</button></div>`;
-  const btns = [...el.querySelectorAll('.schecks .jopt')], go = el.querySelector('#scheck'); el.querySelector('h2').focus({ preventScroll: true }); wireReview(el);
-  const picked = () => btns.filter((b) => b.getAttribute('aria-pressed') === 'true');
-  btns.forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; if (on && picked().length >= 3) return; b.setAttribute('aria-pressed', String(on)); const n = picked().length; go.disabled = n !== 3; go.textContent = n === 3 ? 'Check my three' : `Choose ${3 - n} more`; }));
+  el.innerHTML = `<div class="qc has-pic">${head}<h2 tabindex="-1">Before you descend</h2><p class="cue">${T('You are headed for an airport you did not plan to use. This is a decision point: run the 5P check again (plan, plane, pilot, passengers, programming) before the workload rises.', sn)}</p>
+    <div id="sstep">${asks('Which of these are worth your attention before you enter the pattern?', 'Pick three. Then press Check.')}${opts(CHECKS.map((c, i) => ({ k: i, t: TC(c.text, sn) })), 'data-i', { multi: true, cls: 'schecks' })}<div id="sfb"></div></div>
+    ${next('Pick three', 'scheck', true)}</div>`;
+  const btns = [...el.querySelectorAll('.schecks button')], go = el.querySelector('#scheck'); el.querySelector('h2').focus({ preventScroll: true }); wireReview(el);
+  const got = () => btns.filter((b) => b.getAttribute('aria-pressed') === 'true');
+  btns.forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; if (on && got().length >= 3) return; b.setAttribute('aria-pressed', String(on)); const n = got().length; go.disabled = n !== 3; go.textContent = n === 3 ? Q.WORDS.check : `Pick ${3 - n} more`; }));
   go.addEventListener('click', () => {
-    const mine = picked().map((b) => +b.dataset.i), ok = mine.every((i) => CHECKS[i].ok); S.arrival = ok;
-    btns.forEach((b, i) => { b.disabled = true; b.classList.add(CHECKS[i].ok ? 'right' : mine.includes(i) ? 'wrong' : 'dim'); b.insertAdjacentHTML('beforeend', `<small>${TC(CHECKS[i].why)}</small>`); });
+    const mine = got().map((b) => +b.dataset.i), ok = mine.every((i) => CHECKS[i].ok), step = el.querySelector('#sstep'); S.arrival = ok; setDone(step);
+    btns.forEach((b, i) => { b.disabled = true; tell(b, CHECKS[i].ok ? 'right' : mine.includes(i) ? 'wrong' : 'dim', { mine: mine.includes(i), why: TC(CHECKS[i].why) }); });
     if (!ok) missed('newairport');
-    el.querySelector('#sfb').innerHTML = `<div class="jfb ${ok ? 'ok' : 'no'}" role="status"><b>${ok ? 'Yes, those three.' : 'Close. Compare your picks with the three marked.'}</b> ${T('Runway, wind and fuel decide whether this landing works. The rest can wait until the airplane is parked.')} <span class="jcite"><b>Source</b> <a href="${cfr('91.103')}" target="_blank" rel="noopener">14 CFR 91.103, Preflight action</a>; <a href="${PHAK2}#page=13" target="_blank" rel="noopener">PHAK (FAA-H-8083-25C), Ch. 2, p. 2-13, the 5P check</a> · ${T('ACS PA.VI.C.K1, PA.VI.C.R4')}</span>${ok ? '' : `<span class="sfoot">${review('newairport')}</span>`}</div>`;
-    el.querySelector('.actions').innerHTML = '<button type="button" class="primary" id="sgo">Continue flight</button>'; const n = el.querySelector('#sgo'); n.addEventListener('click', () => done({ ok })); n.focus({ preventScroll: true });
+    show_(step, `${fb(ok, `${ok ? 'Those three. ' : ''}Runway, wind and fuel decide whether this landing works. The rest can wait until the airplane is parked.`, 'newairport')}${Q.source(`<a href="${cfr('91.103')}" target="_blank" rel="noopener">14 CFR 91.103, Preflight action</a>; <a href="${PHAK2}#page=13" target="_blank" rel="noopener">PHAK (FAA-H-8083-25C), Ch. 2, p. 2-13, the 5P check</a>`)}`, next('Continue flight', 'sgo')).addEventListener('click', () => done({ ok }));
   });
 }
 

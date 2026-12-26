@@ -151,10 +151,10 @@ export function createExplore(ctx) {
   }
   function renderWhere() {
     if (!act) return; const v = P().whereKind || 'clear';
-    body.innerHTML = `<div class="phead"><span class="chip">Explore</span><span class="count fict">Fictional · not for navigation</span></div>${tabs()}
+    body.innerHTML = `<div class="qc"><div class="phead"><span class="chip">Explore</span><span class="count fict">Fictional · not for navigation</span></div>${tabs()}
       <h2 tabindex="-1">Where am I?</h2>
       <div class="found" role="group" aria-label="Kind of day">${Object.entries(WHERE).map(([k, o]) => `<button type="button" class="small" data-wk="${k}" aria-pressed="${k === v}">${o.name}</button>`).join('')}</div>
-      ${act.html()}<div class="pfoot">${act.foot ? act.foot() : ''}</div>`;
+      ${act.html()}${act.foot && act.foot() ? `<div class="qc-foot">${act.foot()}</div>` : ''}</div>`;
     act.mount?.(body);
     ctx.sheetTitle?.('Where am I?', WHERE[v].name);
   }

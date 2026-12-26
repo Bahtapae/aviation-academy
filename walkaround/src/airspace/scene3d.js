@@ -17,6 +17,7 @@
 //        r >= 2.5 NM draws a layer (puffs over the whole disc), smaller r a buildup (a column with a cauliflower top).
 //        The base is flat and exactly at `base`, nothing rises above `top` (both stretched VEX times like the airspace).
 //        label: a tag over the cloud; marks: true adds "Base 3,000 ft MSL" and "Tops 8,000 ft MSL" tags. Not pickable.
+//   S.setShow([things] | null, calm)   Study part 7: aerobatics, an airway, parachutes ... (scene3d-show.js); calm: no airspace is drawn
 //   S.setVis(sm | null)          flight visibility, statute miles: a haze bubble of that radius round the airplane,
 //                                with a dashed ring at its altitude and a "Flight visibility 3 SM" tag (illustrative)
 //   S.setRoute([[x, y], ...] | null)   a magenta course line on the ground, arrowheads the way it is flown, white
@@ -40,6 +41,7 @@ import { lineMat, makeLine, setLinePoints } from './scene3d-mat.js';
 import { buildDress } from './scene3d-dress.js';
 import { buildSky } from './scene3d-sky.js';
 import { createJet } from './scene3d-jet.js';
+import { createShow } from './scene3d-show.js';
 
 const [X0, Y0, X1, Y1] = BOUNDS;
 const U = (ft) => ftToUnits(ft);
@@ -213,7 +215,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   const navGeo = new THREE.BufferGeometry(); navGeo.setAttribute('position', new THREE.Float32BufferAttribute([0.3, 0.9, -5.4, 0.3, 0.9, 5.4, -4.2, 0.6, 0], 3)); navGeo.setAttribute('aCol', new THREE.Float32BufferAttribute([1, 0.15, 0.12, 0.2, 1, 0.4, 1, 1, 1], 3));
   const navPts = new THREE.Points(navGeo, navMat); navPts.visible = false; navPts.renderOrder = 41; navPts.frustumCulled = false; plane.add(navPts);
   const planeMats = [];
-  let planeSpan = 1, sky = null;
+  let planeSpan = 1, sky = null, show = null;
   let npLoaded = false;
   const planeLoad = (async () => {
     try {
@@ -229,7 +231,9 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   })();
   // an interception (Study part 6): setJet({ act, you } | null), see scene3d-jet.js. The clock runs only while a jet is there
   const jet = createJet({ scene, plane, addTag, U, yaw: () => Math.atan2(Math.cos(P.hdg * D2R), Math.sin(P.hdg * D2R)) });
-  function setJet(s) { jet.set(s || null, performance.now() / 1000); if (quiet !== !!s) { quiet = !!s; lights.daySky(quiet); applyLayers(); buildAlt(hiSet); }
+  let calm = false;                                                     // a close-up of Study part 7 without airspace
+  const setQuiet = () => { const q = jet.on || calm; if (quiet !== q) { quiet = q; lights.daySky(quiet); applyLayers(); buildAlt(hiSet); } };
+  function setJet(s) { jet.set(s || null, performance.now() / 1000); setQuiet();
     if (P.bank0 || P.turn0) { P.bank0 = P.turn0 = 0; } placePlane(); dirty(); }
   function jetStep() {
     const me = jet.step(performance.now() / 1000, reduced); if (!me) return false;
@@ -409,7 +413,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     let best = 0, bd = 1e18; A.corners.forEach(([x, y], i) => { const d = (x - camera.position.x) ** 2 + (y + camera.position.z) ** 2; if (d < bd) { bd = d; best = i; } });
     if (best !== corner) { corner = best; }
     rulers.forEach((r, i) => { r.visible = i === corner && !lights.dayOn; });   // Section 9: no height ruler out the windshield
-    scalePlane(); const flying = jet.on && jetStep();
+    scalePlane(); const flying = [jet.on && jetStep(), show && show.on && show.step(performance.now() / 1000, reduced)].some(Boolean);
     sky.update();
     const t0 = performance.now(); renderer.render(scene, camera); renderMs = performance.now() - t0; frames++;
     placeTags();
@@ -432,6 +436,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   const LEVEL_BOOST = { hi: 20, hover: 10 };
   const eff = (t) => t.prio + (t.el ? LEVEL_BOOST[t.el.level] || 0 : 0);
   const airportShown = (ap, far) => {
+    if (quiet) return false;
     if (hiSet.size) { for (const id of hiSet) { const el = A.els.get(id); if (el && el.def.shape && el.def.shape.type !== 'all' && inShape(el.def.shape, ap.x, ap.y)) return true; } return [...hiSet].some((id) => { const el = A.els.get(id); return el && el.def.shape && el.def.shape.type === 'all'; }) && !far; }
     return !far || ap.tower !== 'none';
   };
@@ -488,6 +493,8 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   }
   // ---------------------------------------------------------------- weather, course and clearances; day and night
   sky = buildSky({ scene, T, sunDir: lights.sunDir, scaleLine, addTag, removeTag, getPlane: () => P, camera });
+  show = createShow({ scene, camera, addTag, removeTag, U, ground: (x, y) => U(T.ft(clamp(x, X0, X1), clamp(y, Y0, Y1))), line: (pts, o) => { const l = makeLine(pts, lineMat(o)); scaleLine(l.material); l.renderOrder = RO.top; return l; } });
+  function setShow(list, still = false) { show.set(list || null, performance.now() / 1000); calm = !!(list && still); setQuiet(); dirty(); }
   function setClouds(list) { sky.setClouds(list); sky.setNight(moodK); renderer.shadowMap.needsUpdate = true; dirty(); }
   function setVis(sm) { sky.setVis(sm); dirty(); }
   function setRoute(pts) { sky.setRoute(pts); dirty(); }
@@ -509,7 +516,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
     scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); }); });
     feat.dispose(); renderer.dispose(); for (const t of tags.slice()) removeTag(t); if (!labels) host.remove();
   }
-  const state = () => ({ busy: !settled || tweens.length > 0, view: viewId, highlight: hiId, hover: hoverId, tower: towerOpen, tfr: tfrOn, layers: { ...layers }, plane: P.set ? { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg } : null, planeLoaded: npLoaded, renderMs, frames, camera: camState(), mood, ...sky.state(), dress: dress.counts, loadMs, jet: jet.state(), shells: [...A.els.values()].filter((e) => e.obj.visible).length });
+  const state = () => ({ busy: !settled || tweens.length > 0, view: viewId, highlight: hiId, hover: hoverId, tower: towerOpen, tfr: tfrOn, layers: { ...layers }, plane: P.set ? { x: P.x, y: P.y, alt: P.alt, hdg: P.hdg } : null, planeLoaded: npLoaded, renderMs, frames, camera: camState(), mood, ...sky.state(), dress: dress.counts, loadMs, jet: jet.state(), show: show.state(), shells: [...A.els.values()].filter((e) => e.obj.visible).length });
 
   // first picture: the whole region, the airplane over the valley
   resize();
@@ -518,7 +525,7 @@ export async function createScene({ canvas, labels, models = (typeof window !== 
   { const d0 = REGION.pieces.find((p) => p.id === 'd'); if (d0 && d0.plane) setPlane(d0.plane, { animate: false }); }
   renderer.shadowMap.needsUpdate = true;
   kick();
-  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, setJet, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els,
+  return { setView, highlight, setHover, setTower, setTfr, setPlane, setLayers, setGround, setClouds, setVis, setRoute, setClearance, setMood, setSafe, setJet, setShow, on, project, resize, dispose, state, groundFt: (x, y) => T.ft(x, y), planeReady: planeLoad, scene, camera, renderer, controls, els: A.els,
     // Section 9 (additive): its own tags, objects and redraws on the same scene
     addTag, removeTag, kick, terrain: T, isHidden: hidden, get settled() { return settled; },
     setDaySky: (on) => { lights.daySky(on); for (const t of rulerTags) t.show = !on; dirty(); }, get daySky() { return lights.dayOn; } };

@@ -1,0 +1,584 @@
+{
+ "id": "mn-10-v3",
+ "module": 10,
+ "n": 3,
+ "type": "Step by step",
+ "title": "The turn: hand and foot together",
+ "music": 3,
+ "poster": 4,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "CUES",
+   "chapter": "The nose goes the wrong way",
+   "about": "3D from the seat: the airplane rolls right, the nose swings left first",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "turnNoFeet",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-1.2"
+     ],
+     [
+      "@a1>You want to turn right. So you turn the wheel to the right, like in a car.+0.04",
+      "in"
+     ],
+     [
+      "@a1>You want to turn right. So you turn the wheel to the right, like in a car. But look at the nose! For a moment, it goes to the left.+0.04",
+      "in+1.9"
+     ],
+     [
+      "@end",
+      "in+2.2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -4,
+      "sy": 2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You want to turn right. So you turn the wheel to the right, like in a car. But look at the nose! For a moment,-0.06",
+       "@end"
+      ],
+      "text": "First to the left!",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You want to turn right. So you turn the wheel to the right, like in a car. But look at the nose! For a moment, it goes to the left. Why does it do that?",
+     "cite": [
+      "afh3",
+      "phak6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Adverse yaw",
+   "about": "3D from behind: the left aileron is down; an arrow pulls the left wing back",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "ias": 90,
+     "up": 928,
+     "bank": 4,
+     "ail": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "ias": 90,
+      "up": 928,
+      "bank": 4,
+      "ail": 0
+     },
+     {
+      "t": "@b1>The wheel moves the ailerons, at the ends of the wings. For a right turn,-0.06",
+      "ail": 0.9,
+      "d": 0.8
+     },
+     {
+      "t": "@b1>The wheel moves the ailerons, at the ends of the wings. For a right turn, the left one goes down.+0.14",
+      "bank": 16,
+      "d": 1.6
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.05
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The wheel moves the ailerons, at the ends of the wings. For a right turn,+0.34",
+       "@b1>The wheel moves the ailerons, at the ends of the wings. For a right turn, the left one goes down. It lifts the left wing. But it also brakes this wing, and pulls the nose back to the left.+0.04"
+      ],
+      "text": "Down: lifts, but brakes",
+      "p": "left",
+      "dy": 74
+     },
+     {
+      "t": [
+       "@b1>The wheel moves the ailerons, at the ends of the wings. For a right turn, the left one goes down. It lifts the left wing. But it also brakes this wing, and pulls the nose back to the left. Pilots call this-0.06",
+       "@end"
+      ],
+      "text": "Adverse yaw",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The wheel moves the ailerons, at the ends of the wings. For a right turn, the left one goes down. It lifts the left wing. But it also brakes this wing, and pulls the nose back to the left. Pilots call this adverse yaw. For a moment, the airplane leans to one side, and points to the other.",
+     "cite": [
+      "phak6",
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Hand and foot together",
+   "about": "3D: the same turn with the foot; the turn coordinator, the ball in the middle",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "turn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-.8"
+     ],
+     [
+      "@c1>The answer is your foot. Right wheel and right pedal, at the same time.+0.04",
+      "in+.6"
+     ],
+     [
+      "@end",
+      "steady+7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "gauge",
+      "box": [
+       1190,
+       240,
+       620
+      ],
+      "t": "@c1>The answer is your foot. Right wheel and right pedal, at the same time. Now the nose goes right at once. Hand and foot begin together, and they stop together.-0.26",
+      "fs": 32,
+      "k": "tc"
+     },
+     {
+      "type": "keysq",
+      "box": [
+       1130,
+       260,
+       720
+      ],
+      "t": [
+       "@c1>The answer is your foot.-0.26",
+       "@c1>The answer is your foot. Right wheel and right pedal, at the same time. Now the nose goes right at once. Hand and foot begin together, and they stop together.-0.31"
+      ],
+      "fs": 60,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@c1>The answer is your foot.-0.06",
+        "text": "Right wheel"
+       },
+       {
+        "k": "rudder",
+        "t": "@c1>The answer is your foot. Right wheel and-0.06",
+        "text": "Right pedal"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>The answer is your foot. Right wheel and right pedal,-0.06",
+       "@c1>The answer is your foot. Right wheel and right pedal, at the same time. Now the nose goes right at once. Hand and foot begin together, and they stop together.+0.04"
+      ],
+      "text": "At the same time",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>The answer is your foot. Right wheel and right pedal, at the same time. Now the nose goes right at once. Hand and foot begin together, and they stop together. When it is right,-0.06",
+       "@end"
+      ],
+      "text": "The ball: in the middle",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The answer is your foot. Right wheel and right pedal, at the same time. Now the nose goes right at once. Hand and foot begin together, and they stop together. When it is right, the ball in this instrument stays in the middle.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Look, roll, hold",
+   "about": "3D: the turn to 30 degrees; the steps",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "turn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-2"
+     ],
+     [
+      "@d1>Now the whole turn. First, look to the right: is somebody there?+0.04",
+      "in"
+     ],
+     [
+      "@d1>Now the whole turn. First, look to the right: is somebody there? Then wheel and foot.+0.04",
+      "steady"
+     ],
+     [
+      "@end",
+      "steady+7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.35,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1090,
+       190,
+       770
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Look to the right",
+        "t": "@d1>Now the whole turn. First,-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Wheel and foot",
+        "t": "@d1>Now the whole turn. First, look to the right: is somebody there?-0.06"
+       },
+       {
+        "k": "3",
+        "name": "30°: back to the middle",
+        "t": "@d1>Now the whole turn. First, look to the right: is somebody there? Then wheel and foot.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Pull a little",
+        "t": "@d1>Now the whole turn. First, look to the right: is somebody there? Then wheel and foot. At {30|thirty} degrees of bank, bring both back to the middle. The airplane stays in the turn alone.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now the whole turn. First, look to the right: is somebody there? Then wheel and foot. At {30|thirty} degrees of bank, bring both back to the middle. The airplane stays in the turn alone. And pull a little, because in a turn, a part of the lift is missing.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Roll out half of the bank before",
+   "about": "3D: the roll out at heading 075, level at 090",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "turn",
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "out-4"
+     ],
+     [
+      "@e1>And how do you stop on heading {090|zero nine zero}? An airplane needs time to roll out. So begin before: half of your bank. With {30|thirty} degrees of bank, begin {15|fifteen} degrees early,+0.04",
+      "out"
+     ],
+     [
+      "@end",
+      "level+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 70,
+      "cols": 1,
+      "items": [
+       "hdg",
+       "bank"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And how do you stop on heading {090|zero nine zero}? An airplane needs time to roll out. So begin before:-0.06",
+       "@e1>And how do you stop on heading {090|zero nine zero}? An airplane needs time to roll out. So begin before: half of your bank.+0.04"
+      ],
+      "text": "Half of your bank before",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>And how do you stop on heading {090|zero nine zero}? An airplane needs time to roll out. So begin before: half of your bank. With {30|thirty} degrees of bank, begin-0.06",
+       "@end"
+      ],
+      "text": "30° bank: 15° before",
+      "xy": [
+       700,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And how do you stop on heading {090|zero nine zero}? An airplane needs time to roll out. So begin before: half of your bank. With {30|thirty} degrees of bank, begin {15|fifteen} degrees early, at heading {075|zero seven five}. Then the wings are level exactly at {090|zero nine zero}.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The left one; The right one. The answer: The left one",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "turn",
+    "opt": {
+     "left": true
+    },
+    "ground": "practice",
+    "play": [
+     [
+      0,
+      "in-.5"
+     ],
+     [
+      "@end",
+      "steady+5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You turn the wheel to the left. Which pedal do you press?-0.06",
+        "text": "The left one"
+       },
+       {
+        "t": "@g1>You turn the wheel to the left. Which pedal do you press? The left one?-0.06",
+        "text": "The right one"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You turn the wheel to the left. Which pedal do you press? The left one? Or the right one?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "The left one. The foot goes with the hand, always to the same side. Next: how to climb, and why your right foot gets work.",
+     "cite": [
+      "afh3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,739 @@
+{
+ "id": "mn-11-v3",
+ "module": 11,
+ "n": 3,
+ "type": "The why",
+ "title": "The wind can turn you over",
+ "music": 4,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Light, with big wings",
+   "about": "3D from behind: the Cessna on the taxiway, the wind blows from the front left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.0,
+      "tilt": 8
+     }
+    ],
+    "wind": [
+     315,
+     14
+    ],
+    "windy": {
+     "at": [
+      -105,
+      330
+     ],
+     "span": 46,
+     "up": 2.6,
+     "len": 6,
+     "w": 0.16,
+     "k": 2.2
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>A Cessna is light, and its wings are big and high. A strong wind-0.06",
+       "@a1>A Cessna is light, and its wings are big and high. A strong wind can lift one wing, even when you only drive to the runway. Airplanes have been turned over like this.+0.04"
+      ],
+      "text": "The wind can lift one wing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 74
+     },
+     {
+      "t": [
+       "@a1>A Cessna is light, and its wings are big and high. A strong wind can lift one wing, even when you only drive to the runway. Airplanes have been turned over like this. But you have something against it. Now, on the ground,-0.06",
+       "@end"
+      ],
+      "text": "The wheel has a job",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "A Cessna is light, and its wings are big and high. A strong wind can lift one wing, even when you only drive to the runway. Airplanes have been turned over like this. But you have something against it. Now, on the ground, the wheel has a job.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "From the front: into the wind",
+   "about": "3D from behind: the left aileron goes up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0,
+     "ail": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0,
+      "ail": 0
+     },
+     {
+      "t": "@b1>The wind comes from the front, from the left. It wants to lift the left wing.+0.14",
+      "ail": -1,
+      "d": 1.2
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 0.72,
+      "tilt": 8,
+      "sx": -0.02
+     }
+    ],
+    "wind": [
+     315,
+     14
+    ],
+    "windy": {
+     "at": [
+      -105,
+      330
+     ],
+     "span": 46,
+     "up": 2.6,
+     "len": 6,
+     "w": 0.16,
+     "k": 2.2
+    },
+    "words": [
+     {
+      "t": [
+       "@b1>The wind comes from the front,-0.06",
+       "@b1>The wind comes from the front, from the left. It wants to lift the left wing.+0.04"
+      ],
+      "text": "Wind: front left",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>The wind comes from the front, from the left. It wants to lift the left wing. So turn the wheel-0.06",
+       "@end"
+      ],
+      "text": "Wheel to the left, into the wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@b1>The wind comes from the front, from the left. It wants to lift the left wing. So turn the wheel to the left, into the wind.+0.34",
+       "@end"
+      ],
+      "text": "Aileron up",
+      "p": "left",
+      "dy": -60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The wind comes from the front, from the left. It wants to lift the left wing. So turn the wheel to the left, into the wind. The left aileron goes up. Now the wind presses on it, and holds the wing down.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "From behind: away from the wind",
+   "about": "3D from behind: the elevator and the right aileron go down",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0,
+     "ail": 0,
+     "elev": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0,
+      "ail": 0,
+      "elev": 0
+     },
+     {
+      "t": "@c1>Now the wind comes from behind, from the right. It blows under the tail.+0.14",
+      "elev": -1,
+      "d": 1.1
+     },
+     {
+      "t": "@c1>Now the wind comes from behind, from the right. It blows under the tail. So push the wheel forward: the elevator goes down, and the wind presses the tail to the ground.+0.14",
+      "ail": -1,
+      "d": 1.1
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 0.72,
+      "tilt": 8
+     }
+    ],
+    "wind": [
+     135,
+     14
+    ],
+    "windy": {
+     "at": [
+      -105,
+      330
+     ],
+     "span": 46,
+     "up": 2.6,
+     "len": 6,
+     "w": 0.16,
+     "k": 2.2
+    },
+    "words": [
+     {
+      "t": [
+       "@c1>Now the wind comes-0.06",
+       "@c1>Now the wind comes from behind, from the right. It blows under the tail.+0.04"
+      ],
+      "text": "Wind: back right",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>Now the wind comes from behind, from the right. It blows under the tail. So-0.06",
+       "@c1>Now the wind comes from behind, from the right. It blows under the tail. So push the wheel forward: the elevator goes down, and the wind presses the tail to the ground.+0.04"
+      ],
+      "text": "Wheel forward",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>Now the wind comes from behind, from the right. It blows under the tail. So push the wheel forward: the elevator goes down, and the wind presses the tail to the ground.-0.06",
+       "@end"
+      ],
+      "text": "Forward, and away from the wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the wind comes from behind, from the right. It blows under the tail. So push the wheel forward: the elevator goes down, and the wind presses the tail to the ground. And turn the wheel left, away from the wind. Then the right aileron goes down, too.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "One sentence",
+   "about": "A drawing from above: the airplane, the wind from the four corners, the two halves of the sentence",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(960 560)\"><path d=\"M-14 -150q14 -40 28 0l6 210h-40z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\"/><rect x=\"-190\" y=\"-88\" width=\"380\" height=\"52\" rx=\"16\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\"/><rect x=\"-66\" y=\"44\" width=\"132\" height=\"30\" rx=\"10\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\"/><path d=\"M-64 -166q64 -16 128 0\" stroke=\"#16202B\" stroke-width=\"7\" fill=\"none\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Four corners, that is a lot. So learn one sentence.-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M430 250L660 410\" stroke=\"#1D5FA8\" stroke-width=\"22\" stroke-linecap=\"round\"/><path transform=\"translate(660 410) rotate(34.824489156956794)\" d=\"M34 0L-18 -34V34Z\" fill=\"#1D5FA8\"/><path d=\"M1490 250L1260 410\" stroke=\"#1D5FA8\" stroke-width=\"22\" stroke-linecap=\"round\"/><path transform=\"translate(1260 410) rotate(145.1755108430432)\" d=\"M34 0L-18 -34V34Z\" fill=\"#1D5FA8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>Four corners, that is a lot. So learn one sentence. Climb into the wind,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M430 890L660 730\" stroke=\"#FF5E1A\" stroke-width=\"22\" stroke-linecap=\"round\"/><path transform=\"translate(660 730) rotate(-34.824489156956794)\" d=\"M34 0L-18 -34V34Z\" fill=\"#FF5E1A\"/><path d=\"M1490 890L1260 730\" stroke=\"#FF5E1A\" stroke-width=\"22\" stroke-linecap=\"round\"/><path transform=\"translate(1260 730) rotate(-145.1755108430432)\" d=\"M34 0L-18 -34V34Z\" fill=\"#FF5E1A\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Four corners, that is a lot. So learn one sentence.-0.06",
+       "@end"
+      ],
+      "text": "Climb into the wind",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Four corners, that is a lot. So learn one sentence. Climb into the wind,-0.06",
+       "@end"
+      ],
+      "text": "Dive away from the wind",
+      "xy": [
+       960,
+       960
+      ],
+      "kind": "big hot",
+      "fs": 70
+     },
+     {
+      "t": [
+       "@d1>Four corners, that is a lot. So learn one sentence. Climb into the wind, dive away from the wind. Wind in front:-0.06",
+       "@end"
+      ],
+      "text": "Wheel: into it",
+      "xy": [
+       300,
+       480
+      ],
+      "kind": "plain",
+      "fs": 46,
+      "color": "#1D5FA8"
+     },
+     {
+      "t": [
+       "@d1>Four corners, that is a lot. So learn one sentence. Climb into the wind, dive away from the wind. Wind in front: turn into it, as if you climbed into it. Wind behind:-0.06",
+       "@end"
+      ],
+      "text": "Wheel: away, forward",
+      "xy": [
+       1590,
+       640
+      ],
+      "kind": "plain",
+      "fs": 46,
+      "color": "#C2410C"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Four corners, that is a lot. So learn one sentence. Climb into the wind, dive away from the wind. Wind in front: turn into it, as if you climbed into it. Wind behind: turn away, and push, as if you dived away. This sentence is always right.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "New corner, new wind",
+   "about": "3D: the Cessna turns the corner; the wind now comes from another side",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "wind": [
+     315,
+     14
+    ],
+    "play": [
+     [
+      0,
+      "corner-5"
+     ],
+     [
+      "@end",
+      "corner+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.1,
+      "tilt": 14
+     }
+    ],
+    "windy": {
+     "at": [
+      -105,
+      30
+     ],
+     "span": 60,
+     "up": 3,
+     "len": 7,
+     "w": 0.2,
+     "k": 2.2
+    },
+    "words": [
+     {
+      "t": [
+       "@e1>And remember: you turn on your way to the runway.-0.06",
+       "@e1>And remember: you turn on your way to the runway. At every corner, the wind comes from another side.+0.04"
+      ],
+      "text": "New corner, new wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>And remember: you turn on your way to the runway. At every corner, the wind comes from another side. So at every corner,-0.06",
+       "@end"
+      ],
+      "text": "Move the wheel again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And remember: you turn on your way to the runway. At every corner, the wind comes from another side. So at every corner, move the wheel again. Look at the wind sock, and ask yourself: where is it now?",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: To the right, into the wind; To the left, away from it. The answer: To the right, into the wind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -105,
+     "y": 330,
+     "up": 0,
+     "hdg": 0,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 0
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -105,
+      "y": 330,
+      "up": 0,
+      "hdg": 0,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 0
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.0,
+      "tilt": 8,
+      "sx": 0.2
+     }
+    ],
+    "wind": [
+     45,
+     14
+    ],
+    "windy": {
+     "at": [
+      -105,
+      330
+     ],
+     "span": 46,
+     "up": 2.6,
+     "len": 6,
+     "w": 0.16,
+     "k": 2.2
+    },
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The wind comes from the front, from the right. Where do you turn the wheel?-0.06",
+        "text": "To the right, into the wind"
+       },
+       {
+        "t": "@g1>The wind comes from the front, from the right. Where do you turn the wheel? To the right?-0.06",
+        "text": "To the left, away from it"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The wind comes from the front, from the right. Where do you turn the wheel? To the right? Or to the left?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "To the right, into the wind. Climb into it. Next: the last check, before you go onto the runway.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -20,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

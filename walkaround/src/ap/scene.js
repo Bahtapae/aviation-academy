@@ -10,6 +10,7 @@ import { loadPlane2 } from '../plane2.js';
 import { buildLand, buildSkyMaterial, LANDS, pave, buildingShadowGeometry, planeShadowTexture } from './land.js';
 import AIRPORTS from './airports.json';
 
+const LAHSO_Y = AIRPORTS.KXYZ.lahso.y;   // where landings on runway 36 hold short of runway 9-27
 const MODELS = window.__AA_MODELS || '../walkaround/models/';
 const B = (e, n, z = 0) => new THREE.Vector3(e, z, -n);
 const D2R = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
@@ -94,6 +95,18 @@ export async function createScene({ stage, lookFilter = null, makeRenderer = nul
       const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, 18.3).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: tx, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
       m.position.copy(B(x, y, 0.05)); m.rotation.y = -hdg * D2R; m.renderOrder = 2; grp.add(m);
     }
+    // Land and hold short: runway 36 has a holding position before runway 9-27 (AIM 2-3-5: such lines are painted on a
+    // runway only where it is used for this, or to taxi). Solid lines on the side you hold on, a red sign at each edge.
+    if (id === 'KXYZ') {
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 64; const g = cv.getContext('2d'); g.fillStyle = '#e8b417';
+      g.fillRect(0, 54, 1024, 8); g.fillRect(0, 38, 1024, 8); for (let x = 0; x < 1024; x += 62) { g.fillRect(x, 20, 31, 8); g.fillRect(x, 3, 31, 8); }
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(29, 2.3).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: tx, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+      m.position.copy(B(0, LAHSO_Y, 0.05)); m.renderOrder = 2; grp.add(m);
+      const sc = document.createElement('canvas'); sc.width = 256; sc.height = 104; const h = sc.getContext('2d'); h.fillStyle = '#b3261e'; h.fillRect(0, 0, 256, 104); h.fillStyle = '#fff'; h.font = '700 78px "Liberation Sans Narrow", "Arial Narrow", Archivo, sans-serif'; h.textAlign = 'center'; h.textBaseline = 'middle'; h.fillText('9-27', 128, 56);
+      const st2 = new THREE.CanvasTexture(sc); st2.colorSpace = THREE.SRGBColorSpace; const dark = new THREE.MeshLambertMaterial({ color: '#2b2e31' }), face = new THREE.MeshLambertMaterial({ map: st2, emissive: '#ffffff', emissiveMap: st2, emissiveIntensity: 0.25 });
+      for (const x of [-22, 22]) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.05, 0.22), [dark, dark, dark, dark, face, dark]); b.position.copy(B(x, LAHSO_Y, 0.95)); grp.add(b); const f = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.45, 0.1), dark); f.position.copy(B(x, LAHSO_Y, 0.22)); grp.add(f); }
+    }
     // the land (land.js): a flat disc under the airport and the country out to the horizon, which replace the model's
     // own square of grass and its ring of hills
     ap.traverse((o) => { if (/^(Ground|Hills)/.test(o.name)) o.visible = false; });
@@ -118,6 +131,23 @@ export async function createScene({ stage, lookFilter = null, makeRenderer = nul
     return (APS[id] = { id, grp, meta, glow, byName, floods, sock, signs: meta.signs, land, shadow });
   }
   let A = buildAirport('KXYZ', first[0], first[1]); A.grp.visible = true;
+  // a wet runway: darker pavement and standing water that shows the sky (activity "When the runway is wet")
+  let wetPlane = null; const dry = new Map();
+  function setWet(on) {
+    A.grp.traverse((o) => { const m = o.material; if (!o.isMesh || !m || !/^Asphalt/.test(m.name || '')) return; if (!dry.has(m)) dry.set(m, m.color.clone()); m.color.copy(dry.get(m)); if (on) m.color.multiplyScalar(0.5); });
+    if (on && !wetPlane) {
+      // one piece of 30 x 120 m, repeated: puddles with clear edges and the light of the sky in them
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 1024; const g = cv.getContext('2d'); let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 26; i++) {
+        const x = 20 + rnd() * 216, y = 40 + rnd() * 944, k = 0.5 + rnd(), a = 0.42 + rnd() * 0.25; g.fillStyle = `rgba(150,184,212,${a})`; g.beginPath();
+        for (let q = 0; q < 7; q++) { const w = (6 + rnd() * 16) * k, h = (5 + rnd() * 13) * k; g.ellipse(x + (rnd() - 0.5) * 34 * k, y + (rnd() - 0.5) * 30 * k, w, h, 0, 0, 7); g.closePath(); } g.fill('nonzero');
+      }
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1, 1520 / 120);
+      wetPlane = new THREE.Mesh(new THREE.PlaneGeometry(30, 1520).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tx, transparent: true, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5, depthWrite: false }));
+      wetPlane.position.copy(B(0, 762, 0.055)); wetPlane.renderOrder = 3; APS.KXYZ.grp.add(wetPlane);
+    }
+    if (wetPlane) wetPlane.visible = !!on; dirty = true;
+  }
   const wind = { dir: 190, kt: 8 };
   function setSock(t) { const v = wind.kt; const droop = lerp(80, 4, clamp(v / 15, 0, 1)) * D2R; A.sock.rotation.set(0, (90 - (wind.dir + 180)) * D2R + Math.sin(t * 1.3) * 0.06, -droop, 'YZX'); }
   // switch to another airport (loaded the first time it is needed)
@@ -317,7 +347,7 @@ export async function createScene({ stage, lookFilter = null, makeRenderer = nul
   function look(yaw, pitch) { if (yaw != null) st.yaw = clamp(yaw, -150, 150); if (pitch != null) st.pitch = clamp(pitch, -40, 30); }
   function setView(v, shot) { st.view = v; st.shot = shot || null; ownLights(); dirty = true; }
 
-  return { craft, setCraft, EYE, cam, scene, st, setPose, setOther, hideOthers, others, pose, setTod, setLevels, setView, look, lookTo, offAxis, project, wind, NOSE, gun, gunSt, useAirport, airport: () => A, APS, np,
+  return { craft, setCraft, EYE, cam, scene, st, setPose, setOther, hideOthers, others, pose, setTod, setLevels, setWet, setView, look, lookTo, offAxis, project, wind, NOSE, gun, gunSt, useAirport, airport: () => A, APS, np,
     get meta() { return A.meta; }, get byName() { return A.byName; }, get signs() { return A.signs; },
     onFrame: (f) => { onFrame = f; }, onDrawn: (f) => { onDrawn = f; }, radio: (r) => { R = r; R.dirty = true; }, renderer, B };
 }

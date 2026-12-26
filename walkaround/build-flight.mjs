@@ -9,6 +9,7 @@ const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const swap = (s, a, b) => { if (!s.includes(a)) throw new Error('template changed: ' + a.slice(0, 40)); return s.replace(a, () => b); };
 let tpl = fs.readFileSync('template.html', 'utf8');
 tpl = swap(tpl, '<title>Cessna 172S Walkaround</title>', '<title>Guided flight: Pilot judgment and risk</title>');
+tpl = swap(tpl, '<style>', '<link rel="stylesheet" href="../assets/question.css">\n<style>');
 tpl = swap(tpl, '</style>', fs.readFileSync('flight.css', 'utf8') + fs.readFileSync('judgment.css', 'utf8') + fs.readFileSync('flight-studio.css', 'utf8') + '</style>');
 tpl = swap(tpl, '<div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>',
   `<div id="title" class="placard"><a class="crs" href="../course/judgment/" aria-label="Back to the course">Course</a><h1>Guided flight</h1><p>Pilot judgment and risk · <a href="../course/judgment/">Back to the course</a></p>

@@ -148,6 +148,8 @@ export function advAt(a, t) { if (a.snaps) return t >= a.snaps[0] - 0 && t <= a.
 
 // ---------------------------------------------------------------- words a beginner may not know (opened in place)
 export const TERMS = {
+  pressure: ['Air pressure', 'The weight of the air above you, as a push. Pilots give it in inches of mercury (29.92 on a standard day at sea level), weather maps in millibars (1013.2).'],
+  isobar: ['Isobar', 'A line on a weather map through all the places with the same air pressure.'],
   metar: ['METAR', 'A routine weather report from an airport, made every hour in a fixed order of groups.'],
   speci: ['SPECI', 'A special report made between the hourly ones because something changed enough to matter.'],
   taf: ['TAF', 'Terminal aerodrome forecast: the weather expected within 5 statute miles of an airport, usually for 24 hours.'],
@@ -201,5 +203,5 @@ export const SRC = {
   awc: 'Aviation Weather Center product guidance',
 };
 // the handbook chapters this section is built on, in the order they are studied (titles as printed in FAA-H-8083-28B)
-export const CHAPTERS = { 3: 'Overview of Aviation Weather Information', 11: 'Air Masses, Fronts, and the Wave Cyclone Model', 12: 'Vertical Motion and Clouds', 13: 'Atmospheric Stability', 16: 'Mountain Weather', 18: 'Weather and Obstructions to Visibility',
+export const CHAPTERS = { 3: 'Overview of Aviation Weather Information', 8: 'Atmospheric Pressure and Altimetry', 10: 'Wind', 11: 'Air Masses, Fronts, and the Wave Cyclone Model', 12: 'Vertical Motion and Clouds', 13: 'Atmospheric Stability', 16: 'Mountain Weather', 18: 'Weather and Obstructions to Visibility',
   19: 'Turbulence', 20: 'Icing', 22: 'Thunderstorms', 24: 'Observations', 25: 'Analysis', 26: 'Advisories', 27: 'Forecasts', 28: 'Aviation Weather Tools' };

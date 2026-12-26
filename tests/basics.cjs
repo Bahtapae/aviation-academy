@@ -115,19 +115,19 @@ const path = require('path');
   await p.click('#bstart [data-mode=test]');
   const tdeck = (await st()).ids; let tr = 0;
   for (let k = 0; k < 3; k++) { const a = await p.evaluate(() => { const c = __c172; return c.PARTS.find((x) => x.id === c.basics.state.card).q.answer; }); const pick = k === 1 ? (a + 1) % 4 : a; if (pick === a) tr++; await p.click(`#panel [data-c="${pick}"]`); await p.click('#panel [data-next]'); }
-  ok((await p.locator('#panel [data-exit]').textContent()) === 'Pause', 'during a test, the leave button says Pause');
+  ok((await p.locator('#panel [data-exit]').textContent()) === 'Stop for now', 'during a test, the leave button says Stop for now');
   await p.click('#panel [data-exit]'); await arrive();
   const pz = await p.evaluate(() => ({ small: document.querySelector('#bstart [data-mode=test] small').textContent, where: document.querySelector('#bstart .where').textContent, run: JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run }));
   ok(pz.small === 'Resume at question 4' && pz.where.includes(`paused after 3 of ${N} questions (${tr} right so far)`) && pz.run && pz.run.done === 3 && pz.run.ids.join() === tdeck.join(), `after Pause, the start offers to resume at question 4 and the test is saved (${pz.small} | ${pz.where})`);
   await p.click('#bstart [data-mode=test]');
   const rz = await st();
-  ok(rz.i === 3 && rz.ids.join() === tdeck.join() && rz.score.asked === 3 && rz.score.right === tr && (await p.locator('#panel .bprog').textContent()).includes(`4 of ${N} · ${tr} right`), 'Resume opens question 4 of the same test, with the same score');
+  ok(rz.i === 3 && rz.ids.join() === tdeck.join() && rz.score.asked === 3 && rz.score.right === tr && /^Question 4 of/.test((await p.locator('#panel .qc-n').textContent()).trim()), 'Resume opens question 4 of the same test, with the same score');
   await p.click('#panel [data-exit]'); await arrive();
   await p.click('#bstart [data-newtest]');
   const nz = await st(), nrun = await p.evaluate(() => JSON.parse(localStorage.getItem('aviation-academy-basics-v1')).run || null);
   ok(nz.i === 0 && nz.score.asked === 0 && nz.ids.join() !== tdeck.join() && !nrun, '"Start a new test instead" starts question 1 of a new order and drops the paused one');
   await p.evaluate(() => __c172.basics.exit()); await arrive();
-  ok(await p.evaluate(() => document.querySelector('#bstart [data-mode=test] small').textContent) === 'One question per part', 'a new test left before any answer leaves nothing to resume');
+  ok(await p.evaluate(() => document.querySelector('#bstart [data-mode=test] small').textContent) === '55 questions, 39 right to pass, about 30 minutes', 'a new test left before any answer leaves nothing to resume');
 
   // ---------- Test: labels hidden until the answer ----------
   await p.click('#bstart [data-mode=test]');
@@ -136,13 +136,13 @@ const path = require('path');
     await p.waitForTimeout(80);
     const before = await p.evaluate(() => {
       const c = __c172, s = c.basics.state, card = c.PARTS.find((x) => x.id === s.card), txt = document.querySelector('#panel').textContent;
-      return { id: card.id, name: card.name, labels: c.labelNodes.filter((n) => n.visible).map((n) => n.name), extra: (card.hideTest || []).filter((n) => c.np.byName(n)?.visible), named: txt.toLowerCase().includes(card.name.toLowerCase()), next: !document.querySelector('#panel .bnext').hidden, tip: !document.querySelector('#tip').hidden, answer: card.q.answer };
+      return { id: card.id, name: card.name, labels: c.labelNodes.filter((n) => n.visible).map((n) => n.name), extra: (card.hideTest || []).filter((n) => c.np.byName(n)?.visible), named: txt.toLowerCase().includes(card.name.toLowerCase()), next: !!document.querySelector('#panel [data-next]'), tip: !document.querySelector('#tip').hidden, answer: card.q.answer };
     });
     if (before.labels.length || before.extra.length || before.named || before.next || before.tip) leaks.push(`${before.id}: ${[before.labels.length && 'labels ' + before.labels.join(' '), before.named && 'the panel names it', before.next && 'Next shown early', before.tip && 'a name under the pointer'].filter(Boolean).join(', ')}`);
     if (k === 0) { await arrive(); await shot('ab-06-test-question', 600); ok(await p.locator('#panel .locmap').count() === 0, 'Test shows no map: it would give the part away'); }
     const choice = k % 4 === 1 ? (before.answer + 1) % 4 : before.answer; if (choice === before.answer) right++;
     await p.click(`#panel [data-c="${choice}"]`);
-    const after = await p.evaluate((name) => ({ labels: __c172.labelNodes.every((n) => n.visible), named: document.querySelector('#panel .reveal').textContent.includes(name), why: document.querySelector('#panel .lede').textContent.length > 20, nexts: document.querySelectorAll('#panel [data-next]').length, nextShown: !document.querySelector('#panel .bnext').hidden, marked: document.querySelectorAll('#panel .choices-q .right').length === 1 }), before.name);
+    const after = await p.evaluate((name) => ({ labels: __c172.labelNodes.every((n) => n.visible), named: document.querySelector('#panel .qc-part').textContent.includes(name), why: document.querySelector('#panel .qc-why').textContent.length > 20, nexts: document.querySelectorAll('#panel [data-next]').length, nextShown: document.querySelector('#panel .qc-foot [data-next]').getBoundingClientRect().height > 30, marked: document.querySelectorAll('#panel .qc-a .right').length === 1 }), before.name);
     if (!(after.labels && after.named && after.why && after.nexts === 1 && after.nextShown && after.marked)) afterBad.push(before.id + ': ' + JSON.stringify(after));
     if (k === 1) { await arrive(); await shot('ab-07-test-answered', 400); }
     await p.click('#panel [data-next]');

@@ -1,0 +1,622 @@
+{
+ "id": "ap-15-v3",
+ "module": 15,
+ "n": 3,
+ "type": "How it works",
+ "title": "Land and hold short",
+ "music": 3,
+ "poster": 36,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two runways at once",
+   "about": "3D from the southwest: the Cessna lands on runway 36, another airplane lands on the crossing runway",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -420,
+      -240,
+      260
+     ],
+     "t": [
+      20,
+      760,
+      0
+     ],
+     "hfov": 56
+    },
+    "planes": {
+     "you": {
+      "k": 4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         60,
+         22
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         430,
+         0
+        ],
+        "hdg": 0
+       }
+      ]
+     },
+     "oth": {
+      "k": 4,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         900,
+         1000,
+         48
+        ],
+        "hdg": 270
+       },
+       {
+        "t": "@end",
+        "p": [
+         300,
+         1000,
+         8
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "words": [
+     {
+      "t": [
+       "@a1>{2|two} runways cross each other. The tower wants to use both at the same time. So it asks you: land on this one, but stop before the other one. That way, more airplanes can land in the same time.-0.06",
+       "@end"
+      ],
+      "text": "Land and hold short",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "{2|two} runways cross each other. The tower wants to use both at the same time. So it asks you: land on this one, but stop before the other one. That way, more airplanes can land in the same time. This is called land and hold short.",
+     "cite": [
+      "aim-4-3-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The line on the runway",
+   "about": "3D: yellow holding lines across runway 36 and red signs 9-27 beside it, before the crossing runway",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -120,
+      830,
+      58
+     ],
+     "t": [
+      4,
+      1000,
+      0
+     ],
+     "hfov": 60
+    },
+    "planes": {},
+    "cams": [
+     {
+      "t0": "@b1",
+      "t1": "@b1>Where do you have to stop? On the runway, there are yellow lines, the same as on a taxiway.-0.16",
+      "p": [
+       -34,
+       918,
+       9
+      ],
+      "t": [
+       6,
+       972,
+       0
+      ],
+      "hfov": 58
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Where do you have to stop? On the runway, there are-0.06",
+       "@end"
+      ],
+      "text": "Stop here",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ],
+    "talk": [
+     {
+      "id": "g1",
+      "who": "twr",
+      "t0": "@g1+0.08",
+      "t1": "@g1$-0.15",
+      "env": "@env:g1",
+      "parts": [
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "r",
+        "s": "runway three six, cleared to land,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven,",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, runway three six, cleared to land,"
+       },
+       {
+        "k": "w",
+        "s": "for crossing traffic, a Skylane.",
+        "t": "@g1>Cessna One Seven Two Alpha Victor, runway three six, cleared to land, hold short of runway two seven,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Cessna One Seven Two Alpha Victor, runway three six, cleared to land, hold short of runway two seven, for crossing traffic, a Skylane.",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "voice": "am_fenrir",
+     "speed": 0.92,
+     "radio": "atc",
+     "who": "Tower"
+    },
+    {
+     "id": "b1",
+     "text": "Where do you have to stop? On the runway, there are yellow lines, the same as on a taxiway. And beside it, there are red signs.",
+     "cite": [
+      "aim-2-3-5",
+      "aim-4-3-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -23,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How much runway you have",
+   "about": "The airport as a drawing: an orange arrow from the beginning of runway 36 to the line before runway 9-27",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"330\" y=\"20\" width=\"760\" height=\"1040\" rx=\"14\" fill=\"#fff\" stroke=\"#B9C6CE\" stroke-width=\"3\"/><rect x=\"623\" y=\"61\" width=\"14\" height=\"936\" fill=\"#9AA3A8\"/><rect x=\"630\" y=\"973\" width=\"61\" height=\"14\" fill=\"#9AA3A8\"/><rect x=\"630\" y=\"780\" width=\"61\" height=\"14\" fill=\"#9AA3A8\"/><rect x=\"630\" y=\"594\" width=\"61\" height=\"14\" fill=\"#9AA3A8\"/><rect x=\"630\" y=\"270\" width=\"61\" height=\"14\" fill=\"#9AA3A8\"/><rect x=\"630\" y=\"68\" width=\"61\" height=\"15\" fill=\"#9AA3A8\"/><rect x=\"420\" y=\"256\" width=\"14\" height=\"352\" fill=\"#9AA3A8\"/><rect x=\"427\" y=\"594\" width=\"203\" height=\"14\" fill=\"#9AA3A8\"/><rect x=\"375\" y=\"376\" width=\"557\" height=\"18\" fill=\"#14181B\"/><rect x=\"690\" y=\"71\" width=\"20\" height=\"914\" fill=\"#14181B\"/><text x=\"700\" y=\"55\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#14181B\">18</text><text x=\"700\" y=\"1022\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#14181B\">36</text><text x=\"338\" y=\"394\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#14181B\">9</text><text x=\"968\" y=\"394\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#14181B\">27</text><text x=\"610\" y=\"697\" text-anchor=\"middle\" style=\"font:800 36px Archivo;fill:#4A5358\">A</text><g transform=\"translate(1010 130)\"><path d=\"M0 60V-40M-16 -14L0 -44L16 -14\" stroke=\"#14181B\" stroke-width=\"7\" fill=\"none\"/><text x=\"0\" y=\"98\" text-anchor=\"middle\" style=\"font:800 34px Archivo;fill:#14181B\">N</text></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>You may say yes or no. To say yes, you need one number:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M762 985V434\" stroke=\"#FF5E1A\" stroke-width=\"16\"/><path d=\"M762 408l-22 40h44Z\" fill=\"#FF5E1A\"/><path d=\"M670 408h110\" stroke=\"#F5C21A\" stroke-width=\"12\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>You may say yes or no. To say yes, you need one number:-0.06",
+       "@c1>You may say yes or no. To say yes, you need one number: how much runway you have from the beginning to this line. It is called the available landing distance.+0.04"
+      ],
+      "text": "Available landing distance",
+      "xy": [
+       1500,
+       470
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>You may say yes or no. To say yes, you need one number: how much runway you have from the beginning to this line. It is called the available landing distance. Here, it is-0.06",
+       "@end"
+      ],
+      "text": "3,100 feet",
+      "xy": [
+       1500,
+       470
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You may say yes or no. To say yes, you need one number: how much runway you have from the beginning to this line. It is called the available landing distance. Here, it is {3,100|three thousand one hundred} feet. You find it in the Chart Supplement, or you ask the tower.",
+     "cite": [
+      "aim-4-3-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Four questions",
+   "about": "A list of four questions",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "train": "Training only",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Can I say yes?",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>Now ask yourself {4|four} questions.-0.06",
+       "@end"
+      ],
+      "text": "1. Is it long enough for me, today?",
+      "xy": [
+       960,
+       350
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Now ask yourself {4|four} questions. Is it long enough for you, today, with some room?-0.06",
+       "@end"
+      ],
+      "text": "2. Can I see well?",
+      "xy": [
+       960,
+       486
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Now ask yourself {4|four} questions. Is it long enough for you, today, with some room? Can you see the runway well?-0.06",
+       "@end"
+      ],
+      "text": "3. Dry runway, good wind?",
+      "xy": [
+       960,
+       622
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Now ask yourself {4|four} questions. Is it long enough for you, today, with some room? Can you see the runway well? Is the runway dry, and the wind good?-0.06",
+       "@end"
+      ],
+      "text": "4. Do I know where to stop?",
+      "xy": [
+       960,
+       758
+      ],
+      "kind": "big",
+      "fs": 62
+     },
+     {
+      "t": [
+       "@d1>Now ask yourself {4|four} questions. Is it long enough for you, today, with some room? Can you see the runway well? Is the runway dry, and the wind good? And do you know exactly where to stop?-0.06",
+       "@end"
+      ],
+      "text": "One no: “unable”",
+      "xy": [
+       960,
+       894
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now ask yourself {4|four} questions. Is it long enough for you, today, with some room? Can you see the runway well? Is the runway dry, and the wind good? And do you know exactly where to stop? One no is enough. Then you say unable.",
+     "cite": [
+      "aim-4-3-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "Say it back, and do it",
+   "about": "3D: the Cessna slows down on runway 36 and turns off to the left on Alpha Three, before the yellow line",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "p": [
+      -96,
+      330,
+      24
+     ],
+     "t": [
+      0,
+      190,
+      8
+     ],
+     "hfov": 60
+    },
+    "planes": {
+     "you": {
+      "k": 1.5,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         20,
+         14
+        ],
+        "hdg": 0,
+        "pitch": 2
+       },
+       {
+        "t": "@y1+1.5",
+        "p": [
+         0,
+         140,
+         1
+        ],
+        "hdg": 0,
+        "pitch": 4
+       },
+       {
+        "t": "@f1-0.6",
+        "p": [
+         0,
+         250,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@f1>And you do it: land early,-0.06",
+        "p": [
+         0,
+         500,
+         0
+        ],
+        "hdg": 0
+       },
+       {
+        "t": "@f1>And you do it: land early, slow down, and leave the runway-0.06",
+        "p": [
+         -2,
+         626,
+         0
+        ],
+        "hdg": 340
+       },
+       {
+        "t": "@f1>And you do it: land early, slow down, and leave the runway at the first taxiway that works,+0.34",
+        "p": [
+         -22,
+         640,
+         0
+        ],
+        "hdg": 275
+       },
+       {
+        "t": "@end",
+        "p": [
+         -60,
+         640,
+         0
+        ],
+        "hdg": 270
+       }
+      ]
+     }
+    },
+    "cams": [
+     {
+      "t0": "@f1-1.2",
+      "t1": "@f1>And you do it: land early,-0.16",
+      "p": [
+       -96,
+       560,
+       24
+      ],
+      "t": [
+       -8,
+       690,
+       0
+      ],
+      "hfov": 66
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>And you do it: land early, slow down, and-0.06",
+       "@f1>And you do it: land early, slow down, and leave the runway at the first taxiway that works, before the line.+0.04"
+      ],
+      "text": "Off before the line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@f1>And you do it: land early, slow down, and leave the runway at the first taxiway that works, before the line. Can you not turn off in time?-0.06",
+       "@end"
+      ],
+      "text": "Or stop at the line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ],
+    "talk": [
+     {
+      "id": "y1",
+      "who": "you",
+      "t0": "@y1+0.08",
+      "t1": "@y1$-0.15",
+      "env": "@env:y1",
+      "parts": [
+       {
+        "k": "r",
+        "s": "Runway three six, cleared to land,"
+       },
+       {
+        "k": "h",
+        "s": "hold short of runway two seven,",
+        "t": "@y1>Runway three six, cleared to land,"
+       },
+       {
+        "k": "n",
+        "s": "Cessna One Seven Two Alpha Victor.",
+        "t": "@y1>Runway three six, cleared to land, hold short of runway two seven,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e0",
+     "text": "You say yes? Then it counts like every other clearance: only an emergency changes it. So you say the whole thing back.",
+     "cite": [
+      "aim-4-3-11"
+     ]
+    },
+    {
+     "id": "y1",
+     "text": "Runway three six, cleared to land, hold short of runway two seven, Cessna One Seven Two Alpha Victor.",
+     "cite": [
+      "aim-4-3-11"
+     ],
+     "voice": "af_bella",
+     "speed": 0.92,
+     "radio": "me",
+     "who": "You"
+    },
+    {
+     "id": "f1",
+     "text": "And you do it: land early, slow down, and leave the runway at the first taxiway that works, before the line. Can you not turn off in time? Then you stop at the line, and wait.",
+     "cite": [
+      "aim-4-3-11"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

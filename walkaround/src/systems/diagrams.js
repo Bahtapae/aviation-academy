@@ -8,12 +8,14 @@
 // gap (a light halo is drawn under every line). Things that flow (fuel, oil, current, air) have moving dashes in the
 // direction of flow; pitot and static lines do not: their shade is the pressure in them, and a change sends one pulse
 // to the instrument, where it stops.
+import { GLASS } from './glass.js';
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const f = (n) => Math.round(n * 10) / 10;
 export const KIND = {
   fuel: { c: '#C98A00', w: 4, name: 'Fuel' }, oil: { c: '#7A4A21', w: 4, name: 'Oil' }, elec: { c: '#D9480F', w: 3, name: 'Electric current' },
   ctl: { c: '#6A757C', w: 1.6, dash: '4 3', name: 'Switch or control' }, pitot: { c: '#1E8A4C', w: 4, name: 'Pitot (ram) pressure' }, static: { c: '#1D5FA8', w: 4, dash: '7 4', name: 'Static pressure' },
   vac: { c: '#7A4DB3', w: 3.5, dash: '1.5 3.5', cap: 'round', name: 'Vacuum (suction)' }, air: { c: '#0E7C86', w: 4, name: 'Air' }, hot: { c: '#C2410C', w: 4, name: 'Heated air' }, exh: { c: '#5C646B', w: 6, name: 'Exhaust' },
+  data: { c: '#22303A', w: 3.4, name: 'Data to the screens' },
   brake: { c: '#B3261E', w: 3, dash: '8 3 2 3', name: 'Brake fluid pressure' }, mech: { c: '#18232B', w: 2, name: 'Cable or rod' },
 };
 const node = (id, x, y, label, o = {}) => ({ id, x, y, label, w: o.w ?? 70, h: o.h ?? 24, shape: o.shape || 'box', sub: o.sub, part: o.part, tag: o.tag, fs: o.fs });
@@ -22,6 +24,8 @@ const pathD = (pts) => 'M' + pts.map((p) => `${f(p[0])} ${f(p[1])}`).join(' L');
 
 // ---------------------------------------------------------------- the cards ----------------------------------------------
 export const DIAGRAMS = {
+  // ---- the two screens of a glass cockpit (glass.js) ----
+  glass: GLASS,
   // ---- electrical: battery, alternator, one bus, a few things it feeds (the 172S has more buses and breakers) ----
   elec: {
     title: 'Electrical power', w: 380, h: 250, legend: ['elec', 'ctl'],

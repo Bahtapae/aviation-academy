@@ -1,6 +1,6 @@
 // Section 7, Stage 3: checks the Test questions (src/ap/bank.js) and the lines the flight uses, without a browser.
 //   node check-ap.mjs            prints every check, exits 1 if one fails, writes ../docs/airports-test.md
-// It checks: exactly 50 questions in the split 6/8/6/9/6/8/4/3; unique, stable IDs that match their category; every
+// It checks: 58 questions, 50 of them in one test in the split 6/8/6/9/6/8/4/3; unique, stable IDs that match their category; every
 // field a question needs; one answer in range and no two answers alike; every transmission it plays or replays exists
 // and has a recording whose text is exactly the radio text; the replayed key words are in that transmission; the
 // words marked in the airport entry are in it; diagram bars, route pieces, board circles and places exist; the PAPI
@@ -28,9 +28,10 @@ const textOf = (l) => l.parts.map((p) => p.t).join('');
 const recorded = (id) => { const l = LN[id], c = VOICES.clips[id]; return !!(l && c && c.t === textOf(l)); };
 
 // ---- count, split, IDs
-ok(BANK.length === 50, `50 questions (found ${BANK.length})`);
-const SPLIT = { DIA: 6, SGN: 8, RAD: 6, TWT: 9, TWD: 6, NT: 8, UNC: 4, INT: 3 };
-for (const [k, want] of Object.entries(SPLIT)) ok(COUNTS[k] === want && CATS[k].n === want, `${k}: ${want} questions (found ${COUNTS[k]})`);
+ok(BANK.length === 58, `58 questions (found ${BANK.length})`);
+const SPLIT = { DIA: 6, SGN: 8, RAD: 6, TWT: 9, TWD: 6, NT: 8, UNC: 4, INT: 3 }, HAVE = { ...SPLIT, DIA: 7, SGN: 9, TWT: 11, TWD: 10 };
+for (const [k, want] of Object.entries(SPLIT)) ok(COUNTS[k] === HAVE[k] && CATS[k].n === want, `${k}: ${HAVE[k]} questions, ${want} in one test (found ${COUNTS[k]}, ${CATS[k].n})`);
+ok(Object.values(CATS).reduce((a, c) => a + c.n, 0) === 50, 'one test asks 50');
 const ids = BANK.map((q) => q.id);
 ok(new Set(ids).size === ids.length, 'IDs are unique');
 for (const q of BANK) {
@@ -92,7 +93,7 @@ ok(used.size >= 20, `flight plays at least 20 fixed lines (found ${used.size})`)
 
 // ---- the list of questions, for the report
 const row = (q) => { const ans = q.choices ? q.choices[q.ans][0] : q.right || (q.spec && q.spec.right) || ''; return `| ${q.id} | ${q.kind || 'choice'} | ${q.title.replace(/\|/g, '/')} | ${String(ans).replace(/\|/g, '/').replace(/<[^>]+>/g, '')} | ${q.src.replace(/\|/g, '/')} |`; };
-const md = `# Section 7 Test: the 50 questions\n\nWritten by check-ap.mjs from src/ap/bank.js. ${fails ? `**${fails} checks failed.**` : `All ${n} checks passed.`}\n\n` + Object.entries(CATS).map(([k, c]) => `## ${k}: ${c.name} (${COUNTS[k]})\n\n| ID | Kind | Title | Answer | Source |\n|---|---|---|---|---|\n${BANK.filter((q) => q.cat === k).map(row).join('\n')}\n`).join('\n');
+const md = `# Section 7 Test: the 58 questions (one test asks 50)\n\nWritten by check-ap.mjs from src/ap/bank.js. ${fails ? `**${fails} checks failed.**` : `All ${n} checks passed.`}\n\n` + Object.entries(CATS).map(([k, c]) => `## ${k}: ${c.name} (${COUNTS[k]})\n\n| ID | Kind | Title | Answer | Source |\n|---|---|---|---|---|\n${BANK.filter((q) => q.cat === k).map(row).join('\n')}\n`).join('\n');
 fs.mkdirSync('../docs', { recursive: true }); fs.writeFileSync('../docs/airports-test.md', md);
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`${n - fails} of ${n} checks passed${fails ? `, ${fails} FAILED` : ''}. Questions: ${BANK.length}; split ${Object.keys(SPLIT).map((k) => `${k} ${COUNTS[k]}`).join(', ')}; flight lines checked: ${used.size}.`);

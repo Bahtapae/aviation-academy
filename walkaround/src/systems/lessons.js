@@ -1,4 +1,4 @@
-// Section 4, Aircraft Systems and Manuals: ten lessons and a final challenge. Every lesson starts from a practical
+// Section 4, Aircraft Systems and Manuals: eleven lessons and a final challenge. Every lesson starts from a practical
 // question and goes through six moments in one panel: locate the part, say its job, see it working normally, change one
 // thing (predict first, keep the old reading), read the evidence, then check with a fresh case. Each moment advances on
 // something the student does (finds a part, operates a control, traces a path, chooses an answer, selects a passage in
@@ -618,6 +618,98 @@ export const LESSONS = [
   },
 
   // =====================================================================================================================
+  // Not on the FAA's list for this test (ACS): a student meets it in the airplane next door. Drawn on glass.js, because the Cessna has round dials
+  {
+    id: 'glass', title: 'The glass cockpit', short: 'Glass cockpit', diagram: 'glass', book: 'phak-efd',
+    q: 'Two screens instead of round dials: what do they show, where does it come from, and what do you do when a part of it stops?',
+    acs: 'not named in the ACS; it builds on PA.I.G.K1g (avionics) and PA.I.G.K1h (pitot-static and gyro instruments)',
+    remember: 'The left screen shows how you fly. The right screen shows the map and the engine. The air data computer feeds speed, altitude and climb. The AHRS feeds attitude and heading. When one of them stops, only its readings are gone: fly with the rest, and with the backup instruments. How a failure looks is different in every airplane, so read the book of yours.',
+    src: ['phak-efd', 'afh-glass', 'phak-auto'],
+    moments: [
+      { k: 'locate', title: 'Two screens',
+        enter(A, S, st) { cruise(S); A.view('hero'); st.focus = 'pfd'; S.gl.tvS = 0; },
+        conds: (S) => [C.where(S), `${Math.round(S.ind.ias)} knots, heading ${Math.round(S.air.hdg)}°`],
+        body: '<p>Many newer airplanes have no round dials. They have two screens. The numbers here are live: they come from the Cessna that flies behind the picture.</p>',
+        tasks: [{ t: 'explore', ask: 'Find the speed, the attitude, the altitude, the heading and the engine on the two screens.', need: ['spd', 'att', 'alt', 'hdg', 'eng'], lab: ['How to read it', 'In the round-dial cockpit'],
+          cands: {
+            spd: { label: 'Speed', node: 'spd', info: 'a tape that moves up and down; your speed stands in the black box', power: 'the airspeed indicator' },
+            att: { label: 'Attitude', node: 'att', info: 'blue is sky, brown is ground, the yellow wings are you', power: 'the attitude indicator' },
+            alt: { label: 'Altitude', node: 'alt', info: 'a tape like the speed; your altitude stands in the black box', power: 'the altimeter' },
+            vsi: { label: 'Climb and descent', node: 'vsi', info: 'the white arrow goes up or down, in thousands of feet a minute', power: 'the vertical speed indicator' },
+            hdg: { label: 'Heading', node: 'hdg', info: 'a compass card that turns; your heading stands in the box above it', power: 'the heading indicator' },
+            slip: { label: 'Slip bar', node: 'slip', info: 'the small yellow bar slides to one side when the tail is not lined up: step on that side', power: 'the ball of the turn coordinator' },
+            eng: { label: 'Engine', node: 'eng', info: 'engine speed, fuel, oil and volts in one column on the right screen', power: 'the tachometer and the small engine gauges' },
+            map: { label: 'Map', node: 'map', info: 'the land, the airports and your route; the white airplane is you', power: 'the paper chart on your knee' },
+          } }],
+        sum: 'Left screen: how you fly. Right screen: the map and the engine.' },
+      { k: 'job', title: 'The two boxes behind the screens',
+        enter(A, S, st) { cruise(S); A.view('hero'); st.focus = 'left'; },
+        conds: (S) => [C.where(S), 'Everything works'],
+        body: '<p>A screen measures nothing itself. The [[adc|air data computer]] takes the air pressure from the pitot tube and the static port and works out speed, altitude and climb. The [[ahrs|AHRS]] feels how the airplane tilts and turns, without a spinning gyro. The [[mag|magnetometer]] tells it where north is. And beside the screens there are small [[bak|backup instruments]].</p>',
+        terms: {
+          adc: { node: 'adc', label: 'Air data computer', sub: 'pitot and static pressure in; speed, altitude and climb out' },
+          ahrs: { node: 'ahrs', label: 'AHRS', sub: 'attitude and heading reference system: it replaces the two vacuum gyros' },
+          mag: { node: 'mag', label: 'Magnetometer', sub: 'an electric compass, often far out in the wing' },
+          bak: { node: 'bak', label: 'Backup instruments', sub: 'speed, attitude and altitude, if the screens go dark' },
+        },
+        tasks: [{ t: 'terms' }], sum: 'Air data computer: speed, altitude, climb. AHRS: attitude and heading.' },
+      { k: 'normal', title: 'From the air to the number',
+        enter(A, S, st) { cruise(S, { gl: { still: true } }); A.view('hero'); st.focus = 'left'; },
+        conds: (S) => [C.where(S), `${Math.round(S.ind.ias)} knots on the speed tape`],
+        tasks: [
+          { t: 'trace', ask: 'Follow the speed from the air outside to the number on the screen.', order: ['pitot', 'adc', 'spd'],
+            names: { pitot: 'Pitot tube', adc: 'Air data computer', spd: 'Speed tape', ahrs: 'AHRS', mag: 'Magnetometer', ens: 'Engine sensors' } },
+          { t: 'choice', q: 'Now you see 90 knots, and a magenta line grows up from the box to 100. What does the line tell you?',
+            enter(A, S, st) { st.focus = 'pfd'; Object.assign(S.gl, { still: false, tvS: 10, show: { ias: 90, alt: 4500, vs: 0, hdg: 340, pitch: 1, bank: 0 } }); },
+            choices: ['If nothing changes, you will have 100 knots in 6 seconds', 'You are 10 knots too slow and must add power', '100 knots is the fastest that you may fly', 'The wind blows with 10 knots'], answer: 0,
+            why: ['Right. The trend line looks 6 seconds ahead. The altitude has one too.', 'The line does not say what is right or wrong. It only shows where the speed is going.', 'The limits are the colored bars at the edge of the tape.', 'The wind is not on the speed tape.'] },
+        ],
+        sum: 'Pitot tube, air data computer, speed tape. The magenta line looks 6 seconds ahead.' },
+      { k: 'change', title: 'The AHRS stops',
+        enter(A, S, st) { cruise(S); A.view('hero'); st.focus = 'pfd'; },
+        conds: (S) => [C.where(S), S.gl.ahrs ? 'Everything works' : 'The AHRS has stopped'],
+        tasks: [
+          { t: 'predict', q: 'The AHRS stops in cruise. What disappears from the left screen?',
+            choices: ['The attitude and the heading', 'The speed, the altitude and the climb', 'The whole screen', 'Only the map'], answer: 0,
+            why: ['Right: these two come from the AHRS.', 'Those come from the air data computer. It still works.', 'The screen itself is fine. It only gets no attitude and no heading any more.', 'The map is on the other screen, and it does not come from the AHRS.'] },
+          { t: 'do', ask: 'Stop the AHRS, and look at what is left.', ctl: ['failAhrs'], until: (S) => !S.gl.ahrs, hold: 2.6 },
+        ],
+        after: '<p>A red X covers the attitude and the heading. Speed, altitude and climb are still there, and the small backup attitude indicator still shows the sky and the ground. Outside, by day, you have the best attitude indicator of all: the horizon.</p>',
+        sum: 'AHRS out: red X over attitude and heading; the rest goes on.' },
+      { k: 'evidence', title: 'Which box is it?',
+        enter(A, S, st) { cruise(S, { gl: { adc: false, mark: false } }); A.view('hero'); st.focus = 'left'; },
+        conds: (S) => [C.where(S), 'Red X over speed, altitude and climb', 'Attitude and heading are fine'],
+        tasks: [
+          { t: 'pick', ask: 'Another day. Click the box that has stopped.',
+            cands: { adc: { label: 'Air data computer', node: 'adc' }, ahrs: { label: 'AHRS', node: 'ahrs' }, mag: { label: 'Magnetometer', node: 'mag' }, ens: { label: 'Engine sensors', node: 'ens' } }, answer: 'adc',
+            wrong: { ahrs: 'The AHRS makes the attitude and the heading, and both are still there.', mag: 'The magnetometer only gives north for the heading, and the heading is still there.', ens: 'The engine sensors feed the right screen.' },
+            onRight(A, S, st) { S.gl.mark = true; },
+            right: '<p>Speed, altitude and climb are exactly the three that the air data computer makes. <b>Look at which readings are gone together: that tells you which box it is.</b></p>' },
+          { t: 'choice', q: 'What do you fly with now?',
+            choices: ['Attitude and heading from the screen, speed and altitude from the backup instruments', 'Only the map on the right screen', 'Nothing: without the box you must land in the nearest field', 'The screen as before; the red X goes away by itself'], answer: 0,
+            why: ['Right. Use everything that still works, and take the missing readings from the backup.', 'The map shows where you are. It does not keep you from flying too slowly.', 'The airplane still flies as before, and most of your instruments work. Fly on calmly and land at an airport.', 'An X means that no reading arrives. Do not wait for it.'] },
+          { t: 'book', ask: 'One trap is left. Find what the FAA says about the backup instruments and the pitot tube.', target: ['afh-glass:share'], found: 'In many light airplanes the backup instruments use the same pitot tube and static ports as the screens. One blockage can make both wrong.' },
+        ],
+        sum: 'Three readings gone together: the air data computer. Take them from the backup.' },
+      { k: 'check', title: 'Two fresh cases',
+        enter(A, S, st) { cruise(S); A.view('hero'); st.focus = 'all'; },
+        conds: (S) => [C.where(S), S.gl.pfd ? 'Everything works' : 'The left screen is dark'],
+        tasks: [
+          { t: 'choice', q: 'The left screen goes dark in cruise. The boxes behind it still work. Where do you find your speed and attitude now?',
+            enter(A, S) { S.gl.pfd = false; S.gl.mfd = true; S.gl.dark = true; },
+            choices: ['On the right screen, beside the engine, and on the backup instruments', 'Nowhere: they are lost with the screen', 'On the map', 'In the handbook'], answer: 0,
+            why: ['Right. The screen that still works shows the flight instruments and the engine together.', 'Only the screen is dark. The two boxes still make the readings, and the other screen can show them.', 'The map makes room for the flight instruments.', 'The handbook tells you what to do. It does not show your speed.'],
+            then(A, S) { S.gl.dark = false; } },
+          { t: 'choice', q: 'Ice closes the pitot tube. The speed on the screen is wrong, but there is no red X. Can the backup airspeed indicator help you?',
+            enter(A, S, st) { S.gl.pfd = true; st.focus = 'all'; S.gl.show = { ias: 62, alt: 4500, vs: 0, hdg: 340, pitch: 1.5, bank: 0 }; },
+            choices: ['Not if it uses the same pitot tube: then it is wrong too', 'Yes, always: that is why it is there', 'Yes, but only at night', 'No, a backup never works in cold air'], answer: 0,
+            why: ['Right. In many light airplanes both use one pitot tube. Fly a known attitude and power, turn the pitot heat on, and do not trust either number.', 'It helps when a screen or a box stops. It cannot help when the air itself does not get in.', 'Day or night makes no difference for the air in the tube.', 'The cold is not the problem. The closed tube is.'] },
+        ],
+        sum: 'One screen dark: the other one shows everything. One pitot tube closed: screen and backup are both wrong.' },
+    ],
+  },
+
+  // =====================================================================================================================
   {
     id: 'controls', title: 'Flaps, trim, landing gear and brakes', short: 'Flaps and brakes', diagram: 'controls', book: 'n3-ctl',
     q: 'What moves the flaps, the trim tab and the brakes, and which of them still work without electrical power?',
@@ -890,6 +982,7 @@ export const CONCEPTS = {
   'ps-instruments': { title: 'Which instrument uses which pressure', at: ['pitot', 1] },
   'vacuum': { title: 'Vacuum failure', at: ['inst', 4] },
   'inst-power': { title: 'Instrument power sources', at: ['inst', 0] },
+  'glass': { title: 'The screens of a glass cockpit', at: ['glass', 4] },
   'flaps': { title: 'Flaps and electrical power', at: ['controls', 3] },
   'brakes': { title: 'Brakes and trim', at: ['controls', 5] },
   'co': { title: 'Cabin heat and carbon monoxide', at: ['heat', 4] },

@@ -1,0 +1,962 @@
+{
+ "id": "wx-6-v3",
+ "module": 6,
+ "n": 3,
+ "type": "How to",
+ "title": "From a high to a low, look out below",
+ "music": 2,
+ "poster": 58,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Perfect, and too low",
+   "about": "3D from the side: the Cessna flies from left to right and sinks slowly, although the number on the altimeter stays the same",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      2.5,
+      19
+     ],
+     "at": [
+      0,
+      2.45,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -6,
+      "y": 4.6,
+      "z": -6,
+      "w": 3.4
+     },
+     {
+      "id": "cu3",
+      "x": 6,
+      "y": 4.4,
+      "z": -6,
+      "w": 3
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4.6,
+         3.5,
+         0.8
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         4.4,
+         2.35,
+         0.8
+        ],
+        "yaw": 0,
+        "pitch": -1
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       0.6,
+       "@end"
+      ],
+      "y": 3.5,
+      "x0": -5.6,
+      "x1": 5.6,
+      "z": 0.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You hold your altitude perfectly. The altimeter shows+0.04",
+       "@end"
+      ],
+      "text": "Altimeter",
+      "xy": [
+       400,
+       130
+      ],
+      "num": "3,500 ft",
+      "kind": "big",
+      "nt": "@a1>You hold your altitude perfectly. The altimeter shows+0.04"
+     },
+     {
+      "t": [
+       "@a1>You hold your altitude perfectly. The altimeter shows {3,500|three thousand five hundred} feet, the whole way. And still you fly+0.04",
+       "@end"
+      ],
+      "text": "Lower and lower",
+      "p": [
+       2.6,
+       2.75,
+       0.8
+      ],
+      "dy": 150,
+      "line": false,
+      "kind": "big no"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You hold your altitude perfectly. The altimeter shows {3,500|three thousand five hundred} feet, the whole way. And still you fly lower and lower. How can that be?",
+     "cite": [
+      "awh-8-12",
+      "phak-8-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Layers of air",
+   "about": "3D from the side: thin blue layers of equal pressure lie flat over the land; the Cessna flies along one of them",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      2.5,
+      19
+     ],
+     "at": [
+      0,
+      2.45,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "mass": [
+     {
+      "pts": [
+       [
+        -22,
+        1.06
+       ],
+       [
+        22,
+        1.06
+       ],
+       [
+        22,
+        0.94
+       ],
+       [
+        -22,
+        0.94
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": "@b2"
+     },
+     {
+      "pts": [
+       [
+        -22,
+        1.9100000000000001
+       ],
+       [
+        22,
+        1.9100000000000001
+       ],
+       [
+        22,
+        1.79
+       ],
+       [
+        -22,
+        1.79
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": "@b2+0.25"
+     },
+     {
+      "pts": [
+       [
+        -22,
+        2.71
+       ],
+       [
+        22,
+        2.71
+       ],
+       [
+        22,
+        2.59
+       ],
+       [
+        -22,
+        2.59
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": "@b2+0.5"
+     },
+     {
+      "pts": [
+       [
+        -22,
+        3.46
+       ],
+       [
+        22,
+        3.46
+       ],
+       [
+        22,
+        3.34
+       ],
+       [
+        -22,
+        3.34
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": "@b2+0.75"
+     },
+     {
+      "pts": [
+       [
+        -22,
+        4.26
+       ],
+       [
+        22,
+        4.26
+       ],
+       [
+        22,
+        4.140000000000001
+       ],
+       [
+        -22,
+        4.140000000000001
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": "@b2+1.0"
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -2.6,
+         3.5,
+         0.8
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         2.2,
+         3.5,
+         0.8
+        ],
+        "yaw": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>The altimeter does not see the ground. It only feels the air pressure. And you told it, on the ground, what the pressure at sea level was. Today:+0.04",
+       "@b2"
+      ],
+      "text": "Set",
+      "xy": [
+       400,
+       130
+      ],
+      "num": "30.20",
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b2>Think of the air as layers. Each layer has one pressure. At {3,500|three thousand five hundred} feet you sit on+0.04",
+       "@end"
+      ],
+      "text": "Same layer",
+      "p": [
+       3.4,
+       3.45,
+       0.8
+      ],
+      "dy": -90,
+      "line": false,
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The altimeter does not see the ground. It only feels the air pressure. And you told it, on the ground, what the pressure at sea level was. Today: {30.20|thirty point two zero}. That number is the altimeter setting.",
+     "cite": [
+      "awh-8-11",
+      "phak-8-4"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Think of the air as layers. Each layer has one pressure. At {3,500|three thousand five hundred} feet you sit on one of them. The altimeter says: same layer, same height.",
+     "cite": [
+      "awh-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The layers go down",
+   "about": "3D from the side: the same layers slope down to the right; the Cessna follows one of them, down toward a ridge",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      -1.5,
+      2.9,
+      20
+     ],
+     "at": [
+      -1.5,
+      2.75,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "mass": [
+     {
+      "pts": [
+       [
+        -22,
+        4.2700000000000005
+       ],
+       [
+        22,
+        -0.04999999999999982
+       ],
+       [
+        22,
+        -0.16999999999999993
+       ],
+       [
+        -22,
+        4.15
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": 0.1
+     },
+     {
+      "pts": [
+       [
+        -22,
+        5.12
+       ],
+       [
+        22,
+        0.7999999999999998
+       ],
+       [
+        22,
+        0.6799999999999997
+       ],
+       [
+        -22,
+        5.0
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": 0.1
+     },
+     {
+      "pts": [
+       [
+        -22,
+        5.92
+       ],
+       [
+        22,
+        1.6
+       ],
+       [
+        22,
+        1.48
+       ],
+       [
+        -22,
+        5.800000000000001
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": 0.1
+     },
+     {
+      "pts": [
+       [
+        -22,
+        6.77
+       ],
+       [
+        22,
+        2.4499999999999993
+       ],
+       [
+        22,
+        2.33
+       ],
+       [
+        -22,
+        6.65
+       ]
+      ],
+      "top": 2,
+      "z": [
+       2.2,
+       -7
+      ],
+      "color": "#2F7FE0",
+      "o": 0.55,
+      "t": 0.1
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -9.0,
+         4.65,
+         1.6
+        ],
+        "yaw": 0,
+        "pitch": -2
+       },
+       {
+        "t": "@end",
+        "p": [
+         -2.4,
+         4.0,
+         1.6
+        ],
+        "yaw": 0,
+        "pitch": -2
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But you fly toward a low.+0.04",
+       "@end"
+      ],
+      "text": "Low pressure this way",
+      "xy": [
+       1500,
+       130
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@c1>But you fly toward a low. There, the pressure is less, so every layer lies lower. You stay on your layer. And+0.04",
+       "@end"
+      ],
+      "text": "Your layer goes down",
+      "p": [
+       -5.5,
+       4.4,
+       1.6
+      ],
+      "dy": -150,
+      "line": false,
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But you fly toward a low. There, the pressure is less, so every layer lies lower. You stay on your layer. And your layer goes down, toward the hills.",
+     "cite": [
+      "awh-8-12",
+      "phak-8-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Do the numbers",
+   "about": "Big words, one after another: you set 30.20, there it is 29.60, the difference is 0.6 inches, that is 600 feet lower",
+   "demo": "wboard",
+   "cfg": {
+    "title": "How much lower?",
+    "items": [
+     {
+      "t": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet.+0.04",
+      "head": "You set",
+      "num": "30.20",
+      "nt": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet. You set+0.04"
+     },
+     {
+      "t": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet. You set {30.20|thirty point two zero}.+0.04",
+      "head": "There it is",
+      "num": "29.60",
+      "nt": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet. You set {30.20|thirty point two zero}. At the airport ahead it is+0.04"
+     },
+     {
+      "t": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet. You set {30.20|thirty point two zero}. At the airport ahead it is {29.60|twenty-nine point six zero}.+0.04",
+      "head": "The difference",
+      "num": "0.6 inches",
+      "nt": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet. You set {30.20|thirty point two zero}. At the airport ahead it is {29.60|twenty-nine point six zero}. That is+0.04"
+     },
+     {
+      "t": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet. You set {30.20|thirty point two zero}. At the airport ahead it is {29.60|twenty-nine point six zero}. That is {0.6|zero point six} inches less,+0.04",
+      "head": "You are lower by",
+      "num": "600 ft",
+      "nt": "@d1>How much? {1|one} inch is about {1,000|one thousand} feet. You set {30.20|thirty point two zero}. At the airport ahead it is {29.60|twenty-nine point six zero}. That is {0.6|zero point six} inches less, so you are about+0.04"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How much? {1|one} inch is about {1,000|one thousand} feet. You set {30.20|thirty point two zero}. At the airport ahead it is {29.60|twenty-nine point six zero}. That is {0.6|zero point six} inches less, so you are about {600|six hundred} feet lower than the altimeter says.",
+     "cite": [
+      "phak-8-4",
+      "awh-8-12"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Look out below",
+   "about": "3D: the Cessna passes close over the top of a ridge",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "file": "ridge",
+     "seed": 5,
+     "back": -60
+    },
+    "cam": {
+     "pos": [
+      3.2,
+      3.7,
+      13
+     ],
+     "at": [
+      -0.6,
+      3.1,
+      0
+     ],
+     "fov": 30
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu3",
+      "x": -6,
+      "y": 4.9,
+      "z": -7,
+      "w": 3.4
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.6,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -5.0,
+         3.95,
+         1.4
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@end",
+        "p": [
+         2.2,
+         3.55,
+         1.4
+        ],
+        "yaw": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Pilots have a saying for it:+0.04",
+       "@e1>Pilots have a saying for it: from a high to a low, look out below.+0.04"
+      ],
+      "text": "From a high to a low, look out below",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@e1>Pilots have a saying for it: from a high to a low, look out below. Cold air does the same:+0.04",
+       "@end"
+      ],
+      "text": "From hot to cold, look out below",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big hot"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Pilots have a saying for it: from a high to a low, look out below. Cold air does the same: from hot to cold, look out below.",
+     "cite": [
+      "phak-8-4",
+      "awh-8-12"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -16,
+     "duck_db": -5
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Set it again",
+   "about": "3D from the side: with the new setting the Cessna climbs back to its real height",
+   "demo": "wxf",
+   "cfg": {
+    "land": {
+     "kind": "field",
+     "airport": true,
+     "seed": 5,
+     "hill": false,
+     "landmarks": [
+      {
+       "id": "tower",
+       "at": [
+        -1.35,
+        -5.3
+       ],
+       "k": 1.15
+      },
+      {
+       "id": "silo",
+       "at": [
+        -2.6,
+        -9.5
+       ],
+       "k": 1.2
+      }
+     ]
+    },
+    "cam": {
+     "pos": [
+      0,
+      2.5,
+      19
+     ],
+     "at": [
+      0,
+      2.45,
+      0
+     ],
+     "fov": 27
+    },
+    "mood": "day",
+    "clouds": [
+     {
+      "id": "cu2",
+      "x": -6,
+      "y": 4.6,
+      "z": -6,
+      "w": 3.4
+     }
+    ],
+    "marks": [
+     {
+      "type": "level",
+      "t": [
+       0.2,
+       "@end"
+      ],
+      "y": 3.5,
+      "x0": -5.6,
+      "x1": 5.6,
+      "z": 0.2
+     }
+    ],
+    "planes": [
+     {
+      "k": 2.8,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         -4.2,
+         2.9,
+         0.8
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@f1>The cure is easy. On the way, ask again and again for the altimeter setting of an airport near you,+0.04",
+        "p": [
+         -0.6,
+         2.9,
+         0.8
+        ],
+        "yaw": 0
+       },
+       {
+        "t": "@f1>The cure is easy. On the way, ask again and again for the altimeter setting of an airport near you, and turn the knob to it. You hear it in the weather report of the airport, or from a controller. Then the layers count from the right place,+0.04",
+        "p": [
+         2.0,
+         3.5,
+         0.8
+        ],
+        "yaw": 0,
+        "pitch": 3
+       },
+       {
+        "t": "@end",
+        "p": [
+         3.6,
+         3.5,
+         0.8
+        ],
+        "yaw": 0
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@f1>The cure is easy. On the way,+0.04",
+       "@f1>The cure is easy. On the way, ask again and again for the altimeter setting of an airport near you, and turn the knob to it. You hear it in the weather report of the airport, or from a controller.+0.04"
+      ],
+      "text": "Get the new setting",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@f1>The cure is easy. On the way, ask again and again for the altimeter setting of an airport near you, and turn the knob to it. You hear it in the weather report of the airport, or from a controller. Then the layers count from the right place, and {3,500|three thousand five hundred} feet is+0.04",
+       "@end"
+      ],
+      "text": "Really",
+      "xy": [
+       400,
+       130
+      ],
+      "num": "3,500 ft",
+      "kind": "big ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "The cure is easy. On the way, ask again and again for the altimeter setting of an airport near you, and turn the knob to it. You hear it in the weather report of the airport, or from a controller. Then the layers count from the right place, and {3,500|three thousand five hundred} feet is really {3,500|three thousand five hundred} feet.",
+     "cite": [
+      "awh-8-11",
+      "cfr-91-121"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
+}

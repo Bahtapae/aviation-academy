@@ -26,7 +26,8 @@ exports.open = async ({ w = 1280, h = 800, url = 'flight/', reduced = false, tou
   const answer = async (wrong = false) => {
     if (await p.locator('#fcard #fseen').isVisible().catch(() => false)) await p.click('#fcard #fseen');
     const ans = await p.evaluate(() => __flight.runner.st.active.q.answer), pick = wrong ? ['A', 'B', 'C'].find((k) => k !== ans) : ans;
-    await p.click(`#fcard input[value=${pick}]`, { force: true }); await p.click('#fcheck'); return ans;
+    const l = p.locator(`#fcard .qc-a [data-pick="${pick}"]`), r = (await l.scrollIntoViewIfNeeded(), await l.boundingBox()); await p.mouse.click(r.x + r.width - 5, r.y + r.height - 4); // one click answers; a word inside the answer would open its meaning
+    await p.waitForSelector('#fresult .qc-res'); return ans;
   };
   // let the flight run (fast) until the next card opens or the flight ends
   const fly = async (rate = 16) => { await p.evaluate((r) => { __flight.F.rate = r; }, rate); await p.waitForFunction(() => __flight.runner.st.paused || __flight.F.mode === 'done', null, { timeout: 1500000, polling: 250 }); await p.evaluate(() => { __flight.F.rate = 1; }); return p.evaluate(() => __flight.runner.st.active && __flight.runner.st.active.id); };

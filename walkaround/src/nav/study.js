@@ -10,7 +10,9 @@
 //   checkride  say it in your own words, then compare with a model answer
 //   end        what is done, the minutes, what comes next
 // Progress is saved per part (store.data.study[id]): the step, what is done, the answers, the own leg, the minutes.
-import { esc, choicesHtml, seeded, shuffle, reveal, focusQuiet, phone } from '../airspace/ui-common.js';
+import { Q as C, task, mini, clues as clueHtml, result, sources } from './qhtml.js';
+import { showFig, figLink } from './figs.js';
+import { esc, seeded, shuffle, reveal, focusQuiet, phone } from '../airspace/ui-common.js';
 import { judge, d3 } from './plotter.js';
 import { legPool, leg as mkLeg, LEGS, alongLeg, meridianLean } from './navgeo.js';
 import { PART1, T, NM, SM } from './part1.js';
@@ -76,20 +78,22 @@ export function createStudy(ctx) {
   const isDone = (P, pr) => Object.values(doneOf(P, pr)).every(Boolean);
   const ticks = (P, pr) => { const d = doneOf(P, pr), need = needOf(P);
     return `<ul class="ticks" aria-label="Progress">${kindsOf(P).map((k) => `<li class="${d[k] ? 'done' : ''}"><i aria-hidden="true">${d[k] ? '✓' : ''}</i>${KLABEL[k]}${k === 'own' && need > 1 ? ` <span class="muted">${Math.min(need, ownN(pr))}/${need}</span>` : ''}<span class="sr">${d[k] ? ', done' : ', not yet'}</span></li>`).join('')}</ul>`; };
-  function home() {
+  function home() { showFig(null);
     stopAct(); cur.part = null; ctx.tools?.step(null, null, {});
     ctx.scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' }, plotter: null });
-    const live1 = PARTS.filter((p) => !p.soon), done = live1.filter((P) => isDone(P, prog(P.id))).length;
+    const live1 = PARTS.filter((p) => !p.soon), done = live1.filter((P) => isDone(P, prog(P.id))).length, next = live1.find((P) => !isDone(P, prog(P.id))) || PARTS[0], all = done === live1.length;
+    // the next part first: its orange button stands above the list. Only that part says more than its name.
     body.innerHTML = `<div class="phead"><span class="chip">Study</span><span class="count">${done} of ${PARTS.length} parts done</span></div>
       <h2 tabindex="-1">One trip, a part at a time</h2>
-      <p class="lede">Every part works on the same trip: Aviationary Field to Cedar Flats through Ridge Pass, with the chart and the land side by side.</p>
+      <p class="lede">One trip through all parts: from Aviationary Field to Cedar Flats.</p>
+      <a class="btn primary go1" href="#study/${esc(next.id)}">${all ? 'Go over part 1 again' : `${(prog(next.id).step || 0) > 0 ? 'Continue' : 'Start'} part ${esc(next.id)}`}<small>about ${next.minutes} minutes</small></a>
       <ol class="parts">${PARTS.map((P) => {
         if (P.soon) return `<li class="part soon"><div class="pt"><span class="pn">Part ${esc(P.id)}</span><h3>${esc(P.title)}</h3></div><p>${esc(P.goal)}</p><p class="muted">Being built: comes with ${esc(P.soon)}.</p></li>`;
-        const pr = prog(P.id), started = (pr.step || 0) > 0, fin = isDone(P, pr), at = P.steps[pr.step || 0];
-        return `<li class="part ${fin ? 'done' : ''}"><div class="pt"><span class="pn">Part ${esc(P.id)} · ${P.minutes} min</span><h3>${esc(P.title)}</h3></div>
-          <p>${esc(P.goal)}</p>${ticks(P, pr)}
+        const pr = prog(P.id), started = (pr.step || 0) > 0, fin = isDone(P, pr), at = P.steps[pr.step || 0], now = P === next && !all;
+        return `<li class="part ${fin ? 'done' : ''} ${now ? 'now' : 'brief'}"><div class="pt"><span class="pn">Part ${esc(P.id)} · ${P.minutes} min</span><h3>${esc(P.title)}</h3></div>
+          ${now ? `<p>${esc(P.goal)}</p>` : ''}${started || fin ? ticks(P, pr) : ''}
           ${started && !fin ? `<p class="muted">You stopped at step ${(pr.step || 0) + 1}: ${esc(at.name)}. ${minsSpent(pr) ? `${minsSpent(pr)} min so far.` : ''}</p>` : ''}
-          <a class="btn ${fin ? '' : 'primary'}" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${fin ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
+          <a class="btn" href="#study/${esc(P.id)}" data-part="${esc(P.id)}">${fin ? 'Go over it again' : started ? 'Continue' : 'Start'}<span class="sr"> part ${esc(P.id)}, ${esc(P.title)}</span></a></li>`; }).join('')}</ol>
       ${ctx.homeExtra ? ctx.homeExtra() : ''}
       <div class="totest"><div><h3>The words</h3><p>Course, heading, track, variation and the rest: short definitions with their FAA source.</p></div><a class="btn" href="#words">Words</a></div>
       <div class="totest"><div><h3>Look around first?</h3><p>In Explore, pick any symbol on the chart or anything in 3D: the other view finds it.</p></div><a class="btn" href="#explore">Explore</a></div>`;
@@ -111,6 +115,7 @@ export function createStudy(ctx) {
   }
   const legOf = (s, pr) => (s.leg === 'gen' ? ownLeg(pr) : { ...LEGS[s.leg], from: { name: 'Aviationary Field (KXYZ)' }, to: { name: 'Cedar Flats (KXYW)' } });
   function enter({ animate = true } = {}) {
+    ctx.picture?.(S_()?.act === 'which' || S_()?.kind === 'measure' ? 'chart' : '3d');                 // a phone has room for one picture
     const P = cur.part, s = S_(), pr = prog(P.id);
     stopAct(); if (s.kind === 'act') cur.act = ACTS[s.act](actApi(s));
     pr.step = cur.step; if (s.kind === 'look' && cur.step === looksIdx().at(-1)) pr.looks = true; store.save();
@@ -187,16 +192,15 @@ export function createStudy(ctx) {
   }
 
   // ---------------------------------------------------------------- small pieces of the card
-  const skillsOf = (P) => (P.skills ? `<p class="skills"><span class="muted">${P.minutes} min · You will practise:</span> ${P.skills.map((k) => `<span class="sk">${esc(k)}</span>`).join('')}</p>` : '');
+  // these texts are plain, but a few carry the small unit tags (<span class="unit ...">)
+  const unitsIn = (h) => esc(h).replace(/&lt;span class=&quot;(unit[\w -]*)&quot; title=&quot;([\w ]*)&quot;&gt;([^&]*)&lt;\/span&gt;/g, '<span class="$1" title="$2">$3</span>');
+  // the first step of a part: its name, and what it teaches behind a line to open, so that the question stands on the first screen
+  const introOf = (P) => `<h2 tabindex="-1">${esc(P.title)}</h2><details class="intro"><summary>What you will learn (${P.minutes} min)</summary><p class="goal">${esc(P.goal)}</p>${skillsOf(P)}</details>`;
+  const skillsOf = (P) => (P.skills ? `<p class="skills"><span class="muted">You will practise:</span> ${P.skills.map((k) => `<span class="sk">${esc(k)}</span>`).join('')}</p>` : '');
   const UNIT = { T: ['°T', 'u-t'], M: ['°M', 'u-m'], C: ['°C', 'u-c'], '°': ['°', 'u-deg'], kt: ['kt', 'u-kt'], min: ['min', 'u-min'], gal: ['gal', 'u-gal'], NM: ['NM', 'u-nm'] };
   const unitTxt = (u) => (UNIT[u] || [u])[0], unitCls = (u) => (UNIT[u] || [, ''])[1];
   // a look's short questions: tap an answer, see why at once (saved, so a look comes back answered)
-  function quizHtml(s, pr) {
-    const got = pr.quiz || {};
-    return `<div class="mq-list">${s.quiz.map((q) => { const pk = got[q.id];
-      return `<div class="mq" data-q="${esc(q.id)}"><p class="mq-q">${q.q}</p><div class="mq-c" role="group" aria-label="Answers">${q.choices.map(([label], i) => `<button type="button" data-quiz="${esc(q.id)}" data-qk="${i}" class="${pk == null ? '' : i === q.answer ? 'ok' : i === pk ? 'no' : ''}" aria-pressed="${pk === i}">${label}</button>`).join('')}</div>
-        ${pk != null ? `<p class="mq-why ${pk === q.answer ? 'ok' : 'no'}" role="status"><b>${pk === q.answer ? 'Yes.' : 'Not quite.'}</b> ${q.choices[pk][1]}</p>` : ''}</div>`; }).join('')}</div>`;
-  }
+  function quizHtml(s, pr) { const got = pr.quiz || {}; return s.quiz.map((q) => mini(q.q, q.choices, q.answer, got[q.id] ?? null, `data-quiz="${esc(q.id)}" data-qk`)).join(''); }
 
   // ---------------------------------------------------------------- drawing a step
   function draw() {
@@ -208,29 +212,27 @@ export function createStudy(ctx) {
     const head = `<div class="phead"><a class="crumb" href="#study">‹ All parts</a><span class="count">Part ${esc(P.id)} · Step ${cur.step + 1} of ${all.length} · <span data-mins class="mins">${minsLeft()}</span></span></div>${dots}`;
     const back = `<button type="button" data-act="back" ${cur.step === 0 ? 'disabled' : ''}>Back</button>`;
     const next = (label = 'Next', primary = true) => `<button type="button" class="${primary ? 'primary' : ''}" data-act="next" ${primary ? 'data-primary' : ''}>${label}</button>`;
-    let main = '', foot = '';
-    const srcs = (list) => (list && list.length ? `<p class="src">Source: ${list.map((q) => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.label)}</a>`).join(' · ')}</p>` : '');
+    let main = '', foot = '', told = false; const srcs = sources; showFig(s.kind === 'real' ? s.figure : null);
+    const stepBack = `<div class="qc-more"><button type="button" class="qc-link" data-act="back">Back one step</button></div>`;
     if (s.kind === 'predict' && s.choose) {
-      const shown = !!pr.predict?.shown, picked = shown ? pr.predict.pick : cur.pick;
-      main = `<span class="chip">Predict first</span><h2 tabindex="-1">${esc(P.title)}</h2>${cur.step === 0 ? `<p class="goal">${esc(P.goal)}</p>${skillsOf(P)}` : ''}
-        <p class="say">${s.ask}</p><p class="muted">${esc(s.hint || 'Pick one.')}</p>
-        <div class="pick1" role="radiogroup" aria-label="Your guess">${s.options.map((o) => { const on = picked === o.id, cls = !shown ? '' : o.right ? 'ok' : on ? 'no' : '';
-          return `<label class="${cls} ${on ? 'on' : ''}"><input type="radio" name="pick1" data-pick1="${esc(o.id)}" ${on ? 'checked' : ''} ${shown ? 'disabled' : ''}><span>${o.label}${shown && (on || o.right) ? `<span class="why"><b>${o.right ? 'Yes.' : 'Not this.'}</b> ${o.why}</span>` : ''}</span></label>`; }).join('')}</div>
-        ${shown ? `<p class="say">${s.after}</p>${srcs(s.src)}` : ''}`;
-      foot = `${back}${shown ? `<button type="button" data-act="replay">Show it again</button>${next()}` : `<button type="button" class="primary" data-act="reveal" data-primary ${picked ? '' : 'disabled'}>Lock it in and see</button>`}`;
+      const shown = !!pr.predict?.shown, picked = shown ? pr.predict.pick : cur.pick, o = s.options.find((x) => x.id === picked), good = s.options.find((x) => x.right); told = shown;
+      main = `<span class="chip">Your guess first</span>${cur.step === 0 ? introOf(P) : ''}
+        ${task(s.ask, C.TODO.one)}
+        ${C.answers(s.options.map((x) => ({ t: x.label, k: x.id, right: !!x.right, html: true })), { at: 'data-pick1', picked, done: shown, label: 'ask' })}
+        ${shown ? `${C.result({ ok: !!o?.right, mine: o?.right ? '' : o?.why, letter: C.LETTERS[s.options.indexOf(good)], why: good?.why || '', more: `<p class="qc-why">${s.after}</p>` })}${srcs(s.src)}` : cur.step ? stepBack : ''}`;
+      foot = shown ? `${back}<button type="button" data-act="replay">Show it again</button>${next()}` : '';
     } else if (s.kind === 'predict') {
-      const shown = !!pr.predict?.shown;
-      main = `<span class="chip">Predict first</span><h2 tabindex="-1">${esc(P.title)}</h2>${cur.step === 0 ? `<p class="goal">${esc(P.goal)}</p>${skillsOf(P)}` : ''}
-        <p class="say">${esc(s.ask)}</p><p class="muted">${esc(s.hint || 'Tick each one you think you could see.')}</p>
-        <div class="pick4" role="group" aria-label="Your guess">${s.items.map((it) => { const on = cur.picks.has(it.id), cls = !shown ? '' : on === it.see ? 'ok' : 'no';
-          return `<label class="${cls}"><input type="checkbox" data-pick="${esc(it.id)}" ${on ? 'checked' : ''} ${shown ? 'disabled' : ''}><span>${esc(it.label)}${shown ? `<span class="why"><b>${it.see ? 'You could see it.' : 'Hard to see, or not on the chart.'}</b> ${esc(it.why)}</span>` : ''}</span></label>`; }).join('')}</div>
-        ${shown ? `<p class="say">${s.after || ''}</p>${srcs(s.src)}` : ''}`;
-      foot = `${back}${shown ? `<button type="button" data-act="replay">Fly out again</button>${next()}` : '<button type="button" class="primary" data-act="reveal" data-primary>Lock it in and fly out</button>'}`;
+      const shown = !!pr.predict?.shown, n = s.items.filter((it) => cur.picks.has(it.id) === it.see).length; told = shown;
+      main = `<span class="chip">Your guess first</span>${cur.step === 0 ? introOf(P) : ''}
+        ${task(esc(s.ask), s.hint ? esc(s.hint) : 'Pick each one you think you could see. Then press the orange button.')}
+        ${C.answers(s.items.map((it) => ({ t: it.label, k: it.id, right: it.see })), { at: 'data-pick', picked: cur.picks, done: shown, multi: true, label: 'ask' })}
+        ${shown ? `${result(n === s.items.length, `You got ${n} of ${s.items.length}. ${s.after || ''}`, { notes: s.items.map((it) => ({ kind: it.see ? 'see' : 'not', html: true, say: `<b>${esc(it.label)}:</b> ${it.see ? 'you could see it.' : 'hard to see, or not on the chart.'} ${esc(it.why)}` })) })}${srcs(s.src)}` : cur.step ? stepBack : ''}`;
+      foot = shown ? `${back}<button type="button" data-act="replay">Fly out again</button>${next()}` : '<button type="button" class="primary" data-act="reveal" data-primary>Fly out and see</button>';
     } else if (s.kind === 'look') {
       const L = looksIdx(), k = L.indexOf(cur.step);
       main = `<span class="chip">Look ${k + 1} of ${L.length}</span><h2 tabindex="-1">${esc(s.title)}</h2><p class="say">${s.say}</p>${s.more ? `<p class="say muted">${s.more}</p>` : ''}
         ${s.task ? `<div class="found" aria-live="polite">${Array.from({ length: s.task.need }, (_, i) => cur.found[i] ? `<span class="on">✓ ${esc(ctx.nameOf(cur.found[i]))}</span>` : `<span>Symbol ${i + 1}</span>`).join('')}</div>
-          ${cur.found.length >= s.task.need ? '<p class="say">Good: each symbol is a real thing you can look for from the air.</p>' : `<p class="muted">Pick on the chart or in 3D. ${phone() ? 'Swap the views to pick in the other one.' : ''}</p>`}` : ''}
+          ${cur.found.length >= s.task.need ? '<p class="say">Good: each symbol is a real thing you can look for from the air.</p>' : `<p class="muted">Pick on the chart or in 3D. ${phone() ? 'The buttons over the picture change between the two.' : ''}</p>`}` : ''}
         ${s.widget && WIDGETS[s.widget] ? WIDGETS[s.widget].html(cur.widget) : ''}
         ${s.tool?.e6b ? '<p class="toolrow"><button type="button" data-act="e6bstep">Open the E6B</button> <span class="muted">Paper first, then check it there.</span></p>' : ''}
         ${s.tool?.compass ? `<p class="toolrow"><button type="button" data-act="cockpit">${ctx.tools?.compassOpen?.() ? 'Back to the region' : 'Show the cockpit'}</button></p>` : ''}
@@ -239,38 +241,35 @@ export function createStudy(ctx) {
       foot = `${back}${next(s.task && cur.found.length < s.task.need ? 'Skip for now' : 'Next', !(s.task && cur.found.length < s.task.need))}`;
     } else if (s.kind === 'worked') {
       const n = s.steps.length, shown = Math.min(cur.shown, n), withAnswer = cur.shown > n;
-      main = `<span class="chip">Worked example</span><h2 tabindex="-1">${esc(s.ask)}</h2>${s.facts ? `<dl class="facts">${s.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
+      main = `<span class="chip">Worked example</span>${task(esc(s.ask), '', s.facts)}
         <ol class="wsteps">${s.steps.slice(0, shown).map((x, i) => `<li class="${i === shown - 1 && !withAnswer ? 'now' : ''}"><span class="wn">Step ${i + 1}</span><p>${x.say}</p></li>`).join('')}</ol>
         ${withAnswer ? `<div class="answerbox"><span class="evtag">The answer</span><p>${s.answer}</p></div>${srcs(s.src)}` : ''}`;
       foot = `${back}${withAnswer ? next() : `<button type="button" class="primary" data-act="more" data-primary>${shown < n ? (shown ? 'Show the next step' : 'Show the first step') : 'Show the answer'}</button>`}`;
     } else if (s.kind === 'measure') {
       const L = legOf(s, pr), a = pr[s.mode], right = !!(a && a.right && (s.mode !== 'own' || a.leg === pr.ownLeg?.leg)), clues = s.mode === 'guided' ? s.clues : [];
-      const notes = cur.notes;
-      main = `<span class="chip">${s.mode === 'guided' ? 'Try it, with clues' : 'On your own'}</span><h2 tabindex="-1">${esc(s.ask)}</h2>
-        <dl class="facts"><dt>From</dt><dd>${esc(L.from.name)}</dd><dt>To</dt><dd>${esc(L.to.name)}</dd></dl>
-        <p><button type="button" data-act="plotter">${ctx.plotter.state.open ? 'Close the plotter' : 'Open the plotter'}</button> <span class="muted">${phone() ? 'Drag it, or use the arrows under the chart.' : 'Drag it; drag an orange handle to turn it. Arrow keys move it, Shift + arrows turn it 1°.'}</span></p>
+      const notes = cur.notes; told = right;
+      main = `${task(esc(s.ask), 'Lay the plotter on the line. Type both numbers, then press Check.', [['From', esc(L.from.name)], ['To', esc(L.to.name)]])}
+        <div class="qc-more"><button type="button" data-act="plotter">${ctx.plotter.state.open ? 'Close the plotter' : 'Open the plotter'}</button></div><p class="qc-hint">${phone() ? 'Drag it, or use the arrows under the chart.' : 'Drag it; drag an orange handle to turn it. Arrow keys move it, Shift + arrows turn it 1°.'}</p>
         <div class="measure"><label for="m-tc">True course</label><input id="m-tc" inputmode="numeric" autocomplete="off" maxlength="5" value="${esc(cur.input.tc)}" class="${right ? 'ok' : notes ? (notes.tcRight ? 'ok' : notes.tcRight === false ? 'no' : '') : ''}" ${right ? 'readonly' : ''}><span class="u">°T</span>
           <label for="m-nm">Distance</label><input id="m-nm" inputmode="decimal" autocomplete="off" maxlength="5" value="${esc(cur.input.nm)}" class="${right ? 'ok' : notes ? (notes.nmRight ? 'ok' : notes.nmRight === false ? 'no' : '') : ''}" ${right ? 'readonly' : ''}><span class="u">NM</span></div>
-        ${right ? `<div class="qresult is-right" tabindex="-1"><p class="verdict ok">Right.</p><p>True course ${T(L.tc)}, distance ${NM(L.nm, 1)} (${SM(L.sm, 1)}). You read it ${a.tries > 1 ? `on try ${a.tries}` : 'on the first try'}.</p>
-            ${s.mode === 'guided' ? `<p>The other number on the scale, ${d3(L.recip)}, is the reciprocal: the course the other way, Cedar Flats back to Aviationary.</p>` : ''}</div>`
-          : notes ? `<div class="qresult is-wrong" tabindex="-1"><p class="verdict no">${notes.tcRight && notes.nmRight === false ? 'The course is right; the distance is not.' : notes.nmRight && notes.tcRight === false ? 'The distance is right; the course is not.' : 'Not quite.'}</p>
-            ${notes.notes.length ? `<ul class="notes">${notes.notes.map((q) => `<li data-kind="${q.kind}">${esc(q.say)}</li>`).join('')}</ul>` : `<ul class="notes"><li class="tip">${notes.tcRight === null || notes.nmRight === null ? 'Write both numbers: the true course in degrees and the distance in nautical miles.' : 'Check where the hole sits and which row you read. Open the plotter to see what it shows.'}</li></ul>`}</div>` : ''}
-        ${cur.showMe && !right ? `<div class="answerbox"><span class="evtag">Shown on the chart</span><p>The plotter is on the meridian nearest the middle, edge along the line. True course ${T(L.tc)}, distance ${NM(L.nm, 1)}. Write them in to finish.</p></div>` : ''}
-        ${clues.length && !right ? `<div class="clues">${clues.slice(0, cur.clues).map((c, i) => `<p class="clue"><b>Clue ${i + 1}</b> ${esc(c)}</p>`).join('')}
-          ${cur.clues < clues.length ? `<button type="button" class="ghost" data-act="clue">Show a clue <span class="muted">(${cur.clues + 1} of ${clues.length})</span></button>` : ''}</div>` : ''}
+        ${right ? result(true, `True course ${T(L.tc)}, distance ${NM(L.nm, 1)} (${SM(L.sm, 1)}). You read it ${a.tries > 1 ? `on try ${a.tries}` : 'on the first try'}.`, { more: s.mode === 'guided' ? `<p class="qc-why">The other number on the scale, ${d3(L.recip)}, is the reciprocal: the course the other way, Cedar Flats back to Aviationary.</p>` : '' })
+          : notes ? result(false, notes.tcRight && notes.nmRight === false ? 'The course is right; the distance is not.' : notes.nmRight && notes.tcRight === false ? 'The distance is right; the course is not.' : '', { notes: notes.notes.length ? notes.notes : [{ kind: notes.tcRight === null || notes.nmRight === null ? 'blank' : 'tip', say: notes.tcRight === null || notes.nmRight === null ? 'Write both numbers: the true course in degrees and the distance in nautical miles.' : 'Check where the hole sits and which row you read. Open the plotter to see what it shows.' }] }) : ''}
+        ${cur.showMe && !right ? `<div class="qc-sol answerbox"><b>Shown on the chart</b><p>The plotter is on the meridian nearest the middle, edge along the line. True course ${T(L.tc)}, distance ${NM(L.nm, 1)}. Write them in to finish.</p></div>` : ''}
+        ${clues.length && !right ? clueHtml(clues.map(esc), cur.clues, 'data-act="clue"') : ''}
         ${srcs(s.src)}`;
       foot = `${back}${right ? `${s.mode === 'own' ? '<button type="button" data-act="another">Another one</button>' : ''}${next()}`
         : `${cur.tries >= (s.mode === 'guided' ? 2 : 1) && !cur.showMe ? '<button type="button" data-act="showme">Show me</button>' : ''}${s.mode === 'own' ? '<button type="button" data-act="another">Another one</button>' : ''}<button type="button" class="primary" data-act="check" data-primary>Check</button>`}`;
     } else if (s.kind === 'rank') {
       const r = pr.rank || {}, order = cur.order || (cur.order = r.order || firstOrder(s)), checked = !!r.checked && sameOrder(r.order, order);
       const fit = rankFit(s, order);
-      main = `<span class="chip">Checkpoints</span><h2 tabindex="-1">${esc(s.ask)}</h2><p class="muted">Use the arrows to move one up or down. “See it” shows it from 6,500 ft on the course, a few miles before you reach it.</p>
+      told = checked;
+      main = `${task(esc(s.ask), 'Use the arrows to move one up or down. Then press Check.')}<p class="qc-hint">“See it” shows it from 6,500 ft on the course, a few miles before you reach it.</p>
         <ol class="rank">${order.map((id, i) => { const it = s.items.find((q) => q.id === id), ok = fit[i];
           return `<li class="${checked ? (ok ? 'ok' : 'no') : ''}" data-id="${esc(id)}"><span>${esc(it.label)}${checked ? `<span class="why">${it.why}</span>` : ''}</span>
             <span class="ctl"><button type="button" class="see" data-see="${esc(id)}">See it<span class="sr"> from 6,500 ft: ${esc(it.label)}</span></button>
             <button type="button" data-up="${i}" aria-label="Move ${esc(it.label)} up" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" data-down="${i}" aria-label="Move ${esc(it.label)} down" ${i === order.length - 1 ? 'disabled' : ''}>▼</button></span></li>`; }).join('')}</ol>
-        ${checked ? `<div class="qresult ${fit.every(Boolean) ? 'is-right' : 'is-wrong'}" tabindex="-1"><p class="verdict ${fit.every(Boolean) ? 'ok' : 'no'}">${fit.every(Boolean) ? 'Good order.' : 'Close: look at the ones in red.'}</p><p>${esc(s.after)}</p></div>${srcs(s.src)}` : ''}`;
-      foot = `${back}${checked ? `<button type="button" data-act="unrank">Try a new order</button>${next()}` : '<button type="button" class="primary" data-act="rankcheck" data-primary>Check my order</button>'}`;
+        ${checked ? `${result(fit.every(Boolean), `${fit.every(Boolean) ? 'A good order.' : 'Look at the ones in red.'} ${esc(s.after)}`)}${srcs(s.src)}` : ''}`;
+      foot = `${back}${checked ? `<button type="button" data-act="unrank">Try a new order</button>${next()}` : '<button type="button" class="primary" data-act="rankcheck" data-primary>Check</button>'}`;
     } else if (s.kind === 'calc') {
       const p = cur.prob, right = isRight(s, pr), a = pr[s.mode], notes = cur.notes, need = s.need || 1;
       const okOf = (k) => (right ? 'ok' : notes ? (notes.ok[k] ? 'ok' : notes.ok[k] === false ? 'no' : '') : '');
@@ -278,40 +277,37 @@ export function createStudy(ctx) {
       const fields = p.blanks
         ? `<ol class="blanks">${p.blanks.map((b) => `<li>${b.replace(/\{\{(\w+)\}\}/g, (_, k) => input(p.fields.find((f) => f.k === k)))}</li>`).join('')}</ol>`
         : `<div class="calcf">${p.fields.map((f) => `<label for="c-${f.k}">${esc(f.label)}</label>${input(f)}`).join('')}</div>`;
-      main = `<span class="chip">${s.mode === 'guided' ? (p.blanks ? 'Fill in the blanks' : 'Try it, with clues') : 'On your own'}</span><h2 tabindex="-1">${esc(s.ask)}</h2>
-        ${s.mode === 'own' && need > 1 ? `<p class="muted">${Math.min(need, ownN(pr))} of ${need} done${ownN(pr) > need ? ` (${ownN(pr)} in all)` : ''}. Each one is new.</p>` : ''}
-        <dl class="facts">${p.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}
-        <p class="paperfirst">Work it on paper first, then write your answers here.${s.tool?.compassBtn ? ' <button type="button" class="small" data-act="cockpit">Deviation card</button>' : ''} <button type="button" class="small" data-act="e6b">E6B</button>${p.leg ? ` <button type="button" class="small" data-act="plotter" aria-pressed="${ctx.plotter.state.open}">Plotter</button>` : ''}</p>
+      told = right; const got = notes ? Object.values(notes.ok).filter(Boolean).length : 0;
+      main = `${s.mode === 'own' && need > 1 ? `<span class="chip">${Math.min(need, ownN(pr))} of ${need} done${ownN(pr) > need ? ` (${ownN(pr)} in all)` : ''}. Each one is new.</span>` : ''}
+        ${task(esc(s.ask), 'Work it on paper first. Type your answers, then press Check.', p.facts)}${p.note ? `<p class="qc-hint">${esc(p.note)}</p>` : ''}
         ${fields}
-        ${right ? `<div class="qresult is-right" tabindex="-1"><p class="verdict ok">Right.</p><p>${p.explain}</p>${p.trap ? `<p class="trap">${p.trap}</p>` : ''}${a.tries > 1 ? `<p class="muted">On try ${a.tries}.</p>` : ''}</div>`
-          : notes ? `<div class="qresult is-wrong" tabindex="-1"><p class="verdict no">${Object.values(notes.ok).filter(Boolean).length ? `${Object.values(notes.ok).filter(Boolean).length} of ${p.fields.length} right.` : 'Not quite.'}</p>
-            <ul class="notes">${notes.notes.map((q) => `<li data-kind="${q.kind}">${esc(q.say)}</li>`).join('')}</ul>${p.trap && cur.tries ? `<p class="trap">${p.trap}</p>` : ''}</div>` : ''}
-        ${cur.showMe && !right ? `<div class="answerbox"><span class="evtag">Worked out</span><p>${p.explain}</p><p class="muted">Write the numbers in to finish.</p></div>` : ''}
-        ${s.clues && !right ? `<div class="clues">${s.clues.slice(0, cur.clues).map((c, i) => `<p class="clue"><b>Clue ${i + 1}</b> ${esc(c)}</p>`).join('')}
-          ${cur.clues < s.clues.length ? `<button type="button" class="ghost" data-act="clue">Show a clue <span class="muted">(${cur.clues + 1} of ${s.clues.length})</span></button>` : ''}</div>` : ''}
+        <div class="qc-more tools">${s.tool?.compassBtn ? '<button type="button" data-act="cockpit">Deviation card</button>' : ''}<button type="button" data-act="e6b">Open the E6B</button>${p.leg ? `<button type="button" data-act="plotter" aria-pressed="${ctx.plotter.state.open}">Plotter</button>` : ''}</div>
+        ${right ? result(true, p.explain, { more: `${p.trap ? `<p class="qc-why">${p.trap}</p>` : ''}${a.tries > 1 ? `<p class="qc-why">On try ${a.tries}.</p>` : ''}` })
+          : notes ? result(false, got ? `${got} of ${p.fields.length} right.` : '', { notes: notes.notes, more: p.trap && cur.tries ? `<p class="qc-why">${p.trap}</p>` : '' }) : ''}
+        ${cur.showMe && !right ? `<div class="qc-sol answerbox"><b>Worked out</b><p>${p.explain}</p><p>Write the numbers in to finish.</p></div>` : ''}
+        ${s.clues && !right ? clueHtml(s.clues.map(esc), cur.clues, 'data-act="clue"') : ''}
         ${srcs(s.src)}`;
       foot = `${back}${right ? `${s.mode === 'own' ? '<button type="button" data-act="another" data-another>Another one</button>' : ''}${next('Next', s.mode !== 'own' || ownN(pr) >= need)}`
         : `${cur.tries >= (s.mode === 'guided' ? 2 : 1) && !cur.showMe ? '<button type="button" data-act="showme">Show me</button>' : ''}${s.mode === 'own' ? '<button type="button" data-act="another">Another one</button>' : ''}<button type="button" class="primary" data-act="calccheck" data-primary>Check</button>`}`;
       if (right && s.mode === 'own' && ownN(pr) < need) foot = `${back}<button type="button" class="primary" data-act="another" data-primary>Another one</button>${next('Skip ahead', false)}`;
     } else if (s.kind === 'real') {
       const r = pr.real, checked = r && r.pick != null, ord = shuffle(s.choices.length, seeded(`nav-${P.id}-real`)), picked = checked ? r.pick : cur.picked ?? null;
-      main = `<span class="chip">Real chart</span><h2 tabindex="-1">${esc(s.ask)}</h2>
-        <div class="figure"><b>${esc(s.figure.label)}</b><br><a href="${esc(s.figure.url)}" target="_blank" rel="noopener">Open the FAA figure</a> <span class="muted">${esc(s.figure.note)}</span></div>
-        ${choicesHtml({ choices: s.choices, answer: s.answer }, ord, picked, checked)}
-        ${checked ? `<div class="qresult ${r.pick === s.answer ? 'is-right' : 'is-wrong'}" tabindex="-1"><p class="verdict ${r.pick === s.answer ? 'ok' : 'no'}">${r.pick === s.answer ? 'Right.' : 'Not quite.'}</p><p>${esc(s.choices[r.pick][1].replace(/^Right\.\s*/, ''))}</p>
-          ${r.pick === s.answer ? '' : `<p class="theanswer"><b>The right answer:</b> ${esc(s.choices[s.answer][0])}</p>`}${s.evidence ? `<div class="ev"><span class="evtag">${esc(s.evidence.tag)}</span><p>${s.evidence.html}</p></div>` : ''}${srcs(s.src)}</div>` : ''}
-        <p class="acs">ACS ${esc(s.acs)}</p>`;
-      foot = `${back}${checked ? `<button type="button" data-act="unreal">Try again</button>${next()}` : `<button type="button" class="primary" data-act="realcheck" data-primary ${picked == null ? 'disabled' : ''}>Check</button>`}`;
+      told = checked; const plain = (h) => unitsIn(h.replace(/^Right\.\s*/, ''));
+      main = `${task(unitsIn(s.ask), C.TODO.one)}
+        ${C.answers(ord.map((i) => ({ t: unitsIn(s.choices[i][0]), k: i, right: i === s.answer, html: true })), { picked, done: checked, label: 'ask' })}
+        ${checked ? `${C.result({ ok: r.pick === s.answer, mine: r.pick === s.answer ? '' : plain(s.choices[r.pick][1]), letter: C.LETTERS[ord.indexOf(s.answer)], why: plain(s.choices[s.answer][1]), more: s.evidence ? `<p class="qc-why"><b>${esc(s.evidence.tag)}:</b> ${s.evidence.html}</p>` : '' })}${srcs(s.src)}${C.source(figLink(s.figure), 'Figure')}` : stepBack}`;
+      foot = checked ? `${back}<button type="button" data-act="unreal">Try again</button>${next()}` : '';
     } else if (s.kind === 'act') {
       const A = cur.act, done = stepDone(s, pr);
-      main = `<span class="chip">${esc(s.chip || NAME.act)}</span><h2 tabindex="-1">${esc(s.ask)}</h2>${s.intro ? `<p class="say">${s.intro}</p>` : ''}${A.html()}${srcs(s.src)}${s.acs ? `<p class="acs">ACS ${esc(s.acs)}</p>` : ''}`;
+      // the bold question at the end of an activity's text is what it asks: it stands big, under the text
+      const inner = A.html().replace(/<p class="say">((?:(?!<\/p>)[\s\S])*?)\s*<b>([^<]+[?.])<\/b><\/p>/, (m, a, b) => `<p class="say">${a}</p>${C.ask(b, { id: 'ask', html: true })}`);
+      main = `<span class="chip">${esc(s.chip || NAME.act)}</span><h2 tabindex="-1">${esc(s.ask)}</h2>${s.intro ? `<p class="say">${s.intro}</p>` : ''}${inner}${srcs(s.src)}`;
       foot = `${back}${A.foot ? A.foot() : ''}${A.hideNext?.() ? '' : next(done ? 'Next' : 'Skip for now', done && !A.busy?.())}`;
     } else if (s.kind === 'checkride') {
       const o = pr.oral || {};
-      main = `<span class="chip">Checkride corner</span><h2 tabindex="-1">${esc(s.ask)}</h2>
-        <div class="oral"><label for="oral">Say it out loud, or write it here first:</label><textarea id="oral" placeholder="I drew the course line…">${esc(o.text || '')}</textarea></div>
-        ${o.shown ? `<div class="model"><span class="evtag">A model answer</span><p class="muted">Tick each point you covered.</p><ul class="pick4">${s.model.map((m, i) => `<li><label><input type="checkbox" data-said="${i}" ${(o.said || []).includes(i) ? 'checked' : ''}><span>${m}</span></label></li>`).join('')}</ul></div>
-          <p class="acs">ACS ${esc(s.acs)}</p>${srcs(s.src)}` : ''}`;
+      main = `<span class="chip">Checkride corner</span>${task(esc(s.ask), 'Say your answer out loud, or write it here. Then look at the model answer.')}
+        <div class="oral"><label for="oral" class="sr">Your answer</label><textarea id="oral" placeholder="I drew the course line…">${esc(o.text || '')}</textarea></div>
+        ${o.shown ? `<div class="model"><b>A model answer</b><p class="muted">Tick each point you covered.</p><ul class="pick4">${s.model.map((m, i) => `<li><label><input type="checkbox" data-said="${i}" ${(o.said || []).includes(i) ? 'checked' : ''}><span>${m}</span></label></li>`).join('')}</ul></div>${srcs(s.src)}` : ''}`;
       foot = `${back}${o.shown ? next() : '<button type="button" class="primary" data-act="model" data-primary>Show a model answer</button>'}`;
     } else {
       const d = doneOf(P, pr), left = kindsOf(P).filter((k) => !d[k]).map((k) => KLABEL[k].toLowerCase()), nextP = PARTS[PARTS.indexOf(P) + 1];
@@ -321,7 +317,7 @@ export function createStudy(ctx) {
         ${nextP ? `<p class="say">Next: Part ${esc(nextP.id)}, ${esc(nextP.title.toLowerCase())}. ${nextP.soon ? `It comes with ${esc(nextP.soon)} of this section.` : ''}</p>` : ''}`;
       foot = `${back}${P.ladder || P.id === '1' ? '<button type="button" data-act="navlog">Your nav log</button>' : ''}${nextP && !nextP.soon ? `<a class="btn" href="#study">All parts</a><a class="btn primary" href="#study/${esc(nextP.id)}" data-primary>Part ${esc(nextP.id)}</a>` : '<a class="btn" href="#explore">Explore the region</a><a class="btn primary" href="#study" data-primary>All parts</a>'}`;
     }
-    body.innerHTML = terms(`${head}<div class="pmain">${main}</div><div class="pfoot">${foot}</div>`);
+    body.innerHTML = terms(`<div class="qc has-pic" ${told ? 'data-done' : ''}>${head}${main}${C.foot(foot)}</div>`);
     if (s.kind === 'look' && s.widget && WIDGETS[s.widget]) WIDGETS[s.widget].mount(body, { onChange: (v) => { cur.widget = v; ctx.tools?.widget?.(s.widget, v); } });
     if (s.kind === 'act') cur.act.mount?.(body);
     ctx.sheetTitle?.(`Part ${P.id} · ${s.kind === 'look' ? s.name : s.name || NAME[s.kind]}`, minsLeft());
@@ -352,14 +348,14 @@ export function createStudy(ctx) {
       pr.predict = { pick: cur.pick, shown: true }; store.save();
       ctx.scene(merge(s.scene, s.reveal)); ctx.tools?.step(cur.part, s, s.revealTool || s.tool || {}, { animate: true }); ctx.showWorld?.();
       const o = s.options.find((q) => q.id === cur.pick);
-      live.textContent = `${o.right ? 'Yes.' : 'Not this.'} ${strip(o.why)} ${strip(s.after)}`;
-      draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.pick1')); return;
+      live.textContent = `${o.right ? 'Right.' : 'Not quite.'} ${strip(o.why)} ${strip(s.after)}`;
+      draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res')); return;
     }
     pr.predict = { picks: [...cur.picks], shown: true }; store.save();
     ctx.scene(merge(s.scene, s.reveal)); ctx.showWorld?.();
     const right = s.items.filter((it) => cur.picks.has(it.id) === it.see).length;
     live.textContent = `You got ${right} of ${s.items.length}. ` + s.items.map((it) => `${it.label}: ${it.see ? 'you could see it' : 'hard to see'}.`).join(' ');
-    draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.pick4'));
+    draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
   function more() {
     const s = S_(), n = s.steps.length; cur.shown = Math.min(n + 1, cur.shown + 1);
@@ -374,8 +370,8 @@ export function createStudy(ctx) {
     const s = S_(), q = s.quiz?.find((x) => x.id === id); if (!q) return;
     const pr = prog(cur.part.id); (pr.quiz ||= {})[id] = k;
     if (k !== q.answer) (pr.missed ||= {})['quiz:' + id] = (pr.missed['quiz:' + id] || 0) + 1;
-    store.save(); live.textContent = `${k === q.answer ? 'Yes.' : 'Not quite.'} ${strip(q.choices[k][1])}`;
-    draw(); focusQuiet(body.querySelector(`[data-quiz="${id}"][data-qk="${k}"]`));
+    store.save(); live.textContent = `${k === q.answer ? 'Right.' : 'Not quite.'} ${strip(q.choices[k][1])}`;
+    draw(); reveal([...body.querySelectorAll('.qc-mini')].find((m) => m.querySelector(`[data-quiz="${id}"]`))?.querySelector('.qc-res'));
   }
   // ---- a number problem
   const numOf = (v) => { const t = String(v ?? '').trim().replace(/[°\s]|kt|min|gal|nm/gi, '').replace(',', '.'); if (!t) return null; const x = Number(t); return Number.isFinite(x) ? x : NaN; };
@@ -409,7 +405,7 @@ export function createStudy(ctx) {
       cur.notes = J; const m = pr.missed ||= {}; for (const q of J.notes) if (q.kind !== 'blank' && q.kind !== 'follows') m[q.kind] = (m[q.kind] || 0) + 1;
       store.save(); live.textContent = 'Not quite. ' + J.notes.map((q) => q.say).join(' ');
     }
-    applyCalcTool(); draw(); focusQuiet(body.querySelector('.qresult') || body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));
+    applyCalcTool(); draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
   const applyCalcTool = () => { const s = S_(); if (s.kind === 'calc') ctx.tools?.step(cur.part, s, calcTool(s, prog(cur.part.id)), { animate: true }); };
   function calcAnother() {
@@ -438,7 +434,7 @@ export function createStudy(ctx) {
       cur.notes = J; live.textContent = 'Not quite. ' + J.notes.map((q) => q.say).join(' ');
       ctx.result?.({ right: false, notes: J.notes, leg: L });
     }
-    draw(); focusQuiet(body.querySelector('.qresult') || body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));
+    draw(); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
   function showMe() {
     if (S_().kind === 'calc') { cur.showMe = true; live.textContent = 'Worked out: ' + strip(cur.prob.explain); draw(); reveal(body.querySelector('.answerbox')); return; }
@@ -476,14 +472,16 @@ export function createStudy(ctx) {
     live.textContent = `${it.label}, seen from 6,500 feet on the course, ${((al.t - back) * L.nm).toFixed(0)} nautical miles before it.`;
   }
   function move(i, d) { const o = cur.order.slice(), j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; cur.order = o; const pr = prog(cur.part.id); if (pr.rank) pr.rank.checked = false; draw(); focusQuiet(body.querySelector(`[data-${d < 0 ? 'up' : 'down'}="${j}"]`) || body.querySelector(`[data-${d < 0 ? 'down' : 'up'}="${j}"]`)); }
-  function rankCheck() { const s = S_(), pr = prog(cur.part.id); pr.rank = { order: cur.order.slice(), checked: true, right: rankFit(s, cur.order).every(Boolean) }; store.save(); live.textContent = pr.rank.right ? 'Good order.' : 'Close. Some are out of place.'; draw(); reveal(body.querySelector('.qresult')); focusQuiet(body.querySelector('[data-primary]')); }
-  function realCheck() { const s = S_(), pr = prog(cur.part.id); if (cur.picked == null) return; pr.real = { pick: cur.picked, right: cur.picked === s.answer }; store.save(); if (s.scene.chart?.feature) ctx.highlight(s.scene.chart.feature, { fly: true }); live.textContent = pr.real.right ? 'Right.' : 'Not quite.'; draw(); reveal(body.querySelector('.qresult')); focusQuiet(body.querySelector('[data-primary]')); }
+  function rankCheck() { const s = S_(), pr = prog(cur.part.id); pr.rank = { order: cur.order.slice(), checked: true, right: rankFit(s, cur.order).every(Boolean) }; store.save(); live.textContent = pr.rank.right ? 'Good order.' : 'Close. Some are out of place.'; draw(); reveal(body.querySelector('.qc-res')); focusQuiet(body.querySelector('[data-primary]')); }
+  function realCheck() { const s = S_(), pr = prog(cur.part.id); if (cur.picked == null) return; pr.real = { pick: cur.picked, right: cur.picked === s.answer }; store.save(); if (s.scene.chart?.feature) ctx.highlight(s.scene.chart.feature, { fly: true }); live.textContent = pr.real.right ? 'Right.' : 'Not quite.'; draw(); reveal(body.querySelector('.qc-res')); focusQuiet(body.querySelector('[data-primary]')); }
   body.addEventListener('click', (e) => {
     if (ctx.mode() !== 'study' || !cur.part) return;
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.a && cur.act) { cur.act.click?.(b, e); return; }
     if (b.dataset.go != null) return go(+b.dataset.go);
-    if (b.dataset.choice != null) { cur.picked = +b.dataset.choice; draw(); focusQuiet(body.querySelector(`[data-choice="${b.dataset.choice}"]`)); return; }
+    if (b.dataset.choice != null) { cur.picked = +b.dataset.choice; realCheck(); return; }          // one click answers
+    if (b.dataset.pick1) { cur.pick = b.dataset.pick1; reveal_(); return; }
+    if (b.dataset.pick) { const k = b.dataset.pick; if (cur.picks.has(k)) cur.picks.delete(k); else cur.picks.add(k); draw(); focusQuiet(body.querySelector(`[data-pick="${k}"]`)); return; }
     if (b.dataset.see) return see(b.dataset.see);
     if (b.dataset.quiz) return quiz(b.dataset.quiz, +b.dataset.qk);
     if (b.dataset.side) { cur.calcIn.wcaSide = b.dataset.side; for (const el of body.querySelectorAll('[data-cin]')) cur.calcIn[el.dataset.cin] = el.value; draw(); focusQuiet(body.querySelector(`[data-side="${b.dataset.side}"]`)); return; }
@@ -494,14 +492,12 @@ export function createStudy(ctx) {
       reveal: reveal_, replay: () => { ctx.scene(merge(S_().scene, S_().reveal)); if (S_().revealTool) ctx.tools?.step(cur.part, S_(), S_().revealTool, { animate: true }); ctx.showWorld?.(); },
       calccheck: calcCheck, e6bstep: () => ctx.tools?.openE6B?.(S_().tool.e6b), cockpit: () => { ctx.tools?.toggleCompass?.(); draw(); }, e6b: () => ctx.tools?.openE6B?.(), navlog: () => ctx.tools?.openNavlog?.(),
       rankcheck: rankCheck, unrank: () => { pr.rank.checked = false; store.save(); draw(); },
-      realcheck: realCheck, unreal: () => { delete pr.real; cur.picked = null; store.save(); draw(); },
+      unreal: () => { delete pr.real; cur.picked = null; store.save(); draw(); },
       model: () => { pr.oral = { ...(pr.oral || {}), text: body.querySelector('#oral')?.value || '', shown: true }; store.save(); draw(); reveal(body.querySelector('.model')); focusQuiet(body.querySelector('.model input')); },
     })[b.dataset.act]?.();
   });
   body.addEventListener('change', (e) => {
     if (!cur.part) return; const t = e.target, pr = prog(cur.part.id);
-    if (t.dataset.pick) { if (t.checked) cur.picks.add(t.dataset.pick); else cur.picks.delete(t.dataset.pick); }
-    if (t.dataset.pick1) { cur.pick = t.dataset.pick1; const r = body.querySelector('[data-act="reveal"]'); if (r) r.disabled = false; body.querySelectorAll('.pick1 label').forEach((l) => l.classList.toggle('on', l.contains(t))); }
     if (t.dataset.said != null) { const o = pr.oral ||= {}; const set = new Set(o.said || []); if (t.checked) set.add(+t.dataset.said); else set.delete(+t.dataset.said); o.said = [...set]; store.save(); }
   });
   body.addEventListener('input', (e) => {
@@ -528,8 +524,6 @@ export function createStudy(ctx) {
     if (!cur.part) return false;
     const s = S_();
     if (cur.act?.key?.(e)) return true;
-    if (s.kind === 'real' && !prog(cur.part.id).real) { const k = e.key.toLowerCase(), pos = ['1', '2', '3'].indexOf(k) >= 0 ? +k - 1 : ['a', 'b', 'c'].indexOf(k);
-      if (pos >= 0) { const b = body.querySelector(`.choices-q button[data-k="${pos}"]`); if (b) { b.click(); return true; } } }
     if (e.key === 'Enter') { const b = body.querySelector('[data-primary]'); if (b && !b.disabled) { b.click(); return true; } }
     return false;
   }

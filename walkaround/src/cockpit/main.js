@@ -179,7 +179,9 @@ const hint = $('#hint'); let hintT = null;
 function hideHint() { if (hint && !hint.classList.contains('gone')) { hint.classList.add('gone'); } }
 const drone = new Drone(), soundBtn = $('#sound');
 storm.audio = new StormSound(drone);
-soundBtn.addEventListener('click', () => { if (drone.on) { drone.stop(); storm.audio.hush(); } else drone.start(); soundBtn.setAttribute('aria-pressed', String(drone.on)); soundBtn.textContent = drone.on ? 'Sound on' : 'Sound off'; });
+soundBtn.addEventListener('click', () => { if (drone.on) { drone.stop(); storm.audio.hush(); } else drone.start(); soundBtn.setAttribute('aria-pressed', String(drone.on)); soundBtn.textContent = drone.on ? 'Sound on' : 'Sound off'; document.body.classList.toggle('sound-on', drone.on); });
+// on a phone a card in the middle covers that button: while the sound is on, the card has its own
+document.addEventListener('click', (e) => { if (e.target.closest?.('[data-act=sound]')) soundBtn.click(); });
 const fade = $('#fade');
 $('#exit').addEventListener('click', () => {
   storm.clear(); drone.stop(); fade.classList.remove('out'); fade.classList.add('in');

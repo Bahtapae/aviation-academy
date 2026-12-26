@@ -580,4 +580,39 @@ add({ id: 'man-oral', concept: 'manuals', kind: 'oral',
   model: 'An information manual is for general study. The POH/AFM for the airplane you fly is kept current for that airplane: its title page carries its serial number and registration, and it has supplements for the equipment installed in it, with their own limitations and procedures (PHAK pp. 9-2 and 9-5).',
   src: ['phak-poh'] });
 
+// =====================================================================================================================
+// The glass cockpit (glass.js): not named in the ACS
+add({ id: 'gl-ahrs', concept: 'glass', kind: 'choice', diagram: 'glass',
+  measure: 'Finds the failed box from the readings that are gone together.', info: 'Which readings have an X and which do not.', evidence: 'Attitude and heading are gone; speed, altitude and climb are there.',
+  q: 'In cruise the left screen suddenly looks like this. Which part has stopped?',
+  given: ['Cruise in clear air', 'Red X over the attitude and the heading', 'Speed, altitude and climb look normal'],
+  choices: ['The AHRS, the box that measures attitude and heading', 'The air data computer', 'The left screen itself', 'The pitot tube'], answer: 0,
+  why: ['Right: attitude and heading are the two readings that come from the AHRS.', 'It makes speed, altitude and climb, and those are fine.', 'A broken screen would be dark. This one still shows speed and altitude.', 'A closed pitot tube makes the speed wrong. It does not touch the attitude.'],
+  setup(A, S) { S.setup('cruise', { gl: { ahrs: false, mark: false } }); }, view: 'hero',
+  reveal(A, S) { S.gl.mark = true; },
+  explain: 'Look at which readings are gone together. Then you know which box it is, and which readings you can still trust.', src: ['phak-efd', 'afh-glass'] });
+
+add({ id: 'gl-trend', concept: 'glass', kind: 'choice', diagram: 'glass',
+  measure: 'Reads the altitude trend line.', info: 'The altitude in the box and the magenta line beside the tape.', evidence: 'The line ends at 4,300 ft; it looks 6 seconds ahead.',
+  q: 'You wanted to stay at 4,500 feet. What does the magenta line beside the altitude tell you?',
+  given: ['Altitude in the box: 4,500 ft', 'The magenta line goes down to 4,300 ft'],
+  choices: ['You are going down: in 6 seconds you will be at 4,300 feet', 'You were at 4,300 feet 6 seconds ago', 'The ground is at 4,300 feet', 'The altimeter is set wrong by 200 feet'], answer: 0,
+  why: ['Right: the line shows where the altitude will be in 6 seconds, if nothing changes.', 'The line looks ahead, not back.', 'The ground is not on this tape.', 'The line says nothing about the setting of the altimeter.'],
+  setup(A, S) { S.setup('cruise', { gl: { tvA: -200, show: { ias: 118, alt: 4500, vs: -2000, hdg: 340, pitch: -6, bank: 0 } } }); }, view: 'hero',
+  src: ['phak-efd'] });
+
+add({ id: 'gl-trace', concept: 'glass', kind: 'trace', diagram: 'glass',
+  measure: 'Knows where the heading on the screen comes from.', info: 'The boxes and sensors on the picture.', evidence: 'Magnetometer, AHRS, screen.',
+  q: 'Follow the heading: from the thing that finds north to the number on the screen.', given: ['A glass cockpit, everything works'],
+  order: ['mag', 'ahrs', 'hdg'], pool: ['mag', 'ahrs', 'hdg', 'adc', 'pitot', 'static'], names: { mag: 'Magnetometer', ahrs: 'AHRS', hdg: 'Heading', adc: 'Air data computer', pitot: 'Pitot tube', static: 'Static port' },
+  setup(A, S) { S.setup('cruise', { gl: { still: true } }); }, view: 'hero',
+  explain: 'The magnetometer feels the magnetic field of the earth. The AHRS turns it into a heading and sends it to the screen.', src: ['phak-efd'] });
+
+add({ id: 'gl-trust', concept: 'glass', kind: 'choice', written: true,
+  measure: 'Knows the human risk of a very good display.', info: 'What the FAA says about watching machines.', evidence: 'The more reliable a system, the less people notice its failure.',
+  q: 'The screens of an airplane have worked without a fault for 200 hours. Why is this a risk for its pilot?', given: ['The pilot flies by day, in clear air'],
+  choices: ['A pilot who trusts a machine that never fails stops checking it, and stops looking outside', 'The screens wear out after 200 hours', 'The boxes behind the screens slowly drift, a little every hour', 'It is no risk: such a system cannot fail any more'], answer: 0,
+  why: ['Right: people are poor at watching a machine that almost never fails.', 'The FAA text names no such limit. The risk is in the pilot.', 'That is not the risk that the FAA describes. It is the pilot who drifts away.', 'Every system can fail. The question is if the pilot notices it.'],
+  explain: 'Compare the screen with the view outside and with the backup instruments, again and again. The screens do not replace what you can do yourself.', src: ['phak-auto'] });
+
 export const BANK = Q;

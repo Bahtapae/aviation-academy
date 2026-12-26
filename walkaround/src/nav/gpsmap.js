@@ -4,6 +4,7 @@
 // line straight through the wildfire TFR over Ridge Pass; the chart and the 3D view show it, the GPS does not.
 // Sources: PHAK 16-32 and 16-33 (never rely solely on one system; RAIM, database currency, antenna; "Numerous pilots
 // have ventured into airspace they were trying to avoid by using an outdated database"; tips), AIM 1-1-17 (VFR use).
+import { mini } from './qhtml.js';
 import { REGION, distNm } from '../airspace/geo.js';
 import { LEGS, meridianLean, norm360, D2R, trueToMag, trueCourse } from './navgeo.js';
 import { RM, phone } from '../airspace/ui-common.js';
@@ -79,13 +80,12 @@ export function createGpsAct(api) {
           <li><b>The antenna.</b> A suction-cup antenna inside the window can lose the satellites behind the airplane’s structure.</li>
           <li><b>Keep the chart open.</b> “Do not solely rely on GPS for VFR navigation… Minimize head-down time” (AIM 1-1-17). A student staring at the magenta line falls behind the airplane: the chart and the window keep you ahead of it.</li></ul>
         <p class="say">This unit says <b>Direct to Cedar Flats</b>. Fly the magenta line and watch the chart.</p>
-        ${saved.flown ? `<div class="mq-list"><div class="mq"><p class="mq-q">${Q.q}</p><div class="mq-c" role="group" aria-label="Answers">${Q.choices.map(([l], i) => `<button type="button" data-a="q" data-k="${i}" class="${pk == null ? '' : i === Q.answer ? 'ok' : i === pk ? 'no' : ''}" aria-pressed="${pk === i}">${l}</button>`).join('')}</div>
-          ${pk != null ? `<p class="mq-why ${pk === Q.answer ? 'ok' : 'no'}" role="status"><b>${pk === Q.answer ? 'Yes.' : 'Not quite.'}</b> ${Q.choices[pk][1]}</p>` : ''}</div></div>` : ''}`;
+        ${saved.flown ? mini(Q.q, Q.choices, Q.answer, pk ?? null, 'data-a="q" data-k') : ''}`;
     },
     foot() { return `<button type="button" class="${saved.flown ? '' : 'primary'}" data-a="fly" ${saved.flown ? '' : 'data-primary'}>${saved.flown ? 'Fly it again' : 'Fly the magenta line'}</button>`; },
     click(b) {
       if (b.dataset.a === 'fly') { ctx.showWorld?.(); fly(); }
-      if (b.dataset.a === 'q') { const k = +b.dataset.k; saved.pick = k; if (k === Q.answer) saved.done = true; else api.miss('gps-only'); api.save(); api.live(`${k === Q.answer ? 'Yes.' : 'Not quite.'} ${Q.choices[k][1]}`); api.redraw(); }
+      if (b.dataset.a === 'q') { const k = +b.dataset.k; saved.pick = k; if (k === Q.answer) saved.done = true; else api.miss('gps-only'); api.save(); api.live(`${k === Q.answer ? 'Right.' : 'Not quite.'} ${Q.choices[k][1]}`); api.redraw(); }
     },
     done: () => !!saved.done,
     state: () => ({ flown: !!saved.flown, pick: saved.pick ?? null, t, map: !!map, tfrAt: TFR_AT }),

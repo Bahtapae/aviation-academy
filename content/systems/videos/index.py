@@ -20,7 +20,8 @@ MODULES = [(1, '01-engine', 'The engine, propeller and ignition', 'engine/0'),
            (2, '02-fuel-oil', 'Fuel and oil', 'fuel/0'),
            (3, '03-electrical', 'The electrical system', 'elec/0'),
            (4, '04-instruments', 'The flight instruments', 'pitot/0'),
-           (5, '05-controls-poh', 'Flaps, brakes, cabin heat and the handbook', 'controls/0')]
+           (5, '05-controls-poh', 'Flaps, brakes, cabin heat and the handbook', 'controls/0'),
+           (6, '06-glass', 'The glass cockpit', 'glass/0')]
 shown = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
 
 

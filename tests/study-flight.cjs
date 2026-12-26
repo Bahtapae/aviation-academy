@@ -47,18 +47,18 @@ const path = require('path');
     if (t.type === 'find') {
       const miss = await p.evaluate(() => { const sh = document.querySelector('#jstudy .jshot.findable'), r = sh.getBoundingClientRect(); sh.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + 4, clientY: r.top + 4 })); return document.querySelector('#jfb').textContent; });
       fb = await p.evaluate((n) => { const sh = document.querySelector('#jstudy .jshot.findable'), q = sh.querySelector(`.jcue[data-cue="${n}"]`).getBoundingClientRect(); sh.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: q.left + q.width / 2, clientY: q.top + q.height / 2 })); return { fb: document.querySelector('#jfb').textContent, found: sh.querySelector(`.jcue[data-cue="${n}"]`).classList.contains('found') }; }, t.target);
-      ok(/^Not this one/.test(miss) && /^Yes\./.test(fb.fb) && fb.found, `  its photo task: a tap in the wrong place is answered, the right place is found and outlined`);
+      ok(/^\s*Not quite\./.test(miss) && /^\s*Right\./.test(fb.fb) && fb.found, `  its photo task: a tap in the wrong place is answered, the right place is found and outlined`);
     } else if (t.type === 'multi') {
       const okIdx = t.options.map((o, n) => (o.ok ? n : -1)).filter((n) => n >= 0);
       for (const n of okIdx) await pick(`#jstudy [data-m="${n}"]`);
-      await p.click('#jmcheck'); fb = await txt('#jfb'); ok(/^Yes\./.test(fb), `  its practice: choosing the ${okIdx.length} right parts is confirmed`);
+      await p.click('#jmcheck'); fb = await txt('#jfb'); ok(/^\s*Right\./.test(fb), `  its practice: choosing the ${okIdx.length} right parts is confirmed`);
     } else {
       const right = t.options.findIndex((o) => o.ok), wrong = t.options.findIndex((o) => !o.ok);
       const sel = (n) => (t.type === 'zone' ? `#jstudy .jfig [data-pick="${n}"], #jstudy #jtask [data-k="${n}"]` : `#jstudy #jtask [data-k="${n}"]`);
       await pick(p.locator(sel(wrong)).first()); const no = await txt('#jfb');
       await pick(p.locator(sel(right)).first()); fb = await txt('#jfb');
-      if (!(/^Not this one/.test(no) && /^Yes\./.test(fb))) console.log('   feedback:', JSON.stringify([no, fb]).slice(0, 300));
-      ok(/^Not this one/.test(no) && /^Yes\./.test(fb), `  ${c.title}, practice: a wrong choice is explained, the right one confirmed`);
+      if (!(/^\s*Not quite\./.test(no) && /^\s*Right\./.test(fb))) console.log('   feedback:', JSON.stringify([no, fb]).slice(0, 300));
+      ok(/^\s*Not quite\./.test(no) && /^\s*Right\./.test(fb), `  ${c.title}, practice: a wrong choice is explained, the right one confirmed`);
     }
     if (c.id === 'briefing') {
       // a definition in Study: beside the word, the same short definition as the word list, no "Study card" inside Study
@@ -100,21 +100,21 @@ const path = require('path');
   await shot('sf-04-flight-definition');
   await p.keyboard.press('Escape'); ok(await p.evaluate(() => !document.querySelector('#fcard .jdef') && document.activeElement.dataset.term === 'ceiling') && (await state()).t === t0, 'Escape returns to the word; the clock did not move');
   await p.click('#fcard #snext');
-  await pick(p.locator('#sp-wx .jhot').nth(0)); ok(/Review this concept: Personal minimums/.test(await txt('#fcard .sreview')), 'a missed briefing line offers “Review this concept: Personal minimums”');
-  await p.click('#fcard .sreview'); await p.waitForSelector('#jstudy .jcard[data-card=minimums]');
+  await pick(p.locator('#sp-wx .jhot').nth(0)); ok(/Study card: Personal minimums/.test(await txt('#fcard .qc-learn .qc-link')), 'a missed briefing line offers “Study card: Personal minimums”');
+  await p.click('#fcard .qc-learn .qc-link'); await p.waitForSelector('#jstudy .jcard[data-card=minimums]');
   ok((await txt('#jstudy h1')) === TITLE.get('minimums') && (await txt('#jret')) === 'Back to the flight', 'it opens that exact card, with Back to the flight'); await shot('sf-05-review-from-flight');
-  await p.click('#jret'); ok(await p.locator('#sp-wx .jhot').nth(2).isEnabled() && /Review this concept/.test(await txt('#fcard .sreview')), 'back in the cockpit, the same step is waiting');
+  await p.click('#jret'); ok(await p.locator('#sp-wx .jhot').nth(2).isEnabled() && /Study card/.test(await txt('#fcard .qc-learn .qc-link')), 'back in the cockpit, the same step is waiting');
   await pick(p.locator('#sp-wx .jhot').nth(2)); await p.click('#snext'); await pick(p.locator('#sp-msg .jhot').nth(1)); await p.click('#snext');
   await pick('[data-plan=revised]'); await p.click('#sgo');
   await p.click('#fsample', { timeout: 120000 }); await p.waitForFunction(() => { const c = __c172; if (c.move) c.setT(1); return __flight.runner.st.paused; }, null, { timeout: 240000, polling: 200 });
   ok((await state()).active === 'fuel-sample', 'the fuel sample card');
-  await answer(true); ok((await txt('#fstudy')) === 'Review this concept: ' + TITLE.get('fuel') && await p.locator('#fstudy.review').count() === 1, 'a missed question offers “Review this concept: The fuel sample”');
+  await answer(true); ok((await txt('#fstudy')) === 'Study card: ' + TITLE.get('fuel'), 'a missed question offers “Study card: The fuel sample”');
   await p.click('#fstudy'); await p.waitForSelector('#jstudy .jcard[data-card=fuel]'); ok((await txt('#jstudy h1')) === TITLE.get('fuel'), 'which opens the fuel card'); await p.click('#jret');
   ok(await p.locator('#fcard #fgo').isVisible(), 'and returns to the same explanation'); await p.click('#fcard #fgo');
   await board();
 
   // ---------- taxi: a word in the caption bar while the airplane moves ----------
-  ok((await fly()) === 'passenger-brief', 'engine start: the passenger briefing'); await answer(); ok((await txt('#fstudy')) === 'Study card: ' + TITLE.get('passenger'), 'a right answer offers its study card by name'); await p.click('#fcard #fgo');
+  ok((await fly()) === 'passenger-brief', 'engine start: the passenger briefing'); await answer(); ok(await p.locator('#fresult .qc-res.ok').count() === 1 && await p.locator('#fstudy').count() === 0, 'a right answer needs no study card'); await p.click('#fcard #fgo');
   await p.evaluate(() => { __flight.F.rate = 3; }); await p.waitForSelector('#fbrief .jterm', { timeout: 600000 }); await p.evaluate(() => { __flight.F.rate = 1; });
   const ct = p.locator('#fbrief .jterm').first(), ck = await ct.getAttribute('data-term'); await ct.click();
   d = await p.evaluate(() => { const e = document.querySelector('#fbrief .jdef'), t = document.querySelector('#fbrief .jterm[aria-expanded=true]'); if (!e) return null; const r = e.getBoundingClientRect(), tr = t.getBoundingClientRect(); return { above: r.bottom <= tr.top + 1, inView: r.top >= 0 && r.left >= 0 && r.right <= innerWidth }; });
@@ -125,28 +125,27 @@ const path = require('path');
   // ---------- hold short: a choice made, then a word checked, then back to the decision ----------
   ok((await fly()) === 'hold-short', 'hold short of the runway'); await held('hold short');
   await p.click('#fcard #fseen'); const right = await p.evaluate(() => __flight.runner.st.active.q.answer), other = ['A', 'B', 'C'].find((k) => k !== right);
-  await p.click(`#fcard input[value=${other}]`, { force: true });
-  await p.locator('#fcard .choices .jterm[data-term=bias]').first().click();
-  d = await p.evaluate((o) => ({ open: !!document.querySelector('#fcard .jdef'), def: document.querySelector('#fcard .jdef .jdd')?.textContent, checked: document.querySelector('#fcard input:checked')?.value }), other);
-  ok(d.open && d.def === GLOSSARY.bias.def && d.checked === other, 'tapping a word inside an answer choice opens its definition without changing the choice already made');
+  await p.locator('#fcard .qc-a .jterm[data-term=bias]').first().click();
+  d = await p.evaluate((o) => ({ open: !!document.querySelector('#fcard .jdef'), def: document.querySelector('#fcard .jdef .jdd')?.textContent, told: !!document.querySelector('#fresult .qc-res') }), other);
+  ok(d.open && d.def === GLOSSARY.bias.def && !d.told, 'tapping a word inside an answer opens its definition and does not give the answer');
   await shot('sf-07-word-in-choice');
   await p.click('#fcard .jdef .jdstudy'); await p.waitForSelector('#jstudy .jcard[data-card=radio]');
   ok((await txt('#jstudy h1')) === TITLE.get('radio') && (await txt('#jret')) === 'Back to the flight', 'the definition’s Study card opens “Listening to the tower”, with Back to the flight');
-  await p.click('#jret'); d = await p.evaluate(() => ({ checked: document.querySelector('#fcard input:checked')?.value, active: __flight.runner.st.active.id, paused: __flight.runner.st.paused }));
-  ok(d.checked === other && d.active === 'hold-short' && d.paused, 'back in the cockpit: the same question, the same choice still selected, the clock still held');
-  await p.click(`#fcard input[value=${right}]`, { force: true }); await p.click('#fcheck'); ok(/Correct/.test(await txt('#fresult .verdict')), 'the decision is then made and checked'); await p.click('#fcard #fgo');
+  await p.click('#jret'); d = await p.evaluate(() => ({ open: document.querySelectorAll('#fcard .qc-a [data-pick]:not(:disabled)').length, active: __flight.runner.st.active.id, paused: __flight.runner.st.paused }));
+  ok(d.open === 3 && d.active === 'hold-short' && d.paused, 'back in the cockpit: the same question is still open, the clock still held');
+  await pick(`#fcard .qc-a [data-pick="${right}"]`); ok(/Right/.test(await txt('#fresult .verdict')), 'one click then makes the decision'); await p.click('#fcard #fgo');
   ok((await fly()) === 'climb-300', '300 feet after takeoff'); await answer(); await p.click('#fcard #fgo');
 
   // ---------- en route ----------
   ok((await fly()) === 'storm-update', 'en route: the update'); await held('decision point');
-  await readTabs(); await pick(p.locator('#sp-upd .jhot').nth(3)); ok(/Review this concept: Reassessing in flight/.test(await txt('#fcard .sreview')), 'a missed update line offers “Review this concept: Reassessing in flight”');
-  await p.click('#fcard .sreview'); await p.waitForSelector('#jstudy .jcard[data-card=reassess]'); ok((await txt('#jstudy h1')) === TITLE.get('reassess'), 'which opens that card'); await p.click('#jret');
+  await readTabs(); await pick(p.locator('#sp-upd .jhot').nth(3)); ok(/Study card: Reassessing in flight/.test(await txt('#fcard .qc-learn .qc-link')), 'a missed update line offers “Study card: Reassessing in flight”');
+  await p.click('#fcard .qc-learn .qc-link'); await p.waitForSelector('#jstudy .jcard[data-card=reassess]'); ok((await txt('#jstudy h1')) === TITLE.get('reassess'), 'which opens that card'); await p.click('#jret');
   await pick(p.locator('#sp-upd .jhot').nth(0)); await p.click('#snext'); await pick('[data-go=divert]'); await p.click('#sgo');
-  ok((await fly()) === 'arrival-check', 'after the turn: the arrival check'); for (const i of [0, 1, 2]) await pick(p.locator('.schecks .jopt').nth(i)); await p.click('#scheck'); await p.click('#sgo');
+  ok((await fly()) === 'arrival-check', 'after the turn: the arrival check'); for (const i of [0, 1, 2]) await pick(p.locator('.schecks button').nth(i)); await p.click('#scheck'); await p.click('#sgo');
 
   // ---------- arrival ----------
   ok((await fly()) === 'narrow-runway', 'final: the narrow runway'); await answer(true);
-  ok((await txt('#fstudy')) === 'Review this concept: ' + TITLE.get('final'), 'the missed illusion question offers “Review this concept: The picture on final”'); await shot('sf-08-review-this-concept', 1500);
+  ok((await txt('#fstudy')) === 'Study card: ' + TITLE.get('final'), 'the missed illusion question offers “Study card: The picture on final”'); await shot('sf-08-review-this-concept', 1500);
   await p.click('#fstudy'); await p.waitForSelector('#jstudy .jcard[data-card=final]'); ok((await txt('#jstudy h1')) === TITLE.get('final'), 'which opens that card'); await p.click('#jret'); await p.click('#fcard #fgo');
   ok((await fly()) === 'short-final', 'short final'); await answer(); await p.click('#fcard #fgo');
   ok((await fly()) === null, 'the flight runs to the end'); await p.waitForSelector('#fend:not([hidden])');

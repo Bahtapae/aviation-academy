@@ -44,7 +44,7 @@ const PAGES = {
     async act(p) {
       await p.waitForSelector('#bstart [data-mode=test]', { state: 'visible', timeout: 60000 });
       await p.click('#bstart [data-mode=test]');
-      await p.waitForSelector('#panel .qtext', { timeout: 10000 });
+      await p.waitForSelector('#panel .qc-q', { timeout: 10000 });
       const st = await p.evaluate(() => __c172.basics.state);
       ok(await imgOK(p, `parts/${st.card}.webp`), `Section 2: the Test question shows its part's picture first (${st.card})`);
       const alt = await p.getAttribute('#fb3d .fb3d-alt img', 'alt'), nm = await p.evaluate((id) => __c172.PARTS.find((x) => x.id === id).name, st.card);
@@ -63,7 +63,7 @@ const PAGES = {
       ok(await p.waitForFunction(() => !document.querySelector('#panel').classList.contains('arriving'), null, { timeout: 10000 }).then(() => true, () => false), 'Section 3: the question becomes answerable without 3D (its arrival wait ends)');
       await p.evaluate((a) => document.querySelector(`#panel [data-choice="${a}"]`).click(), s.answer);
       await p.waitForSelector('#panel .verdict', { timeout: 10000 });
-      ok(/Correct/.test(await p.textContent('#panel .verdict')) && await imgOK(p, 'q-ca-1-b'), 'Section 3: answered and marked, and the picture switches to the evidence');
+      ok(/Right\./.test(await p.textContent('#panel .verdict')) && await imgOK(p, 'q-ca-1-b'), 'Section 3: answered and marked, and the picture switches to the evidence');
       await p.evaluate(() => __aero.ui.openStep('forces-see'));
       ok(await imgOK(p, 's-forces-see-a'), 'Section 3: a Study step shows its picture');
     } },
@@ -94,9 +94,9 @@ const PAGES = {
       const id = (await p.evaluate(() => __wx.BANK.filter((q) => q.sc).map((q) => q.id))).find((x) => have.includes(`q-${x}-a`));
       await p.evaluate((id) => __wx.startTest({ ids: [id] }), id);
       ok(await imgOK(p, `q-${id}-a`), `Section 6: a Test question with a scene shows its picture first (${id})`);
-      await p.evaluate((id) => { const q = __wx.BANK.find((x) => x.id === id); __wx.pick([].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0]); __wx.submit(); }, id);
+      await p.evaluate((id) => { const q = __wx.BANK.find((x) => x.id === id); __wx.pick([].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0]); }, id);
       await p.waitForSelector('#verdict', { timeout: 10000 });
-      ok(/Correct/.test(await p.textContent('#verdict')), 'Section 6: answered from the report and the picture, and marked');
+      ok(/Right\./.test(await p.textContent('#verdict')), 'Section 6: answered from the report and the picture, and marked');
     } },
   airports: { url: 'airports/', what: 'the airport diagram, the transcript and a picture of each scene',
     async act(p) {
@@ -108,9 +108,9 @@ const PAGES = {
       ok(await imgOK(p, `q-${id}`), `Section 7: a Test question shows its scene first (${id})`);
       await p.click('#tabs button[data-tab=diagram]'); // the Diagram tab in the panel
       ok(await p.isVisible('#dgwrap svg') || await p.isVisible('#bdwrap svg'), 'Section 7: the airport diagram is in the panel');
-      await p.click('#acts .choice >> nth=0');
-      await p.waitForSelector('#fb .ev', { timeout: 20000 });
-      ok(/deciding evidence/i.test(await p.textContent('#fb .ev')), 'Section 7: the question is answered and its deciding evidence shown');
+      await p.click('#acts .qc-a button >> nth=0');
+      await p.waitForSelector('#fb .evd', { timeout: 20000 });
+      ok(/What decides it/i.test(await p.textContent('#fb .evd')), 'Section 7: the question is answered and its deciding evidence shown');
       await p.evaluate(() => { location.hash = '#flight'; }); await p.waitForTimeout(1500);
       ok(/flight needs the 3D view/.test(await p.textContent('#fb3d')), 'Section 7: the flight says it needs 3D and offers Study and the Test');
     } },

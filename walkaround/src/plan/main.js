@@ -3,7 +3,7 @@
 // the view to the step. Step 7 brings in the 3D Cessna (lazily, see steps/wb.js).
 import D, { loadData } from './data.js';
 import * as store from './store.js';
-import { esc, highlightLesson } from './ui.js';
+import { esc, highlightLesson, Q } from './ui.js';
 import * as brief from './steps/brief.js';
 import * as risk from './steps/risk.js';
 import * as wb from './steps/wb.js';
@@ -15,6 +15,7 @@ import * as weather from './steps/weather.js';
 import * as airports from './steps/airports.js';
 import * as fly from './steps/fly.js';
 import * as later from './steps/later.js';
+Q.keys();
 import * as extra from './extra.js';
 import './glossary.js';
 import * as videos from './videos.js';

@@ -1,5 +1,6 @@
 // Section 6, Weather and Weather Reports: the page. One engine runs Study steps and Test questions: both show a 3D
 // scene (or hide it), raw reports whose groups can be selected, and figures; both mark the evidence after an answer.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { createScene } from './scene.js';
 import { rep, caseOf, T, TERMS, CHAPTERS, fbOf } from './data.js';
 import { zHM, local, fmtInt } from './codes.js';
@@ -7,11 +8,12 @@ import { wxOf, wxOfGroup } from './derive.js';
 import { marksFor } from './marks.js';
 import { pane, TABS, badge, sayCell } from './panes.js';
 import { LESSONS } from './lessons.js';
-import { BANK, TOPICS } from './bank.js';
+import { BANK, TOPICS, TEST_N } from './bank.js';
 import { initFallback, threeReady, fail as fail3d, isFallback } from '../fallback3d.js';
 import FBP from './fb-pics.json';
 import { passLine } from '../passline.js';
 import { marker } from '../mistakes.js';
+import * as Q from '../../../assets/ready/qcard.js';
 
 const KEY = 'aviation-academy-weather-v1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -65,7 +67,7 @@ export const isOk = (q, id) => [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok
 export function createUI() {
   const $stage = $('#stage'), $over = $('#over'), $veil = $('#veil'), $views = $('#views'), $start = $('#start'), $panel = $('#panel'), $dock = $('#dock'), $toast = $('#toast'), $illus = $('#illus'), $vlabs = $('#vlabs');
   let S = null, mode = 'start', cur = { li: 0, si: 0 }, run = null;
-  const V = { reports: [], panes: [], tab: 0, opts: null, sel: null, locked: false, say: true, cls: new Map(), decode: '', q: null, sc: null, viewSet: [], tap: null, newReps: new Set() };
+  const V = { reports: [], panes: [], tab: 0, opts: null, sel: null, locked: false, say: true, cls: new Map(), decode: '', q: null, sc: null, viewSet: [], tap: null, newReps: new Set(), card: [] };
   let save = { lessons: {}, run: null, best: null, lastResult: null, lastStudy: null };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* first visit */ }
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private mode */ } };
@@ -76,11 +78,10 @@ export function createUI() {
   const setCls = (k, ids) => { for (const s of V.cls.values()) s.delete(k); for (const id of ids || []) { if (!V.cls.has(id)) V.cls.set(id, new Set()); V.cls.get(id).add(k); } paint(); };
   const addCls = (k, id) => { if (!V.cls.has(id)) V.cls.set(id, new Set()); V.cls.get(id).add(k); paint(); };
   function paint() {
-    for (const el of $$('#dock [data-id]')) { const id = el.getAttribute('data-id'); if (!id) continue; const isOpt = !!(V.opts && !V.locked && V.opts.has(id)), btn = el.tagName === 'BUTTON';
+    for (const el of $$('#dock [data-id], .inrep [data-id]')) { const id = el.getAttribute('data-id'); if (!id) continue; const isOpt = !!(V.opts && !V.locked && V.opts.has(id)), btn = el.tagName === 'BUTTON';
       if (isOpt) { el.setAttribute('data-opt', id); if (!btn) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); } } else { el.removeAttribute('data-opt'); if (!btn) { el.removeAttribute('tabindex'); el.removeAttribute('role'); } }
       const set = V.cls.get(id); for (const k of ['sel', 'ev', 'right', 'wrong', 'on', 'chg', 'done']) el.classList.toggle(k, !!(set && set.has(k)));
       if (el.classList.contains('tk')) el.classList.toggle('say', V.say && !isOpt); }
-    for (const b of $$('.choices button', $panel)) { const id = b.dataset.opt, set = V.cls.get(id); for (const k of ['sel', 'right', 'wrong']) b.classList.toggle(k, !!(set && set.has(k))); b.disabled = V.locked; }
   }
 
   // ---------------------------------------------------------------- the report desk
@@ -91,6 +92,9 @@ export function createUI() {
     else body = toks.map((x) => `<button class="tk" data-id="${x.id}">${esc(x.t.raw)}</button>`).join('');
     return `<div class="rep ${V.newReps.has(id) ? 'new' : ''}" data-id="${id}"><div class="rlab">${badge(r.kind === 'taf' ? 'fcst' : 'obs')}<b class="nm">${repName(r)}</b><span>${when}</span>${V.newReps.has(id) ? '<b style="color:var(--mag)">new</b>' : ''}</div><div class="raw">${body}</div></div>`;
   }
+  // A question whose only paper is its reports has them in the card: what it is about stands above it, what is clicked right
+  // under it. Figures (a map, a timeline, a winds table) stay on the desk, and so do the reports that go with them.
+  const inCard = () => { const el = $('.inrep', $panel); if (el) { el.innerHTML = V.card.map(repHTML).join(''); paint(); } };
   const DECODE0 = '<i>Tip: click any part of a report to see what it means.</i>';
   const env = () => ({ hgrid: S && S.hgrid });
   function drawPane() { const el = $('#pane', $dock); if (!el) return; const p = V.panes[V.tab]; el.innerHTML = p ? pane(p[0], p[1], env()) : ''; for (const b of $$('.tabs button', $dock)) b.setAttribute('aria-selected', String(+b.dataset.tab === V.tab)); paint(); tabEv(); sizeDock(true); }
@@ -98,18 +102,18 @@ export function createUI() {
   // the desk is only as tall as what is on it (never taller than 42% of the window); within one step it only grows
   let dockH = 0;
   function sizeDock(growOnly) {
-    const st = document.body.style; if (phone() || mode === 'start') { st.setProperty('--dh', ''); dockH = 0; return; }
+    const st = document.body.style; if (phone() || mode === 'start' || $dock.parentNode !== document.body) { st.setProperty('--dh', phone() || mode === 'start' ? '' : '-26px'); dockH = 0; return; }
     if ($dock.hidden) { st.setProperty('--dh', '-26px'); dockH = 0; return; }
     const max = Math.max(250, Math.min(430, innerHeight * 0.52)); let need = 0; for (const c of $$('.col', $dock)) { let h = 0; for (const k of c.children) { const cs = getComputedStyle(k); h += k.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); } need = Math.max(need, h); }
     let h = Math.round(Math.max(118, Math.min(max, need + 22))); if (growOnly && h < dockH) h = dockH; dockH = h; st.setProperty('--dh', h + 'px');
   }
   function drawDock() {
-    const R = V.reports, P = V.panes; if (!R.length && !P.length) { $dock.hidden = true; $dock.innerHTML = ''; sizeDock(); return; } $dock.hidden = false; $dock.classList.toggle('one', !R.length || !P.length);
+    const R = V.reports.filter((r) => !V.card.includes(r)), P = V.panes; if (!R.length && !P.length) { $dock.hidden = true; $dock.innerHTML = ''; sizeDock(); return; } $dock.hidden = false; $dock.classList.toggle('one', !R.length || !P.length);
     let h = ''; if (R.length) h += `<div class="col"><p class="dh"><span>Reports</span><span>simulated for training</span></p><div class="decode" id="decode" aria-live="polite">${V.decode || (V.say ? DECODE0 : '')}</div>${R.map(repHTML).join('')}</div>`;
     if (P.length) h += `<div class="col">${P.length > 1 ? `<div class="tabs" role="tablist">${P.map((p, i) => `<button role="tab" data-tab="${i}">${p[1].tab || TABS[p[0]]}</button>`).join('')}</div>` : ''}<div id="pane"></div></div>`;
     $dock.innerHTML = h; dockH = 0; placeDock(); drawPane(); sizeDock();
   }
-  function placeDock() { const slot = $('#dockslot'); if (phone() && slot) { if ($dock.parentNode !== slot) slot.appendChild($dock); } else if ($dock.parentNode !== document.body) document.body.insertBefore($dock, $toast); }
+  function placeDock() { const slot = $(V.locked && V.card.length || document.body.classList.contains('reading') ? '#dockslot2' : '#dockslot') || $('#dockslot'); if ((phone() || document.body.classList.contains('reading')) && slot) { if ($dock.parentNode !== slot) slot.appendChild($dock); } else if ($dock.parentNode !== document.body) document.body.insertBefore($dock, $toast); }
   function decode(id) { const [rid] = id.split('#'); let x = null; try { x = tokensOf(rid).find((k) => k.id === id); } catch { /* not a report */ } V.decode = x ? `<b>${esc(x.t.raw)}</b> ${esc(x.t.name)}. ${esc(x.t.say)}` : /@/.test(id) ? esc(sayCell(id)) : V.decode; const el = $('#decode'); if (el) { el.innerHTML = V.decode || (V.say ? DECODE0 : ''); sizeDock(true); } }
 
   // ---------------------------------------------------------------- the 3D stage
@@ -130,32 +134,40 @@ export function createUI() {
   function fx(part) { if (!part || !S) return; if (part.sc) { showScene(part.sc); return; } if (part.views) { S.setViews(part.views); drawViews(); } if (part.mk) { S.st.marksFn = marksFor(part.mk); } if (part.wx) S.setWx(part.wx); if (part.p) S.setP(part.p); if (part.mk) S.refreshMarks(); if (part.tab != null) { V.tab = part.tab; drawPane(); } if (part.on) setCls('on', part.on); }
 
   // ---------------------------------------------------------------- questions (Study tasks and Test items share this)
-  const ASK = { token: 'Select the group in the report.', group: 'Select the forecast group.', cell: 'Select the entry in the winds aloft table.', pick: 'Select it on the desk below.' };
-  const howOf = (q) => q.ask ? `${q.ask} Then press the button at the bottom.` : HOW[q.type] || HOW.choice;
-  const HOW = { choice: 'Choose one answer, then press the button at the bottom.', token: 'Click the group in the report below, then press the button at the bottom.', group: 'Click the forecast line in the TAF below, then press the button at the bottom.', cell: 'Click the entry in the winds aloft table below, then press the button at the bottom.', pick: 'Click your answer on the desk below, then press the button at the bottom.' };
+  const HOW = { choice: Q.TODO.one, token: 'Click the part of the report that shows it.', group: 'Click the line of the forecast that shows it.', cell: 'Click the entry in the winds aloft table.', pick: 'Click it in the picture or in the reports, or pick it here.' };
+  const howOf = (q) => (q.type !== 'pick' ? HOW[q.type] : !V.panes.length ? Q.TODO.one : V.reports.length ? HOW.pick : 'Click it in the picture, or pick it here.');
+  const okOf = (q) => [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0];
+  // the answers of a question that has some to read: the four of a choice, or the names of what can be clicked in the picture
+  function answersHTML() {
+    const q = V.q, o = V.qo, list = q.type === 'choice' ? (o.order || q.c.map((_, i) => i)).map((ci) => ({ t: o.study ? tx(q.c[ci].t) : esc(q.c[ci].t), k: 'c' + ci })) : q.type === 'pick' ? q.opts.map((x) => ({ t: esc(x[1].charAt(0).toUpperCase() + x[1].slice(1)), k: x[0] })) : null;
+    if (!list) return ''; const wrong = o.wrong || new Set();
+    return Q.answers(list.map((x) => ({ ...x, html: true, right: x.k === okOf(q), ...(!V.locked && wrong.has(x.k) ? { st: 'wrong', off: true } : {}) })), { at: 'data-opt', picked: V.sel, done: V.locked, label: '' });
+  }
+  const letterOf = (id) => { const i = $$('.qc-a button', $panel).findIndex((b) => b.dataset.opt === id); return i < 0 ? '' : Q.LETTERS[i]; };
   function mountQ(q, o) {
     V.q = q; V.qo = o; V.opts = new Set(optsOf(q)); V.sel = null; V.locked = false; V.say = !!o.study; for (const k of ['sel', 'right', 'wrong', 'ev']) setCls(k, []);
-    const box = $('#act'); let h = '';
-    if (q.type === 'choice') { const order = o.order || q.c.map((_, i) => i); h += `<div class="choices" role="group" aria-label="Answers">${order.map((ci, n) => `<button data-opt="c${ci}"><span class="k">${q.fixed ? 'ABCD'[ci] : n + 1}</span><span>${o.study ? tx(q.c[ci].t) : esc(q.c[ci].t)}</span></button>`).join('')}</div>`; }
-    else h += `<p class="picked" id="picked">Your selection: <span id="pickv"><i>none yet</i></span></p>`;
-    if (o.study && q.hint) h += `<p class="cluebox" id="hint"><button class="link" id="clue">Stuck? Show a clue</button><span hidden><b>Clue.</b> ${tx(q.hint)}</span></p>`;
-    h += '<div id="fb"></div>'; box.innerHTML = h; paint(); foot();
+    $('#act').innerHTML = `<div id="ans">${answersHTML()}</div>${o.study && q.hint ? `<div class="qc-more" id="hint"><button type="button" id="clue">Give me a clue</button><p class="qc-clue" hidden><b>Clue:</b> ${tx(q.hint)}</p></div>` : ''}<div id="fb"></div>`; paint(); foot(); sizeDock(true);
   }
+  // one click answers: an answer in the card, or a part of the report or of the figure
   function pick(id) {
-    if (V.tap) return tapped(id); if (!V.q || V.locked || !V.opts.has(id)) return;
-    V.sel = id; setCls('sel', [id]); const pv = $('#pickv'); if (pv) pv.innerHTML = `<b>${esc(labelOf(V.q, id))}</b>`; foot();
+    if (V.tap) return tapped(id); if (!V.q || V.locked || !V.opts.has(id) || V.qo.wrong?.has(id)) return;
+    V.sel = id; submit();
   }
   function submit() {
-    const q = V.q, o = V.qo, id = V.sel; if (!q || !id || V.locked) return; const ok = isOk(q, id), okId = [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0];
-    if (o.study && !ok) { o.tries = (o.tries || 0) + 1; addCls('wrong', id); setCls('sel', []); V.sel = null; $('#fb').innerHTML = `<p class="verdict no">Not this one.</p><div class="why bad"><b class="lab">Why not</b>${tx(whyOf(q, id))}</div><p class="src">Try again${o.tries > 1 ? ', or <button class="link" id="showme">show me</button>' : ''}.</p>`; const pv = $('#pickv'); if (pv) pv.innerHTML = '<i>none yet</i>'; foot(); return; }
-    V.locked = true; V.say = true; setCls('sel', []); addCls(ok ? 'right' : 'wrong', id); if (!ok) addCls('right', okId);
+    const q = V.q, o = V.qo, id = V.sel; if (!q || !id || V.locked) return; const ok = isOk(q, id), okId = okOf(q), card = $('.qc', $panel);
+    const mine = () => `${letterOf(id) ? '' : `You clicked <b>${esc(labelOf(q, id))}</b>. `}${tx(whyOf(q, id))}`;
+    // Study: a wrong answer says why, and another one can be picked
+    if (o.study && !ok) { o.tries = (o.tries || 0) + 1; (o.wrong ||= new Set()).add(id); addCls('wrong', id); V.sel = null; $('#ans').innerHTML = answersHTML(); $('#fb').innerHTML = Q.result({ ok: false, mine: mine(), more: `<p>Try again${o.tries > 1 ? ', or <button type="button" class="qc-link" id="showme">show me the answer</button>' : ''}.</p>` }); foot(); Q.reveal(card); return; }
+    V.locked = true; V.say = true; addCls(ok ? 'right' : 'wrong', id); if (!ok) addCls('right', okId);
     const rv = q.rv || {}; if (rv.rp) { V.reports = rv.rp; } if (rv.pn) { V.panes = rv.pn; V.tab = 0; } if (rv.rp || rv.pn) drawDock(); if (rv.tab != null) { V.tab = rv.tab; drawPane(); }
-    setCls('ev', (rv.ev || []).filter((e) => e !== id && e !== okId)); tabEv(); if (rv.sc) showScene(rv.sc); else if (!o.study && !q.sc) veil(true, '<b>Answer from the text</b>Everything you need is in the question and the report below.');
-    let h = `<p class="verdict ${ok ? 'ok' : 'no'}" id="verdict">${ok ? 'Correct.' : 'Not this time.'}</p>`;
-    if (!ok) h += `<div class="why bad"><b class="lab">Your answer: ${esc(labelOf(q, id))}</b>${tx(whyOf(q, id))}</div><div class="why good"><b class="lab">The answer</b>${esc(labelOf(q, okId))}</div>`;
-    h += `<div class="why ev"><b class="lab">The evidence</b>${tx(q.ex)}</div>`;
-    if (!o.study) { h += `<p class="src">${q.kind === 'official' ? `FAA sample question, PAR ${q.par}. The FAA publishes no answer key: this answer is checked against ${esc(q.ref)}.` : q.kind === 'adapted' ? `Adapted from FAA sample question PAR ${q.par}: the same task, with this course’s own forecast. Source: ${esc(q.ref)}.` : `Original question. Source: ${esc(q.ref)}.`} Handbook chapter${q.ch.length > 1 ? 's' : ''} ${q.ch.join(', ')}.</p>`; if (q.study) { const [lid, si] = q.study.split('/'), L = LESSONS.find((l) => l.id === lid); h += `<p class="src">Study this: <button class="link" data-study="${q.study}">${esc(L.title)}, step ${+si + 1}</button></p>`; } }
-    $('#fb').innerHTML = h; const hint = $('#hint'); if (hint) hint.remove(); paint(); o.done(ok, id); foot(); const de = $('#decode'); if (de && !de.innerHTML) { de.innerHTML = DECODE0; sizeDock(true); }
+    setCls('ev', (rv.ev || []).filter((e) => e !== id && e !== okId)); tabEv(); if (rv.sc) showScene(rv.sc); else if (!o.study && !q.sc) veil(true, '<b>Answer from the text</b>Everything you need is in the question and its reports.');
+    let more = '';
+    if (!o.study) { const [lid, si] = (q.study || '').split('/'), L = LESSONS.find((l) => l.id === lid);
+      more = `${L && !ok ? Q.learn([{ t: `${L.title}, step ${+si + 1}`, at: `data-study="${q.study}"` }]) : ''}${Q.source(q.kind === 'official' ? `FAA sample question, PAR ${q.par}. The FAA publishes no answer key: this answer is checked against ${esc(q.ref)}.` : q.kind === 'adapted' ? `${esc(q.ref)}. The same task as FAA sample question PAR ${q.par}, with this course’s own forecast.` : `${esc(q.ref)}.`)}`; }
+    $('#ans').innerHTML = answersHTML(); const letter = letterOf(okId);
+    $('#fb').innerHTML = `<div id="verdict">${Q.result({ ok, mine: mine(), letter, truth: letter ? '' : esc(labelOf(q, okId)), why: tx(q.ex) })}</div>${more}`;
+    card?.setAttribute('data-done', ''); $('#hint')?.remove(); paint(); o.done(ok, id); foot(); const de = $('#decode'); if (de && !de.innerHTML) { de.innerHTML = DECODE0; sizeDock(true); }
+    if (V.sel) Q.reveal(card);
   }
 
   // ---------------------------------------------------------------- Study
@@ -170,7 +182,7 @@ export function createUI() {
   let animTok = null;
   function finishStep() { const l = LESSONS[cur.li], s = l.steps[cur.si]; stepOk = true; markDone(l, cur.si); const el = $('#after'); if (el && s.ok) el.innerHTML = `<div class="why good"><b class="lab">What to take away</b>${tx(s.ok)}</div>`; for (const d of $$('.steps i', $panel)) if (+d.dataset.i === cur.si) d.classList.add('done'); foot(); }
   function tapped(id) { const t = V.tap; decode(id); const k = t.list.findIndex((x) => x[0] === id); if (k < 0) return; t.done.add(k); addCls('done', id); setCls('on', [id]); const item = t.list[k]; if (item[2]) fx(typeof item[2] === 'function' ? item[2](ctx) : item[2]);
-    for (const li of $$('#act .checks li')) li.classList.toggle('done', t.done.has(+li.dataset.k)); const tn = $('#tapn'); if (tn) tn.textContent = `${t.done.size} of ${t.list.length} done.`; const say = $('#tapsay'); if (say && item[3] !== undefined) { say.innerHTML = item[3] ? tx(item[3]) : ''; say.hidden = !item[3]; } if (t.done.size === t.list.length && !stepOk) finishStep(); }
+    for (const b of $$('#act [data-tapk]')) b.classList.toggle('done', t.done.has(+b.dataset.tapk)); const tn = $('#tapn'); if (tn) tn.textContent = `${t.done.size} of ${t.list.length} done`; const say = $('#tapsay'); if (say && item[3] !== undefined) { say.innerHTML = item[3] ? tx(item[3]) : ''; say.hidden = !item[3]; } if (t.done.size === t.list.length && !stepOk) finishStep(); }
   function drawCtl(d) { const box = $('#act'); ctlState = {}; ctlSeen = {}; box.innerHTML = d.ctl.map((c) => { ctlState[c.id] = c.val; ctlSeen[c.id] = new Set([c.val]);
       if (c.type === 'range') return `<div class="ctl"><label for="ctl-${c.id}"><span>${c.label}</span><output id="out-${c.id}">${c.fmt ? c.fmt(c.val) : c.val}</output></label><input type="range" id="ctl-${c.id}" data-ctl="${c.id}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${c.val}"></div>`;
       if (c.type === 'seg') return `<div class="ctl"><label><span>${c.label}</span></label><div class="seg" role="group" aria-label="${esc(c.label)}">${c.opts.map((o) => `<button data-ctl="${c.id}" data-v="${o[0]}" aria-pressed="${o[0] === c.val}">${o[1]}</button>`).join('')}</div></div>`;
@@ -180,23 +192,24 @@ export function createUI() {
     ctlState[id] = v; ctlSeen[id].add(v); if (c.type === 'range') $('#out-' + id).textContent = c.fmt ? c.fmt(v) : v; if (c.type === 'seg') for (const b of $$(`[data-ctl="${id}"]`, $panel)) b.setAttribute('aria-pressed', String(b === el));
     d.run(ctlState, ctx, id); if (!stepOk && (!d.goal || d.goal(ctlState, ctlSeen))) finishStep(); }
   function taskBox(d) {
-    let t = '';
-    if (d.ask) t = `<b>${tx(d.ask.stem)}</b><small>${howOf(d.ask)}</small>`;
-    else if (d.tap) t = `<b>Select each of the ${d.tap.length} parts below, one at a time.</b><small>You can also click them in the report. <span id="tapn">0 of ${d.tap.length} done.</span></small>`;
-    else if (d.ctl) { const c = d.ctl[0]; t = `<b>${d.goalText || (c.type === 'btn' || !c.type ? `Press \u201c${c.label}\u201d and watch what happens.` : `Use the ${c.label} control and watch what changes.`)}</b>`; }
-    return t ? `<div class="taskbox"><span class="tl">Your task</span>${t}</div>` : '';
+    const c = d.ctl?.[0], q = d.ask; let h = '';
+    if (q) h = `${V.card.length && q.type === 'choice' ? '<div class="inrep"></div>' : ''}${Q.ask(tx(q.stem), { id: '', html: true, tag: 'h3' })}${Q.todo(howOf(q))}${V.card.length && q.type !== 'choice' ? '<div class="inrep"></div>' : ''}`;
+    else if (d.tap) h = `${Q.ask(`Click each of these ${d.tap.length} parts, one at a time.`, { id: '', tag: 'h3' })}${Q.todo(`${V.panes.length && !V.reports.length ? 'Click them in the figure' : 'Click them in the report'}, or here. <span id="tapn">0 of ${d.tap.length} done</span>`, true)}`;
+    else if (c) h = Q.ask(d.goalText || (c.type === 'btn' || !c.type ? `Press \u201c${c.label}\u201d and watch what happens.` : `Use the ${c.label} control and watch what changes.`), { id: '', html: true, tag: 'h3' });
+    return `<div class="${h ? 'qc' : ''}">${h}<div id="dockslot"></div><div id="act"></div><div id="dockslot2"></div></div>`;
   }
   async function drawStep() {
     const l = LESSONS[cur.li], s = l.steps[cur.si], d = s.do || {}; mode = 'study'; document.body.dataset.mode = 'study'; save.lastStudy = { id: l.id, si: cur.si }; store();
     animTok = null; V.q = null; V.tap = null; V.opts = null; V.sel = null; V.locked = false; V.say = true; V.cls = new Map(); V.decode = ''; V.newReps = new Set(); stepOk = stepDone(l, cur.si) && !d.ask && !d.tap && !d.ctl; ctlState = null;
-    V.reports = s.rp || []; V.panes = (s.pn || []).map((p) => [p[0], typeof p[1] === 'function' ? p[1](ctx) : p[1]]); V.tab = 0;
-    $start.hidden = true; $panel.hidden = false;
+    V.reports = s.rp || []; V.panes = (s.pn || []).map((p) => [p[0], typeof p[1] === 'function' ? p[1](ctx) : p[1]]); V.tab = 0; V.card = d.ask && !V.panes.length ? V.reports : [];
+    $start.hidden = true; $panel.hidden = false; $panel.classList.remove('qc-panel', 'qc-mid');
     $panel.innerHTML = `<div class="phead"><p class="eyebrow">Lesson ${cur.li + 1} of ${LESSONS.length} · Handbook chapter${l.ch.length > 1 ? 's' : ''} ${l.ch.join(', ')}</p><div class="pbtns">${save.run ? '<button id="backtest">Back to the test</button>' : ''}<button id="tolist">All lessons</button></div></div>
       <h2>${esc(l.title)}</h2><div class="steps" aria-label="Step ${cur.si + 1} of ${l.steps.length}">${l.steps.map((_, i) => `<i data-i="${i}" class="${stepDone(l, i) ? 'done' : ''} ${i === cur.si ? 'cur' : ''}"></i>`).join('')}</div>
       <span class="tag-k ${s.k}">${KIND[s.k]}</span><h3 style="margin-top:2px;color:var(--ink);font-size:15px">${esc(s.h)}</h3>${paras(s.t)}${taskBox(d)}
-      <div id="dockslot"></div><div id="act"></div><div id="after"></div><details class="srcd"><summary>Source</summary>${esc(s.src || l.src)}</details><div class="foot"><button id="prev">${cur.si ? 'Back' : 'Lessons'}</button><span class="lock" id="lock"></span><button class="primary" id="next"></button></div>`;
-    $panel.scrollTop = 0; drawDock(); await showScene(s.sc || l.sc, d.ask && d.ask.rv && d.ask.rv.sc ? undefined : '<b>Work from the reports</b>Everything you need is in the reports and figures below.');
-    if (d.tap) { V.tap = { list: d.tap, done: new Set() }; V.opts = new Set(d.tap.map((x) => x[0])); $('#act').innerHTML = `<ul class="checks">${d.tap.map((x, k) => `<li data-k="${k}"><button class="link" data-tapk="${k}">${x[1]}</button></li>`).join('')}</ul><p class="note" id="tapsay" hidden></p>`; paint(); }
+      <div id="after"></div><details class="srcd"><summary>Source</summary>${esc(s.src || l.src)}</details><div class="foot"><button id="prev">${cur.si ? 'Back' : 'Lessons'}</button><span class="lock" id="lock"></span><button class="primary" id="next"></button></div>`;
+    document.body.classList.toggle('sfig', !!s.fig);
+    $panel.scrollTop = 0; inCard(); drawDock(); await showScene(s.fig ? null : s.sc || l.sc, d.ask && d.ask.rv && d.ask.rv.sc ? undefined : '<b>Work from the reports</b>Everything you need is in the reports and figures below.');
+    if (d.tap) { V.tap = { list: d.tap, done: new Set() }; V.opts = new Set(d.tap.map((x) => x[0])); $('#act').innerHTML = `<div class="qc-chips">${d.tap.map((x, k) => `<button type="button" data-tapk="${k}">${x[1]}</button>`).join('')}</div><p class="note" id="tapsay" hidden></p>`; paint(); }
     else if (d.ask) mountQ(d.ask, { study: true, done: () => finishStep() });
     else if (d.ctl) drawCtl(d);
     else { stepOk = true; markDone(l, cur.si); }
@@ -205,15 +218,15 @@ export function createUI() {
   }
   function foot() {
     const nx = $('#next', $panel); if (!nx) return;
-    if (mode === 'study') { const l = LESSONS[cur.li], s = l.steps[cur.si], asking = V.q && !V.locked; nx.textContent = asking ? 'Check answer' : cur.si + 1 < l.steps.length ? 'Next' : cur.li + 1 < LESSONS.length ? 'Next lesson' : 'Finish Study'; nx.disabled = asking ? !V.sel : !stepOk; nx.dataset.do = asking ? 'submit' : 'next'; const lk = $('#lock', $panel); if (lk) lk.textContent = !nx.disabled ? '' : asking ? (V.q.type === 'choice' ? 'Choose an answer first' : 'Make your selection first') : 'Do the task above to go on'; void s; }
-    else if (mode === 'test') { const asking = !V.locked; nx.textContent = asking ? 'Submit answer' : run.i + 1 < run.order.length ? 'Next question' : 'See the result'; nx.disabled = asking && !V.sel; nx.dataset.do = asking ? 'submit' : 'next'; const lk = $('#lock', $panel); if (lk) lk.textContent = nx.disabled ? (V.q && V.q.type === 'choice' ? 'Choose an answer first' : 'Make your selection first') : ''; }
+    if (mode === 'study') { const l = LESSONS[cur.li], asking = V.q && !V.locked; nx.textContent = cur.si + 1 < l.steps.length ? 'Next' : cur.li + 1 < LESSONS.length ? 'Next lesson' : 'Finish Study'; nx.disabled = asking || !stepOk; const lk = $('#lock', $panel); if (lk) lk.textContent = !nx.disabled ? '' : asking ? 'Answer first' : 'Do the task first'; }
+    else if (mode === 'test') { nx.textContent = run.i + 1 < run.order.length ? Q.WORDS.next : Q.WORDS.last; nx.closest('.qc-foot').hidden = !V.locked; if (V.locked) nx.focus({ preventScroll: true }); }
   }
   function goStudy(lid, si = 0) { const li = typeof lid === 'number' ? lid : LESSONS.findIndex((l) => l.id === lid); cur = { li: Math.max(0, li), si: Math.max(0, Math.min(si, LESSONS[Math.max(0, li)].steps.length - 1)) }; history.replaceState(null, '', `#study/${LESSONS[cur.li].id}/${cur.si}`); return drawStep(); }
   function drawList() {
-    mode = 'list'; document.body.dataset.mode = 'study'; $start.hidden = true; $panel.hidden = false; V.reports = []; V.panes = []; V.q = null; V.tap = null; drawDock(); history.replaceState(null, '', '#study');
+    mode = 'list'; document.body.dataset.mode = 'study'; $start.hidden = true; $panel.hidden = false; $panel.classList.remove('qc-panel', 'qc-mid'); document.body.classList.remove('sfig'); V.reports = []; V.panes = []; V.card = []; V.q = null; V.tap = null; drawDock(); history.replaceState(null, '', '#study');
     const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0), nx = LESSONS.findIndex((l) => lessonDone(l) < l.steps.length);
-    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Study · ${done} of ${STEPS_TOTAL} steps done</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>Twelve lessons, one airport</h2>
-      <p>Each lesson shows you an example first, then gives you one to try with a clue available, then one on your own. The yellow box always tells you what to do next.</p>
+    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Study · ${done} of ${STEPS_TOTAL} steps done</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>Fourteen lessons, one airport</h2>
+      <p>Each lesson shows you an example first, then gives you one to try with a clue available, then one on your own. The blue line always tells you what to do.</p>
       <ul class="lessons">${LESSONS.map((l, i) => `<li class="${lessonDone(l) >= l.steps.length ? 'done' : ''}"><button data-lesson="${i}"><span class="n">${i + 1}</span><span><b>${esc(l.title)}</b><small>Handbook ch. ${l.ch.join(', ')} · ${esc(l.about)}</small></span><span class="pr">${lessonDone(l)}/${l.steps.length}</span></button></li>`).join('')}</ul>
       <div class="foot"><span class="grow"></span><button${nx < 0 ? ' class="primary"' : ''} id="gotest">Take the test</button>${nx >= 0 ? `<button class="primary" data-lesson="${nx}">${done ? 'Go on with' : 'Start'} lesson ${nx + 1}</button>` : ''}</div>`;
     showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'FEW', base: 6000 }], wind: { dir: 240, kt: 6 }, sunEl: 40 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
@@ -221,37 +234,39 @@ export function createUI() {
 
   // ---------------------------------------------------------------- Test
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function startTest(o = {}) { const ids = o.ids || shuffle(BANK.map((q) => q.id)); run = { order: ids, i: 0, ans: {}, perm: {}, at: Date.now() }; for (const id of ids) { const q = BANK.find((x) => x.id === id); if (q.type === 'choice') run.perm[id] = q.fixed ? q.c.map((_, i) => i) : shuffle(q.c.map((_, i) => i)); } save.run = run; store(); return drawQ(); }
+  function startTest(o = {}) { const ids = o.ids || shuffle(Object.keys(TOPICS).flatMap((k) => shuffle(BANK.filter((q) => q.topic === k).map((q) => q.id)).slice(0, TOPICS[k].n)));   // as many from each topic as its share of the test
+     run = { order: ids, i: 0, ans: {}, perm: {}, at: Date.now() }; for (const id of ids) { const q = BANK.find((x) => x.id === id); if (q.type === 'choice') run.perm[id] = q.fixed ? q.c.map((_, i) => i) : shuffle(q.c.map((_, i) => i)); } save.run = run; store(); return drawQ(); }
   async function drawQ() {
     mode = 'test'; document.body.dataset.mode = 'test'; history.replaceState(null, '', '#test'); const q = BANK.find((x) => x.id === run.order[run.i]), prev = run.ans[q.id];
     V.q = null; V.tap = null; V.cls = new Map(); V.decode = ''; V.say = false; V.locked = false; V.newReps = new Set(); V.reports = q.rp || []; V.panes = q.pn || []; V.tab = 0; $start.hidden = true; $panel.hidden = false;
-    $panel.innerHTML = `<div class="qhead"><p class="eyebrow">Test · Question ${run.i + 1} of ${run.order.length}</p><button id="stoptest">Stop</button></div><div class="dots">${run.order.map((id, i) => `<i class="${run.ans[id] ? (run.ans[id].ok ? 'ok' : 'no') : ''} ${i === run.i ? 'cur' : ''}"></i>`).join('')}</div>
-      <p class="qsrc">${esc(TOPICS[q.topic].name)}${q.kind === 'official' ? ' · FAA sample question' : ''}</p><p class="qtext">${esc(q.stem)}</p><p class="how">${howOf(q)}</p><div id="dockslot"></div><div id="act"></div><div class="foot"><span class="lock" id="lock"></span><button class="primary" id="next"></button></div>`;
-    // a question with no picture at all, before or after the answer, is read like a page: the question in a wide
-    // column in the middle, its report under it, instead of a narrow panel beside an empty view (wide screens only)
-    document.body.classList.toggle('reading', !q.sc && !(q.rv && q.rv.sc));
-    $panel.scrollTop = 0; drawDock(); await showScene(q.sc || null, q.rv && q.rv.sc ? '<b>Answer from the report</b>A picture of this weather appears after you answer.' : '<b>Answer from the text</b>Everything you need is in the question and the report below.');
-    mountQ(q, { order: run.perm[q.id], done: (ok, id) => { if (!run.ans[q.id]) mark(ok, q); run.ans[q.id] = { ok, pick: id }; save.run = run; store(); for (const [i, d] of $$('.dots i', $panel).entries()) if (i === run.i) d.classList.add(ok ? 'ok' : 'no'); } });
+    // no picture and no figure, before or after the answer: the card stands large in the middle. Figures but no picture: they
+    // get the room of the picture (body.figs). A figure that comes with the answer stands below the reason.
+    const pic = q.sc || q.rv?.sc, figs = V.panes.length; V.card = figs ? [] : V.reports; const about = V.card.length && q.type === 'choice', slot = '<div id="dockslot"></div>';
+    document.body.classList.toggle('reading', !pic && !figs); document.body.classList.toggle('figs', !pic && !!figs); document.body.classList.toggle('later', !q.sc && !!pic && !figs);
+    $panel.innerHTML = `<div class="qc">${Q.top({ n: run.i + 1, of: run.order.length, done: Object.keys(run.ans).length, facts: TF.first('weather', run.order.length), stop: 'id="stoptest"' })}${about ? '<div class="inrep"></div>' : ''}${Q.ask(q.stem)}${Q.todo(howOf(q))}${V.card.length && !about ? '<div class="inrep"></div>' : ''}${slot}<div id="act"></div><div id="dockslot2"></div>${Q.foot(Q.button(Q.WORDS.next, 'id="next"'))}</div>`;
+    $panel.classList.add('qc-panel'); $panel.classList.toggle('qc-mid', !pic && !figs);
+    $panel.scrollTop = 0; inCard(); drawDock(); await showScene(q.sc || null, pic ? '<b>The picture comes after your answer</b>Answer from the question and its reports.' : '');
+    mountQ(q, { order: run.perm[q.id], done: (ok, id) => { if (!run.ans[q.id]) mark(ok, q); run.ans[q.id] = { ok, pick: id }; save.run = run; store(); } });
     if (prev) { V.sel = prev.pick; submit(); }
   }
   function drawResult() {
-    mode = 'result'; document.body.dataset.mode = 'study'; history.replaceState(null, '', '#result'); const r = save.lastResult; $start.hidden = true; $panel.hidden = false; V.reports = []; V.panes = []; drawDock(); if (!r) return drawList();
+    mode = 'result'; document.body.dataset.mode = 'study'; history.replaceState(null, '', '#result'); const r = save.lastResult; $start.hidden = true; $panel.hidden = false; $panel.classList.remove('qc-panel', 'qc-mid'); V.reports = []; V.panes = []; V.card = []; drawDock(); if (!r) return drawList();
     const pct = Math.round((r.score / r.n) * 100);
-    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Test result</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>${r.score} of ${r.n} correct</h2>${r.n === BANK.length ? passLine('weather', r.score, r.n) : ''}${save.best != null ? `<p>Best so far: ${Math.round(save.best * 100)}%.</p>` : ''}
+    $panel.innerHTML = `<div class="phead"><p class="eyebrow">Test result</p><div class="pbtns"><button id="tostart">Start page</button></div></div><h2>${r.score} of ${r.n} right</h2>${r.n === TEST_N ? passLine('weather', r.score, r.n) : ''}${save.best != null ? `<p>Best so far: ${Math.round(save.best * 100)}%.</p>` : ''}
       <div class="bars">${Object.keys(TOPICS).map((k) => { const t = r.byTopic[k] || [0, 0]; return `<div><div>${esc(TOPICS[k].name)}<span><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></span></div><div>${t[0]} of ${t[1]}</div></div>`; }).join('')}</div>
       ${r.missed.length ? `<h3>Missed, with the Study step for each</h3><ul class="result-list">${r.missed.map((id) => { const q = BANK.find((x) => x.id === id); if (!q) return ''; const [lid, si] = (q.study || '').split('/'), L = LESSONS.find((l) => l.id === lid); return `<li><b>${esc(q.stem.length > 110 ? q.stem.slice(0, 108) + '…' : q.stem)}</b>${esc(q.obj)}. ${L ? `<button class="link" data-study="${q.study}">${esc(L.title)}, step ${+si + 1}</button>` : ''}</li>`; }).join('')}</ul>` : '<p>Nothing missed.</p>'}
       <div class="foot"><button id="tolist">Study</button><span class="grow"></span><button class="primary" id="gotest">New test, reshuffled</button></div>`;
     showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'SCT', base: 5000 }], wind: { dir: 200, kt: 5 }, sunEl: 25 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
   }
   function finishTest() { const byTopic = {}, missed = []; let score = 0; for (const id of run.order) { const q = BANK.find((x) => x.id === id), a = run.ans[id]; const t = (byTopic[q.topic] ||= [0, 0]); t[1]++; if (a && a.ok) { t[0]++; score++; } else missed.push(id); }
-    save.lastResult = { score, n: run.order.length, byTopic, missed, at: Date.now() }; if (run.order.length === BANK.length) save.best = Math.max(save.best || 0, score / run.order.length); save.run = null; run = null; store(); drawResult(); }
+    save.lastResult = { score, n: run.order.length, byTopic, missed, at: Date.now() }; if (run.order.length === TEST_N) save.best = Math.max(save.best || 0, score / run.order.length); save.run = null; run = null; store(); drawResult(); }
 
   // ---------------------------------------------------------------- start page
   function drawStart() {
-    mode = 'start'; document.body.dataset.mode = 'start'; $panel.hidden = true; V.reports = []; V.panes = []; drawDock(); $start.hidden = false; history.replaceState(null, '', location.pathname + location.search);
+    mode = 'start'; document.body.dataset.mode = 'start'; $panel.hidden = true; V.reports = []; V.panes = []; V.card = []; document.body.classList.remove('reading'); drawDock(); $start.hidden = false; history.replaceState(null, '', location.pathname + location.search);
     const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0), ls = save.lastStudy, L = ls && LESSONS.find((l) => l.id === ls.id);
     $start.innerHTML = `<figure class="app-cover" style="--sky:#5AA5E3"><img src="../assets/home/sec-weather-s.webp" srcset="../assets/home/sec-weather-s.webp 560w, ../assets/home/sec-weather.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 6</span><h2 id="start-h">Weather and Weather Reports</h2><p>See the weather through the windshield, watch what the atmosphere is doing, read the report or chart for the same moment, and use that evidence to make the decision.</p>
-      <div class="go"><button class="primary" id="gostudy">Study<small>${done ? `${done} of ${STEPS_TOTAL} steps done${L ? ' · continue with ' + esc(L.title) : ''}` : '12 lessons, each with a worked example, a guided attempt and a fresh case'}</small></button><button id="gotest">${save.run ? 'Resume the test' : 'Test'}<small>${save.run ? `Question ${save.run.i + 1} of ${save.run.order.length}` : `50 questions, reshuffled each time${save.best != null ? ' · best ' + Math.round(save.best * 100) + '%' : ''}`}</small></button></div>
+      <div class="go"><button class="primary" id="gostudy">Study<small>${done ? `${done} of ${STEPS_TOTAL} steps done${L ? ' · continue with ' + esc(L.title) : ''}` : '14 lessons, each with a worked example, a guided attempt and a fresh case'}</small></button><button id="gotest">${save.run ? 'Resume the test' : 'Test'}<small>${save.run ? `Question ${save.run.i + 1} of ${save.run.order.length}` : `${TF.line('weather')}${save.best != null ? ' · best ' + Math.round(save.best * 100) + '%' : ''}`}</small></button></div>
       ${done ? '<p><button class="link" id="tolist">All lessons</button></p>' : ''}<p class="sim">Everything here is simulated for training. Aviationary Field (KXYZ), Cedar Flats (KXYW) and their weather are fictional; the formats and rules follow the FAA Aviation Weather Handbook (FAA-H-8083-28B). Never use this page to plan a real flight.</p>`;
     if (S) showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'SCT', base: 4500 }], wind: { dir: 250, kt: 8 }, sunEl: 35 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });
   }
@@ -277,17 +292,16 @@ export function createUI() {
     if (t.closest('#tolist')) return drawList();
     if (t.closest('#tostart') || t.closest('#stoptest')) { if (t.closest('#stoptest')) toast('Your place in the test is saved.'); return drawStart(); }
     if (t.closest('#prev')) return cur.si ? goStudy(cur.li, cur.si - 1) : drawList();
-    if ((el = t.closest('#next'))) { if (el.dataset.do === 'submit') return submit(); if (mode === 'test') { if (run.i + 1 < run.order.length) { run.i++; save.run = run; store(); return drawQ(); } return finishTest(); }
+    if ((el = t.closest('#next'))) { if (mode === 'test') { if (run.i + 1 < run.order.length) { run.i++; save.run = run; store(); return drawQ(); } return finishTest(); }
       const l = LESSONS[cur.li]; if (cur.si + 1 < l.steps.length) return goStudy(cur.li, cur.si + 1); if (cur.li + 1 < LESSONS.length) return goStudy(cur.li + 1, 0); toast('Study finished. The test is next.'); return drawList(); }
   });
   document.addEventListener('input', (ev) => { if (ev.target.dataset && ev.target.dataset.ctl) ctlInput(ev.target); });
   document.addEventListener('keydown', (ev) => {
     if (ev.target.closest && ev.target.closest('[data-opt]:not(button)') && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); return pick(ev.target.closest('[data-opt]').getAttribute('data-opt')); }
     if (ev.target.tagName === 'INPUT' || ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    if (V.q && !V.locked && V.q.type === 'choice' && /^[1-9]$/.test(ev.key)) { const b = $$('.choices button', $panel)[+ev.key - 1]; if (b) { ev.preventDefault(); pick(b.dataset.opt); } return; }
-    if (V.q && !V.locked && V.q.type === 'choice' && V.q.fixed && /^[a-d]$/i.test(ev.key)) { const b = $(`.choices button[data-opt="c${'abcd'.indexOf(ev.key.toLowerCase())}"]`, $panel); if (b) pick(b.dataset.opt); return; }
-    if (ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { const nx = $('#next', $panel); if (nx && !nx.disabled) { ev.preventDefault(); nx.click(); } }
+    if (ev.key === 'Enter' && mode === 'study' && ev.target.tagName !== 'BUTTON') { const nx = $('#next', $panel); if (nx && !nx.disabled) { ev.preventDefault(); nx.click(); } }
   });
+  Q.keys();
   new ResizeObserver(() => { setTimeout(() => { if (S && S.st.place) drawVlabs(); }, 40); }).observe($stage);
   let wasPhone = phone(); addEventListener('resize', () => { if (phone() !== wasPhone) { wasPhone = phone(); placeDock(); } sizeDock(); setTimeout(drawVlabs, 60); });
 

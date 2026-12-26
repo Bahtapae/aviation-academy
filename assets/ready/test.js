@@ -3,7 +3,7 @@
 // student has not seen yet, and only when a slot has no new one left, the one that was longest ago. So five tests in a row
 // never show a question twice (scripts/build-practice.mjs checks that every slot has at least five).
 // Saved in this browser: aviation-academy-practice-v1 = { seen: { id: time }, run: the open test, hist: the finished ones }
-import { esc, $, $$, get, set, plural, shuffle, NOTICE, day, bank, SECTIONS, secOf, videoHref, LETTER, figHTML, bindFigs, whyHTML, srcHTML, learnHTML } from './lib.js';
+import { esc, $, $$, get, set, plural, shuffle, NOTICE, day, bank, SECTIONS, secOf, videoHref, figHTML, bindFigs, srcHTML, Q, questionHTML, reviewHTML, figPlace, onNarrow } from './lib.js';
 import { wrong, right, lists } from './store.js';
 
 const KEY = 'aviation-academy-practice-v1', N = 60, SECS = 7200, PASS = 0.7;
@@ -62,29 +62,33 @@ function run() {
   }, 1000);
   addEventListener('beforeunload', keep); show();
 }
+const time = (r) => `<span class="pt-time"><span class="pt-clock${r.left < 600 ? ' low' : ''}">${clock(r.left)}</span> left</span>`;
+const markWord = (on) => (on ? 'Marked' : 'Mark for later');
 function show(focus = true) {
-  const r = S.run, id = r.ids[r.at], q = B.byId[id], perm = r.perm[id], open = N - Object.keys(r.ans).length;
-  box.innerHTML = `<div class="pt-bar"><b>Question ${r.at + 1} <span>of ${N}</span></b><span class="pt-time"><span class="sr">Time left:</span> <span class="pt-clock${r.left < 600 ? ' low' : ''}">${clock(r.left)}</span></span><button class="btn small ghost" type="button" data-go="over"><span>All<span class="wide"> questions</span></span></button><button class="btn small" type="button" data-go="hand">Hand in</button></div>
-    <div class="pt-q${q.fig ? ' with-fig' : ''}">
-      <form class="pt-ask"><fieldset><legend tabindex="-1">${esc(q.q)}</legend>${q.d ? `<pre class="pt-data">${esc(q.d)}</pre>` : ''}
-        ${perm.map((c, k) => `<label class="pt-c"><input type="radio" name="a" value="${c}" ${r.ans[id] === c ? 'checked' : ''}><b>${LETTER[k]}</b><span>${esc(q.c[c])}</span></label>`).join('')}</fieldset>
-        <div class="pt-nav"><button class="btn ghost" type="button" data-go="prev" ${r.at ? '' : 'disabled'}>Back</button><label class="pt-mark"><input type="checkbox" ${r.mark[id] ? 'checked' : ''}> Mark, look again later</label><button class="btn go" type="button" data-go="next">${r.at === N - 1 ? 'To the end' : 'Next'}</button></div></form>
-      ${q.fig ? `<div class="pt-figs">${figHTML(B, q.fig)}</div>` : ''}
-    </div>`;
-  $$('input[name=a]', box).forEach((i) => i.addEventListener('change', () => { r.ans[id] = +i.value; save(S); }));
-  $('.pt-mark input', box).addEventListener('change', (e) => { if (e.target.checked) r.mark[id] = 1; else delete r.mark[id]; save(S); });
-  $('form', box).addEventListener('submit', (e) => e.preventDefault());
-  if (focus) { $('legend', box).focus({ preventScroll: true }); toTop(); } void open;
+  const r = S.run, id = r.ids[r.at], q = B.byId[id], f = figPlace(q.fig && figHTML(B, q.fig));
+  box.innerHTML = `<div class="pt-q${f.cls}">
+      <section class="qc rd-card pt-ask" aria-labelledby="qtext">${Q.top({ n: r.at + 1, of: N, done: Object.keys(r.ans).length, extra: `${time(r)}<button type="button" data-go="over">All questions</button>`, stop: 'data-go="hand"', word: 'Hand in' })}
+        ${questionHTML(q, { under: f.under })}${Q.todo('Pick one answer. You can change it until you hand in.')}
+        ${Q.answers(r.perm[id].map((c) => ({ k: c, t: q.c[c] })), { at: 'data-a', picked: r.ans[id] ?? null })}
+        ${Q.foot(`${Q.button('Back', 'data-go="prev"', { off: !r.at, main: false })}<button type="button" class="pt-mark" data-go="mark" aria-pressed="${!!r.mark[id]}">${markWord(r.mark[id])}</button>${Q.button(r.at === N - 1 ? 'To the end' : Q.WORDS.next, 'data-go="next"')}`)}</section>
+      ${f.beside}</div>`;
+  if (focus) { $('.qc-q', box).focus({ preventScroll: true }); toTop(); }
 }
+// the answer turns blue; whether it is right comes at the end. It can be changed
+function pick(c) {
+  const r = S.run; r.ans[r.ids[r.at]] = c; save(S); $$('.qc-a button', box).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.a === c)));
+  const n = Object.keys(r.ans).length, bar = $('.qc-bar', box); bar.setAttribute('aria-valuenow', n); bar.firstElementChild.style.width = `${(100 * n) / N}%`;
+}
+function mark(b) { const r = S.run, id = r.ids[r.at]; if (r.mark[id]) delete r.mark[id]; else r.mark[id] = 1; save(S); b.setAttribute('aria-pressed', String(!!r.mark[id])); b.textContent = markWord(r.mark[id]); }
 const toTop = () => { const y = box.getBoundingClientRect().top + scrollY - ($('.topbar')?.offsetHeight || 60); if (scrollY > y) scrollTo(0, y); };
 function overview(hand) {
   const r = S.run, a = Object.keys(r.ans).length, m = Object.keys(r.mark).length;
-  box.innerHTML = `<div class="pt-bar"><b>All questions</b><span class="pt-time"><span class="sr">Time left:</span> <span class="pt-clock${r.left < 600 ? ' low' : ''}">${clock(r.left)}</span></span><button class="btn small" type="button" data-go="hand">Hand in</button></div>
-    <div class="pt-over"><h2 tabindex="-1">${hand ? 'Hand in the test?' : 'All questions'}</h2><p>${a} of ${N} answered${m ? `, ${m} marked to look at again` : ''}.${a < N ? ` An empty question counts as wrong.` : ''}</p>
+  box.innerHTML = `<section class="qc rd-card pt-over"><div class="qc-top"><p class="qc-n"><b>${a}</b> of ${N} answered</p>${time(r)}<div class="qc-bar"><i style="width:${(100 * a) / N}%"></i></div></div>
+    <h2 class="qc-q" tabindex="-1">${hand ? 'Hand in the test?' : 'All questions'}</h2><p class="pt-say">${a < N ? `${N - a === 1 ? 'One question is' : `${N - a} questions are`} still empty. An empty question counts as wrong. ` : 'You answered every question. '}${m ? `You marked ${m === 1 ? 'one' : m} to look at again. ` : ''}Click a number to go to that question.</p>
     <ol class="pt-grid">${r.ids.map((id, i) => `<li><button type="button" data-at="${i}" class="${r.ans[id] != null ? 'done' : ''}${r.mark[id] ? ' marked' : ''}" aria-label="Question ${i + 1}, ${r.ans[id] != null ? 'answered' : 'empty'}${r.mark[id] ? ', marked' : ''}">${i + 1}</button></li>`).join('')}</ol>
     <p class="pt-key"><span class="done">answered</span><span>empty</span><span class="marked">marked</span></p>
-    <p class="btn-row">${hand ? '<button class="btn go" type="button" data-go="finish">Hand in and see my score</button>' : ''}<button class="btn ghost" type="button" data-go="back">Back to question ${r.at + 1}</button></p></div>`;
-  $('h2', box).focus({ preventScroll: true }); toTop();
+    ${Q.foot(hand ? `${Q.button(`Back to question ${r.at + 1}`, 'data-go="back"', { main: false })}${Q.button('Hand in', 'data-go="finish"')}` : `${Q.button('Hand in', 'data-go="hand"', { main: false })}${Q.button(`Back to question ${r.at + 1}`, 'data-go="back"')}`)}</section>`;
+  $('.qc-q', box).focus({ preventScroll: true }); toTop();
 }
 function finish(late = false) {
   const r = S.run, now = Date.now(); let n = 0; const topics = {};
@@ -114,9 +118,9 @@ function result(h, fresh = false) {
 }
 function itemHTML(h, id) {
   const q = B.byId[id], perm = h.perm[id], a = h.ans[id], ok = a === q.a, v = B.v[q.v], s = secOf(v.s);
-  return `<li class="pt-item"><p class="q">${esc(q.q)}</p>${q.d ? `<pre class="pt-data">${esc(q.d)}</pre>` : ''}${q.fig ? `<div class="pt-item-fig">${figHTML(B, q.fig, { small: true })}</div>` : ''}
-    <ul class="pt-ans">${perm.map((c, k) => `<li class="${c === q.a ? 'ok' : c === a ? 'no' : ''}"><b>${LETTER[k]}</b><span>${esc(q.c[c])}${c === q.a ? ` <em>${ok ? 'Your answer, right' : 'The right answer'}</em>` : c === a ? ' <em>Your answer</em>' : ''}<small>${esc(q.w[c])}</small></span></li>`).join('')}</ul>${a == null ? '<p class="pt-none">You left it empty.</p>' : ''}
-    ${srcHTML(q.src, q.e)}<p class="rd-learn">${v.go ? `<a class="btn small" href="${esc(v.go)}">Lesson: Section ${s.n}, ${esc(s.title)}</a>` : ''}<a class="btn small ghost" href="${videoHref(B, q.v)}">Video: ${esc(v.t)}</a></p>
+  return `<li class="pt-item qc" data-done>${questionHTML(q, { tag: 'h3', id: '', pic: q.fig ? `<div class="pt-item-fig">${figHTML(B, q.fig, { small: true })}</div>` : '' })}
+    ${reviewHTML(q, perm, a ?? null)}${a == null ? '<p class="pt-none">You left it empty.</p>' : ''}
+    ${ok ? '' : Q.learn([v.go && { t: `Section ${s.n}, ${s.title}`, href: v.go }, { t: `Video: ${v.t}`, href: videoHref(B, q.v) }])}${srcHTML(q.src, q.e)}
     <p class="pt-tag">${esc(B.slotOf[q.s].name)}. ${esc(q.acs)}${q.faa ? `. The FAA’s own sample question ${q.faa}` : ''}</p></li>`;
 }
 
@@ -128,14 +132,15 @@ box.addEventListener('click', (e) => {
   if (go === 'new') { const b = e.target.closest('button'); if (S.run && !b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Really throw the open test away?'; return; } S.run = makeTest(); save(S); return run(); }
   if (go === 'resume') return run(); if (go === 'home') { start(); scrollTo(0, 0); return; }
   if (!S.run) return;
+  const a = e.target.closest('[data-a]')?.dataset.a; if (a != null) return pick(+a); if (go === 'mark') return mark(e.target.closest('button'));
   if (go === 'prev') { S.run.at--; save(S); show(); } if (go === 'back') show(); if (go === 'over') overview(false); if (go === 'hand') overview(true); if (go === 'finish') finish();
   if (go === 'next') { if (S.run.at === N - 1) return overview(true); S.run.at++; save(S); show(); }
 });
-// A, B, C choose; the arrows go on and back
+// A, B, C choose and Enter goes on (Q.keys); the arrows go on and back
+Q.keys(); onNarrow(() => $('.pt-ask') && show(false));
 addEventListener('keydown', (e) => {
-  if (!S?.run || !tick || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]') || !$('.pt-ask')) return; const k = 'abc'.indexOf(e.key.toLowerCase());
-  if (k >= 0 && e.key.length === 1) { const i = $$('input[name=a]', box)[k]; i.checked = true; i.dispatchEvent(new Event('change')); i.focus({ preventScroll: true }); }
-  if (e.target.matches?.('input[type=radio]')) return; if (e.key === 'ArrowRight') $('[data-go=next]').click(); if (e.key === 'ArrowLeft') $('[data-go=prev]:not([disabled])')?.click();
+  if (!S?.run || !tick || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]') || !$('.pt-ask')) return;
+  if (e.key === 'ArrowRight') $('[data-go=next]').click(); if (e.key === 'ArrowLeft') $('[data-go=prev]:not([disabled])')?.click();
 });
 bank().then((b) => { B = b; bindFigs(document, B); S = load(); if (S.run && !S.run.ids.every((id) => B.byId[id])) S.run = null; window.AAPractice = { B, get S() { return S; } }; start(); })
   .catch(() => { box.innerHTML = '<p class="notice">The questions could not load. Check your connection and reload the page.</p>'; });

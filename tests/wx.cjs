@@ -2,7 +2,7 @@
 // Run: node tests/wx.cjs   (CHROME=/path/to/chrome if Playwright's own browser is not installed).
 //   QUICK=1 skips the second shuffled Test run; ONLY=course,study,test,keys,phone picks parts; LESSONS=metar,taf
 //   limits the Study walk; SHOTS=1 saves a picture of every step and question to test-output/wx-*.png.
-// Parts: 1 the course page leads to Section 6; 2 Study, every step of the 12 lessons as a student does it (groups
+// Parts: 1 the course page leads to Section 6; 2 Study, every step of the 14 lessons as a student does it (groups
 // selected on the desk, guided and fresh questions answered, controls moved); 3 the Test, all 50 questions through the
 // page (five answered wrong on purpose), with a reload in the middle, then a second, reshuffled run; 4 keyboard;
 // 5 a phone.
@@ -24,7 +24,7 @@ function helpers(p) {
   const st = () => p.evaluate(() => { const s = __wx.state(); return { mode: s.mode, li: s.li, si: s.si, stepOk: s.stepOk, hash: location.hash, locked: __wx.V.locked, sel: __wx.V.sel }; });
   // press something on the report desk the way a student does: find it (in whichever tab holds it), scroll to it, click
   const press = async (id) => {
-    const find = () => p.evaluate((id) => { const el = [...document.querySelectorAll('#dock [data-opt], #panel [data-opt]')].find((e) => e.getAttribute('data-opt') === id); if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'nearest' }); const r = el.getBoundingClientRect(), svg = el instanceof SVGElement, line = /#g\d+$/.test(id), btn = el.tagName === 'BUTTON' && !!el.closest('.choices');
+    const find = () => p.evaluate((id) => { const el = [...document.querySelectorAll('#dock [data-opt], #panel [data-opt]')].find((e) => e.getAttribute('data-opt') === id); if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); const r = el.getBoundingClientRect(), svg = el instanceof SVGElement, line = /#g\d+$/.test(id), btn = el.tagName === 'BUTTON' && !!el.closest('.choices');
       // a point where a press lands on this thing and on nothing inside it that is a choice of its own
       const good = (x, y) => { const at = document.elementFromPoint(x, y); return !!at && el.contains(at) && (at === el || !at.closest('[data-opt]') || at.closest('[data-opt]') === el); };
       let pt = null; const tries = [[0.5, 0.5]]; for (let j = 1; j < 10; j++) for (let i = 1; i < 14; i++) tries.push([i / 14, j / 10]); if (line) tries.unshift([0.995, 0.5], [0.99, 0.2], [0.99, 0.8]); if (btn) tries.unshift([0.985, 0.88], [0.985, 0.5], [0.04, 0.5]);   // a choice holds words that open definitions: press its padding
@@ -44,19 +44,19 @@ function helpers(p) {
     const phone = matchMedia('(max-width:760px)').matches;
     if (document.documentElement.scrollWidth > W + 1) out.push('page scrolls sideways');
     if (vis(panel)) { const r = R(panel); if (r.right > W + 1 || r.left < -1) out.push('panel off screen'); if (panel.scrollWidth > panel.clientWidth + 2) out.push('panel content wider than the panel'); }
-    // a Test question with no picture is read like a page: the question in a centred column, the reports under it, no view
-    const reading = document.body.classList.contains('reading') && document.body.dataset.mode === 'test' && !phone;
-    if (vis(dock) && !phone) { const r = R(dock), s = R(stage), pr = R(panel); if (r.bottom > H + 1) out.push('desk below the window');
-      if (reading) { if (r.top < pr.bottom - 1) out.push('desk under the panel'); if (Math.abs((r.left + r.right) / 2 - W / 2) > 2 || Math.abs((pr.left + pr.right) / 2 - W / 2) > 2) out.push('reading column not centred'); }
-      else { if (r.top < s.bottom - 2) out.push('desk covers the view'); if (r.right > pr.left + 1) out.push('desk under the panel'); } }
+    // a Test question with no picture is read like a page: its card in the middle with the reports in it, and no view behind
+    const reading = document.body.classList.contains('reading') && document.body.dataset.mode === 'test' && !phone, figs = document.body.classList.contains('figs') || document.body.classList.contains('sfig'), inCard = panel.contains(dock);
+    if (reading && Math.abs((R(panel).left + R(panel).right) / 2 - W / 2) > 2) out.push('the card is not in the middle');
+    if (vis(dock) && !phone && !inCard) { const r = R(dock), s = R(stage), pr = R(panel); if (r.bottom > H + 1) out.push('desk below the window');
+      { if (!figs && r.top < s.bottom - 2) out.push('desk covers the view'); if (r.right > pr.left + 1) out.push('desk under the panel'); } }
     if (vis(stage) && vis(panel) && !phone && !reading) { if (R(stage).right > R(panel).left + 1) out.push('view under the panel'); }
-    if (reading) { const v = document.querySelector('#veil'); if (!vis(v) || R(v).width < W - 2 || R(v).height < H - 2) out.push('the view shows behind a reading question'); }
+    if (reading) { const v = document.querySelector('#veil'); if (!vis(v) || R(v).right < R(stage).right - 1 || R(v).bottom < R(stage).bottom - 1) out.push('the view shows behind a reading question'); if (vis(v.firstElementChild)) out.push('words stand behind the card'); }
     for (const s of document.querySelectorAll('#vlabs span')) { const r = R(s), g = R(stage); if (r.left < g.left - 1 || r.right > g.right + 1 || r.top < g.top - 1 || r.bottom > g.bottom + 1) out.push('view label outside the view: ' + s.textContent); }
     if (vis(dock)) { for (const e of document.querySelectorAll('#dock .raw')) if (e.scrollWidth > e.clientWidth + 2) out.push('a report runs off its box');
       if (__wx.V.panes.length && !((document.querySelector('#dock #pane') || {}).innerHTML || '').length) out.push('the figure is missing from the desk');
-      if (__wx.V.reports.length !== document.querySelectorAll('#dock .rep').length) out.push('a report is missing from the desk');
-      for (const e of document.querySelectorAll('#dock svg.fig')) { const r = R(e); if (r.width < 200 || r.height < 80) out.push('a figure is too small: ' + Math.round(r.width) + 'x' + Math.round(r.height)); if (r.width > 620) out.push('a figure is stretched across the desk: ' + Math.round(r.width) + ' px wide'); } }
-    const nx = document.querySelector('#panel #next'); if (nx && vis(panel)) { const r = R(nx), pr = R(panel); if (!phone && (r.bottom > pr.bottom + 1 || r.top < pr.top)) out.push('the Next button is out of sight'); }
+      if (new Set([...__wx.V.reports, ...(__wx.V.card || [])]).size !== document.querySelectorAll('#dock .rep, .inrep .rep').length) out.push('a report is missing');
+      for (const e of document.querySelectorAll('#dock svg.fig')) { const r = R(e); if (r.width < 200 || r.height < 80) out.push('a figure is too small: ' + Math.round(r.width) + 'x' + Math.round(r.height)); if (r.width > (figs ? 940 : 620)) out.push('a figure is stretched across the desk: ' + Math.round(r.width) + ' px wide'); } }
+    const nx = document.querySelector('#panel #next'); if (vis(nx) && vis(panel)) { const r = R(nx), pr = R(panel); if (!phone && (r.bottom > pr.bottom + 1 || r.top < pr.top)) out.push('the Next button is out of sight'); }
     // smallest text drawn in a figure, in screen pixels
     let small = 99; for (const t of vis(dock) ? document.querySelectorAll('#dock svg.fig text') : []) { if (!t.textContent.trim()) continue; const fs = parseFloat(getComputedStyle(t).fontSize), svg = t.ownerSVGElement, vb = svg.viewBox.baseVal, k = vb && vb.width ? R(svg).width / vb.width : 1; small = Math.min(small, fs * k); }
     return { out, small: small === 99 ? null : +small.toFixed(1) };
@@ -72,11 +72,10 @@ async function doStep(p, h, L, si, name, wrongFirst) {
   if (info.kind === 'tap') {
     for (const [k, id] of info.taps.entries()) { const on = await h.press(id); if (!on) { notes.push(`"${id}" is not on the desk; used the list`); await p.locator(`[data-tapk="${k}"]`).click(); } await p.waitForTimeout(120); }
   } else if (info.kind === 'ask') {
-    if (wrongFirst) { const wrong = info.ask.opts.find((o) => !info.ask.ok.includes(o)); if (wrong && await h.press(wrong)) { await p.click('#panel #next'); await p.waitForTimeout(100); const said = await p.evaluate(() => { const f = document.querySelector('#fb'); return f ? f.textContent : ''; }); if (!/Not this one/.test(said) || said.length < 40) notes.push('a wrong pick did not get its own explanation'); } }
+    if (wrongFirst) { const wrong = info.ask.opts.find((o) => !info.ask.ok.includes(o)); if (wrong && await h.press(wrong)) { await p.waitForTimeout(100); const said = await p.evaluate(() => { const f = document.querySelector('#fb'); return f ? f.textContent : ''; }); if (!/Not quite/.test(said) || said.length < 40) notes.push('a wrong pick did not get its own explanation'); } }
     const on = await h.press(info.ask.ok[0]); if (!on) notes.push(`the answer "${info.ask.ok[0]}" cannot be pressed`);
-    const dis = await p.locator('#panel #next').isDisabled(); if (dis) notes.push('Check answer stayed disabled'); else await p.click('#panel #next');
     await p.waitForTimeout(150);
-    const fb = await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || ''); if (!/Correct/.test(fb)) notes.push('no "Correct" after the right answer');
+    const fb = await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || ''); if (!/Right\./.test(fb)) notes.push('no "Right." after the right answer');
   } else if (info.kind === 'ctl') {
     for (const c of info.ctl) {
       if (c.type === 'range') { const n = Math.round((c.max - c.min) / c.step), jump = Math.max(1, Math.ceil(n / 14)); for (let i = 0; i <= n; i += jump) { await h.setRange(c.id, c.min + i * c.step); await p.waitForTimeout(40); } await h.setRange(c.id, c.max); }
@@ -119,7 +118,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     ok(await p.locator('#start #gostudy').isVisible(), 'the start page offers Study and Test');
     await p.click('#gostudy'); await p.waitForSelector('.lessons li');
     const meta = await p.evaluate(() => ({ n: __wx.LESSONS.length, steps: __wx.stepsTotal, list: __wx.LESSONS.map((l) => ({ id: l.id, title: l.title, ch: l.ch, n: l.steps.length, kinds: l.steps.map((s) => s.k) })) }));
-    ok(meta.n === 12 && await p.locator('.lessons li').count() === 12, `Study lists 12 lessons (${meta.steps} steps)`);
+    ok(meta.n === 14 && await p.locator('.lessons li').count() === 14, `Study lists 14 lessons (${meta.steps} steps)`);
     const chapters = new Set(meta.list.flatMap((l) => l.ch)); ok([3, 11, 12, 13, 16, 18, 19, 20, 22, 24, 25, 26, 27, 28].every((c) => chapters.has(c)), 'every priority chapter has a lesson: ' + [...chapters].sort((a, b) => a - b).join(', '));
     ok(meta.list.every((l) => (l.id === 'flight' ? ['worked', 'guided', 'try'] : ['worked', 'guided', 'fresh']).every((k) => l.kinds.includes(k))), 'every lesson has a worked example, a guided attempt and a fresh case (the closing flight briefing is itself the fresh case: worked, guided, then a new departure time)');
     let walked = 0, smallest = 99, smallestAt = '';
@@ -150,7 +149,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
       // progress survives a reload, and the list shows it
       await p.reload(); await h.ready(); const saved = await p.evaluate(() => Object.values(__wx.state().save.lessons).reduce((n, e) => n + e.done.length, 0));
       ok(saved === meta.steps, `after a reload all ${meta.steps} steps are still marked done (${saved})`);
-      await p.evaluate(() => __wx.drawList()); ok(await p.locator('.lessons li.done').count() === 12, 'the lesson list shows all 12 lessons complete');
+      await p.evaluate(() => __wx.drawList()); ok(await p.locator('.lessons li.done').count() === 14, 'the lesson list shows all 14 lessons complete');
       // a term opens in place
       await p.evaluate(() => __wx.goStudy('ceiling', 1)); await h.settle(); const term = p.locator('#panel .term').first();
       if (await term.count()) { await term.click(); ok(await p.locator('#panel .def').count() === 1 && (await p.locator('#panel .def').textContent()).length > 30, 'an unfamiliar term opens its definition in place: ' + (await p.locator('#panel .def').textContent()).slice(0, 60)); await term.click(); ok(await p.locator('#panel .def').count() === 0, 'and closes again'); }
@@ -165,35 +164,35 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     const order1 = await p.evaluate(() => __wx.state().run.order.slice()), perm1 = await p.evaluate(() => JSON.parse(JSON.stringify(__wx.state().run.perm)));
     ok(order1.length === 50 && new Set(order1).size === 50, 'the Test has 50 different questions');
     const bank = await p.evaluate(() => __wx.BANK.map((q) => ({ id: q.id, topic: q.topic, kind: q.kind, type: q.type, ok: [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok), opts: __wx.optsOf(q), ev: ((q.rv || {}).ev || []), rvsc: !!(q.rv || {}).sc, sc: !!q.sc, study: q.study, fixed: !!q.fixed, ch: q.ch, stem: q.stem })));
-    const byT = {}; for (const q of bank) byT[q.topic] = (byT[q.topic] || 0) + 1;
+    const byT = {}, drawn = bank.filter((q) => order1.includes(q.id)); for (const q of drawn) byT[q.topic] = (byT[q.topic] || 0) + 1;
     ok(Object.keys(TOPIC_N).every((k) => byT[k] === TOPIC_N[k]), 'topic counts are 7, 7, 9, 8, 7, 8, 4: ' + JSON.stringify(byT));
-    ok(new Set(bank.map((q) => q.stem)).size === 50, 'no two questions share a stem');
+    ok(bank.length === 58 && new Set(bank.map((q) => q.stem)).size === 58, `no two of the ${bank.length} questions share a stem`);
     const WRONG = new Set([order1[3], order1[11], order1[19], order1[27], order1[41]]); let right = 0, smallest = 99, smallestAt = ''; const bad = [], seenTypes = new Set();
     for (let i = 0; i < 50; i++) {
       const id = order1[i], q = bank.find((x) => x.id === id), e0 = errs.length; seenTypes.add(q.type);
       await p.waitForFunction((i) => __wx.state().run && __wx.state().run.i === i && __wx.V.q, i, { timeout: 60000 }); await h.settle(450);
-      const shown = await p.evaluate(() => ({ stem: document.querySelector('.qtext').textContent, n: document.querySelector('.qhead .eyebrow').textContent, marks: document.querySelectorAll('#dock .ev, #dock .right, #dock .wrong, #dock .on').length, say: document.querySelectorAll('#dock .tk.say').length, veil: !document.querySelector('#veil').hidden, decode: (document.querySelector('#decode') || {}).textContent || '', next: document.querySelector('#next').disabled }));
+      const shown = await p.evaluate(() => ({ stem: document.querySelector('.qc-q').textContent, n: document.querySelector('.qc-n').textContent, marks: document.querySelectorAll(':is(#dock, .inrep) :is(.ev, .right, .wrong, .on)').length, say: document.querySelectorAll(':is(#dock, .inrep) .tk.say').length, veil: !document.querySelector('#veil').hidden, decode: (document.querySelector('#decode') || {}).textContent || '', next: document.querySelector('.qc-foot').hidden }));
       if (shown.stem !== q.stem) bad.push(`${id}: wrong stem on the page`);
       if (shown.marks || shown.decode) bad.push(`${id}: teaching highlights are showing before the answer`);
-      if (!shown.next) bad.push(`${id}: Submit is enabled before anything is selected`);
+      if (!shown.next) bad.push(`${id}: the orange button shows before anything is answered`);
       if (q.sc && shown.veil) bad.push(`${id}: its view is hidden`);
       const lay0 = await h.layout(); for (const o of lay0.out) bad.push(`${id}: ${o}`);
       // a group pressed before the answer must not decode itself
-      if (q.type !== 'choice') { const tk = p.locator('#dock .tk').first(); if (await tk.count()) { await tk.click(); const dec = await p.evaluate(() => (document.querySelector('#decode') || {}).textContent || ''); if (dec) bad.push(`${id}: a group decodes itself before the answer`); } }
+      if (q.type !== 'choice') { const tk = p.locator(':is(#dock, .inrep) .tk:not([data-opt], [data-opt] *)').first(); if (await tk.count()) { await tk.click(); const dec = await p.evaluate(() => (document.querySelector('#decode') || {}).textContent || ''); if (dec) bad.push(`${id}: a group decodes itself before the answer`); } }
       if (SHOTS || i === 0) await shot(p, `q-${id}a`);
       const wrong = WRONG.has(id), pick = wrong ? q.opts.find((o) => !q.ok.includes(o)) : q.ok[0];
       if (!(await h.press(pick))) { bad.push(`${id}: cannot press ${pick}`); await p.evaluate((x) => __wx.pick(x), pick); }
-      await p.click('#panel #next'); await p.waitForTimeout(200); await h.settle(450);
-      const after = await p.evaluate(() => ({ verdict: (document.querySelector('#verdict') || {}).textContent || '', ev: [...document.querySelectorAll('#dock .ev')].map((e) => e.getAttribute('data-id')), right: [...document.querySelectorAll('#dock .right, #panel .choices .right')].length, wrongN: [...document.querySelectorAll('#dock .wrong, #panel .choices .wrong')].length, why: [...document.querySelectorAll('#fb .why')].map((e) => e.textContent.length), study: (document.querySelector('#fb [data-study]') || {}).dataset?.study || '', src: [...document.querySelectorAll('#fb .src')].map((e) => e.textContent).join(' '), veil: !document.querySelector('#veil').hidden }));
-      if (wrong ? !/Not this time/.test(after.verdict) : !/Correct/.test(after.verdict)) bad.push(`${id}: verdict "${after.verdict}" for a ${wrong ? 'wrong' : 'right'} answer`);
+      await p.waitForTimeout(200); await h.settle(450);
+      const after = await p.evaluate(() => ({ verdict: (document.querySelector('#verdict') || {}).textContent || '', ev: [...document.querySelectorAll(':is(#dock, .inrep) .ev')].map((e) => e.getAttribute('data-id')), right: [...document.querySelectorAll(':is(#dock, .inrep) .right, #panel .qc-a .right')].length, wrongN: [...document.querySelectorAll(':is(#dock, .inrep) .wrong, #panel .qc-a .wrong')].length, why: [...document.querySelectorAll('#panel .qc-mine, #panel .qc-why')].map((e) => e.textContent.length), study: (document.querySelector('#fb [data-study]') || {}).dataset?.study || '', src: [...document.querySelectorAll('#fb .qc-src')].map((e) => e.textContent).join(' '), veil: !document.querySelector('#veil').hidden }));
+      if (wrong ? !/Not quite/.test(after.verdict) : !/Right\./.test(after.verdict)) bad.push(`${id}: verdict "${after.verdict}" for a ${wrong ? 'wrong' : 'right'} answer`);
       if (!wrong) right++;
       const needEv = q.ev.filter((e) => e !== pick && !q.ok.includes(e)); let missing = needEv.filter((e) => !after.ev.includes(e));
       if (missing.length) { const tabs = p.locator('#dock .tabs button'), n = await tabs.count(), at0 = await p.evaluate(() => __wx.V.tab); let dots = 0;
         for (let k = 0; k < n && missing.length; k++) { if (k === at0) continue; const dot = await tabs.nth(k).evaluate((b) => b.classList.contains('has-ev')); if (!dot) continue; dots++; await tabs.nth(k).click(); await p.waitForTimeout(80); const here = await p.evaluate(() => [...document.querySelectorAll('#dock .ev')].map((e) => e.getAttribute('data-id'))); missing = missing.filter((e) => !here.includes(e)); }
         if (n) { await tabs.nth(at0).click(); await p.waitForTimeout(80); } if (missing.length) bad.push(`${id}: evidence not marked: ${missing.join(', ')}`); else if (!dots) bad.push(`${id}: evidence on another figure has no dot on its tab`); }
       if (after.right < 1) bad.push(`${id}: the right answer is not marked`);
-      if (wrong && (after.wrongN < 1 || after.why.length < 3 || after.why[0] < 40)) bad.push(`${id}: a wrong answer is not explained`);
-      if (after.study !== q.study) bad.push(`${id}: Study link ${after.study} instead of ${q.study}`);
+      if (wrong && (after.wrongN < 1 || !after.why.length || after.why.reduce((a, x) => a + x, 0) < 60)) bad.push(`${id}: a wrong answer is not explained`);
+      if (wrong && after.study !== q.study) bad.push(`${id}: Study link ${after.study} instead of ${q.study}`);
       if (!/FAA-H-8083-28B|FAA sample question/.test(after.src)) bad.push(`${id}: no source line`);
       if (q.rvsc && after.veil) bad.push(`${id}: the reveal view did not appear`);
       const lay = await h.layout(); for (const o of lay.out) bad.push(`${id} (after): ${o}`); if (lay.small != null && lay.small < smallest) { smallest = lay.small; smallestAt = id; }
@@ -222,10 +221,10 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     if (!QUICK) {
       await p.click('#gotest'); await p.waitForFunction(() => __wx.state().mode === 'test' && __wx.V.q); const order2 = await p.evaluate(() => __wx.state().run.order.slice()), perm2 = await p.evaluate(() => __wx.state().run.perm);
       ok(JSON.stringify(order2) !== JSON.stringify(order1) && new Set(order2).size === 50, 'a new Test run is reshuffled: first five now ' + order2.slice(0, 5).join(', '));
-      const moved = bank.filter((q) => q.type === 'choice' && !q.fixed && JSON.stringify(perm1[q.id]) !== JSON.stringify(perm2[q.id])).length, fixedSame = bank.filter((q) => q.fixed).every((q) => JSON.stringify(perm2[q.id]) === JSON.stringify(q.opts.map((_, i) => i)));
+      const moved = bank.filter((q) => q.type === 'choice' && !q.fixed && perm1[q.id] && perm2[q.id] && JSON.stringify(perm1[q.id]) !== JSON.stringify(perm2[q.id])).length, fixedSame = bank.filter((q) => q.fixed && perm2[q.id]).every((q) => JSON.stringify(perm2[q.id]) === JSON.stringify(q.opts.map((_, i) => i)));
       ok(moved >= 8 && fixedSame, `choices are reshuffled too (${moved} questions changed order); FAA sample questions keep the FAA order A, B, C`);
       // answer all 50 correctly through the page API of a student: press and submit
-      let allRight = 0; for (let i = 0; i < 50; i++) { await p.waitForFunction((i) => __wx.state().run && __wx.state().run.i === i && __wx.V.q && !__wx.V.locked, i, { timeout: 60000 }); const q = bank.find((x) => x.id === order2[i]); if (!(await h.press(q.ok[0]))) await p.evaluate((x) => __wx.pick(x), q.ok[0]); await p.click('#panel #next'); await p.waitForTimeout(120); if (/Correct/.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || ''))) allRight++; await p.click('#panel #next'); }
+      let allRight = 0; for (let i = 0; i < 50; i++) { await p.waitForFunction((i) => __wx.state().run && __wx.state().run.i === i && __wx.V.q && !__wx.V.locked, i, { timeout: 60000 }); const q = bank.find((x) => x.id === order2[i]); if (!(await h.press(q.ok[0]))) await p.evaluate((x) => __wx.pick(x), q.ok[0]); await p.waitForTimeout(120); if (/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || ''))) allRight++; await p.click('#panel #next'); }
       await p.waitForFunction(() => __wx.state().mode === 'result'); ok(allRight === 50 && /50 of 50/.test(await p.locator('#panel h2').textContent()), 'second run: every answer key accepted through the page, 50 of 50'); ok(await p.evaluate(() => __wx.state().save.best === 1), 'best score is now 100%');
     }
     errsAll.push(...errs); await t.b.close();
@@ -235,15 +234,15 @@ async function doStep(p, h, L, si, name, wrongFirst) {
   if (ONLY.includes('keys')) {
     const { b, p, errs } = await open({ url: 'weather/' }); const h = helpers(p); await h.ready();
     await p.evaluate(() => __wx.startTest({ ids: ['WX-MET-01', 'WX-CLD-01', 'WX-FUND-01', 'WX-TAF-02'] })); await p.waitForFunction(() => __wx.V.q); await h.settle();
-    const okIdx = await p.evaluate(() => __wx.state().run.perm['WX-MET-01'].indexOf(0)); await p.keyboard.press(String(okIdx + 1)); ok((await h.st()).sel === 'c0', 'keyboard: a number key selects that answer'); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
-    ok(/Correct/.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'keyboard: Enter submits'); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 1 && __wx.V.q && !__wx.V.locked); await h.settle();
+    const okIdx = await p.evaluate(() => __wx.state().run.perm['WX-MET-01'].indexOf(0)); await p.keyboard.press(String(okIdx + 1)); ok((await h.st()).sel === 'c0', 'keyboard: a number key gives that answer'); await p.waitForTimeout(150);
+    ok(/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'keyboard: it is told at once, and Enter goes on'); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 1 && __wx.V.q && !__wx.V.locked); await h.settle();
     // report groups can be reached with Tab and chosen with Enter
-    await p.locator('#dock .tk[data-opt]').first().focus(); let found = false; for (let i = 0; i < 16 && !found; i++) { found = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-opt') === 'B.m1753#sky1'); if (!found) await p.keyboard.press('Tab'); }
-    ok(found, 'keyboard: Tab moves through the groups of a report'); await p.keyboard.press('Enter'); ok((await h.st()).sel === 'B.m1753#sky1', 'keyboard: Enter selects the focused group'); const ring = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); ok(ring !== 'none', 'keyboard: the focused group shows a focus ring');
-    await p.locator('#panel #next').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(150); ok(/Correct/.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'keyboard: the group answer is accepted'); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 2 && __wx.V.q && !__wx.V.locked);
-    await p.keyboard.press('b'); ok((await h.st()).sel === 'c1', 'keyboard: letters A, B, C select on an FAA sample question'); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.keyboard.press('Enter'); await p.waitForTimeout(120); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 3 && __wx.V.q && !__wx.V.locked); await h.settle();
+    await p.locator(':is(#dock, .inrep) .tk[data-opt]').first().focus(); let found = false; for (let i = 0; i < 16 && !found; i++) { found = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-opt') === 'B.m1753#sky1'); if (!found) await p.keyboard.press('Tab'); }
+    ok(found, 'keyboard: Tab moves through the groups of a report'); const ring = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); await p.keyboard.press('Enter'); ok((await h.st()).sel === 'B.m1753#sky1', 'keyboard: Enter picks the focused group'); ok(ring !== 'none', 'keyboard: the focused group shows a focus ring');
+    await p.waitForTimeout(150); ok(/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'keyboard: the group answer is accepted'); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 2 && __wx.V.q && !__wx.V.locked);
+    await p.keyboard.press('b'); ok((await h.st()).sel === 'c1', 'keyboard: letters A, B, C select on an FAA sample question'); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.waitForTimeout(120); await p.keyboard.press('Enter'); await p.waitForFunction(() => __wx.state().run.i === 3 && __wx.V.q && !__wx.V.locked); await h.settle();
     // a forecast line (SVG-free, a span) can be focused and chosen
-    const g = p.locator('#dock .ln[data-opt="G.taf#g3"]'); await g.focus(); await p.keyboard.press(' '); ok((await h.st()).sel === 'G.taf#g3', 'keyboard: a forecast group can be focused and chosen with Space');
+    const g = p.locator(':is(#dock, .inrep) .ln[data-opt="G.taf#g3"]'); await g.focus(); await p.keyboard.press(' '); ok((await h.st()).sel === 'G.taf#g3', 'keyboard: a forecast group can be focused and chosen with Space');
     await p.evaluate(() => __wx.drawStart()); errsAll.push(...errs); await b.close();
   }
 
@@ -253,17 +252,17 @@ async function doStep(p, h, L, si, name, wrongFirst) {
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: the start page fits the screen');
     const bad = []; let small = 99, smallAt = '';
     const look = async (name) => { const lay = await h.layout(); for (const o of lay.out) bad.push(`${name}: ${o}`); if (lay.small != null && lay.small < small) { small = lay.small; smallAt = name; }
-      const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), st = R(document.querySelector('#stage')), pn = R(document.querySelector('#panel')), dock = document.querySelector('#dock'); return { stageH: st.height, stageBottom: st.bottom, panelTop: pn.top, veiled: !document.querySelector('#veil').hidden, dockInPanel: !!dock.closest('#panel') || dock.hidden, taps: [...document.querySelectorAll('#dock .tk[data-opt], #dock .cell[data-opt], #panel .choices button')].map((e) => R(e).height) }; });
+      const g = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), st = R(document.querySelector('#stage')), pn = R(document.querySelector('#panel')), dock = document.querySelector('#dock'); return { stageH: st.height, stageBottom: st.bottom, panelTop: pn.top, veiled: !document.querySelector('#veil').hidden, dockInPanel: !dock || !!dock.closest('#panel') || dock.hidden, taps: [...document.querySelectorAll('#dock .tk[data-opt], #dock .cell[data-opt], #panel .qc-a button')].map((e) => R(e).height) }; });
       if (!g.veiled && g.stageH < 180) bad.push(`${name}: the view is only ${Math.round(g.stageH)} px tall`); if (g.panelTop < g.stageBottom - 2) bad.push(`${name}: the sheet covers the view`); if (!g.dockInPanel) bad.push(`${name}: the report desk is not in the sheet`); if (g.taps.some((x) => x < 30)) bad.push(`${name}: a tap target is only ${Math.round(Math.min(...g.taps))} px tall`); };
     for (const [lid, si] of [['metar', 1], ['ceiling', 1], ['fronts', 4], ['mountain', 1], ['taf', 2], ['advisories', 1], ['charts', 1], ['flight', 6]]) { await p.evaluate(([l, s]) => __wx.goStudy(l, s), [lid, si]); await h.settle(700); await look(`${lid}/${si}`); if (SHOTS || lid === 'ceiling' || lid === 'flight') await shot(p, `phone-s-${lid}-${si}`); }
     // one guided step done with taps
     await p.evaluate(() => __wx.goStudy('ceiling', 1)); await h.settle(600); const info = await p.evaluate(() => { const d = __wx.LESSONS[__wx.state().li].steps[__wx.state().si].do; return d && d.ask ? [].concat(d.ask.ok)[0] : null; });
-    if (info) { const el = p.locator(`#panel [data-opt="${info}"], #dock [data-opt="${info}"]`).first(); await el.scrollIntoViewIfNeeded(); await el.tap(); await p.locator('#panel #next').scrollIntoViewIfNeeded(); await p.locator('#panel #next').tap(); await p.waitForTimeout(200); ok(/Correct/.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'phone: a guided attempt is answered with taps on the report'); await shot(p, 'phone-guided'); }
+    if (info) { const el = p.locator(`#panel [data-opt="${info}"], #dock [data-opt="${info}"]`).first(); await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(200); ok(/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || '')), 'phone: a guided attempt is answered with taps on the report'); await shot(p, 'phone-guided'); }
     // Test questions of each kind
     const ids = ['WX-CLD-01', 'WX-TAF-02', 'WX-HAZ-08', 'WX-ADV-02', 'WX-INT-04', 'WX-ADV-05', 'WX-HAZ-07']; await p.evaluate((ids) => __wx.startTest({ ids }), ids);
     for (const [i, id] of ids.entries()) { await p.waitForFunction((i) => __wx.state().run && __wx.state().run.i === i && __wx.V.q && !__wx.V.locked, i); await h.settle(700); await look(id); if (SHOTS || i < 2) await shot(p, `phone-q-${id}a`);
       const okId = await p.evaluate(() => { const q = __wx.V.q; return [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0]; }); if (!(await h.press(okId))) { bad.push(`${id}: cannot press ${okId}`); await p.evaluate((x) => __wx.pick(x), okId); }
-      await p.locator('#panel #next').scrollIntoViewIfNeeded(); await p.locator('#panel #next').tap(); await p.waitForTimeout(200); await h.settle(500); if (!/Correct/.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || ''))) bad.push(`${id}: not accepted on the phone`); await look(id + ' after'); if (SHOTS || i < 2) await shot(p, `phone-q-${id}b`); await p.locator('#panel #next').scrollIntoViewIfNeeded(); await p.locator('#panel #next').tap(); }
+      await p.waitForTimeout(200); await h.settle(500); if (!/Right\./.test(await p.evaluate(() => (document.querySelector('#verdict') || {}).textContent || ''))) bad.push(`${id}: not accepted on the phone`); await look(id + ' after'); if (SHOTS || i < 2) await shot(p, `phone-q-${id}b`); await p.locator('#panel #next').scrollIntoViewIfNeeded(); await p.locator('#panel #next').tap(); }
     ok(!bad.length, `phone (390 x 844): 8 Study steps and 7 Test questions fit, with the report desk in the sheet${bad.length ? ' BUT ' + bad.join(' | ') : ''}`);
     ok(small >= 9, `phone: smallest text in any figure ${small} px (${smallAt})`);
     errsAll.push(...errs); await b.close();

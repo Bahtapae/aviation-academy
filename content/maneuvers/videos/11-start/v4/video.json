@@ -1,0 +1,732 @@
+{
+ "id": "mn-11-v4",
+ "module": 11,
+ "n": 4,
+ "type": "Step by step",
+ "title": "The last check, and the yellow lines",
+ "music": 0,
+ "poster": 1,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "RULE",
+   "chapter": "The hold line",
+   "about": "3D: the Cessna rolls to the hold line and stops before the solid lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hold-9"
+     ],
+     [
+      "@a1>You come to the runway. Across the taxiway you see four yellow lines. Two are solid, and two are broken. This is the hold line. Behind it, an airplane may land at any moment. If you come from the solid side,+0.34",
+      "hold+.5"
+     ],
+     [
+      "@end",
+      "hold+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -66,
+       -26,
+       17
+      ],
+      "look": [
+       -38,
+       12,
+       0
+      ],
+      "fov": 52
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You come to the runway. Across the taxiway you see four yellow lines.-0.06",
+       "@a1>You come to the runway. Across the taxiway you see four yellow lines. Two are solid, and two are broken.+0.04"
+      ],
+      "text": "2 solid, 2 broken",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>You come to the runway. Across the taxiway you see four yellow lines. Two are solid, and two are broken. This is-0.06",
+       "@a1>You come to the runway. Across the taxiway you see four yellow lines. Two are solid, and two are broken. This is the hold line. Behind it, an airplane may land at any moment.+0.04"
+      ],
+      "text": "The hold line",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>You come to the runway. Across the taxiway you see four yellow lines. Two are solid, and two are broken. This is the hold line. Behind it, an airplane may land at any moment. If you come from the solid side,-0.06",
+       "@end"
+      ],
+      "text": "Solid side: stop",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You come to the runway. Across the taxiway you see four yellow lines. Two are solid, and two are broken. This is the hold line. Behind it, an airplane may land at any moment. If you come from the solid side, you must stop.",
+     "cite": [
+      "aim2-3",
+      "acs-iid"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "All of the airplane",
+   "about": "3D from closer: the propeller stands before the solid lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "hold+1"
+     ],
+     [
+      "@end",
+      "hold+2.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -60,
+       -4,
+       7
+      ],
+      "look": [
+       -46,
+       12,
+       0.5
+      ],
+      "fov": 44
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a2>And-0.06",
+       "@a2>And the whole airplane must stop there, not only the nose.+0.04"
+      ],
+      "text": "The whole airplane",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a2>And the whole airplane must stop there, not only the nose. You may go on-0.06",
+       "@end"
+      ],
+      "text": "Wait for the tower",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a2",
+     "text": "And the whole airplane must stop there, not only the nose. You may go on when the tower says so. At an airport without a tower, you look, and you decide.",
+     "cite": [
+      "aim2-3"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Free, and correct",
+   "about": "3D from behind: the wheel to the left, the left aileron goes up",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -52,
+     "y": 12,
+     "up": 0,
+     "hdg": 90,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 90
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -52,
+      "y": 12,
+      "up": 0,
+      "hdg": 90,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 90
+     },
+     {
+      "t": "@b1>Now you test everything once more. It is called the run-up. Set the brakes. Then move the wheel and the pedals, all the way, and look outside.+0.14",
+      "ail": -1,
+      "d": 1.1
+     },
+     {
+      "t": "@b1>Now you test everything once more. It is called the run-up. Set the brakes. Then move the wheel and the pedals, all the way, and look outside. Wheel to the left: the left aileron must go up.-0.06",
+      "ail": 0,
+      "d": 1
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 0.74,
+      "tilt": 8
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Now you test everything once more.-0.06",
+       "@b1>Now you test everything once more. It is called the run-up. Set the brakes.+0.04"
+      ],
+      "text": "The run-up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>Now you test everything once more. It is called the run-up. Set the brakes. Then move the wheel and the pedals, all the way, and look outside. Wheel to the left:-0.06",
+       "@b1>Now you test everything once more. It is called the run-up. Set the brakes. Then move the wheel and the pedals, all the way, and look outside. Wheel to the left: the left aileron must go up.+0.04"
+      ],
+      "text": "Wheel left: left aileron up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Now you test everything once more. It is called the run-up. Set the brakes. Then move the wheel and the pedals, all the way, and look outside. Wheel to the left:+0.14",
+       "@b1>Now you test everything once more. It is called the run-up. Set the brakes. Then move the wheel and the pedals, all the way, and look outside. Wheel to the left: the left aileron must go up.+0.04"
+      ],
+      "text": "Up",
+      "p": "left",
+      "dy": -60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now you test everything once more. It is called the run-up. Set the brakes. Then move the wheel and the pedals, all the way, and look outside. Wheel to the left: the left aileron must go up. If it goes down, somebody has connected it wrong. Then you do not fly.",
+     "cite": [
+      "afh2",
+      "acs-iif"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two ignitions",
+   "about": "3D: the engine at 1,800 RPM; the number falls a little and comes back, two times",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -52,
+     "y": 12,
+     "up": 0,
+     "hdg": 90,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 90
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -52,
+      "y": 12,
+      "up": 0,
+      "hdg": 90,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 90
+     },
+     {
+      "t": "@c1>Next, the engine. In this Cessna:-0.26",
+      "rpm": 1800,
+      "thr": 0.35,
+      "d": 1.2
+     },
+     {
+      "t": "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has two ignitions, called magnetos.+0.24",
+      "rpm": 1700,
+      "d": 0.5
+     },
+     {
+      "t": "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has two ignitions, called magnetos. You turn one off,-0.46",
+      "rpm": 1800,
+      "d": 0.35
+     },
+     {
+      "t": "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has two ignitions, called magnetos. You turn one off,+0.19",
+      "rpm": 1710,
+      "d": 0.5
+     },
+     {
+      "t": "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has two ignitions, called magnetos. You turn one off, then the other. Each time, the engine gets a little slower.-0.06",
+      "rpm": 1800,
+      "d": 0.4
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 0.95,
+      "yaw": -30,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 88,
+      "cols": 1,
+      "items": [
+       "rpm"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Next, the engine. In this Cessna:-0.06",
+       "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute.+0.04"
+      ],
+      "text": "1,800 RPM",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has-0.06",
+       "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has two ignitions, called magnetos. You turn one off, then the other. Each time, the engine gets a little slower.+0.04"
+      ],
+      "text": "Two ignitions: test both",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@c1>Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has two ignitions, called magnetos. You turn one off, then the other. Each time, the engine gets a little slower. A little is good. It shows that both work.-0.06",
+       "@end"
+      ],
+      "text": "More than 150 down: do not fly",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Next, the engine. In this Cessna: {1,800|one thousand eight hundred} turns in a minute. The engine has two ignitions, called magnetos. You turn one off, then the other. Each time, the engine gets a little slower. A little is good. It shows that both work. More than {150|one hundred fifty}, and you stay on the ground.",
+     "cite": [
+      "poh-4n",
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "Look outside, too",
+   "about": "3D from the seat: the panel, then the view to the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -52,
+     "y": 12,
+     "up": 0,
+     "hdg": 90,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 90
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -52,
+      "y": 12,
+      "up": 0,
+      "hdg": 90,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 90
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -19,
+      "sy": 1
+     },
+     {
+      "t": "@d1>And while you look at all the needles,-0.16",
+      "mode": "seat",
+      "sp": -5,
+      "sy": 2,
+      "glide": 0.8
+     },
+     {
+      "t": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside.-0.06",
+      "mode": "chase",
+      "d": 1.2,
+      "tilt": 8,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1090,
+       220,
+       760
+      ],
+      "t": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside.-0.06",
+      "fs": 58,
+      "items": [
+       {
+        "t": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside.-0.06",
+        "name": "Throttle back",
+        "ok": true,
+        "vt": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside.-0.06"
+       },
+       {
+        "t": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside. Then throttle back,-0.06",
+        "name": "Trim, flaps",
+        "ok": true,
+        "vt": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside. Then throttle back,-0.06"
+       },
+       {
+        "t": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside. Then throttle back, trim, flaps,-0.06",
+        "name": "Radio, doors",
+        "ok": true,
+        "vt": "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside. Then throttle back, trim, flaps,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And while you look at all the needles,-0.06",
+       "@d1>And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside.+0.04"
+      ],
+      "text": "Look outside, again and again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And while you look at all the needles, look outside again and again. Do the brakes still hold? Airplanes have rolled over the hold line, because everybody looked inside. Then throttle back, trim, flaps, radio, doors. Read the list, line by line.",
+     "cite": [
+      "afh2",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The left one; The right one. The answer: The right one",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": -52,
+     "y": 12,
+     "up": 0,
+     "hdg": 90,
+     "ias": 0,
+     "gs": 0,
+     "vs": 0,
+     "alpha": 0,
+     "rpm": 1000,
+     "thr": 0.08,
+     "gnd": 2,
+     "trk": 90
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": -52,
+      "y": 12,
+      "up": 0,
+      "hdg": 90,
+      "ias": 0,
+      "gs": 0,
+      "vs": 0,
+      "alpha": 0,
+      "rpm": 1000,
+      "thr": 0.08,
+      "gnd": 2,
+      "trk": 90
+     },
+     {
+      "t": "@h1+0.1",
+      "ail": 1,
+      "d": 1
+     }
+    ],
+    "ground": "port",
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.0,
+      "tilt": 8,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You turn the wheel to the right. Which aileron must go up?-0.06",
+        "text": "The left one"
+       },
+       {
+        "t": "@g1>You turn the wheel to the right. Which aileron must go up? The left one?-0.06",
+        "text": "The right one"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You turn the wheel to the right. Which aileron must go up? The left one? Or the right one?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "The right one. That wing goes down, and the airplane rolls right. Next: the last words before the takeoff.",
+     "cite": [
+      "afh2",
+      "phak6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

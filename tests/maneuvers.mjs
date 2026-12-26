@@ -1,4 +1,4 @@
-// Section 12, Flying exercises, without a page: the words and the marks of all exercises, the films against the FAA's limits (ACS), the ten
+// Section 12, Flying exercises, without a page: the words and the marks of all exercises, the films against the FAA's limits (ACS), the nineteen
 // flights of the student flown by their own robot pilot, and the test questions. node tests/maneuvers.mjs   (about 20 seconds)
 import { PARTS } from '../walkaround/src/maneuvers/lessons.js';
 import { SRC } from '../walkaround/src/maneuvers/sources.js';
@@ -12,9 +12,9 @@ let ok = 0, bad = 0; const t = (c, m) => { if (c) ok++; else { bad++; console.lo
 const place = (F, x) => { if (typeof x !== 'string') return x; const m = /^(\w+?)([+-][\d.]+)?$/.exec(x); return m[1] in F.marks ? F.marks[m[1]] + (+m[2] || 0) : null; };
 const film = (id, f) => { if (!f?.flight) return; const F = flight(f.flight, f.opt); for (const [k, v] of [['from', f.from], ['to', f.to], ['at', f.at], ...(f.caps || []).map((c, i) => ['caption ' + i, c[0]])]) if (v != null) { const s = place(F, v); t(s != null && s >= 0 && s <= F.dur + .5, `${id}: ${f.flight} ${k} ${v} = ${s}, the flight has ${F.dur.toFixed(1)} s and ${Object.keys(F.marks)}`); } };
 const ids = new Set(), steps = PARTS.flatMap((P) => P.steps.map((s) => [P, s]));
-t(PARTS.length === 9 && steps.length === 75, `9 parts and 75 exercises, got ${PARTS.length} and ${steps.length}`);
+t(PARTS.length === 17 && steps.length === 168, `17 parts and 168 exercises, got ${PARTS.length} and ${steps.length}`);
 for (const [P, s] of steps) {
-  t(!ids.has(s.id), 'twice: ' + s.id); ids.add(s.id); t(s.idea && s.title && s.v?.[0] === P.id && s.v[1] >= 1 && s.v[1] <= 5, s.id + ' words and video'); t(s.src.length && s.src.every((k) => SRC[k]), s.id + ' sources');
+  t(!ids.has(s.id), 'twice: ' + s.id); ids.add(s.id); t(s.idea && s.title && s.v?.[0] === P.id && s.v[1] >= 1 && s.v[1] <= 6, s.id + ' words and video'); t(s.src.length && s.src.every((k) => SRC[k]), s.id + ' sources');
   if (s.show) { film(s.id, s.show); for (const c of s.c || []) if (c[2]) film(s.id, { ...s.show, at: undefined, caps: undefined, ...c[2] }); if (s.film) film(s.id, { ...s.show, at: undefined, ...s.film }); }
   if (s.kind === 'pick') t(s.c.length === 3 && s.c[s.a]?.[1].startsWith('Right') && s.c.every((c) => c[1].length > 10), s.id + ' answers');
   if (s.kind === 'fill') for (const r of s.rows) t(r.o.includes(r.a), s.id + ' ' + r.l); if (s.kind === 'sort') for (const i of s.items) t(s.bins.some((b) => b[0] === i.b) && i.why, s.id + ' ' + i.t); if (s.kind === 'place') for (const x of s.spots) t(s.whys[x[0]], s.id + ' ' + x[0]); if (s.kind === 'fly') t(TASKS[s.task], s.id + ' task');
@@ -30,7 +30,7 @@ within('turn around a point, distance in feet', over('point', 20, 'end' in fligh
 { const F = flight('shortOff'), q = at(F, F.marks.fifty), v = at(F, F.marks.off); t(Math.abs(v.ias - 51) <= 4, 'short takeoff: off at ' + v.ias.toFixed(0)); t(Math.abs(q.ias - 56) <= 4, 'short takeoff: 50 feet at ' + q.ias.toFixed(0)); }
 { const F = flight('ifr180'); within('back out of the cloud, bank', over('ifr180', 0, F.dur, (o) => Math.abs(o.bank), { bank: 10 }), 0, 12.5); }
 
-// ---- the ten flights of the student, flown by a robot with the same controls
+// ---- the nineteen flights of the student, flown by a robot with the same controls
 for (const [name, task] of Object.entries(TASKS)) {
   const b = begin({ start: task.start, wind: task.wind, surface: task.surface }), pads = task.pads || ['stick'], inp = { x: 0, y: 0, thr: task.thr ?? b.hands.c.throttle, rud: 0, brake: !!task.brake }; let o = b.o();
   const st = { t: 0, bank: o.bank, pitch: o.pitch, worst: {}, turn: 0, h: o.hdg, marks: {} }, u = { bank: 0, flaps: task.start.flaps || 0, thr: task.start.ground ? 0 : undefined }; task.init?.(st, o);
@@ -47,7 +47,7 @@ for (const [name, task] of Object.entries(TASKS)) {
 }
 
 // ---- the test
-t(BANK.length === 45 && PARTS.every((P) => BANK.filter((q) => q.p === P.id).length === 5), 'five questions for each part');
-for (const q of BANK) t(PARTS[q.p - 1].steps.some((s) => s.id === q.s) && q.v[0] === q.p && q.c.length === 3 && q.why.length === 3 && new Set(q.c).size === 3 && q.src.every((k) => SRC[k]), q.id);
-t(BANK.filter((q) => q.c[q.a].length > Math.max(...q.c.filter((_, i) => i !== q.a).map((c) => c.length))).length <= 18, 'the right answer is not simply the longest one');
+t(BANK.length === 85 && PARTS.every((P) => BANK.filter((q) => q.p === P.id).length === 5), 'five questions for each part');
+for (const q of BANK) t(PARTS.find((P) => P.id === q.p).steps.some((s) => s.id === q.s) && q.v[0] === q.p && q.c.length === 3 && q.why.length === 3 && new Set(q.c).size === 3 && q.src.every((k) => SRC[k]), q.id);
+t(BANK.filter((q) => q.c[q.a].length > Math.max(...q.c.filter((_, i) => i !== q.a).map((c) => c.length))).length <= 34, 'the right answer is not simply the longest one');
 console.log(`${ok}/${ok + bad} passed`); process.exitCode = bad ? 1 : 0;

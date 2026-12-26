@@ -4,6 +4,7 @@
 import { zHM, zDay, local, MONTHS, fmtInt, ageMin, durText, decodeFB, NM } from './codes.js';
 import { PLACES, ROUTES, RIDGE, HILL, LAKE, caseOf, T, rep, advOf, fbOf } from './data.js';
 import { pirepPos, routeSamples, advFor } from './derive.js';
+import { pmap, air, hilo, station } from './pmap.js';
 
 const W = 380, esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const f1 = (n) => (Math.round(n * 10) / 10).toString();
@@ -195,9 +196,10 @@ export function fb(cfg) {
 }
 export const sayCell = (id) => { const m = /^(\w+)\.fb(\d)#(\w+)@(\d+)$/.exec(id); if (!m) return ''; const f = fbOf(m[1], +m[2]), r = f.rows.find((x) => x.id === m[3]), code = r.codes[f.alts.indexOf(+m[4])], d = decodeFB(code, +m[4]); return `${code}: ${m[3]} at ${fmtInt(+m[4])} ft MSL, valid ${zHM(f.valid)}. ${d ? d.say : 'No forecast'}.`; };
 
-export const TABS = { timeline: 'Timeline', map: 'Map', xsec: 'Terrain', profile: 'Temperature', fb: 'Winds aloft', html: 'Table' };
+export const TABS = { pmap: 'Map', air: 'Air', hilo: 'Altimeter', station: 'Town', timeline: 'Timeline', map: 'Map', xsec: 'Terrain', profile: 'Temperature', fb: 'Winds aloft', html: 'Table' };
 export function pane(kind, cfg, env) {
   if (kind === 'timeline') return timeline(cfg); if (kind === 'map') return map(cfg, env); if (kind === 'xsec') return xsec(cfg, env); if (kind === 'profile') return profile(cfg); if (kind === 'fb') return fb(cfg);
+  if (kind === 'pmap') return pmap(cfg, badge); if (kind === 'air') return air(cfg); if (kind === 'hilo') return hilo(cfg); if (kind === 'station') return station(cfg);
   if (kind === 'html') return typeof cfg.html === 'function' ? cfg.html(env) : cfg.html;
   throw new Error('no pane ' + kind);
 }

@@ -3,6 +3,9 @@
 // (and lights it), pick something in 3D and the chart lights its symbol. A plotter lies on the chart.
 // Modes, kept in the address:  #study, #study/1 (a part, study.js)   #explore (the region, a card per thing you pick)
 // Progress: localStorage 'aviation-academy-navigation-v1' = { v: 1, study: { '1': {...} }, test, testBest, navlog, practice }
+import { Q } from './qhtml.js';
+import { wireFigs, bigFig, showFig } from './figs.js';
+import { picBar } from '../qpic.js';
 import { createChart } from '../airspace/chart.js';
 import { RM, phone, esc, focusQuiet } from '../airspace/ui-common.js';
 import { createPlotter } from './plotter.js';
@@ -152,9 +155,15 @@ for (const b of document.querySelectorAll('[data-swap]')) b.onclick = () => { do
 function setSheet(open) { document.body.classList.toggle('sheet-open', open); $('#sheetbar .toggle').setAttribute('aria-expanded', String(open)); $('#sheet-s').textContent = open ? 'Tap to see the views' : $('#sheet-s').dataset.s || 'Open the lesson'; }
 $('#sheetbar .toggle').onclick = () => setSheet(!document.body.classList.contains('sheet-open'));
 function sheetTitle(t, s) { $('#sheet-t').textContent = t; $('#sheet-s').dataset.s = s || ''; if (!document.body.classList.contains('sheet-open')) $('#sheet-s').textContent = s || 'Open the lesson'; }
-// the plotter needs the chart: on a phone make it the big view and lower the sheet
-function showChart() { if (!phone()) return; if (!document.body.classList.contains('swapped')) { document.body.classList.add('swapped'); setTimeout(() => st.S?.resize?.(), 30); } setSheet(false); }
-function showWorld() { if (!phone()) return; if (document.body.classList.contains('swapped')) { document.body.classList.remove('swapped'); setTimeout(() => st.S?.resize?.(), 30); } setSheet(false); }
+// while a question stands under its picture, only the picture changes; a tool (the plotter, the E6B) needs the room of the whole screen
+const underPic = () => !!document.querySelector('#panel .has-pic') && document.body.classList.contains('sheet-open');
+function showView(isChart, tool) {
+  if (!phone()) return;
+  if (underPic() && !tool) { pics.set({ chart: isChart }); return; }
+  if (document.body.classList.contains('swapped') !== isChart) { document.body.classList.toggle('swapped', isChart); setTimeout(() => st.S?.resize?.(), 30); }
+  setSheet(false);
+}
+const showChart = () => showView(true, true), showWorld = () => showView(false, false);
 
 // ---------------------------------------------------------------- the tool tray: ladder, See the wind, cockpit compass, E6B, nav log
 const ladder = createLadder($('#ladder'));
@@ -240,7 +249,7 @@ const homeExtra = () => { const c = review?.counts?.() || { due: 0, all: 0 }, be
   return `<div class="totest"><div><h3>The Test</h3><p>${BANK.length} questions like the FAA knowledge test: ${BANK.length - BANK.filter((q) => q.fig).length} on this chart, ${BANK.filter((q) => q.fig).length} on real FAA figures.${best != null ? ` Your best: ${best} of ${BANK.length}.` : ''}</p></div><a class="btn" href="#test">Test</a></div>
     ${c.all ? `<div class="totest"><div><h3>Review</h3><p>${c.due ? `${c.due} idea${c.due > 1 ? 's' : ''} you missed ${c.due > 1 ? 'are' : 'is'} due now.` : `${c.all} waiting for your next visit.`}</p></div><a class="btn ${c.due ? 'primary' : ''}" href="#review">Review</a></div>` : ''}`; };
 const study = createStudy({
-  body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, top, scene, plotter, chart, nameOf, sheetTitle, showChart, showWorld, homeExtra, stepHref,
+  body: $('#panel-body'), live: $('#panel-live'), store, mode: () => st.mode, top, scene, plotter, chart, nameOf, sheetTitle, showChart, showWorld, picture: (v) => { if (phone()) pics.set({ chart: v === 'chart' }); }, homeExtra, stepHref,
   featureAt: (id) => FEATS.get(id) || null, see, tools,
   get S() { return st.S; }, get W() { return st.W; }, get V() { return st.V; }, world: $('#world'), stage: $('#stage'), navlogUI: () => navlog,
   showPanel: () => { if (phone()) setSheet(true); },
@@ -263,7 +272,7 @@ function setMode(m) {
   if (st.mode === m) return; if (st.mode === 'study' && m !== 'study') study.stop(); if (st.mode === 'explore') explore.leave();
   st.mode = m; document.body.dataset.mode = m;
   for (const a of document.querySelectorAll('#modes a')) a.setAttribute('aria-current', a.dataset.mode === m ? 'page' : 'false');
-  st.sel = null;
+  st.sel = null; showFig(null);
   if (m === 'explore' || m === 'test' || m === 'review') { tools.step(null, null, {}); plotter.close(); applyWind(null); }
   if (m === 'explore') scene({ chart: { view: 'all', route: [LEGS.practice.a, LEGS.practice.b] }, world: { pose: 'overview' } });
 }
@@ -290,12 +299,15 @@ function route() {
   if (n && PARTS.some((p) => p.id === n && !p.soon)) { const i = stepIndex(n, k); study.open(n, i != null ? { step: i } : {}); } else study.home();
 }
 window.addEventListener('hashchange', route);
+// keys: A B C or 1 2 3 picks an answer, Enter presses the orange button (qcard.js)
+Q.keys(); wireFigs();
+// a question on a phone: one picture over it. "Bigger" lowers the lesson, or opens the FAA's figure
+const pics = picBar({ onChange: (v) => { if (v.big) { pics.set({ big: false }); if (!bigFig()) setSheet(false); return; } document.body.classList.toggle('swapped', v.chart); setTimeout(() => st.S?.resize?.(), 30); } });
 document.addEventListener('keydown', (e) => {
   if (!['study', 'test', 'review'].includes(st.mode) || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t.closest?.('input,textarea,select,[contenteditable],.plotter,.e6b,#cockpit,.navlog')) return;
-  // Enter on a focused choice of the Test or the Review checks it (a choice takes the focus when picked by its key)
-  if (e.key === 'Enter' && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]') && !(st.mode !== 'study' && t.closest('[data-choice]'))) return;
+  if (e.key === 'Enter' && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]')) return;
   if (e.key !== 'Enter' && t.closest?.('#chart')) return;
   if ((st.mode === 'test' ? test.key(e) : st.mode === 'review' ? review.key(e) : study.key(e))) e.preventDefault();
 });

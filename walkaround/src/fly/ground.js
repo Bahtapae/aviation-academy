@@ -17,6 +17,8 @@ export const GROUNDS = {
     trees: [[-98, 96, 26, 70, 60], [-60, 440, 14, 60, 40], [-1050, 1360, 60, 260, 120], [560, -1480, 60, 300, 130], [1950, 420, 70, 260, 240], [-1250, -1200, 80, 420, 260], [350, 1500, 40, 420, 60]], nearAt: [[0, 0, 420]] },
   // one runway with a crosswind sock: slips, crosswinds, the normal landing
   strip: { rwy: { w: 23, len: 1200, no: '36', far: '18' }, apt: 'small', seed: 8, papi: false, sockX: 34, roads: [[[-3200, -900], [3200, -900]]] },
+  // the airport of the first parts: runway 36/18, a taxiway beside it (x = -105) with hold lines, hangars, a tower; the traffic pattern is in the west
+  port: { rwy: { w: 23, len: 1200, no: '36', far: '18' }, apt: 'big', holds: true, seed: 8, papi: false, sockX: 34, size: 7200, roads: [[[-3500, -1000], [3500, -1000]], [[-2100, -2600], [-2100, 3600]]], lake: [[-1750, 1500, 240]], houses: [[-1500, -880, 180], [-900, -880, 180], [700, -880, 180], [-1980, 300, 90], [-1980, 900, 90]] },
   // a short runway with trees 50 feet high at both ends
   short: { rwy: { w: 18, len: 480, no: '36', far: '18' }, apt: 'small', seed: 14, papi: false, sockX: 30, trees: [[0, -134, 64, 170, 20, 1.2, 15.2], [0, 612, 72, 190, 22, 1.2, 15.2]] },
   // a grass runway: mown, with white markers (soft.js puts them there)

@@ -1,4 +1,4 @@
-// Section 8, Airspace and the rules of the air: the Test. 30 questions in the BANK-FORMAT.md shape.
+// Section 8, Airspace and the rules of the air: the Test. 34 questions in the BANK-FORMAT.md shape; a Test asks 30 of them.
 // The region is FICTIONAL (region.json): positions are NM east (x) and north (y) of Aviationary Field (KXYZ),
 // altitudes feet MSL. Magnetic variation is 10° West (region.json): a magnetic course or heading is the true one plus 10°.
 // Scene `hdg` values are TRUE (they turn the 3D airplane on the true-north grid); the facts give headings and courses as
@@ -470,4 +470,58 @@ export const BANK = [
       ['Stay out. Fly around the Class D.', 'No need. You will pass 500 ft above its top.']],
     answer: 0,
     ev: { hi: 'd-xyz', text: 'You need radio contact before entering Class D, which here ends at 4,000 ft MSL. Above it is Class E, which has no entry requirement for VFR (14 CFR 91.129(c)(1); AIM 3-2-5, 3-2-6).' } },
+
+  // ------------------------------------------------------------ Part 7: aerobatics, parachutes, dropping things
+  // extra: true = not one of the 30 above. Each Test asks two of these four (test.js), so that it stays 30 questions long.
+  { id: 'AS-31', part: 7, skill: 'aerobatics', topic: 'How low a loop may go', extra: true,
+    acs: '', src: '14 CFR 91.303(e)', srcUrl: [CFR('91.303')],
+    why: 'Not named in the ACS. The rule for height is the one that is easy to read wrong: it counts from the ground.',
+    scene: { piece: 'eg', view: [-38, -6, -14, 14], pose: { target: [-24, 9, 2900], az: 200, el: 14, dist: 15 }, plane: null, things: [{ stunt: 'roll', x: -24, y: 9, alt: 4000, hdg: 70, tag: 'You' }], time: '9:30 AM', show: [] },
+    facts: [['Your airplane', 'Made for aerobatics. You are alone'], ['The ground here', '1,700 ft MSL, fields, nobody there'], ['Visibility', '10 SM'], ['Airway', 'None within 4 NM']],
+    ask: 'What is the lowest altitude that any part of your loop may reach?',
+    choices: [
+      ['1,500 ft MSL.', 'That is lower than the ground here. The 1,500 feet count from the ground, not from sea level.'],
+      ['2,700 ft MSL.', 'That is 1,000 feet above the ground. Aerobatics need 1,500.'],
+      ['3,200 ft MSL.', 'Right. 1,700 feet of ground plus 1,500 feet is 3,200.']],
+    answer: 2,
+    ev: { hi: null, things: [{ floor: 1500, x: -24, y: 9, r: 2.4 }], text: 'No aerobatic flight below 1,500 feet above the surface (14 CFR 91.303(e)). The surface here is at 1,700 ft MSL, so 3,200 ft MSL is the lowest.' } },
+
+  { id: 'AS-32', part: 7, skill: 'aerobatics', topic: 'Rolls above a tower airport', extra: true,
+    acs: '', src: '14 CFR 91.303(c)', srcUrl: [CFR('91.303')],
+    why: 'Not named in the ACS. It checks that a radio call opens Class D for flying, but not for aerobatics.',
+    scene: { piece: 'd', plane: null, tower: true, things: [{ stunt: 'roll', x: 2.4, y: 1.9, alt: 3600, hdg: 60, tag: 'You' }], time: '10:15 AM', show: ['d-xyz'] },
+    facts: [['Your airplane', 'Made for aerobatics. You are alone'], ['Position', '3 NM from Aviationary Field, 3,600 ft MSL'], ['Radio', 'You are talking with the tower'], ['Below you', 'Fields, nobody there'], ['Visibility', '10 SM']],
+    ask: 'May you practice rolls here?',
+    choices: [
+      ['Yes. You are in contact with the tower.', 'The call lets you fly here. It does not make aerobatics legal here.'],
+      ['Yes. You are more than 1,500 feet above the ground.', 'The height is fine, but the place is not: aerobatics are closed inside the circle of a Class D.'],
+      ['No. Not inside the circle around this airport.', 'Right. Not inside the surface area of a Class B, C or D, and not in a Class E that starts at the ground around an airport.']],
+    answer: 2,
+    ev: { hi: 'd-xyz', text: 'No aerobatic flight within the lateral boundaries of the surface areas of Class B, C, D or E airspace designated for an airport (14 CFR 91.303(c)).' } },
+
+  { id: 'AS-33', part: 7, skill: 'parachutes', topic: 'When everyone needs a parachute', extra: true,
+    acs: '', src: '14 CFR 91.307(c)', srcUrl: [CFR('91.307')],
+    why: 'Not named in the ACS. The two numbers, 60 and 30 degrees, are easy to mix up.',
+    scene: { piece: 'eg', view: [-40, -16, -20, 6], pose: { target: [-33, -8, 5200], az: 180, el: 6, dist: 5.2 }, plane: null, calm: true, things: [{ stunt: 'bank', big: true, x: -33, y: -8, alt: 5200, hdg: 90, tag: 'You, with a friend' }], time: '1:00 PM', show: [] },
+    facts: [['Your airplane', 'Made for aerobatics'], ['With you', 'A friend who is not a part of the crew'], ['Parachutes', 'None on board']],
+    ask: 'What is the steepest you may fly on purpose today?',
+    choices: [
+      ['A bank of 60 degrees, and the nose 30 degrees up or down.', 'Right. Beyond that, everybody on board must wear an approved parachute.'],
+      ['A bank of 30 degrees, and the nose 60 degrees up or down.', 'The two numbers are mixed up: 60 is the bank, 30 is the nose.'],
+      ['There is no limit, if the airplane is built for it.', 'The airplane is only one part. With a person on board who is not crew, the steep maneuvers need parachutes.']],
+    answer: 0,
+    ev: { hi: null, text: 'Unless every person wears an approved parachute, no maneuver on purpose beyond 60 degrees of bank or 30 degrees of nose up or down while carrying anyone other than a crewmember (14 CFR 91.307(c)).' } },
+
+  { id: 'AS-34', part: 7, skill: 'dropping', topic: 'Dropping something from the airplane', extra: true,
+    acs: '', src: '14 CFR 91.15', srcUrl: [CFR('91.15')],
+    why: 'Not named in the ACS. Many people think that dropping things is always forbidden.',
+    scene: { piece: 'eg', view: [-40, -14, -20, 4], pose: { target: [-32, -8, 2350], az: 215, el: 13, dist: 7.5 }, plane: { x: -32, y: -8, alt: 2900, hdg: 80 }, things: [{ drop: true, x: -32, y: -8, alt: 2900, r: .42, field: 'An empty field' }], time: '3:00 PM', show: [] },
+    facts: [['Your plan', 'A small bag of candy on a little parachute, for a friend who waits at the house'], ['Below you', 'A large empty field, 1 mile from the house']],
+    ask: 'May you drop it over this field?',
+    choices: [
+      ['No. Nothing may ever be dropped from an airplane.', 'The rule does not forbid it. It forbids to drop something that is a danger to people or things.'],
+      ['Yes, if you take care that it cannot hurt anybody or break anything.', 'Right. An empty field, nobody near, and a light thing that falls slowly: those are good precautions.'],
+      ['Yes, always. Small things are free.', 'Not always. Also a small thing can hurt somebody. What counts is that you take care.']],
+    answer: 1,
+    ev: { hi: null, text: 'Nothing may be dropped that creates a hazard to persons or property. Dropping is allowed if reasonable precautions are taken to avoid injury or damage (14 CFR 91.15).' } },
 ];

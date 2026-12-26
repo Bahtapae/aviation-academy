@@ -8,7 +8,7 @@
 //   #/10/divert  the mid-flight curveball: a thunderstorm over the destination; pick an airport, estimate heading,
 //                distance, time and fuel against the clock (graded on accuracy and speed)
 //   #/10/check   the summary, and NWKRAFT's K (known ATC delays) and A (alternatives)
-import { esc, fmt, lesson, fact, results, tabs, reduced, mcq, feedback, lessonUrl, lessonTitle, verifyNote } from '../ui.js';
+import { esc, fmt, lesson, fact, results, tabs, reduced, quiz, lessonUrl, lessonTitle, verifyNote } from '../ui.js';
 import { hintLadder, wireHints, costSpan, fillCost, hintCost } from '../hints.js';
 import { gl } from '../glossary.js';
 import { gradeChain, num } from '../grade.js';
@@ -95,21 +95,11 @@ export function render(host, ctx) {
   }
 
   // ---------------------------------------------------------------- the questions (open and check parts)
-  const qsHtml = (qs) => `<div class="qs">${qs.map((q, i) => mcq(q, i + 1, st().answers?.[q.id] ?? null)).join('')}</div>`;
-  function wireQs(el, qs) {
-    el.querySelectorAll('.q').forEach((bx) => {
-      const q = qs.find((x) => x.id === bx.dataset.q); if (!q) return;
-      if (st().answers?.[q.id] != null) bx.querySelectorAll('input').forEach((i) => { i.disabled = true; });
-      bx.querySelectorAll('input[type=radio]').forEach((r) => r.addEventListener('change', () => {
-        const answers = { ...(st().answers || {}) }; if (answers[q.id] != null) return;   // the first answer counts
-        answers[q.id] = r.value; ctx.store.setStep(10, { answers });
-        bx.querySelectorAll('label').forEach((l) => { const v = l.querySelector('input').value; l.classList.toggle('ok', v === q.answer); l.classList.toggle('no', v === r.value && v !== q.answer); l.querySelector('input').disabled = true; });
-        bx.querySelector('.fbw').innerHTML = feedback(q, r.value);
-        host.querySelector('#ytabs').innerHTML = tabs(10, PARTS.map((id) => ({ id, label: NAMES[id], done: done(id) })), sub);
-        maybeDone();
-      }));
-    });
-  }
+  const QS = [], qsHtml = (qs) => `<div class="qs" data-qs="${QS.push(qs) - 1}"></div>`;
+  const wireQs = (el) => el.querySelectorAll('[data-qs]').forEach((bx) => quiz(bx, QS[+bx.dataset.qs], { get: () => st().answers || {}, set: (id, v) => {
+    ctx.store.setStep(10, { answers: { ...(st().answers || {}), [id]: v } });   // the first answer counts
+    host.querySelector('#ytabs').innerHTML = tabs(10, PARTS.map((p) => ({ id: p, label: NAMES[p], done: done(p) })), sub); maybeDone();
+  } }));
 
   // ---------------------------------------------------------------- Fly your plan
   const G = routeGeo(sc), N = navResult(sc, ac), Lg = navLegs(sc, ac), pl = sc.route.plotter;
@@ -276,8 +266,8 @@ export function render(host, ctx) {
       host.querySelector('#fp-check').addEventListener('click', () => { save(); const g = fpGrade(); ctx.store.setStep(10, { fpGraded: Date.now(), fpScore: g.score }); draw(); host.querySelector('#fp-res .score')?.focus(); maybeDone(); });
       host.querySelector('#fp-clear').addEventListener('click', () => { ctx.store.setStep(10, { fp: {}, fpGraded: false }); draw(); });
     },
-    open: () => { wireQs(host, qPart('open')); },
-    check: () => { wireQs(host, qPart('check')); maybeDone(); },
+    open: () => { wireQs(host); },
+    check: () => { wireQs(host); maybeDone(); },
     fly: () => {
       const mp = myPlan(), R = replay(sc, ac, mp.plan);
       const cv = createChart(host.querySelector('#ychart'), { sc, label: `FAA sectional chart excerpt, Figure 78: your plan flown from ${A.name} toward ${B.name}`, onKeyHint: 'The buttons and the time slider beside the chart fly the plan.' });

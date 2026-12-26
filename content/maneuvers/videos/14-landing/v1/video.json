@@ -1,0 +1,545 @@
+{
+ "id": "mn-14-v1",
+ "module": 14,
+ "n": 1,
+ "type": "Start here",
+ "title": "Where will you arrive?",
+ "music": 0,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Where will you arrive?",
+   "about": "3D from the seat: the runway comes closer",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      24
+     ],
+     [
+      "@end",
+      34
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -3.5,
+      "sy": 0,
+      "zoom": 1.9
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>You are on final, and the runway is in front of you. You go down, a little every second. But-0.06",
+       "@a1>You are on final, and the runway is in front of you. You go down, a little every second. But where will you arrive? On the runway? Before it? Behind it?+0.04"
+      ],
+      "text": "Where will you arrive?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>You are on final, and the runway is in front of you. You go down, a little every second. But where will you arrive? On the runway? Before it? Behind it?-0.06",
+       "@end"
+      ],
+      "text": "Your window shows it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are on final, and the runway is in front of you. You go down, a little every second. But where will you arrive? On the runway? Before it? Behind it? You can see the answer, right in your front window. Let us learn to read it.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "One place stays still",
+   "about": "3D from the seat: the runway grows, one place near its beginning does not move",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      34
+     ],
+     [
+      "@end",
+      50
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -3.5,
+      "sy": 0,
+      "zoom": 1.9
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Look at the ground. Some things move down in the window: you will fly over them. Some things move up: you will not reach them. But-0.06",
+       "@b1>Look at the ground. Some things move down in the window: you will fly over them. Some things move up: you will not reach them. But one place does not move at all. It only gets bigger. This is where your way meets the ground.+0.04"
+      ],
+      "text": "One place does not move",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>Look at the ground. Some things move down in the window: you will fly over them. Some things move up: you will not reach them. But one place does not move at all. It only gets bigger. This is where your way meets the ground. Pilots call it-0.06",
+       "@end"
+      ],
+      "text": "The aiming point",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ],
+    "rings": [
+     {
+      "t": [
+       "@b1>Look at the ground. Some things move down in the window: you will fly over them. Some things move up: you will not reach them. But-0.06",
+       "@end"
+      ],
+      "c": [
+       0,
+       150
+      ],
+      "r": 34,
+      "w": 15,
+      "color": "#FF5E1A",
+      "o": 1
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look at the ground. Some things move down in the window: you will fly over them. Some things move up: you will not reach them. But one place does not move at all. It only gets bigger. This is where your way meets the ground. Pilots call it the aiming point.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Down, up, or still",
+   "about": "3D from the seat: three lines",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      28
+     ],
+     [
+      "@end",
+      42
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -3.5,
+      "sy": 0,
+      "zoom": 1.9,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1040,
+       230,
+       830
+      ],
+      "t": 0.05,
+      "fs": 58,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Moves down: too high",
+        "t": "@c1>So choose a place on the runway: the number, or the first thick lines. Then look what it does.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Moves up: too low",
+        "t": "@c1>So choose a place on the runway: the number, or the first thick lines. Then look what it does. Does it move down in the window? You are too high, and you will fly past it.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Stays: right",
+        "t": "@c1>So choose a place on the runway: the number, or the first thick lines. Then look what it does. Does it move down in the window? You are too high, and you will fly past it. Does it move up? You are too low.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So choose a place on the runway: the number, or the first thick lines. Then look what it does. Does it move down in the window? You are too high, and you will fly past it. Does it move up? You are too low. Does it stay? Then everything is right, and you change nothing.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Too high: long and narrow",
+   "about": "3D from the seat, too high: the runway is long and narrow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "finalHigh",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@end",
+      8
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": -1,
+      "zoom": 4.6
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>The runway itself helps you, too. Look at its shape. From high up, it looks-0.06",
+       "@end"
+      ],
+      "text": "Too high: long and narrow",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The runway itself helps you, too. Look at its shape. From high up, it looks long and narrow, like a road that you see from a tower. It seems to stand up in front of you.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Too low: short and flat",
+   "about": "3D from the seat, too low: the runway is short and flat; then the right picture",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "finalLow",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@end",
+      9
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -5,
+      "sy": -1,
+      "zoom": 4.6
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And from too low, it looks-0.06",
+       "@e1>And from too low, it looks short and flat, like a door that lies on the floor. Its far end comes close to its near end.+0.04"
+      ],
+      "text": "Too low: short and flat",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>And from too low, it looks short and flat, like a door that lies on the floor. Its far end comes close to its near end. After some landings, you know-0.06",
+       "@end"
+      ],
+      "text": "Learn the right picture",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And from too low, it looks short and flat, like a door that lies on the floor. Its far end comes close to its near end. After some landings, you know the right picture. Then you see it at once, from far away, long before the instruments tell you.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Too high; Too low. The answer: Too high",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      30
+     ],
+     [
+      "@end",
+      40
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -3.5,
+      "sy": 0,
+      "zoom": 1.9,
+      "sx": 0.16
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You look at the number on the runway, and it moves down in your window.-0.06",
+        "text": "Too high"
+       },
+       {
+        "t": "@g1>You look at the number on the runway, and it moves down in your window. Are you too high?-0.06",
+        "text": "Too low"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 0
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You look at the number on the runway, and it moves down in your window. Are you too high? Or too low?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Too high. You will fly past it. So take a little power away. Next: two hands with two jobs.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

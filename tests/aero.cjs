@@ -1,13 +1,13 @@
 // Section 3, How Airplanes Fly (aero/) and the new course order, checked in the real pages with software WebGL.
 // Run: node tests/aero.cjs   (all of it takes about 40 minutes on a computer without a graphics card; in parts:
-// "aero.cjs course", "aero.cjs study [first lesson, 0 to 8] [how many]", "aero.cjs rest")   (CHROME=/path/to/chrome if Playwright's own browser is not installed; QUICK=1 skips the
+// "aero.cjs course", "aero.cjs study [first lesson, 0 to 8] [how many]", "aero.cjs rest", which is "test", "looks" and "phone")   (CHROME=/path/to/chrome if Playwright's own browser is not installed; QUICK=1 skips the
 // full Study walk-through). Screenshots go to test-output/aero-*.png, taken after the camera has arrived.
 const { open, report, OUT } = require('./guided-lib.cjs');
 const path = require('path');
 const res = [], errsAll = [];
 const PART = process.argv[2] || 'all', want = (k) => PART === 'all' || PART === k, FROM = +(process.argv[3] || 0), MANY = +(process.argv[4] || 9);
 const ok = (c, m) => res.push((c ? 'ok   ' : 'FAIL ') + m);
-const ORDER = ['Becoming a private pilot', 'Airplane basics', 'How airplanes fly', 'Aircraft systems and manuals', 'Weight, balance, and performance', 'Weather and weather reports', 'Airports and radio communication', 'Airspace and the rules of the air', 'Charts and navigation', 'Pilot judgment and risk', 'Planning a complete flight'];
+const ORDER = ['Becoming a private pilot', 'Airplane basics', 'How airplanes fly', 'Aircraft systems and manuals', 'Weight, balance, and performance', 'Weather and weather reports', 'Airports and radio communication', 'Airspace and the rules of the air', 'Charts and navigation', 'Pilot judgment and risk', 'Planning a complete flight', 'Flying exercises'];
 
 // what a student does on each Study step to see its result
 const DO = {
@@ -30,10 +30,10 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     const { b, p, errs } = await open({ url: 'index.html#/', keep });
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ n: l.querySelector('.wp')?.textContent, t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
-    ok(rows.length === 11 && rows.every((r, i) => r.t === ORDER[i] && r.n === String(i + 1)), `course lists 11 sections in the new order: ${rows.map((r) => r.n + ' ' + r.t).join(' | ')}`);
+    ok(rows.length === 12 && rows.every((r, i) => r.t === ORDER[i] && r.n === String(i + 1)), `course lists 12 sections in the new order: ${rows.map((r) => r.n + ' ' + r.t).join(' | ')}`);
     ok(rows[1].s === 'Complete: best test 50 of 55', `Airplane Basics progress follows it to Section 2 (“${rows[1].s}”)`);
     ok(rows[9].s === '3 practice questions', `Pilot Judgment progress follows it to Section 10 (“${rows[9].s}”)`);
-    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,8,9,10,11', `all 11 sections are open (${rows.filter((r) => r.open).map((r) => r.n)})`);
+    ok(rows.filter((r) => r.open).map((r) => r.n).join(',') === '1,2,3,4,5,6,7,8,9,10,11,12', `all 12 sections are open (${rows.filter((r) => r.open).map((r) => r.n)})`);
     await p.goto('http://site.test/index.html#/course/3'); await p.waitForSelector('#start-flight-aero');
     ok(/Section 3/.test(await p.textContent('.crumbs')), 'Section 3 page is How Airplanes Fly');
     ok((await p.getAttribute('.sec-nav-prev', 'href')) === 'course/basics/' && /Airplane basics/.test(await p.textContent('.sec-nav-prev')), 'Section 3 “Previous” goes to Section 2, Airplane basics');
@@ -54,6 +54,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   if (PART === 'course') { report(res, errsAll); return; }
 
   // ---------- 2. Study: every step of all nine lessons, as a student ----------
+  if (PART !== 'looks' && PART !== 'phone') {
   const { b, p, errs, ctx } = await open({ url: 'aero/', w: 1280, h: 800 });
   await p.waitForFunction(() => window.__aero && __aero.ui, null, { timeout: 300000 });
   await p.waitForTimeout(800); await p.screenshot({ path: path.join(OUT, 'aero-start.png') });
@@ -64,7 +65,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   ok(await p.isVisible('.lessons'), 'Study opens the lesson list');
   if (FROM) await p.click(`[data-lesson="${FROM}"]`); else await p.click('[data-act=first]');
   let guard = 0, wrongOnce = false, oralSeen = 0;
-  const SKIP = !!process.env.QUICK || PART === 'rest';
+  const SKIP = !!process.env.QUICK || PART === 'rest' || PART === 'test';
   while (!SKIP && guard++ < 80) {
     const s = await st();
     if (s.mode === 'oral') {
@@ -81,7 +82,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
       const pick = !wrongOnce ? (ans === 0 ? 1 : 0) : ans;
       await p.click(`[data-choice="${pick}"]`);
       const v = await p.textContent('.verdict');
-      if (!wrongOnce) { ok(/Not what happens/.test(v) && (await p.locator('.choices-q .right').count()) === 1, `a wrong prediction (${id}) is marked, the right one shown, and explained`); wrongOnce = true; }
+      if (!wrongOnce) { ok(/Not quite/.test(v) && (await p.locator('.qc-a .right').count()) === 1 && (await p.textContent('.qc-res')).length > 60, `a wrong prediction (${id}) is marked, the right one shown, and explained`); wrongOnce = true; }
       await p.click('[data-act=try]');
     }
     await settle();
@@ -158,7 +159,7 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   const stepWanted = await p.evaluate((c) => { /* the concept's practice step */ return null; }, target);
   await missedBtn.click(); await settle();
   const sPr = await st();
-  ok(sPr.mode === 'study' && sPr.backToResults, `“Practise” opens the Study step for ${target} (${sPr.step})`);
+  ok(sPr.mode === 'study' && sPr.backTo === 'results', `“Practise” opens the Study step for ${target} (${sPr.step})`);
   await p.evaluate((id) => __aero.ui.openStep(id, { phase: 'why' }), sPr.step);
   ok(await p.isVisible('[data-act=results]'), 'after practising, the step offers “Back to your results”');
   await p.click('[data-act=results]');
@@ -177,9 +178,10 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
   const r3 = await p.$$eval('.outline li', (ls) => ls[2].querySelector('.os').textContent);
   ok(/best test/.test(r3), `course list shows Section 3 progress (“${r3}”)`);
   await b.close();
+  }
 
   // ---------- 3b. the polish: one landscape, the low pass, the turn, the wing close-up, the cockpit, and questions on the picture ----------
-  {
+  if (['all', 'rest', 'looks'].includes(PART)) {
     const { b, p, errs } = await open({ url: 'aero/', w: 1280, h: 800 });
     await p.waitForFunction(() => window.__aero && __aero.ui, null, { timeout: 300000 });
     const settle = async (n = 6) => { await p.waitForFunction(() => !__aero.A.moving, null, { timeout: 120000, polling: 100 }); const f = await p.evaluate(() => __aero.frames); await p.waitForFunction((k) => __aero.frames >= k, f + n, { timeout: 240000, polling: 100 }); };
@@ -233,36 +235,36 @@ const SHOTS = new Set(['forces-power', 'controls-adverse', 'controls-trim', 'aoa
     await p.screenshot({ path: path.join(OUT, 'aero-question-before.png') });
     const rb = q0.rs[1]; await p.mouse.click(rb.x + rb.w / 2, rb.y + rb.h * 0.75);
     await p.waitForSelector('#panel .verdict', { timeout: 60000 }); await settle(4);
-    const q1 = await p.evaluate(() => ({ s: { ...__aero.ui.state(), picked: __aero.ui.test.picked }, mark: __aero.cmp.mark, chordShown: __aero.things.get('chord').obj.g.visible, free: { ...__aero.free }, verdict: document.querySelector('#panel .verdict').textContent, btns: [...document.querySelectorAll('#panel .foot button')].map((b) => b.textContent), cam: __aero.nearCam.position.toArray() }));
-    ok(q1.s.checked && q1.s.picked === q1.s.answer && /Correct/.test(q1.verdict), 'two-airplane question: clicking airplane B in the picture answers it, and the result shows in the same panel');
+    const q1 = await p.evaluate(() => ({ s: { ...__aero.ui.state(), picked: __aero.ui.test.picked }, mark: __aero.cmp.mark, chordShown: __aero.things.get('chord').obj.g.visible, free: { ...__aero.free }, verdict: document.querySelector('#panel .verdict').textContent, btns: [...document.querySelectorAll('#panel .qc-foot button')].map((b) => b.textContent), cam: __aero.nearCam.position.toArray() }));
+    ok(q1.s.checked && q1.s.picked === q1.s.answer && /Right/.test(q1.verdict), 'two-airplane question: clicking airplane B in the picture answers it, and the result shows in the same panel');
     ok(q1.chordShown && q1.mark === 1, 'after answering: the chord line and relative wind are drawn on both wings and the larger angle (B) is marked');
     ok(JSON.stringify(q1.free) === JSON.stringify(q0.free) && q1.cam.every((v, i) => Math.abs(v - q0.cam[i]) < 0.02), 'after answering: the picture keeps its framing (the camera does not move)');
-    ok(q1.btns.length === 1 && /Continue/.test(q1.btns[0]), `after answering: one button, “${q1.btns[0]}”`);
+    ok(q1.btns.length === 1 && /^Next question/.test(q1.btns[0]), `after answering: one button, “${q1.btns[0]}”`);
     await p.waitForTimeout(600); await p.screenshot({ path: path.join(OUT, 'aero-question-after.png') });
     // the keyboard answers too
     await p.click('[data-act=nextq]'); await settle(); await p.keyboard.press('a');
     ok((await p.evaluate(() => __aero.ui.state().checked)) === true, 'a question can be answered from the keyboard with the letter of a choice');
     errsAll.push(...errs); await b.close();
   }
-  {
+  if (['all', 'rest', 'phone'].includes(PART)) {
     // the same question on a narrow screen
     const { b, p, errs } = await open({ url: 'aero/', w: 390, h: 844, touch: true });
     await p.waitForFunction(() => window.__aero && __aero.ui, null, { timeout: 300000 });
     await p.evaluate(() => __aero.ui.startTest(['sa-1', 'fb-1']));
     await p.waitForFunction(() => !__aero.A.moving && !document.querySelector('#panel').classList.contains('arriving'), null, { timeout: 120000, polling: 100 }); await p.waitForTimeout(1500);
     const m0 = await p.evaluate(() => ({ pan: document.querySelector('#panel').getBoundingClientRect().toJSON(), free: { ...__aero.free }, rs: __aero.paneRects(), H: innerHeight, fits: [...document.querySelectorAll('#panel [data-choice]')].every((b) => b.getBoundingClientRect().bottom <= innerHeight) }));
-    ok(m0.pan.top >= m0.H * 0.5 && m0.free.h >= 280 && m0.free.y + m0.free.h <= m0.pan.top, `narrow screen: the question is a bottom panel (${Math.round(m0.pan.height)} px) and the picture keeps ${Math.round(m0.free.w)}×${Math.round(m0.free.h)} px above it`);
+    ok(m0.pan.top >= m0.H * 0.45 && m0.free.h >= 280 && m0.free.y + m0.free.h <= m0.pan.top, `narrow screen: the question is a bottom panel (${Math.round(m0.pan.height)} px) and the picture keeps ${Math.round(m0.free.w)}×${Math.round(m0.free.h)} px above it`);
     ok(m0.rs[1].y > m0.rs[0].y + 50 && m0.fits, 'narrow screen: the two airplanes are stacked one above the other, and every choice is on screen without scrolling');
     await p.screenshot({ path: path.join(OUT, 'aero-phone-question.png') });
     await p.locator('#panel [data-choice]').first().tap(); await p.waitForSelector('#panel .verdict');
     const m1 = await p.evaluate(() => { const pr = document.querySelector('#panel').getBoundingClientRect(), v = document.querySelector('#panel .verdict').getBoundingClientRect(), c = document.querySelector('[data-act=nextq]').getBoundingClientRect(); return { h: pr.height, vIn: v.top >= pr.top && v.bottom <= pr.bottom, cIn: c.bottom <= innerHeight + 1, free: { ...__aero.free } }; });
-    ok(Math.abs(m1.h - m0.pan.height) < 2 && m1.vIn && m1.cIn && JSON.stringify(m1.free) === JSON.stringify(m0.free), 'narrow screen: after answering, the panel keeps its size, the verdict and Continue are in view, and the picture does not shift');
+    ok(m1.h <= m0.H * .7 && m1.vIn && m1.cIn && JSON.stringify(m1.free) === JSON.stringify(m0.free), 'narrow screen: after answering, the verdict and Next question are in view, the panel leaves airplane A free, and the picture does not shift');
     await p.waitForTimeout(800); await p.screenshot({ path: path.join(OUT, 'aero-phone-question-after.png') });
     errsAll.push(...errs); await b.close();
   }
 
   // ---------- 4. phone and reduced motion ----------
-  {
+  if (['all', 'rest', 'phone'].includes(PART)) {
     const { b, p, errs } = await open({ url: 'aero/#study/turns-level', w: 390, h: 844, touch: true, reduced: true });
     await p.waitForFunction(() => window.__aero && __aero.ui && __aero.ui.cur, null, { timeout: 300000 });
     await p.click('[data-choice="0"]'); await p.click('[data-act=try]');

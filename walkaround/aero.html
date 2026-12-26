@@ -1,6 +1,7 @@
 <title>How Airplanes Fly | Section 3</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
+<link rel="stylesheet" href="../assets/question.css">
 <style>
 /* Section 3, How Airplanes Fly. Same voice and placards as Airplane Basics: the airplane fills the window, one panel
    on the right (a bottom sheet on a phone) holds the lesson, and the few things a step needs sit around the airplane:
@@ -38,14 +39,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .meter i{display:block;height:100%;background:var(--blue)}
 .stage-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:5px;padding:2px 7px;margin-top:4px}
 .stage-tag.try{background:#FF5E1A}.stage-tag.why{background:var(--ok)}
-.qtext{font-size:16.5px!important;line-height:1.45!important;font-weight:700}
-.choices-q{display:grid;gap:7px;margin-top:10px}
-.choices-q button{text-align:left;font-weight:400;font-size:14.5px;min-height:44px;padding:9px 12px;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
-.choices-q button b{flex:none;width:20px}
-.choices-q button[aria-pressed=true]{background:rgba(29,95,168,.14);border-color:var(--blue);color:var(--ink);box-shadow:inset 3px 0 0 var(--blue)}
-.choices-q button.right{background:rgba(30,122,70,.12);border-color:var(--ok)}
-.choices-q button.wrong{background:rgba(179,38,30,.1);border-color:var(--no)}
-.choices-q button:disabled{cursor:default;opacity:1}
 .verdict{font-weight:700}
 .verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
 .watch{margin-top:10px!important;padding:9px 11px;border-radius:8px;background:rgba(255,94,26,.07);border-left:3px solid var(--mag);font-size:14px!important}
@@ -78,33 +71,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .result-list a,.result-list button{display:block;text-align:left;font-weight:400;font-size:13.5px}
 #panel .score{font-size:30px;font-weight:700;margin:4px 0 0;line-height:1.1}
 .cond-in{display:none;font-size:12.5px!important}
-/* a Test question: compact, one action to answer, the result in the same panel */
-.qhead{display:flex;align-items:center;gap:10px}
-.qhead .eyebrow{margin:0!important;white-space:nowrap}
-.qhead .eyebrow span{font-weight:400;color:var(--muted)}
-.dots{display:flex;gap:4px;flex:1;flex-wrap:wrap;align-items:center;min-width:0}
-.dots .meter{flex:1;margin:0}
-.dots>i{width:7px;height:7px;border-radius:50%;background:rgba(30,35,38,.16)}
-.dots>i.ok{background:var(--ok)}.dots>i.no{background:var(--no)}
-.dots>i.now{background:#fff;box-shadow:0 0 0 2px var(--blue)}
-.qhead .quit{font-size:12px;min-height:30px;padding:4px 9px;font-weight:600}
-.qbody{transition:opacity .25s}
-#panel.arriving .qbody{opacity:0;pointer-events:none}
-#panel.qmode .qtext{margin-top:12px!important}
-.qhint{font-size:12.5px!important;color:var(--blue);margin-top:4px!important;font-weight:600}
-#panel.qmode .choices-q{gap:8px;margin-top:12px}
-#panel.qmode .choices-q button{min-height:48px;padding:10px 12px;border-width:1.5px;align-items:center;transition:background .12s,border-color .12s}
-#panel.qmode .choices-q button:not(:disabled):hover{border-color:var(--blue);background:rgba(29,95,168,.07)}
-#panel.qmode .choices-q button:focus-visible{outline:3px solid #F2A900;outline-offset:2px;border-color:var(--blue)}
-#panel.qmode .choices-q button b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:rgba(30,35,38,.08)}
-#panel.qmode .choices-q button.right b{background:var(--ok);color:#fff}
-#panel.qmode .choices-q button.wrong b{background:var(--no);color:#fff}
-#panel.qmode .choices-q button.dim:disabled{opacity:.55}
-.choices-q button em{margin-left:auto;flex:none;padding-left:8px;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ok)}
-.choices-q button.wrong em{color:var(--no)}
-.qresult{margin-top:12px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid rgba(30,35,38,.12)}
-#panel .qresult p{margin:6px 0 0;font-size:14px;line-height:1.5}
-#panel .qresult .verdict{margin:0;font-size:15px}
+/* a question: ../assets/question.css; its answers wait until the camera shows the picture they are about */
+#panel.arriving :is(.qc-a,.qc-do){opacity:0;pointer-events:none}
+#panel :is(.qc-a,.qc-do){transition:opacity .25s}
 /* start card */
 #start{left:max(14px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 28px));padding:18px 20px 20px;z-index:6}
 #start h2{margin:0;font-size:23px;line-height:1.15}
@@ -167,13 +136,9 @@ svg .pick.on .hit{stroke:rgba(168,35,110,.25)}
   #inset.big{left:8px!important;right:8px!important;width:auto!important;cursor:zoom-out;z-index:8}
   #inset.big::after{content:'Tap to make smaller'}
   .cond-in{display:block!important}
-  #panel.qmode{max-height:min(46vh,430px)}
   body.qm #title p{display:none}
   body.qm #title{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
   body.qm #seatbtn{margin-top:0}
-  #panel.qmode .qtext{font-size:15px!important;margin-top:8px!important}
-  #panel.qmode .choices-q{gap:6px;margin-top:8px}
-  #panel.qmode .choices-q button{min-height:44px;padding:7px 10px;font-size:14px}
   #panel.qmode .cond-in{font-size:11.5px!important;margin-top:6px!important;color:var(--muted)}
   .foot{margin:12px -14px 0;padding:8px 14px 12px}
   #inset{width:var(--iw,min(300px,calc(100vw - 230px)));padding:4px}
@@ -203,13 +168,6 @@ html .watch{background:rgba(255,94,26,0.1)}
 html .know{background:rgba(21,122,67,0.09)}
 html .oral{background:rgba(21,101,168,0.1)}
 html .stage-tag{color:#fff}html .stage-tag.try{color:#14181B}
-html .dots>i{background:rgba(16,44,68,0.16)}
-html .dots>i.now{background:#FFFFFF}
-html .choices-q button[aria-pressed=true]{background:rgba(21,101,168,0.16)}
-html #panel.qmode .choices-q button:not(:disabled):hover{background:rgba(21,101,168,0.1)}
-html #panel.qmode .choices-q button b{background:rgba(16,44,68,0.08)}
-html #panel.qmode .choices-q button.right b,html #panel.qmode .choices-q button.wrong b{color:#FFFFFF}
-html .qresult{background:rgba(16,44,68,0.04);border-color:var(--line)}
 html button.primary:disabled{background:#DFE6EA;border-color:#DFE6EA;color:var(--muted)}
 html .g{background:rgba(255,255,255,0.85);border-color:var(--line)}
 html .g.alert{background:rgba(179,38,30,0.16)}

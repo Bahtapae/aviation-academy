@@ -31,7 +31,7 @@ function make() {
   function show(c) { stopRun(); live = null; own = c.sample || null; $('.s3-fly').hidden = $('.s3-pads').hidden = true; cfg = c; caption(null); $('.s3-hud').innerHTML = (c.hud || []).map((k) => `<div data-k="${k}"><dt>${HUD[k][0]}</dt><dd></dd></div>`).join(''); root.classList.toggle('has-pan', !!c.panel); root.classList.toggle('pan-only', !!c.panel?.big); root.classList.toggle('pan-one', !c.panel?.big && typeof c.panel?.only === 'string'); pan.hidden = !c.panel; root.classList.remove('flying');
     F = c.flight ? flight(c.flight, c.opt) : null; t = F ? M(c.at ?? c.from ?? 0) : 0; if (failed) { still(); hud(); panel(); } bar.hidden = !(F && c.bar !== false && (c.from != null || c.to != null)); size(); if (V) apply(); wake(); return api; }
   function apply() {
-    const c = cfg; V.setGround(c.ground || 'practice', c.wind || [0, 0]); V.clear(); V.setSize(c.size || 1); V.fog(c.fog || 0); setView(c.view || 'chase', c.v); V.windOn(c.windy && c.wind?.[1] ? { at: null, span: 900, up: 60, ...(c.windy === true ? {} : c.windy) } : null);
+    const c = cfg; V.setGround(c.ground || 'practice', c.wind || [0, 0]); V.clear(); V.setSize(c.size || 1); V.fog(c.fog || 0); V.fire(c.fire || null); V.other(c.other || null); setView(c.view || 'chase', c.v); V.windOn(c.windy && c.wind?.[1] ? { at: null, span: 900, up: 60, ...(c.windy === true ? {} : c.windy) } : null);
     for (const [i, r] of (c.rings || []).entries()) V.ring('ring' + i, r[0], r[1], r[2] || {}); for (const [i, l] of (c.lines || []).entries()) V.line('line' + i, l[0], l[1] || {}); for (const [k, x] of Object.entries(c.tags || {})) V.tag(k, x[0], x[1], x[2] || ''); views(); if (c.make) c.make(V, api); frame(0, true);
   }
   function setView(m, v = {}) { Object.assign(V.view, { yaw: 0, tilt: 0, zoom: 1, d: 1, lift: 0, lean: 16, c: null, h: 1400, sp: -7, sy: 4, p: null, t: null, follow: false, fov: 46, ...v, mode: m }); V.smooth.hdg = null; root.dataset.view = m; }
@@ -39,11 +39,11 @@ function make() {
   const caption = (s) => { cap.hidden = !s; if (s && cap.textContent !== s) cap.textContent = s; };
   function hud(q = sample()) { if (!q) return; for (const d of $('.s3-hud').children) { const k = d.dataset.k, f = HUD[k][1](q); if (d.lastElementChild.textContent !== f) d.lastElementChild.textContent = f; } }
   function panel(q = sample()) { if (pan.hidden || !q || !pan.width) return; const g = pan.getContext('2d'), o = typeof cfg.panel === 'object' ? cfg.panel : {}; g.clearRect(0, 0, pan.width, pan.height); if (typeof o.only === 'string') { const R = Math.min(pan.width, pan.height) / 2; gaugeAt(g, o.only, pan.width / 2, pan.height / 2, R * .9, q); return; } const w = Math.min(pan.width, pan.height * 1.5); drawPanel(g, (pan.width - w) / 2, (pan.height - w / 1.5) / 2, w, q, { bg: null, ...o }); }
-  const sample = () => (live ? live.sample : own || (F ? F.at(t) : null));
+  const sample = () => { const q = live ? live.sample : own || (F ? F.at(t) : null); return q && cfg?.over && !live ? { ...q, ...cfg.over } : q; };   // over: what the flight does not have (an engine that stands still)
 
   // ---- the clock
   function wake() { if (!raf && !manual) { last = performance.now(); raf = requestAnimationFrame(loop); } }
-  function loop(now) { raf = 0; const dt = Math.min(.1, (now - last) / 1000); last = now; if (!root.isConnected) return; step(dt); if (run || live || (cfg?.windy && !RM()) || cfg?.fog) raf = requestAnimationFrame(loop); }
+  function loop(now) { raf = 0; const dt = Math.min(.1, (now - last) / 1000); last = now; if (!root.isConnected) return; step(dt); if (run || live || ((cfg?.windy || cfg?.fire) && !RM()) || cfg?.fog) raf = requestAnimationFrame(loop); }
   function step(dt) {
     clock += dt; if (live) live.step(dt); if (run) { t = Math.min(run.to, t + dt * run.rate); if (run.each) run.each(t); if (t >= run.to - 1e-6) { const r = run; if (r.loop) { t = r.from; } else { run = null; ui(); r.ok(); } } }
     frame(dt);
@@ -63,7 +63,7 @@ function make() {
   gl.addEventListener('wheel', (e) => { if (!V || !e.ctrlKey && !gl.matches(':focus')) return; e.preventDefault(); V.view.zoom = Math.min(3, Math.max(.5, V.view.zoom * Math.exp(-e.deltaY * .001))); V.touch(); wake(); }, { passive: false });
 
   const api = { root, load, show, play, stop: stopRun, size, wake, caption, hud, mount(into) { into.replaceChildren(root); into.classList.add('is3d'); load(); size(); return api; }, get V() { return V; }, get F() { return F; }, get t() { return t; }, set t(v) { t = M(v); wayT = -1; frame(0, true); }, get failed() { return failed; }, get running() { return !!run; }, get cfg() { return cfg; }, M,
-    setLive(l) { stopRun(); live = l; root.classList.toggle('flying', !!l); wake(); }, get live() { return live; }, $, setView: (m, v) => { if (V) { setView(m, v); wake(); } },
+    setLive(l) { stopRun(); live = l; root.classList.toggle('flying', !!l?.pads); wake(); }, get live() { return live; }, $, setView: (m, v) => { if (V) { setView(m, v); wake(); } },
     // a picture that follows a slider: the airplane as it stands, without a flight
     set(q) { own = { ...(own || (F ? F.at(t) : {})), ...q }; frame(0, true); wake(); },
     // for the tests: the page's clock stands still, and the test moves it

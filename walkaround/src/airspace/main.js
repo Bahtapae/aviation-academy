@@ -6,6 +6,8 @@
 //   #test, #test/results                               the 30-question test (test.js)
 // Every Study step and Test question is a "scene" (BANK-FORMAT.md): applyScene moves both views to it and jumps the
 // Cessna there along an arc.
+import { Q } from './ui-common.js';
+import { picBar } from '../qpic.js';
 import { REGION } from './geo.js';
 import { createChart } from './chart.js';
 import { infoFor, KIND } from './info.js';
@@ -100,9 +102,9 @@ function safeTop() {
 }
 function clearExtras() {
   st.show = null; st.cur = null; hover(null);
-  chart.setRoute?.(null); chart.setMark?.(null);
+  chart.setRoute?.(null); chart.setMark?.(null); chart.setAirway?.(null);
   const S = st.scene; if (!S) return;
-  S.setClouds?.([]); S.setVis?.(null); S.setRoute?.(null); S.setClearance?.(null); S.setMood?.('day'); S.setJet?.(null);
+  S.setClouds?.([]); S.setVis?.(null); S.setRoute?.(null); S.setClearance?.(null); S.setMood?.('day'); S.setJet?.(null); S.setShow?.(null);
 }
 // night look for a scene: its own `mood`, or from its clock time (8 PM to 6 AM)
 function moodOf(sc) {
@@ -127,13 +129,14 @@ function applyScene(sc = {}, { animate = true, hi = null, ev = null } = {}) {
   chart.setView(vb, { animate: anim });
   chart.setPlane(plane);
   chart.setRoute?.(sc.route || null, { label: sc.routeLabel ?? true }); chart.setMark?.(sc.mark || null);
+  chart.setAirway?.([].concat(sc.things || []).find((q) => q.airway) || null);
   $('#chart-h').textContent = piece.id === 'all' && !sc.view ? 'The sectional chart' : `The chart: ${SHORT[piece.id] || piece.title}`;
   const S = st.scene;
   if (S) {
     S.resize?.(); S.setSafe?.(safeTop());
     S.setView(sc.pose || piece.id, { animate: anim });
     S.setPlane(plane, { animate: anim });   // after setView, which would fly the piece's own airplane
-    S.setClouds?.(sc.clouds || []); S.setVis?.(sc.vis ?? null); S.setRoute?.(sc.route || null); S.setMood?.(moodOf(sc), { animate: anim }); S.setJet?.(sc.jet || null);
+    S.setClouds?.(sc.clouds || []); S.setVis?.(sc.vis ?? null); S.setRoute?.(sc.route || null); S.setMood?.(moodOf(sc), { animate: anim }); S.setJet?.(sc.jet || null); S.setShow?.(sc.things || null, sc.calm);
   }
   st.show = (sc.show && sc.show[0]) || null;
   if (ev) evidence(ev); else { select(hi); S?.setClearance?.(null); }
@@ -141,7 +144,8 @@ function applyScene(sc = {}, { animate = true, hi = null, ev = null } = {}) {
 }
 const light = (id) => select(id || null);
 // after Check: the airspace the answer is about, and in 3D the cloud distances when the question has them
-function evidence(ev) { if (st.cur) st.cur.ev = ev || null; select(ev?.hi || null); st.scene?.setClearance?.(ev?.clear || null); const j = st.cur?.sc.jet; if (j) st.scene?.setJet?.({ ...j, you: ev?.you || null }); }
+function evidence(ev) { if (st.cur) st.cur.ev = ev || null; select(ev?.hi || null); st.scene?.setClearance?.(ev?.clear || null); const j = st.cur?.sc.jet; if (j) st.scene?.setJet?.({ ...j, you: ev?.you || null });
+  const T = st.cur?.sc.things; if (T || ev?.things) st.scene?.setShow?.([...(T || []), ...(ev?.things || [])], st.cur.sc.calm); }
 
 // ---------------------------------------------------------------- modes and the address
 const store = createStore();
@@ -173,14 +177,14 @@ function route() {
   else { setMode('explore'); openPiece(PIECES.some((p) => p.id === h) ? h : h === 'explore' ? st.piece : 'all', { animate: !first }); }
 }
 window.addEventListener('hashchange', route);
-// keys in Study and Test: 1/2/3 (or a/b/c) pick a choice, Enter checks or moves on (unless a button or link has focus)
+// keys in Study and Test: A B C (or 1 2 3) picks an answer (qcard.js), Enter moves on (unless a button or link has focus)
+Q.keys();
+picBar();
 document.addEventListener('keydown', (e) => {
   if (st.mode === 'explore' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
   if (t.closest?.('input,textarea,select,[contenteditable]')) return;
-  const choice = t.closest?.('.choices-q button');
-  if (e.key === 'Enter' && choice && choice.getAttribute('aria-pressed') !== 'true') return;   // Enter on a choice picks it
-  if (e.key === 'Enter' && !choice && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]')) return;
+  if (e.key === 'Enter' && t.closest?.('button,a,#chart,[role="button"],[tabindex="0"]')) return;
   if (e.key !== 'Enter' && t.closest?.('#chart')) return;
   if ((st.mode === 'study' ? study : test).key(e)) e.preventDefault();
 });
@@ -207,8 +211,8 @@ async function start3d() {
 window.__as = {
   chart, st, select, openPiece, setTower, setTfr, applyScene, evidence, ready: false, KIND, store, content: { BANK, PARTS },
   get mode() { return st.mode; },
-  study: { open: (n) => go('study/' + n), home: () => go('study'), step: () => study.state(), next: study.next, back: study.back, more: study.more, pick: study.pick, check: study.check, clue: study.clue },
-  test: { start: test.start, answer: test.answer, pick: test.pick, check: test.check, next: test.next, state: test.state },
+  study: { open: (n) => go('study/' + n), home: () => go('study'), step: () => study.state(), next: study.next, back: study.back, more: study.more, pick: study.pick, clue: study.clue, go: study.go },
+  test: { start: test.start, answer: test.answer, pick: test.pick, stop: test.stop, resume: test.resume, next: test.next, state: test.state },
 };
 document.body.dataset.mode = 'explore';
 route();

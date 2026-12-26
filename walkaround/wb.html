@@ -1,6 +1,7 @@
 <title>Weight, Balance and Performance | Section 5</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
+<link rel="stylesheet" href="../assets/question.css">
 <style>
 /* Section 5, Weight, Balance and Performance. Same voice and placards as Sections 3 and 4: the parked Cessna fills the
    top of the window; the lesson or question sits in the panel on the right; the workspace dock under the airplane
@@ -8,6 +9,7 @@
    phone the airplane stays on top and everything else scrolls in one sheet. */
 :root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.94);--muted:#46525B;--ok:#1E7A46;--no:#B3261E;--amber:#B86E00;
   --front:#1D5FA8;--rear:#7A4DB3;--b1:#0E7F5C;--b2:#C25E0C;--fuel:#2F8FD8;--pw:min(420px,calc(100vw - 28px))}
+body:has(#panel .qc){--pw:min(480px,40vw)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#C7D6E2;color:var(--ink);font:15px/1.45 "Archivo",system-ui,sans-serif;overflow:hidden}
@@ -46,47 +48,28 @@ input[type=number],input[type=text],select{font:inherit;font-size:14px;padding:6
 .steps button{width:100%;min-height:26px;padding:2px;font-size:10.5px;border-radius:6px;color:var(--muted);background:rgba(30,35,38,.05);border:1px solid rgba(30,35,38,.08)}
 .steps button.done{color:var(--ok);background:rgba(30,122,70,.08);border-color:rgba(30,122,70,.25)}
 .steps button.now{color:#fff;background:var(--blue);border-color:var(--blue)}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:5px;padding:2px 7px;margin-top:2px}
-.tag.worked{background:#16467C}.tag.guided{background:#FF5E1A}.tag.solo{background:#5B3A8E}.tag.judge{background:var(--ok)}.tag.see{background:#46525B}.tag.predict{background:var(--amber)}.tag.final{background:#1E2326}
+.tag{display:block;font-size:13px;font-weight:700;color:var(--blue);margin-top:4px}
 .body p:first-child{margin-top:4px}
 .term{font:inherit;font-weight:700;color:var(--blue);background:rgba(29,95,168,.08);border:0;border-bottom:2px solid rgba(29,95,168,.45);border-radius:3px;padding:0 3px;min-height:0;cursor:help;display:inline}
 .defs{margin-top:10px;padding:8px 10px;border-radius:9px;background:rgba(29,95,168,.06);border-left:3px solid var(--blue)}
 .defs p{margin:3px 0 0!important;font-size:13px!important}
 .defs b{color:var(--blue)}
+.defs summary{cursor:pointer;font-weight:650;font-size:14px}
 .calc{margin-top:10px;display:grid;gap:4px}
 .calc button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;font-weight:400;font-size:13.5px;min-height:34px;padding:6px 9px;background:#fff;border-color:rgba(30,35,38,.12)}
 .calc button b{font-variant-numeric:tabular-nums;color:var(--ink)}
 .calc button small{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
 .calc button.on{border-color:var(--mag);box-shadow:inset 3px 0 0 var(--mag);background:rgba(255,94,26,.05)}
 .calc .res{font-weight:700;background:rgba(30,122,70,.07);border-color:rgba(30,122,70,.3)}
-.ask{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid rgba(30,35,38,.14)}
-.taskbox{margin:0 0 8px;padding:10px 12px;border-radius:8px;background:#fff4d6;border:1.5px solid #e5b54a}.taskbox .tl{display:block;font-size:12.5px;font-weight:800;color:#7a5200;margin-bottom:3px}.taskbox .tq{margin:0!important;font-size:14.5px!important;font-weight:700;line-height:1.35;color:var(--ink)}.taskbox small{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:#5a4a1e}
-.ask>.taskbox:first-child{margin-top:0}.ask.task .taskbox:only-child{margin-bottom:0}
-.ask>p:first-child{margin-top:0!important;font-weight:700}
+.ask{margin-top:10px}
+.ask+.ask{margin-top:20px;padding-top:4px;border-top:1px solid var(--line)}
 .ask .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .ask .row input{width:auto;flex:1 1 110px;font-variant-numeric:tabular-nums}
 .ask .row .unit{font-size:13px;color:var(--muted);font-weight:700}
 .ask .hint{font-size:12.5px!important;color:var(--muted)}
-.clues{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
-.clues li{font-size:13px;padding:6px 9px;border-radius:7px;background:rgba(255,94,26,.06);border-left:3px solid var(--mag)}
-.verdict{font-weight:700;margin:8px 0 0}
-.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
 .sol{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:3px}
 .sol li{font-size:13px;line-height:1.45;padding:4px 8px;border-radius:6px;background:rgba(30,35,38,.04);font-variant-numeric:tabular-nums}
 .sol li.key{background:rgba(30,122,70,.08);font-weight:700}
-.choices{display:grid;gap:7px;margin-top:10px}
-.choices button{text-align:left;font-weight:400;font-size:14px;min-height:44px;padding:9px 12px;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
-.choices button b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(30,35,38,.08)}
-.choices button[aria-pressed=true]{background:rgba(29,95,168,.12);border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
-.choices button.right{background:rgba(30,122,70,.12);border-color:var(--ok)}
-.choices button.right b{background:var(--ok);color:#fff}
-.choices button.wrong{background:rgba(179,38,30,.1);border-color:var(--no)}
-.choices button.wrong b{background:var(--no);color:#fff}
-.choices button:disabled{cursor:default;opacity:1}
-.choices button em{flex:none;margin-left:auto;padding-left:8px;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ok)}
-.choices button.wrong em{color:var(--no)}
-.know{margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(30,122,70,.08);border-left:3px solid var(--ok);font-size:13.5px}
-.know b{color:var(--ok)}
 .warnbox{margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(179,38,30,.07);border-left:3px solid var(--no);font-size:13.5px}
 .flag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:#F1F4F5;color:#7A4A21;vertical-align:1px}
 .flag.v{background:#E3F0E8;color:#1E5A36}
@@ -118,14 +101,6 @@ input[type=number],input[type=text],select{font:inherit;font-size:14px;padding:6
 .chips button.right{border-color:var(--ok);background:rgba(30,122,70,.1)}
 .chips button.wrong{border-color:var(--no);background:rgba(179,38,30,.08)}
 /* Test */
-.qhead{display:flex;align-items:center;gap:10px}
-.dots{display:flex;gap:3px;flex:1;flex-wrap:wrap;align-items:center}
-.dots>i{width:7px;height:7px;border-radius:50%;background:rgba(30,35,38,.16)}
-.dots>i.ok{background:var(--ok)}.dots>i.no{background:var(--no)}
-.dots>i.now{background:#fff;box-shadow:0 0 0 2px var(--blue)}
-.qtext{font-size:16px!important;line-height:1.45!important;font-weight:700}
-.qmeta{font-size:11.5px!important;color:var(--muted)}
-.qresult{margin-top:12px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid rgba(30,35,38,.12)}
 #panel .score{font-size:30px;font-weight:700;margin:4px 0 0;line-height:1.1}
 .result-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
 .result-list li{font-size:13px;padding:6px 9px;border-radius:7px;background:rgba(30,35,38,.04)}
@@ -349,7 +324,6 @@ button.lbl.wrong{background:var(--no);border-color:var(--no);color:#fff}
 /* ---------- added with the page logic ---------- */
 .intro{font-size:13.5px!important;color:var(--muted)}
 .why{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.4}
-.choices button.right .why,.choices button.wrong .why{color:var(--ink)}
 .hint{font-size:12.5px!important;color:var(--muted)}
 .btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .undorow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -411,17 +385,16 @@ button.lbl.on{background:var(--blue);color:#fff}
 #book .kind{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;background:#F1F4F5;color:#7A4A21}
 #book .kind.q{background:#E7EEF7;color:#16467C}
 #book .applies{display:block}
-.qresult .sol{margin-top:8px}
-.qresult .src{margin-top:8px!important}
 @media (max-width:1100px) and (min-width:761px){ #dock{grid-template-columns:1fr} #dock .slot.right{display:none} #dock.solo-right .slot.left{display:none} #dock.solo-right .slot.right{display:flex} .swap{display:inline-block!important} }
 .swap{display:none!important}
 @media (max-width:760px){
-  :root{--pw:auto}
+  :root,body:has(#panel .qc){--pw:auto}
   #title{max-width:calc(100vw - 16px);left:8px;top:calc(6px + env(safe-area-inset-top,0px));padding:6px 10px}
   html #title:has(a.crs){width:calc(100vw - 16px);flex-wrap:wrap;gap:7px 6px}
   #title>div:not(#views){flex:1 1 0;min-width:0}
   html #title:has(a.crs) h1{font-size:15px}
   #title p{display:none}
+  body:has(#panel.qc-mid) #views{display:none}
   #views{order:3;flex:1 0 100%;flex-wrap:nowrap;gap:5px}
   #views button{flex:1 1 auto;min-height:34px;padding:3px 6px}
   #panel{left:8px;right:8px;width:auto;top:38vh;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:12px 13px 0;border-radius:10px}
@@ -509,25 +482,16 @@ html input[type=number],html input[type=text],html select{background:#FFFFFF;col
 html .steps button{color:var(--muted);background:rgba(16,44,68,0.04);border-color:var(--line);box-shadow:none}
 html .steps button.done{color:var(--ok);background:rgba(21,122,67,0.1);border-color:rgba(21,122,67,0.3)}
 html .steps button.now{color:#FFFFFF;background:var(--blue);border-color:var(--blue)}
-html .tag{color:#FFFFFF;background:var(--blue)}
-html .tag.worked{background:#A9CDF5}html .tag.guided{background:#FFA27A}html .tag.solo{background:var(--violet)}html .tag.judge{background:var(--ok)}html .tag.see{background:#A3B4C0}html .tag.predict{background:var(--amber)}html .tag.final{background:#E9EFF3}
 html .term{color:var(--blue);background:rgba(21,101,168,0.1);border-bottom-color:rgba(21,101,168,0.5);box-shadow:none}
 html .term:hover{background:rgba(21,101,168,0.2)}
 html .defs{background:rgba(21,101,168,0.08)}
 html .calc button{background:rgba(16,44,68,0.04);border-color:var(--line);box-shadow:none}
 html .calc button.on{background:rgba(255,94,26,0.1);border-color:var(--mag)}
 html .calc .res{background:rgba(21,122,67,0.1);border-color:rgba(21,122,67,0.35)}
-html .ask,html .editor{background:rgba(16,44,68,0.032);border-color:var(--line)}
-html .clues li{background:rgba(255,94,26,0.1)}
+html .editor{background:rgba(16,44,68,0.032);border-color:var(--line)}
 html .sol li{background:rgba(16,44,68,0.04)}
 html .sol li.key{background:rgba(21,122,67,0.12)}
-html .choices button b{background:rgba(16,44,68,0.08)}
-html .choices button[aria-pressed=true]{background:rgba(21,101,168,0.16);color:var(--ink);border-color:var(--blue)}
-html .choices button.right{background:rgba(21,122,67,0.12)}
-html .choices button.wrong{background:rgba(179,38,30,0.12)}
-html .choices button.right b,html .choices button.wrong b{color:#FFFFFF}
 html .warnbox{background:rgba(179,38,30,0.1)}
-html .know{background:rgba(21,122,67,0.09)}
 html .flag{background:rgba(232,160,0,0.16);color:#7A5600}
 html .flag.v{background:rgba(21,122,67,0.14);color:#157A43}
 html .flagline{color:#7A5600}

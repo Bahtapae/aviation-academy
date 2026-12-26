@@ -28,9 +28,9 @@ let ok = 0, bad = 0; const t = (c, m) => { if (c) ok++; else { bad++; console.lo
     await p.evaluate(() => { location.hash = 'study'; }); await p.waitForFunction(() => __em.study.state().home); t((await st()).done === 36 && await p.locator('.fin a').count() === 1, name + ' all done, and a way back');
     const go = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(40); };
     await go('study/2/reject'); await p.locator('.bin').first().click(); t(await p.locator('.verdict').count() === 1, name + ' sort by click'); await p.locator('[data-next]').click(); t((await st()).x.i === 1, name + ' next thing');
-    await go('study/1/fog'); await p.locator('.choices button').nth(1).click(); t(await p.locator('.verdict').count() === 1, name + ' answer by click');
+    await go('study/1/fog'); await p.locator('.qc-a button').nth(1).click(); t(await p.locator('.verdict').count() === 1, name + ' answer by click');
     await go('study/2/point'); const v0 = (await st()).x.v; await p.locator('input[type=range]').focus(); await p.keyboard.press('ArrowRight'); t((await st()).x.v === v0 + 50, name + ' slider by key'); await p.locator('[data-check]').click(); t(/Not quite|Too short/.test(await p.locator('.fb').textContent()), name + ' slider checked');
-    await go('study/3/spin'); await p.locator('.pool button', { hasText: 'Power to idle' }).click(); t((await st()).x.got === 1, name + ' order by click');
+    await go('study/3/spin'); await p.locator('.qc-order button', { hasText: 'Power to idle' }).click(); t((await st()).x.got === 1, name + ' order by click');
     await p.reload(); await p.waitForFunction(() => window.__em); t((await st()).step === 'spin', name + ' the same place after a reload'); t(await p.evaluate((k) => Object.keys(JSON.parse(localStorage.getItem(k)).study).length, KEY) === 36, name + ' saved');
     t(await p.evaluate(() => !localStorage.getItem('aviation-academy-becoming-v1')), name + ' Section 1 is not touched'); t(!err.length, name + ' errors: ' + err.slice(0, 3).join(' | ')); await c.close();
   }

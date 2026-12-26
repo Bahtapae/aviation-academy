@@ -24,13 +24,13 @@ const path = require('path');
   const msg = await p.evaluate(() => [...document.querySelectorAll('#jstudy .jfig [data-pick]')].map((e) => e.textContent));
   ok(msg.length === 2 && msg.some((m) => /noon/.test(m)), 'the picture is a passenger text with a deadline in it, not the flight’s own message');
   await p.locator('#jstudy .jfig [data-pick="0"]').click(); const no = await txt('#jfb'); await p.locator('#jstudy .jfig [data-pick="1"]').click(); const yes = await txt('#jfb');
-  ok(/^Not this one/.test(no) && /^Yes\./.test(yes), 'the student taps the phrase that creates the pressure; a wrong tap is explained');
+  ok(/^\s*Not quite\./.test(no) && /^\s*Right\./.test(yes), 'the student taps the phrase that creates the pressure; a wrong tap is explained');
   await shot('st-01-pressure-card');
   await p.click('#jstudy details.jdeep summary'); ok(await p.locator('#jstudy details.jdeep a').count() >= 1, 'More from the FAA opens the wider reading, with links');
   await p.click('#jlib'); await p.waitForSelector('#jstudy .jlesson');
-  const stem = await txt('#jstudy .jstem'), bankId = await p.evaluate((s) => __flight.lesson.bank.find((q) => q.stem === s)?.id, stem);
+  const stem = await txt('#jstudy #jqh'), bankId = await p.evaluate((s) => __flight.lesson.bank.find((q) => q.stem.endsWith(s))?.id, stem);
   ok(bankId && !FLIGHT_QUESTIONS.has(bankId), `the deeper lesson’s practice question (${bankId}) is not one the flight asks`);
-  await p.locator('#jstudy #jq .jopt').first().click(); ok(/Source/.test(await txt('#jqfb')) && await p.evaluate(() => [...document.querySelectorAll('#jqfb .jcite a')].every((a) => /faa\.gov|ecfr\.gov/.test(a.href))), 'it is answered with its objective and an official source');
+  await p.locator('#jstudy #jq .qc-a button').first().click(); ok(/Source/.test(await txt('#jqfb')) && await p.evaluate(() => [...document.querySelectorAll('#jqfb .qc-src a')].every((a) => /faa\.gov|ecfr\.gov/.test(a.href))), 'it is answered with its objective and an official source');
   ok((await txt('#jbackc')) === 'Back to the card: External pressure', 'and leads back to the card'); await p.click('#jbackc'); await p.waitForSelector('#jstudy .jcard[data-card=pressure]');
 
   // ---------- progress ----------
@@ -49,7 +49,7 @@ const path = require('path');
   ok(await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'keyboard: focus is clearly visible');
   await p.keyboard.press('Enter'); await p.waitForSelector('#jstudy .jhome'); await p.keyboard.press('Tab'); ok(await p.evaluate(() => document.activeElement.textContent) === 'Start the briefing', 'keyboard: from the heading, the next stop is Start the briefing');
   await p.keyboard.press('Enter'); await p.waitForSelector('#jstudy .jcard[data-card=flight]');
-  await p.evaluate(() => document.querySelector('#jstudy .jfig [data-pick="1"]').focus()); await p.keyboard.press('Enter'); ok(/^Yes\./.test(await p.locator('#jfb').textContent()), 'keyboard: a picture’s choices work with Enter');
+  await p.evaluate(() => document.querySelector('#jstudy .jfig [data-pick="1"]').focus()); await p.keyboard.press('Enter'); ok(/^\s*Right\./.test(await p.locator('#jfb').textContent()), 'keyboard: a picture’s choices work with Enter');
   await p.keyboard.press('Escape'); ok(await p.locator('#jstudy .jhome').count() === 1, 'keyboard: Escape leaves a card for the list'); await p.keyboard.press('Escape'); ok(!(await p.locator('#jstudy').isVisible()), 'and Escape again closes Study');
   await b.close();
 
@@ -67,7 +67,7 @@ const path = require('path');
   await p.locator('#jstudy .jidea .jterm').first().tap(); const pd = await p.evaluate(() => { const r = document.querySelector('#jstudy .jdef').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 0.5; });
   ok(pd, 'phone: a tapped definition fits the screen'); await p.keyboard.press('Escape');
   await p.locator('#jstudy .jshot.findable').scrollIntoViewIfNeeded(); const box = await p.locator('#jstudy .jshot.findable .jcue[data-cue="0"]').boundingBox();
-  await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); ok(/^Yes\./.test(await p.locator('#jfb').textContent()), 'phone: the photo task works by touch (the hold-short line on our cockpit view)');
+  await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); ok(/^\s*Right\./.test(await p.locator('#jfb').textContent()), 'phone: the photo task works by touch (the hold-short line on our cockpit view)');
   await shot('st-02-phone-taxi'); ok(errs.length === 0, 'no page errors (phone)'); await b.close();
 
   // ---------- reduced motion ----------

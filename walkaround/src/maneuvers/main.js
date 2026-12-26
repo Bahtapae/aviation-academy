@@ -1,4 +1,4 @@
-// Section 12, Flying exercises (maneuvers/): Study in nine parts, with a 3D airplane that shows, asks, and lets the student fly; and the Test.
+// Section 12, Flying exercises (maneuvers/): Study in seventeen parts, with a 3D airplane that shows, asks, and lets the student fly; and the Test.
 //   #study, #study/2, #study/2/cure    the parts, a part, one exercise          #test, #test/results    the test, the last result
 import { createStore, focus } from '../becoming/ui.js';
 import { createStudy } from '../becoming/study.js';

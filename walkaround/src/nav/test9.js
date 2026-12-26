@@ -7,7 +7,10 @@
 //   results: the score by part and by skill, every miss with its step, the best score saved, and the misses handed to
 //   the Review (review.js), so they come back later.
 // Store: store.data.test = { order, choices, answers, at, done, started, ended, score }, store.data.testBest.
+import * as TF from '../../../assets/ready/testfacts.js';
 import { esc, factsHtml, choicesHtml, shuffle, reveal, focusQuiet, textOf, whyOf } from '../airspace/ui-common.js';
+import { Q, sources } from './qhtml.js';
+import { showFig, figLink } from './figs.js';
 import { passLine } from '../passline.js';
 import { marker } from '../mistakes.js';
 
@@ -16,15 +19,13 @@ export function createNavTest(ctx) {
   const byId = new Map(BANK.map((q) => [q.id, q]));
   const T = () => store.data.test;
   const mark = marker('navigation', BANK, (q) => ({ q: q.ask, d: (q.facts || []).map((f) => f.join(': ')).join('\n'), c: q.choices.map((c) => c[0]), a: q.answer, w: q.choices.map((c) => c[1]), why: q.ev?.text, src: [q.src.map((s) => s.label).join('; '), q.src[0]?.url], go: `navigation/${ctx.stepHref(q.part, q.step)}`, pic: !!(q.fig || q.scene) }));
-  let picked = null, confirmT = 0, reviewOpen = false;
+  let picked = null, confirmT = 0, reviewOpen = false, stopped = false;
   // a saved attempt only counts if it was made from these same questions
   { const t = T(); if (t && (!Array.isArray(t.order) || t.order.length !== BANK.length || t.order.some((id) => !byId.has(id)))) { store.data.test = null; store.save(); } }
   const score = (t) => t.order.filter((id) => t.answers[id] === byId.get(id).answer).length;
   const answered = (t) => t.order.filter((id) => t.answers[id] != null).length;
   const partOf = (n) => PARTS.find((P) => String(P.id) === String(n)) || {};
-  const srcs = (list) => (list && list.length ? `<p class="src">Source: ${list.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</p>` : '');
   const stepLink = (q, cls = 'study-link') => `<a class="${cls}" href="${esc(ctx.stepHref(q.part, q.step))}">Review this step: Part ${esc(q.part)}, ${esc(q.step)}</a>`;
-  const figHtml = (q) => (q.fig ? `<div class="figure"><b>${esc(q.fig.title)}</b><br><a href="${esc(q.fig.url)}" target="_blank" rel="noopener">Open the FAA figure</a> <span class="muted">The FAA’s file is large (about 170 MB); it opens at the page. The figure is the FAA’s, linked rather than copied.</span></div>` : '');
   // what lights up after the answer: the question's scene plus its evidence
   const evScene = (q) => { const e = q.ev || {}, sc = q.scene || {}, o = { ...sc, chart: { ...(sc.chart || {}), feature: e.feature ?? sc.chart?.feature ?? null, mark: e.mark ?? sc.chart?.mark ?? null, route: e.route ?? sc.chart?.route ?? null }, world: { ...(sc.world || {}), ...(e.feature ? { feature: e.feature, fly: false } : {}) } }; delete o.plotter; return o; };
   const baseScene = (q) => ({ ...q.scene, chart: { ...(q.scene?.chart || {}), feature: null, mark: q.scene?.chart?.mark || null }, plotter: q.scene?.plotter ?? null });
@@ -32,20 +33,23 @@ export function createNavTest(ctx) {
   function start() {
     store.data.test = { order: shuffle(BANK.length).map((i) => BANK[i].id), choices: {}, answers: {}, at: 0, done: false, started: new Date().toISOString() };
     for (const q of BANK) store.data.test.choices[q.id] = shuffle(q.choices.length);
-    store.save(); picked = null; reviewOpen = false;
+    store.save(); picked = null; reviewOpen = false; stopped = false;
     if (location.hash !== '#test') ctx.go('test'); else question();
   }
-  function show() { const t = T(); if (!t || t.done) intro(); else question(); }
+  function show() { const t = T(); if (!t || t.done || stopped) intro(); else question(); }
+  function stop() { stopped = true; intro(); }
+  function resume() { stopped = false; question(); focusQuiet(body.querySelector('h2')); }
   function intro() {
-    const t = T(), best = store.data.testBest, n = BANK.length, figs = BANK.filter((q) => q.fig).length;
+    const t = T(), best = store.data.testBest, n = BANK.length, figs = BANK.filter((q) => q.fig).length, open = t && !t.done; showFig(null);
     ctx.scene({ chart: { view: 'all' }, world: { pose: 'overview' }, plotter: null });
     body.innerHTML = `<div class="phead"><span class="chip">Test</span><span class="count">${n} questions</span></div>
       <h2 tabindex="-1">Check yourself</h2>
-      <p class="lede">${n} questions in the style of the FAA private pilot knowledge test: three choices, one right. ${n - figs} are on this fictional region, with the chart and the 3D land; ${figs} are on real FAA chart figures from the Airman Knowledge Testing Supplement, which you open from the question.</p>
-      <ul class="howto"><li>The plotter and the E6B are on the chart’s bar, as on the real test.</li><li>Pick with the mouse, or press 1, 2 or 3. Enter checks your answer and moves on.</li><li>After each answer: why, the evidence in 3D and on the chart, the source, and a link to the Study step that teaches it.</li><li>Your place is saved after every answer: you can stop and come back.</li></ul>
+      <p class="lede">${n} questions in the style of the FAA private pilot knowledge test: three choices, one right. ${n - figs} are on this fictional region, with the chart and the 3D land; ${figs} are on real FAA chart figures from the Airman Knowledge Testing Supplement, which stand beside the question.</p>
+      ${TF.html('navigation')}
+      <ul class="howto"><li>The plotter and the E6B are on the chart’s bar, as on the real test.</li><li>One click answers. On the keyboard: A, B or C picks, Enter goes on.</li><li>After each answer: why, the evidence in 3D and on the chart, the source, and a link to the Study step that teaches it.</li><li>Your place is saved after every answer: you can stop and come back.</li></ul>
       <p class="muted">The FAA does not publish its test questions. These are written from the ACS, the FAA’s sample questions and its handbooks.</p>
       ${best != null ? `<p class="best">Your best so far: <b>${best} of ${n}</b>.</p>` : ''}
-      <div class="pfoot">${t && t.done ? '<a class="btn" href="#test/results">Your last results</a>' : ''}<button type="button" class="primary" data-act="start" data-primary>${t && t.done ? 'Take it again' : 'Start the test'}</button></div>`;
+      <div class="pfoot">${open ? `<button type="button" data-act="restart">Start over</button><button type="button" class="primary" data-act="resume" data-primary>Go on: question ${Math.min(t.at + 1, n)} of ${n}</button>` : `${t && t.done ? '<a class="btn" href="#test/results">Your last results</a>' : ''}<button type="button" class="primary" data-act="start" data-primary>${t && t.done ? 'Take it again' : 'Start the test'}</button>`}</div>`;
     ctx.sheetTitle?.('Test', `${n} questions`);
     focusQuiet(body.querySelector('h2')); ctx.top();
   }
@@ -53,32 +57,24 @@ export function createNavTest(ctx) {
     const t = T(); if (!t) return intro();
     const n = t.order.length, at = Math.min(t.at, n - 1), q = byId.get(t.order[at]), a = t.answers[q.id], checked = a != null;
     if (scene) { picked = null; live.textContent = ''; ctx.scene(checked ? evScene(q) : baseScene(q)); queueMicrotask(ctx.top); }
-    const sel = checked ? a : picked, last = at === n - 1, right = a === q.answer;
-    body.innerHTML = `<div class="phead"><span class="count" id="qnum">Question ${at + 1} of ${n}</span><button type="button" class="ghost small" data-act="restart">${confirmT ? 'Start over? Click again' : 'Restart'}</button></div>
-      <div class="bar" role="progressbar" aria-label="Answered" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${answered(t)}"><i style="width:${Math.round(answered(t) / n * 100)}%"></i></div>
-      <div class="pmain"><span class="chip">${esc(q.topic)}</span>${q.fig ? '<span class="chip real">FAA figure</span>' : '<span class="chip fict">Aviationary chart</span>'}
-      ${figHtml(q)}${factsHtml(q.facts)}
-      <h2 tabindex="-1" id="ask" class="ask">${esc(q.ask)}</h2>
-      ${choicesHtml(q, t.choices[q.id] || [0, 1, 2], sel, checked)}
-      ${checked ? `<div class="qresult ${right ? 'is-right' : 'is-wrong'}" tabindex="-1">
-        <p class="verdict ${right ? 'ok' : 'no'}">${right ? 'Right.' : 'Not quite.'}</p>
-        <p>${esc(right ? whyOf(q, a).replace(/^Right[.!,:]\s*/, '') : whyOf(q, a))}</p>
-        ${right ? '' : `<p class="theanswer"><b>The right answer:</b> ${esc(textOf(q, q.answer))}</p>`}
-        ${q.ev?.text ? `<div class="ev"><span class="evtag">${q.ev.feature || q.ev.mark ? 'Lit up in 3D and on the chart' : q.fig ? 'On the figure' : 'The idea'}</span><p>${esc(q.ev.text)}</p></div>` : ''}
-        ${srcs(q.src)}<p class="acs">ACS ${esc(q.acs)}</p>${stepLink(q)}</div>` : ''}</div>
-      <div class="pfoot">${checked ? `<button type="button" class="primary" data-act="next" data-primary>${last ? 'See your results' : 'Next question'}</button>`
-        : `<button type="button" class="primary" data-act="check" data-primary ${sel == null ? 'disabled' : ''}>Check</button>`}</div>`;
+    const sel = checked ? a : picked, last = at === n - 1, right = a === q.answer, order = t.choices[q.id] || [0, 1, 2], why = (i) => esc(whyOf(q, i).replace(/^Right[.!,:]\s*/, ''));
+    showFig(q.fig);
+    body.innerHTML = `<div class="qc has-pic" ${checked ? 'data-done' : ''}>${Q.top({ n: at + 1, of: n, done: answered(t), stop: 'data-act="stop"' })}
+      ${factsHtml(q.facts)}${Q.ask(q.ask, { id: 'ask' })}${Q.todo(Q.TODO.one)}
+      ${choicesHtml(q, order, sel, checked)}
+      ${checked ? `${Q.result({ ok: right, mine: right ? '' : why(a), letter: Q.LETTERS[order.indexOf(q.answer)], why: why(q.answer), more: q.ev?.text ? `<p class="qc-why"><b>${q.ev.feature || q.ev.mark ? 'Lit up in 3D and on the chart:' : q.fig ? 'On the figure:' : 'The idea:'}</b> ${esc(q.ev.text)}</p>` : '' })}
+        ${right ? '' : Q.learn([{ t: `Part ${q.part}, ${q.step}`, href: ctx.stepHref(q.part, q.step) }])}${sources(q.src)}${q.fig ? Q.source(figLink(q.fig), 'Figure') : ''}
+        ${Q.foot(Q.button(last ? Q.WORDS.last : Q.WORDS.next, 'data-act="next" data-primary'))}` : ''}</div>`;
     ctx.sheetTitle?.(`Test · ${at + 1} of ${n}`, q.topic);
   }
-  function pick(i) { const t = T(); if (!t || t.done) return; const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return; picked = i; question({ scene: false }); focusQuiet(body.querySelector(`[data-choice="${i}"]`)); }
-  function check() {
-    const t = T(); if (!t || t.done || picked == null) return;
-    const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return;
-    t.answers[q.id] = picked; store.save();
-    mark(picked === q.answer, q);
+  // one click answers: it is saved, the evidence lights up, and the reason stands right below
+  function pick(i) {
+    const t = T(); if (!t || t.done) return; const q = byId.get(t.order[t.at]); if (t.answers[q.id] != null) return; picked = i;
+    t.answers[q.id] = i; store.save();
+    mark(i === q.answer, q);
     ctx.scene(evScene(q));
-    live.textContent = picked === q.answer ? 'Right.' : `Not quite. The right answer: ${textOf(q, q.answer)}`;
-    question({ scene: false }); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qresult'));
+    live.textContent = i === q.answer ? 'Right.' : `Not quite. The right answer: ${textOf(q, q.answer)}`;
+    question({ scene: false }); focusQuiet(body.querySelector('[data-primary]')); reveal(body.querySelector('.qc-res'));
   }
   function next() {
     const t = T(); if (!t) return;
@@ -92,13 +88,14 @@ export function createNavTest(ctx) {
   }
   function restart() {
     const b = () => body.querySelector('[data-act="restart"]');
-    if (!confirmT) { confirmT = setTimeout(() => { confirmT = 0; if (b()) b().textContent = 'Restart'; }, 4000); if (b()) b().textContent = 'Start over? Click again'; return; }
+    if (!confirmT) { confirmT = setTimeout(() => { confirmT = 0; if (b()) b().textContent = 'Start over'; }, 4000); if (b()) b().textContent = 'Start over? Click again'; return; }
     clearTimeout(confirmT); confirmT = 0; start();
   }
 
   // ---------------------------------------------------------------- results
   function results() {
     const t = T(); if (!t || !t.done) { ctx.go('test'); return; }
+    showFig(null);
     const n = t.order.length, s = score(t), best = store.data.testBest ?? s, pass = s / n >= 0.7;
     ctx.scene({ chart: { view: 'all' }, world: { pose: 'overview' }, plotter: null });
     const qs = t.order.map((id) => byId.get(id)), ok = (q) => t.answers[q.id] === q.answer;
@@ -129,12 +126,10 @@ export function createNavTest(ctx) {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.choice != null) return pick(+b.dataset.choice);
     if (b.dataset.show) { showQ(b.dataset.show); for (const x of body.querySelectorAll('[data-show]')) x.classList.toggle('on', x === b); return; }
-    ({ start, check, next, restart, review: () => { reviewOpen = !reviewOpen; results(); focusQuiet(body.querySelector('[data-act="review"]')); } })[b.dataset.act]?.();
+    ({ start, stop, resume, next, restart, review: () => { reviewOpen = !reviewOpen; results(); focusQuiet(body.querySelector('[data-act="review"]')); } })[b.dataset.act]?.();
   });
   function key(e) {
     const t = T(); if (!t || t.done) return false;
-    const k = e.key.toLowerCase(), pos = ['1', '2', '3'].indexOf(k) >= 0 ? +k - 1 : ['a', 'b', 'c'].indexOf(k);
-    if (pos >= 0) { const b = body.querySelector(`.choices-q button[data-k="${pos}"]:not(:disabled)`); if (b) { pick(+b.dataset.choice); return true; } return false; }
     if (e.key === 'Enter') { const b = body.querySelector('[data-primary]'); if (b && !b.disabled) { b.click(); return true; } }
     return false;
   }
@@ -143,6 +138,6 @@ export function createNavTest(ctx) {
     const q = byId.get(t.order[Math.min(t.at, t.order.length - 1)]);
     return { started: true, done: !!t.done, at: t.at, total: t.order.length, id: q.id, part: q.part, step: q.step, fig: !!q.fig, answer: q.answer, picked, answered: answered(t), answers: { ...t.answers }, order: [...t.order], choices: t.choices[q.id], score: score(t), best: store.data.testBest };
   }
-  // for the page's tests: answer(i) picks choice i (as in the content, not as shown) and checks it
-  return { show, start, results, key, state, pick, check, next, restart, answer: (i) => { pick(i); check(); } };
+  // for the page's tests: answer(i) clicks choice i (as in the content, not as shown)
+  return { show, start, stop, resume, results, key, state, pick, next, restart, answer: pick };
 }

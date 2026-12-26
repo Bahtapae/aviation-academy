@@ -1,6 +1,6 @@
-// Section 7, Stage 3: the Test. Exactly 50 scored questions, split as the brief asks (6/8/6/9/6/8/4/3), each with one
+// Section 7, Stage 3: the Test. 58 questions; each test takes 50 of them, split as the brief asks (6/8/6/9/6/8/4/3), each with one
 // primary category, a stable ID, its source, its ACS element, the answer, and the deciding evidence shown after it is
-// answered. Three are FAA sample knowledge-test questions (PAR, 8/10/2021) used word for word; the other 47 are
+// answered. Three are FAA sample knowledge-test questions (PAR, 8/10/2021) used word for word; the other 55 are
 // original and set at the two FICTIONAL airports. Every question sets up its own scene: airport, time of day, where
 // the airplane is, what the radios are set to, what was said before.
 // Kinds: 'choice' (one answer), 'hold' (press the bar on the diagram), 'trace' (route and stop), 'board' (place an
@@ -12,6 +12,7 @@ import { patternOf, TPA } from './pattern.js';
 
 export const LN = { ...LINES, ...T, atis: ATIS };
 
+// n: how many of each topic one test asks
 export const CATS = {
   DIA: { n: 6, name: 'Airport diagrams, Chart Supplement, runway identification, and hot spots' },
   SGN: { n: 8, name: 'Airport signs, markings, lighting, and visual approach aids' },
@@ -37,6 +38,9 @@ export const SKILLS = {
   traffic: { name: 'Building a traffic picture', act: 'traffic', part: 2, good: 'You placed the traffic from the calls and kept looking.', work: 'Practise placing airplanes from their calls, and looking for the ones that do not call.' },
   pattern: { name: 'Non-towered arrivals and calls', act: 'nontowered', part: 2, good: 'You picked the runway, the pattern side and the calls correctly.', work: 'Practise the non-towered arrival: weather, runway, pattern side, the 45-degree entry and the calls.' },
   unclear: { name: 'When something is unclear or the radio fails', act: 'unclear', part: 3, good: 'You asked when something was unclear.', work: 'Practise what to do with a clipped call, a doubtful clearance or a failed radio.' },
+  wrongrwy: { name: 'Staying off the wrong runway', act: 'runway', part: 2, good: 'You checked the runway before you used it.', work: 'Practise the three checks before power, and telling a runway from the taxiway beside it.' },
+  lahso: { name: 'Land and hold short', act: 'lahso', part: 2, good: 'You knew when to accept land and hold short, and when not.', work: 'Practise when to say yes to land and hold short, when to say “unable”, and what to do if it does not work.' },
+  wet: { name: 'Wet runways', act: 'wet', part: 2, good: 'You knew how to land and brake on water.', work: 'Practise what to do when the brakes do nothing on a wet runway.' },
   signals: { name: 'Light signals', act: 'signals', part: 2, good: 'You read the light signals for where you were.', work: 'Practise the light signals, on the ground and in flight.' },
 };
 
@@ -54,6 +58,8 @@ const PAPI = { x: 44, y: 1097, z: 0.55 };
 const G_A = ['stub380', 'A:380-520', 'A:520-640', 'A:640-962'];
 const P18 = patternOf({ runways: [K.runways[0]], pattern: { 18: 'left' } }, '18');
 const P33 = patternOf(W, '33'), P15 = patternOf(W, '15');
+const P36 = patternOf({ runways: [K.runways[0]], pattern: { 36: 'left' } }, '36'), FINAL36 = { ...P36.places.final, y: -1500, z: 88, pitch: -3 };
+const HOLD_RWY = { p: [17, 936, 6.5], t: [-3, 966, 0], hfov: 58 };
 const ahead = (p, d) => ({ x: p.x + Math.sin(p.hdg * Math.PI / 180) * d, y: p.y + Math.cos(p.hdg * Math.PI / 180) * d, z: p.z, hdg: p.hdg });
 function seat(L, pose, look, zoom, dp = 0) { L.pose(pose); L.c.setView('seat'); if (look) L.lookAt(look, dp); else L.S.look(0, -4); L.c.setZoom(!!zoom, zoom || 22); }
 const eyeOf = (p) => ({ x: p.x, y: p.y + 4, z: p.z + 2.2 });
@@ -142,7 +148,7 @@ export const BANK = [
     html: '<p>The view is zoomed in on the signs ahead, left of the taxiway. Each panel has a number over it.</p>', ask: 'Which panel tells you that you are already on Alpha?',
     choices: [['Panel 1: the yellow C with an arrow', 'A yellow panel with an arrow is a direction sign. It shows where another taxiway (Charlie) goes, not where you are.'], ['Panel 2: the black A with a yellow border', 'A black panel with a yellow letter is a location sign: it names the taxiway you are on.'], ['Panel 3: the yellow A3 with an arrow', 'That is a direction sign for the connector A3, which goes off to the right.'], ['None of them: the signs show only turns', 'An array at an intersection also has a location sign for the taxiway you are on.']], ans: 1,
     ev: 'Each panel, labelled by its kind: the black location sign says where you are; the yellow direction signs say where the other taxiways go.',
-    show(L, E) { const S = L.S; E.marks([{ ...panel(S, 'Sign_Array_A-north-at-C', 'C', 1.2), text: 'Direction: Charlie, to the left' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A', 2.0), text: 'Location: you are on A' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A3', 1.2), text: 'Direction: A3, to the right' }]); } },
+    show(L, E) { const S = L.S; E.marks([{ ...panel(S, 'Sign_Array_A-north-at-C', 'C', 2.8), text: 'Direction: Charlie, to the left' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A', 2.0), text: 'Location: you are on A' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A3', 1.2), text: 'Direction: A3, to the right' }]); } },
 
   { id: 'AR-SGN-03', cat: 'SGN', title: 'The PAPI', skill: 'lights', obj: 'PA.III.B.S1', ap: 'KXYZ', tod: 'dusk', tower: 'open',
     src: 'FAA Order JO 6850.2C, Figure 5-2 (PAPI visual cues); AIM 2-1-2 (visual glideslope indicators)', where: 'On final for runway 18, about 1.3 km before the PAPI', radio: 'Tower, 118.3', before: 'Tower cleared you to land on runway 18.',
@@ -351,6 +357,67 @@ export const BANK = [
     choices: [['Call Ground on 121.7 for a taxi clearance', 'Ground is part of the tower, which closed at 10 PM. Nobody gives clearances now.'], ['Ask UNICOM on 122.95 for a takeoff clearance', 'UNICOM gives no clearances.'], ['Announce your position and intentions on 118.3, the CTAF while the tower is closed', 'With the tower closed, you self-announce on the CTAF, and the entry names 118.3 for that.'], ['Make no calls: none are needed at night', 'You announce yourself so that other pilots know where you are.']], ans: 2,
     ev: 'The entry lines “Tower 6 AM to 10 PM local” and “Tower 118.3 (CTAF when the tower is closed)”, marked in the Airport tab.',
     show(L, E) { E.info('Tower 6 AM to 10 PM', 'CTAF when the tower is closed'); } },
+
+  // ======================= added Dec 26 2026: the wrong runway, land and hold short, wet runways (8) =======================
+  { id: 'AR-DIA-07', cat: 'DIA', title: 'Before you taxi', skill: 'wrongrwy', obj: 'PA.II.D.K6a', ap: 'KXYZ', tower: 'open',
+    src: 'PHAK Chapter 14 (runway incursion avoidance; checklists during taxi); Aviationary Field diagram', where: 'Parking spot 6 on the main ramp', radio: 'Ground, 121.7', before: 'Ground cleared you to runway 18 via Alpha, hold short of runway 27.',
+    set(L) { parked(L.S); L.pose(SPOT6); L.c.tab('diagram'); L.dg.zoom({ x: -180, y: 900 }, 0.62); },
+    html: '<p>Your route on Alpha goes through hot spot HS 1. Your before-takeoff checklist is not done yet.</p>', ask: 'What is the best plan?',
+    choices: [['Do the checklist while you taxi slowly to HS 1', 'Then you look inside just before a runway.'], ['Taxi with your eyes outside, and do the checklist when you are stopped', 'Before a hot spot you need all your attention outside. A checklist can wait until the airplane stands still.'], ['Taxi fast through HS 1 so that you are not in the way', 'You must stop before runway 27. Speed takes away the time to see it.'], ['Do the checklist on runway 18, before you add power', 'You stay on a runway as short as you can.']], ans: 1,
+    ev: 'The hot spot on your route, pulsing on the diagram. PHAK Chapter 14: checklists with the aircraft stopped, eyes outside while taxiing.',
+    show(L, E) { L.c.tab('diagram'); L.dg.highlight(-120, 1000); } },
+
+  { id: 'AR-SGN-09', cat: 'SGN', title: 'Two strips', skill: 'wrongrwy', obj: 'PA.IV.B.S12', ap: 'KXYZ', tower: 'open',
+    src: 'PHAK Chapter 14 (runway confusion: landing on a taxiway); AIM 2-3-3, 2-3-4 (runway and taxiway markings)', where: 'On final, about a mile north of the airport', radio: 'Tower, 118.3', before: 'Tower cleared you to land on runway 18.',
+    set(L) { L.radio.preset(RAD.twr); L.pose({ x: -120, y: 2650, z: 78, hdg: 180, pitch: -3 }); L.c.setView('seat'); L.S.look(0, 0); L.c.setZoom(true, 15); },
+    html: '<p>The view is zoomed in. It shows what is straight ahead of you.</p>', ask: 'What are you lined up with?',
+    choices: [['Runway 18: your heading is 180', 'Taxiway Alpha has the same direction. The heading does not tell them apart.'], ['Taxiway Alpha: no number and no white stripes. The runway is to the left', 'The runway has a big white 18 and white stripes at its start. You see them on the left.'], ['Runway 36', 'Runway 36 is the other end of runway 18. You are coming from the north.'], ['Runway 27', 'Runway 27 lies across your path, not along it.']], ans: 1,
+    ev: 'Both strips, labeled. The runway has a number and white threshold stripes, the taxiway has a yellow line.',
+    show(L, E) { E.marks([{ x: -120, y: 1500, z: 0.5, text: 'Taxiway Alpha' }, { x: 0, y: 1341, z: 0.5, text: 'Runway 18' }]); } },
+
+  { id: 'AR-TWT-10', cat: 'TWT', title: 'Before you add power', skill: 'wrongrwy', obj: 'PA.IV.A.R7', ap: 'KXYZ', tower: 'open',
+    src: 'PHAK Chapter 14 (causal factors of runway confusion: heading and runway aligned before adding power)', where: 'On runway 18-36, where taxiway A4 meets it', radio: 'Tower, 118.3', before: 'You taxied onto the runway from A4 and lined up.',
+    set(L) { L.radio.preset(RAD.twr); L.pose({ x: 0, y: 1190, hdg: 0 }); L.c.setView('seat'); L.S.look(0, -8); L.c.setHud(true); }, hear: ['tToA4'],
+    html: '', ask: 'What do you do?',
+    choices: [['Add power: you are cleared for takeoff', 'You are cleared for runway 18. You point north, along runway 36.'], ['Stay there and tell Tower that you point the wrong way', 'Your heading is 360, and runway 18 needs 180. Something is wrong, so no power.'], ['Take off to the north and turn around in the air', 'Nobody expects you there, and airplanes may be landing toward you.'], ['Wait for Tower to notice', 'Tower may think you are rolling. Say it at once.']], ans: 1,
+    ev: 'Tower’s words name runway 18. Your heading reads 360. PHAK Chapter 14: before you add power, make sure that the heading of the airplane and of the runway agree.', evLine: 'tToA4', evKeys: ['rwy'] },
+
+  { id: 'AR-TWT-11', cat: 'TWT', title: 'Cleared to cross', skill: 'wrongrwy', obj: 'PA.II.D.R4', ap: 'KXYZ', tower: 'open',
+    src: 'PHAK Chapter 14 (scan the full length of the runway and the final approaches before entering or crossing, even with a clearance)', where: 'On Alpha, at the hold line before runway 27', radio: 'Ground, 121.7', before: 'You are holding short of runway 27.',
+    set(L) { L.pose({ x: -120, y: 957, hdg: 0 }); L.radio.preset(RAD.gnd); L.S.setOther('n127', { x: 760, y: 1000, z: 20, hdg: 270, pitch: -3, spin: true, light: true }); L.c.setView('seat'); L.S.look(76, 0); }, hear: ['g4'],
+    html: '<p>You look to the right, along runway 27. The view shows what you see.</p>', ask: 'What do you do?',
+    choices: [['Cross at once: you are cleared', 'The airplane is seconds away. A clearance does not make the runway empty.'], ['Cross behind the line of the runway lights', 'Any part of your airplane on the runway is in its way.'], ['Stay behind the hold line and tell Ground about the airplane', 'You see what the controller may have missed. You hold short, and you say so.'], ['Turn around and taxi back to the ramp', 'You only need to wait where you are, and to tell Ground.']], ans: 2,
+    ev: 'The airplane on short final, labeled. Before you cross any runway you scan all of it and both final approaches, even with a clearance.',
+    show(L, E) { E.marks([{ x: 760, y: 1000, z: 24, text: 'Landing on runway 27' }]); } },
+
+  { id: 'AR-TWD-07', cat: 'TWD', title: 'A student on final', skill: 'lahso', obj: 'PA.IV.B.R3b', ap: 'KXYZ', tower: 'open',
+    src: 'AIM 4-3-11 (land and hold short: student pilots should not participate; the pilot has the final authority to accept or decline)', where: 'On final for runway 36', radio: 'Tower, 118.3', before: 'You are a student pilot, alone in the airplane.',
+    set(L) { L.radio.preset(RAD.twr); L.pose(FINAL36); L.c.setView('seat'); L.S.look(0, -4); L.S.setOther('lane', { x: 385, y: 1000, z: 0, hdg: 270, spin: true, light: true, tint: '#d8c23a' }); }, hear: ['tLahso'],
+    html: '', ask: 'What do you answer?',
+    choices: [['“Cleared to land, hold short of runway two seven”', 'That accepts it. A student pilot should not accept land and hold short.'], ['“Unable to hold short, student pilot”', 'You may always decline, and as a student pilot you should.'], ['“Roger”', 'Roger only says that you heard it. Tower needs a yes with a readback, or a clear no.'], ['Nothing. You land and use the whole runway', 'Tower would clear the Skylane across in front of you.']], ans: 1,
+    ev: 'The words “hold short of runway two seven” in Tower’s call. AIM 4-3-11: student pilots should not take part, and the pilot decides.', evLine: 'tLahso', evKeys: ['hold'] },
+
+  { id: 'AR-TWD-08', cat: 'TWD', title: 'You said yes, but', skill: 'lahso', obj: 'PA.IV.N.R9', ap: 'KXYZ', tower: 'open',
+    src: 'AIM 4-3-11 (accepting a LAHSO clearance does not preclude a rejected landing)', where: 'Over runway 36, still flying', radio: 'Tower, 118.3', before: 'You accepted to land and hold short of runway 27.',
+    set(L) { L.radio.preset(RAD.twr); L.pose({ x: 0, y: 560, z: 5, hdg: 0, pitch: 3 }); L.c.setView('seat'); L.S.look(0, -4); L.S.setOther('lane', { x: 200, y: 1000, z: 0, hdg: 270, spin: true, light: true, tint: '#d8c23a' }); },
+    html: '<p>You came in too fast. You are still floating, and you see that you cannot stop before the lines.</p>', ask: 'What do you do?',
+    choices: [['Land anyway: you accepted the clearance', 'Then you may roll in front of the other airplane.'], ['Go around, keep away from the other airplane, and tell Tower at once', 'Accepting land and hold short never takes away your right to go around.'], ['Land and call “crossing runway two seven”', 'You are not cleared to cross.'], ['Ask Tower to stop the other airplane, then land', 'There is no time. Fly first: go around, then talk.']], ans: 1,
+    ev: 'The other airplane on runway 27, labeled. AIM 4-3-11: a rejected landing is always allowed. Keep safe separation and tell the controller promptly.',
+    show(L, E) { E.marks([{ x: 200, y: 1000, z: 4, text: 'Uses the crossing runway' }, { x: 0, y: 962, z: 0.5, text: 'Your stop line' }]); } },
+
+  { id: 'AR-TWD-09', cat: 'TWD', title: 'Lines across the runway', skill: 'lahso', obj: 'PA.IV.B.R3b', ap: 'KXYZ', tower: 'open',
+    src: 'PHAK Chapter 14 and AIM 2-3-5 (holding position markings on runways)', where: 'Rolling out on runway 36', radio: 'Tower, 118.3', before: 'Tower said “runway three six, cleared to land”, and nothing about holding short.',
+    set(L) { L.radio.preset(RAD.twr); L.pose({ x: 0, y: 925, hdg: 0 }); L.c.setView('shot', HOLD_RWY); }, html: '<p>The view from outside shows yellow lines across the runway in front of you.</p>', ask: 'Must you stop at these lines?',
+    choices: [['Yes: two solid lines always mean stop', 'On a taxiway you stop. On a runway the lines count for pilots who were told to hold short, or who taxi there.'], ['No: you were cleared to land without “hold short”, so you may use the whole runway', 'With a plain landing clearance the lines are not for you.'], ['Yes, until Tower clears you to cross runway 27', 'Your landing clearance is good for the whole length of runway 36.'], ['No: yellow lines have no meaning on a runway', 'They do: for land and hold short, and when the runway is used to taxi.']], ans: 1,
+    ev: 'The lines, labeled. They are for land and hold short, and for taxiing on the runway.',
+    show(L, E) { E.marks([{ x: 0, y: 962, z: 0.4, text: 'Hold short of 9-27, when you are told to' }]); } },
+
+  { id: 'AR-TWD-10', cat: 'TWD', title: 'Rain on the runway', skill: 'wet', obj: 'PA.IV.B.R2e', ap: 'KXYZ', tower: 'open',
+    src: 'Airplane Flying Handbook Chapter 9 (hydroplaning)', where: 'Rolling out on runway 18, after heavy rain', radio: 'Tower, 118.3', before: 'You have landed. All three wheels are on the ground.',
+    set(L) { L.radio.preset(RAD.twr); L.S.setWet(true); L.pose({ x: 0, y: 1000, hdg: 180 }); L.c.setView('seat'); L.S.look(0, -7); }, html: '<p>You brake gently, but the airplane does not slow down.</p>', ask: 'What is happening, and what do you do?',
+    choices: [['The brakes are broken: switch off the engine', 'On a wet runway the tires can float. The brakes work again when the tires touch the ground.'], ['The tires float on water: brake as hard as you can', 'The tires do not touch the runway. Hard braking only locks the wheels.'], ['The tires float on water: brakes off, raise the nose, let the air slow you down, then brake again', 'This is hydroplaning. The air slows you until the tires touch again.'], ['The runway goes downhill: wait', 'The runway is flat. Waiting only uses it up.']], ans: 2,
+    ev: 'The water on the runway. AFH Chapter 9: if you do not slow down and suspect hydroplaning, raise the nose and use the drag of the air until the brakes work.',
+    show(L, E) { E.marks([{ x: 0, y: 960, z: 0.3, text: 'Standing water' }]); } },
 
   // ======================= NT: non-towered, CTAF, pattern, collision avoidance (8) =======================
   { id: 'AR-NT-01', cat: 'NT', kind: 'board', title: 'Joining the pattern', skill: 'pattern', obj: 'PA.III.B.S2', ap: 'KXYW', tower: null,

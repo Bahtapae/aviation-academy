@@ -23,11 +23,11 @@ const { open, report } = require('./guided-lib.cjs');
   await shot('pjr-02-briefing');
   await readTabs();
   // find the concern: a wrong line first, then the right one
-  await pick(p.locator('#sp-wx .jhot').nth(0)); ok(/Not this one/.test(await p.locator('#sfb').textContent()) && /Review this concept: Personal minimums/.test(await p.locator('#fcard .sreview').textContent()), 'a line inside the limits is explained, not accepted, and Review this concept is offered');
-  await pick(p.locator('#sp-wx .jhot').nth(2)); ok(/Yes\./.test(await p.locator('#sfb').textContent()), 'the thunderstorm line is the concern');
+  await pick(p.locator('#sp-wx .jhot').nth(0)); ok(/Not quite/.test(await p.locator('#sfb').textContent()) && /Study card: Personal minimums/.test(await p.locator('#fcard .qc-learn .qc-link').textContent()), 'a line inside the limits is explained, not accepted, and its study card is offered');
+  await pick(p.locator('#sp-wx .jhot').nth(2)); ok(/Right\./.test(await p.locator('#sfb').textContent()), 'the thunderstorm line is the concern');
   await p.locator('#st-min').click(); ok(await p.locator('#sp-min [data-min=ts].hit').count() === 1, 'the matching personal minimum is highlighted beside it'); await shot('pjr-03-minimum-highlighted');
   await p.click('#snext');
-  await pick(p.locator('#sp-msg .jhot').nth(1)); ok(/Yes\./.test(await p.locator('#sfb').textContent()), 'the deadline in the passenger message is the pressure'); await shot('pjr-04-message');
+  await pick(p.locator('#sp-msg .jhot').nth(1)); ok(/Right\./.test(await p.locator('#sfb').textContent()), 'the deadline in the passenger message is the pressure'); await shot('pjr-04-message');
   await p.click('#snext');
   ok(await p.locator('[data-plan]').count() === 3, 'three plans to choose from');
   await pick('[data-plan=delay]'); await p.click('#sgo');

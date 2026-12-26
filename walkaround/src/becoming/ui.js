@@ -5,8 +5,6 @@ export const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const phone = () => matchMedia('(max-width: 859px)').matches;
 export function shuffle(n, rnd = Math.random) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 export const focus = (el) => { if (el) try { el.focus({ preventScroll: true }); } catch { el.focus(); } };
-// (on a phone the question box has no frame of its own, so look at what is in it)
-export const show = (el) => { if (el && getComputedStyle(el).display === 'contents') el = el.querySelector('.verdict,.mile') || el.lastElementChild; if (!el) return; const r = el.getBoundingClientRect(), b = innerHeight - 12; if (r.bottom > b || r.top < 70) scrollBy({ top: r.bottom > b ? Math.min(r.bottom - b, r.top - 80) : r.top - 80, behavior: RM() ? 'auto' : 'smooth' }); };
 export const pop = (el, k = 'pop') => { if (!el || RM()) return; el.classList.remove(k); void el.offsetWidth; el.classList.add(k); };
 
 // ---------------------------------------------------------------- saved progress

@@ -1,4 +1,4 @@
-// Section 7, Stage 2: the Study. Ten activities; each has three parts in the same cockpit workspace: a worked
+// Section 7, Stage 2: the Study. Thirteen activities; each has three parts in the same cockpit workspace: a worked
 // Example, a guided attempt (Your turn) and a fresh case with no hints until it is checked (On your own).
 // This file is the small engine the activities are written with (makeLesson): cards, questions, hearing and making
 // radio calls, picking places on the diagram or the board, finding things from the seat, and moving the airplane.
@@ -7,15 +7,19 @@ import windshield from './act-windshield.js';
 import call from './act-call.js';
 import clearance from './act-clearance.js';
 import authorized from './act-authorized.js';
+import runway from './act-runway.js';
+import lahso from './act-lahso.js';
+import wet from './act-wet.js';
 import traffic from './act-traffic.js';
 import nontowered from './act-nontowered.js';
 import night from './act-night.js';
 import unclear from './act-unclear.js';
 import signals from './act-signals.js';
 import { compass, holdXY } from './util.js';
+import { result, todo, LETTERS } from '../../../assets/ready/qcard.js';
 
 export const PART_NAMES = { look: 'Example', try: 'Your turn', own: 'On your own' };
-export const ACTS = [locate, windshield, call, clearance, authorized, traffic, nontowered, night, unclear, signals];
+export const ACTS = [locate, windshield, call, clearance, authorized, runway, lahso, wet, traffic, nontowered, night, unclear, signals];
 
 const RADIO0 = {
   KXYZ: { com1: { act: 121700, sby: 118300, vol: 0.8 }, com2: { act: 125650, sby: 121500, vol: 0.8 }, rx: { com1: true, com2: false }, mic: 'com1' },
@@ -29,11 +33,10 @@ export function makeLesson(c, act, i, opt = {}) {
   const speed = () => (window.__AP_FAST ? 40 : 1);
   // what the card is waiting for now, with its right answer: the browser test plays the page through this
   const Q = (o) => { const A = window.__ap; if (A) { o.seq = A.qn = (A.qn || 0) + 1; A.q = o; } };
-  // feedback always opens with the verdict in bold; explanations written as "Right. ..." lose that word, because
-  // "Right" also names a direction in these questions
+  // explanations written as "Right. ..." lose that word: the card says it, and "Right" also names a direction here
   const clean = (t) => String(t || '').replace(/^\s*(Right|Correct)[.:!]\s*/, '');
-  const yes = (t) => `<b class="vd">Correct.</b> ${clean(t)}`, no = (t) => `<b class="vd">Not this one.</b> ${t}`;
-  // the question of a card goes in the yellow box, right above the answers: the last plain paragraph, unless one is marked
+  const yes = (t) => result({ ok: true, why: clean(t) }), no = (t) => result({ ok: false, mine: t });
+  // the question of a card is the last plain paragraph, unless one is marked (ui.js show() makes it the biggest thing)
   const boxQ = (h) => { if (/class="do"/.test(h)) return h; const i = h.lastIndexOf('<p>'); return i < 0 ? h : h.slice(0, i) + '<p class="do">' + h.slice(i + 3); };
   const L = {
     c, S, radio, dg, bd, act, part, K: c.AP, tally, live, example: part.k === 'look', guided: part.k === 'try', own: part.k === 'own',
@@ -45,7 +48,7 @@ export function makeLesson(c, act, i, opt = {}) {
     async begin() {
       const ap = part.ap || act.ap || 'KXYZ'; await c.useAp(ap);
       c.setTod(part.tod || act.tod || 'day'); S.setLevels(1, 1); c.setZoom(false); c.setView('seat'); S.look(0, -4);
-      radio.setBroadcast(null); radio.preset(RADIO0[ap]); c.setHud(true); c.banner(null); c.tab('radio');
+      S.setWet(false); radio.setBroadcast(null); radio.preset(RADIO0[ap]); c.setHud(true); c.banner(null); c.tab('radio');
       if (ap === 'KXYZ') { S.wind.dir = 190; S.wind.kt = 8; }
     },
 
@@ -75,26 +78,25 @@ export function makeLesson(c, act, i, opt = {}) {
     async info(title, html, button = 'Continue', o = {}) { Q({ kind: 'next' }); c.show({ stepHtml: head(), title, html, buttons: [{ id: 'ok', t: button, primary: true }], ...o }); await c.wait(); },
     // a Continue button under whatever the card shows now (the answers stay visible)
     next(label = 'Continue') {
-      const acts = $('#acts'); if (!acts) return Promise.resolve(); for (const b of $$('#acts button')) { b.classList.remove('primary'); if (['check', 'reset', 'help', 'sight', 'none', 'ok'].includes(b.dataset.btn)) b.style.display = 'none'; } Q({ kind: 'next' });
-      const b = document.createElement('button'); b.className = 'primary'; b.textContent = label; b.dataset.btn = 'cont'; acts.appendChild(b); b.focus({ preventScroll: true });
-      return live(new Promise((r) => b.addEventListener('click', () => { b.disabled = true; r(); }, { once: true })));
+      if (!$('#acts')) return Promise.resolve(); $('#more').hidden = true; $('#task .qc')?.setAttribute('data-done', ''); Q({ kind: 'next' });
+      return live(new Promise((r) => { c.main({ t: label, id: 'cont', go: (e) => { e.currentTarget.disabled = true; r(); } }).focus({ preventScroll: true }); }));
     },
     // a question. choices: [[answer, what to say when it is picked], ...]. Example and Your turn: a wrong answer is
     // explained and you try again. On your own: one answer, then the explanation.
     async ask(title, html, choices, correct, o = {}) {
-      c.show({ stepHtml: head(), title, html: boxQ(html), choices: choices.map((x) => ({ t: x[0] })), after: o.after });
-      if (!o.unscored) tally.n++; let first = true; Q({ kind: 'ask', correct, n: choices.length });
+      c.show({ stepHtml: head(), title, html: boxQ(html), choices: choices.map((x) => ({ t: x[0] })), correct, after: o.after });
+      if (!o.unscored) tally.n++; let first = true; const wrong = new Set(); Q({ kind: 'ask', correct, n: choices.length });
       for (;;) {
         const a = await c.wait(); if (a.choice == null) continue;
-        const btns = $$('#acts .choice'), ok = a.choice === correct;
+        const ok = a.choice === correct;
         if (ok || L.own || o.once) {
-          btns.forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === correct); b.classList.toggle('wrong', k === a.choice && !ok); });
+          c.drawAnswers({ picked: a.choice, done: true });
           if (ok && first && !o.unscored) tally.ok++;
-          c.fb(ok ? yes(choices[correct][1]) : no(`${choices[a.choice][1]} <b>The answer is: ${esc(choices[correct][0])}.</b> ${clean(choices[correct][1])}`), ok ? 'ok' : 'no');
-          if (o.then) await o.then(ok);
+          c.fb(result({ ok, mine: choices[a.choice][1], letter: LETTERS[correct], why: clean(choices[correct][1]) }));
+          if (o.then) await o.then(ok, a.choice);
           await L.next(o.next); return { ok: ok && first, choice: a.choice };
         }
-        first = false; btns[a.choice].disabled = true; btns[a.choice].classList.add('wrong'); c.fb(no(choices[a.choice][1] + ' Try another answer.'), 'no');
+        first = false; wrong.add(a.choice); c.drawAnswers({ wrong }); c.fb(no(choices[a.choice][1] + ' Pick another answer.'));
       }
     },
 
@@ -131,7 +133,7 @@ export function makeLesson(c, act, i, opt = {}) {
     // map: { key: { tip, go() } }. Continue appears when every phrase has been pressed.
     async phrases(title, before, line, map, after = '', o = {}) {
       const keys = line.parts.filter((p) => p.key && map[p.key]).map((p) => p.key), seen = new Set();
-      const html = `${before}<p class="quote phr">${line.parts.map((p) => (p.key && map[p.key] ? `<button class="ph" data-ph="${p.key}">${esc(p.t.trim())}</button>` : esc(p.t))).join('')}</p><p class="small">Press each highlighted phrase to see what it points at${keys.length > 1 ? ` (${keys.length} phrases)` : ''}.</p>${after}`;
+      const html = `${before}<p class="quote phr">${line.parts.map((p) => (p.key && map[p.key] ? `<button class="ph" data-ph="${p.key}">${esc(p.t.trim())}</button>` : esc(p.t))).join('')}</p>${todo(o.todo || `Click each marked phrase to see what it points at${keys.length > 1 ? ` (${keys.length} phrases)` : ''}.`)}${after}`;
       c.show({ stepHtml: head(), title, html }); Q({ kind: 'phrases', keys });
       await live(new Promise((res) => {
         let done = false;
@@ -147,7 +149,7 @@ export function makeLesson(c, act, i, opt = {}) {
     // ---- finding something from the seat: turn your head until it is inside the ring, then say so
     async find(title, html, target, o = {}) {
       const tol = o.tol || 6, at = () => (typeof target === 'function' ? target() : target); c.setView('seat'); c.setRing(tol); tally.n++; let tries = 0, helped = false;
-      c.show({ stepHtml: head(), title, html: `${html}<p class="small">Turn your head: drag the view, or use the arrow keys (Shift for bigger steps). <kbd>C</kbd> looks straight ahead.</p>`,
+      c.show({ stepHtml: head(), title, html, todo: 'Drag the view, or use the arrow keys (Shift for bigger steps).',
         buttons: [{ id: 'sight', t: o.button || 'It is in the ring', primary: true }, ...(o.none ? [{ id: 'none', t: o.none }] : []), ...(L.own ? [] : [{ id: 'help', t: 'Point me at it' }])] });
       Q({ kind: 'find', at, none: !!o.none });
       for (;;) {
@@ -158,7 +160,7 @@ export function makeLesson(c, act, i, opt = {}) {
         tries++; const q = S.lookTo(p.x, p.y, p.z || 0), dy = q.yaw - S.st.yaw, dp = q.pitch - S.st.pitch;
         const dir = [Math.abs(dy) > 3 ? (dy > 0 ? 'further right' : 'further left') : '', Math.abs(dp) > 3 ? (dp > 0 ? 'higher' : 'lower') : ''].filter(Boolean).join(' and ');
         c.fb(L.own && tries < 2 ? 'That is not it. Keep looking.' : `Not in the ring yet. Look ${dir || 'a little closer to it'}.`, 'no');
-        if (L.own && tries === 3 && !$('#acts [data-btn=help]')) { const b = document.createElement('button'); b.textContent = 'Point me at it'; b.dataset.btn = 'help'; b.addEventListener('click', () => { L.lookAt(at()); helped = true; c.fb('Your head is now turned toward it.', 'hint'); }); $('#acts').appendChild(b); }
+        if (L.own && tries === 3 && !$('#acts [data-btn=help]')) c.more({ id: 'help', t: 'Point me at it' });
       }
     },
 
@@ -168,7 +170,7 @@ export function makeLesson(c, act, i, opt = {}) {
       c.tab('diagram'); dg.showYou(false); dg.setPlaces(places); dg.setGuess(null); if (o.zoom) dg.zoom(o.zoom, o.zoomK || 1); tally.n++;
       let pid = null, hdg = null, tries = 0;
       const dirs = [['N', 360, 'North ↑'], ['E', 90, 'East →'], ['S', 180, 'South ↓'], ['W', 270, 'West ←']];
-      c.show({ stepHtml: head(), title, html: `${html}<p class="do">On the diagram, press the dot where you are. Then choose the way you are facing.</p><div class="dirrow" role="group" aria-label="The way you are facing">${dirs.map((d) => `<button data-dir="${d[1]}" aria-pressed="false">${d[2]}</button>`).join('')}</div><p class="small" id="locsel">Nothing chosen yet.</p>`, buttons: [{ id: 'check', t: 'Check', primary: true }] });
+      c.show({ stepHtml: head(), title, html: `${html}<p class="do">On the diagram, click the dot where you are. Then choose the way you are facing.</p><div class="dirrow" role="group" aria-label="The way you are facing">${dirs.map((d) => `<button data-dir="${d[1]}" aria-pressed="false">${d[2]}</button>`).join('')}</div><p class="small" id="locsel">Nothing chosen yet.</p>`, buttons: [{ id: 'check', t: 'Check', primary: true }] });
       const draw = () => { const pl = places.find((p) => p.id === pid); for (const b of $$('.dirrow button', c.card)) b.setAttribute('aria-pressed', String(+b.dataset.dir === hdg)); if (pl) dg.setGuess({ id: pid, x: pl.x, y: pl.y, hdg: hdg == null ? 0 : hdg }); const s = $('#locsel', c.card); if (s) s.textContent = `Your choice: ${pl ? pl.name : 'no place yet'}; ${hdg == null ? 'no direction yet' : 'facing ' + compass(hdg)}.`; };
       c.onPlace((id) => { pid = id; draw(); }); Q({ kind: 'locate', want, places: places.map((x) => x.id) });
       $('.dirrow', c.card).addEventListener('click', (e) => { const b = e.target.closest('[data-dir]'); if (b) { hdg = +b.dataset.dir; draw(); } });
@@ -183,26 +185,26 @@ export function makeLesson(c, act, i, opt = {}) {
           if (o.then) await o.then(ok);
           await L.next(); if (o.zoom) dg.zoom(null); return { ok: ok && tries === 1 };
         }
-        c.fb(no(why(pid, hdg) + ' Change your choice and check again.'), 'no');
+        c.fb(no(why(pid, hdg) + ' Change your choice and check again.'));
       }
     },
     // pick the bar (runway holding position) where you must stop. want: the hold id; why(id) explains a wrong one
     async pickHold(title, html, want, why, o = {}) {
       c.tab('diagram'); dg.mode('trace'); dg.setStop(null); tally.n++; let tries = 0;
-      c.show({ stepHtml: head(), title, html: `${html}<p class="do">On the diagram, press the red bar where you must stop. Then press Check.</p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
+      c.show({ stepHtml: head(), title, html: `${html}<p class="do">On the diagram, click the red bar where you must stop. Then press Check.</p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
       c.onHold((id) => { dg.setStop(id); c.fb('', ''); }); Q({ kind: 'hold', want, buttons: (o.buttons || []).map((x) => x.id) });
       for (;;) {
         const a = await c.wait(); if (a.button !== 'check') { if (o.onButton) await o.onButton(a.button); continue; }
         const st = dg.stop(); if (!st) { c.fb('Press one of the red bars on the diagram first (the Diagram tab, below).', 'no'); continue; }
         const ok = st === want; tries++;
         if (ok || L.own) { c.onHold(null); dg.mode(''); dg.setStop(want); const h = holdXY(want); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(o.right || '') : no(`${why(st)} <b>The bar that is pulsing now is the one.</b> ${clean(o.right)}`), ok ? 'ok' : 'no'); if (o.then) await o.then(ok); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
-        c.fb(no(why(st) + ' Pick again.'), 'no');
+        c.fb(no(why(st) + ' Pick again.'));
       }
     },
     // trace a route piece by piece and pick the stop. good: the routes that are accepted; why(route, stop) explains
     async trace(title, html, spec, o = {}) {
       c.tab('diagram'); dg.clearRoute(); dg.mode('trace'); if (spec.starts) dg.setStarts(spec.starts, spec.startWhy); tally.n++; let tries = 0;
-      c.show({ stepHtml: head(), title, html: `${html}<p class="do">On the diagram, press the pieces of your route in order, starting at your airplane. Then press the red bar where you must stop.</p><p class="small">Press the last piece again to take it back.</p>`, buttons: [{ id: 'check', t: 'Check my route', primary: true }, ...(o.buttons || []), { id: 'reset', t: 'Start over' }] });
+      c.show({ stepHtml: head(), title, html: `${html}<p class="do">On the diagram, click the pieces of your route in order, starting at your airplane. Then click the red bar where you must stop.</p><p class="small">Click the last piece again to take it back.</p>`, buttons: [{ id: 'check', t: 'Check my route', primary: true }, ...(o.buttons || []), { id: 'reset', t: 'Start over' }] });
       c.onEdge((id) => { const r = dg.addEdge(id); c.fb(r.ok ? '' : r.why, r.ok ? '' : 'no'); }); c.onHold((id) => dg.setStop(id)); Q({ kind: 'trace', good: spec.good[0], stop: spec.stop, buttons: (o.buttons || []).map((x) => x.id) });
       for (;;) {
         const a = await c.wait();
@@ -210,7 +212,7 @@ export function makeLesson(c, act, i, opt = {}) {
         if (a.button !== 'check') { if (o.onButton) await o.onButton(a.button); continue; }
         const rt = dg.route(), st = dg.stop(), ok = spec.good.some((g) => g.join() === rt.join()) && st === spec.stop; tries++;
         if (ok || L.own) { c.onEdge(null); c.onHold(null); dg.mode(''); dg.showRoute(spec.good[0], spec.stop); const h = holdXY(spec.stop); dg.highlight(h.x, h.y); if (ok && tries === 1) tally.ok++; c.fb(ok ? yes(spec.right) : no(`${spec.why(rt, st)} <b>The diagram now shows the route and the stop.</b> ${clean(spec.right)}`), ok ? 'ok' : 'no'); if (o.then) await o.then(ok); await L.next(); dg.highlight(null); return { ok: ok && tries === 1 }; }
-        c.fb(no(spec.why(rt, st)), 'no'); if (o.onWrong) o.onWrong(rt, st);
+        c.fb(no(spec.why(rt, st))); if (o.onWrong) o.onWrong(rt, st);
       }
     },
 
@@ -218,7 +220,7 @@ export function makeLesson(c, act, i, opt = {}) {
     // tokens: [{ id, label, cls }], slots: [{ id, x, y, hdg, name }], want: { tokenId: slotId }, why(tok, slot) explains
     async board(title, html, tokens, slots, want, why, o = {}) {
       c.tab('diagram'); bd.setSlots(slots); bd.setTokens(tokens); tally.n++; const one = tokens.length === 1; let sel = one ? tokens[0].id : null, tries = 0; if (one) bd.select(sel);
-      c.show({ stepHtml: head(), title, html: `${html}<p class="do">${one ? (tokens[0].id === 'you' ? 'On the map, press the circle where your airplane goes. Then press Check.' : `On the map, press the circle where ${esc(tokens[0].label)} is. Then press Check.`) : 'Press an airplane below, then press the circle on the map where it is. Do that for each airplane, then press Check.'}</p><div class="tokrow" role="group" aria-label="Airplanes to place">${tokens.map((t) => `<button data-tok="${t.id}" class="${t.cls || ''}" aria-pressed="false">${esc(t.label)}</button>`).join('')}</div><p class="small" id="toksel"></p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
+      c.show({ stepHtml: head(), title, html: `${html}<p class="do">${one ? (tokens[0].id === 'you' ? 'On the map, click the circle where your airplane goes. Then press Check.' : `On the map, click the circle where ${esc(tokens[0].label)} is. Then press Check.`) : 'Click an airplane below, then click the circle on the map where it is. Do that for each airplane, then press Check.'}</p><div class="tokrow" role="group" aria-label="Airplanes to place">${tokens.map((t) => `<button data-tok="${t.id}" class="${t.cls || ''}" aria-pressed="false">${esc(t.label)}</button>`).join('')}</div><p class="small" id="toksel"></p>`, buttons: [{ id: 'check', t: 'Check', primary: true }, ...(o.buttons || [])] });
       const draw = () => { const pl = bd.placed(); for (const b of $$('.tokrow button', c.card)) { b.setAttribute('aria-pressed', String(b.dataset.tok === sel)); b.classList.toggle('placed', !!pl[b.dataset.tok]); } const s = $('#toksel', c.card); if (s) s.textContent = tokens.map((t) => `${t.label}: ${pl[t.id] ? (slots.find((x) => x.id === pl[t.id]) || {}).name : 'not placed'}`).join(' · '); };
       $('.tokrow', c.card).addEventListener('click', (e) => { const b = e.target.closest('[data-tok]'); if (b) { sel = b.dataset.tok; bd.select(sel); draw(); c.fb('', ''); } });
       c.onSlot((id) => { if (!sel) { const pl = bd.placed(), t = Object.keys(pl).find((k) => pl[k] === id); if (t) { sel = t; bd.select(t); draw(); } else c.fb('Press an airplane (the buttons above the map) first, then its place.', 'no'); return; } bd.place(sel, id); const k = tokens.findIndex((t) => t.id === sel), nx = tokens.slice(k + 1).concat(tokens).find((t) => !bd.placed()[t.id]); sel = one ? sel : nx ? nx.id : null; bd.select(sel); draw(); });
@@ -235,7 +237,7 @@ export function makeLesson(c, act, i, opt = {}) {
           if (!bad.length && tries === 1) tally.ok++;
           c.fb(bad.length ? no(`${msg}<br><b>The map now shows where each one is.</b> ${clean(o.right)}`) : yes(o.right || 'Every airplane is where its call puts it.'), bad.length ? 'no' : 'ok'); if (o.then) await o.then(!bad.length); await L.next(); return { ok: !bad.length && tries === 1 };
         }
-        c.fb(no('<br>' + bad.map((t) => `<b>${esc(t.label)}:</b> ${why(t.id, pl[t.id])}`).join('<br>') + '<br>Move the ones marked in red and check again.'), 'no');
+        c.fb(no('<br>' + bad.map((t) => `<b>${esc(t.label)}:</b> ${why(t.id, pl[t.id])}`).join('<br>') + '<br>Move the ones marked in red and check again.'));
       }
     },
     // wait until something is true (checked four times a second), showing a hint after a while

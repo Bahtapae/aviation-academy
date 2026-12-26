@@ -1,0 +1,571 @@
+{
+ "id": "mn-11-v2",
+ "module": 11,
+ "n": 2,
+ "type": "Step by step",
+ "title": "Drive it with your feet",
+ "music": 3,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "RULE",
+   "chapter": "First try the brakes",
+   "about": "3D: the Cessna begins to roll, and stops for a moment",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      0.8
+     ],
+     [
+      "@a1>The engine runs. A little more power, and the airplane begins to roll.+0.04",
+      "move+1.5"
+     ],
+     [
+      "@a1>The engine runs. A little more power, and the airplane begins to roll. Stop! The first thing you do is to try the brakes. Take the power back, and press both pedals at the top.+0.04",
+      "test+.8"
+     ],
+     [
+      "@end",
+      "test+4.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The engine runs. A little more power, and the airplane-0.06",
+       "@a1>The engine runs. A little more power, and the airplane begins to roll.+0.04"
+      ],
+      "text": "It rolls",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@a1>The engine runs. A little more power, and the airplane begins to roll. Stop! The first thing you do is-0.06",
+       "@end"
+      ],
+      "text": "First, try the brakes",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The engine runs. A little more power, and the airplane begins to roll. Stop! The first thing you do is to try the brakes. Take the power back, and press both pedals at the top. Do they hold? Good. Now you know it, and not in front of a hangar.",
+     "cite": [
+      "afh2",
+      "acs-iid"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The feet steer",
+   "about": "3D from behind: the aileron moves, but the airplane goes straight; then the pedal, and it turns left",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "corner-8"
+     ],
+     [
+      "@b1>Now you want to go left. Everybody turns the wheel, as in a car. And nothing happens. On the ground, this wheel does not steer. It only moves the ailerons on the wings. You steer with your feet.+0.04",
+      "corner-.4"
+     ],
+     [
+      "@end",
+      "corner+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.0,
+      "tilt": 10,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1240,
+       240,
+       610
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@b1>Now you want to go left.-0.06",
+        "text": "Wheel: nothing"
+       },
+       {
+        "k": "rudder",
+        "t": "@b1>Now you want to go left. Everybody turns the wheel, as in a car. And nothing happens. On the ground, this wheel does not steer. It only moves the ailerons on the wings. You steer with your feet.-0.06",
+        "text": "Left pedal: left"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Now you want to go left. Everybody turns the wheel, as in a car. And nothing happens. On the ground, this wheel does not steer. It only moves the ailerons on the wings.-0.06",
+       "@end"
+      ],
+      "text": "You steer with your feet",
+      "xy": [
+       660,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now you want to go left. Everybody turns the wheel, as in a car. And nothing happens. On the ground, this wheel does not steer. It only moves the ailerons on the wings. You steer with your feet. Left pedal: the nose wheel turns left.",
+     "cite": [
+      "afh2",
+      "phak6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Slow before the corner",
+   "about": "3D from above: the corner to the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "corner-6"
+     ],
+     [
+      "@end",
+      "corner+10"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -150,
+       -30,
+       38
+      ],
+      "look": [
+       -92,
+       18,
+       0
+      ],
+      "fov": 46
+     }
+    ],
+    "size": 1.2,
+    "words": [
+     {
+      "t": [
+       "@c1>For a tight corner, you can help with the brake. Each pedal has its own brake, at the top.-0.06",
+       "@c1>For a tight corner, you can help with the brake. Each pedal has its own brake, at the top. A little left brake, and the airplane turns around its left wheel.+0.04"
+      ],
+      "text": "A little left brake",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>For a tight corner, you can help with the brake. Each pedal has its own brake, at the top. A little left brake, and the airplane turns around its left wheel. But slow down-0.06",
+       "@end"
+      ],
+      "text": "Slow down before the corner",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "For a tight corner, you can help with the brake. Each pedal has its own brake, at the top. A little left brake, and the airplane turns around its left wheel. But slow down before the corner, not inside it.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "First power, then brakes",
+   "about": "3D from the side: the taxiing Cessna and its speed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      24
+     ],
+     [
+      "@end",
+      38
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.2,
+      "sx": 0.12
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 78,
+      "cols": 1,
+      "items": [
+       {
+        "k": "gs",
+        "t": "@d1-0.1"
+       }
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>How fast?-0.06",
+       "@d1>How fast? So slow that the airplane stops soon when you take the power away.+0.04"
+      ],
+      "text": "Slow enough to stop soon",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@d1>How fast? So slow that the airplane stops soon when you take the power away. And if you get too fast, remember the order.-0.06",
+       "@end"
+      ],
+      "text": "1. Power out  2. Brakes",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 70
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How fast? So slow that the airplane stops soon when you take the power away. And if you get too fast, remember the order. First the power out. Then the brakes. If you brake against the engine, the brakes get hot, and hot brakes do not hold.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The yellow line, and the tips",
+   "about": "3D from the seat: the taxiway with its yellow line",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      40
+     ],
+     [
+      "@end",
+      56
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -7,
+      "sy": 2
+     },
+     {
+      "t": "@e1>Keep the yellow line under you, a little to the right of your knee? No. Exactly under the middle of the airplane. And look far ahead, not down.-0.01",
+      "mode": "chase",
+      "d": 1.05,
+      "tilt": 14
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>Keep the yellow line under you, a little to the right of your knee? No. Exactly-0.06",
+       "@e1>Keep the yellow line under you, a little to the right of your knee? No. Exactly under the middle of the airplane.+0.04"
+      ],
+      "text": "Line: under the middle",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Keep the yellow line under you, a little to the right of your knee? No. Exactly under the middle of the airplane.-0.06",
+       "@e1>Keep the yellow line under you, a little to the right of your knee? No. Exactly under the middle of the airplane. And look far ahead, not down.+0.04"
+      ],
+      "text": "Look far ahead",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>Keep the yellow line under you, a little to the right of your knee? No. Exactly under the middle of the airplane. And look far ahead, not down. Your wings are long.-0.06",
+       "@end"
+      ],
+      "text": "Look at both wing tips",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Keep the yellow line under you, a little to the right of your knee? No. Exactly under the middle of the airplane. And look far ahead, not down. Your wings are long. Look at both tips, when something stands near: a fence, a fuel truck, another airplane.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The brakes; The power. The answer: The power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "taxi",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      58
+     ],
+     [
+      "@end",
+      70
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You taxi, and you are too fast. What comes first?-0.06",
+        "text": "The brakes"
+       },
+       {
+        "t": "@g1>You taxi, and you are too fast. What comes first? The brakes?-0.06",
+        "text": "The power"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You taxi, and you are too fast. What comes first? The brakes? Or the power?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "The power. Take it out, and then brake. Next: what the wind can do to you, while you are still on the ground.",
+     "cite": [
+      "afh2"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -31,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

@@ -32,7 +32,7 @@ window.AACourse = (() => {
     { id: 'navigation', title: 'Charts and navigation', about: 'Reading the sectional chart and finding your way.', built: true },
     { id: 'judgment', title: 'Pilot judgment and risk', about: 'How pilots make go/no-go decisions and spot risk early.', built: true },
     { id: 'planning', title: 'Planning a complete flight', about: 'Putting it all together for a cross-country trip.', built: true },
-    { id: 'maneuvers', title: 'Flying exercises', about: 'Steep turns, stalls, wind, slips, short and soft fields, instruments. You see them flown, then you fly them in 3D.', built: true },
+    { id: 'maneuvers', title: 'Flying exercises', about: 'Takeoff, traffic pattern, landing, slow flight, stalls, spins, steep turns, short fields, instruments. You see them flown, then you fly them in 3D.', built: true },
   ].map((s, i) => ({ ...s, n: i + 1 }));
   const byId = (id) => SECTIONS.find((s) => s.id === id);
   const num = (id) => byId(id).n;
@@ -424,8 +424,8 @@ window.AACourse = (() => {
     airspace: v1('aviation-academy-airspace-v1'), navigation: v1('aviation-academy-navigation-v1'), judgment: () => read('aviation-academy-judgment-v1'), planning: planningProgress, maneuvers: v1('aviation-academy-maneuvers-v1'),
   };
   // how much Study there is in each app (the apps count the same)
-  const BECOMING_STEPS = 50, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 10 /* the final challenge is not counted */, PERFORMANCE_STEPS = 53, WEATHER_STEPS = 68, AIRPORTS_PARTS = 30;
-  const AIRSPACE_PARTS = 6, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 75, MANEUVER_QS = 45;
+  const BECOMING_STEPS = 50, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 11 /* the final challenge is not counted */, PERFORMANCE_STEPS = 53, WEATHER_STEPS = 85, AIRPORTS_PARTS = 39;
+  const AIRSPACE_PARTS = 7, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 168, MANEUVER_QS = 45;
   const stepsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
   const systemsDone = (f) => Object.entries(f.lessons || {}).filter(([k, x]) => x && x.done && k !== 'challenge').length;
 
@@ -433,16 +433,23 @@ window.AACourse = (() => {
   // What each page says is in assets/sections.js. The step to do now has the orange button.
   const TICK = '<svg class="tick" aria-hidden="true" width="14" height="11" viewBox="0 0 14 11"><path d="M1.5 5.5l4 4L12.5 1.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
   const btnHTML = (x, label, now) => (x.href ? `<a class="btn enter-btn${now ? ' go' : ''}" id="${x.id}" href="${x.href}">${esc(label)}</a>` : `<button class="btn enter-btn${now ? ' go' : ''}" type="button" id="${x.id}">${esc(label)}</button>`);
+  // the short way through the videos, for a student without time for all of them (content/short-way.json)
+  function shortWay(s, C, done) {
+    const S = C.videos && window[C.videos.mount]?.short?.(); if (!S || !S.n || done) return '';
+    return `<button type="button" class="s3-short" id="short-${s.id}">${S.seen === S.n ? `Short way: all ${S.n} watched` : S.seen ? `Short way: ${S.seen} of ${S.n} watched. Go on` : `No time for all? Watch the ${S.n} you must see (${S.min} minutes)`}</button>`;
+  }
+  // what a student wants to know before a test: how many questions, how many must be right, and about how long (assets/ready/testfacts.js)
+  const facts = (id) => { const t = (window.AA_TESTS || {})[id]; return id === 'planning' ? 'Four flights, 70 percent on each to pass. Half an hour to an hour for each' : t ? `${t.n} questions, ${t.need} right to pass, about ${t.min === 60 ? 'an hour' : t.min + ' minutes'}` : '70 percent to pass'; };
   function stepsHTML(s) {
     const C = window.AA_PAGES[s.id], p = placeOf(s), w = p.watch, st = p.study, t = p.test;
     const row = (k, n, name, done, text, bar, btn) => `<li class="step3${done ? ' done' : ''}${p.now === k ? ' now' : ''}" data-step="${k}"><div class="s3-h"><span class="s3-n" aria-hidden="true">${done ? TICK : n}</span><h3>${name}${done ? '<span class="sr"> (done)</span>' : ''}</h3></div><p>${text}</p>${bar}${btn}</li>`;
-    const bar = (a, b, words) => `<div class="s3-p">${b ? `<i class="s3-bar" aria-hidden="true"><i style="width:${pct(a, b)}%"></i></i>` : ''}<span>${esc(words)}</span></div>`;
+    const bar = (a, b, words, more = '') => `<div class="s3-p">${b ? `<i class="s3-bar" aria-hidden="true"><i style="width:${pct(a, b)}%"></i></i>` : ''}<span>${esc(words)}</span>${more}</div>`;
     const wDone = w.total > 0 && w.seen === w.total, sDone = st.d >= st.n;
     const watch = w.total
-      ? row('watch', 1, 'Watch', wDone, esc(C.watch.text), bar(w.seen, w.total, `${w.seen ? `${w.seen} of ` : ''}${plural(w.total, 'video')}${w.seen ? ' watched' : ', about 2 minutes each'}`), btnHTML({ id: 'watch-' + s.id }, w.seen || w.begun ? (wDone ? 'Watch again' : 'Continue watching') : 'Start watching', p.now === 'watch'))
+      ? row('watch', 1, 'Watch', wDone, esc(C.watch.text), bar(w.seen, w.total, `${w.seen ? `${w.seen} of ` : ''}${plural(w.total, 'video')}${w.seen ? ' watched' : ', about 2 minutes each'}`, shortWay(s, C, wDone)), btnHTML({ id: 'watch-' + s.id }, w.seen || w.begun ? (wDone ? 'Watch again' : 'Continue watching') : 'Start watching', p.now === 'watch'))
       : row('watch', 1, 'Watch', false, esc(C.watch.none || ''), '', '');
     const study = row('study', 2, 'Study', sDone, esc(C.study.text), bar(st.d, st.n, st.d ? `${st.d} of ${st.n} ${st.what} done` : `${st.n} ${st.what}`), btnHTML(C.study, st.d ? (sDone ? 'Study again' : 'Continue Study') : 'Start Study', p.now === 'study'));
-    const line = t.pass ? (s.id === 'planning' ? 'All four passed' : `Passed: ${t.best}`) : p.open && p.open[0] ? `${p.open[0]} of ${p.open[1]} answered${t.taken ? `. Best so far: ${t.best}` : ''}` : t.taken ? (s.id === 'planning' ? `${t.best}` : !t.full ? `Short test: ${t.best}. Take the full one` : `Best so far: ${t.best}. You need ${t.need}`) : s.id === 'planning' ? '70 percent on each one to pass' : '70 percent to pass';
+    const line = t.pass ? (s.id === 'planning' ? 'All four passed' : `Passed: ${t.best}`) : p.open && p.open[0] ? `${p.open[0]} of ${p.open[1]} answered${t.taken ? `. Best so far: ${t.best}` : ''}` : t.taken ? (s.id === 'planning' ? `${t.best}` : !t.full ? `Short test: ${t.best}. Take the full one` : `Best so far: ${t.best}. You need ${t.need}`) : facts(s.id);
     const test = row('test', 3, 'Test', t.pass, esc(C.test.text), `<div class="s3-p${t.taken && !t.pass ? ' miss' : ''}"><span>${esc(line)}</span></div>`, btnHTML(C.test, p.open && p.open[0] ? 'Continue the test' : t.pass ? 'Test again' : t.taken ? 'Try again' : 'Start the test', p.now === 'test'));
     return `<ol class="steps3" id="steps3" aria-label="The three steps of this section">${watch}${study}${test}</ol>`;
   }
@@ -478,7 +485,7 @@ window.AACourse = (() => {
   function wireVideos($main, s) {
     const C = window.AA_PAGES[s.id], box = C.videos && $main.querySelector('#' + C.videos.id), V = C.videos && window[C.videos.mount];
     const draw = () => { $main.querySelector('#way-steps').innerHTML = stepsHTML(s); $main.querySelector('#sec-finish').innerHTML = finishHTML(s); wire(); };
-    const wire = () => $main.querySelector('#watch-' + s.id)?.addEventListener('click', () => V.resume(box));
+    const wire = () => { $main.querySelector('#watch-' + s.id)?.addEventListener('click', () => V.resume(box)); $main.querySelector('#short-' + s.id)?.addEventListener('click', () => V.resume(box, 'short')); };
     if (V) V.mount(box, { onWatched: draw, study: C.study.href });
     // a link to one video: course/airspace/#video-as-1-v2 (Study and the tests use it)
     const linked = () => { const m = /^#video-([\w-]+)(?:@(\d+))?$/.exec(location.hash); if (m && V && box.isConnected) V.openId(box, m[1], m[2] ? +m[2] : null).then((ok) => { if (!ok) box.scrollIntoView({ block: 'start' }); }); };

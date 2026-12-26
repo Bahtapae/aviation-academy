@@ -100,7 +100,7 @@ async function fillSheet(p, E) {
     await go(p, '#/2/pave');
     ok(await p.evaluate(() => [...document.querySelectorAll('.pq .big')].map((x) => x.textContent).join('') === 'PAVE'), 'PAVE: four quadrants');
     await p.click('.sgi[data-it=s1] [data-pave=E]'); await p.click('.sgi[data-it=s2] [data-pave=A]'); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => document.querySelector('.sgi[data-it=s1]').classList.contains('ok') && document.querySelector('.sgi[data-it=s2]').classList.contains('no') && /It's P/.test(document.querySelector('.sgi[data-it=s2] .why').textContent) && document.querySelector('.sgi[data-it=s2] [data-pave=P]').disabled), 'PAVE sort: right and wrong are marked, the answer and reason shown, first answer locked');
+    ok(await p.evaluate(() => document.querySelector('.sgi[data-it=s1]').classList.contains('ok') && document.querySelector('.sgi[data-it=s2]').classList.contains('no') && /Not quite\. /.test(document.querySelector('.sgi[data-it=s2] .why').textContent) && document.querySelector('.sgi[data-it=s2] [data-pave=P]').disabled), 'PAVE sort: right and wrong are marked, the answer and reason shown, first answer locked');
     ok(await p.evaluate(() => [...document.querySelectorAll('.pq-E .sorted li')].some((x) => /noon/.test(x.textContent))), 'PAVE sort: a sorted item drops into its quadrant');
     for (const it of await p.evaluate(() => __plan.D.risk.sort.items.filter((x) => !['s1', 's2'].includes(x.id)).map((x) => [x.id, x.answer]))) await p.click(`.sgi[data-it=${it[0]}] [data-pave=${it[1]}]`);
     await p.waitForTimeout(300); ok(/7 of 8 right/.test(await p.textContent('#sg-score')) && Object.keys((await step(p, 2)).sort || {}).length === 8, 'PAVE sort: score 7 of 8, saved');
@@ -115,9 +115,10 @@ async function fillSheet(p, E) {
     ok(mins && mins.ceilingFt === 3000 && mins.visSM === 5 && mins.xwindKt === 10 && mins.night === 'no' && mins.reserveMin === 45 && /Saved/.test(await p.textContent('#mins-msg')), 'minimums: saved for the later steps', JSON.stringify(mins));
     await go(p, '#/2/check');
     const qs = await p.evaluate(() => __plan.D.scenario.risk.questions.map((q) => [q.id, q.answer, q.choices.find((c) => c.id !== q.answer).id]));
-    await p.check(`input[name=q-${qs[0][0]}][value=${qs[0][1]}]`); await p.check(`input[name=q-${qs[1][0]}][value=${qs[1][2]}]`); await p.waitForTimeout(150);
-    ok(await p.evaluate((q) => { const a = document.querySelector(`[data-q=${q[0][0]}] .fb.ok`), b2 = document.querySelector(`[data-q=${q[1][0]}] .fb.no`); return !!a && !!b2 && /Answer:/.test(b2.textContent) && b2.querySelector('a.go')?.getAttribute('href').includes('?l=risk-') && document.querySelector(`[data-q=${q[1][0]}] input`).disabled; }, qs), 'questions: right and wrong explained, with the answer, the source and a lesson link; first answer locked');
-    for (const q of qs.slice(2)) await p.check(`input[name=q-${q[0]}][value=${q[1]}]`);
+    const card = () => p.evaluate(() => { const c = document.querySelector('.qz'); return { id: c.dataset.q, res: c.querySelector('.qc-res')?.className || '', text: c.textContent, link: c.querySelector('.qc-learn a')?.getAttribute('href') || '', off: [...c.querySelectorAll('[data-a]')].every((b) => b.disabled), n: document.querySelectorAll('.qz').length }; });
+    await p.click(`.qz [data-a=${qs[0][1]}]`); await p.waitForTimeout(100); const c1 = await card(); await p.click('.qz [data-go="1"]'); await p.click(`.qz [data-a=${qs[1][2]}]`); await p.waitForTimeout(100); const c2 = await card();
+    ok(c1.id === qs[0][0] && c1.n === 1 && / ok/.test(c1.res) && c2.id === qs[1][0] && / no/.test(c2.res) && / is right\./.test(c2.text) && c2.link.includes('?l=risk-') && c2.off, 'questions: one at a time; right and wrong explained, with the answer, the source and a lesson link; first answer locked', JSON.stringify([c1.res, c2.res, c2.link]));
+    for (const q of qs.slice(2)) { await p.keyboard.press('Enter'); await p.click(`.qz [data-a=${q[1]}]`); }
     await p.waitForTimeout(200);
     const s2 = await step(p, 2);
     ok(s2.done && s2.score?.right === 7 && s2.score?.total === 8 && /7 of 8/.test(await p.textContent('#q-score')), 'Step 2 is done once the minimums are saved and every question answered (7 of 8)', JSON.stringify(s2.score));
@@ -167,9 +168,9 @@ async function fillSheet(p, E) {
     let won = await p.evaluate(() => ({ par: !!document.querySelector('.won.par'), text: document.querySelector('#fxres')?.textContent || '' }));
     ok(won.par && /Fixed, at par/.test(won.text) && /Every way with 1 change/.test(won.text) && /leave Sam’s duffel bag/.test(won.text), 'Fix it: draining the auxiliary tanks fixes it at par; every one-change fix is listed', won.text.slice(0, 160));
     await p.click('#fx-next'); await p.waitForTimeout(700);
-    ok(await p.evaluate(() => __plan.wb.cur === 'fx-q14' && !!document.querySelector('.fxq .q')), 'Fix it: FAA sample question 14 comes with its question');
-    await p.check('.fxq input[value=b]'); await p.waitForTimeout(150);
-    ok(/2,950 lb/.test(await p.textContent('.fxq .fb.ok')), 'Fix it: question 14 answered "drain 9 gallons", with the numbers');
+    ok(await p.evaluate(() => __plan.wb.cur === 'fx-q14' && !!document.querySelector('.fxq .qz')), 'Fix it: FAA sample question 14 comes with its question');
+    await p.click('.fxq [data-a=b]'); await p.waitForTimeout(150);
+    ok(/2,950 lb/.test(await p.textContent('.fxq .qc-res.ok')), 'Fix it: question 14 answered "drain 9 gallons", with the numbers');
     await setFuel(p, 'mainGal', 35); ok(!!(await p.$('.won.par')), 'Fix it: draining 9 gal (to 35) puts it at maximum gross weight, in limits, at par');
     await p.click('#fx-next'); await p.waitForTimeout(700);
     await p.selectOption('#wh-duffel', 'off'); await p.selectOption('#wh-jordan', 'front'); await p.waitForTimeout(250);
@@ -240,6 +241,7 @@ async function fillSheet(p, E) {
     const { b, p, errs: e } = await open({ w: 1280, h: 800, url: 'robots-none.html' });
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
     await p.goto('http://site.test/planning/#/7/load'); await ready(p); await p.waitForTimeout(1500);
+    await p.waitForFunction(() => { const e = document.querySelector('.smap [data-drop=front]'), t = performance.now(); if (window.__sm !== e) { window.__sm = e; window.__smt = t; } return e && t - window.__smt > 2500; });   // the map is drawn once more when the airplane's picture is there
     ok(await p.evaluate(() => { const f = document.getElementById('fb3d'); return f && !f.hidden && !!f.querySelector('.smap [data-drop=front]') && /Retry 3D/.test(f.textContent); }), 'no WebGL: a seat map stands in for the 3D, with Retry 3D');
     await dragTo(p, 'maya', '.smap [data-drop=front]'); await dragTo(p, 'you', '.smap [data-drop=pilot]');
     ok(await p.evaluate(() => __plan.wb.L.seat.maya === 'front' && /Maya/.test(document.querySelector('.smap [data-drop=front]').textContent)), 'no WebGL: people drag onto the seat map');
@@ -741,10 +743,10 @@ async function fillSheet(p, E) {
     const fr = await p.evaluate(() => ({ no: document.querySelectorAll('#fp-res li.no').length, ok: document.querySelectorAll('#fp-res li.ok').length, t: document.querySelector('#fp-res').textContent, links: [...document.querySelectorAll('#fp-res li.no a.go')].map((a) => a.getAttribute('href')) }));
     ok(fr.no === 2 && /climb/i.test(fr.t) && /pilot|you too/i.test(fr.t) && fr.links.every((h) => /^#\/10\//.test(h)), 'Step 10 form: the two planted slips (EET without the climb, the pilot left out) are wrong, explained and linked to the lesson', `${fr.no} wrong, ${fr.ok} right`);
     await go(p, '#/10/open', 700);
-    const q1 = await p.evaluate(() => { const q = document.querySelector('.q'); return { id: q.dataset.q }; });
+    const q1 = await p.evaluate(() => { const q = document.querySelector('.qz'); return { id: q.dataset.q }; });
     const ans = await p.evaluate((id) => __plan.D.scenario.fly.questions.find((q) => q.id === id).answer, q1.id);
-    await p.check(`.q[data-q="${q1.id}"] input[value="${ans}"]`); await p.waitForTimeout(250);
-    ok(/Right\./.test(await p.textContent(`.q[data-q="${q1.id}"] .fbw`)), 'Step 10 open/close: a right answer says so, with its lesson link');
+    await p.click(`.qz[data-q="${q1.id}"] [data-a="${ans}"]`); await p.waitForTimeout(250);
+    ok(/Right\./.test(await p.textContent(`.qz[data-q="${q1.id}"] .qc-res`)), 'Step 10 open/close: a right answer says so');
     // fly a log with the east variation added to the heading: the airplane drifts and the table says why
     await p.evaluate(() => { const n = __plan.fly10.replay().truth; __plan.store.setStep(5, { entries: { ...(__plan.store.step(5).entries || {}), mh: String(Math.round((n.mh + 6) % 360)) } }); __plan.store.save(true); });
     await go(p, '#/10/fly', 1500);
@@ -805,15 +807,16 @@ async function fillSheet(p, E) {
     ok(r.h === '#/checkride/plan' && /^2\d:\d\d$/.test(r.clock) && r.hints === 0 && r.lessons === 0 && r.head === 'Checkride:', 'checkride: the clock runs, no hints, no lessons', JSON.stringify(r));
     await go(p, '#/checkride/plan/route', 500); await p.fill('#k-route-tc', '1');
     await p.evaluate(() => __plan.store.setCheckride({ endsAt: Date.now() + 1500 })); await p.waitForTimeout(3500);
-    ok(await p.evaluate(() => location.hash === '#/checkride/oral' && document.querySelectorAll('#oralform fieldset').length === 8), 'checkride: when the clock runs out the plan is handed in and the 8 examiner questions open');
-    const first = await p.evaluate(() => [...document.querySelectorAll('#oralform fieldset')].map((f) => f.querySelector('input').value).join(''));
-    ok(first !== 'aaaaaaaa' && await p.evaluate(() => [...document.querySelectorAll('#oralform .qn .acs')].every((x) => /^PA\./.test(x.textContent))), 'checkride: each question names its ACS code, and the right answer is not always first', first);
-    await p.click('#oral-done'); await p.waitForTimeout(300);
-    ok(/8 questions still unanswered/.test(await p.textContent('#oral-msg')), 'checkride: finishing with blanks asks for the rest');
-    const names = await p.evaluate(() => [...document.querySelectorAll('#oralform fieldset')].map((f) => f.querySelector('input').name));
-    for (const n of names) await p.check(`input[name="${n}"][value="a"]`);
-    await p.click('#oral-done'); await p.waitForTimeout(1200);
-    const rr = await p.evaluate(() => ({ h: location.hash, h2: document.querySelector('#view h2').textContent, t: document.querySelector('.scorecard').textContent, fb: document.querySelectorAll('.restask .fb.ok').length }));
+    ok(await p.evaluate(() => location.hash === '#/checkride/oral' && /of 8/.test(document.querySelector('#oralq .qc-n').textContent)), 'checkride: when the clock runs out the plan is handed in and the 8 examiner questions open');
+    let first = '', codes = 0;
+    for (let i = 0; i < 8; i++) {
+      const c = await p.evaluate(() => ({ a: document.querySelector('#oralq [data-a]').dataset.a, off: document.querySelector('#oralq .primary').disabled, told: !!document.querySelector('#oralq .qc-res') })); first += c.a; if (c.off && !c.told) codes++;
+      if (i === 0) { await p.click('#oralq [data-a=b]'); await p.waitForTimeout(80); }
+      await p.click('#oralq [data-a=a]'); await p.waitForTimeout(80); if (await p.$('#oralq .qc-res')) codes--; await p.click('#oralq .primary'); await p.waitForTimeout(80);
+    }
+    ok(first !== 'aaaaaaaa' && codes === 8, 'checkride: the right answer is not always first, an answer can be changed, no question can be left out, and nothing is told before the end', first + ' ' + codes);
+    await p.waitForTimeout(1200);
+    const rr = await p.evaluate(() => ({ h: location.hash, h2: document.querySelector('#view h2').textContent, t: document.querySelector('.scorecard').textContent, fb: document.querySelectorAll('.restask .qc-res.ok').length }));
     ok(rr.h === '#/checkride/results' && /Not yet satisfactory/.test(rr.h2) && /8 of 8/.test(rr.t) && rr.fb === 8, 'checkride results: all 8 questions right but an unfinished plan is not satisfactory, and says so', rr.h2);
     await go(p, '#/logbook', 800);
     ok(await p.evaluate(() => /Checkride/i.test(document.querySelector('.logt').textContent)), 'logbook: the checkride has its line');

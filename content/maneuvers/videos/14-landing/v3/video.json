@@ -1,0 +1,581 @@
+{
+ "id": "mn-14-v3",
+ "module": 14,
+ "n": 3,
+ "type": "The why",
+ "title": "Steady, or go around",
+ "music": 2,
+ "poster": 4,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A good approach",
+   "about": "3D: a calm approach to the runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      28
+     ],
+     [
+      "@end",
+      39
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "tilt": 6
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Ask an old pilot how to make a good landing. Most of them say:-0.06",
+       "@end"
+      ],
+      "text": "Good approach, good landing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Ask an old pilot how to make a good landing. Most of them say: make a good approach. If everything is steady on the way down, the landing is nearly easy. If you are fighting all the way, it will be bad.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "What is steady?",
+   "about": "3D from the seat; the list",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      32
+     ],
+     [
+      "@end",
+      45
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "seat",
+      "sp": -3.5,
+      "sy": 0,
+      "zoom": 1.9,
+      "sx": 0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1040,
+       170,
+       820
+      ],
+      "t": "@b1>What does steady mean? You are-0.36",
+      "fs": 52,
+      "items": [
+       {
+        "t": "@b1>What does steady mean? You are-0.06",
+        "name": "In line with the runway",
+        "ok": true,
+        "vt": "@b1>What does steady mean? You are-0.06"
+       },
+       {
+        "t": "@b1>What does steady mean? You are in line with the runway. You are on-0.06",
+        "name": "The right way down",
+        "ok": true,
+        "vt": "@b1>What does steady mean? You are in line with the runway. You are on-0.06"
+       },
+       {
+        "t": "@b1>What does steady mean? You are in line with the runway. You are on the right way down.-0.06",
+        "name": "Speed: 5 slower, 10 faster",
+        "ok": true,
+        "vt": "@b1>What does steady mean? You are in line with the runway. You are on the right way down.-0.06"
+       },
+       {
+        "t": "@b1>What does steady mean? You are in line with the runway. You are on the right way down. The speed is right: not more than {5|five} knots too slow, or {10|ten} too fast.-0.06",
+        "name": "Flaps set",
+        "ok": true,
+        "vt": "@b1>What does steady mean? You are in line with the runway. You are on the right way down. The speed is right: not more than {5|five} knots too slow, or {10|ten} too fast.-0.06"
+       },
+       {
+        "t": "@b1>What does steady mean? You are in line with the runway. You are on the right way down. The speed is right: not more than {5|five} knots too slow, or {10|ten} too fast. The flaps are set. And you only make-0.06",
+        "name": "Small corrections",
+        "ok": true,
+        "vt": "@b1>What does steady mean? You are in line with the runway. You are on the right way down. The speed is right: not more than {5|five} knots too slow, or {10|ten} too fast. The flaps are set. And you only make-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What does steady mean? You are in line with the runway. You are on the right way down. The speed is right: not more than {5|five} knots too slow, or {10|ten} too fast. The flaps are set. And you only make small corrections.",
+     "cite": [
+      "afh9",
+      "acs-ivb"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "At 300 feet: decide",
+   "about": "3D from the side: the airplane comes down to 300 feet",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      15
+     ],
+     [
+      "@c1>And now a simple rule for you.-0.06",
+      17
+     ],
+     [
+      "@end",
+      31
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1360,
+       180,
+       480
+      ],
+      "t": 0.05,
+      "fs": 84,
+      "cols": 1,
+      "items": [
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And now a simple rule for you.-0.06",
+       "@c1>And now a simple rule for you. At {300|three hundred} feet above the ground, look at this list.+0.04"
+      ],
+      "text": "At 300 feet: decide",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>And now a simple rule for you. At {300|three hundred} feet above the ground, look at this list. Is everything steady?-0.06",
+       "@c1>And now a simple rule for you. At {300|three hundred} feet above the ground, look at this list. Is everything steady? Then land.+0.04"
+      ],
+      "text": "All steady: land",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>And now a simple rule for you. At {300|three hundred} feet above the ground, look at this list. Is everything steady? Then land. Is one thing wrong?-0.06",
+       "@end"
+      ],
+      "text": "One thing wrong: go around",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now a simple rule for you. At {300|three hundred} feet above the ground, look at this list. Is everything steady? Then land. Is one thing wrong? Then go around. Do not say: maybe I can still save it.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Power, nose, flaps 20",
+   "about": "3D from the side: the go-around, step by step",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "goAround",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "go-1.5"
+     ],
+     [
+      "@d1>A go-around has an order.+0.04",
+      "go"
+     ],
+     [
+      "@d1>A go-around has an order. First, full power, and your right foot. Then the nose up, but not too high. You may have to push, because the trim is still set for the landing.+0.04",
+      "flap20"
+     ],
+     [
+      "@end",
+      "climb+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "left",
+      "d": 1.25,
+      "sx": -0.17
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       90,
+       190,
+       720
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Full power, right foot",
+        "t": "@d1>A go-around has an order.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Nose up, not too high",
+        "t": "@d1>A go-around has an order. First, full power, and your right foot.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Flaps to 20°",
+        "t": "@d1>A go-around has an order. First, full power, and your right foot. Then the nose up, but not too high. You may have to push, because the trim is still set for the landing.-0.06"
+       },
+       {
+        "k": "4",
+        "name": "60 knots, climb",
+        "t": "@d1>A go-around has an order. First, full power, and your right foot. Then the nose up, but not too high. You may have to push, because the trim is still set for the landing. Then the flaps back to {20|twenty} degrees.-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A go-around has an order. First, full power, and your right foot. Then the nose up, but not too high. You may have to push, because the trim is still set for the landing. Then the flaps back to {20|twenty} degrees. Now you climb, with {60|sixty} knots.",
+     "cite": [
+      "afh9",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "The flaps come in slowly",
+   "about": "3D from behind: the flaps come in step by step",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "goAround",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      "climb+3"
+     ],
+     [
+      "@e1>The rest of the flaps must wait. If you take them all in at once, so low, the airplane sinks back to the ground. First look at the altimeter.+0.04",
+      "flap10"
+     ],
+     [
+      "@end",
+      "flap0+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.25
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>The rest of the flaps must wait.-0.06",
+       "@e1>The rest of the flaps must wait. If you take them all in at once, so low, the airplane sinks back to the ground.+0.04"
+      ],
+      "text": "All at once: you sink",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>The rest of the flaps must wait. If you take them all in at once, so low, the airplane sinks back to the ground. First look at the altimeter.-0.06",
+       "@end"
+      ],
+      "text": "Step by step",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "The rest of the flaps must wait. If you take them all in at once, so low, the airplane sinks back to the ground. First look at the altimeter. It goes up? Then {10|ten} degrees. More height, more speed: then all the way in.",
+     "cite": [
+      "afh9",
+      "poh-4n"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Land; Go around. The answer: Go around",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "normalLand",
+    "ground": "port",
+    "play": [
+     [
+      0,
+      34
+     ],
+     [
+      "@end",
+      42
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.4,
+      "tilt": 5,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You are at {250|two hundred fifty} feet, with {82|eighty-two} knots, and still getting faster. You want to fly {65|sixty-five}.-0.06",
+        "text": "Land"
+       },
+       {
+        "t": "@g1>You are at {250|two hundred fifty} feet, with {82|eighty-two} knots, and still getting faster. You want to fly {65|sixty-five}. Land?-0.06",
+        "text": "Go around"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You are at {250|two hundred fifty} feet, with {82|eighty-two} knots, and still getting faster. You want to fly {65|sixty-five}. Land? Or go around?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Go around. With this speed, you would float over half of the runway. Next: the last {20|twenty} feet.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    },
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -32,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

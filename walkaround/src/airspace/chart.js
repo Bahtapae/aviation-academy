@@ -937,6 +937,18 @@ ${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round
     });
     declutter(); apply(vb);
   }
+  // Study part 7: a Federal airway, { airway: [[x, y], [x, y]], half, name } or null: its middle line and 4 NM on each side
+  const LB = el('g', { class: 'airway' }); svg.insertBefore(LB, LR); let airSyms = [];
+  function setAirway(q) {
+    unscale(airSyms); airSyms = []; LB.textContent = ''; if (!q) return;
+    const [[ax, ay], [bx, by]] = q.airway, half = q.half || 4, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len, at = (s, o) => [ax + ux * s - uy * o, ay + uy * s + ux * o];
+    el('path', { d: pathD([at(0, -half), at(len, -half), at(len, half), at(0, half)], true), fill: '#2C7BD0', 'fill-opacity': 0.16 }, LB);
+    for (const s of [half, -half]) el('path', { class: 'nss', d: pathD([at(0, s), at(len, s)], false), fill: 'none', stroke: '#0B57A4', 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }, LB);
+    el('path', { class: 'nss', d: pathD([at(0, 0), at(len, 0)], false), fill: 'none', stroke: '#0B57A4', 'stroke-width': 3 }, LB);
+    const rot = brg([ax, ay], [bx, by]) - 90, s = sym(LB, ...at(len * (q.at ?? 0.5), 0), rot > 90 ? rot - 180 : rot < -90 ? rot + 180 : rot); airSyms.push(s);
+    el('rect', { x: -22, y: -9, width: 44, height: 18, rx: 4, fill: '#fff', stroke: '#0B57A4', 'stroke-width': 1.4 }, s.g); const t = T(s.g, 0, 0, q.name || 'Airway', { size: 11, weight: 700, fill: '#0B57A4', ls: '.3px' }); t.setAttribute('dominant-baseline', 'central'); t.setAttribute('text-anchor', 'middle');
+    apply(vb);
+  }
   // callouts: { x, y, text, tone: 'ink' | 'warn' | 'good' } or a list of them, or null. text may have several lines.
   const TONE = { ink: '#13212e', warn: '#B3261E', good: '#1F7A4D' };
   let marks = [];
@@ -991,7 +1003,7 @@ ${row(`<path d="M3 14H51" stroke="#fff" stroke-width="6.5" stroke-linecap="round
   if (document.fonts?.ready) document.fonts.ready.then(() => { measured = false; measure(); declutter(); });
   const buildMs = Math.round(performance.now() - t0);
   return {
-    el: svg, setView, highlight, setHover, setTfr, setPlane, setRoute, setMark, toTexture, showKey, resetView,
+    el: svg, setView, highlight, setHover, setTfr, setPlane, setRoute, setMark, setAirway, toTexture, showKey, resetView,
     // Section 9 (opts.nav): features, tools layer (NM units, north up: y is minus north), screen <-> chart
     highlightFeature, get featureId() { return fhlId; }, grat: GRAT, layer: () => LX, host,
     toNm: (clientX, clientY) => { const r = svg.getBoundingClientRect(), [W, H] = size(); return [vb.x + (clientX - r.left) / W * vb.w, -(vb.y + (clientY - r.top) / H * vb.h)]; },

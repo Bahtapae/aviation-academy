@@ -4,6 +4,7 @@
 //   createWhichAct   "Which airplane is where": the picture question (guided with clues, or on your own).
 //   createTrackAct   Intercept the 287 radial and track it to Cedar Flats in the real wind (PHAK 16-25 to 16-27).
 //   createMorseAct   Identify the station by its Morse code (AIM 1-1-3: only the coded or voice identifier counts).
+import { Q as C, clues as clueHtml, result } from './qhtml.js';
 import * as THREE from 'three';
 import { lineMat, makeLine, setLinePoints } from '../airspace/scene3d-mat.js';
 import { ftToUnits } from '../airspace/geo.js';
@@ -89,19 +90,20 @@ const camOn = (S, pts, { az = 200, el = 52 } = {}) => {
   const cv = document.querySelector('#c'), asp = cv && cv.clientHeight ? cv.clientWidth / cv.clientHeight : 1, k = asp < 1 ? 1 / asp : 1;
   const span = Math.max(x1 - x0, y1 - y0); S.setView({ target: [(x0 + x1) / 2, (y0 + y1) / 2, 5000], az, el, dist: Math.max(18, span * 2.2 * k + 14) }, { animate: !RM() });
 };
-const viewAround = (pts, m = 4) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0 - m, y0 - m, x1 + m, y1 + m]; };
+// on a phone the bar with the picture's buttons covers the top of the chart: leave room there
+const viewAround = (pts, m = 4) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0 - m, y0 - m, x1 + m, y1 + m + (phone() ? (y1 - y0 + 2 * m) * 0.32 : 0)]; };
 const gridHdgM = (hdgM, p) => norm360(magToTrue(hdgM) + meridianLean(p[0], p[1]));
 const say = (c) => (c.flag === 'OFF' ? 'flag OFF' : `${c.flag}, needle ${needleWords(c.dev)}`);
 
 // ================================================================ Predict: turn in place
 export function createSpinAct(api) {
   const { ctx } = api, saved = (api.pr.acts ||= {}).spin ||= {};
-  const OBS = 287, P = onRadial(280, 10), C = cdi(OBS, ...P);
+  const OBS = 287, P = onRadial(280, 10), K = cdi(OBS, ...P);
   let ov = null, raf = 0, hdg = 287, cl = null, c3 = null;
   function show(spin) {
     const S = ctx.S; cl ||= courseLines(ctx.chart.layer(), ctx.chart); cl.set(OBS); c3 ||= course3d(S); c3.set(OBS);
-    ov ||= overlay(ctx, { obs: OBS }); ov.cdi.setObs(OBS); ov.cdi.set(C);
-    const put = () => { S?.setPlane({ x: P[0], y: P[1], alt: 6500, hdg: gridHdgM(hdg, P) }, { animate: false }); ctx.chart.setPlane({ x: P[0], y: P[1], hdg: gridHdgM(hdg, P), alt: 6500 }); ov.caption(`Heading ${d3(hdg)}°M · course set ${d3(OBS)} · ${say(C)}`); };
+    ov ||= overlay(ctx, { obs: OBS }); ov.cdi.setObs(OBS); ov.cdi.set(K);
+    const put = () => { S?.setPlane({ x: P[0], y: P[1], alt: 6500, hdg: gridHdgM(hdg, P) }, { animate: false }); ctx.chart.setPlane({ x: P[0], y: P[1], hdg: gridHdgM(hdg, P), alt: 6500 }); ov.caption(`Heading ${d3(hdg)}°M · course set ${d3(OBS)} · ${say(K)}`); };
     put(); camOn(S, [VXY, P], { az: 170, el: 42 });
     cancelAnimationFrame(raf);
     if (spin && !RM()) { const t0 = performance.now(); const step = (t) => { const f = Math.min(1, (t - t0) / 7000); hdg = norm360(287 + 360 * f); put(); if (f < 1) raf = requestAnimationFrame(step); else { hdg = 287; put(); } }; raf = requestAnimationFrame(step); }
@@ -112,20 +114,20 @@ export function createSpinAct(api) {
   return {
     enter() { ctx.chart.setView(viewAround([VXY, P], 5), { animate: false }); show(false); },
     html() {
-      const shown = !!saved.done, pick = saved.pick ?? api.pr._spinPick;
+      const shown = !!saved.done, pick = saved.pick ?? null;
       return `<p class="say">The VOR is tuned and identified, the course selector set to ${d3(OBS)}. The airplane is 10 NM west of the station. Now it turns a full circle in place, over the same spot. <b>What does the needle do?</b></p>
-        <div class="pick1" role="radiogroup" aria-label="Your guess">${OPTS.map((o) => { const on = pick === o.id, cls = !shown ? '' : o.id === 'stays' ? 'ok' : on ? 'no' : '';
-          return `<label class="${cls} ${on ? 'on' : ''}"><input type="radio" name="spin" data-spin="${o.id}" ${on ? 'checked' : ''} ${shown ? 'disabled' : ''}><span>${o.label}${shown && (on || o.id === 'stays') ? `<span class="why"><b>${o.id === 'stays' ? 'Yes.' : 'Not this.'}</b> ${o.why}</span>` : ''}</span></label>`; }).join('')}</div>
+        ${C.todo(C.TODO.one)}${C.answers(OPTS.map((o) => ({ t: o.label, k: o.id, right: o.id === 'stays' })), { at: 'data-a="lock" data-spin', picked: pick, done: shown, label: 'ask' })}
+        ${shown ? result(pick === 'stays', (pick === 'stays' ? OPTS[1] : OPTS[0]).why.replace(/^Yes\. /, '')) : ''}
         ${shown ? '<p class="say">Watch the instrument over the 3D view: the airplane turns all the way round and the needle never moves. The VOR tells you which radial you are on, not which way you are pointing. That is why the needle can “point the wrong way” when you fly away from the selected course: reverse sensing (PHAK 16-26).</p>' : ''}`;
     },
-    foot() { return saved.done ? '<button type="button" data-a="again">Turn it again</button>' : `<button type="button" class="primary" data-a="lock" data-primary ${api.pr._spinPick ? '' : 'disabled'}>Lock it in and see</button>`; },
-    mount(body) { for (const r of body.querySelectorAll('[data-spin]')) r.addEventListener('change', () => { api.pr._spinPick = r.dataset.spin; const b = body.querySelector('[data-a="lock"]'); if (b) b.disabled = false; body.querySelectorAll('.pick1 label').forEach((l) => l.classList.toggle('on', l.contains(r))); }); },
+    foot() { return saved.done ? '<button type="button" data-a="again">Turn it again</button>' : ''; },
     click(b) {
-      if (b.dataset.a === 'lock' && api.pr._spinPick) { saved.pick = api.pr._spinPick; saved.done = true; delete api.pr._spinPick; if (saved.pick !== 'stays') api.miss('vor-heading'); api.save(); ctx.showWorld?.(); show(true); api.live(saved.pick === 'stays' ? 'Yes. The needle stays put while the airplane turns.' : 'Not this. Watch: the needle does not move while the airplane turns.'); api.redraw(); }
+      if (b.dataset.a === 'lock') { saved.pick = b.dataset.spin; saved.done = true; delete api.pr._spinPick;   // one click answers
+        if (saved.pick !== 'stays') api.miss('vor-heading'); api.save(); ctx.showWorld?.(); show(true); api.live(saved.pick === 'stays' ? 'Right. The needle stays put while the airplane turns.' : 'Not quite. Watch: the needle does not move while the airplane turns.'); api.redraw(); }
       if (b.dataset.a === 'again') { ctx.showWorld?.(); show(true); }
     },
     done: () => !!saved.done,
-    state: () => ({ done: !!saved.done, pick: saved.pick || null, cdi: C, hdg, overlay: !!ov }),
+    state: () => ({ done: !!saved.done, pick: saved.pick || null, cdi: K, hdg, overlay: !!ov }),
     stop() { cancelAnimationFrame(raf); clearTimeout(raf); ov?.remove(); cl?.remove(); c3?.remove(); ctx.chart.setPlane(null); ctx.S?.setPlane(null, { animate: false }); },
   };
 }
@@ -205,13 +207,13 @@ export function createWhichAct(api, { mode = 'guided', need = 3 } = {}) {
       const r = right(), A = p.pts[p.answer], why = pick != null && pick !== p.answer ? whichWhy(p, pick) : null;
       return `${mode === 'own' && need > 1 ? `<p class="muted">${Math.min(need, ownN())} of ${need} done${ownN() > need ? ` (${ownN()} in all)` : ''}. Each one is new.</p>` : ''}
         <p class="say">The instrument shows course <b>${d3(p.obs)}</b>, the flag <b>${p.shown.flag}</b>, the needle <b>${needleWords(p.shown.dev)}</b>. Four airplanes are round the XYZ VOR. <b>Which one has this reading?</b></p>
-        <div class="np"><div class="np-cdi"></div><div class="np-side"><div class="which" role="group" aria-label="Airplanes">${p.pts.map((q, i) => `<button type="button" data-a="pick" data-k="${i}" class="${r && i === p.answer ? 'ok' : pick === i && i !== p.answer ? 'no' : ''}" aria-pressed="${pick === i}" ${r ? 'disabled' : ''}>${q.letter}</button>`).join('')}</div></div></div>
-        ${r ? `<div class="qresult is-right" tabindex="-1"><p class="verdict ok">Right: airplane ${A.letter}.</p><p>It is on the ${d3(A.r)} radial. ${A.c.flag === 'FROM' ? `FROM: it is on the ${d3(p.obs)} side of the station.` : `TO: it is on the other side from ${d3(p.obs)}, where flying ${d3(p.obs)} takes you to the station.`} The selected course line is ${Math.abs(A.c.dev) < 1 ? 'right under it' : `to its ${A.c.dev > 0 ? 'right' : 'left'} as it faces ${d3(p.obs)}`}. The airplanes’ headings do not matter.</p></div>`
-          : why ? `<div class="qresult is-wrong" tabindex="-1"><p class="verdict no">Not airplane ${p.pts[pick].letter}.</p><ul class="notes"><li data-kind="${why.kind}">${api.esc(why.say)}</li></ul></div>` : ''}
-        ${mode === 'guided' && !r ? `<div class="clues">${CLUES.slice(0, clues).map((c, i) => `<p class="clue"><b>Clue ${i + 1}</b> ${c}</p>`).join('')}${clues < 2 ? `<button type="button" class="ghost" data-a="clue">Show a clue <span class="muted">(${clues + 1} of 2)</span></button>` : ''}</div>` : ''}`;
+        <div class="np"><div class="np-cdi"></div><div class="np-side">${C.todo('Pick the letter of the airplane.')}${C.answers(p.pts.map((q, i) => ({ t: '', k: i, right: i === p.answer, say: `Airplane ${q.letter}`, ...(!r && pick === i ? { st: 'wrong', off: true } : {}) })), { at: 'data-a="pick" data-k', picked: pick, done: r, label: 'ask', cls: 'qc-tiles', letters: p.pts.map((q) => q.letter) })}</div></div>
+        ${r ? result(true, `Airplane ${A.letter} is on the ${d3(A.r)} radial. ${A.c.flag === 'FROM' ? `FROM: it is on the ${d3(p.obs)} side of the station.` : `TO: it is on the other side from ${d3(p.obs)}, where flying ${d3(p.obs)} takes you to the station.`} The selected course line is ${Math.abs(A.c.dev) < 1 ? 'right under it' : `to its ${A.c.dev > 0 ? 'right' : 'left'} as it faces ${d3(p.obs)}`}. The airplanes’ headings do not matter.`)
+          : why ? result(false, `Not airplane ${p.pts[pick].letter}.`, { notes: [why] }) : ''}
+        ${mode === 'guided' && !r ? clueHtml(CLUES, clues, 'data-a="clue"') : ''}`;
     },
     foot() { return mode === 'own' ? `<button type="button" ${right() && ownN() < need ? 'class="primary" data-primary' : ''} data-a="another">Another one</button>` : ''; },
-    mount(body) { ov?.remove(); const h = body.querySelector('.np-cdi'); ov = { c: createCDI(h, { obs: p.obs, knob: false, size: phone() ? 170 : 190, label: 'The instrument in the question' }), remove() { this.c.dispose(); } }; ov.c.set({ flag: p.shown.flag, dev: p.shown.dev }); },
+    mount(body) { ov?.remove(); const h = body.querySelector('.np-cdi'); ov = { c: createCDI(h, { obs: p.obs, knob: false, size: phone() ? 136 : 190, label: 'The instrument in the question' }), remove() { this.c.dispose(); } }; ov.c.set({ flag: p.shown.flag, dev: p.shown.dev }); },
     click(b) {
       const a = b.dataset.a;
       if (a === 'clue') { clues++; api.redraw(); api.focus('.clue:last-of-type'); return; }
@@ -220,7 +222,7 @@ export function createWhichAct(api, { mode = 'guided', need = 3 } = {}) {
         if (mode === 'guided') { const g = pr.guided || { tries: 0 }; pr.guided = { right: ok || !!g.right, tries: (g.tries || 0) + 1 }; }
         else { const o = pr.own || {}; if (ok) pr.own = { right: true, seed: p.seed, n: (o.seed === p.seed && o.right ? o.n || 1 : (o.n || 0) + 1) }; else pr.own = { ...o, seed: p.seed, right: false }; }
         if (!ok) api.miss(whichWhy(p, pick).kind);
-        api.save(); scene(); api.live(ok ? `Right: airplane ${p.pts[p.answer].letter}.` : `Not airplane ${p.pts[pick].letter}. ${whichWhy(p, pick).say}`); api.redraw(); api.focus('.qresult'); return;
+        api.save(); scene(); api.live(ok ? `Right: airplane ${p.pts[p.answer].letter}.` : `Not airplane ${p.pts[pick].letter}. ${whichWhy(p, pick).say}`); api.redraw(); api.focus('[data-primary]'); return;
       }
       if (a === 'another') { pr.ownSeed = newSeed(); api.save(); p = whichProblem(pr.ownSeed); pick = null; scene(); api.redraw(); api.focus('h2'); api.live('A new picture.'); }
     },
@@ -292,15 +294,15 @@ export function createTrackAct(api) {
     },
     html() {
       const P = st.phase;
-      const intro = `<dl class="facts"><dt>Where</dt><dd>10 NM west of the XYZ VOR, on the 270 radial, 6,500 ft, heading ${d3(TRACK.hdg0)}°M</dd><dt>Course set</dt><dd>${d3(TRACK.obs)}: the radial that runs over Cedar Flats</dd><dt>Wind</dt><dd>330°T at 40 kt (the real one, not the forecast)</dd></dl>`;
+      const intro = C.situation([['Where', `10 NM west of the XYZ VOR, on the 270 radial, 6,500 ft, heading ${d3(TRACK.hdg0)}°M`], ['Course set', `${d3(TRACK.obs)}: the radial that runs over Cedar Flats`], ['Wind', '330°T at 40 kt (the real one, not the forecast)']]);
       if (P === 'pick') return `${intro}<p class="say">FROM, needle full right: the 287 radial is to your right, ${TRACK.off}° of radial away. <b>Pick an intercept heading.</b></p>
-        <div class="which wide" role="group" aria-label="Intercept heading">${TRACK.ints.map((h) => `<button type="button" data-a="int" data-h="${h}">${d3(h)}°M</button>`).join('')}</div>${st.msg ? `<p class="trap">${st.msg}</p>` : ''}`;
+        ${C.todo('Pick one. The airplane then flies it.')}${C.answers(TRACK.ints.map((h) => ({ t: `${d3(h)}°M`, k: h })), { at: 'data-a="int" data-h', label: 'ask' })}${st.msg ? result(false, st.msg) : ''}`;
       if (P === 'intercept') return `${intro}<p class="say">Heading ${d3(st.hdg)}°M toward the radial. Watch the needle come in from the right.</p><p class="muted" data-tk="msg" aria-live="polite">${st.msg}</p>`;
       if (P === 'turn') return `${intro}<p class="say">${st.msg} The course is ${d3(TRACK.obs)}°, and the wind is from the right. <b>Which heading tracks it?</b></p>
-        <div class="which wide" role="group" aria-label="Tracking heading">${TRACK.tracks.map((h) => `<button type="button" data-a="trk" data-h="${h}">${d3(h)}°M</button>`).join('')}</div>`;
+        ${C.todo('Pick one. The airplane then flies it.')}${C.answers(TRACK.tracks.map((h) => ({ t: `${d3(h)}°M`, k: h })), { at: 'data-a="trk" data-h', label: 'ask' })}`;
       if (P === 'track') return `${intro}<p class="say">Tracking: keep the needle in the center circle for ${TRACK.hold} minutes. Adjust if it drifts.</p>
         <p class="toolrow"><button type="button" data-a="adj" data-d="-5">Left 5°</button><button type="button" data-a="adj" data-d="5">Right 5°</button> <span class="muted">Heading ${d3(st.hdg)}°M</span></p><p class="muted" data-tk="msg" aria-live="polite">${st.msg}</p>`;
-      return `${intro}<div class="qresult is-right" tabindex="-1"><p class="verdict ok">Tracking.</p><p>You intercepted at ${d3(saved.int)}°M and track with ${d3(saved.hdg)}°M: about ${Math.round(sdiff(saved.hdg, TRACK.obs))}° into the wind. The wind triangle gives ${Math.round(TRACK.wca)}° (heading ${d3(TRACK.mh)}°M): the same answer the needle gave you. That is the PHAK’s method: fly a heading to get back to the course, then a heading with a wind correction (16-26).</p></div>`;
+      return `${intro}${result(true, `You intercepted at ${d3(saved.int)}°M and track with ${d3(saved.hdg)}°M: about ${Math.round(sdiff(saved.hdg, TRACK.obs))}° into the wind. The wind triangle gives ${Math.round(TRACK.wca)}° (heading ${d3(TRACK.mh)}°M): the same answer the needle gave you. That is the PHAK’s method: fly a heading to get back to the course, then a heading with a wind correction (16-26).`)}`;
     },
     foot() { return st.phase === 'done' ? '<button type="button" data-a="again">Fly it again</button>' : st.phase !== 'pick' ? '<button type="button" data-a="restart">Start over</button>' : ''; },
     click(b) {
@@ -359,14 +361,14 @@ export function createMorseAct(api) {
           return `<li><div class="clip-h"><b>Day ${i + 1}</b><button type="button" data-a="play" data-id="${c.id}">▶ Play</button><button type="button" class="ghost small" data-a="show" data-id="${c.id}">Show the code</button></div>
             <div class="mo" data-mo="${c.id}" aria-hidden="true">${marks(c.code)}</div>${st.shown[c.id] ? `<p class="mo-text">${c.code ? `${morseOf(c.code).replace(/-/g, '−').replace(/\./g, '·')} (${c.code.split('').join(' ')})` : 'Nothing: silence.'}</p>` : ''}
             <div class="which" role="group" aria-label="Day ${i + 1}: use it?"><button type="button" data-a="use" data-id="${c.id}" data-v="1" aria-pressed="${p === true}" class="${p == null ? '' : c.use ? (p ? 'ok' : '') : p ? 'no' : ''}">Use it</button><button type="button" data-a="use" data-id="${c.id}" data-v="0" aria-pressed="${p === false}" class="${p == null ? '' : !c.use ? (!p ? 'ok' : '') : !p ? 'no' : ''}">Don’t use it</button></div>
-            ${p != null ? `<p class="mq-why ${ok ? 'ok' : 'no'}"><b>${ok ? 'Yes.' : 'Not quite.'}</b> ${c.why}</p>` : ''}</li>`; }).join('')}</ol>
+            ${p != null ? `${result(ok, c.why + (ok ? '' : ' Pick the other answer.'))}` : ''}</li>`; }).join('')}</ol>
         ${all ? '<p class="say">Only the coded identifier (or the recorded voice saying the name and “VOR”) tells you the station is the right one and working. A needle that moves proves nothing (PHAK 16-23, AIM 1-1-3).</p>' : ''}`;
     },
     click(b) {
       const a = b.dataset.a, id = b.dataset.id;
       if (a === 'play') return play(id);
       if (a === 'show') { st.shown[id] = true; api.redraw(); return; }
-      if (a === 'use') { const v = b.dataset.v === '1', c = CLIPS.find((q) => q.id === id); saved.picks[id] = v; if (v !== c.use) api.miss('vor-ident'); if (CLIPS.every((q) => saved.picks[q.id] === q.use)) saved.done = true; api.save(); api.live(`${v === c.use ? 'Yes.' : 'Not quite.'} ${c.why}`); api.redraw(); api.focus(`[data-a="use"][data-id="${id}"][data-v="${b.dataset.v}"]`); }
+      if (a === 'use') { const v = b.dataset.v === '1', c = CLIPS.find((q) => q.id === id); saved.picks[id] = v; if (v !== c.use) api.miss('vor-ident'); if (CLIPS.every((q) => saved.picks[q.id] === q.use)) saved.done = true; api.save(); api.live(`${v === c.use ? 'Right.' : 'Not quite.'} ${c.why}`); api.redraw(); api.focus(`[data-a="use"][data-id="${id}"][data-v="${b.dataset.v}"]`); }
     },
     done: () => !!saved.done,
     state: () => ({ picks: { ...saved.picks }, done: !!saved.done, playing: st.playing }),

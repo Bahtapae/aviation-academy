@@ -8,13 +8,14 @@
 //                 region are stretched 8 times, so the scene's own fog would hide the ground under the airplane).
 //   { vor: true } Part 6: the VOR instrument too. Center the needle with FROM, draw that radial on the chart: you are
 //                 somewhere on that line; a landmark across it says where (a "fix" from one line and one landmark).
+import { Q as C, result } from './qhtml.js';
 import * as THREE from 'three';
 import { features, ftToUnits, distNm } from '../airspace/geo.js';
 import { LEGS, meridianLean, norm360, D2R, alongLeg, elevFt, BOUNDS } from './navgeo.js';
 import { rng, newSeed, sdiff } from './navmath.js';
 import { cdi as cdiRead, onRadial, VOR, radialAt } from './vormath.js';
 import { createCDI } from './cdi.js';
-import { RM } from '../airspace/ui-common.js';
+import { RM, phone } from '../airspace/ui-common.js';
 
 const U = (ft) => ftToUnits(ft);
 const L = LEGS.practice;
@@ -171,16 +172,14 @@ export function createWhereAct(api, { tick = 'where', drops = 3, haze = null, vo
     const done = saved.n, d = st.drop, r = st.result, hs = d ? hintsFor(d, visNm) : [];
     const endless = !Number.isFinite(drops), shown = endless ? saved.list.slice(-8) : saved.list;   // Explore's endless game: the last 8
     const list = saved.list.length ? `<p class="muted">${endless ? 'Your last drops' : 'Your drops'}: ${shown.map((q) => `${q.nm.toFixed(1)} NM`).join(' · ')}${saved.done ? ' · done' : ''}</p>` : '';
-    if (r) return `<div class="qresult ${r.nm <= 3 ? 'is-right' : 'is-wrong'}" tabindex="-1"><p class="verdict ${r.nm <= 3 ? 'ok' : 'no'}">${r.score}: ${r.nm.toFixed(1)} NM off.</p>
-        <p>${r.nm <= 1.5 ? 'You matched the land to the chart.' : r.nm <= 3 ? 'Close: within a few miles is a good start; the next checkpoint would pin it down.' : 'Look at what was around you on the chart: the shapes you could see from the windshield are there.'}${st.hints ? ` (With ${st.hints} hint${st.hints > 1 ? 's' : ''}.)` : ''}</p>
-        ${haze && r ? '<p class="say">In haze the small things vanish first. The lake, the river and the highways still showed; the barn and the tank did not. That is why checkpoints should be big ones (PHAK 16-12).</p>' : ''}</div>
+    if (r) return `${C.result({ ok: r.nm <= 3, word: `${r.score}: ${r.nm.toFixed(1)} NM off.`, [r.nm <= 3 ? 'why' : 'mine']: `${r.nm <= 1.5 ? 'You matched the land to the chart.' : r.nm <= 3 ? 'Close: within a few miles is a good start; the next checkpoint would pin it down.' : 'Look at what was around you on the chart: the shapes you could see from the windshield are there.'}${st.hints ? ` (With ${st.hints} hint${st.hints > 1 ? 's' : ''}.)` : ''}`, more: haze && r ? '<p class="qc-why">In haze the small things vanish first. The lake, the river and the highways still showed; the barn and the tank did not. That is why checkpoints should be big ones (PHAK 16-12).</p>' : '' })}
         ${list}<p class="muted">${endless ? `${done} drop${done === 1 ? '' : 's'} so far` : `${Math.min(done, drops)} of ${drops} drops${saved.n > drops ? ` (${saved.n} in all)` : ''}`}.</p>`;
-    return `<p class="say">${haze ? `Visibility today is about ${haze} SM in haze. ` : ''}You are at 6,500 ft somewhere near the course line, looking ahead. <b>Tap the chart where you think you are.</b> Drag the 3D view to look around; nothing in 3D has its name on.</p>
+    return `<p class="say">${haze ? `Visibility today is about ${haze} SM in haze. ` : ''}You are at 6,500 ft somewhere near the course line, looking ahead. Drag the 3D view to look around; nothing in 3D has its name on.</p>${C.ask('Where are you?', { id: 'ask' })}${C.todo(phone() && !endless ? 'Look around in 3D. Then press Chart over the picture and tap where you think you are.' : 'Click the chart where you think you are.')}
       ${vor ? `<div class="wa-vor"><p class="say">The VOR is tuned to XYZ (112.7) and identified. Turn the knob until the needle centers with <b>FROM</b>, then draw that radial on the chart.</p><div class="wa-cdi"></div>
         <p><button type="button" data-a="radial">Draw the ${String(st.cdi?.obs ?? 360).padStart(3, '0')} radial on the chart</button></p>
         ${st.drawn ? `<p class="${st.drawn.flag === 'FROM' && Math.abs(st.drawn.dev) <= 2 ? 'say' : 'trap'}">${st.drawn.flag === 'FROM' && Math.abs(st.drawn.dev) <= 2 ? `You are on the ${String(st.drawn.obs).padStart(3, '0')} radial: somewhere on the blue line. What you see ahead says where along it.` : st.drawn.flag === 'TO' ? 'With TO, the line you drew points to the station from the other side: you are not on it. Turn the knob 180°.' : 'The needle was not centered, so that line is not where you are.'}</p>` : ''}</div>` : ''}
-      <div class="clues">${hs.slice(0, st.hints).map((h, i) => `<p class="clue"><b>Hint ${i + 1}</b> ${h.say}</p>`).join('')}${st.hints < Math.min(2, hs.length) ? `<button type="button" class="ghost" data-a="hint">Show a hint <span class="muted">(${st.hints + 1} of ${Math.min(2, hs.length)})</span></button>` : ''}</div>
-      <p class="muted">No mouse? Move the chart with the arrow keys so the + is where you think you are, then use “Answer at the +”.</p>
+      ${hs.length ? `<div class="qc-clue">${hs.slice(0, st.hints).map((h, i) => `<p class="clue"><b>Hint ${i + 1}:</b> ${h.say}</p>`).join('')}${st.hints < Math.min(2, hs.length) ? `<button type="button" class="qc-link" data-a="hint">Give me a hint (${st.hints + 1} of ${Math.min(2, hs.length)})</button>` : ''}</div>` : ''}
+      <p class="muted">${phone() ? 'Or move' : 'No mouse? Move'} the chart ${phone() ? '' : 'with the arrow keys '}so the + is where you think you are, then use “Answer at the +”.</p>
       ${list}<p class="muted">Drop ${endless ? done + 1 : `${Math.min(done + 1, Math.max(drops, done + 1))}${done < drops ? ` of ${drops}` : ''}`}.</p>`;
   }
   function foot() {

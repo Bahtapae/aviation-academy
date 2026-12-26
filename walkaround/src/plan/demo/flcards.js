@@ -28,8 +28,10 @@ function gauge(c, body, X) {
   up.sig = () => c.type + c.k + n; return up;
 }
 function hud(c, body, X) {
-  const I = c.items.map((i) => (typeof i === 'string' ? { k: i } : i)); body.innerHTML = `<div class="fh" style="grid-template-columns:repeat(${c.cols || 1},1fr)">${I.map((i) => `<div class="fq"><i>${esc(i.name || HUD[i.k][0])}</i><b></b></div>`).join('')}</div>`; const E = [...body.querySelectorAll('.fq')];
-  return (t) => I.forEach((i, j) => { const e = E[j], o = i.t == null ? 1 : vis(t, i.t, null, .3), hot = (c.hot || []).some((x) => x.k === i.k && t >= span(x.t)[0] && (span(x.t)[1] == null || t <= span(x.t)[1])); e.style.opacity = o.toFixed(2); e.className = 'fq' + (hot ? ' hot' : ''); const s = i.f ? i.f(X.w3.q) : HUD[i.k][1](X.w3.q), b = e.lastChild; if (b.textContent !== s) b.textContent = s; });
+  const I = c.items.map((i) => (typeof i === 'string' ? { k: i } : i)); body.innerHTML = `<div class="fh" style="grid-template-columns:repeat(${c.cols || 1},minmax(0,1fr))">${I.map((i) => `<div class="fq"><i>${esc(i.name || HUD[i.k][0])}</i><b></b></div>`).join('')}</div>`; const E = [...body.querySelectorAll('.fq')]; let fit = 0;
+  // the widest text that a line can have (a big climb, four digits, a turn to the right) decides its size, so that nothing runs out of its card
+  const WIDE = { ias: 108, alt: 4880, up: 1480, bank: 28, nz: 1.4, hdg: 288, gs: 108, vs: -580, thr: 1, pitch: -8, alpha: 12, rpm: 2480 }, size = () => { let k = 1; I.forEach((i, j) => { const b = E[j].lastChild, s = b.textContent; try { b.textContent = i.f ? s : HUD[i.k][1](WIDE); k = Math.min(k, b.clientWidth / b.scrollWidth); } catch { /* a line of its own */ } b.textContent = s; }); if (k < 1) for (const e of E) e.lastChild.style.fontSize = (1.24 * k * .985).toFixed(3) + 'em'; };
+  return (t) => (fit || (fit = 1, size()), I).forEach((i, j) => { const e = E[j], o = i.t == null ? 1 : vis(t, i.t, null, .3), hot = (c.hot || []).some((x) => x.k === i.k && t >= span(x.t)[0] && (span(x.t)[1] == null || t <= span(x.t)[1])); e.style.opacity = o.toFixed(2); e.className = 'fq' + (hot ? ' hot' : ''); const s = i.f ? i.f(X.w3.q) : HUD[i.k][1](X.w3.q), b = e.lastChild; if (b.textContent !== s) b.textContent = s; });
 }
 function curve(c, body) {
   const w = c.box[2] - 56, h = c.h || Math.round(w * .62), L = c.yt ? 118 : 30, Bt = 92, x = (v) => L + (v - c.x[0]) / (c.x[1] - c.x[0]) * (w - L - 24), y = (v) => h - Bt - (v - c.y[0]) / (c.y[1] - c.y[0]) * (h - Bt - 24), T = (v) => (v.s != null ? [v.v, v.s] : [v, String(v)]);

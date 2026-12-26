@@ -4,7 +4,7 @@
 //   #/7/work   the worksheet on your own loading, graded with carry-forward (total weight, moment, CG, takeoff and landing)
 //   #/7/fix    four out-of-limits loadings to fix with the fewest changes
 // Every number is the FAA sample airplane's (testing supplement Figures 32 and 33). The 3D Cessna 172 is only a stage.
-import { esc, fmt, lesson, lessonHead, fact, kindTag, mcq, feedback, results, tabs, factCites, reduced } from '../ui.js';
+import { esc, fmt, lesson, lessonHead, fact, kindTag, qcard, Q, results, tabs, factCites, reduced } from '../ui.js';
 import { hintLadder, wireHints, costSpan, fillCost } from '../hints.js';
 import { envelopeSVG, playBurn, beamSVG, loadTable, verdict } from '../wbviz.js';
 import { wbResult } from '../expect.js';
@@ -262,7 +262,7 @@ function draw3d(host, ctx, sub, alive) {
         <nav class="fxpick" aria-label="Challenges">${chs.map((c, i) => `<button type="button" data-fx="${c.id}" aria-pressed="${c.id === cur.id}" class="${fxs[c.id]?.solved ? 'solved' : ''}">${fxs[c.id]?.solved ? '✓ ' : ''}${i + 1}. ${esc(c.title)}</button>`).join('')}</nav>
         <p class="story">${esc(cur.story)}</p>
         <p class="small rulesline">Fewest changes wins. A change: one person to another seat, one bag loaded or left on the ramp, or one tank’s fuel. Nobody stays home${def.minMainGal != null ? `; keep at least ${fmt(def.minMainGal, 1)} gal in the mains` : ''}.</p>
-        ${q ? `<div class="fxq">${mcq(q, 'FAA', sv.q ?? null)}</div>` : ''}
+        ${q ? '<div class="fxq"></div>' : ''}
         <div id="stat" class="stat" aria-live="polite"></div>
         <div id="fxres" aria-live="polite"></div>
         <div class="envwrap"><div id="envbox"></div><button type="button" class="btn ghost playb" id="play">▶ Burn the fuel</button></div>
@@ -272,20 +272,17 @@ function draw3d(host, ctx, sub, alive) {
         <details class="hint"><summary>Hint</summary><p>${esc(cur.hint)}</p></details>
         <div class="pact"><button type="button" class="btn ghost" id="reset-btn">Start this one again</button></div>
         <p class="small">${cur.facts.map((f) => fact(f, { short: true })).join(' ')} ${factCites(cur.facts)}</p>`;
-      if (q) wireQ(panel.querySelector('.fxq'), q);
+      if (q) drawQ(panel.querySelector('.fxq'), q);
     }
     wirePanel();
   };
-  const wireQ = (box, q) => {
-    box.querySelectorAll('input[type=radio]').forEach((r) => {
-      if ((fxs[cur.id] || {}).q != null) r.disabled = true;
-      r.addEventListener('change', () => {
-        const rec = { ...(ctx.store.step(7).fix || {}) }; if (rec[cur.id]?.q != null) return;
-        rec[cur.id] = { ...(rec[cur.id] || {}), q: r.value }; ctx.store.setStep(7, { fix: rec }); Object.assign(fxs, rec);
-        box.querySelectorAll('label').forEach((l) => { const v = l.querySelector('input').value; l.classList.toggle('ok', v === q.answer); l.classList.toggle('no', v === r.value && v !== q.answer); l.querySelector('input').disabled = true; });
-        box.querySelector('.fbw').innerHTML = feedback(q, r.value) + '<p class="small">Now do it in the airplane: change the fuel in the main tanks below.</p>';
-      });
-    });
+  // the FAA's own question of a challenge: answer it, then do it in the airplane
+  const drawQ = (box, q) => {
+    const got = (fxs[cur.id] || {}).q ?? null; box.innerHTML = qcard(q, got, { top: '<div class="qc-top"><p class="qc-n"><b>A question from the FAA</b></p></div>', after: '<p class="set">Now do it in the airplane: change the fuel in the main tanks below.</p>' });
+    box.onclick = (e) => {
+      const b = e.target.closest('[data-a]'), rec = { ...(ctx.store.step(7).fix || {}) }; if (!b || b.disabled || rec[cur.id]?.q != null) return;
+      rec[cur.id] = { ...(rec[cur.id] || {}), q: b.dataset.a }; ctx.store.setStep(7, { fix: rec }); Object.assign(fxs, rec); drawQ(box, q); Q.reveal(box.firstElementChild);
+    };
   };
   const wirePanel = () => {
     panel.querySelectorAll('[data-fd]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.fd, max = k === 'mainGal' ? ac.stations.fuelMain.maxGal : ac.stations.fuelAux.maxGal; setFuel(k, Math.max(0, Math.min(max, L.fuel[k] + +b.dataset.d))); }));

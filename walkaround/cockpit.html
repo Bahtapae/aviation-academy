@@ -1,6 +1,7 @@
 <title>Pilot judgment and risk: in the cockpit</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
+<link rel="stylesheet" href="../assets/question.css">
 <style>
 /* The cockpit for Section 10, Pilot judgment and risk. The scene fills the window; a few quiet placards sit around it.
    Same voice and palette as the walkaround: charcoal panels, white paper, orange for the one action. */
@@ -88,43 +89,12 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .topic span{font-weight:400;font-size:12.5px;color:var(--muted)}
 .study .topic .bar{display:block;height:3px;border-radius:2px;background:rgba(30,35,38,.1);margin-top:5px;overflow:hidden}
 .study .topic .bar i{display:block;height:100%;background:#FF5E1A}
-.study .qtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.study .qtop h2{font-size:15px;margin:0}
-.study[data-mode=sheet] .qtop h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.study[data-mode=sheet] .qtop .linkish{display:none}
-.study .end-alt{display:none;margin-right:auto}
-.study[data-mode=sheet] .end-alt{display:inline-block}
-.study[data-mode=sheet] .prog{margin-top:0}
-.study .prog{height:3px;border-radius:2px;background:rgba(30,35,38,.1);margin:8px 0 10px;overflow:hidden}
-.study .prog i{display:block;height:100%;background:#FF5E1A;transition:width .35s ease}
-.study .chips{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:5px}
-.study .chip{display:inline-block;font-size:11.5px;line-height:1.3;padding:3px 8px;border-radius:99px;background:rgba(30,35,38,.07);color:#31393D}
-.study .chip.src-official{background:#E3EBF7;color:#123B6E}
-.study .chip.src-original{background:#F1F4F5;color:#14181B}
-.study .chip.wx{background:#3A4348;color:#fff}
 .study .report{margin:0 0 12px}
 .study .report figcaption{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:700}
 .study .report pre{margin:0;padding:10px 12px;border-radius:8px;background:#23282B;color:#E6EEF2;font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
 .study .report small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
 .study .stem{font-size:16.5px;line-height:1.5;margin:4px 0 12px}
 .study .choices{display:grid;gap:8px}
-.study .choice{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start;width:100%;text-align:left;padding:11px 12px;min-height:52px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-size:15px;font-weight:400;line-height:1.4;transition:border-color .15s,background-color .15s,box-shadow .15s}
-.study .choice:not(:disabled):hover{border-color:rgba(30,35,38,.5)}
-.study .choice .letter{width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(30,35,38,.4);display:grid;place-items:center;font-weight:700;font-size:13px;transition:background-color .15s,color .15s,border-color .15s,transform .2s cubic-bezier(.3,1.6,.5,1)}
-.study .choice .ctext{padding-top:3px}
-.study .choice .verdict{grid-column:2;font-size:12px;font-weight:700}
-.study .choice .verdict:empty{display:none}
-.study .choice[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.study .choice[aria-checked=true] .letter{background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(1.1)}
-.study .choice:disabled{cursor:default;color:var(--ink)}
-.study .choice.is-answer{border-color:var(--ok);background:#EEF6F1;box-shadow:inset 0 0 0 1px var(--ok)}
-.study .choice.is-answer .letter{background:var(--ok);border-color:var(--ok);color:#fff;transform:none}
-.study .choice.is-answer .verdict{color:var(--ok)}
-.study .choice.is-wrong{border-color:var(--bad);background:#FBF0EF;box-shadow:none}
-.study .choice.is-wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff;transform:none}
-.study .choice.is-wrong .verdict{color:var(--bad)}
-.study .choice.is-other{box-shadow:none}
-.study .choice.is-other .letter{transform:none;background:transparent;color:var(--ink);border-color:rgba(30,35,38,.4)}
 .study .why{margin:6px 6px 4px 42px;font-size:13.5px;color:#30373B}
 .study .why.in{animation:why-in .3s ease both}
 @keyframes why-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
@@ -133,9 +103,6 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .result:focus{outline:none}
 .study .result.ok b{color:var(--ok)}
 .study .result.no b{color:var(--bad)}
-.study .actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:12px 0 4px}
-.study .actions button{min-height:46px;padding:10px 20px;font-size:14.5px}
-.study .actions button:disabled{background:#C3CBCF;border-color:#C3CBCF;cursor:not-allowed}
 .study .source{margin-top:12px;padding:12px 13px;border-radius:8px;background:rgba(30,35,38,.045);border:1px solid var(--line);font-size:13px}
 .study .source ul{margin:0 0 8px;padding-left:18px}
 .study .source li{margin:3px 0}
@@ -145,7 +112,6 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .source .acs span{display:block;color:var(--muted)}
 .study .source .qid{margin:0;color:var(--muted);font-size:12px}
 .study .mode.guided{border-left:4px solid var(--mag)}
-.study .eyebrow-lesson{font-size:12.5px;color:var(--muted);margin:0 0 2px}
 .study .lesson p{font-size:15px;line-height:1.55}
 .study .worked{margin:4px 0 12px;padding:12px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
 .study .worked h3{font-size:13.5px;margin:0 0 6px}
@@ -157,7 +123,6 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .uses:empty{display:none}
 .study .lsrc,.study .nsrc{font-size:13px}
 .study .lsrc a,.study .nsrc a{color:var(--blue)}
-.study .note-wrap{margin:12px 0 0}
 .study .note-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;font-size:13.5px;background:var(--card)}
 .study .note-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s ease}
 .study .note-btn[aria-expanded=true]::before{transform:rotate(45deg)}
@@ -183,16 +148,7 @@ html .study .seg input:checked+span i{color:#C9D1D6}
 html .study .note,html .study .source .key{background:rgba(232,160,0,0.1);border-color:rgba(122,86,0,0.4)}
 html .study .mode:not(:disabled):hover,html .study .choice:not(:disabled):hover{border-color:rgba(20,36,52,0.4)}
 html .study .topic .bar,html .study .prog{background:rgba(16,44,68,0.08)}
-html .study .chip{background:rgba(16,44,68,0.064);color:var(--muted)}
-html .study .chip.src-official{background:rgba(21,101,168,0.14);color:#1565A8}
-html .study .chip.src-original{background:rgba(106,63,160,0.14);color:#6A3FA0}
-html .study .choice{border-color:var(--line2)}
-html .study .choice .letter,html .study .choice.is-other .letter{border-color:rgba(20,36,52,0.367)}
-html .study .choice[aria-checked=true] .letter,html .study .choice.is-answer .letter,html .study .choice.is-wrong .letter{color:#FFFFFF}
-html .study .choice.is-answer{background:rgba(21,122,67,0.12)}
-html .study .choice.is-wrong{background:rgba(179,38,30,0.12)}
 html .study .why{color:var(--muted)}
-html .study .actions button:disabled{opacity:1;background:#FFFFFF;border-color:#4A5156;color:var(--muted)}
 html .study .source{background:rgba(16,44,68,0.032)}
 html .study .study-note{background:rgba(232,160,0,0.08);border-color:rgba(122,86,0,0.35)}
 html .study .missed li{border-color:var(--line)}
@@ -202,6 +158,24 @@ html #fade{background:#FFFFFF}
 #fb3d.cp-fb img{display:block;width:100%;height:auto;border-radius:10px}
 .fb3d-on #views,.fb3d-on #hint,.fb3d-on #sound{display:none!important}.fb3d-on #title{z-index:2}
 @media (max-width:760px){#fb3d.cp-fb{padding:72px 10px 8px}}
+/* ---------- the question card (assets/question.css): in front of the view, or beside it when a storm is outside ---------- */
+.study.qc-panel .sheet-handle{display:none}
+:is(.study.qc-panel,#_#_#_#_){padding:0!important;background:#fff;border-radius:12px}
+html .qc .qc-top .qc-snd{display:none}
+/* the way out stays clear above the veil behind a card in the middle */body:has(.study.qc-mid) :is(#title,#tools){z-index:5}
+.study.qc-panel .study-body{padding:16px 20px 0;border-radius:inherit}.study.qc-mid .study-body{padding:22px 30px 0}
+.study.qc-panel[data-mode=side]{bottom:auto;max-height:calc(100vh - 84px)}
+.study .qc .qc-sit small{display:block;margin-top:5px;font-size:13px;color:#4E5A63}
+.study .qc details summary{cursor:pointer;font-weight:600;color:#1565A8}.study .qc details p{margin:6px 0 0}
+.study .qc .about-q ul{margin:4px 0 0;padding-left:18px}.study .qc .about-q .key{padding:7px 9px;border-radius:6px}
+.study .qc .lesson{margin-top:12px}.study .qc .lesson p{margin:0 0 10px;font-size:16px;line-height:1.55}.study .qc .worked ol{margin:6px 0;padding-left:20px;display:grid;gap:4px}.study .qc .worked p{margin:0}
+.study .qc .study-note p{margin:0 0 7px}.study .qc .study-note .nsrc{font-size:13px;margin:0}
+@media (max-width:759px){
+  :is(.study.qc-panel[data-mode=sheet],#_#_#_#_){top:30vh!important;bottom:0!important;left:0!important;right:0!important;width:auto!important;max-height:none!important;border-radius:0;border:0;z-index:12}:is(.study.qc-mid[data-mode=sheet],#_#_#_#_){top:0!important}
+  .study.qc-panel .study-body,.study.qc-mid .study-body{padding:12px 14px 0;flex:1;min-height:0}
+  html .sound-on .study.qc-mid .qc .qc-top .qc-snd{display:inline-flex}
+  html:has(.study.qc-panel) :is(#title,#exit){display:none}
+}
 </style>
 <div id="stage"></div>
 <div class="placard" id="title"><a class="crs" href="../course/judgment/" aria-label="Back to the course">Course</a><h1>Pilot judgment and risk</h1><p>Cruising at 3,500 feet, 110 knots. You’re in the left seat.</p></div>

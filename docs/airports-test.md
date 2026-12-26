@@ -1,8 +1,8 @@
-# Section 7 Test: the 50 questions
+# Section 7 Test: the 58 questions (one test asks 50)
 
-Written by check-ap.mjs from src/ap/bank.js. All 912 checks passed.
+Written by check-ap.mjs from src/ap/bank.js. All 1049 checks passed.
 
-## DIA: Airport diagrams, Chart Supplement, runway identification, and hot spots (6)
+## DIA: Airport diagrams, Chart Supplement, runway identification, and hot spots (7)
 
 | ID | Kind | Title | Answer | Source |
 |---|---|---|---|---|
@@ -12,8 +12,9 @@ Written by check-ap.mjs from src/ap/bank.js. All 912 checks passed.
 | AR-DIA-04 | choice | Runway number | 18 | AIM 2-3-3 (runway designators) |
 | AR-DIA-05 | choice | Planning the route | Runway 9-27, on Alpha, inside hot spot HS 1 | Aviationary Field diagram; AIM 4-3-18 |
 | AR-DIA-06 | locate | Where are you? | The black sign with the yellow C says you are on Charlie. Alpha goes off to the left and to the right, and A3 is straight ahead, across Alpha. So you are on Charlie, just west of Alpha, facing east. | AIM 2-3-9 and 2-3-10 (location and direction signs); Aviationary Field diagram |
+| AR-DIA-07 | choice | Before you taxi | Taxi with your eyes outside, and do the checklist when you are stopped | PHAK Chapter 14 (runway incursion avoidance; checklists during taxi); Aviationary Field diagram |
 
-## SGN: Airport signs, markings, lighting, and visual approach aids (8)
+## SGN: Airport signs, markings, lighting, and visual approach aids (9)
 
 | ID | Kind | Title | Answer | Source |
 |---|---|---|---|---|
@@ -25,6 +26,7 @@ Written by check-ap.mjs from src/ap/bank.js. All 912 checks passed.
 | AR-SGN-06 | choice | The ramp edge | The dashed line: past it is the movement area, where Ground controls the traffic | AIM 2-3-6 (non-movement area boundary markings); 14 CFR 91.129(i) |
 | AR-SGN-07 | choice | Blue lights | A taxiway | AIM 2-1-10 (taxiway edge lights) and 2-1-4 (runway edge lights) |
 | AR-SGN-08 | choice | Flashing yellow | A runway holding position is here: a runway is just ahead | AIM 2-1-10 (runway guard lights; stop bar lights) |
+| AR-SGN-09 | choice | Two strips | Taxiway Alpha: no number and no white stripes. The runway is to the left | PHAK Chapter 14 (runway confusion: landing on a taxiway); AIM 2-3-3, 2-3-4 (runway and taxiway markings) |
 
 ## RAD: Radio setup, frequency selection, listening, and initial calls (6)
 
@@ -37,7 +39,7 @@ Written by check-ap.mjs from src/ap/bank.js. All 912 checks passed.
 | AR-RAD-05 | choice | Saying an altitude | FIVE THOUSAND FIVE HUNDRED. | AIM 4-2-9 (altitudes and flight levels) |
 | AR-RAD-06 | choice | A short call sign | Only after Ground has used the short form with you first | AIM 4-2-4 (aircraft call signs) |
 
-## TWT: Towered taxi, runway crossings, hold-short instructions, and incursion prevention (9)
+## TWT: Towered taxi, runway crossings, hold-short instructions, and incursion prevention (11)
 
 | ID | Kind | Title | Answer | Source |
 |---|---|---|---|---|
@@ -50,8 +52,10 @@ Written by check-ap.mjs from src/ap/bank.js. All 912 checks passed.
 | AR-TWT-07 | choice | Ground asks again | A hold-short instruction must be read back, and “Roger” did not show you heard it | AIM 4-3-18 (controllers are required to request a readback of hold-short instructions); FAA Order JO 7110.65 3-7-2 |
 | AR-TWT-08 | choice | The airplane ahead | Continue north on Alpha, as you were cleared | AIM 4-3-18 (follow your own clearance; ask if unsure); ACS PA.II.D.R2 (confirmation and expectation bias) |
 | AR-TWT-09 | choice | Before you call | No: with the tower open, you need a clearance before you taxi onto the movement area | 14 CFR 91.129(i); AIM 2-3-6 |
+| AR-TWT-10 | choice | Before you add power | Stay there and tell Tower that you point the wrong way | PHAK Chapter 14 (causal factors of runway confusion: heading and runway aligned before adding power) |
+| AR-TWT-11 | choice | Cleared to cross | Stay behind the hold line and tell Ground about the airplane | PHAK Chapter 14 (scan the full length of the runway and the final approaches before entering or crossing, even with a clearance) |
 
-## TWD: Towered departures, arrivals, sequencing, and runway instructions (6)
+## TWD: Towered departures, arrivals, sequencing, and runway instructions (10)
 
 | ID | Kind | Title | Answer | Source |
 |---|---|---|---|---|
@@ -61,6 +65,10 @@ Written by check-ap.mjs from src/ap/bank.js. All 912 checks passed.
 | AR-TWD-04 | choice | “Contact Tower” | Change to 118.3 and call Tower, staying behind the hold line | AIM 4-3-18; 14 CFR 91.129(i) |
 | AR-TWD-05 | choice | Number two | Follow that Cessna, and land after it once Tower clears you to land | FAA Order JO 7110.65BB 3-8-1 (sequence: “NUMBER (landing sequence number), FOLLOW (traffic)”; “CLEARED TO LAND” is separate) |
 | AR-TWD-06 | choice | After the tower closes | Announce your position and intentions on 118.3, the CTAF while the tower is closed | Aviationary Field entry (tower hours, CTAF); AIM 4-1-9 (self-announce where there is no operating control tower) |
+| AR-TWD-07 | choice | A student on final | “Unable to hold short, student pilot” | AIM 4-3-11 (land and hold short: student pilots should not participate; the pilot has the final authority to accept or decline) |
+| AR-TWD-08 | choice | You said yes, but | Go around, keep away from the other airplane, and tell Tower at once | AIM 4-3-11 (accepting a LAHSO clearance does not preclude a rejected landing) |
+| AR-TWD-09 | choice | Lines across the runway | No: you were cleared to land without “hold short”, so you may use the whole runway | PHAK Chapter 14 and AIM 2-3-5 (holding position markings on runways) |
+| AR-TWD-10 | choice | Rain on the runway | The tires float on water: brakes off, raise the nose, let the air slow you down, then brake again | Airplane Flying Handbook Chapter 9 (hydroplaning) |
 
 ## NT: Non-towered operations, CTAF communication, traffic patterns, and collision avoidance (8)
 

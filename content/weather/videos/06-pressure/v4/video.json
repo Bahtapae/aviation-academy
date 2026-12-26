@@ -1,0 +1,428 @@
+{
+ "id": "wx-6-v4",
+ "module": 6,
+ "n": 4,
+ "type": "Example",
+ "title": "Read the big weather map",
+ "music": 3,
+ "poster": 30,
+ "verify": [
+  "Every report, forecast, chart and place in this video is simulated for training (KXYZ, KXYW and XYZ are fictional). Formats follow the FAA Aviation Weather Handbook, FAA-H-8083-28B."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Surface analysis",
+   "about": "A large weather map: lines of equal pressure, a low, a high, a blue and a red front, and the airport as a star",
+   "demo": "wxf",
+   "cfg": {
+    "flat": "sky",
+    "train": false,
+    "cards": [
+     {
+      "type": "bigmap",
+      "t": -1,
+      "bare": true,
+      "box": [
+       110,
+       26,
+       1700
+      ],
+      "day": "low",
+      "at": {
+       "iso": 0.1,
+       "fronts": 0.6,
+       "apt": 1.0
+      }
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Before you look at one airport, look at the whole country. This map is called+0.04",
+       "@a1>Before you look at one airport, look at the whole country. This map is called the surface analysis.+0.04"
+      ],
+      "text": "Surface analysis",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@a1>Before you look at one airport, look at the whole country. This map is called the surface analysis. It shows the weather at the ground at one moment that has+0.04",
+       "@end"
+      ],
+      "text": "What was",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Before you look at one airport, look at the whole country. This map is called the surface analysis. It shows the weather at the ground at one moment that has already passed. So first, read the time that is printed on it.",
+     "cite": [
+      "awh-25-1",
+      "awh-25-7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "In this order",
+   "about": "The same map; the low, the cold front, the warm front and the airport light up one after another",
+   "demo": "wxf",
+   "cfg": {
+    "flat": "sky",
+    "train": false,
+    "cards": [
+     {
+      "type": "bigmap",
+      "t": -1,
+      "bare": true,
+      "box": [
+       110,
+       26,
+       1700
+      ],
+      "day": "low",
+      "at": {
+       "iso": -1,
+       "fronts": -1,
+       "apt": -1
+      },
+      "lit": [
+       {
+        "t": [
+         "@b1>Read it in this order.+0.04",
+         "@b2"
+        ],
+        "id": "L"
+       },
+       {
+        "t": [
+         "@b2>Then the fronts.+0.04",
+         "@b3"
+        ],
+        "id": "cold"
+       },
+       {
+        "t": [
+         "@b3",
+         "@b4"
+        ],
+        "id": "warm"
+       },
+       {
+        "t": [
+         "@b4",
+         "@end"
+        ],
+        "id": "KXYZ"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Read it in this order. First+0.04",
+       "@b2"
+      ],
+      "text": "1. The low",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@b2>Then the fronts. Blue line with triangles:+0.04",
+       "@b3"
+      ],
+      "text": "2. Cold front",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big"
+     },
+     {
+      "t": [
+       "@b3>Red line with half circles:+0.04",
+       "@b4"
+      ],
+      "text": "3. Warm front",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@b4>And last,+0.04",
+       "@end"
+      ],
+      "text": "4. You",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big ok"
+     }
+    ],
+    "marks": [
+     {
+      "type": "ring",
+      "t": [
+       "@b1>Read it in this order.+0.04",
+       "@b2"
+      ],
+      "xy": [
+       578,
+       366
+      ],
+      "r": 140
+     },
+     {
+      "type": "ring",
+      "t": [
+       "@b4>And last, yourself.+0.04",
+       "@end"
+      ],
+      "xy": [
+       1017,
+       606
+      ],
+      "r": 120
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Read it in this order. First the low: the bad weather turns around it.",
+     "cite": [
+      "awh-25-7"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Then the fronts. Blue line with triangles: a cold front. Cold air pushes in behind it. The triangles point the way it moves.",
+     "cite": [
+      "awh-25-9"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Red line with half circles: a warm front. Warm air follows behind it. The half circles point the way it moves.",
+     "cite": [
+      "awh-25-9"
+     ]
+    },
+    {
+     "id": "b4",
+     "text": "And last, yourself. Your airport is in the warm air, ahead of the cold front. So the cold front is coming to you.",
+     "cite": [
+      "awh-11-6",
+      "awh-25-9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Prog charts",
+   "about": "The map moves on: the low and its fronts travel east, a green band of rain crosses the airport and leaves it",
+   "demo": "wxf",
+   "cfg": {
+    "flat": "sky",
+    "train": false,
+    "cards": [
+     {
+      "type": "bigmap",
+      "t": -1,
+      "bare": true,
+      "box": [
+       110,
+       26,
+       1700
+      ],
+      "day": "low",
+      "at": {
+       "iso": -1,
+       "fronts": -1,
+       "apt": -1,
+       "rain": "@c1>What comes next? For that there are other maps, the prog charts. Prog is short for prognostic: a forecast. Each one shows a single moment in the future.+0.04"
+      },
+      "hrs": [
+       [
+        0,
+        0
+       ],
+       [
+        "@c2>{12|twelve} hours later:+0.04",
+        12,
+        2.6
+       ],
+       [
+        "@c3>{24|twenty-four} hours later:+0.04",
+        24,
+        2.6
+       ]
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>What comes next? For that there are other maps, the prog charts. Prog is short for prognostic:+0.04",
+       "@c1>What comes next? For that there are other maps, the prog charts. Prog is short for prognostic: a forecast. Each one shows a single moment in the future.+0.04"
+      ],
+      "text": "Prog chart: a forecast",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big hot"
+     },
+     {
+      "t": [
+       "@c1>What comes next? For that there are other maps, the prog charts. Prog is short for prognostic: a forecast. Each one shows a single moment in the future.+0.04",
+       "@c2"
+      ],
+      "text": "Green: rain",
+      "xy": [
+       960,
+       990
+      ],
+      "kind": "big ok"
+     },
+     {
+      "t": [
+       "@c2",
+       "@c3"
+      ],
+      "text": "In",
+      "xy": [
+       960,
+       990
+      ],
+      "num": "12 hours",
+      "kind": "big no"
+     },
+     {
+      "t": [
+       "@c3",
+       "@end"
+      ],
+      "text": "In",
+      "xy": [
+       960,
+       990
+      ],
+      "num": "24 hours",
+      "kind": "big ok"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "What comes next? For that there are other maps, the prog charts. Prog is short for prognostic: a forecast. Each one shows a single moment in the future. Green means that rain can fall at that moment.",
+     "cite": [
+      "awh-27-48",
+      "awh-27-49"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "{12|twelve} hours later: the front stands right at your airport, and the rain with it. A bad time to fly.",
+     "cite": [
+      "awh-27-48"
+     ]
+    },
+    {
+     "id": "c3",
+     "text": "{24|twenty-four} hours later: the front has gone by. The rain is in the east, and a high comes in from the west. That is your time. If you wait one day, you get a much better flight.",
+     "cite": [
+      "awh-27-48",
+      "awh-12-6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "MISTAKE",
+   "chapter": "A photo, not a film",
+   "about": "A board with two lines: the prog chart shows one moment for the whole country, the TAF shows every hour for one airport",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Which one do you need?",
+    "items": [
+     {
+      "t": "@d1>One mistake you can avoid:+0.04",
+      "head": "Prog chart",
+      "body": "the whole country, one moment"
+     },
+     {
+      "t": "@d1>One mistake you can avoid: a prog chart is a photo, not a film. It is true for one moment. For the hours in between, and for one airport,+0.04",
+      "head": "TAF",
+      "body": "one airport, hour by hour"
+     }
+    ],
+    "cols": 2,
+    "flat": "sky"
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "One mistake you can avoid: a prog chart is a photo, not a film. It is true for one moment. For the hours in between, and for one airport, you read the T A F. The map tells you why the weather comes. The T A F tells you when it reaches your airport.",
+     "cite": [
+      "awh-27-48",
+      "awh-27-4"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weather and Weather Reports",
+ "enddemo": "wend",
+ "course": "weather",
+ "hold": 2.0,
+ "crf": 29,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D models (no AI footage): a slice of farmland, the Cessna 172S, and clouds computed by content/weather/videos/gen/art. Cloud and mountain heights are drawn to scale; airplanes, buildings and landmarks are larger than life, and distances along the ground are squeezed where a shot shows a whole ridge, front or storm. The reports are the ones Study uses (walkaround/src/wx/data.js). A number stays hidden behind a grey bar until the voice says it."
+}

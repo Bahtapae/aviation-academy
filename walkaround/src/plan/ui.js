@@ -1,6 +1,8 @@
 // Pieces every step uses: the lesson head (title, Pending CFI review, Sources), the sources drawer, the kind tags
 // (legal, guidance, rule of thumb, scenario, chart), VERIFY notes, multiple-choice questions and graded results.
 import D from './data.js';
+import * as Q from '../../../assets/ready/qcard.js';
+export { Q };
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const fmt = (n, d = 0) => (Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '');
@@ -48,18 +50,27 @@ export function openSources(lessonId, opener) {
 document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-src]'); if (b) openSources(b.dataset.src, b); });
 document.addEventListener('click', (e) => { const d = document.getElementById('src'); if (e.target === d) d.close(); });
 
-// ---------------------------------------------------------------- multiple-choice questions
-/** q: { id, q, choices: [{ id, text, why }], answer, lesson }. saved: the picked id (or null) */
-export function mcq(q, n, saved) {
-  const done = saved != null;
-  return `<div class="q" data-q="${esc(q.id)}" role="group" aria-labelledby="qt-${esc(q.id)}"><span class="qn">Question ${n}</span><p class="qt" id="qt-${esc(q.id)}">${esc(q.q)}</p>
-    <div class="choices">${q.choices.map((c) => `<label class="${done ? (c.id === q.answer ? 'ok' : c.id === saved ? 'no' : '') : ''}"><input type="radio" name="q-${esc(q.id)}" value="${esc(c.id)}" ${c.id === saved ? 'checked' : ''}><span>${esc(c.text)}</span></label>`).join('')}</div>
-    <div class="fbw" aria-live="polite">${done ? feedback(q, saved) : ''}</div></div>`;
+// ---------------------------------------------------------------- multiple-choice questions, on the card of the whole course
+/** q: { id, q, choices: [{ id, text, why }], answer, lesson, src }. picked: the saved id or null. open: it can still be changed, nothing is told */
+export function qcard(q, picked, { top = '', foot = '', open = false, after = '' } = {}) {
+  const done = picked != null && !open, [sit, ask] = Q.split(esc(q.q)), i = q.choices.findIndex((c) => c.id === q.answer), ok = picked === q.answer, label = `qt-${esc(q.id)}`;
+  return `<div class="qz qc" data-q="${esc(q.id)}" ${done ? 'data-done' : ''}>${top}${Q.situation([sit], { html: true })}${Q.ask(ask, { html: true, id: label, tag: 'h4' })}${Q.todo(Q.TODO.one)}
+    ${Q.answers(q.choices.map((c) => ({ t: c.text, k: c.id, right: c.id === q.answer })), { at: 'data-a', picked, done, label })}
+    ${done ? `${Q.result({ ok, mine: esc(q.choices.find((c) => c.id === picked)?.why), letter: Q.LETTERS[i], why: esc(q.choices[i].why) })}${ok ? '' : Q.learn([{ t: `Lesson: ${lessonTitle(q.lesson)}`, href: lessonUrl(q.lesson) }])}${after}${Q.source(esc(q.src))}` : ''}${Q.foot(foot)}</div>`;
 }
-export function feedback(q, picked) {
-  const ok = picked === q.answer, c = q.choices.find((x) => x.id === picked), right = q.choices.find((x) => x.id === q.answer);
-  return `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(ok ? right.why : c?.why || '')}${ok ? '' : ` <br><b>Answer:</b> ${esc(right.text.replace(/[.?!]$/, ''))}. ${esc(right.why)}`}
-    <br><a class="go" href="${lessonUrl(q.lesson)}">Go to the lesson: ${esc(lessonTitle(q.lesson))}</a>${q.src ? ` · <span class="cite">${esc(q.src)}</span>` : ''}</div>`;
+/** questions one after another in `box`, from the first one without an answer. get() -> { [question]: picked }; set(id, v) saves the first answer */
+export function quiz(box, qs, { get, set, open = false, last = '', after }) {
+  let at = Math.max(0, qs.findIndex((q) => get()[q.id] == null));
+  const draw = () => {
+    const a = get(), q = qs[at], got = a[q.id] ?? null, more = at < qs.length - 1;
+    box.innerHTML = qcard(q, got, { open, top: Q.top({ n: at + 1, of: qs.length, done: qs.filter((x) => a[x.id] != null).length }),
+      foot: (at ? Q.button('Back', 'data-go="-1"', { main: false }) : '') + (more ? (got != null || open ? Q.button(Q.WORDS.next, 'data-go="1"', { off: got == null }) : '') : last && Q.button(last, 'data-last', { off: got == null })) });
+  };
+  box.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return; const q = qs[at];
+    if (b.dataset.a != null) { if (!open && get()[q.id] != null) return; set(q.id, b.dataset.a); draw(); Q.reveal(box.firstElementChild); box.querySelector(open ? `[data-a="${CSS.escape(b.dataset.a)}"]` : '.primary')?.focus({ preventScroll: true }); } else if (b.dataset.go) { at += +b.dataset.go; draw(); Q.reveal(box.firstElementChild, box.querySelector('.qc-top')); box.querySelector('.qc-q').focus({ preventScroll: true }); } else if (b.dataset.last != null) after();
+  };
+  draw();
 }
 
 /** graded results from grade.js, one line each: expected, entered, likely cause, carried, lesson link */

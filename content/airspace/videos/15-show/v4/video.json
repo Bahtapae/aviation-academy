@@ -1,0 +1,703 @@
+{
+ "id": "as-15-v4",
+ "module": 15,
+ "n": 4,
+ "type": "The rule",
+ "title": "Parachutes: 60 degrees, and 30",
+ "music": 2,
+ "poster": 1,
+ "verify": [
+  "The land, the town and the flights are fictional training places. The biplane is our own model, not a real type. The figures are flown for the picture; this video does not teach how to fly them.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Two numbers",
+   "about": "3D: a person comes down under a parachute; the biplane flies in the distance",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -6,
+       -74,
+       262
+      ],
+      "look": [
+       4,
+       0,
+       256
+      ],
+      "fov": 42
+     }
+    ],
+    "acts": [
+     {
+      "id": "j",
+      "jump": 0,
+      "p": [
+       0,
+       0,
+       262
+      ],
+      "t0": 0,
+      "v": 1.6,
+      "size": 2.2
+     },
+     {
+      "id": "bi",
+      "fly": "level",
+      "p": [
+       -330,
+       520,
+       330
+      ],
+      "hdg": 90,
+      "t0": 0,
+      "v": 22,
+      "size": 4.5
+     }
+    ],
+    "you": false,
+    "words": [
+     {
+      "t": [
+       "@a1>Must you wear a parachute in a small airplane? In normal flight: no. Nobody does. But if you want to turn very steeply, or point the nose far up or far down, then the FAA wants to see a parachute on your back.-0.06",
+       "@end"
+      ],
+      "text": "2 numbers",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Must you wear a parachute in a small airplane? In normal flight: no. Nobody does. But if you want to turn very steeply, or point the nose far up or far down, then the FAA wants to see a parachute on your back. The rule has two numbers.",
+     "cite": [
+      "cfr-91-307"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Bank: 60 degrees",
+   "about": "A drawing: the Cessna from the front, first level, then with 60 degrees of bank",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 620H1920V1080H0Z\" fill=\"#8FB26B\"/><path d=\"M0 620H1920\" stroke=\"#fff\" stroke-width=\"6\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@b1>The first number is {60|sixty}. It is about the bank.+0.04"
+      ],
+      "svg": "<g transform=\"translate(700 620) rotate(0) scale(0.78) translate(-960 -600)\"><g><path d=\"M953 420q7 -10 14 0l6 116h-26z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M742 604H1178\" stroke=\"#16202B\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M746 604H1174\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#16202B\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M902 640L810 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M810 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"797\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M1018 640L1110 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M1110 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"1097\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M898 552Q896 520 912 512H1008Q1024 520 1022 552Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541Q960 510 420 541L420 566Q960 552 1500 566Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M420 541q-16 12 -2 25L482 566L482 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M482 536L508 534L508 566L482 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541q16 12 2 25L1438 566L1438 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1438 536L1412 534L1412 566L1438 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M894 560H1026Q1040 596 1034 640Q1022 676 960 678Q898 676 886 640Q880 596 894 560Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M902 566H1018L1026 598H894Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M960 566V598\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M889 640Q960 656 1031 640Q1018 674 960 676Q902 674 889 640Z\" fill=\"#1D5FA8\"/><rect x=\"902\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><rect x=\"982\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><path d=\"M960 668V704\" stroke=\"#1D5FA8\" stroke-width=\"13\"/><path d=\"M960 688c-15 0 -20 14 -20 26s7 18 20 18s20 -6 20 -18s-5 -26 -20 -26z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"949\" y=\"718\" width=\"22\" height=\"26\" rx=\"7\" fill=\"#16202B\"/><circle cx=\"960\" cy=\"628\" r=\"104\" fill=\"#16202B\" fill-opacity=\".07\"/><path d=\"M960 524q12 52 4 104q8 52 -4 104q-12 -52 -4 -104q-8 -52 4 -104z\" fill=\"#4E5A63\" fill-opacity=\".55\"/><circle cx=\"960\" cy=\"628\" r=\"16\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>The first number is {60|sixty}. It is about the bank.-0.01",
+       "@end"
+      ],
+      "svg": "<path d=\"M700 620L1170.0 620.0L1168.9 587.2L1165.4 554.6L1159.7 522.3L1151.8 490.5L1141.7 459.3L1129.4 428.8L1115.0 399.3L1098.6 370.9L1080.2 343.7L1060.0 317.9L1038.1 293.5L1014.5 270.7L989.4 249.6L962.8 230.4L935.0 213.0Z\" fill=\"#FF5E1A\" opacity=\".2\"/><path d=\"M1170.0 620.0L1168.9 587.2L1165.4 554.6L1159.7 522.3L1151.8 490.5L1141.7 459.3L1129.4 428.8L1115.0 399.3L1098.6 370.9L1080.2 343.7L1060.0 317.9L1038.1 293.5L1014.5 270.7L989.4 249.6L962.8 230.4L935.0 213.0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><path d=\"M1170.0 620.0L1168.9 587.2L1165.4 554.6L1159.7 522.3L1151.8 490.5L1141.7 459.3L1129.4 428.8L1115.0 399.3L1098.6 370.9L1080.2 343.7L1060.0 317.9L1038.1 293.5L1014.5 270.7L989.4 249.6L962.8 230.4L935.0 213.0\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/><path transform=\"translate(935.0 213.0) rotate(-150)\" d=\"M20 0L-14 -20V20Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"4\"/><g transform=\"translate(700 620) rotate(-60) scale(0.78) translate(-960 -600)\"><g><path d=\"M953 420q7 -10 14 0l6 116h-26z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M742 604H1178\" stroke=\"#16202B\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M746 604H1174\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#16202B\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M902 640L810 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M810 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"797\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M1018 640L1110 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M1110 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"1097\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M898 552Q896 520 912 512H1008Q1024 520 1022 552Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541Q960 510 420 541L420 566Q960 552 1500 566Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M420 541q-16 12 -2 25L482 566L482 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M482 536L508 534L508 566L482 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541q16 12 2 25L1438 566L1438 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1438 536L1412 534L1412 566L1438 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M894 560H1026Q1040 596 1034 640Q1022 676 960 678Q898 676 886 640Q880 596 894 560Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M902 566H1018L1026 598H894Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M960 566V598\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M889 640Q960 656 1031 640Q1018 674 960 676Q902 674 889 640Z\" fill=\"#1D5FA8\"/><rect x=\"902\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><rect x=\"982\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><path d=\"M960 668V704\" stroke=\"#1D5FA8\" stroke-width=\"13\"/><path d=\"M960 688c-15 0 -20 14 -20 26s7 18 20 18s20 -6 20 -18s-5 -26 -20 -26z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"949\" y=\"718\" width=\"22\" height=\"26\" rx=\"7\" fill=\"#16202B\"/><circle cx=\"960\" cy=\"628\" r=\"104\" fill=\"#16202B\" fill-opacity=\".07\"/><path d=\"M960 524q12 52 4 104q8 52 -4 104q-12 -52 -4 -104q-8 -52 4 -104z\" fill=\"#4E5A63\" fill-opacity=\".55\"/><circle cx=\"960\" cy=\"628\" r=\"16\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1-0.1",
+       "@b1>The first number is {60|sixty}. It is about the bank. Up to {60|sixty} degrees: no parachute.+0.04"
+      ],
+      "text": "Bank: 60 degrees",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>The first number is {60|sixty}. It is about the bank.-0.06",
+       "@end"
+      ],
+      "text": "60°",
+      "xy": [
+       1230,
+       380
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>The first number is {60|sixty}. It is about the bank. Up to {60|sixty} degrees: no parachute.-0.06",
+       "@b1>The first number is {60|sixty}. It is about the bank. Up to {60|sixty} degrees: no parachute. More than {60|sixty} degrees, and somebody flies with you?+0.04"
+      ],
+      "text": "More than 60",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@b1>The first number is {60|sixty}. It is about the bank. Up to {60|sixty} degrees: no parachute. More than {60|sixty} degrees, and somebody flies with you?-0.06",
+       "@end"
+      ],
+      "text": "A parachute for everybody",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The first number is {60|sixty}. It is about the bank. Up to {60|sixty} degrees: no parachute. More than {60|sixty} degrees, and somebody flies with you? Then everybody in the airplane must wear one. You, and your passenger.",
+     "cite": [
+      "cfr-91-307"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Nose: 30 degrees",
+   "about": "A drawing: the Cessna from the side, the nose 30 degrees up, then 30 degrees down",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M0 620H1920V1080H0Z\" fill=\"#8FB26B\"/><path d=\"M0 620H1920\" stroke=\"#fff\" stroke-width=\"6\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@c1>The second number is {30|thirty}. It is about the nose. More than {30|thirty} degrees up,+0.04"
+      ],
+      "svg": "<path d=\"M720 620L1280.0 620.0L1278.8 583.4L1275.2 546.9L1269.2 510.7L1260.9 475.1L1250.3 440.0L1237.4 405.7L1222.2 372.3L1205.0 340.0Z\" fill=\"#FF5E1A\" opacity=\".2\"/><path d=\"M1280.0 620.0L1278.8 583.4L1275.2 546.9L1269.2 510.7L1260.9 475.1L1250.3 440.0L1237.4 405.7L1222.2 372.3L1205.0 340.0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><path d=\"M1280.0 620.0L1278.8 583.4L1275.2 546.9L1269.2 510.7L1260.9 475.1L1250.3 440.0L1237.4 405.7L1222.2 372.3L1205.0 340.0\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/><path transform=\"translate(1205.0 340.0) rotate(-120)\" d=\"M20 0L-14 -20V20Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"4\"/><g transform=\"translate(720 625) rotate(-30) scale(1.75)\"><path d=\"M-204 -14L-232 -106H-190L-132 -32Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-222 -74L-232 -106H-190L-167 -74Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 22L156 58\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"159\" cy=\"68\" r=\"12\" fill=\"#16202B\"/><path d=\"M133.5 60q6.0 -15 27.0 -12.0q19.5 3.0 19.5 13.5q-3.0 9.0 -22.5 9.0h-12.0q-12.0 0 -12.0 -10.5z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30L-2 62\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"1\" cy=\"72\" r=\"15\" fill=\"#16202B\"/><path d=\"M-29.0 64q7.2 -18 32.4 -14.4q23.400000000000002 3.6 23.400000000000002 16.2q-3.6 10.799999999999999 -27.0 10.799999999999999h-14.4q-14.4 0 -14.4 -12.6z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-212 -18C-130 -34 -76 -44 -46 -54L-16 -86H54C74 -76 88 -56 98 -42L170 -32C192 -26 196 12 170 22L84 36H-30C-110 26 -172 8 -212 0Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-206 0C-110 26 -60 30 -30 34H84L170 20C178 16 184 10 186 2C80 12 -80 12 -206 0Z\" fill=\"#1D5FA8\"/><path d=\"M-8 -76L-34 -46H16V-76ZM28 -76V-46H86C78 -60 68 -74 54 -76Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#16202B\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"-46\" y=\"-104\" width=\"140\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-244\" y=\"-26\" width=\"74\" height=\"13\" rx=\"6.5\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M186 -26Q212 -8 186 10Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"198\" cy=\"-8\" rx=\"9\" ry=\"84\" fill=\"#16202B\" fill-opacity=\".16\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>The second number is {30|thirty}. It is about the nose. More than {30|thirty} degrees up,-0.01",
+       "@end"
+      ],
+      "svg": "<path d=\"M720 620L1280.0 620.0L1278.8 656.6L1275.2 693.1L1269.2 729.3L1260.9 764.9L1250.3 800.0L1237.4 834.3L1222.2 867.7L1205.0 900.0Z\" fill=\"#FF5E1A\" opacity=\".2\"/><path d=\"M1280.0 620.0L1278.8 656.6L1275.2 693.1L1269.2 729.3L1260.9 764.9L1250.3 800.0L1237.4 834.3L1222.2 867.7L1205.0 900.0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\"/><path d=\"M1280.0 620.0L1278.8 656.6L1275.2 693.1L1269.2 729.3L1260.9 764.9L1250.3 800.0L1237.4 834.3L1222.2 867.7L1205.0 900.0\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/><path transform=\"translate(1205.0 900.0) rotate(120)\" d=\"M20 0L-14 -20V20Z\" fill=\"#FF5E1A\" stroke=\"#fff\" stroke-width=\"4\"/><g transform=\"translate(720 625) rotate(30) scale(1.75)\"><path d=\"M-204 -14L-232 -106H-190L-132 -32Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-222 -74L-232 -106H-190L-167 -74Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 22L156 58\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"159\" cy=\"68\" r=\"12\" fill=\"#16202B\"/><path d=\"M133.5 60q6.0 -15 27.0 -12.0q19.5 3.0 19.5 13.5q-3.0 9.0 -22.5 9.0h-12.0q-12.0 0 -12.0 -10.5z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 30L-2 62\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"1\" cy=\"72\" r=\"15\" fill=\"#16202B\"/><path d=\"M-29.0 64q7.2 -18 32.4 -14.4q23.400000000000002 3.6 23.400000000000002 16.2q-3.6 10.799999999999999 -27.0 10.799999999999999h-14.4q-14.4 0 -14.4 -12.6z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-212 -18C-130 -34 -76 -44 -46 -54L-16 -86H54C74 -76 88 -56 98 -42L170 -32C192 -26 196 12 170 22L84 36H-30C-110 26 -172 8 -212 0Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-206 0C-110 26 -60 30 -30 34H84L170 20C178 16 184 10 186 2C80 12 -80 12 -206 0Z\" fill=\"#1D5FA8\"/><path d=\"M-8 -76L-34 -46H16V-76ZM28 -76V-46H86C78 -60 68 -74 54 -76Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#16202B\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 -88L34 18\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"-46\" y=\"-104\" width=\"140\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-244\" y=\"-26\" width=\"74\" height=\"13\" rx=\"6.5\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M186 -26Q212 -8 186 10Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"198\" cy=\"-8\" rx=\"9\" ry=\"84\" fill=\"#16202B\" fill-opacity=\".16\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1-0.1",
+       "@c1>The second number is {30|thirty}. It is about the nose.+0.04"
+      ],
+      "text": "Nose: 30 degrees",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>The second number is {30|thirty}. It is about the nose.-0.06",
+       "@c1>The second number is {30|thirty}. It is about the nose. More than {30|thirty} degrees up,+0.04"
+      ],
+      "text": "30° up",
+      "xy": [
+       1500,
+       470
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>The second number is {30|thirty}. It is about the nose. More than {30|thirty} degrees up,-0.06",
+       "@end"
+      ],
+      "text": "30° down",
+      "xy": [
+       1500,
+       780
+      ],
+      "kind": "big hot",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@c1>The second number is {30|thirty}. It is about the nose. More than {30|thirty} degrees up, or more than {30|thirty} degrees down, and it is the same:-0.06",
+       "@end"
+      ],
+      "text": "A parachute for everybody",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "The second number is {30|thirty}. It is about the nose. More than {30|thirty} degrees up, or more than {30|thirty} degrees down, and it is the same: a parachute for everybody. You measure it from the horizon. So look at your attitude indicator.",
+     "cite": [
+      "cfr-91-307"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "When you need none",
+   "about": "3D: the biplane flies a loop; two exceptions in a list",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "pose": {
+     "x": 0,
+     "y": 0,
+     "up": 300,
+     "hdg": 0,
+     "ias": 100
+    },
+    "poses": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "up": 300,
+      "hdg": 0,
+      "ias": 100
+     }
+    ],
+    "ground": "practice",
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -10,
+       -260,
+       190
+      ],
+      "look": [
+       30,
+       0,
+       226
+      ],
+      "fov": 48
+     }
+    ],
+    "acts": [
+     {
+      "id": "bi",
+      "fly": "loop",
+      "p": [
+       -40,
+       0,
+       170
+      ],
+      "hdg": 90,
+      "t0": 3,
+      "T": 12,
+      "r": 60,
+      "size": 2.8
+     }
+    ],
+    "you": false,
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1010,
+       210,
+       850
+      ],
+      "t": 0.05,
+      "fs": 54,
+      "rows": [
+       {
+        "k": "1",
+        "name": "You are alone",
+        "t": "@d1-0.1"
+       },
+       {
+        "k": "2",
+        "name": "Your flight test",
+        "t": "@d1>And if you are alone? Then this rule does not ask for a parachute. It begins when you carry somebody. There is one more exception.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Training with an instructor",
+        "t": "@d1>And if you are alone? Then this rule does not ask for a parachute. It begins when you carry somebody. There is one more exception. On your flight test,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And if you are alone? Then this rule does not ask for a parachute. It begins when you carry somebody. There is one more exception. On your flight test, and when an instructor teaches you something that the license needs, like a spin, nobody must wear one.",
+     "cite": [
+      "cfr-91-307"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -27,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "180 days, or 60",
+   "about": "A drawing: a parachute of nylon, 180 days; a parachute of silk, 60 days",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it.-0.11"
+      ],
+      "svg": "<rect x=\"620\" y=\"150\" width=\"680\" height=\"620\" rx=\"28\" fill=\"#fff\" stroke=\"#D6DEE3\" stroke-width=\"3\"/><g transform=\"translate(0 -30)\"><g transform=\"translate(960 330)\"><path d=\"M-190 110C-190 -20 -100 -90 0 -90S190 -20 190 110Q142 70 95 110Q48 70 0 110Q-48 70 -95 110Q-142 70 -190 110Z\" fill=\"#FF7A2E\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-95 110Q-90 -30 0 -90Q90 -30 95 110\" fill=\"none\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M-190 110L-14 300M-95 110L-8 300M0 110V300M95 110L8 300M190 110L14 300\" stroke=\"#16202B\" stroke-width=\"4\" fill=\"none\"/><rect x=\"-34\" y=\"296\" width=\"68\" height=\"84\" rx=\"16\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"230\" y=\"190\" width=\"680\" height=\"780\" rx=\"28\" fill=\"#fff\" stroke=\"#D6DEE3\" stroke-width=\"3\"/><g transform=\"translate(570 330)\"><path d=\"M-190 110C-190 -20 -100 -90 0 -90S190 -20 190 110Q142 70 95 110Q48 70 0 110Q-48 70 -95 110Q-142 70 -190 110Z\" fill=\"#FF7A2E\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-95 110Q-90 -30 0 -90Q90 -30 95 110\" fill=\"none\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M-190 110L-14 300M-95 110L-8 300M0 110V300M95 110L8 300M190 110L14 300\" stroke=\"#16202B\" stroke-width=\"4\" fill=\"none\"/><rect x=\"-34\" y=\"296\" width=\"68\" height=\"84\" rx=\"16\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it. Is it made of nylon? Then within the last {180|one hundred eighty} days.-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"1010\" y=\"190\" width=\"680\" height=\"780\" rx=\"28\" fill=\"#fff\" stroke=\"#D6DEE3\" stroke-width=\"3\"/><g transform=\"translate(1350 330)\"><path d=\"M-190 110C-190 -20 -100 -90 0 -90S190 -20 190 110Q142 70 95 110Q48 70 0 110Q-48 70 -95 110Q-142 70 -190 110Z\" fill=\"#F3E9D2\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-95 110Q-90 -30 0 -90Q90 -30 95 110\" fill=\"none\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M-190 110L-14 300M-95 110L-8 300M0 110V300M95 110L8 300M190 110L14 300\" stroke=\"#16202B\" stroke-width=\"4\" fill=\"none\"/><rect x=\"-34\" y=\"296\" width=\"68\" height=\"84\" rx=\"16\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\"/></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again,-0.06",
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it.+0.04"
+      ],
+      "text": "Packed by a parachute rigger",
+      "xy": [
+       960,
+       870
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it.-0.06",
+       "@end"
+      ],
+      "text": "Nylon",
+      "xy": [
+       570,
+       800
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it. Is it made of nylon? Then within the last-0.06",
+       "@end"
+      ],
+      "text": "180 days",
+      "xy": [
+       570,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it. Is it made of nylon? Then within the last {180|one hundred eighty} days.-0.06",
+       "@end"
+      ],
+      "text": "Silk",
+      "xy": [
+       1350,
+       800
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@e1>A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it. Is it made of nylon? Then within the last {180|one hundred eighty} days. Is it made of silk? Then-0.06",
+       "@end"
+      ],
+      "text": "60 days",
+      "xy": [
+       1350,
+       900
+      ],
+      "kind": "big hot",
+      "fs": 68
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "A parachute that nobody has looked at for years is not safe. So it must be packed again and again, by a parachute rigger. This is somebody with an FAA license for it. Is it made of nylon? Then within the last {180|one hundred eighty} days. Is it made of silk? Then within the last {60|sixty}.",
+     "cite": [
+      "cfr-91-307"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Yes; No, one is too old. The answer: No, one is too old",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"120\" y=\"210\" width=\"400\" height=\"620\" rx=\"28\" fill=\"#fff\" stroke=\"#D6DEE3\" stroke-width=\"3\"/><rect x=\"560\" y=\"210\" width=\"400\" height=\"620\" rx=\"28\" fill=\"#fff\" stroke=\"#D6DEE3\" stroke-width=\"3\"/><g transform=\"translate(320 170) scale(.76)\"><g transform=\"translate(0 330)\"><path d=\"M-190 110C-190 -20 -100 -90 0 -90S190 -20 190 110Q142 70 95 110Q48 70 0 110Q-48 70 -95 110Q-142 70 -190 110Z\" fill=\"#FF7A2E\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-95 110Q-90 -30 0 -90Q90 -30 95 110\" fill=\"none\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M-190 110L-14 300M-95 110L-8 300M0 110V300M95 110L8 300M190 110L14 300\" stroke=\"#16202B\" stroke-width=\"4\" fill=\"none\"/><rect x=\"-34\" y=\"296\" width=\"68\" height=\"84\" rx=\"16\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\"/></g></g><g transform=\"translate(760 170) scale(.76)\"><g transform=\"translate(0 330)\"><path d=\"M-190 110C-190 -20 -100 -90 0 -90S190 -20 190 110Q142 70 95 110Q48 70 0 110Q-48 70 -95 110Q-142 70 -190 110Z\" fill=\"#FF7A2E\" stroke=\"#16202B\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-95 110Q-90 -30 0 -90Q90 -30 95 110\" fill=\"none\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M-190 110L-14 300M-95 110L-8 300M0 110V300M95 110L8 300M190 110L14 300\" stroke=\"#16202B\" stroke-width=\"4\" fill=\"none\"/><rect x=\"-34\" y=\"296\" width=\"68\" height=\"84\" rx=\"16\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"6\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@g1>You take a friend. Both parachutes are made of nylon. One was packed-0.06",
+       "@end"
+      ],
+      "text": "100 days",
+      "xy": [
+       320,
+       745
+      ],
+      "kind": "big",
+      "fs": 54
+     },
+     {
+      "t": [
+       "@g1>You take a friend. Both parachutes are made of nylon. One was packed {100|one hundred} days ago,-0.06",
+       "@end"
+      ],
+      "text": "200 days",
+      "xy": [
+       760,
+       745
+      ],
+      "kind": "big",
+      "fs": 54
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You take a friend. Both parachutes are made of nylon. One was packed {100|one hundred} days ago, the other one {200|two hundred}. May you two fly a roll?-0.06",
+        "text": "Yes"
+       },
+       {
+        "t": "@g1>You take a friend. Both parachutes are made of nylon. One was packed {100|one hundred} days ago, the other one {200|two hundred}. May you two fly a roll? Yes?-0.06",
+        "text": "No, one is too old"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You take a friend. Both parachutes are made of nylon. One was packed {100|one hundred} days ago, the other one {200|two hundred}. May you two fly a roll? Yes? Or no?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "No. {200|two hundred} days is too long. For nylon, the limit is {180|one hundred eighty}. Next: throwing something out of the window.",
+     "cite": [
+      "cfr-91-307"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Airspace",
+ "enddemo": "wend",
+ "course": "airspace",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and models (no AI footage). The biplane, the people and the parachutes are drawn larger than in real life. The voices are computer voices (Kokoro)."
+}

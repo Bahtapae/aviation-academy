@@ -1,0 +1,588 @@
+{
+ "id": "ap-15-v5",
+ "module": 15,
+ "n": 5,
+ "type": "Common mistake",
+ "title": "When the runway is wet",
+ "music": 0,
+ "poster": 26,
+ "verify": [
+  "The airport, its runways, signs and flights are fictional training places. Lines and signs are drawn a little larger than in real life, so that they can be read.",
+  "Colors, shapes and meanings follow the FAA online edition of the Aeronautical Information Manual, chapter 2, sections 1 and 3 (read Dec 25, 2026). A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "The brakes do nothing",
+   "about": "3D from beside the wet runway with puddles: the Cessna touches down and rolls through the water",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "follow": "you",
+     "p": [
+      -11,
+      -15,
+      3.4
+     ],
+     "t": [
+      1.5,
+      2,
+      0.9
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1410,
+         2.4
+        ],
+        "hdg": 180,
+        "pitch": 4
+       },
+       {
+        "t": "@a1>It has rained hard, and now you want to land. There is water on the runway.-0.06",
+        "p": [
+         0,
+         1300,
+         0.05
+        ],
+        "hdg": 180,
+        "pitch": 3
+       },
+       {
+        "t": "@a1>It has rained hard, and now you want to land. There is water on the runway. You touch down,-0.06",
+        "p": [
+         0,
+         1275,
+         0
+        ],
+        "hdg": 180
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         1150,
+         0
+        ],
+        "hdg": 180
+       }
+      ]
+     }
+    },
+    "wet": true,
+    "words": [
+     {
+      "t": [
+       "@a1>It has rained hard, and now you want to land. There is water on the runway. You touch down, you press the brakes, and-0.06",
+       "@end"
+      ],
+      "text": "The brakes do nothing",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "It has rained hard, and now you want to land. There is water on the runway. You touch down, you press the brakes, and nothing happens. Your airplane rolls on, just as fast. Why?",
+     "cite": [
+      "afh-9-37"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The tire floats",
+   "about": "A drawing of a tire from the side, three times: on the ground, with a wedge of water in front of it, and on top of the water",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "white",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground.-0.06"
+      ],
+      "svg": "<g transform=\"translate(464 293) scale(3.1)\"><rect x=\"0\" y=\"150\" width=\"320\" height=\"22\" fill=\"#6d7276\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"10\" fill=\"#7db6d6\" opacity=\".85\"/><path d=\"M206 150 L168 150 Q190 148 222 136 Q236 140 258 140 L258 150 Z\" fill=\"#4f97bf\" opacity=\"0.35\"/><g transform=\"translate(160 96)\"><circle r=\"52\" fill=\"#2b2f33\"/><circle r=\"52\" fill=\"none\" stroke=\"#454b50\" stroke-width=\"5\" stroke-dasharray=\"9 7\"/><circle r=\"25\" fill=\"#d9dde0\"/><circle r=\"7\" fill=\"#6d7276\"/><circle cx=\"16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground.-0.06",
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground. Faster, the water cannot get away. It builds up in front of the tire.-0.06"
+      ],
+      "svg": "<g transform=\"translate(464 293) scale(3.1)\"><rect x=\"0\" y=\"150\" width=\"320\" height=\"22\" fill=\"#6d7276\"/><rect x=\"0\" y=\"136.7\" width=\"320\" height=\"13.3\" fill=\"#7db6d6\" opacity=\".85\"/><path d=\"M209.3 150 L158.1 150 Q190 145.25 222 123.89999999999999 Q236 131.2 258 136.7 L258 150 Z\" fill=\"#4f97bf\" opacity=\"0.71\"/><g transform=\"translate(160 91.05)\"><circle r=\"52\" fill=\"#2b2f33\"/><circle r=\"52\" fill=\"none\" stroke=\"#454b50\" stroke-width=\"5\" stroke-dasharray=\"9 7\"/><circle r=\"25\" fill=\"#d9dde0\"/><circle r=\"7\" fill=\"#6d7276\"/><circle cx=\"16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground. Faster, the water cannot get away. It builds up in front of the tire.-0.06",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(464 293) scale(3.1)\"><rect x=\"0\" y=\"150\" width=\"320\" height=\"22\" fill=\"#6d7276\"/><rect x=\"0\" y=\"134\" width=\"320\" height=\"16\" fill=\"#7db6d6\" opacity=\".85\"/><path d=\"M212 150 L150 150 Q190 143 222 114 Q236 124 258 134 L258 150 Z\" fill=\"#4f97bf\" opacity=\"1.00\"/><g transform=\"translate(160 87)\"><circle r=\"52\" fill=\"#2b2f33\"/><circle r=\"52\" fill=\"none\" stroke=\"#454b50\" stroke-width=\"5\" stroke-dasharray=\"9 7\"/><circle r=\"25\" fill=\"#d9dde0\"/><circle r=\"7\" fill=\"#6d7276\"/><circle cx=\"16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<path d=\"M1260 330h120m0 0l-30 -20m30 20l-30 20\" stroke=\"#1d4e6e\" stroke-width=\"9\" fill=\"none\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and-0.06",
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground.-0.06"
+      ],
+      "text": "It touches the ground",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground.-0.06",
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground. Faster, the water cannot get away. It builds up in front of the tire.-0.06"
+      ],
+      "text": "The water builds up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground. Faster, the water cannot get away. It builds up in front of the tire. And then the tire-0.06",
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground. Faster, the water cannot get away. It builds up in front of the tire. And then the tire climbs on top of it, and floats. No steering, no brakes.+0.04"
+      ],
+      "text": "It floats",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground. Faster, the water cannot get away. It builds up in front of the tire. And then the tire climbs on top of it, and floats. No steering, no brakes. This is called-0.06",
+       "@end"
+      ],
+      "text": "Hydroplaning",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look at the tire. When it rolls slowly, it pushes the water to the side, and it touches the ground. Faster, the water cannot get away. It builds up in front of the tire. And then the tire climbs on top of it, and floats. No steering, no brakes. This is called hydroplaning.",
+     "cite": [
+      "afh-9-37"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "From which speed?",
+   "about": "The rule in big numbers: 8.6 times the square root of 38 PSI is about 53 knots",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "white",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(144 336) scale(2.6)\"><rect x=\"0\" y=\"150\" width=\"320\" height=\"22\" fill=\"#6d7276\"/><rect x=\"0\" y=\"134\" width=\"320\" height=\"16\" fill=\"#7db6d6\" opacity=\".85\"/><path d=\"M212 150 L150 150 Q190 143 222 114 Q236 124 258 134 L258 150 Z\" fill=\"#4f97bf\" opacity=\"1.00\"/><g transform=\"translate(160 87)\"><circle r=\"52\" fill=\"#2b2f33\"/><circle r=\"52\" fill=\"none\" stroke=\"#454b50\" stroke-width=\"5\" stroke-dasharray=\"9 7\"/><circle r=\"25\" fill=\"#d9dde0\"/><circle r=\"7\" fill=\"#6d7276\"/><circle cx=\"16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-16.0\" cy=\"0.0\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"-8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/><circle cx=\"8.0\" cy=\"-13.9\" r=\"3\" fill=\"#8d959b\"/></g></g>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>From which speed? There is a rule. Take the pressure in your main tires. For our Cessna it is-0.06",
+       "@end"
+      ],
+      "text": "38 PSI",
+      "xy": [
+       1420,
+       300
+      ],
+      "kind": "big",
+      "fs": 110
+     },
+     {
+      "t": [
+       "@c1>From which speed? There is a rule. Take the pressure in your main tires. For our Cessna it is {38|thirty-eight} P S I.-0.06",
+       "@end"
+      ],
+      "text": "Square root: about 6.2",
+      "xy": [
+       1420,
+       480
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@c1>From which speed? There is a rule. Take the pressure in your main tires. For our Cessna it is {38|thirty-eight} P S I. The square root of it is about {6.2|six point two}.-0.06",
+       "@end"
+      ],
+      "text": "× 8.6",
+      "xy": [
+       1420,
+       640
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>From which speed? There is a rule. Take the pressure in your main tires. For our Cessna it is {38|thirty-eight} P S I. The square root of it is about {6.2|six point two}. Times {8.6|eight point six}:-0.06",
+       "@end"
+      ],
+      "text": "About 53 knots",
+      "xy": [
+       1420,
+       840
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "From which speed? There is a rule. Take the pressure in your main tires. For our Cessna it is {38|thirty-eight} P S I. The square root of it is about {6.2|six point two}. Times {8.6|eight point six}: about {53|fifty-three} knots. That is close to the speed at which you touch down!",
+     "cite": [
+      "afh-9-37",
+      "poh-tires"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WATCH",
+   "chapter": "What you do",
+   "about": "3D from beside the wet runway: the Cessna rolls with its nose high, the air slows it down, then the nose comes down",
+   "demo": "rxf",
+   "cfg": {
+    "cam": {
+     "follow": "you",
+     "p": [
+      -11,
+      -15,
+      3.4
+     ],
+     "t": [
+      1.5,
+      2,
+      0.9
+     ],
+     "hfov": 58
+    },
+    "planes": {
+     "you": {
+      "k": 1.0,
+      "keys": [
+       {
+        "t": 0,
+        "p": [
+         0,
+         1420,
+         1.6
+        ],
+        "hdg": 180,
+        "pitch": 5
+       },
+       {
+        "t": "@d1>So what do you do? Take a long runway, into the wind. The best one has grooves, so the water runs off.+0.84",
+        "p": [
+         0,
+         1300,
+         0.03
+        ],
+        "hdg": 180,
+        "pitch": 5
+       },
+       {
+        "t": "@d1>So what do you do? Take a long runway, into the wind. The best one has grooves, so the water runs off. Touch down as slowly as is safe. Then let the nosewheel down,-0.06",
+        "p": [
+         0,
+         1220,
+         0
+        ],
+        "hdg": 180,
+        "pitch": 0
+       },
+       {
+        "t": "@e1>You do not get slower?-0.06",
+        "p": [
+         0,
+         1120,
+         0
+        ],
+        "hdg": 180,
+        "pitch": 0
+       },
+       {
+        "t": "@e1>You do not get slower? Off the brakes, and raise the nose.-0.16",
+        "p": [
+         0,
+         1095,
+         0
+        ],
+        "hdg": 180,
+        "pitch": 8
+       },
+       {
+        "t": "@e1>You do not get slower? Off the brakes, and raise the nose. Now the air brakes you.+0.44",
+        "p": [
+         0,
+         1055,
+         0
+        ],
+        "hdg": 180,
+        "pitch": 6
+       },
+       {
+        "t": "@end",
+        "p": [
+         0,
+         1010,
+         0
+        ],
+        "hdg": 180,
+        "pitch": 0
+       }
+      ]
+     }
+    },
+    "wet": true,
+    "words": [
+     {
+      "t": [
+       "@d1>So what do you do? Take a long runway, into the wind. The best one has grooves, so the water runs off.-0.06",
+       "@e1"
+      ],
+      "text": "Slow, then brake gently",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@e1>You do not get slower?-0.06",
+       "@e1>You do not get slower? Off the brakes, and raise the nose. Now the air brakes you.+0.04"
+      ],
+      "text": "Off the brakes, nose up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>You do not get slower? Off the brakes, and raise the nose. Now the air brakes you. When you are slower, the tires touch again, and-0.06",
+       "@end"
+      ],
+      "text": "Slower: brake again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So what do you do? Take a long runway, into the wind. The best one has grooves, so the water runs off. Touch down as slowly as is safe. Then let the nosewheel down, and brake gently. The slower you are, the better the brakes work.",
+     "cite": [
+      "afh-9-37"
+     ]
+    },
+    {
+     "id": "e1",
+     "text": "You do not get slower? Off the brakes, and raise the nose. Now the air brakes you. When you are slower, the tires touch again, and you brake again. And if the wheels slide, let go, so that they turn.",
+     "cite": [
+      "afh-9-37"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "taxi",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Tell the tower",
+   "about": "Four words from good to nil",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "warm",
+    "train": "Training only",
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Braking action",
+      "xy": [
+       960,
+       170
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@f1>And help the others. The tower may ask how the brakes were. Tell them, because the next pilot needs it. There are {4|four} main words:-0.06",
+       "@end"
+      ],
+      "text": "Good",
+      "xy": [
+       960,
+       360
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>And help the others. The tower may ask how the brakes were. Tell them, because the next pilot needs it. There are {4|four} main words: good,-0.06",
+       "@end"
+      ],
+      "text": "Medium",
+      "xy": [
+       960,
+       510
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>And help the others. The tower may ask how the brakes were. Tell them, because the next pilot needs it. There are {4|four} main words: good, medium,-0.06",
+       "@end"
+      ],
+      "text": "Poor",
+      "xy": [
+       960,
+       660
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@f1>And help the others. The tower may ask how the brakes were. Tell them, because the next pilot needs it. There are {4|four} main words: good, medium, poor,-0.06",
+       "@end"
+      ],
+      "text": "Nil: do not land there",
+      "xy": [
+       960,
+       810
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And help the others. The tower may ask how the brakes were. Tell them, because the next pilot needs it. There are {4|four} main words: good, medium, poor, and nil. Nil means nothing. If you hear nil, you do not land there. You go somewhere else.",
+     "cite": [
+      "aim-4-3-8"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Airports and Radio Communication",
+ "enddemo": "wend",
+ "course": "airports",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from our own 3D airport and Cessna (no AI footage). Lines and signs are a little larger than in real life. The voices are computer voices (Kokoro)."
+}

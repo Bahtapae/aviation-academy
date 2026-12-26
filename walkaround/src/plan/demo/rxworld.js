@@ -93,6 +93,7 @@ export async function makeWorld(cfg, root) {
     fsun.position.copy(sun.position); fsun.intensity = L.sun * .8; fsun.color.copy(sun.color); fhemi.intensity = L.hemi * .62; fhemi.color.copy(hemi.color); fhemi.groundColor.copy(hemi.groundColor); fs.environmentIntensity = L.env * .75; fs.fog = null;
   }
   setTod(cfg.tod || 'day');
+  if (cfg.wet) S.setWet(true);   // water on runway 18-36, with puddles
 
   // ---- cameras
   const cam = S.cam, far = new THREE.PerspectiveCamera(60, W / H, 20, 150000), cab = new THREE.PerspectiveCamera(60, W / H, .05, 40), vfov = (h) => 2 * Math.atan(Math.tan(h * D2R / 2) / (W / H)) / D2R;

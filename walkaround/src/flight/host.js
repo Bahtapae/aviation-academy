@@ -2,6 +2,7 @@
 // surrounds it with the flight world, and after the student is seated it flies the flight plan while the lesson runner stops
 // the clock at each checkpoint. The airplane itself never moves: the world is drawn from a camera carried along the flight
 // path, then the airplane is drawn over it. This file must be imported before ./app.js.
+import { keys } from '../../../assets/ready/qcard.js';
 import * as THREE from 'three';
 import { Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 import { buildSky, SUN_DIR } from '../cockpit/sky.js';
@@ -115,6 +116,7 @@ export function createHost({ flight, lesson, figures = {} }) {
     app.renderer.domElement.addEventListener('wheel', () => { lastManual = performance.now(); if (!runner.st.paused) F.look = null; }, { passive: true });
     addEventListener('pagehide', () => drone && drone.stop());
     refresh(); if (wantStart) startFlight();
+    keys();   // A B C picks an answer, Enter goes on
     window.__flight = { F, flight, lesson, world, pose, farCam, get study() { return study; }, startFlight, restart, get runner() { return runner; }, get t() { return runner.t; }, set t(v) { runner.t = v; }, state: () => F.s, app };
   }
   function syncSound() {

@@ -8,6 +8,7 @@ import { CARD_VISUALS, shot, papiLights } from './cardvisuals.js';
 import { GLOSSARY, markTerms } from './terms.js';
 import { LESSONS, GLOSSARY as OLD_GLOSSARY } from './content.js';
 import { VISUALS } from './visuals.js';
+import { Q, opts, tell, said, setDone } from './qc.js';
 
 const KEY = 'aviation-academy-pjr-v3';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -28,6 +29,8 @@ const rich = (s, seen) => esc(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m
   return old ? `<button type="button" class="jterm" data-old="${esc(old)}" aria-expanded="false">${shown}</button>` : shown;
 });
 
+const taskHead = (h) => { const [sit, ask] = Q.split(h); return `${Q.situation([sit], { html: true })}${Q.ask(ask, { id: 'jt', html: true })}`; };
+const PIC = 'Click the right place in the picture above.';
 export function createStudy({ root, bank, objectives, defs, onClose = () => {} }) {
   const BY = new Map(bank.map((q) => [q.id, q])), OBJ = new Map(objectives.map((o) => [o.code, o.text]));
   let P = loadProgress(), ret = null, view = null, lastFocus = null;
@@ -72,7 +75,7 @@ export function createStudy({ root, bank, objectives, defs, onClose = () => {} }
       <p class="jwhere"><b>Where you will use this:</b> ${markTerms(c.where, seen)}</p>
       <p class="jidea">${intro}</p>
       <figure class="jfig">${fig}<figcaption>${markTerms(v.caption, seen)}</figcaption></figure>
-      <section class="jtask" aria-labelledby="jt"><h2 id="jt">Try it</h2><p class="jprompt">${markTerms(c.task.prompt, seen)}</p><div id="jtask"></div><div class="jfb" id="jfb" role="status" hidden></div></section>
+      <section class="jtask qc" aria-labelledby="jt"><div class="qc-top"><p class="qc-n"><b>Try it</b></p></div>${taskHead(markTerms(c.task.prompt, seen))}<div id="jtask"></div><div class="jfb" id="jfb" hidden></div></section>
       <section class="jwordsec" aria-labelledby="jw"><h2 id="jw">Words for this moment</h2><dl class="jterms">${c.terms.map((k) => { const g = GLOSSARY[k]; return `<div id="term-${k}"><dt><b>${esc(g.label)}</b>${g.full ? ` <span>${esc(g.full)}</span>` : ''}</dt><dd><p>${esc(g.def)}</p><p class="ex"><b>In this flight:</b> ${esc(g.ex)}</p><p class="src">${g.src ? `<a href="${esc(g.src[1])}" target="_blank" rel="noopener">${esc(g.src[0])}</a>` : 'Plain-language definition'}</p></dd></div>`; }).join('')}</dl></section>
       <section class="jrem"><h2>What to remember</h2><ul>${c.remember.map((r) => `<li>${markTerms(r)}</li>`).join('')}</ul></section>
       <p class="jsrc"><a href="${esc(c.source.url)}" target="_blank" rel="noopener">Read the source</a><span>${esc(c.source.label)}</span></p>
@@ -103,10 +106,11 @@ export function createStudy({ root, bank, objectives, defs, onClose = () => {} }
     const CTL = { inControl: true };
     const t = c.task, box = root.querySelector('#jtask'), fb = root.querySelector('#jfb'), fig = root.querySelector('.jfig');
     const finish = (ok, text) => {
-      fb.hidden = false; fb.className = 'jfb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Yes.' : 'Not this one.'}</b> ${markTerms(text.replace(/^Yes\.\s*/, '').replace(/^Not (this one|there)\.\s*/, ''))}`;
+      fb.hidden = false; fb.className = 'jfb ' + (ok ? 'ok' : 'no'); fb.innerHTML = said(ok, markTerms(text.replace(/^Yes\.\s*/, '').replace(/^Not (this one|there)\.\s*/, '')), { more: ok ? '' : '<p>Try again.</p>' });
+      setDone(fb, ok); Q.reveal(fb.closest('.qc'));
       if (ok) { P = loadProgress(); const s = stat(c.id); s.done = true; s.review = false; saveProgress(P); }
     };
-    const mark = (el, ok) => { el.classList.remove('right', 'wrong'); el.classList.add(ok ? 'right' : 'wrong'); el.setAttribute('aria-pressed', 'true'); };
+    const mark = (el, ok) => { if (el.closest('.qc-a')) return tell(el, ok ? 'right' : 'wrong', { mine: true }); el.classList.remove('right', 'wrong'); el.classList.add(ok ? 'right' : 'wrong'); el.setAttribute('aria-pressed', 'true'); };
     const choose = (n, el) => { const o = t.options[n]; if (!o) return; fig.querySelectorAll(`[data-pick="${n}"]`).forEach((z) => mark(z, !!o.ok)); box.querySelectorAll(`[data-k="${n}"]`).forEach((z) => mark(z, !!o.ok)); if (el) mark(el, !!o.ok);
       if (o.ok && c.visual.type === 'compare') { const row = c.visual.right.rows.find((r) => r[2] === n); fig.querySelectorAll('[data-row]').forEach((r) => r.classList.toggle('hit', +r.dataset.row === n)); fig.querySelector(`[data-pick="${row[2]}"]`)?.closest('li')?.classList.add('hit'); }
       finish(!!o.ok, o.why); };
@@ -114,25 +118,29 @@ export function createStudy({ root, bank, objectives, defs, onClose = () => {} }
       // a drawn place is tappable across its whole area, not only where its lines and letters are painted
       fig.querySelectorAll('svg g[data-pick]').forEach((g) => { try { const bb = g.getBBox(), r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
         Object.entries({ x: bb.x, y: bb.y, width: bb.width, height: bb.height, fill: 'transparent', stroke: 'none', class: 'jhit' }).forEach(([k, v]) => r.setAttribute(k, v)); g.appendChild(r); } catch { /* not rendered */ } });
-      box.innerHTML = `<p class="jhint">${esc(t.hint || 'Tap the picture above.')}</p>${t.options.some((o) => o.label) || c.visual.type === 'workload' ? `<div class="jopts row">${t.options.map((o, n) => `<button type="button" class="jopt" data-k="${n}">${markTerms(o.label || c.visual.phases?.[n]?.[0] || '', new Set(), CTL)}</button>`).join('')}</div>` : ''}`;
+      const names = t.options.some((o) => o.label) || c.visual.type === 'workload';
+      box.innerHTML = `${Q.todo(t.hint || (names ? 'Click the place in the picture above, or pick it here.' : PIC))}${names ? opts(t.options.map((o, n) => ({ k: n, t: markTerms(o.label || c.visual.phases?.[n]?.[0] || '', new Set(), CTL) })), 'data-k', { cls: 'qc-short' }) : ''}`;
       fig.querySelectorAll('[data-pick]').forEach((z) => { z.addEventListener('click', () => choose(+z.dataset.pick)); z.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && z.tagName !== 'BUTTON') { e.preventDefault(); choose(+z.dataset.pick); } }); });
       box.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => choose(+b.dataset.k)));
     } else if (t.type === 'pick' || t.type === 'papi') {
-      box.innerHTML = `<div class="jopts${t.type === 'papi' ? ' row papis' : ''}">${t.options.map((o, n) => `<button type="button" class="jopt" data-k="${n}">${t.type === 'papi' ? `${papiLights(o.lights)}<span class="vh">${o.lights.split('').map((x) => (x === 'W' ? 'white' : 'red')).join(', ')}</span>` : markTerms(o.label, new Set(), CTL)}</button>`).join('')}</div>`;
+      box.innerHTML = Q.todo(Q.TODO.one) + opts(t.options.map((o, n) => ({ k: n, t: t.type === 'papi' ? `${papiLights(o.lights)}<span class="vh">${o.lights.split('').map((x) => (x === 'W' ? 'white' : 'red')).join(', ')}</span>` : markTerms(o.label, new Set(), CTL) })), 'data-k', { cls: t.type === 'papi' ? 'qc-short papis' : '' });
       box.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => choose(+b.dataset.k)));
     } else if (t.type === 'multi') {
-      box.innerHTML = `<div class="jopts">${t.options.map((o, n) => `<button type="button" class="jopt" aria-pressed="false" data-m="${n}">${markTerms(o.label, new Set(), CTL)}</button>`).join('')}</div><div class="jnav tight"><button type="button" class="jbtn primary" id="jmcheck" disabled>Choose ${t.need}</button></div>`;
-      const btns = [...box.querySelectorAll('[data-m]')], go = box.querySelector('#jmcheck'), picked = () => btns.filter((b) => b.getAttribute('aria-pressed') === 'true');
-      btns.forEach((b) => b.addEventListener('click', () => { if (box.dataset.done) return; const on = b.getAttribute('aria-pressed') !== 'true'; if (on && picked().length >= t.need) return; b.setAttribute('aria-pressed', String(on)); const n = picked().length; go.disabled = n !== t.need; go.textContent = n === t.need ? 'Check my choices' : `Choose ${t.need - n} more`; }));
+      const wait = `Pick ${t.need}`;
+      box.innerHTML = `${Q.todo(`Pick ${t.need}. Then press Check.`)}${opts(t.options.map((o, n) => ({ k: n, t: markTerms(o.label, new Set(), CTL) })), 'data-m', { multi: true })}<div class="qc-check"><button type="button" class="primary" id="jmcheck" disabled>${wait}</button></div>`;
+      const btns = [...box.querySelectorAll('[data-m]')], go = box.querySelector('#jmcheck'), picked = () => btns.filter((b) => b.getAttribute('aria-pressed') === 'true'); let told = false;
+      const count = () => { const n = picked().length; go.disabled = n !== t.need; go.textContent = n === t.need ? Q.WORDS.check : n ? `Pick ${t.need - n} more` : wait; };
+      btns.forEach((b) => b.addEventListener('click', () => { if (told) return; const on = b.getAttribute('aria-pressed') !== 'true'; if (on && picked().length >= t.need) return; b.setAttribute('aria-pressed', String(on)); count(); }));
       go.addEventListener('click', () => {
-        const mine = picked().map((b) => +b.dataset.m), ok = mine.every((n) => t.options[n].ok);
-        btns.forEach((b, n) => { b.classList.add(t.options[n].ok ? 'right' : mine.includes(n) ? 'wrong' : 'dim'); b.insertAdjacentHTML('beforeend', `<small>${markTerms(t.options[n].why, new Set(), CTL)}</small>`); });
-        if (ok) { box.dataset.done = '1'; go.remove(); finish(true, 'Those three together give you somewhere to go, a moment to decide, and a passenger ready for it.'); }
-        else { finish(false, 'Compare your picks with the three marked. '); go.textContent = 'Try again'; go.onclick = () => { btns.forEach((b) => { b.classList.remove('right', 'wrong', 'dim'); b.setAttribute('aria-pressed', 'false'); b.querySelector('small')?.remove(); }); go.disabled = true; go.textContent = `Choose ${t.need}`; go.onclick = null; fb.hidden = true; }; }
+        if (told) { told = false; btns.forEach((b) => { tell(b, '', {}); b.disabled = false; }); setDone(box, false); fb.hidden = true; count(); return; }       // "Try again"
+        const mine = picked().map((b) => +b.dataset.m), ok = mine.every((n) => t.options[n].ok); told = true;
+        btns.forEach((b, n) => { b.disabled = true; tell(b, t.options[n].ok ? 'right' : mine.includes(n) ? 'wrong' : 'dim', { mine: mine.includes(n), why: markTerms(t.options[n].why, new Set(), CTL) }); });
+        finish(ok, ok ? 'Those three together give you somewhere to go, a moment to decide, and a passenger ready for it.' : 'Compare your picks with the three marked.'); setDone(box);
+        if (ok) go.closest('.qc-check').remove(); else go.textContent = 'Try again';
       });
     } else if (t.type === 'find') {
       const sh = fig.querySelector('.jshot[data-shot="1"]'), cue = c.visual.cues[t.target];
-      box.innerHTML = '<p class="jhint">Tap the photo. If you cannot find it, reveal the labels.</p>';
+      box.innerHTML = Q.todo('Click it in the photo above. If you cannot find it, show the labels.');
       sh.classList.add('findable');
       sh.addEventListener('click', (e) => {
         if (e.target.closest('.jterm')) return; const r = sh.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, pad = 0.02;
@@ -151,11 +159,11 @@ export function createStudy({ root, bank, objectives, defs, onClose = () => {} }
     frame(`<main class="jlesson" data-lesson="${id}"><p class="jeye">Deeper reading</p><h1 tabindex="-1">${esc(l.title)}</h1><p class="jidea">${esc(l.idea)}</p>
       ${l.body.map((p) => `<p>${rich(p, seen)}</p>`).join('')}
       <figure class="jfig">${fig}<figcaption>${esc(v.caption)}</figcaption></figure>
-      ${l.task ? `<section class="jtask" aria-labelledby="jt"><h2 id="jt">Your decision</h2><p class="jprompt">${esc(l.task.prompt)}</p><div id="jtask"></div><div class="jfb" id="jfb" role="status" hidden></div></section>` : ''}
+      ${l.task ? `<section class="jtask qc" aria-labelledby="jt"><div class="qc-top"><p class="qc-n"><b>Your decision</b></p></div>${taskHead(esc(l.task.prompt))}<div id="jtask"></div><div class="jfb" id="jfb" hidden></div></section>` : ''}
       <section class="jrem"><h2>What to remember</h2><ul>${l.remember.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></section>
       <p class="jsrc"><a href="${esc(l.source.url)}" target="_blank" rel="noopener">Read the source</a><span>${esc(l.source.label)}</span>${(l.source.also || []).map((a) => `<a class="also" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)}</a>`).join('')}</p>
       <details class="jdeep"><summary>More from the FAA</summary>${l.deeper.map((p) => `<p>${rich(p, seen)}</p>`).join('')}</details>
-      <section class="jq" id="jq"></section>
+      <section class="jq qc" id="jq"></section>
       <nav class="jnav"><button type="button" class="jbtn primary" id="jbackc">Back to the card${back ? ': ' + esc(back.title) : ''}</button></nav></main>`, 'Back to the card', 'Study for This Flight · Deeper reading');
     root.querySelector('#jbackc').addEventListener('click', () => card(from));
     wireOldTask(l); question(l);
@@ -165,44 +173,40 @@ export function createStudy({ root, bank, objectives, defs, onClose = () => {} }
   function wireOldTask(l) {
     const t = l.task, box = root.querySelector('#jtask'), fb = root.querySelector('#jfb'), fig = root.querySelector('.jfig');
     if (!t || !box) return;
-    const say = (ok, text) => { fb.hidden = false; fb.className = 'jfb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Yes.' : 'Not this one.'}</b> ${esc(text)}`; };
-    const mark = (el, ok) => { el.classList.add(ok ? 'right' : 'wrong'); el.setAttribute('aria-pressed', 'true'); };
+    const say = (ok, text) => { fb.hidden = false; fb.className = 'jfb ' + (ok ? 'ok' : 'no'); fb.innerHTML = said(ok, esc(text), { more: ok ? '' : '<p>Try again.</p>' }); setDone(fb, ok); Q.reveal(fb.closest('.qc')); };
+    const mark = (el, ok) => { if (el.closest('.qc-a')) return tell(el, ok ? 'right' : 'wrong', { mine: true }); el.classList.add(ok ? 'right' : 'wrong'); el.setAttribute('aria-pressed', 'true'); };
     if (t.type === 'pick') {
-      box.innerHTML = `<div class="jopts">${t.options.map((o, i) => `<button type="button" class="jopt" data-i="${i}">${esc(o.text)}</button>`).join('')}</div>`;
-      box.querySelectorAll('.jopt').forEach((b) => b.addEventListener('click', () => { const o = t.options[+b.dataset.i]; mark(b, !!o.ok); say(!!o.ok, o.why); }));
+      box.innerHTML = Q.todo(Q.TODO.one) + opts(t.options.map((o, i) => ({ k: i, t: esc(o.text) })), 'data-i');
+      box.querySelectorAll('.qc-a button').forEach((b) => b.addEventListener('click', () => { const o = t.options[+b.dataset.i]; mark(b, !!o.ok); say(!!o.ok, o.why); }));
     } else if (t.type === 'spot') {
-      box.innerHTML = `<ul class="jnotes">${t.lines.map((n, i) => `<li><button type="button" class="jhot" data-i="${i}">${esc(n.text)}</button></li>`).join('')}</ul>`;
+      box.innerHTML = `${Q.todo('Click the right line.')}<ul class="jnotes">${t.lines.map((n, i) => `<li><button type="button" class="jhot" data-i="${i}">${esc(n.text)}</button></li>`).join('')}</ul>`;
       box.querySelectorAll('.jhot').forEach((b) => b.addEventListener('click', () => { const ok = !!t.lines[+b.dataset.i].ok; mark(b, ok); say(ok, ok ? t.right : t.wrong); }));
     } else if (t.type === 'compare') {
-      box.innerHTML = '<p class="jhint">Use the two lists in the picture above.</p>';
+      box.innerHTML = Q.todo('Click the right line in the two lists above.');
       fig.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { const i = +b.dataset.pick, ok = !!t.brief[i][2]; mark(b, ok); fig.querySelectorAll('[data-row]').forEach((r) => r.classList.toggle('hit', ok && +r.dataset.row === i)); say(ok, ok ? t.right : t.wrong); }));
     } else if (t.type === 'phrase') {
-      box.innerHTML = '<p class="jhint">Click a sentence in the message above.</p>';
+      box.innerHTML = Q.todo('Click a sentence in the message above.');
       fig.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { const p = t.parts[+b.dataset.pick]; mark(b, !!p.ok); say(!!p.ok, p.ok ? t.right : p.why || t.wrong); }));
     } else if (t.type === 'phase' || t.type === 'route') {
-      box.innerHTML = `<p class="jhint">Click the ${t.type === 'phase' ? 'graph' : 'map'} above, or use these buttons.</p><div class="jopts row">${(t.type === 'phase' ? t.phases.map((p, i) => [i, p]) : [['dest', 'Continue to the destination'], ['alt', 'Divert to the alternate'], ['home', 'Turn back']]).map(([k, n]) => `<button type="button" class="jopt" data-k="${k}">${esc(n)}</button>`).join('')}</div>`;
-      const choose = (k) => { const ok = t.type === 'phase' ? +k === t.ok : k === 'alt'; fig.querySelectorAll('.jzone').forEach((z) => z.classList.toggle('sel', z.dataset.pick === String(k))); box.querySelectorAll('.jopt').forEach((b) => { if (b.dataset.k === String(k)) mark(b, ok); }); say(ok, ok ? t.right : (typeof t.wrong === 'string' ? t.wrong : t.wrong[k])); };
+      box.innerHTML = `${Q.todo(`Click the ${t.type === 'phase' ? 'graph' : 'map'} above, or pick it here.`)}${opts((t.type === 'phase' ? t.phases.map((p, i) => [i, p]) : [['dest', 'Continue to the destination'], ['alt', 'Divert to the alternate'], ['home', 'Turn back']]).map(([k, n]) => ({ k, t: esc(n) })), 'data-k', { cls: 'qc-short' })}`;
+      const choose = (k) => { const ok = t.type === 'phase' ? +k === t.ok : k === 'alt'; fig.querySelectorAll('.jzone').forEach((z) => z.classList.toggle('sel', z.dataset.pick === String(k))); box.querySelectorAll('.qc-a button').forEach((b) => { if (b.dataset.k === String(k)) mark(b, ok); }); say(ok, ok ? t.right : (typeof t.wrong === 'string' ? t.wrong : t.wrong[k])); };
       fig.querySelectorAll('.jzone').forEach((z) => { z.addEventListener('click', () => choose(z.dataset.pick)); z.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(z.dataset.pick); } }); });
-      box.querySelectorAll('.jopt').forEach((b) => b.addEventListener('click', () => choose(b.dataset.k)));
+      box.querySelectorAll('.qc-a button').forEach((b) => b.addEventListener('click', () => choose(b.dataset.k)));
     }
   }
   // a practice question from the bank, never one the guided flight asks
   function question(l) {
     const st = P.lessons[l.id] || (P.lessons[l.id] = { asked: 0 }), ids = l.questions.filter((q) => !FLIGHT_QUESTIONS.has(q) && BY.has(q)); if (!ids.length) return;
-    const q = BY.get(ids[st.asked % ids.length]), box = root.querySelector('#jq');
-    box.innerHTML = `<h2 id="jqh">Practice question</h2><p class="jstem">${esc(q.stem)}</p>${q.figure ? `<div class="jreport"><b>${esc(q.figure.title)}</b><pre>${q.figure.lines.map(esc).join('\n')}</pre></div>` : ''}
-      <div class="jopts" role="radiogroup" aria-labelledby="jqh">${q.choices.map((ch) => `<button type="button" class="jopt" role="radio" aria-checked="false" data-q="${ch.key}"><b>${ch.key}</b> ${esc(ch.text)}</button>`).join('')}</div><div class="jfb" id="jqfb" role="status" hidden></div>`;
-    box.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {
-      if (box.dataset.answered) return; box.dataset.answered = '1';
-      const pick = b.dataset.q, ok = pick === q.answer, right = q.choices.find((ch) => ch.key === q.answer), mine = q.choices.find((ch) => ch.key === pick);
-      box.querySelectorAll('[data-q]').forEach((o) => { o.disabled = true; o.setAttribute('aria-checked', String(o === b)); if (o.dataset.q === q.answer) o.classList.add('right'); else if (o === b) o.classList.add('wrong'); });
-      st.asked += 1; saveProgress(P);
-      const fb = box.querySelector('#jqfb'); fb.hidden = false; fb.className = 'jfb ' + (ok ? 'ok' : 'no');
-      fb.innerHTML = `<b>${ok ? 'Correct.' : `Not this time. The best answer is ${q.answer}.`}</b> ${esc(mine.why)}${ok ? '' : ` <b>${q.answer}:</b> ${esc(right.why)}`}
-        <span class="jcite"><b>Objective</b> ${esc(q.obj)}: ${esc(OBJ.get(q.obj) || '')} (Private Pilot Airplane ACS, FAA-S-ACS-6C)<br><b>Source</b> ${q.refs.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; ')}<br>${esc(q.source === 'official' ? 'FAA sample question; the FAA publishes these without an answer key, so the answer is ours' : 'Original practice question written for this site')} · ${esc(q.id)}</span>
-        <span class="jagain"><button type="button" class="jbtn" id="jtry">Another question</button></span>`;
-      fb.querySelector('#jtry').addEventListener('click', () => { delete box.dataset.answered; question(l); box.querySelector('.jopt').focus(); });
-    }));
+    const q = BY.get(ids[st.asked % ids.length]), box = root.querySelector('#jq'), [sit, ask] = Q.split(esc(q.stem)); let pick = null;
+    const draw = () => {
+      const done = pick != null, ok = pick === q.answer, right = q.choices.find((ch) => ch.key === q.answer), mine = q.choices.find((ch) => ch.key === pick); setDone(box, done);
+      box.innerHTML = `<div class="qc-top"><p class="qc-n"><b>Practice question</b></p></div>${Q.situation([sit], { html: true })}${q.figure ? Q.situation(q.figure.lines, { title: q.figure.title }) : ''}${Q.ask(ask, { id: 'jqh', html: true })}${Q.todo(Q.TODO.one)}
+        ${Q.answers(q.choices.map((ch) => ({ t: ch.text, k: ch.key, right: ch.key === q.answer })), { at: 'data-q', picked: pick, done, label: 'jqh' })}
+        <div class="jfb ${done ? (ok ? 'ok' : 'no') : ''}" id="jqfb">${done ? `${Q.result({ ok, mine: ok ? '' : esc(mine.why), letter: q.answer, why: esc(right.why) })}${Q.source(q.refs.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join('; ') + (q.source === 'official' ? '. FAA sample question: the FAA publishes no answer key, so the answer is ours.' : ''))}<div class="qc-check"><button type="button" id="jtry">Another question</button></div>` : ''}</div>`;
+      box.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => { if (pick != null) return; pick = b.dataset.q; st.asked += 1; saveProgress(P); draw(); Q.reveal(box); }));
+      box.querySelector('#jtry')?.addEventListener('click', () => { question(l); box.querySelector('.qc-a button').focus(); });
+    };
+    draw();
   }
   // an old lesson's own words (not in the flight glossary) open a short note in place
   root.addEventListener('click', (e) => {

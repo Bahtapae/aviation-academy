@@ -5,6 +5,7 @@
 // elevator they work out the real groundspeed and a new ETA. The nav log fills in.
 // The real wind (330°T at 40 kt) is not the forecast (320°T at 30 kt): navfly.js has the numbers.
 // Reduced motion: the flight jumps from checkpoint to checkpoint (the brief), and the call is the true abeam time.
+import { Q as C, clues as clueHtml, result } from './qhtml.js';
 import * as THREE from 'three';
 import { lineMat, makeLine, setLinePoints } from '../airspace/scene3d-mat.js';
 import { ftToUnits } from '../airspace/geo.js';
@@ -260,7 +261,7 @@ export function createFlightAct(api) {
       st.notes = J; for (const n of J.notes) if (n.kind !== 'blank') api.miss(n.kind);
       api.save(); api.live('Not quite. ' + J.notes.map((n) => n.say).join(' '));
     }
-    api.redraw(); api.focus(J.right ? '[data-a="flyon"]' : '.qresult');
+    api.redraw(); api.focus('[data-primary]');
   }
   function showMe() {
     st.showMe = true; const c = saved.calls;
@@ -272,9 +273,9 @@ export function createFlightAct(api) {
   // ---------------------------------------------------------------- the card
   function html() {
     const c = saved.calls || [], P = st.phase;
-    const plan = `<dl class="facts"><dt>Departure</dt><dd>${dep()} <span class="muted">(${api.store.data.navlog?.dep ? 'your nav log' : 'the default: set yours in the nav log'})</span></dd>
-      <dt>Heading</dt><dd>MH ${d3(MH0)}°M (course ${d3(TRIP.lad.tc + VAR)}°M), climbing to 6,500 ft</dd>
-      <dt>Planned ETAs</dt><dd>Ridge Pass ${at(etaOf('pass'))} · grain elevator ${at(etaOf('elevator'))} · Cedar Flats ${at(ROW('apt:KXYW').cum)}</dd></dl>`;
+    const plan = C.situation([['Departure', `${dep()} <span class="muted">(${api.store.data.navlog?.dep ? 'your nav log' : 'the default: set yours in the nav log'})</span>`],
+      ['Heading', `MH ${d3(MH0)}°M (course ${d3(TRIP.lad.tc + VAR)}°M), climbing to 6,500 ft`],
+      ['Planned ETAs', `Ridge Pass ${at(etaOf('pass'))} · grain elevator ${at(etaOf('elevator'))} · Cedar Flats ${at(ROW('apt:KXYW').cum)}`]], { html: true });
     if (P === 'ready') return `${plan}<p class="say">Press <b>Take off</b>. The flight runs about 30 times faster than real, slower near each checkpoint. When the checkpoint is straight off your wing (under the yellow wing line), press <b>Abeam now</b> (or the A key).${RM() ? ' With reduced motion on, the flight jumps from checkpoint to checkpoint instead.' : ''}</p>`;
     if (P === 'fly1' || P === 'fly2' || P === 'fly3') {
       const nx = nextCp();
@@ -291,12 +292,12 @@ export function createFlightAct(api) {
       const clues = i === 0 ? [`Measure square to the line, with the chart’s NM scale. Then the 1-in-60 idea (PHAK 16-27): each degree is 1 NM wide 60 NM out, so the angle ≈ 60 × NM off ÷ NM flown.`,
         'Turn back by more than the angle you are off (the PHAK’s rule): twice the angle is a good intercept. Once back on the line, hold the old heading plus the angle off: the wind that pushed you is still there.']
         : ['Time between: the elevator’s time minus the pass’s. Seconds ÷ 60: 8 min 30 s is 8.5 min.', `Groundspeed = ${BETWEEN} NM ÷ minutes × 60. Then ${TO_GO} NM ÷ groundspeed × 60 is the minutes to add to the elevator’s time.`];
-      return `${head}
+      return `${head}${right ? '' : C.todo('Type your answers, then press Check.')}
         <div class="fl-q calcf">${Q.map((f) => `<label for="fq-${f.k}">${f.label}</label><span class="cin ${okOf(f.k)}"><input id="fq-${f.k}" data-fq="${f.k}" inputmode="${f.unit === 'clock' ? 'text' : 'decimal'}" autocomplete="off" maxlength="8" placeholder="${f.ph || ''}" value="${api.esc(val(f.k))}" ${right ? 'readonly' : ''}><span class="unit">${f.unit === 'clock' ? 'hh:mm' : f.unit}</span></span>`).join('')}</div>
-        ${right ? `<div class="qresult is-right" tabindex="-1"><p class="verdict ok">Right.</p><p>${i === 0 ? `About ${saved.q1.a}° off. MH ${d3(saved.ih)}°M takes you back at ${Math.round(sdiff(saved.ih, MH0))}° to the course; on the line, MH ${d3(saved.nh)}°M holds it. That is dead reckoning corrected by pilotage (PHAK 16-13).` : `Groundspeed about ${Math.round(saved.q2.gs)} kt, not the ${TRIP.gs} planned: the real wind is stronger. New ETA about ${clockOf(depMin() + cc.m + TO_GO / saved.q2.gs * 60, false)}.`}</p></div>`
-          : n ? `<div class="qresult is-wrong" tabindex="-1"><p class="verdict no">${Object.values(n.ok).filter(Boolean).length} of ${Q.length} right.</p><ul class="notes">${n.notes.map((q) => `<li data-kind="${q.kind}">${api.esc(q.say)}</li>`).join('')}</ul></div>` : ''}
-        ${st.showMe && !right ? `<div class="answerbox"><span class="evtag">Worked out</span><p>${i === 0 ? `About ${c[0].off.toFixed(1)} NM off after ${PASS_NM} NM: 60 × ${c[0].off.toFixed(1)} ÷ ${PASS_NM} ≈ ${Math.round(angleOff(c[0].off, PASS_NM))}°. Turn right by twice that, then hold the old heading plus it.` : 'The numbers are in the boxes: press Check.'}</p></div>` : ''}
-        ${right ? '' : `<div class="clues">${clues.slice(0, st.clues).map((t, k) => `<p class="clue"><b>Clue ${k + 1}</b> ${t}</p>`).join('')}${st.clues < 2 ? `<button type="button" class="ghost" data-a="clue">Show a clue <span class="muted">(${st.clues + 1} of 2)</span></button>` : ''}</div>`}`;
+        ${right ? result(true, `${i === 0 ? `About ${saved.q1.a}° off. MH ${d3(saved.ih)}°M takes you back at ${Math.round(sdiff(saved.ih, MH0))}° to the course; on the line, MH ${d3(saved.nh)}°M holds it. That is dead reckoning corrected by pilotage (PHAK 16-13).` : `Groundspeed about ${Math.round(saved.q2.gs)} kt, not the ${TRIP.gs} planned: the real wind is stronger. New ETA about ${clockOf(depMin() + cc.m + TO_GO / saved.q2.gs * 60, false)}.`}`)
+          : n ? result(false, `${Object.values(n.ok).filter(Boolean).length} of ${Q.length} right.`, { notes: n.notes }) : ''}
+        ${st.showMe && !right ? `<div class="qc-sol answerbox"><b>Worked out</b><p>${i === 0 ? `About ${c[0].off.toFixed(1)} NM off after ${PASS_NM} NM: 60 × ${c[0].off.toFixed(1)} ÷ ${PASS_NM} ≈ ${Math.round(angleOff(c[0].off, PASS_NM))}°. Turn right by twice that, then hold the old heading plus it.` : 'The numbers are in the boxes: press Check.'}</p></div>` : ''}
+        ${right ? '' : clueHtml(clues, st.clues, 'data-a="clue"')}`;
     }
     // the end: planned against actual
     const row = (name, id, m) => `<tr><th scope="row">${name}</th><td>${at(id === 'apt:KXYW' ? ROW(id).cum : etaOf(id))}</td><td>${at(m)}</td><td>${lateS(m - (id === 'apt:KXYW' ? ROW(id).cum : etaOf(id)))}</td></tr>`;

@@ -1,6 +1,8 @@
 <title>Charts and Navigation: the chart and the 3D region side by side | Section 9</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
+<link rel="stylesheet" href="../assets/question.css">
+<link rel="stylesheet" href="../assets/ready/figs.css">
 <style>
 /* Section 9, Charts and navigation. One trip across Section 8's fictional region, Aviationary Field to Cedar Flats
    through Ridge Pass, seen two ways at once: the 3D world and the sectional-style chart, side by side, joined (pick a
@@ -10,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--studio-bg);color:var(--ink);font:15px/1.45 "Archivo",system-ui,sans-serif}
-body{overflow:hidden;--card:clamp(330px,27vw,420px);--head:64px}
+body{overflow:hidden;--card:clamp(340px,29vw,450px);--head:64px}
 a{color:var(--blue)}
 button{font:600 13px var(--display);border:1px solid var(--line2);border-radius:8px;padding:7px 13px;min-height:36px;cursor:pointer;color:var(--ink)}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -101,7 +103,7 @@ html #modes a[aria-current=page]{background:var(--mag-btn);color:#16191B}
 .oral{margin:10px 0;padding:10px 12px;border-radius:8px;background:rgba(16,44,68,0.032);border:1px solid var(--line)}
 .oral textarea{width:100%;min-height:84px;margin-top:6px;font:14px/1.4 "Archivo",system-ui,sans-serif;color:var(--ink);background:#FFFFFF;border:1.5px solid var(--line2);border-radius:8px;padding:8px 10px;resize:vertical}
 .model{margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(21,122,67,0.08);border:1px solid rgba(21,122,67,0.4)}
-#panel .model ol,#panel .model ul{margin:6px 0 0;padding-left:20px}
+#panel .model ol,#panel .model ul{margin:6px 0 0;padding-left:0;list-style:none}
 .acs{font:600 11.5px var(--display);color:var(--muted)}
 .feat-card h2{margin:6px 0 4px}
 .found{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -130,18 +132,8 @@ html #modes a[aria-current=page]{background:var(--mag-btn);color:#16191B}
 .pick1 input{width:19px;height:19px;accent-color:#FF6B2C;flex:none;margin-top:1px}
 .pick1 label.ok{border-color:var(--ok);background:rgba(21,122,67,0.07)}.pick1 label.no{border-color:var(--no)}
 .pick1 .why{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}.pick1 .why b{color:var(--ink)}
-.mq-list{display:grid;gap:10px;margin:12px 0}
 .mq{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(16,44,68,0.028)}
-.mq-q{margin:0 0 8px;font-size:14px;color:var(--ink)}
-.mq-c{display:flex;flex-wrap:wrap;gap:6px}
-#panel .mq-c button{min-height:34px;padding:5px 12px;font-size:13px;background:rgba(255,255,255,0.8);text-align:left}
-#panel .mq-c button.ok{border-color:var(--ok);background:rgba(21,122,67,0.14);color:var(--ink)}
-#panel .mq-c button.no{border-color:var(--no);background:rgba(179,38,30,0.1)}
-.mq-why{margin:8px 0 0;font-size:13px}.mq-why.ok b{color:#157A43}.mq-why.no b{color:#B3261E}
 .toolrow{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.paperfirst{margin:10px 0 6px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#panel .paperfirst button.small{min-height:28px;padding:3px 10px;font-size:12px}
-#panel .paperfirst button[aria-pressed=true]{background:var(--mag-btn);border-color:transparent;color:#16191B}
 .calcf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;margin:8px 0;padding:10px 12px;border-radius:8px;background:rgba(16,44,68,0.032);border:1px solid var(--line)}
 .calcf label{font:600 13px var(--display);color:var(--muted)}
 .cin{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
@@ -331,6 +323,7 @@ body.where-on #labels,body.where-on #labels *{visibility:hidden!important}   /* 
 .cdi-knob:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .inst3d{position:absolute;right:10px;top:10px;z-index:4;padding:8px;border-radius:10px;background:rgba(255,255,255,0.82);border:1px solid var(--line2);box-shadow:0 14px 30px -16px rgba(20,40,60,0.405)}
 .inst3d-cap{margin:4px 0 0;max-width:150px;text-align:center;font:600 11.5px var(--display);color:var(--muted)}
+.vor-crs,.vor-crs-t{pointer-events:none}
 .vor-crs{fill:none;stroke:#8BD3F7;stroke-width:2.5}
 .vor-crs.rec{stroke-dasharray:7 5;opacity:.75}
 .vor-crs-t{fill:#8BD3F7;font-family:"IBM Plex Mono",monospace;font-weight:700;paint-order:stroke;stroke:#14171A}
@@ -413,8 +406,6 @@ body.no3d.has-still #nodata{display:none}
 .count.fict{color:var(--muted);font:700 12.5px "Archivo",system-ui,sans-serif;}
 #panel .chip.real{background:rgba(21,101,168,0.14);color:#1565A8;border-color:rgba(21,101,168,0.4);margin-left:6px}
 #panel .chip.fict{background:rgba(255,107,44,0.12);color:#BF3E00;border-color:rgba(255,107,44,0.35);margin-left:6px}
-#panel .qresult .study-link{display:inline-block;margin-top:6px}
-#panel .qresult .acs{margin:6px 0 0}
 #panel .review .study-link.small{font-size:12px;margin-left:8px}
 table.byskill td:first-child{text-align:left;white-space:normal}
 table.byskill tr.ok td:last-child{color:var(--ok)}
@@ -490,6 +481,43 @@ ul.xwarn li+li{margin-top:4px}
   body.no3d #chartpane{grid-row:2}
 }
 @media (prefers-reduced-motion:reduce){#side{transition:none!important}html #modes a{transition:none}}
+/* ---------------------------------------------------------------- the question card (assets/question.css) in this section */
+#stage{min-height:0}#stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+#panel:has(.qc){--qc-x:16px;padding:14px 16px 0}#panel .qc-foot [data-act=back]{margin-right:auto}
+/* the bar with the orange button ends where the card ends: no space under it, or the text would show through */
+#side:has(.qc-foot){padding-bottom:0}
+@media (min-width:900px){#side:has(.qc-foot)::after{content:"";flex:0 0 10px}}
+#figpane{grid-column:1;grid-row:2/4;z-index:3;display:flex;flex-direction:column;min-width:0;min-height:0;background:#EEF1F3}#figpane[hidden]{display:none}
+#figpane .figimg{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:14px;border:0;border-radius:0;background:none;cursor:zoom-in}#figpane .figimg:hover{background:none}
+#figpane img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;box-shadow:0 2px 14px rgba(16,44,68,.22)}
+.fig-on #world,.fig-on #chartpane{visibility:hidden}
+#panel .qc .dots{flex-wrap:nowrap;gap:0;margin:6px -3px 10px}#panel .qc .dots li{flex:1;min-width:0}#panel .qc .dots button{width:100%;min-width:0}
+#panel .intro{margin:6px 0 0}#panel .intro summary{font:600 14px/1.4 "Archivo",system-ui,sans-serif;color:var(--blue);cursor:pointer}
+:is(#panel .qc,#_#_#_#_) :is(.qc-sit,.qc-clue)+:is(.say,.muted){margin-top:12px}
+/* the VOR question: the instrument and, beside it, the letters */
+#panel .np:has(.qc-tiles){grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 0}#panel .np:has(.qc-tiles) .np-side{justify-items:stretch;text-align:left}
+:is(#panel .np,#_#_#_#_) .qc-a.qc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:4px}:is(#panel .np,#_#_#_#_) .qc-do{margin-top:0}
+.qc-mini{margin:16px 0 4px;padding:14px 14px 16px;border-radius:8px;border:1px solid var(--line);background:#fff}
+:is(#panel .qc-mini,#_#_#_#_) .qc-q{margin:0;font-size:16.5px}
+:is(#panel .qc-mini,#_#_#_#_) .qc-a{margin-top:10px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+:is(#panel .qc-mini,#_#_#_#_) .qc-a button{min-height:46px;padding:9px 13px}
+:is(#panel .qc,#_#_#_#_) .qc-notes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.45}
+:is(#panel .qc,#_#_#_#_) :is(.measure,.calcf,.blanks){margin:14px 0 0}
+:is(#panel .qc,#_#_#_#_) :is(.measure,.calcf) label{font-size:15px;color:var(--ink)}
+:is(#panel .qc,#_#_#_#_) :is(.measure input,.cin input){min-height:44px}
+:is(#panel .qc,#_#_#_#_) .qc-src a{color:var(--blue)}
+@media (max-width:899px){
+  body.sheet-open:has(#panel .has-pic) #app{grid-template-rows:30vh minmax(0,1fr)}
+  body.sheet-open:has(#panel .has-pic) :is(#top,#sheetbar,.ph,#note){display:none!important}
+  body.sheet-open:has(#panel .has-pic) :is(#world,#chartpane,#figpane){grid-column:1;grid-row:1;border:0}
+  body.sheet-open:has(#panel .has-pic):not(.swapped,.no3d) #chartpane,body.sheet-open.swapped:not(.no3d):has(#panel .has-pic) #world{visibility:hidden}
+  body.sheet-open:has(#panel .has-pic) #side{height:70vh;border-radius:0;padding:8px 8px 0;box-shadow:none}
+  body:not(.sheet-open) .qpic{display:none!important}
+  body.sheet-open:has(#panel .has-pic) :is(.inst3d,.gpsmap){right:auto;left:6px}body.sheet-open:has(#panel .has-pic) .inst3d svg{width:104px;height:104px}
+  body.sheet-open:has(#panel .has-pic) .fhud{top:56px}#panel .np:has(.qc-tiles) .np-cdi svg{width:148px;height:148px}
+  .fig-on .qpic :is([data-v="3d"],[data-v=chart]),.no3d .qpic [data-v="3d"]{display:none}
+  #panel:has(.qc){padding:12px 14px 0}#figpane{grid-column:1;grid-row:2/4}#figpane .figimg{padding:6px}
+}
 </style>
 <div id="app">
   <header id="top">
@@ -508,6 +536,7 @@ ul.xwarn li+li{margin-top:4px}
     <div class="ph"><h2>Chart</h2><small>Fictional · not for navigation</small><div class="acts"><button type="button" id="plotter-btn" aria-pressed="false">Plotter</button><button type="button" id="e6b-btn" aria-pressed="false" title="The E6B flight computer">E6B</button><button type="button" class="swap" data-swap aria-label="Make the 3D view the big view">⇅ Swap</button></div></div>
     <div id="chartwrap"><div id="chart"></div><div id="tools"></div><div id="e6b" hidden></div></div>
   </section>
+  <section id="figpane" class="pane" aria-label="The figure from the FAA’s test book" hidden></section>
   <aside id="side" aria-label="Lesson">
     <div id="sheetbar"><span class="grip" aria-hidden="true"></span><button type="button" class="toggle" aria-expanded="false" aria-controls="panel"><span><span class="st" id="sheet-t">Charts and navigation</span><span class="ss" id="sheet-s">Open the lesson</span></span><span class="chev" aria-hidden="true">▲</span></button></div>
     <div id="nodata" class="card"><b>This browser can’t draw the 3D view.</b> The chart, the plotter and the lessons still work.</div>

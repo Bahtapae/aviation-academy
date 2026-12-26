@@ -1,0 +1,573 @@
+{
+ "id": "mn-7-v3",
+ "module": 7,
+ "n": 3,
+ "type": "Step by step",
+ "title": "Take off from the grass",
+ "music": 0,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Wheel back, then power",
+   "about": "3D from behind: the Cessna begins to roll on the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      0.5
+     ],
+     [
+      "@end",
+      "light-.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2,
+      "sx": 0.16
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1030,
+       210,
+       810
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@a1>You roll onto the grass, flaps at {10|ten} degrees, and you do not stop.-0.06",
+        "text": "All the way back"
+       },
+       {
+        "k": "power",
+        "t": "@a1>You roll onto the grass, flaps at {10|ten} degrees, and you do not stop. The control wheel is all the way back.-0.06",
+        "text": "Smoothly, full power"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You roll onto the grass, flaps at {10|ten} degrees, and you do not stop. The control wheel is all the way back. Now push the power in, smoothly, until it is full. The grass holds the wheels, so it takes a while. Your feet keep the airplane in the middle.",
+     "cite": [
+      "afh6",
+      "poh-4"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The nose wheel just above the grass",
+   "about": "3D from the side: nose wheel in the air",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "light-.8"
+     ],
+     [
+      "@end",
+      "light+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>After a moment,-0.06",
+       "@b1>After a moment, the nose comes up. Now let the wheel go forward a little, but only a little.+0.04"
+      ],
+      "text": "The nose comes up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>After a moment, the nose comes up. Now let the wheel go forward a little, but only a little. The nose wheel must stay-0.06",
+       "@b1>After a moment, the nose comes up. Now let the wheel go forward a little, but only a little. The nose wheel must stay just above the grass.+0.04"
+      ],
+      "text": "Just above the grass",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>After a moment, the nose comes up. Now let the wheel go forward a little, but only a little. The nose wheel must stay just above the grass.-0.06",
+       "@end"
+      ],
+      "text": "Too high: the tail hits the ground",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "After a moment, the nose comes up. Now let the wheel go forward a little, but only a little. The nose wheel must stay just above the grass. If you hold the nose too high, the tail hits the ground.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "It lifts off by itself",
+   "about": "3D: the wheels leave the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "off-7"
+     ],
+     [
+      "@end",
+      "off+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.1,
+      "sx": 0.1
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1410,
+       190,
+       430
+      ],
+      "t": 0.05,
+      "fs": 80,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>You go faster. And with every knot,-0.06",
+       "@c1>You go faster. And with every knot, the wings carry more, and the wheels carry less.+0.04"
+      ],
+      "text": "The wings carry more and more",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@c1>You go faster. And with every knot, the wings carry more, and the wheels carry less. You do not pull the airplane off the ground.-0.06",
+       "@end"
+      ],
+      "text": "It lifts off by itself",
+      "xy": [
+       680,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "You go faster. And with every knot, the wings carry more, and the wheels carry less. You do not pull the airplane off the ground. It lifts off by itself, at about {55|fifty-five} knots. That is very slow, and only the ground effect makes it possible.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Stay low",
+   "about": "3D: level, just above the grass, the speed grows",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "off"
+     ],
+     [
+      "@end",
+      "climb+.6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.15,
+      "sx": 0.13
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       190,
+       450
+      ],
+      "t": 0.05,
+      "fs": 80,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>And now comes the step that everybody forgets.-0.06",
+       "@d1>And now comes the step that everybody forgets. Lower the nose, right away, and stay low. Only {2|two} or {3|three} feet over the grass. If you climb now, the airplane sinks back.+0.04"
+      ],
+      "text": "Lower the nose, stay low",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@d1>And now comes the step that everybody forgets. Lower the nose, right away, and stay low. Only {2|two} or {3|three} feet over the grass. If you climb now, the airplane sinks back. The wheels are free, the drag is small,-0.06",
+       "@end"
+      ],
+      "text": "The speed grows",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And now comes the step that everybody forgets. Lower the nose, right away, and stay low. Only {2|two} or {3|three} feet over the grass. If you climb now, the airplane sinks back. The wheels are free, the drag is small, and the speed grows quickly.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Now you may climb",
+   "about": "3D: the Cessna climbs away from the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "climb"
+     ],
+     [
+      "@end",
+      "climb+14"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.4,
+      "sx": 0.13
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       190,
+       450
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "cols": 1,
+      "items": [
+       "ias",
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>At-0.06",
+       "@e1>At {62|sixty-two} knots or more, you leave the cushion and climb.+0.04"
+      ],
+      "text": "62 knots: climb",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>At {62|sixty-two} knots or more, you leave the cushion and climb. Are there trees ahead? Then first the steep way: the best angle. No trees?-0.06",
+       "@e1>At {62|sixty-two} knots or more, you leave the cushion and climb. Are there trees ahead? Then first the steep way: the best angle. No trees? Then go to {74|seventy-four} knots.+0.04"
+      ],
+      "text": "Then 74 knots",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>At {62|sixty-two} knots or more, you leave the cushion and climb. Are there trees ahead? Then first the steep way: the best angle. No trees? Then go to {74|seventy-four} knots. And when you climb well,-0.06",
+       "@end"
+      ],
+      "text": "Flaps in",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "At {62|sixty-two} knots or more, you leave the cushion and climb. Are there trees ahead? Then first the steep way: the best angle. No trees? Then go to {74|seventy-four} knots. And when you climb well, the flaps come in.",
+     "cite": [
+      "afh6",
+      "poh-4",
+      "acs-ivc"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Pull and climb; Lower the nose, stay low. The answer: Lower the nose, stay low",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "off-1"
+     ],
+     [
+      "@end",
+      "climb+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.3,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The wheels just left the grass. You have {55|fifty-five} knots. What now?-0.06",
+        "text": "Pull and climb"
+       },
+       {
+        "t": "@g1>The wheels just left the grass. You have {55|fifty-five} knots. What now? Pull, and climb away at once?-0.06",
+        "text": "Lower the nose, stay low"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The wheels just left the grass. You have {55|fifty-five} knots. What now? Pull, and climb away at once? Or lower the nose, and stay low?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Lower the nose and stay low, until you are fast enough. Then climb. Next: how you land on soft ground.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

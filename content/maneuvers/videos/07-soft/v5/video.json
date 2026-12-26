@@ -1,0 +1,488 @@
+{
+ "id": "mn-7-v5",
+ "module": 7,
+ "n": 5,
+ "type": "Your turn",
+ "title": "On the grass: hands off the brakes",
+ "music": 2,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Nose wheel up",
+   "about": "3D from the side: rolling with the nose wheel in the air",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "touch+1"
+     ],
+     [
+      "@end",
+      "touch+7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>The main wheels roll on the wet grass. The nose wheel is still in the air.-0.06",
+       "@end"
+      ],
+      "text": "Keep the nose wheel up",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "The main wheels roll on the wet grass. The nose wheel is still in the air. Keep it there! Pull more and more, as long as you can. It is the weakest wheel, and the first one to dig in. And as long as the nose is up, the wings still carry a part of the weight.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "No brakes",
+   "about": "3D from in front on the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "touch+3"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 1.05,
+      "sx": 0.12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>What about the brakes?-0.06",
+       "@b1>What about the brakes? Leave them alone. Brakes push the nose down, into the soft ground. The nose wheel digs in, and the airplane can go over on its nose.+0.04"
+      ],
+      "text": "No brakes",
+      "xy": [
+       1400,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 88
+     },
+     {
+      "t": [
+       "@b1>What about the brakes? Leave them alone. Brakes push the nose down, into the soft ground. The nose wheel digs in, and the airplane can go over on its nose. And you do not need them.-0.06",
+       "@end"
+      ],
+      "text": "The grass stops you",
+      "xy": [
+       1400,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "What about the brakes? Leave them alone. Brakes push the nose down, into the soft ground. The nose wheel digs in, and the airplane can go over on its nose. And you do not need them. The grass stops you anyway, faster than you like.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Flaps later",
+   "about": "3D from behind: rolling straight",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "touch+4"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>And the flaps?-0.06",
+       "@c1>And the flaps? Leave them out for now. Do not look for the handle.+0.04"
+      ],
+      "text": "Flaps: later",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>And the flaps? Leave them out for now. Do not look for the handle.-0.06",
+       "@end"
+      ],
+      "text": "Look outside, stay straight",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And the flaps? Leave them out for now. Do not look for the handle. Look outside, and keep the airplane straight. That is more important. You take care of the flaps later, on firm ground.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Keep rolling",
+   "about": "3D: the Cessna rolls on over the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      1.5
+     ],
+     [
+      "@end",
+      9
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Then the nose wheel-0.06",
+       "@d1>Then the nose wheel comes down, slowly. A bit of power helps, so that it does not fall.+0.04"
+      ],
+      "text": "The nose wheel comes down slowly",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>Then the nose wheel comes down, slowly. A bit of power helps, so that it does not fall. And then? You know the first rule:-0.06",
+       "@end"
+      ],
+      "text": "Do not stop",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Then the nose wheel comes down, slowly. A bit of power helps, so that it does not fall. And then? You know the first rule: do not stop. Roll on to firm ground, with the control wheel all the way back. Maybe you even need a lot of power for that.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Soft ground in four lines",
+   "about": "Four lines beside the Cessna just above the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "off"
+     ],
+     [
+      "@end",
+      "climb+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.25,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "letters",
+      "box": [
+       1040,
+       170,
+       820
+      ],
+      "t": 0.05,
+      "fs": 52,
+      "rows": [
+       {
+        "k": "1",
+        "name": "Keep rolling",
+        "t": "@e1>Here is everything about soft ground, in {4|four} lines.-0.06"
+       },
+       {
+        "k": "2",
+        "name": "Nose wheel up",
+        "t": "@e1>Here is everything about soft ground, in {4|four} lines. Keep rolling.-0.06"
+       },
+       {
+        "k": "3",
+        "name": "Stay low until you are fast",
+        "t": "@e1>Here is everything about soft ground, in {4|four} lines. Keep rolling. Hold the nose wheel up. After the takeoff,-0.06"
+       },
+       {
+        "k": "4",
+        "name": "Land with power, no brakes",
+        "t": "@e1>Here is everything about soft ground, in {4|four} lines. Keep rolling. Hold the nose wheel up. After the takeoff, stay low until you are fast. And for the landing,-0.06"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Here is everything about soft ground, in {4|four} lines. Keep rolling. Hold the nose wheel up. After the takeoff, stay low until you are fast. And for the landing, a little power, and no brakes.",
+     "cite": [
+      "afh6",
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Brake hard; Nose wheel up, roll on. The answer: Nose wheel up, roll on",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "touch+1"
+     ],
+     [
+      "@end",
+      "touch+9"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.15,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You have landed on the soft grass, and you are rolling. What do you do?-0.06",
+        "text": "Brake hard"
+       },
+       {
+        "t": "@g1>You have landed on the soft grass, and you are rolling. What do you do? Brake hard?-0.06",
+        "text": "Nose wheel up, roll on"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You have landed on the soft grass, and you are rolling. What do you do? Brake hard? Or hold the nose wheel up, and roll on?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Hold the nose wheel up, and roll on to firm ground. Now press Study, and take off from the wet grass yourself.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

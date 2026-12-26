@@ -1,0 +1,582 @@
+{
+ "id": "mn-7-v2",
+ "module": 7,
+ "n": 2,
+ "type": "The why",
+ "title": "The cushion close to the ground",
+ "music": 4,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Ground effect",
+   "about": "3D: the Cessna flies just above the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "off-1.5"
+     ],
+     [
+      "@end",
+      "climb+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -34,
+       430,
+       2.6
+      ],
+      "follow": true,
+      "fov": 46
+     }
+    ],
+    "size": 1,
+    "words": [
+     {
+      "t": [
+       "@a1>Something strange happens when an airplane is very low. It flies easier. As if there were a cushion under the wings. This is called-0.06",
+       "@end"
+      ],
+      "text": "Ground effect",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Something strange happens when an airplane is very low. It flies easier. As if there were a cushion under the wings. This is called ground effect, and on a soft runway, it is your best friend.",
+     "cite": [
+      "phak5",
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The air swings around the tips",
+   "about": "A drawing: the airplane from the front, high up; big whirls at both wing tips",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<g><path d=\"M953 420q7 -10 14 0l6 116h-26z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M742 604H1178\" stroke=\"#16202B\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M746 604H1174\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#16202B\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M902 640L810 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M810 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"797\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M1018 640L1110 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M1110 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"1097\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M898 552Q896 520 912 512H1008Q1024 520 1022 552Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541Q960 510 420 541L420 566Q960 552 1500 566Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M420 541q-16 12 -2 25L482 566L482 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M482 536L508 534L508 566L482 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541q16 12 2 25L1438 566L1438 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1438 536L1412 534L1412 566L1438 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M894 560H1026Q1040 596 1034 640Q1022 676 960 678Q898 676 886 640Q880 596 894 560Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M902 566H1018L1026 598H894Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M960 566V598\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M889 640Q960 656 1031 640Q1018 674 960 676Q902 674 889 640Z\" fill=\"#1D5FA8\"/><rect x=\"902\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><rect x=\"982\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><path d=\"M960 668V704\" stroke=\"#1D5FA8\" stroke-width=\"13\"/><path d=\"M960 688c-15 0 -20 14 -20 26s7 18 20 18s20 -6 20 -18s-5 -26 -20 -26z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"949\" y=\"718\" width=\"22\" height=\"26\" rx=\"7\" fill=\"#16202B\"/><circle cx=\"960\" cy=\"628\" r=\"104\" fill=\"#16202B\" fill-opacity=\".07\"/><path d=\"M960 524q12 52 4 104q8 52 -4 104q-12 -52 -4 -104q-8 -52 4 -104z\" fill=\"#4E5A63\" fill-opacity=\".55\"/><circle cx=\"960\" cy=\"628\" r=\"16\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@b1>Why? Look at the wing from the front. Under the wing, the pressure is higher than on top. So at the tips,-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M1500 553c285.0 19.0 285.0 -256.5 -19.0 -228.0c-152.0 9.5 -142.5 161.5 3.8000000000000003 133.0\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M1503.8 458.0l-6 -34l34 14z\" fill=\"#1D5FA8\"/><path d=\"M420 553c-285.0 19.0 -285.0 -256.5 19.0 -228.0c152.0 9.5 142.5 161.5 -3.8000000000000003 133.0\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M416.2 458.0l6 -34l-34 14z\" fill=\"#1D5FA8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>Why? Look at the wing from the front.-0.06",
+       "@b1>Why? Look at the wing from the front. Under the wing, the pressure is higher than on top.+0.04"
+      ],
+      "text": "High pressure below, low on top",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 64
+     },
+     {
+      "t": [
+       "@b1>Why? Look at the wing from the front. Under the wing, the pressure is higher than on top. So at the tips, the air swings around, from below to above. It makes a whirl behind each tip. And these whirls-0.06",
+       "@end"
+      ],
+      "text": "Big whirls: much drag",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Why? Look at the wing from the front. Under the wing, the pressure is higher than on top. So at the tips, the air swings around, from below to above. It makes a whirl behind each tip. And these whirls cost you a lot of drag.",
+     "cite": [
+      "phak5"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The ground is in the way",
+   "about": "The same drawing near the ground: the whirls are small",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"752\" width=\"1920\" height=\"328\" fill=\"#6E9F52\"/><rect y=\"752\" width=\"1920\" height=\"14\" fill=\"#5A8742\"/><g><path d=\"M953 420q7 -10 14 0l6 116h-26z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M742 604H1178\" stroke=\"#16202B\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M746 604H1174\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#16202B\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M902 640L810 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M810 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"797\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M1018 640L1110 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M1110 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"1097\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M898 552Q896 520 912 512H1008Q1024 520 1022 552Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541Q960 510 420 541L420 566Q960 552 1500 566Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M420 541q-16 12 -2 25L482 566L482 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M482 536L508 534L508 566L482 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541q16 12 2 25L1438 566L1438 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1438 536L1412 534L1412 566L1438 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M894 560H1026Q1040 596 1034 640Q1022 676 960 678Q898 676 886 640Q880 596 894 560Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M902 566H1018L1026 598H894Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M960 566V598\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M889 640Q960 656 1031 640Q1018 674 960 676Q902 674 889 640Z\" fill=\"#1D5FA8\"/><rect x=\"902\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><rect x=\"982\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><path d=\"M960 668V704\" stroke=\"#1D5FA8\" stroke-width=\"13\"/><path d=\"M960 688c-15 0 -20 14 -20 26s7 18 20 18s20 -6 20 -18s-5 -26 -20 -26z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"949\" y=\"718\" width=\"22\" height=\"26\" rx=\"7\" fill=\"#16202B\"/><circle cx=\"960\" cy=\"628\" r=\"104\" fill=\"#16202B\" fill-opacity=\".07\"/><path d=\"M960 524q12 52 4 104q8 52 -4 104q-12 -52 -4 -104q-8 -52 4 -104z\" fill=\"#4E5A63\" fill-opacity=\".55\"/><circle cx=\"960\" cy=\"628\" r=\"16\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.3,
+       "@end"
+      ],
+      "svg": "<path d=\"M1500 553c126.0 8.4 126.0 -113.4 -8.4 -100.8c-67.2 4.2 -63.0 71.39999999999999 1.68 58.8\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M1501.68 511.0l-6 -34l34 14z\" fill=\"#1D5FA8\"/><path d=\"M420 553c-126.0 8.4 -126.0 -113.4 8.4 -100.8c67.2 4.2 63.0 71.39999999999999 -1.68 58.8\" fill=\"none\" stroke=\"#1D5FA8\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M418.32 511.0l6 -34l-34 14z\" fill=\"#1D5FA8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Now the same airplane, just above the grass.-0.06",
+       "@c1>Now the same airplane, just above the grass. The ground is in the way. The air cannot swing around so far, so the whirls stay small.+0.04"
+      ],
+      "text": "The ground is in the way",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Now the same airplane, just above the grass. The ground is in the way. The air cannot swing around so far, so the whirls stay small.-0.06",
+       "@end"
+      ],
+      "text": "Small whirls: less drag",
+      "xy": [
+       960,
+       150
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the same airplane, just above the grass. The ground is in the way. The air cannot swing around so far, so the whirls stay small. Less drag! And with less drag, the airplane flies at a speed where it normally could not.",
+     "cite": [
+      "phak5",
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "How high?",
+   "about": "A drawing, true to scale: the airplane with its wing 36 feet up and 9 feet up; beside it two bars for the drag",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"930\" width=\"1920\" height=\"150\" fill=\"#6E9F52\"/><rect y=\"930\" width=\"1920\" height=\"12\" fill=\"#5A8742\"/><g transform=\"translate(89.0 -7.4) scale(.574)\"><g><path d=\"M953 420q7 -10 14 0l6 116h-26z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M742 604H1178\" stroke=\"#16202B\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M746 604H1174\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#16202B\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M902 640L810 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M810 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"797\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M1018 640L1110 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M1110 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"1097\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M898 552Q896 520 912 512H1008Q1024 520 1022 552Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541Q960 510 420 541L420 566Q960 552 1500 566Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M420 541q-16 12 -2 25L482 566L482 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M482 536L508 534L508 566L482 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541q16 12 2 25L1438 566L1438 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1438 536L1412 534L1412 566L1438 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M894 560H1026Q1040 596 1034 640Q1022 676 960 678Q898 676 886 640Q880 596 894 560Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M902 566H1018L1026 598H894Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M960 566V598\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M889 640Q960 656 1031 640Q1018 674 960 676Q902 674 889 640Z\" fill=\"#1D5FA8\"/><rect x=\"902\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><rect x=\"982\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><path d=\"M960 668V704\" stroke=\"#1D5FA8\" stroke-width=\"13\"/><path d=\"M960 688c-15 0 -20 14 -20 26s7 18 20 18s20 -6 20 -18s-5 -26 -20 -26z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"949\" y=\"718\" width=\"22\" height=\"26\" rx=\"7\" fill=\"#16202B\"/><circle cx=\"960\" cy=\"628\" r=\"104\" fill=\"#16202B\" fill-opacity=\".07\"/><path d=\"M960 524q12 52 4 104q8 52 -4 104q-12 -52 -4 -104q-8 -52 4 -104z\" fill=\"#4E5A63\" fill-opacity=\".55\"/><circle cx=\"960\" cy=\"628\" r=\"16\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide:-0.06",
+       "@end"
+      ],
+      "svg": "<path d=\"M250 926V314M228 344L250 310L272 344M228 896L250 930L272 896\" stroke=\"#16202B\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"1220\" y=\"286\" width=\"480\" height=\"92\" rx=\"12\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/><rect x=\"1220\" y=\"286\" width=\"472\" height=\"92\" rx=\"12\" fill=\"#1D5FA8\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing {36|thirty-six} feet up, nearly all of this drag is still there. With the wing-0.36",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(89.0 457.6) scale(.574)\"><g><path d=\"M953 420q7 -10 14 0l6 116h-26z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M742 604H1178\" stroke=\"#16202B\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M746 604H1174\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#16202B\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M905 634L664 562M1015 634L1256 562\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M902 640L810 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M810 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"797\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M1018 640L1110 694\" stroke=\"#1D5FA8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M1110 676c-20 0 -25 18 -25 32s9 24 25 24s25 -10 25 -24s-5 -32 -25 -32z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"1097\" y=\"716\" width=\"26\" height=\"28\" rx=\"8\" fill=\"#16202B\"/><path d=\"M898 552Q896 520 912 512H1008Q1024 520 1022 552Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541Q960 510 420 541L420 566Q960 552 1500 566Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M420 541q-16 12 -2 25L482 566L482 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M482 536L508 534L508 566L482 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1500 541q16 12 2 25L1438 566L1438 536Z\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1438 536L1412 534L1412 566L1438 566Z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M894 560H1026Q1040 596 1034 640Q1022 676 960 678Q898 676 886 640Q880 596 894 560Z\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M902 566H1018L1026 598H894Z\" fill=\"#33526B\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M960 566V598\" stroke=\"#16202B\" stroke-width=\"5\"/><path d=\"M889 640Q960 656 1031 640Q1018 674 960 676Q902 674 889 640Z\" fill=\"#1D5FA8\"/><rect x=\"902\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><rect x=\"982\" y=\"614\" width=\"36\" height=\"20\" rx=\"9\" fill=\"#16202B\"/><path d=\"M960 668V704\" stroke=\"#1D5FA8\" stroke-width=\"13\"/><path d=\"M960 688c-15 0 -20 14 -20 26s7 18 20 18s20 -6 20 -18s-5 -26 -20 -26z\" fill=\"#1D5FA8\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"949\" y=\"718\" width=\"22\" height=\"26\" rx=\"7\" fill=\"#16202B\"/><circle cx=\"960\" cy=\"628\" r=\"104\" fill=\"#16202B\" fill-opacity=\".07\"/><path d=\"M960 524q12 52 4 104q8 52 -4 104q-12 -52 -4 -104q-8 -52 4 -104z\" fill=\"#4E5A63\" fill-opacity=\".55\"/><circle cx=\"960\" cy=\"628\" r=\"16\" fill=\"#FF5E1A\" stroke=\"#16202B\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g><path d=\"M1040 926V779M1018 809L1040 775L1062 809M1018 896L1040 930L1062 896\" stroke=\"#16202B\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing {36|thirty-six} feet up, nearly all of this drag is still there. With the wing {9|nine} feet up,-0.06",
+       "@end"
+      ],
+      "svg": "<rect x=\"1220\" y=\"716\" width=\"480\" height=\"92\" rx=\"12\" fill=\"#fff\" stroke=\"#16202B\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/><rect x=\"1220\" y=\"716\" width=\"360\" height=\"92\" rx=\"12\" fill=\"#1D5FA8\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide:-0.06",
+       "@end"
+      ],
+      "text": "36 feet",
+      "xy": [
+       250,
+       560
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing {36|thirty-six} feet up, nearly all of this drag is still there. With the wing-0.06",
+       "@end"
+      ],
+      "text": "9 feet",
+      "xy": [
+       1040,
+       855
+      ],
+      "kind": "big",
+      "fs": 52
+     },
+     {
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing-0.06",
+       "@end"
+      ],
+      "text": "The drag of the whirls",
+      "xy": [
+       1460,
+       218
+      ],
+      "kind": "big",
+      "fs": 50
+     },
+     {
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing+0.54",
+       "@end"
+      ],
+      "text": "nearly all of it",
+      "xy": [
+       1460,
+       440
+      ],
+      "kind": "plain",
+      "fs": 50,
+      "color": "#16202B"
+     },
+     {
+      "t": [
+       "@d1>How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing {36|thirty-six} feet up, nearly all of this drag is still there. With the wing {9|nine} feet up,-0.06",
+       "@end"
+      ],
+      "text": "a quarter is gone",
+      "xy": [
+       1460,
+       872
+      ],
+      "kind": "big hot",
+      "fs": 52
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "How high is this cushion? About as high as the wings are wide: {36|thirty-six} feet for our Cessna. But only close to the ground is it really strong. With the wing {36|thirty-six} feet up, nearly all of this drag is still there. With the wing {9|nine} feet up, a quarter of it is gone.",
+     "cite": [
+      "phak5",
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "WARN",
+   "chapter": "The trap",
+   "about": "3D: the Cessna climbs too early, nose high and slow",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softSettle",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "off-1.5"
+     ],
+     [
+      "@e1>But the cushion is also a trap. The airplane leaves the ground at {55|fifty-five} knots. You think: I am flying!+0.04",
+      "off+.8"
+     ],
+     [
+      "@end",
+      "end"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.35,
+      "sx": 0.12
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       190,
+       450
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "cols": 1,
+      "items": [
+       "ias",
+       "pitch"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>But the cushion is also a trap. The airplane leaves the ground at {55|fifty-five} knots. You think:-0.06",
+       "@e1>But the cushion is also a trap. The airplane leaves the ground at {55|fifty-five} knots. You think: I am flying! And you pull.+0.04"
+      ],
+      "text": "“I am flying!”",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>But the cushion is also a trap. The airplane leaves the ground at {55|fifty-five} knots. You think: I am flying! And you pull. You climb out of the cushion, the drag comes back,-0.06",
+       "@end"
+      ],
+      "text": "Too slow without the cushion",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "But the cushion is also a trap. The airplane leaves the ground at {55|fifty-five} knots. You think: I am flying! And you pull. You climb out of the cushion, the drag comes back, and you are too slow. The nose hangs high, and the airplane sinks back onto the grass.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: The engine is stronger; Ground effect. The answer: Ground effect",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "off-1"
+     ],
+     [
+      "@end",
+      "climb+1.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The Cessna lifts off the grass by itself, at {55|fifty-five} knots. Why can it fly so slowly?-0.06",
+        "text": "The engine is stronger"
+       },
+       {
+        "t": "@g1>The Cessna lifts off the grass by itself, at {55|fifty-five} knots. Why can it fly so slowly? Because the engine is stronger here?-0.06",
+        "text": "Ground effect"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The Cessna lifts off the grass by itself, at {55|fifty-five} knots. Why can it fly so slowly? Because the engine is stronger here? Or because of the ground effect?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Because of the ground effect. A few feet higher, this help is gone. Next: how you use it for the takeoff.",
+     "cite": [
+      "phak5",
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

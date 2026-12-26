@@ -53,6 +53,16 @@ def front():
             '<circle cx="960" cy="628" r="104" fill="#16202B" fill-opacity=".07"/><path d="M960 524q12 52 4 104q8 52 -4 104q-12 -52 -4 -104q-8 -52 4 -104z" fill="#4E5A63" fill-opacity=".55"/><circle cx="960" cy="628" r="16" fill="#FF5E1A" ' + L + '/></g>')
 
 
+def sidec(x, y, s=1.0, rot=0):
+    """the Cessna seen from the side, nose to the right, in the colors of the 3D model; rot turns the nose up (degrees); center at x, y"""
+    L = 'stroke="#16202B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"'
+    wheel = lambda x0, x1, y0, y1, r: f'<path d="M{x0} {y0}L{x1} {y1}" stroke="#1D5FA8" stroke-width="12" stroke-linecap="round"/><circle cx="{x1 + 3}" cy="{y1 + 10}" r="{r - 3}" fill="#16202B"/><path d="M{x1 - r * 1.5} {y1 + 2}q{r * .4} {-r} {r * 1.8} {-r * .8}q{r * 1.3} {r * .2} {r * 1.3} {r * .9}q{-r * .2} {r * .6} {-r * 1.5} {r * .6}h{-r * .8}q{-r * .8} 0 {-r * .8} {-r * .7}z" fill="#1D5FA8" {L}/>'
+    return (f'<g transform="translate({x} {y}) rotate({-rot}) scale({s})"><path d="M-204 -14L-232 -106H-190L-132 -32Z" fill="#fff" {L}/><path d="M-222 -74L-232 -106H-190L-167 -74Z" fill="#FF5E1A" {L}/>' + wheel(150, 156, 22, 58, 15) + wheel(12, -2, 30, 62, 18) +
+            f'<path d="M-212 -18C-130 -34 -76 -44 -46 -54L-16 -86H54C74 -76 88 -56 98 -42L170 -32C192 -26 196 12 170 22L84 36H-30C-110 26 -172 8 -212 0Z" fill="#fff" {L}/><path d="M-206 0C-110 26 -60 30 -30 34H84L170 20C178 16 184 10 186 2C80 12 -80 12 -206 0Z" fill="#1D5FA8"/>'
+            f'<path d="M-8 -76L-34 -46H16V-76ZM28 -76V-46H86C78 -60 68 -74 54 -76Z" fill="#33526B" {L}/><path d="M66 -88L34 18" stroke="#16202B" stroke-width="13" stroke-linecap="round"/><path d="M66 -88L34 18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+            f'<rect x="-46" y="-104" width="140" height="18" rx="9" fill="#fff" {L}/><rect x="-244" y="-26" width="74" height="13" rx="6.5" fill="#FF5E1A" {L}/><path d="M186 -26Q212 -8 186 10Z" fill="#FF5E1A" {L}/><ellipse cx="198" cy="-8" rx="9" ry="84" fill="#16202B" fill-opacity=".16"/></g>')
+
+
 def V(t, mode='chase', **kw): return {'t': t, 'mode': mode, **kw}
 def fl(name, play, *views, ground=None, wind=None, opt=None, **kw):
     play = play if isinstance(play, list) else [(0, play)]

@@ -1,0 +1,586 @@
+{
+ "id": "mn-7-v1",
+ "module": 7,
+ "n": 1,
+ "type": "Start here",
+ "title": "Wet grass: do not stop",
+ "music": 3,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A grass runway after the rain",
+   "about": "3D: the grass runway from above",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      2
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -190,
+       -210,
+       95
+      ],
+      "look": [
+       10,
+       230,
+       0
+      ],
+      "fov": 50
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>This runway is long enough. But it is not made of stone.-0.06",
+       "@a1>This runway is long enough. But it is not made of stone. It is grass, and it rained all night. The ground is soft.+0.04"
+      ],
+      "text": "Wet grass: soft ground",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@a1>This runway is long enough. But it is not made of stone. It is grass, and it rained all night. The ground is soft. Your enemy today is not the distance. Your enemy is-0.06",
+       "@end"
+      ],
+      "text": "The wheels sink in",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This runway is long enough. But it is not made of stone. It is grass, and it rained all night. The ground is soft. Your enemy today is not the distance. Your enemy is the wheel that sinks in.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Keep moving",
+   "about": "3D: the Cessna rolls on the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@end",
+      8
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1-0.1",
+       "@b1>If you stop here, the wheels go down into the mud. Then you give power, and nothing happens. You are stuck.+0.04"
+      ],
+      "text": "If you stop, you are stuck",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>If you stop here, the wheels go down into the mud. Then you give power, and nothing happens. You are stuck. So the first rule is:-0.06",
+       "@end"
+      ],
+      "text": "Keep moving",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 96
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "If you stop here, the wheels go down into the mud. Then you give power, and nothing happens. You are stuck. So the first rule is: keep moving. From the firm ground to the takeoff, you never stop.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "All checks before the grass",
+   "about": "Three lines: engine test, flaps, runway free",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      0.5
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "front",
+      "d": 1.15,
+      "sx": 0.18
+     }
+    ],
+    "cards": [
+     {
+      "type": "checks",
+      "box": [
+       1070,
+       190,
+       780
+      ],
+      "t": "@c1>But what about your checks,-0.66",
+      "fs": 60,
+      "items": [
+       {
+        "t": "@c1>But what about your checks,-0.06",
+        "name": "Engine test",
+        "ok": true,
+        "vt": "@c1>But what about your checks,-0.06"
+       },
+       {
+        "t": "@c1>But what about your checks, the engine test-0.06",
+        "name": "Flaps: 10 degrees",
+        "ok": true,
+        "vt": "@c1>But what about your checks, the engine test-0.06"
+       },
+       {
+        "t": "@c1>But what about your checks, the engine test and the flaps? You do all of that before, while you still stand on firm ground. When everything is ready,-0.06",
+        "name": "Runway free",
+        "ok": true,
+        "vt": "@c1>But what about your checks, the engine test and the flaps? You do all of that before, while you still stand on firm ground. When everything is ready,-0.06"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>But what about your checks, the engine test and the flaps? You do all of that before, while you still stand-0.06",
+       "@end"
+      ],
+      "text": "All on firm ground",
+      "xy": [
+       1460,
+       825
+      ],
+      "kind": "big hot",
+      "fs": 62
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But what about your checks, the engine test and the flaps? You do all of that before, while you still stand on firm ground. When everything is ready, and the runway is free, you roll onto the grass, and you go.",
+     "cite": [
+      "afh6",
+      "acs-ivc"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -26,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Take the weight off the nose wheel",
+   "about": "3D from the side: the nose wheel on the grass",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@end",
+      6
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 0.95,
+      "sx": 0.14
+     }
+    ],
+    "cards": [
+     {
+      "type": "keysq",
+      "box": [
+       1060,
+       220,
+       790
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "rows": [
+       {
+        "k": "yoke",
+        "t": "@d1>Now look at the {3|three} wheels. The nose wheel is the small, weak one. If it digs in, the airplane stops at once, and it can fall on its nose.-0.06",
+        "text": "All the way back"
+       }
+      ]
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>Now look at the {3|three} wheels.-0.06",
+       "@d1>Now look at the {3|three} wheels. The nose wheel is the small, weak one. If it digs in, the airplane stops at once, and it can fall on its nose.+0.04"
+      ],
+      "text": "The weak one",
+      "p": "nose",
+      "dy": 150
+     },
+     {
+      "t": [
+       "@d1>Now look at the {3|three} wheels. The nose wheel is the small, weak one. If it digs in, the airplane stops at once, and it can fall on its nose. So pull the control wheel all the way back, already when you taxi.-0.06",
+       "@end"
+      ],
+      "text": "A light nose wheel",
+      "xy": [
+       1450,
+       560
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now look at the {3|three} wheels. The nose wheel is the small, weak one. If it digs in, the airplane stops at once, and it can fall on its nose. So pull the control wheel all the way back, already when you taxi. That takes weight off the nose wheel.",
+     "cite": [
+      "afh6",
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "Short is not soft",
+   "about": "Two boxes: short runway, soft runway",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0,
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 330) scale(0.9)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1640 360) scale(1)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(140 720) scale(0.7)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><g transform=\"translate(1790 690) scale(0.6)\" opacity=\".85\"><ellipse rx=\"120\" ry=\"34\" fill=\"#fff\"/><circle cx=\"-46\" cy=\"-24\" r=\"42\" fill=\"#fff\"/><circle cx=\"16\" cy=\"-42\" r=\"56\" fill=\"#fff\"/><circle cx=\"68\" cy=\"-18\" r=\"36\" fill=\"#fff\"/></g><path d=\"M0 930Q320 850 700 915T1380 900T1920 905V1080H0Z\" fill=\"#A9D395\"/><path d=\"M0 985Q480 930 980 980T1920 965V1080H0Z\" fill=\"#7DB267\"/><g transform=\"translate(110 985) scale(0.8)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(190 992) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(520 975) scale(0.5)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1450 985) scale(0.55)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1720 985) scale(0.9)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g><g transform=\"translate(1830 990) scale(0.6)\"><rect x=\"-7\" y=\"-30\" width=\"14\" height=\"34\" fill=\"#7A5A3A\"/><circle cy=\"-70\" r=\"48\" fill=\"#3F7F3A\"/><circle cx=\"-26\" cy=\"-48\" r=\"30\" fill=\"#4A9043\"/></g>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect x=\"150\" y=\"250\" width=\"770\" height=\"560\" rx=\"24\" fill=\"#fff\"/><rect x=\"1000\" y=\"250\" width=\"770\" height=\"560\" rx=\"24\" fill=\"#fff\"/><rect x=\"150\" y=\"250\" width=\"770\" height=\"150\" rx=\"24\" fill=\"#59636B\"/><rect x=\"1000\" y=\"250\" width=\"770\" height=\"150\" rx=\"24\" fill=\"#4E8A3C\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Short runway",
+      "xy": [
+       535,
+       325
+      ],
+      "kind": "plain",
+      "fs": 62,
+      "color": "#fff"
+     },
+     {
+      "t": [
+       0.1,
+       "@end"
+      ],
+      "text": "Soft runway",
+      "xy": [
+       1385,
+       325
+      ],
+      "kind": "plain",
+      "fs": 62,
+      "color": "#fff"
+     },
+     {
+      "t": [
+       "@e1>Do you remember the short runway? There you stood still,-0.06",
+       "@end"
+      ],
+      "text": "Hold the brakes",
+      "xy": [
+       535,
+       500
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e1>Do you remember the short runway? There you stood still, held the brakes,-0.06",
+       "@end"
+      ],
+      "text": "Full power, then go",
+      "xy": [
+       535,
+       650
+      ],
+      "kind": "big",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e1>Do you remember the short runway? There you stood still, held the brakes, and gave full power. Here you do the opposite.-0.06",
+       "@end"
+      ],
+      "text": "Do not stop",
+      "xy": [
+       1385,
+       500
+      ],
+      "kind": "big hot",
+      "fs": 58
+     },
+     {
+      "t": [
+       "@e1>Do you remember the short runway? There you stood still, held the brakes, and gave full power. Here you do the opposite. No stop,-0.06",
+       "@end"
+      ],
+      "text": "No brakes",
+      "xy": [
+       1385,
+       650
+      ],
+      "kind": "big hot",
+      "fs": 58
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Do you remember the short runway? There you stood still, held the brakes, and gave full power. Here you do the opposite. No stop, no brakes. Many students mix the two up on the test. So say it: short means stop and power. Soft means roll. Say it out loud, once more.",
+     "cite": [
+      "afh6",
+      "acs-ivc"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: On the grass runway; Before, on firm ground. The answer: Before, on firm ground",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softOff",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      1
+     ],
+     [
+      "@end",
+      9
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "rear",
+      "d": 1.2,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>The runway is wet grass. Where do you test the engine?-0.06",
+        "text": "On the grass runway"
+       },
+       {
+        "t": "@g1>The runway is wet grass. Where do you test the engine? On the grass, in the middle of the runway?-0.06",
+        "text": "Before, on firm ground"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The runway is wet grass. Where do you test the engine? On the grass, in the middle of the runway? Or before, on firm ground?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Before, on firm ground. On the grass, you do not stop anymore. Next: a cushion of air that helps you.",
+     "cite": [
+      "afh6"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

@@ -1,0 +1,525 @@
+{
+ "id": "mn-7-v4",
+ "module": 7,
+ "n": 4,
+ "type": "Step by step",
+ "title": "Land as softly as you can",
+ "music": 1,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Not a hard landing",
+   "about": "3D: on final to the grass runway",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "fifty-9"
+     ],
+     [
+      "@end",
+      "fifty+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -75,
+       -60,
+       15
+      ],
+      "follow": true,
+      "fov": 25
+     }
+    ],
+    "size": 1.3,
+    "words": [
+     {
+      "t": [
+       "@a1>Now you want to land on this wet grass. What must not happen?-0.06",
+       "@end"
+      ],
+      "text": "Never hard",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 92
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Now you want to land on this wet grass. What must not happen? A hard landing. It presses the wheels into the ground, the airplane stops too suddenly, and it can fall over its nose. The nose wheel is the first one that digs in.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "A normal approach, slow",
+   "about": "3D from the side on final",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "fifty-5"
+     ],
+     [
+      "@end",
+      "flare-1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1.3,
+      "sx": 0.13
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       190,
+       450
+      ],
+      "t": 0.05,
+      "fs": 66,
+      "cols": 1,
+      "items": [
+       "ias"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>So you want to be slow, and you want to come down like a feather.-0.06",
+       "@b1>So you want to be slow, and you want to come down like a feather. The approach is normal, with all flaps, at the same speed as for the short field.+0.04"
+      ],
+      "text": "Normal path, all flaps",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big",
+      "fs": 68
+     },
+     {
+      "t": [
+       "@b1>So you want to be slow, and you want to come down like a feather. The approach is normal, with all flaps, at the same speed as for the short field.-0.06",
+       "@end"
+      ],
+      "text": "Not faster",
+      "xy": [
+       640,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "So you want to be slow, and you want to come down like a feather. The approach is normal, with all flaps, at the same speed as for the short field. Not faster, or you float and float.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "A little power, 1 or 2 feet high",
+   "about": "3D: level just above the grass, power in",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "flare-.5"
+     ],
+     [
+      "@end",
+      "touch-1.2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -34,
+       215,
+       2.8
+      ],
+      "follow": true,
+      "fov": 29
+     }
+    ],
+    "size": 1,
+    "words": [
+     {
+      "t": [
+       "@c1>And now the difference. Normally, you take all the power off before the landing. Here,-0.06",
+       "@c1>And now the difference. Normally, you take all the power off before the landing. Here, you keep a little bit in.+0.04"
+      ],
+      "text": "Keep a little power",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@c1>And now the difference. Normally, you take all the power off before the landing. Here, you keep a little bit in. And then you hold the airplane-0.06",
+       "@end"
+      ],
+      "text": "1 or 2 feet over the grass",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now the difference. Normally, you take all the power off before the landing. Here, you keep a little bit in. And then you hold the airplane {1|one} or {2|two} feet above the grass. The ground effect carries you here, too. The airplane does not land yet. It flies, slower and slower.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The main wheels touch, softly",
+   "about": "3D from the side: the touchdown, nose high",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "touch-2.2"
+     ],
+     [
+      "@end",
+      "touch+2.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "side",
+      "d": 1
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@d1>You pull more and more, and-0.06",
+       "@d1>You pull more and more, and the nose comes up.+0.04"
+      ],
+      "text": "Nose high",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@d1>You pull more and more, and the nose comes up. Now-0.06",
+       "@d1>You pull more and more, and the nose comes up. Now the main wheels touch the grass, so softly that you almost do not feel it.+0.04"
+      ],
+      "text": "The main wheels touch",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@d1>You pull more and more, and the nose comes up. Now the main wheels touch the grass, so softly that you almost do not feel it.-0.06",
+       "@end"
+      ],
+      "text": "The wings still carry the weight",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "You pull more and more, and the nose comes up. Now the main wheels touch the grass, so softly that you almost do not feel it. The wings still carry a big part of the weight. The wheels only stroke the grass.",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "You can still go",
+   "about": "3D from behind just after the touchdown",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "touch-.5"
+     ],
+     [
+      "@end",
+      "touch+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.2
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And if it does not feel right?-0.06",
+       "@e1>And if it does not feel right? You bounce, or the ground looks worse than you thought?+0.04"
+      ],
+      "text": "Not right?",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@e1>And if it does not feel right? You bounce, or the ground looks worse than you thought? As long as the wings still carry the airplane, you can give-0.06",
+       "@end"
+      ],
+      "text": "Full power, and fly again",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And if it does not feel right? You bounce, or the ground looks worse than you thought? As long as the wings still carry the airplane, you can give full power, and fly again. If the runway is long enough. But when all the weight is on the wheels, it is too late. So decide quickly.",
+     "cite": [
+      "afh9",
+      "acs-ivd"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: Take it off early; Keep a little power. The answer: Keep a little power",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "softLand",
+    "ground": "soft",
+    "play": [
+     [
+      0,
+      "flare"
+     ],
+     [
+      "@end",
+      "touch-.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.15,
+      "sx": 0.2
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You are a few feet over the wet grass. What do you do with the power?-0.06",
+        "text": "Take it off early"
+       },
+       {
+        "t": "@g1>You are a few feet over the wet grass. What do you do with the power? Take it off early?-0.06",
+        "text": "Keep a little power"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You are a few feet over the wet grass. What do you do with the power? Take it off early? Or keep a little, until the wheels touch?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Keep a little. Then the airplane sits down slowly and softly. Next: the wheels are down. What must you not do now?",
+     "cite": [
+      "afh9"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

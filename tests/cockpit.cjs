@@ -27,7 +27,8 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirn
   ok(s0.open === 'true' && s0.storm === 0, 'the question panel is open and the weather is clear on arrival');
   await p.click('#sheet-handle'); await p.waitForTimeout(1500);
   // look left at the wing
-  await p.click('[data-view="left"]'); await p.waitForTimeout(2500);
+  // (the head turns for about a second of scene time; a slow computer needs longer for that)
+  { const t0 = await p.evaluate(() => __cockpit.t); await p.click('[data-view="left"]'); await p.waitForTimeout(2500); await p.waitForFunction((t) => __cockpit.t >= t + 3, t0, { timeout: 120000 }); }
   const sample = () => p.evaluate(() => {
     const C = __cockpit, T = C.plane.group.parent; // project fixed points of the airplane and of the moving world to the screen
     const V = (x, y, z) => new C.nearCam.position.constructor(x, y, z);

@@ -1,0 +1,938 @@
+{
+ "id": "mn-4-v4",
+ "module": 4,
+ "n": 4,
+ "type": "How to",
+ "title": "S-turns over a road",
+ "music": 3,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "A big S",
+   "about": "3D from above: the road, and the way of the Cessna in two half circles",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "sturn",
+    "ground": "practice",
+    "wind": [
+     270,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "road0-6"
+     ],
+     [
+      "@end",
+      "road2+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       0,
+       480
+      ],
+      "h": 2300,
+      "lean": 14,
+      "yaw": -90,
+      "sx": 0
+     }
+    ],
+    "size": 13,
+    "windy": {
+     "at": [
+      0,
+      480
+     ],
+     "span": 3300,
+     "up": 300,
+     "len": 130,
+     "w": 7,
+     "k": 5
+    },
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -1500,
+        0
+       ],
+       [
+        0,
+        2500,
+        0
+       ]
+      ],
+      "w": 16,
+      "o": 0.9
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -900,
+       -1050,
+       0
+      ],
+      "num": "↓",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@a1>Here is a straight road, and the wind blows across it. You fly over the road, with the wind behind you. And then you draw-0.06",
+       "@end"
+      ],
+      "text": "S-turns",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Here is a straight road, and the wind blows across it. You fly over the road, with the wind behind you. And then you draw a big letter S over it: a half circle on this side, a half circle on the other side. The idea is the same as before: fast means steep, slow means shallow.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "First half: steep, then less",
+   "about": "3D from above: the first half circle with bank and groundspeed",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "sturn",
+    "ground": "practice",
+    "wind": [
+     270,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "road0-2"
+     ],
+     [
+      "@b1>The first half circle. You cross the road, wind behind you, fast over the ground.+0.04",
+      "road0+2"
+     ],
+     [
+      "@end",
+      "road1-1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       270,
+       -470
+      ],
+      "h": 1680,
+      "lean": 12,
+      "yaw": -90,
+      "sx": 0.13
+     }
+    ],
+    "size": 10,
+    "windy": {
+     "at": [
+      0,
+      480
+     ],
+     "span": 3300,
+     "up": 300,
+     "len": 130,
+     "w": 7,
+     "k": 5
+    },
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -1500,
+        0
+       ],
+       [
+        0,
+        2500,
+        0
+       ]
+      ],
+      "w": 16,
+      "o": 0.9
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -900,
+       -1050,
+       0
+      ],
+      "num": "↓",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@b1>The first half circle. You cross the road, wind behind you, fast over the ground. So:-0.06",
+       "@b1>The first half circle. You cross the road, wind behind you, fast over the ground. So: a steep bank, right away.+0.04"
+      ],
+      "text": "Steep at first",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@b1>The first half circle. You cross the road, wind behind you, fast over the ground. So: a steep bank, right away. Then you turn against the wind, and you get slower.-0.06",
+       "@end"
+      ],
+      "text": "Then less and less",
+      "xy": [
+       760,
+       130
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       180,
+       450
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "cols": 1,
+      "items": [
+       "bank",
+       "gs"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "The first half circle. You cross the road, wind behind you, fast over the ground. So: a steep bank, right away. Then you turn against the wind, and you get slower. So the bank gets less and less.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "RULE",
+   "chapter": "Level over the road",
+   "about": "3D: over the road with level wings",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "sturn",
+    "ground": "practice",
+    "wind": [
+     270,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "road1-5"
+     ],
+     [
+      "@c1>And now the most important moment. When you come back to the road,+0.04",
+      "road1+1.2"
+     ],
+     [
+      "@c1>And now the most important moment. When you come back to the road, the wings are level, and the nose points straight across it.+0.04",
+      "road1+1.5"
+     ],
+     [
+      "@end",
+      "road1+2.7"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.6,
+      "tilt": 10
+     }
+    ],
+    "size": 1,
+    "windy": {
+     "at": [
+      0,
+      480
+     ],
+     "span": 3300,
+     "up": 300,
+     "len": 130,
+     "w": 7,
+     "k": 5
+    },
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -1500,
+        0
+       ],
+       [
+        0,
+        2500,
+        0
+       ]
+      ],
+      "w": 16,
+      "o": 0.9
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -900,
+       -1050,
+       0
+      ],
+      "num": "↓",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@c1>And now the most important moment. When you come back to the road,-0.06",
+       "@c1>And now the most important moment. When you come back to the road, the wings are level, and the nose points straight across it. Exactly over the road,+0.04"
+      ],
+      "text": "Over the road: wings level",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@c1>And now the most important moment. When you come back to the road, the wings are level, and the nose points straight across it. Exactly over the road,-0.06",
+       "@end"
+      ],
+      "text": "One turn ends, the next begins",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And now the most important moment. When you come back to the road, the wings are level, and the nose points straight across it. Exactly over the road, one turn ends, and the other one begins. So you start to roll out early, before the road.",
+     "cite": [
+      "afh7",
+      "acs-vb"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Second half: shallow, then steeper",
+   "about": "3D from above: the second half circle",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "sturn",
+    "ground": "practice",
+    "wind": [
+     270,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "road1"
+     ],
+     [
+      "@end",
+      "road2+.5"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       -250,
+       610
+      ],
+      "h": 1640,
+      "lean": 12,
+      "yaw": -90,
+      "sx": 0.13
+     }
+    ],
+    "size": 10,
+    "windy": {
+     "at": [
+      0,
+      480
+     ],
+     "span": 3300,
+     "up": 300,
+     "len": 130,
+     "w": 7,
+     "k": 5
+    },
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -1500,
+        0
+       ],
+       [
+        0,
+        2500,
+        0
+       ]
+      ],
+      "w": 16,
+      "o": 0.9
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -900,
+       -1050,
+       0
+      ],
+      "num": "↓",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@d1>The second half circle, to the other side. Now you begin against the wind, slowly. So:-0.06",
+       "@d1>The second half circle, to the other side. Now you begin against the wind, slowly. So: a shallow bank first.+0.04"
+      ],
+      "text": "Shallow at first",
+      "xy": [
+       600,
+       950
+      ],
+      "kind": "big hot",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@d1>The second half circle, to the other side. Now you begin against the wind, slowly. So: a shallow bank first. Then the wind comes behind you, you get faster,-0.06",
+       "@end"
+      ],
+      "text": "Then more and more",
+      "xy": [
+       600,
+       950
+      ],
+      "kind": "big",
+      "fs": 72
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       180,
+       450
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "cols": 1,
+      "items": [
+       "bank",
+       "gs"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "The second half circle, to the other side. Now you begin against the wind, slowly. So: a shallow bank first. Then the wind comes behind you, you get faster, and the bank must grow. At the road: level again.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Two equal halves",
+   "about": "3D from above: the whole S",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "sturn",
+    "ground": "practice",
+    "wind": [
+     270,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "road2-3"
+     ],
+     [
+      "@end",
+      "road3+1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       0,
+       570
+      ],
+      "h": 2400,
+      "lean": 14,
+      "yaw": -90
+     }
+    ],
+    "size": 13,
+    "windy": {
+     "at": [
+      0,
+      480
+     ],
+     "span": 3300,
+     "up": 300,
+     "len": 130,
+     "w": 7,
+     "k": 5
+    },
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -1500,
+        0
+       ],
+       [
+        0,
+        2500,
+        0
+       ]
+      ],
+      "w": 16,
+      "o": 0.9
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -900,
+       -1050,
+       0
+      ],
+      "num": "↓",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@e1>Did you fly it well? Look at the two halves.-0.06",
+       "@e1>Did you fly it well? Look at the two halves. Both should be equally big.+0.04"
+      ],
+      "text": "Both halves equally big",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Did you fly it well? Look at the two halves. Both should be equally big.-0.06",
+       "@e1>Did you fly it well? Look at the two halves. Both should be equally big. If one is bigger, you had too little bank there.+0.04"
+      ],
+      "text": "Too big? Too little bank",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@e1>Did you fly it well? Look at the two halves. Both should be equally big. If one is bigger, you had too little bank there.-0.06",
+       "@end"
+      ],
+      "text": "Altitude: 100 feet",
+      "xy": [
+       960,
+       110
+      ],
+      "kind": "big hot",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Did you fly it well? Look at the two halves. Both should be equally big. If one is bigger, you had too little bank there. And the altitude: did it stay within {100|one hundred} feet? That is what the examiner looks at.",
+     "cite": [
+      "afh7",
+      "acs-vb"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: That is right; They should be level. The answer: They should be level",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "sturn",
+    "ground": "practice",
+    "wind": [
+     270,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "road1-6"
+     ],
+     [
+      "@end",
+      "road1+3"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       60,
+       -20
+      ],
+      "h": 1200,
+      "lean": 12,
+      "yaw": -90,
+      "sx": 0.18
+     }
+    ],
+    "size": 9,
+    "windy": {
+     "at": [
+      0,
+      480
+     ],
+     "span": 3300,
+     "up": 300,
+     "len": 130,
+     "w": 7,
+     "k": 5
+    },
+    "lines": [
+     {
+      "t": 0,
+      "path": [
+       [
+        0,
+        -1500,
+        0
+       ],
+       [
+        0,
+        2500,
+        0
+       ]
+      ],
+      "w": 16,
+      "o": 0.9
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 15
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -900,
+       -1050,
+       0
+      ],
+      "num": "↓",
+      "nt": 0
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You reach the road again, and your wings are still banked.-0.06",
+        "text": "That is right"
+       },
+       {
+        "t": "@g1>You reach the road again, and your wings are still banked. Is that right?-0.06",
+        "text": "They should be level"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You reach the road again, and your wings are still banked. Is that right? Or should they be level now?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "They should be level, with the nose straight across the road. You began the roll out too late. Next: the whole circle, and then you fly it.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

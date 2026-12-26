@@ -1,0 +1,813 @@
+{
+ "id": "mn-4-v5",
+ "module": 4,
+ "n": 5,
+ "type": "Your turn",
+ "title": "Once around the crossroads",
+ "music": 4,
+ "poster": 3,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Before the circle",
+   "about": "3D: from behind, the crossroads ahead at the right",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "opt": {
+     "wind": 15
+    },
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "turn-10"
+     ],
+     [
+      "@end",
+      "turn-2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "quarter",
+      "d": 1.4,
+      "tilt": 6,
+      "sx": 0.08
+     }
+    ],
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       180,
+       450
+      ],
+      "t": 0.05,
+      "fs": 56,
+      "cols": 1,
+      "items": [
+       "agl",
+       "ias",
+       "gs"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Let us fly the whole circle now. Before you begin, look around for other airplanes. You are at {850|eight hundred fifty} feet, {95|ninety-five} knots. The wind comes from behind. The crossroads are ahead, on your right.",
+     "cite": [
+      "afh7",
+      "acs-vb"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Roll in beside the point",
+   "about": "3D: from behind into the steep part",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "opt": {
+     "wind": 15
+    },
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "turn-1"
+     ],
+     [
+      "@b1>When the crossroads are exactly beside your wing, roll in. Quickly, to about {36|thirty-six} degrees.+0.04",
+      "turn+4"
+     ],
+     [
+      "@end",
+      "q1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "chase",
+      "d": 1.35,
+      "sx": 0.12
+     }
+    ],
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 7
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       180,
+       450
+      ],
+      "t": 0.05,
+      "fs": 60,
+      "cols": 1,
+      "items": [
+       "bank",
+       "agl"
+      ],
+      "hot": []
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@b1>When the crossroads are exactly beside your wing,-0.06",
+       "@b1>When the crossroads are exactly beside your wing, roll in. Quickly, to about {36|thirty-six} degrees.+0.04"
+      ],
+      "text": "Roll in, quickly",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@b1>When the crossroads are exactly beside your wing, roll in. Quickly, to about {36|thirty-six} degrees. Pull a little, so that the altitude stays. Now your eyes go around:-0.06",
+       "@end"
+      ],
+      "text": "Point, nose, altimeter, sky",
+      "xy": [
+       690,
+       130
+      ],
+      "kind": "big",
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "When the crossroads are exactly beside your wing, roll in. Quickly, to about {36|thirty-six} degrees. Pull a little, so that the altitude stays. Now your eyes go around: the point, the nose, the altimeter, the sky. And again: the point.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Correct early",
+   "about": "3D from above: the second quarter with the bank",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "q1"
+     ],
+     [
+      "@end",
+      "q2+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       0,
+       0
+      ],
+      "h": 1800,
+      "lean": 18,
+      "sx": 0.13
+     }
+    ],
+    "size": 11,
+    "windy": {
+     "at": [
+      0,
+      0
+     ],
+     "span": 2300,
+     "up": 300,
+     "len": 110,
+     "w": 6,
+     "k": 5
+    },
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -1050,
+       -520,
+       0
+      ],
+      "num": "↑",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@c1>Take the bank off, little by little.-0.06",
+       "@c1>Take the bank off, little by little. Is the circle getting too wide? Then you need more bank.+0.04"
+      ],
+      "text": "Too wide: more bank",
+      "xy": [
+       1470,
+       620
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>Take the bank off, little by little. Is the circle getting too wide? Then you need more bank.-0.06",
+       "@c1>Take the bank off, little by little. Is the circle getting too wide? Then you need more bank. Do you come closer to the point? Then less.+0.04"
+      ],
+      "text": "Too close: less bank",
+      "xy": [
+       1470,
+       620
+      ],
+      "kind": "big",
+      "fs": 56
+     },
+     {
+      "t": [
+       "@c1>Take the bank off, little by little. Is the circle getting too wide? Then you need more bank. Do you come closer to the point? Then less.-0.06",
+       "@end"
+      ],
+      "text": "Early, and a little",
+      "xy": [
+       1470,
+       620
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       180,
+       450
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "cols": 1,
+      "items": [
+       "bank",
+       "gs"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Take the bank off, little by little. Is the circle getting too wide? Then you need more bank. Do you come closer to the point? Then less. Do not wait. Correct early, and only a little.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "CUES",
+   "chapter": "The second half",
+   "about": "3D from above: the third and fourth quarter",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "q2+4"
+     ],
+     [
+      "@end",
+      "round1"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       0,
+       0
+      ],
+      "h": 1800,
+      "lean": 18,
+      "sx": 0.13
+     }
+    ],
+    "size": 11,
+    "windy": {
+     "at": [
+      0,
+      0
+     ],
+     "span": 2300,
+     "up": 300,
+     "len": 110,
+     "w": 6,
+     "k": 5
+    },
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -1050,
+       -520,
+       0
+      ],
+      "num": "↑",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@d1>Half of it is done. The wind comes from in front now, and it feels easy. But do not fall asleep. In a moment, the wind comes behind you again, you get faster,-0.06",
+       "@end"
+      ],
+      "text": "Now add bank",
+      "xy": [
+       1470,
+       620
+      ],
+      "kind": "big hot",
+      "fs": 66
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1390,
+       180,
+       450
+      ],
+      "t": 0.05,
+      "fs": 64,
+      "cols": 1,
+      "items": [
+       "bank",
+       "gs"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Half of it is done. The wind comes from in front now, and it feels easy. But do not fall asleep. In a moment, the wind comes behind you again, you get faster, and you must add bank. This is where most circles go wrong.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Back at the beginning",
+   "about": "3D from the side: the finished circle",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "opt": {
+     "wind": 15
+    },
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "round1-4"
+     ],
+     [
+      "@end",
+      "round1+6"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -640,
+       -960,
+       560
+      ],
+      "look": [
+       20,
+       60,
+       60
+      ],
+      "fov": 50
+     }
+    ],
+    "size": 12,
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 6,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 9
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>And you are back at the beginning.-0.06",
+       "@e1>And you are back at the beginning. The same place, the same heading, the same altitude, the same speed. If you like it, stay for a second circle.+0.04"
+      ],
+      "text": "Same place, same heading, same altitude",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 66
+     },
+     {
+      "t": [
+       "@e1>And you are back at the beginning. The same place, the same heading, the same altitude, the same speed. If you like it, stay for a second circle.-0.06",
+       "@end"
+      ],
+      "text": "In Study, you fly it",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And you are back at the beginning. The same place, the same heading, the same altitude, the same speed. If you like it, stay for a second circle. In Study, you fly one yourself, and the site shows you how far you were from the white line.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: More bank; Less bank. The answer: Less bank",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "round1-8"
+     ],
+     [
+      "@end",
+      "round1+8"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       0,
+       0
+      ],
+      "h": 2000,
+      "lean": 18,
+      "sx": 0.17
+     }
+    ],
+    "size": 11,
+    "windy": {
+     "at": [
+      0,
+      0
+     ],
+     "span": 2300,
+     "up": 300,
+     "len": 110,
+     "w": 6,
+     "k": 5
+    },
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -1050,
+       -520,
+       0
+      ],
+      "num": "↑",
+      "nt": 0
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>You are in the circle, and you see that you get closer and closer to the point. What do you change?-0.06",
+        "text": "More bank"
+       },
+       {
+        "t": "@g1>You are in the circle, and you see that you get closer and closer to the point. What do you change? More bank?-0.06",
+        "text": "Less bank"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "You are in the circle, and you see that you get closer and closer to the point. What do you change? More bank? Or less bank?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "Less bank, for a moment. Then the circle gets wider. Now press Study, and fly once around the crossroads.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

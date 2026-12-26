@@ -1,0 +1,768 @@
+{
+ "id": "mn-4-v1",
+ "module": 4,
+ "n": 1,
+ "type": "Start here",
+ "title": "Why the circle blows away",
+ "music": 0,
+ "poster": 2,
+ "verify": [
+  "The flights are computed with this site's own flight model of a Cessna 172. The place is made up. Fly these exercises only with a flight instructor, and use the numbers of the handbook of the airplane you fly.",
+  "Written from FAA sources read in December 2026. A flight instructor should check these scripts."
+ ],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Without wind",
+   "about": "3D from above: a circle around the crossroads, no wind",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "pointSame",
+    "opt": {
+     "wind": 0,
+     "bank": 30
+    },
+    "ground": "practice",
+    "wind": [
+     180,
+     0
+    ],
+    "play": [
+     [
+      0,
+      "turn-2"
+     ],
+     [
+      "@end",
+      "end-14"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       0,
+       0
+      ],
+      "h": 1650,
+      "lean": 18
+     }
+    ],
+    "size": 11,
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@a1>Below you, {2|two} roads cross. You want to fly a perfect circle around them, always at the same distance.-0.06",
+       "@a1>Below you, {2|two} roads cross. You want to fly a perfect circle around them, always at the same distance. On a day without wind, this is easy. You bank {30|thirty} degrees, you hold it,+0.04"
+      ],
+      "text": "No wind",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 84
+     },
+     {
+      "t": [
+       "@a1>Below you, {2|two} roads cross. You want to fly a perfect circle around them, always at the same distance. On a day without wind, this is easy. You bank {30|thirty} degrees, you hold it,-0.06",
+       "@end"
+      ],
+      "text": "A round circle",
+      "xy": [
+       1500,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 84
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Below you, {2|two} roads cross. You want to fly a perfect circle around them, always at the same distance. On a day without wind, this is easy. You bank {30|thirty} degrees, you hold it, and the circle is round.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "SCENE",
+   "chapter": "With wind",
+   "about": "3D from above: the same bank with wind; the circle moves north",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "pointSame",
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "turn-4"
+     ],
+     [
+      "@end",
+      "end-2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       200,
+       420
+      ],
+      "h": 2300,
+      "lean": 18,
+      "sx": 0
+     }
+    ],
+    "size": 15,
+    "windy": {
+     "at": [
+      200,
+      420
+     ],
+     "span": 2300,
+     "up": 300,
+     "len": 110,
+     "w": 6,
+     "k": 5
+    },
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -1050,
+       -520,
+       0
+      ],
+      "num": "↑",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@b1>Now the wind blows, from the south, with {15|fifteen} knots. You do exactly the same.-0.06",
+       "@b1>Now the wind blows, from the south, with {15|fifteen} knots. You do exactly the same. {30|thirty} degrees, all the way around. And look at your way over the ground.+0.04"
+      ],
+      "text": "The same bank",
+      "xy": [
+       1500,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     },
+     {
+      "t": [
+       "@b1>Now the wind blows, from the south, with {15|fifteen} knots. You do exactly the same. {30|thirty} degrees, all the way around. And look at your way over the ground. The circle does not close.-0.06",
+       "@end"
+      ],
+      "text": "It moves with the wind",
+      "xy": [
+       1440,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now the wind blows, from the south, with {15|fifteen} knots. You do exactly the same. {30|thirty} degrees, all the way around. And look at your way over the ground. The circle does not close. It moves away with the wind.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The paper moves",
+   "about": "A drawing: a circle on a sheet of paper; the same circle while the paper is pulled away",
+   "demo": "rxf",
+   "cfg": {
+    "flat": "sky",
+    "train": "Training only",
+    "marks": [
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@end"
+      ],
+      "svg": "<rect y=\"180\" width=\"1920\" height=\"900\" fill=\"#D9B98C\"/><rect y=\"180\" width=\"1920\" height=\"14\" fill=\"#C09B68\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       0.05,
+       "@c1>Why? In the air, it is still a perfect circle. But the air itself moves. It is as if you draw a circle on a sheet of paper,+0.04"
+      ],
+      "svg": "<g transform=\"translate(0 0)\"><rect x=\"420\" y=\"250\" width=\"760\" height=\"620\" rx=\"14\" fill=\"#fff\" stroke=\"#C9D3DA\" stroke-width=\"6\"/><path d=\"M420 330h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 410h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 490h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 570h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 650h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 730h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 810h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/></g><circle cx=\"800\" cy=\"560\" r=\"210\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"16\"/>"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Why? In the air, it is still a perfect circle. But the air itself moves. It is as if you draw a circle on a sheet of paper,-0.26",
+       "@end"
+      ],
+      "svg": "<g transform=\"translate(260 0)\"><rect x=\"420\" y=\"250\" width=\"760\" height=\"620\" rx=\"14\" fill=\"#fff\" stroke=\"#C9D3DA\" stroke-width=\"6\"/><path d=\"M420 330h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 410h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 490h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 570h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 650h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 730h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/><path d=\"M420 810h760\" stroke=\"#DCE6EC\" stroke-width=\"4\"/></g><path d=\"M1500.0 560.0L1699.7 560.0\" stroke=\"#fff\" stroke-width=\"36\" /><path d=\"M1760.0 560.0L1684.6 606.7L1684.6 513.3Z\" fill=\"#1D5FA8\" stroke=\"#fff\" stroke-width=\"6\" stroke-linejoin=\"round\" paint-order=\"stroke\"/><path d=\"M1500.0 560.0L1699.7 560.0\" stroke=\"#1D5FA8\" stroke-width=\"26\" />"
+     },
+     {
+      "type": "html",
+      "t": [
+       "@c1>Why? In the air, it is still a perfect circle. But the air itself moves. It is as if you draw a circle on a sheet of paper,+0.44",
+       "@end"
+      ],
+      "svg": "<path d=\"M800 350L833 352L865 356L897 364L928 374L957 387L985 402L1010 420L1034 440L1055 462L1073 485L1088 509L1100 534L1110 559L1116 584L1119 609L1119 633L1117 656L1112 678L1104 698L1094 716L1082 732L1068 745L1053 756L1036 763L1019 768L1002 770L984 769L967 764L950 757L935 747L921 734L908 719L898 701L889 682L884 660L881 637L881 613L883 589L889 563L898 538L910 513L924 489L942 466L962 444L985 424L1011 405L1038 389L1067 376L1097 365L1129 357L1161 352L1194 350L1227 351L1260 355L1292 362L1323 372L1352 384L1380 400L1406 417L1430 437\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"16\" stroke-linecap=\"round\"/>"
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@c1>Why?-0.06",
+       "@c1>Why? In the air, it is still a perfect circle.+0.04"
+      ],
+      "text": "In the air: a circle",
+      "xy": [
+       960,
+       105
+      ],
+      "kind": "big",
+      "fs": 72
+     },
+     {
+      "t": [
+       "@c1>Why? In the air, it is still a perfect circle. But the air itself moves. It is as if you draw a circle on a sheet of paper, and somebody pulls the paper away under your pen.-0.06",
+       "@end"
+      ],
+      "text": "Over the ground: a loop",
+      "xy": [
+       960,
+       105
+      ],
+      "kind": "big hot",
+      "fs": 72
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Why? In the air, it is still a perfect circle. But the air itself moves. It is as if you draw a circle on a sheet of paper, and somebody pulls the paper away under your pen. On the table, it becomes a long loop.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -30,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Change the bank all the time",
+   "about": "3D from above: a round circle over the ground, the bank changes",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "turn-1"
+     ],
+     [
+      "@end",
+      "round1+2"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       0,
+       0
+      ],
+      "h": 1750,
+      "lean": 18,
+      "sx": 0.13
+     }
+    ],
+    "size": 11,
+    "windy": {
+     "at": [
+      0,
+      0
+     ],
+     "span": 2300,
+     "up": 300,
+     "len": 110,
+     "w": 6,
+     "k": 5
+    },
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -1050,
+       -520,
+       0
+      ],
+      "num": "↑",
+      "nt": 0
+     },
+     {
+      "t": [
+       "@d1>So one bank for the whole circle does not work.-0.06",
+       "@d1>So one bank for the whole circle does not work. You must change the bank all the time. A little steeper here, a little less there.+0.04"
+      ],
+      "text": "Change the bank",
+      "xy": [
+       1500,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 60
+     }
+    ],
+    "cards": [
+     {
+      "type": "hud",
+      "box": [
+       1400,
+       200,
+       440
+      ],
+      "t": 0.05,
+      "fs": 80,
+      "cols": 1,
+      "items": [
+       "bank"
+      ],
+      "hot": []
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So one bank for the whole circle does not work. You must change the bank all the time. A little steeper here, a little less there. Then the way over the ground is round again. In the air, it is not. And that is fine.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Turns around a point",
+   "about": "3D from the side: the Cessna flies around the crossroads",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "point",
+    "opt": {
+     "wind": 15
+    },
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "q1"
+     ],
+     [
+      "@end",
+      "q3+4"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "free",
+      "p": [
+       -640,
+       -960,
+       560
+      ],
+      "look": [
+       20,
+       60,
+       60
+      ],
+      "fov": 50
+     }
+    ],
+    "size": 12,
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 6,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 9
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       "@e1>This exercise is called-0.06",
+       "@e1>This exercise is called turns around a point.+0.04"
+      ],
+      "text": "Turns around a point",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big hot",
+      "fs": 80
+     },
+     {
+      "t": [
+       "@e1>This exercise is called turns around a point.-0.06",
+       "@end"
+      ],
+      "text": "One full circle, better two",
+      "xy": [
+       960,
+       130
+      ],
+      "kind": "big",
+      "fs": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "e1",
+     "text": "This exercise is called turns around a point. Fly at least one full circle. In practice, fly two or more, because in the first one, you learn how the wind blows. The examiner wants your altitude within {100|one hundred} feet, and your speed within {10|ten} knots.",
+     "cite": [
+      "afh7",
+      "acs-vb"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "LIST",
+   "chapter": "Your turn",
+   "about": "A question about the flight; the choices: A round circle; A loop that moves away. The answer: A loop that moves away",
+   "demo": "rxf",
+   "cfg": {
+    "world": "fly",
+    "cam": {},
+    "flight": "pointSame",
+    "ground": "practice",
+    "wind": [
+     180,
+     15
+    ],
+    "play": [
+     [
+      0,
+      "turn+6"
+     ],
+     [
+      "@end",
+      "end-10"
+     ]
+    ],
+    "views": [
+     {
+      "t": 0,
+      "mode": "top",
+      "c": [
+       150,
+       330
+      ],
+      "h": 2500,
+      "lean": 18,
+      "sx": 0.17
+     }
+    ],
+    "size": 15,
+    "windy": {
+     "at": [
+      150,
+      330
+     ],
+     "span": 2300,
+     "up": 300,
+     "len": 110,
+     "w": 6,
+     "k": 5
+    },
+    "rings": [
+     {
+      "t": 0,
+      "c": [
+       0,
+       0
+      ],
+      "r": 450,
+      "w": 7,
+      "o": 0.8
+     }
+    ],
+    "ways": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "live": true,
+      "ground": true,
+      "w": 12
+     }
+    ],
+    "words": [
+     {
+      "t": [
+       0,
+       null
+      ],
+      "text": "Wind",
+      "p": [
+       -1050,
+       -520,
+       0
+      ],
+      "num": "↑",
+      "nt": 0
+     }
+    ],
+    "cards": [
+     {
+      "type": "opts",
+      "box": [
+       1010,
+       170,
+       830
+      ],
+      "t": 0.05,
+      "fs": 44,
+      "opts": [
+       {
+        "t": "@g1>There is wind, and you hold {30|thirty} degrees of bank all the time. What does your way over the ground look like?-0.06",
+        "text": "A round circle"
+       },
+       {
+        "t": "@g1>There is wind, and you hold {30|thirty} degrees of bank all the time. What does your way over the ground look like? A round circle?-0.06",
+        "text": "A loop that moves away"
+       }
+      ],
+      "pick": {
+       "t": "@h1+0.1",
+       "i": 1
+      }
+     },
+     {
+      "type": "turn",
+      "box": [
+       1050,
+       830,
+       640
+      ],
+      "t": [
+       "@g1$+0.1",
+       "@h1-0.1"
+      ],
+      "fs": 32,
+      "a": "@g1$+0.1",
+      "b": "@h1-0.1",
+      "text": "Your turn"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "g1",
+     "text": "There is wind, and you hold {30|thirty} degrees of bank all the time. What does your way over the ground look like? A round circle? Or a loop that moves with the wind?",
+     "cite": [],
+     "wait": 1.8
+    },
+    {
+     "id": "h1",
+     "text": "A loop that moves with the wind. Next: where the bank must be steep, and where not.",
+     "cite": [
+      "afh7"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -24,
+     "duck_db": -6
+    },
+    {
+     "name": "beep",
+     "at": "@g1$+0.1",
+     "gain_db": -14
+    }
+   ]
+  }
+ ],
+ "endcard": "Flying Exercises",
+ "enddemo": "wend",
+ "course": "maneuvers",
+ "hold": 1.6,
+ "crf": 29,
+ "music_db": -1,
+ "shotnote": "The pictures are drawn frame by frame from the site's own 3D land and Cessna, flown by its own flight model: the same pictures as in the exercises (no AI footage). Some flights are shown faster than in real life. The voices are computer voices (Kokoro)."
+}

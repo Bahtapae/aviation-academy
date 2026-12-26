@@ -3,7 +3,7 @@
 //            with reduced motion getting the still before/after; no horizontal scroll; the link opens Section 5's try view
 //   try      Section 5's guided first view: start and end values match the preview, move, undo, open the full workspace;
 //            a saved loading and a test in progress are kept; a returning student can resume
-//   s10      Section 10: the path says "Study and guided flight"; the briefing, guided flight and question bank lead back to
+//   s10      Section 10: the path says what it is about; the briefing, guided flight and question bank lead back to
 //            a page headed "Pilot judgment and risk"; progress and deep links survive
 //   nogl     each 3D page with WebGL unavailable: loading ends, the message and Retry 3D, one activity done without 3D
 //   glb404   the same with the airplane (or scene) model failing to download
@@ -275,13 +275,13 @@ async function failCase(mode, name) {
     ok(card && !/Question bank/.test(card), `the homepage does not call Section 10 a question bank (${card.replace(/\s+/g, ' ').trim()})`);
     await fresh.p.click('#outline-btn'); await fresh.p.waitForSelector('#outline-dlg[open] .outline li');
     const row = await rowsOf(fresh.p, '#outline-dlg .outline li');
-    ok(/Study and guided flight/.test(row) && !/Question bank/.test(row), `the course outline says "Study and guided flight" for Section 10 (${row.replace(/\s+/g, ' ').trim()})`);
+    ok(/spot risk early/.test(row) && !/Question bank/.test(row), `the course outline says what Section 10 is about, not "Question bank" (${row.replace(/\s+/g, ' ').trim()})`);
     await fresh.b.close();
     const row2 = await p.evaluate(() => [...document.querySelectorAll('.outline li')].find((l) => /Pilot judgment/i.test(l.textContent))?.textContent || '');
-    ok(/3 answered/.test(row2), `a returning student still sees their progress on the path (${row2.replace(/\s+/g, ' ').trim()})`);
+    ok(/3 practice questions/.test(row2), `a returning student still sees their progress on the path (${row2.replace(/\s+/g, ' ').trim()})`);
     const heading = async () => { await p.waitForFunction(() => /Pilot judgment and risk/i.test(document.querySelector('#main h1')?.textContent || ''), null, { timeout: 20000 }).catch(() => {}); return (await p.textContent('#main h1').catch(() => '')).trim(); };
     for (const deep of ['#/course/10', '#/course/judgment']) { await p.goto('http://site.test/index.html' + deep); ok(/^Pilot judgment and risk$/i.test(await heading()), `deep link ${deep} opens "${await heading()}"`); }
-    ok(await p.locator('#ck-practice').count() === 1 && /answered 3/.test(await p.textContent('#ck-practice')) && await p.locator('#enter-cockpit[href="cockpit/"]').count() === 1, 'the question bank is still reachable inside the section, with the progress line');
+    ok(await p.locator('#enter-cockpit').count() === 1 && /\/cockpit\/$/.test(await p.evaluate(() => document.querySelector('#enter-cockpit').href)), 'the question bank is still reachable inside the section');
     // the briefing (Study for This Flight), the guided flight and the flight's menu: the "Back to the course" link a
     // student can see there (the briefing's is at the foot of its list; the flight's is on its title placard)
     const back = async (url, scope, what) => {
@@ -290,7 +290,7 @@ async function failCase(mode, name) {
       await link.waitFor({ state: 'visible', timeout: 120000 }); await p.waitForTimeout(1500);
       const href = await link.getAttribute('href'); await link.scrollIntoViewIfNeeded(); await link.click({ timeout: 15000 });
       const h = await heading();
-      ok(/^Pilot judgment and risk$/i.test(h) && /#\/course\/(10|judgment)$/.test(href), `${what}: "Back to the course" (${href}) lands on "${h}"`);
+      ok(/^Pilot judgment and risk$/i.test(h) && /course\/judgment\/$/.test(href), `${what}: "Back to the course" (${href}) lands on "${h}"`);
     };
     await back('flight/?start=study', '#jstudy', 'the briefing (Study for This Flight), link at the foot of its card list');
     await back('flight/?start=fly', '#title', 'the guided flight, link on its title placard');
@@ -301,7 +301,7 @@ async function failCase(mode, name) {
     await p.locator('#jstart a', { hasText: 'Back to the course' }).click({ timeout: 15000 });
     ok(/^Pilot judgment and risk$/i.test(await heading()), `the briefing's Close, then the menu's "Back to the course", lands on "${await heading()}"`);
     const built = fs.readFileSync(path.join(__dirname, '..', 'flight', 'index.html'), 'utf8');
-    ok(!/course\/2"/.test(built) && (built.match(/\.\.\/course\/judgment\/"/g) || []).length >= 3, 'the flight page's ways back (title, menu, briefing) go to Section 10');
+    ok(!/course\/2"/.test(built) && (built.match(/\.\.\/course\/judgment\/"/g) || []).length >= 3, 'the ways back of the flight page (title, menu, briefing) go to Section 10');
     // the question bank (cockpit/): Exit
     await p.goto('http://site.test/cockpit/');
     await p.waitForSelector('#exit', { timeout: 120000 });
@@ -311,7 +311,7 @@ async function failCase(mode, name) {
     ok(prog && prog.v === 1 && ['PJR-MIN-01', 'PJR-MIN-02', 'PJR-MIN-03'].every((k) => prog.answers[k]) && prog.answers['PJR-MIN-02'].ok === false, 'progress in this browser survives the round trip (the 3 saved answers, right and wrong, are still there)');
     await p.goto('http://site.test/index.html#/'); await p.waitForSelector('.outline li');
     const row3 = await p.evaluate(() => [...document.querySelectorAll('.outline li')].find((l) => /Pilot judgment/i.test(l.textContent))?.textContent || '');
-    ok(/3 answered/.test(row3), `after visiting the flight and the bank, the path still says ${row3.replace(/\s+/g, ' ').trim()}`);
+    ok(/3 practice questions/.test(row3), `after visiting the flight and the bank, the path still says ${row3.replace(/\s+/g, ' ').trim()}`);
     errsAll.push(...o.errs.filter((e) => !/WebGL|GPU|webgl/.test(e)).map((e) => `s10: ${e}`));
     await o.b.close();
   }

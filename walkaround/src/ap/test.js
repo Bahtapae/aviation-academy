@@ -5,6 +5,7 @@
 // the deciding evidence: the exact words replayed with the key words marked, the marking or light labelled in the
 // 3D view, the place pulsing on the diagram, or the line marked in the airport entry. The result gives a score for
 // each category and, for each skill, a link to the Study part that practises it.
+import * as Q from '../../../assets/ready/qcard.js';
 import { BANK, CATS, SKILLS, LN } from './bank.js';
 import { makeLesson } from './study.js';
 import { passLine } from '../passline.js';
@@ -55,11 +56,11 @@ export function createTest(env) {
 
   // ---------------- the context of a question ----------------
   function factsHtml(q) {
-    if (written(q)) return `<p class="facts1">${q.origin ? esc(q.origin) + '.' : 'A written question: everything you need is in the question.'}</p>`;
+    if (written(q)) return q.origin ? `<p class="facts1">${esc(q.origin)}.</p>` : '';
     const rows = [['Airport', `${AP_NAME[q.ap]}: ${q.ap === 'KXYW' ? TOWER.none : TOWER[q.tower] || 'see the airport entry'}`], ['You', CS], ['Where', q.where]];
     if (q.radio) rows.push(['Radio', q.radio]);
     if (q.before) rows.push(['So far', q.before]);
-    return `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+    return `<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   }
   const quoteHtml = (id, c, keys) => `<p class="quote tq" data-line="${id}"><span class="who">${esc(LN[id].name || { gnd: 'Ground', twr: 'Tower', atis: 'ATIS', awos: 'AWOS', other: 'Cessna N127AV', me: 'You' }[LN[id].who] || 'Another pilot')} · ${c.fmt(LN[id].freq)}</span><span class="qt">“${c.spans(LN[id], keys)}”</span> <button class="link" data-play="${id}"${keys ? ` data-keys="${keys.join(',')}"` : ''}>▶ Replay</button></p>`;
 
@@ -75,10 +76,10 @@ export function createTest(env) {
   // mode: 'test' (scored: the answer is saved) or 'review' (practice from the result page: nothing is saved)
   async function runQ(q, mode) {
     const r = env.newRun(), c = env.ctxFor(r); C = c;
-    const t = T(), n = mode === 'test' ? t.order.indexOf(q.id) + 1 : 0, cat = CATS[q.cat];
+    const t = T(), n = mode === 'test' ? t.order.indexOf(q.id) + 1 : 0;
     const head = () => mode === 'test'
-      ? `<a class="back" href="#test">‹ Leave (your answers are saved)</a><span class="an">Test · question ${n} of ${t.order.length}</span><b class="pk pk-own">${esc(q.id)}</b><span class="sub">${esc(cat.name)}</span>`
-      : `<a class="back" href="#test/result">‹ Back to your result</a><span class="an">Looking again (not scored)</span><b class="pk pk-try">${esc(q.id)}</b><span class="sub">${esc(cat.name)}</span>`;
+      ? Q.top({ n, of: t.order.length, done: answered(), stop: 'data-goto="#test"' })
+      : `<div class="qc-top"><p class="qc-n"><b>Looking again</b> <span>(not scored)</span></p><button type="button" class="qc-stop" data-goto="#test/result">Back to your result</button></div>`;
     const act = { id: 'test', title: 'Test', ap: q.ap, parts: [{ k: 'own', ap: q.ap, tod: q.tod || 'day' }] };
     const L = makeLesson(c, act, 0, { head });
     env.clearLog(); env.setHud(true); c.setShots({});
@@ -89,7 +90,7 @@ export function createTest(env) {
     const facts = factsHtml(q);
     // the transmissions of the question play first; the card says so while they play
     if (q.hear && q.hear.length) {
-      L.say(q.title, `${facts}<p class="small">Listen: the radio is about to speak. Its words appear under the 3D view as they are spoken, and in the Transcript tab.</p>`);
+      L.say(q.title, `${facts}${q.html || ''}<p><b>Listen: the radio is about to speak.</b></p>`, { sit: true });
       await c.sleep(600);
       for (const id of q.hear) await L.hear(LN[id]);
     }
@@ -98,13 +99,13 @@ export function createTest(env) {
     window.__ap.tq = { id: q.id, kind: q.kind || 'choice', mode };
 
     // what was answered, and the evidence: shown under the verdict as soon as the answer is checked
-    const then = async (ok) => {
-      let ch = null;
-      if (!q.kind || q.kind === 'choice') { const btns = c.$$('#acts .choice'), w = btns.findIndex((b) => b.classList.contains('wrong')); ch = perm[w >= 0 ? w : correct]; }
+    const then = async (ok, pick) => {
+      const ch = pick == null ? null : perm[pick];
       if (mode === 'test') { t.res[q.id] = { ok: !!ok, ch, at: Date.now() }; save(); mark(!!ok, q); }
       const keys = q.evKeys || null;
-      const ev = document.createElement('div'); ev.className = 'ev';
-      ev.innerHTML = `<b>The deciding evidence</b><p>${q.ev}</p>${q.evLine ? quoteHtml(q.evLine, c, keys) : ''}<p class="src">Source: ${esc(q.src)}${q.obj ? ` · ACS ${esc(q.obj)}` : ''}</p>`;
+      const ev = document.createElement('div'); ev.className = 'evd';
+      const sk = SKILLS[q.skill];
+      ev.innerHTML = `<h3>What decides it</h3><p>${q.ev}</p>${q.evLine ? quoteHtml(q.evLine, c, keys) : ''}${ok || !sk ? '' : Q.learn([{ t: sk.name, href: `#study/${sk.act}/${sk.part}` }])}${Q.source(`${esc(q.src)}${q.obj ? ` · ACS ${esc(q.obj)}` : ''}`)}`;
       const fbx = c.$('#fb'); if (fbx) fbx.appendChild(ev);
       // the words that decide it, marked in the transmission quoted above the question too
       if (keys) for (const s of c.$$('.tq .qt span', c.card)) if (keys.some((k) => s.classList.contains('k-' + k))) s.classList.add('hi');
@@ -120,7 +121,7 @@ export function createTest(env) {
 
     let perm = [], correct = -1;
     const kind = q.kind || 'choice', last = mode === 'test' && answered() >= t.order.length - 1;
-    const nextLabel = mode === 'review' ? 'Back to your result' : last ? 'See your result' : 'Next question';
+    const nextLabel = mode === 'review' ? 'Back to your result' : last ? Q.WORDS.last : Q.WORDS.next;
     if (kind === 'choice') {
       perm = permOf(q, mode === 'test' ? t.seed : Date.now());
       correct = perm.indexOf(q.ans);
@@ -169,7 +170,7 @@ export function createTest(env) {
       <div class="tgrid"><section><h2>By topic</h2><table class="kv tcat"><tr><th>Topic</th><th>Right</th></tr>${byCat.map((b) => `<tr class="${b.ok === b.n ? 'ok' : b.ok / b.n < 0.7 ? 'no' : ''}"><td>${esc(b.name)}</td><td>${b.ok} of ${b.n}</td></tr>`).join('')}</table></section>
       <section><h2>Your skills</h2><ul class="tskills">${bySkill.map((s) => `<li class="${s.ok === s.n ? 'ok' : 'no'}"><b>${esc(s.name)}</b> <span>${s.ok} of ${s.n}</span><br>${s.ok === s.n ? esc(s.good) : `${esc(s.work)} <a href="#study/${s.act}/${s.part}">Practise it in the Study ›</a>`}</li>`).join('')}</ul></section></div>
       <h2>${missed.length ? `The ${missed.length} you missed` : 'You missed none'}</h2>
-      ${missed.length ? `<ol class="tmiss">${missed.map((q) => `<li><b>${esc(q.id)} · ${esc(q.title)}</b><span class="small"> · ${esc(CATS[q.cat].name)}</span><p>${esc(q.ask || '')}</p><p class="no">${yours(q)}</p><p class="okp">${rightOf(q)}</p><p><a href="#test/review/${q.id}">Look at it again, with the evidence ›</a> · <a href="#study/${SKILLS[q.skill].act}/${SKILLS[q.skill].part}">Study: ${esc(SKILLS[q.skill].name)} ›</a></p></li>`).join('')}</ol>` : ''}
+      ${missed.length ? `<ol class="tmiss">${missed.map((q) => `<li><b>${esc(q.title)}</b><span class="small"> · ${esc(CATS[q.cat].name)}</span><p>${esc(q.ask || '')}</p><p class="no">${yours(q)}</p><p class="okp">${rightOf(q)}</p><p><a href="#test/review/${q.id}">Look at it again, with the evidence ›</a> · <a href="#study/${SKILLS[q.skill].act}/${SKILLS[q.skill].part}">Study: ${esc(SKILLS[q.skill].name)} ›</a></p></li>`).join('')}</ol>` : ''}
       <div class="tbtns"><a class="btn primary" href="#test/new" data-go="new">Take a new test (new order)</a><a class="btn" href="#study">All activities</a></div>
       ${hist ? `<p class="small">Your last scores: ${hist}. Best: ${store.testBest} of 50.</p>` : ''}`);
     window.__ap.result = { ok, n: qs.length, byCat, skills: bySkill.map((s) => ({ k: s.k, ok: s.ok, n: s.n, link: `#study/${s.act}/${s.part}` })), missed: missed.map((q) => q.id) };

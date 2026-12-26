@@ -25,7 +25,6 @@ const both = (from, ceil, o = {}) => ({ place: 'airport', views: ['seat', 'side'
 const band = (cid, id, routeId, extra) => { const a = caseOf(cid).adv.find((x) => x.id === id), p = routeIn(ROUTES[routeId], a.poly), nm = ROUTES[routeId].nm; return { id: 'alt#' + id, a: p[0] * nm, b: p[1] * nm, base: a.base || 0, top: a.top || 9000, cls: id, ...extra }; };
 const MTN = (o = {}) => ({ place: 'mtn', views: ['seat', 'side'], all: ['seat', 'side'], p: { cap: 0.6, wave: true }, mk: [['mtn', { flow: true, seat: true }]], ...o });
 const STORM = (stage, o = {}) => ({ place: 'storm', views: ['seat', 'side'], all: ['seat', 'side'], p: { stage }, mk: ['storm'], ...o });
-const lmList = () => `<div class="pcap">Landmarks north of the runway, with their distance from the seat</div><div class="raw lms">${LANDMARKS.map((l) => `<button class="tk" data-id="lm#${l.id}">${l.name} · ${l.sm} mi</button>`).join('')}</div>`;
 const csText = () => `<code>${caseOf('D').adv[0].text.replace(/\n/g, '<br>')}</code>`;
 const E_X = (o = {}) => ['xsec', { route: 'pass', top: 12000, cruise: 6500, wind: '6,000 ft: from 270° at 35 kt', ...o }];
 const E_UA = { id: 'E.ua', nm: 12, alt: 9500, label: 'UA 1620Z 9,500 ft' };
@@ -97,8 +96,8 @@ export const BANK = [
     ex: 'BKN014: the lowest layer reported broken or overcast. The [[ceiling]] is 1,400 ft above the airport. SCT008 below it does not count, and OVC030 above it is not the lowest.',
     rv: { sc: both('B.m1753', 1, { wx: { hi: 1 } }) } },
   { id: 'WX-CLD-02', topic: 'CLD', kind: 'original', ch: [18, 24], secs: ['24.4.3.6'], ref: `${AWH}, 24.4.3.6 Visibility Group`, acs: 'PA.I.C.K2a, K3l', obj: 'Turn a reported visibility into what can be seen from the runway', study: 'ceiling/3',
-    rp: ['B.m1753'], sc: seat('B.m1753'), pn: [['html', { tab: 'Landmarks', html: lmList }]],
-    type: 'pick', ask: 'Select a landmark in the list.', ok: 'lm#mast', stem: 'From the runway, which is the farthest landmark this report says you should be able to see?',
+    rp: ['B.m1753'], sc: seat('B.m1753'),
+    type: 'pick', ok: 'lm#mast', stem: 'From the runway, which is the farthest landmark this report says you should be able to see?',
     opts: LANDMARKS.map((l) => [`lm#${l.id}`, `${l.name}, ${l.sm} mi`, l.id === 'mast' ? '' : l.sm < 4 ? `It is in sight at ${l.sm} ${l.sm === 1 ? 'mile' : 'miles'}, but a farther landmark is also inside the reported visibility.` : `It is ${l.sm} miles away, beyond the visibility in the report.`]),
     ex: '4SM: the visibility is 4 statute miles. The radio mast at 3 miles is the farthest landmark inside that. The wind turbines at 5 miles are beyond it. The cloud has nothing to do with it: this is distance along the ground.',
     rv: { ev: ['B.m1753#vis'], sc: seat('B.m1753', { mk: ['landmarks'] }) } },

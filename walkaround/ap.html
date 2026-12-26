@@ -1,6 +1,7 @@
 <title>Airports and Radio Communication: Study, Test and Flight | Section 7</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
+<link rel="stylesheet" href="../assets/question.css">
 <style>
 /* Section 7, Airports and Radio Communication: the Study (ten activities) and the taxi warm-up. The 3D view (from the seat) fills the left; the
    panel on the right holds the task, then the radio, diagram, transcript and airport entry as tabs. Captions of every
@@ -61,12 +62,10 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px;margin:0 0 8px}table
 .papi{display:inline-flex;gap:3px;vertical-align:-3px;background:#1E2325;padding:3px 5px;border-radius:5px}.papi i{width:12px;height:12px;border-radius:50%;display:block}.papi i.W{background:#fff}.papi i.R{background:#FF3B30}
 .dirrow,.tokrow{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.dirrow button,.tokrow button{min-height:34px;padding:4px 10px;font-size:12.5px}.dirrow button[aria-pressed=true],.tokrow button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tokrow button::before{content:"▲ ";color:var(--muted)}.tokrow .t1::before{color:#0B6B7A}.tokrow .t2::before{color:#9A5B00}.tokrow .t3::before{color:#5B3FA8}.tokrow .you::before{color:#BF3E00}.tokrow button[aria-pressed=true]::before{color:#fff}.tokrow .placed{border-style:dashed}
-.acts .choice.right{background:#E3F3E8;border-color:var(--ok);opacity:1}.acts .choice.wrong{background:#FBE6E4;border-color:var(--no)}
-.acts{flex-direction:row;flex-wrap:wrap}.acts .choice{flex:1 1 100%}
+.acts{flex-direction:row;flex-wrap:wrap}
 #task p{margin:0 0 8px}#task .small,.small{font-size:12.5px;color:var(--muted)}
-#task .do{font-weight:700;border-left:4px solid #F2A900;background:#FFF6D8;padding:6px 9px;border-radius:4px}
 #task .quote{font-family:"IBM Plex Mono",monospace;font-size:13.5px;background:#EEF2F5;border-radius:6px;padding:7px 9px}
-.acts{display:flex;flex-direction:column;gap:6px;margin-top:6px}.acts .choice{text-align:left;font-weight:400}.acts .choice kbd{margin-right:4px}
+.acts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .fb{margin:6px 0;border-radius:6px;font-size:14px}.acts .fb{flex:1 1 100%;margin:2px 0}.fb .vd{margin-right:2px}.fb:empty{display:none}.fb.ok{background:#E3F3E8;border-left:4px solid var(--ok);padding:7px 10px}.fb.no{background:#FBE6E4;border-left:4px solid var(--no);padding:7px 10px}.fb.hint{background:#FFF6D8;border-left:4px solid #F2A900;padding:7px 10px}
 .msg{min-height:44px;border:2px dashed rgba(30,35,37,.25);border-radius:8px;padding:6px;margin:6px 0;display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#FAFBFC}
 .msg .ph{font-size:12.5px;color:var(--muted)}.msg .mp{min-height:30px;padding:3px 8px;font-size:12.5px;background:#E8EEF8;border-color:#9fb3d6}
@@ -142,13 +141,10 @@ a.btn{flex:0 0 auto;font-weight:700;font-size:13.5px;text-decoration:none;color:
 a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
 #home .more{margin:16px 0 0;display:grid;gap:8px}#home .more p{margin:0;font-size:13.5px}
 /* the Test: a question's context, the deciding evidence, marks in the airport entry, outlined controls */
-#task .facts{display:grid;gap:2px;margin:0 0 8px;padding:6px 9px;background:#EEF2F5;border-radius:6px;font-size:12.5px}#task .facts div{display:flex;gap:8px}#task .facts dt{flex:0 0 52px;font-weight:700;color:var(--muted)}#task .facts dd{margin:0;flex:1 1 auto}
 #task .facts1{font-size:12.5px;color:var(--muted);margin:0 0 8px}
 #task .tq .who{display:block;font:700 11px "Archivo",sans-serif;color:var(--muted);margin-bottom:2px}#task .tq .qt span.hi{background:#ffd23f;outline:none;border-radius:2px}
-.fb .ev{margin:8px 0 2px;padding:7px 9px;background:#fff;border:2px solid #F2A900;border-radius:6px;font-size:13.5px}.fb .ev>b{display:block;font-size:12.5px;color:var(--amber);margin-bottom:3px}.fb .ev p{margin:0 0 6px}.fb .ev .src{margin:0;border-top:1px solid rgba(30,35,37,.12);padding-top:5px;font-size:12px;color:var(--muted)}
 #info mark{background:#ffd23f;outline:2px solid #e0a800;border-radius:2px;color:inherit}
 .evhi{outline:3px solid #F2A900!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(242,169,0,.35)!important}
-.mk.ev span{background:#F2A900;color:#1E2325;border-color:#1E2325}.mk.ev span::after{background:#F2A900}
 /* full pages: the start of the Test and its result */
 #page{position:fixed;inset:0;z-index:15;background:var(--paper);overflow-y:auto;padding:22px 16px 60px}
 #page h1{font-size:26px;line-height:1.15;margin:0 0 6px}#page h2{font-size:18px;margin:18px 0 6px}#page h3{font-size:15px;margin:14px 0 4px}#page .lead{font-size:15.5px;margin:0 0 12px;max-width:68ch}#page a{color:var(--blue)}#page p{max-width:72ch}
@@ -163,19 +159,26 @@ a:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
 #home h2.sub2{font-size:17px;margin:18px 0 4px}
 /* the flight's debrief */
 #task table.deb{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0 8px}#task table.deb th,#task table.deb td{border:1px solid rgba(30,35,37,.16);padding:4px 6px;text-align:left;vertical-align:top}#task table.deb th{background:#EEF2F5}#task table.deb tr.no td:first-child{border-left:4px solid var(--no)}#task table.deb tr.ok td:first-child{border-left:4px solid var(--ok)}
+/* the question card (assets/question.css) in this section */
+#task .qc{padding-bottom:4px!important}.qfoot{position:sticky;bottom:0;z-index:3;margin-top:auto;padding:0!important}.qfoot .qc-foot{margin:0!important;border-radius:0!important}
+#task .qc-sit>*{margin:0 0 6px}#task .qc-sit>:last-child{margin-bottom:0}#task .qc-sit .quote{background:#fff}#task .qc-sit details{margin:0}
+#task .evd{margin-top:12px;font-size:15px}#task .evd h3{font-size:15px;margin:0 0 3px}#task .evd .quote{margin:8px 0 0;background:#FFF9E8}
+#task .fb{margin:12px 0 0}#task .dirrow button,#task .tokrow button{min-height:44px;padding:8px 14px;font-size:14.5px}#task .dirrow,#task .tokrow{gap:8px;margin:12px 0 6px}
+#task .dirrow button[aria-pressed=true]{background:#1565A8;border-color:#1565A8}
+#task .pieces .pc{min-height:40px;padding:7px 12px;font-size:14px}
 /* start */
 #start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(30,35,37,.55);padding:16px}
 #start .box{background:var(--paper);border-radius:8px;max-width:560px;padding:20px 22px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
 #start h2{margin:0 0 6px;font-size:22px}#start ul{padding-left:18px;margin:6px 0 10px}#start li{margin:3px 0;font-size:14px}
 @media (max-width:760px){
-  :root{--pw:100vw}
-  #stage,#over,#veil{right:0;bottom:auto;height:46vh}
-  #panel{top:46vh;width:100vw;border-left:0;border-top:1px solid rgba(30,35,37,.2)}
+  :root{--pw:100vw;--sh:46vh}body:has(#task .qc-q){--sh:36vh}
+  #stage,#over,#veil{right:0;bottom:auto;height:var(--sh)}
+  #panel{top:var(--sh);width:100vw;border-left:0;border-top:1px solid rgba(30,35,37,.2)}
   #topleft{max-width:calc(100vw - 24px);top:6px;left:6px}#title{padding:4px 7px 5px;gap:4px 6px}#title p{display:none}#title h1{font-size:12.5px}.seg button,#zoom{min-height:28px;padding:2px 7px;font-size:11px}
-  #ring{left:50%;top:23vh}#hud{right:8px;bottom:auto;top:calc(46vh - 24px)}#ctx{font-size:12px;padding:3px 8px}
+  #ring{left:50%;top:calc(var(--sh) / 2)}#hud{right:8px;bottom:auto;top:calc(var(--sh) - 24px)}#ctx{font-size:12px;padding:3px 8px}
   #actlist li,#extlist li{flex-wrap:wrap}#actlist .b,#extlist .b{flex-basis:calc(100% - 50px)}a.btn{flex:1 1 100%}#home h1,#page h1{font-size:21px}#homeprog .bar{flex-basis:120px}.tgrid{grid-template-columns:1fr}
-  #cap{right:12px;bottom:auto;top:auto;bottom:calc(54vh + 30px);padding:5px 9px}#cap .txt{font-size:13.5px}
-  #ff{right:12px;top:auto;bottom:calc(54vh + 8px)}#illus{display:none}
+  #cap{right:12px;bottom:auto;top:auto;bottom:calc(100vh - var(--sh) + 30px);padding:5px 9px}#cap .txt{font-size:13.5px}
+  #ff{right:12px;top:auto;bottom:calc(100vh - var(--sh) + 8px)}#illus{display:none}
 }
 /* no 3D in this browser: a picture of the same scene where the 3D was (src/fallback3d.js; ui.js apFallback) */
 #fb3d.ap-fb{position:fixed;left:0;top:0;right:calc(var(--pw) + 12px);bottom:0;z-index:2;padding:86px 12px 12px;background:#DCE5EA;gap:6px;overflow:hidden}
@@ -199,7 +202,6 @@ html #ff[aria-pressed=true]{background:#14181B;color:#FFFFFF}
 html .pk{color:#FFFFFF;background:var(--blue)}html .pk-try{background:var(--amber)}html .pk-own{background:#FFA27A}
 html #task .note{background:rgba(232,160,0,0.08);border-color:rgba(122,86,0,0.5)}
 html #task .calls li,html #task .quote,html #task .facts{background:rgba(16,44,68,0.048)}
-html #task .do{background:rgba(232,160,0,0.1)}
 html #task .src{border-top-color:var(--line)}
 html .phr .ph{background:rgba(232,160,0,0.16);border-color:rgba(122,86,0,0.55);color:var(--ink);box-shadow:none}
 html .phr .ph.seen{background:rgba(21,122,67,0.14);border-color:var(--ok)}
@@ -208,9 +210,7 @@ html table.kv th,html #task table.deb th,html #page table.kv th{background:rgba(
 html #page table.kv{background:rgba(16,44,68,0.024)}
 html .dirrow button[aria-pressed=true],html .tokrow button[aria-pressed=true]{background:#14181B;color:#FFFFFF;border-color:#14181B}
 html .tokrow .t1::before{color:#0B6B7A}html .tokrow .t2::before{color:#7A5600}html .tokrow .t3::before{color:#6A3FA0}html .tokrow .you::before{color:#BF3E00}html .tokrow button[aria-pressed=true]::before{color:#161A1C}
-html .acts .choice.right{background:rgba(21,122,67,0.12)}html .acts .choice.wrong{background:rgba(179,38,30,0.12)}
 html .fb.ok{background:rgba(21,122,67,0.1)}html .fb.no{background:rgba(179,38,30,0.1)}html .fb.hint{background:rgba(232,160,0,0.1)}
-html .fb .ev{background:rgba(232,160,0,0.07)}html .fb .ev .src{border-top-color:var(--line)}
 html .msg{background:rgba(16,44,68,0.024);border-color:rgba(20,36,52,0.263)}
 html .msg .mp{background:rgba(21,101,168,0.14);border-color:rgba(21,101,168,0.45);color:var(--ink)}
 html .typ input{background:#FFFFFF;color:var(--ink);border-color:var(--line2)}
@@ -300,6 +300,7 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
   </section>
   <section class="tabp" id="tab-log" role="tabpanel" aria-labelledby="tb-log" hidden><p class="small">Every transmission you heard, word for word as spoken, with the written short form under it. Replay plays it again.</p><ol id="log"></ol></section>
   <section class="tabp" id="tab-info" role="tabpanel" aria-labelledby="tb-info" hidden><div id="info"></div></section>
+  <div class="qc qfoot"><div class="qc-foot" id="qfoot" hidden></div></div>
 </aside>
 <main id="home" hidden><div class="hwrap">
   <p class="crumb"><a href="../course/airports/">Course</a></p>

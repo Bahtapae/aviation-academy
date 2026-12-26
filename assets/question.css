@@ -98,7 +98,7 @@
 :is(.qc,#_#_#_) .qc-foot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:16px calc(-1*var(--qc-x,18px)) 0;padding:12px var(--qc-x,18px) 14px;background:#fff;border-top:1px solid #E3E9ED;border-radius:0 0 10px 10px}
 :is(.qc,#_#_#_) .qc-foot button{min-height:48px;padding:10px 22px;font-size:16px;min-width:0;border-radius:8px}
 :is(.qc,#_#_#_) .qc-foot button.primary{min-width:190px}
-:is(.qc,#_#_#_) .qc-foot:empty{display:none}
+:is(.qc,#_#_#_) :is(.qc-foot:empty,.qc-foot[hidden]){display:none}
 /* a number to type, with its Check */
 :is(.qc,#_#_#_) .qc-num{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 :is(.qc,#_#_#_) .qc-num input{flex:1 1 130px;max-width:240px;min-width:0;min-height:50px;padding:8px 14px;font:700 20px/1.2 "Archivo",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#14181B;background:#fff;border:2px solid #7B8890;border-radius:9px}
@@ -124,7 +124,7 @@
 @keyframes qc-pop{from{opacity:0;transform:translateY(6px)}}
 
 :is(.qc-panel,#_#_#_)::after{content:none!important}
-:is(.qc,#_#_#_):not(:has(>.qc-foot)){padding-bottom:20px}
+:is(.qc,#_#_#_):not(:has(>.qc-foot:not([hidden]))){padding-bottom:20px}
 
 /* the card on a picture: beside it when the picture matters, large in the middle when it does not */
 @media (min-width:761px){

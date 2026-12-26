@@ -3,6 +3,7 @@
 // activities (study.js and the lessons), and the taxi-and-radio warm-up from Stage 1 (preview.js).
 // Whatever is running (an activity part or the warm-up) is a "run". Leaving it kills the run: its sound stops, its
 // timers and waits end, and nothing it started can speak or move after the next one begins.
+import * as Q from '../../../assets/ready/qcard.js';
 import AP from './airports.json';
 import { createScene } from './scene.js';
 import { createRadio, fmt, parseFreq } from './radio.js';
@@ -202,27 +203,45 @@ export async function start() {
   $('#ff').addEventListener('click', () => { fast = fast === 1 ? 3 : 1; $('#ff').setAttribute('aria-pressed', String(fast > 1)); });
 
   // ---------------- the task card ----------------
-  const card = $('#task');
-  let answer = null;
+  // the question card of the whole course (assets/ready/qcard.js). What is going on stands in a grey box, the question (the
+  // paragraph marked class="do") is the biggest thing under it, then one line that says what to do, the answers, the result.
+  // The orange button is always at the bottom of the panel (#qfoot), also when you scroll to the diagram.
+  const card = $('#task'), foot = $('#qfoot');
+  let answer = null, list = null, picked = null;
+  const push = (b, el) => { const n = document.createElement('button'); n.type = 'button'; n.className = b.primary ? 'primary' : ''; n.textContent = b.t; if (b.key) n.dataset.key = b.key; if (b.id) n.dataset.btn = b.id; n.addEventListener('click', b.go || (() => answer && answer({ button: b.id }))); el.appendChild(n); el.hidden = false; return n; };
+  const main = (b) => { foot.textContent = ''; foot.hidden = !b; return b ? push({ ...b, primary: true }, foot) : null; };
+  const more = (b) => push(b, $('#more', card));
+  function drawAnswers(o = {}) { const el = $('#ans', card); if (el && list) el.innerHTML = Q.answers(list.map((x) => (!o.done && o.wrong?.has(x.k) ? { ...x, st: 'wrong', off: true } : x)), { at: 'data-i', picked: o.picked ?? null, done: !!o.done }); if (o.done) $('.qc', card)?.setAttribute('data-done', ''); }
   function show(o) {
-    // reading order: what is going on, the one thing to do (yellow box), the answers, then the feedback, then Continue
-    card.innerHTML = `<div class="step">${o.stepHtml || esc(o.step || '')}</div><h2>${esc(o.title)}</h2>${o.html || ''}<div class="acts" id="acts"></div>`;
-    const acts = $('#acts', card);
-    for (const [i, c] of (o.choices || []).entries()) { const b = document.createElement('button'); b.className = 'choice'; b.innerHTML = `<kbd>${i + 1}</kbd> ${esc(c.t)}`; b.dataset.i = i; b.addEventListener('click', () => answer && answer({ choice: i })); acts.appendChild(b); }
-    { const f = document.createElement('div'); f.className = 'fb'; f.id = 'fb'; f.setAttribute('aria-live', 'polite'); acts.appendChild(f); }
-    for (const btn of o.buttons || []) { const b = document.createElement('button'); b.className = btn.primary ? 'primary' : ''; b.textContent = btn.t; b.addEventListener('click', () => answer && answer({ button: btn.id })); if (btn.key) b.dataset.key = btn.key; if (btn.id) b.dataset.btn = btn.id; acts.appendChild(b); }
+    const t = document.createElement('div'); t.innerHTML = o.html || ''; const q = t.querySelector('.do'), step = o.stepHtml ? (/class="qc-top/.test(o.stepHtml) ? o.stepHtml : `<div class="step">${o.stepHtml}</div>`) : `<div class="step">${esc(o.step || '')}</div>`;
+    let body = `<h2>${esc(o.title)}</h2>${o.html || ''}`;
+    if (q || o.sit) {
+      let rest = ''; if (q) { while (q.nextSibling) { const n = q.nextSibling; n.remove(); if (o.choices && n.nodeName === 'DETAILS') { q.before(n); continue; } rest += n.outerHTML || ''; } q.remove(); }
+      const then = q && /\s*Then press (Check|the red bar[^.]*)\.$/.exec(q.innerHTML), ask = q ? (then && then[1] === 'Check' ? q.innerHTML.slice(0, then.index) : q.innerHTML) : '';
+      const what = o.todo || (o.choices ? Q.TODO.one : (o.buttons || []).some((b) => b.id === 'check') ? 'Then press Check.' : '');
+      body = `<section class="qc-sit"><h3>${esc(o.title)}</h3>${t.innerHTML}</section>${q ? Q.ask(ask, { html: true }) : ''}${q ? Q.todo(what, true) : ''}${rest}`;
+    }
+    card.innerHTML = `<div class="qc">${step}${body}<div class="acts" id="acts"><div id="ans"></div><div class="fb" id="fb" aria-live="polite"></div><div class="qc-more" id="more" hidden></div></div></div>`;
+    list = (o.choices || []).map((c, k) => ({ t: c.t, k, right: k === o.correct })); picked = null; if (list.length) drawAnswers();
+    main(null); for (const b of o.buttons || []) (b.primary ? main : more)(b);
     if (o.after) o.after(card);
     card.scrollTop = 0; $('#panel').scrollTop = 0;
   }
-  const fb = (html, cls = '') => { const f = $('#fb', card); if (f) { f.className = 'fb ' + cls; f.innerHTML = html; } };
+  card.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b && !b.disabled && answer && b.closest('#ans')) { picked = +b.dataset.i; answer({ choice: picked }); } const g = e.target.closest('[data-goto]'); if (g) location.hash = g.dataset.goto; });
+  // what the page says back: a verdict becomes the result of the card, everything else is a line of help
+  const fb = (html, cls = '') => { const f = $('#fb', card); if (!f) return; const v = /^<b[^>]*>(?:Correct|Right|Not[^<]*)\.<\/b>\s*/.exec(html);
+    if (v) { const ok = cls === 'ok'; f.className = 'fb'; f.innerHTML = Q.result(ok ? { ok, why: html.slice(v[0].length) } : { ok, mine: html.slice(v[0].length) }); }
+    else { f.className = 'fb ' + (/qc-res/.test(html) ? '' : cls); f.innerHTML = html; }
+    if (html) Q.reveal($('#panel'), f); };
   const wait = () => new Promise((r) => { answer = (a) => { answer = null; r(a); }; });
-  // after a decision: keep the explanation on screen until the student presses Continue (Space or Enter)
-  async function cont(label = 'Continue') { const acts = $('#acts', card); if (!acts) return; const picked = (e) => e.classList.contains('choice'); for (const n of [...acts.children]) { if (n.id === 'fb') continue; if (picked(n)) { n.disabled = true; continue; } n.remove(); } const bt = document.createElement('button'); bt.className = 'primary'; bt.textContent = label; bt.addEventListener('click', () => answer && answer({ button: 'cont' })); acts.appendChild(bt); bt.focus({ preventScroll: true }); await wait(); }
+  // after a decision: keep the explanation on screen until the student presses the orange button (Space or Enter)
+  async function cont(label = 'Continue') { if (!$('#acts', card)) return; $('#more', card).hidden = true; for (const b of $$('#ans button', card)) b.disabled = true; main({ t: label, id: 'cont' }).focus({ preventScroll: true }); await wait(); main(null); }
+  const openAnswer = (key) => { const l = $$('#ans button:not(:disabled)', card); return l.some((b) => b.querySelector('b')?.textContent === key.toUpperCase()) || (/^[1-9]$/.test(key) && l.length); };
   document.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
     if (!$('#home').hidden || !$('#start').hidden || !$('#page').hidden) return;
-    if (/^[1-9]$/.test(e.key)) { const b = $$('#acts .choice', card)[+e.key - 1]; if (b && !b.disabled) { b.click(); e.preventDefault(); } }
-    if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest && e.target.closest('button,a,[role=button],summary')) return; const b = $('#acts button.primary', card); if (b && !b.disabled) { b.click(); e.preventDefault(); } }
+    if (openAnswer(e.key)) return;   // A B C or 1 2 3: an answer (Q.keys), before the letters mean anything else
+    if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest && e.target.closest('button,a,[role=button],summary')) return; const b = $('button.primary', foot) || $('#acts button.primary', card); if (b && !b.disabled) { b.click(); e.preventDefault(); } }
     const ys = e.shiftKey ? 15 : 6, ps = e.shiftKey ? 10 : 4;
     if (e.key === 'ArrowLeft') { S.look(S.st.yaw - ys); e.preventDefault(); } if (e.key === 'ArrowRight') { S.look(S.st.yaw + ys); e.preventDefault(); }
     if (e.key === 'ArrowUp') { S.look(null, S.st.pitch + ps); e.preventDefault(); } if (e.key === 'ArrowDown') { S.look(null, S.st.pitch - ps); e.preventDefault(); }
@@ -234,13 +253,15 @@ export async function start() {
     if ((e.key === 'k' || e.key === 'K') && !e.repeat) { tab('radio'); $('#keymic').click(); }
   });
 
+  Q.keys();
+
   // ---------------- composing a call ----------------
   // shows the pieces as buttons; the student builds a message (or types one) and presses Transmit.
   // kind: a name in script.js PIECES (the warm-up), or { pieces: [[id, text, regexp?]] } from a lesson.
   const specOf = (kind) => (typeof kind === 'string' ? { pieces: PIECES[kind], parse: (text) => piecesInText(kind, text) } : kind);
   function composer(kind, intro, extra = '') {
     const pcs = specOf(kind).pieces;
-    return `<p class="ci">${intro}</p><div class="msg" id="msg" aria-live="polite"><span class="ph">Your message is empty. Press the pieces below in the order you'd say them.</span></div>
+    return `<p class="ci">${intro}</p>${Q.todo('Click the pieces in the order you say them. Then press Transmit.')}<div class="msg" id="msg" aria-live="polite"><span class="ph">Your message is empty.</span></div>
       <div class="pieces">${pcs.map(([id, t]) => `<button class="pc" data-pc="${id}">${esc(t)}</button>`).join('')}</div>
       <details class="typ"><summary>Or type it</summary><input id="typed" type="text" autocomplete="off" placeholder="Type what you would say"></details>
       <div class="txrow"><button class="primary" id="ptt">🎙 Transmit <kbd>T</kbd></button><button id="clr">Clear</button>${extra}<span class="txon" id="txon"></span></div>`;
@@ -250,7 +271,7 @@ export async function start() {
   function bindComposer(kind, onExtra) {
     const sp = specOf(kind), pcs = Object.fromEntries(sp.pieces.map((p) => [p[0], p[1]])); let built = [];
     const parse = sp.parse || ((text) => { const t = normText(text); return sp.pieces.filter((p) => p[2] && p[2].test(t)).map((p) => p[0]); });
-    const draw = () => { const m = $('#msg', card); if (!m) return; m.innerHTML = built.length ? built.map((id, i) => `<button class="mp" data-i="${i}" title="Remove">${esc(pcs[id])}</button>`).join(' ') : '<span class="ph">Your message is empty. Press the pieces below in the order you\'d say them.</span>'; const tx = $('#txon', card); if (tx) tx.textContent = `on ${radio.R.mic.toUpperCase()} ${fmt(radio.micFreq())}${radio.stationOf(radio.micFreq()) ? ' (' + radio.stationOf(radio.micFreq()) + ')' : ''}`; };
+    const draw = () => { const m = $('#msg', card); if (!m) return; m.innerHTML = built.length ? built.map((id, i) => `<button class="mp" data-i="${i}" title="Remove">${esc(pcs[id])}</button>`).join(' ') : '<span class="ph">Your message is empty.</span>'; const tx = $('#txon', card); if (tx) tx.textContent = `on ${radio.R.mic.toUpperCase()} ${fmt(radio.micFreq())}${radio.stationOf(radio.micFreq()) ? ' (' + radio.stationOf(radio.micFreq()) + ')' : ''}`; };
     comp = { draw };
     $('.pieces', card).addEventListener('click', (e) => { const p = e.target.closest('[data-pc]'); if (p) { built.push(p.dataset.pc); $('#typed', card).value = ''; draw(); } });
     $('#msg', card).addEventListener('click', (e) => { const m = e.target.closest('.mp'); if (m) { built.splice(+m.dataset.i, 1); draw(); } });
@@ -301,7 +322,7 @@ export async function start() {
   let cur = null;
   function kill() {
     if (!cur) return; const r = cur; cur = null; r.alive = false; r.reject(ABORT);
-    radio.stop(); radio.setBroadcast(null); radio.clearKeys(); ticks.clear(); answer = null; comp = null; onEdge = onHold = onSpot = onPlace = onSlot = onKey = null;
+    radio.stop(); radio.setBroadcast(null); radio.clearKeys(); ticks.clear(); answer = null; main(null); comp = null; onEdge = onHold = onSpot = onPlace = onSlot = onKey = null;
     setMarks([]); setRing(0); S.gun(null); S.hideOthers(); $('#ff').hidden = true; fast = 1; $('#ff').setAttribute('aria-pressed', 'false');
     dg.mode(''); dg.clearRoute(); dg.highlight(null); dg.zoom(null); dg.setPlaces(null); dg.setGuess(null); dg.showYou(true); dg.setOther(null); dg.setStarts(null); $('#dgzoom').setAttribute('aria-pressed', 'false'); bd.reset();
     delete document.body.dataset.todlock; delete document.body.dataset.done; cap.hidden = true; setZoom(false); banner(null); S.setLevels(1, 1);
@@ -315,7 +336,7 @@ export async function start() {
   function ctxFor(r) {
     const wrapF = (f, self) => (...a) => { if (!r.alive) throw ABORT; const v = f.apply(self, a); return v && typeof v.then === 'function' ? Promise.race([v, r.dead]) : v; };
     const P = (o) => new Proxy(o, { get(t, k) { const v = t[k]; return typeof v === 'function' ? wrapF(v, t) : v; } });
-    const api = { show, fb, wait, cont, tab, setTod, setView, replay, addLog, clearLog, composer, bindComposer, myLine, untilHeard, setMarks, setRing, setHud, useAp, spans, normText, setZoom, banner, lockTod, infoMark, evHi, drop: () => { answer = null; },
+    const api = { show, fb, wait, cont, main, more, drawAnswers, tab, setTod, setView, replay, addLog, clearLog, composer, bindComposer, myLine, untilHeard, setMarks, setRing, setHud, useAp, spans, normText, setZoom, banner, lockTod, infoMark, evHi, drop: () => { answer = null; },
       sleep: rawSleep, tick: (f) => { ticks.add(f); return () => ticks.delete(f); }, ff: (on) => { $('#ff').hidden = !on; },
       onEdge: (f) => { onEdge = f; }, onHold: (f) => { onHold = f; }, onSpot: (f) => { onSpot = f; }, onPlace: (f) => { onPlace = f; }, onSlot: (f) => { onSlot = f; }, onKey: (f) => { onKey = f; },
       setShots: (s) => { shots = s; }, zoomBtn: (on) => { $('#dgzoom').setAttribute('aria-pressed', String(!!on)); }, zoomOn: () => $('#dgzoom').getAttribute('aria-pressed') === 'true' };

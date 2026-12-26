@@ -1,6 +1,7 @@
 <title>Weather and Weather Reports | Section 6</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
+<link rel="stylesheet" href="../assets/question.css">
 <style>
 /* Section 6, Weather and Weather Reports. Three things stay side by side: what the pilot sees and what the atmosphere
    is doing (the 3D stage, top left), what the reports say (the "Report and map" desk under it), and the lesson or
@@ -58,24 +59,13 @@ button.link{background:none;border:0;padding:0;min-height:0;color:var(--blue);te
 .tag-k.worked{background:#d6ecf0;color:#07505c}.tag-k.guided{background:#f6e7c8;color:#6b4300}.tag-k.fresh{background:#FFE0D1;color:#8A2D00}.tag-k.try{background:#e2dcf3;color:#47307a}
 .term{font:inherit;font-weight:400;font-size:inherit;min-height:0;padding:0 1px;border:0;border-bottom:1.5px dotted var(--teal);border-radius:0;background:none;color:inherit;cursor:help}
 .def{display:block;margin:6px 0 2px;padding:7px 10px;background:#e3eef2;border-left:3px solid var(--teal);border-radius:0 7px 7px 0;font-size:13.5px}
-.checks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.checks li{font-size:13.5px;padding:5px 9px 5px 30px;border-radius:7px;background:#e7edf1;position:relative}.checks li::before{content:"";position:absolute;left:9px;top:8px;width:12px;height:12px;border-radius:50%;border:2px solid #8996a0}.checks li.done{background:#dcefe3}.checks li.done::before{background:var(--ok);border-color:var(--ok)}
 .ctl{margin:10px 0 0;padding:9px 11px;background:#e7edf1;border-radius:9px}.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}.ctl output{font-family:"IBM Plex Mono",monospace;font-weight:400}
 .ctl input[type=range]{width:100%;margin:8px 0 2px;accent-color:var(--mag);height:26px}
 .seg{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.seg button{min-height:34px;padding:5px 10px;font-size:12.5px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .note{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid rgba(30,35,37,.14);font-size:13.5px}.note b.vfr{color:var(--ok)}.note b.mvfr{color:#2F6FD0}.note b.ifr{color:#D03A2F}.note b.lifr{color:#C034B5}
 .task{margin:10px 0 0;font-weight:700}
-.taskbox{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fff4d6;border:1.5px solid #e5b54a}.taskbox .tl{display:block;font-size:12.5px;font-weight:800;color:#7a5200;margin-bottom:3px}.taskbox b{display:block;font-size:14.5px;line-height:1.4}.taskbox small{display:block;margin-top:4px;font-size:12.5px;color:#5b4a22}
-.how{margin:6px 0 0;font-size:12.5px;color:#5b4a22;background:#fff4d6;border-radius:8px;padding:6px 10px}
-.cluebox{margin:8px 0 0;font-size:13.5px}.cluebox span{display:block;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid rgba(30,35,37,.14)}
 .srcd{margin:10px 0 0;font-size:11.5px;color:var(--muted)}.srcd summary{cursor:pointer;width:max-content}
 .foot .lock{flex:1;text-align:right;font-size:12px;color:var(--muted);line-height:1.25}
-.choices{display:grid;gap:6px;margin:9px 0 0}.choices button{text-align:left;font-weight:400;font-size:14px;line-height:1.4;padding:9px 11px;display:flex;gap:9px;align-items:flex-start}
-.choices button .k{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(30,35,37,.4);display:grid;place-items:center;font-size:11.5px;font-weight:700}
-.choices button.sel{border-color:var(--mag);box-shadow:0 0 0 2px var(--mag) inset}.choices button.sel .k{background:#FF5E1A;color:#16191B;border-color:var(--mag)}
-.choices button.right{border-color:var(--ok);background:#e2f2e8}.choices button.right .k{background:var(--ok);color:#fff;border-color:var(--ok)}
-.choices button.wrong{border-color:var(--no);background:#f8e4e2}.choices button.wrong .k{background:var(--no);color:#fff;border-color:var(--no)}
-.picked{margin:9px 0 0;padding:8px 10px;border-radius:8px;border:1.5px dashed rgba(30,35,37,.35);font-size:13.5px}.picked b{font-family:"IBM Plex Mono",monospace}
-.verdict{margin:11px 0 0;font-size:15px;font-weight:700}.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
 .why{margin:6px 0 0;padding:8px 11px;border-radius:8px;background:#fff;border:1px solid rgba(30,35,37,.14);font-size:13.8px;line-height:1.5}.why b.lab{display:block;font-size:12.5px;color:var(--muted)}
 .why.bad{border-left:4px solid var(--no)}.why.ev{border-left:4px solid var(--mag)}.why.good{border-left:4px solid var(--ok)}
 .src{margin:9px 0 0;font-size:11.5px;color:var(--muted)}
@@ -84,15 +74,30 @@ button.link{background:none;border:0;padding:0;min-height:0;color:var(--blue);te
 .lessons{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.lessons button{width:100%;text-align:left;display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 10px;font-weight:400}
 .lessons .n{width:24px;height:24px;border-radius:50%;background:#dbe6ee;display:grid;place-items:center;font-size:12px;font-weight:700}.lessons .done .n{background:var(--ok);color:#fff}
 .lessons b{display:block;font-size:14px}.lessons small{color:var(--muted);font-size:11.5px}.lessons .pr{font-size:11.5px;color:var(--muted);white-space:nowrap}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.dots{display:flex;gap:2px;flex-wrap:wrap;margin:6px 0}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(30,35,37,.18)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--no)}.dots i.cur{background:#FF5E1A;outline:2px solid rgba(255,94,26,.3)}
-.qtext{font-size:15px!important;font-weight:700}
-@media (min-width:761px){body[data-mode=test].reading{--rw:min(800px,calc(100vw - 48px))}
-  body[data-mode=test].reading #veil{right:0;bottom:0;background:#C5D0D8}body[data-mode=test].reading #veil>div{display:none}
-  body[data-mode=test].reading #panel{left:calc(50vw - var(--rw) / 2);right:auto;width:var(--rw);top:calc(78px + env(safe-area-inset-top,0px));bottom:max(12px,calc(var(--dh) + 26px));padding:16px 22px 0}
-  body[data-mode=test].reading #dock{left:calc(50vw - var(--rw) / 2);width:var(--rw)}
-  body[data-mode=test].reading #panel .qtext{font-size:17px!important;line-height:1.5!important}}.qsrc{font-size:11.5px;color:var(--muted);margin:4px 0 0}
 #panel .score{font-size:44px;font-weight:700;line-height:1;margin:6px 0 2px}.bars{display:grid;gap:5px;margin:10px 0}.bars>div{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:12.5px;align-items:center}.bars>div>div:last-child{min-width:44px;white-space:nowrap;text-align:right}.bars span{display:block;height:7px;border-radius:4px;background:#d5dee5;position:relative;margin-top:2px}.bars span i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--teal)}
 .result-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.result-list li{padding:8px 10px;border-radius:8px;background:#fff;border:1px solid rgba(30,35,37,.14);font-size:13px}.result-list li b{display:block}
+/* ---------- the question card (assets/question.css) in this section ---------- */
+body:has(#panel .qc){--pw:min(480px,40vw)}
+.inrep{margin-top:14px;display:grid;gap:8px}.inrep .rep{margin:0;padding:9px 12px 10px;background:#F1F5F8;border:0;border-radius:8px}.inrep .raw{font-size:15px}
+/* what can be clicked looks like it */
+.tk[data-opt]:not(.on,.done,.right,.wrong,.ev){background:#fff!important;border:1.5px solid #8FA6B6!important;border-radius:6px;padding:1px 6px;cursor:pointer}
+.tk[data-opt]:hover{border-color:#1565A8!important;background:#EEF5FB!important}
+.raw:has(.tk[data-opt]){gap:6px}
+.ln[data-opt]:not(.right,.wrong){border:1.5px solid #8FA6B6;background:#fff;border-radius:7px;padding:4px 8px;margin:3px 0;cursor:pointer}
+.cell[data-opt]:not(.right,.wrong){background:#fff!important;border:1.5px solid #8FA6B6!important;border-radius:5px;cursor:pointer}
+.cell[data-opt]:hover{border-color:#1565A8!important;background:#EEF5FB!important}
+:is(.tk,.ln,.cell):is(.right,.wrong),.ln:is(.right,.wrong) .tk{color:#fff!important}
+#dockslot:empty,#dockslot2:empty{display:none}
+:is(.qc,#_#_#_) .dh{font-size:12.5px;color:var(--muted)}:is(.qc,#_#_#_) .pcap{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+@media (min-width:761px){
+  .qc :is(#dockslot,#dockslot2) #dock{position:static;width:auto;height:auto;display:block;padding:0;margin:14px 0 0;border:0;box-shadow:none;background:none;overflow:visible}
+  .qc :is(#dockslot,#dockslot2) #dock .col{overflow:visible}
+  /* figures and no picture: they stand in the picture's room, as large as it is */
+  #panel.qc-panel:not(.qc-mid){bottom:auto;max-height:calc(100vh - 22px)}
+  body.figs:has(.qc-panel) #dock{grid-template-columns:minmax(0,1fr);height:auto;max-height:calc(100vh - 100px);bottom:auto;top:78px;overflow:auto}
+  body.figs:has(.qc-panel) #dock svg.fig{max-height:56vh}
+  body.figs:has(.qc-panel) #veil{right:0;bottom:0}body.figs:has(.qc-panel) #veil>div{display:none}
+}
 /* ---------- the report desk ---------- */
 #dock{left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100vw - var(--pw) - 52px);height:var(--dh);z-index:5;padding:9px 12px 10px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:12px;overflow:hidden}
 #dock.one{grid-template-columns:minmax(0,1fr)}
@@ -170,6 +175,7 @@ table.ap td.g{color:var(--ok);font-weight:700}table.ap td.b{color:var(--no);font
   body[data-mode=start] #stage,body[data-mode=start] #over{height:100%}
   #title{top:6px;left:6px;padding:3px 7px 4px;max-width:calc(100vw - 12px);gap:4px 8px}#title h1{display:none}#title p{margin:0;font-size:12px}#title .sec{display:none}#views button{min-height:28px;padding:2px 8px}
   #panel{left:0;right:0;top:var(--sh);bottom:0;width:auto;border-radius:8px 8px 0 0;padding:11px 13px 0}
+  :is(#panel.qc-panel,#_#_#_#_){max-height:none!important}#title:has(#views button){flex-wrap:wrap}#title:has(#views button) #views{flex:1 0 100%;display:flex;gap:5px}#title #views button{flex:1}.raw .ln .tk{padding:1px 4px}body.figs:has(.qc-panel){--sh:62px}body.figs:has(.qc-panel) #veil>div,body.reading #veil>div{display:none}
   .foot{margin:12px -13px 0;padding:8px 13px calc(9px + env(safe-area-inset-bottom,0px))}
   #dock{position:static;width:auto;height:auto;display:block;padding:0;margin:10px 0 0;border:0;box-shadow:none;background:none;overflow:visible}#dock .col{overflow:visible;margin-bottom:8px}
   .mk>span{font-size:10px;padding:1px 4px}.raw{font-size:13px}.mk.lm i{display:none}
@@ -201,21 +207,11 @@ html .steps i{background:rgba(16,44,68,0.128)}
 html .tag-k{background:rgba(16,44,68,0.08);color:var(--ink)}
 html .tag-k.worked{background:rgba(11,107,122,0.16);color:#0B6B7A}html .tag-k.guided{background:rgba(232,160,0,0.16);color:#7A5600}html .tag-k.fresh{background:rgba(255,94,26,0.16);color:#BF3E00}html .tag-k.try{background:rgba(106,63,160,0.16);color:#6A3FA0}
 html .def{background:rgba(11,107,122,0.1)}
-html .checks li{background:rgba(16,44,68,0.04)}
-html .checks li::before{border-color:#1565A8}
-html .checks li.done{background:rgba(21,122,67,0.1)}
 html .seg button[aria-pressed=true]{background:#14181B;color:#FFFFFF;border-color:#14181B}
 html .note,html .why,html .cluebox span,html .two div,html .result-list li{background:rgba(16,44,68,0.04);border-color:var(--line)}
 html .note b.mvfr{color:#1565A8}html .note b.ifr{color:#B3261E}html .note b.lifr{color:#A8236E}
-html .how{background:rgba(232,160,0,0.1);color:#7A5600}
-html .choices button .k{border-color:rgba(20,36,52,0.367)}
-html .choices button.sel .k,html .choices button.right .k,html .choices button.wrong .k{color:#FFFFFF}
-html .choices button.right{background:rgba(21,122,67,0.12)}
-html .choices button.wrong{background:rgba(179,38,30,0.12)}
-html .picked{border-color:rgba(20,36,52,0.315)}
 html .lessons .n{background:rgba(16,44,68,0.08)}
 html .lessons .done .n{color:#FFFFFF}
-html .dots i.cur{outline-color:rgba(255,94,26,0.4)}
 html .bars span{background:rgba(16,44,68,0.096)}
 html .tabs button[aria-selected=true]{background:#14181B;color:#FFFFFF;border-color:#14181B}
 html .tabs button.has-ev::after{box-shadow:0 0 0 1.5px #FFFFFF}

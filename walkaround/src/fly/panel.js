@@ -5,6 +5,7 @@ const D = Math.PI / 180, F = 'Archivo, Arial, sans-serif', clamp = (v, a, b) => 
 export const ORDER = ['asi', 'ai', 'alt', 'tc', 'hi', 'vsi'], NAME = { asi: 'Airspeed', ai: 'Attitude', alt: 'Altimeter', tc: 'Turn coordinator', hi: 'Heading', vsi: 'Vertical speed' };
 // airspeed 40..180 kt around the dial (the arcs of the Cessna 172S: white 40-85, green 48-129, yellow 129-163, red line 163)
 const AS = [[0, 0], [40, 30], [60, 76], [80, 128], [100, 178], [120, 220], [140, 255], [160, 288], [180, 318]], asA = (v) => { let i = 1; while (i < AS.length - 1 && AS[i][0] < v) i++; const a = AS[i - 1], b = AS[i]; return a[1] + (b[1] - a[1]) * clamp((v - a[0]) / (b[0] - a[0]), 0, 1.05); };
+export { asA }; // where a speed stands on the airspeed indicator, in degrees
 
 export function gaugeAt(g, k, cx, cy, r, q, { ring, dim, fail } = {}) {
   const at = (a, d) => [cx + Math.sin(a * D) * d * r, cy - Math.cos(a * D) * d * r], line = (a, d0, d1, w = .02, c = '#fff') => { g.strokeStyle = c; g.lineWidth = w * r; g.beginPath(); g.moveTo(...at(a, d0)); g.lineTo(...at(a, d1)); g.stroke(); }, arc = (a, b, d, w, c) => { g.strokeStyle = c; g.lineWidth = w * r; g.beginPath(); g.arc(cx, cy, d * r, (a - 90) * D, (b - 90) * D); g.stroke(); }, txt = (s, x, y, z, c = '#fff', w = 700, al = 'center') => { g.fillStyle = c; g.font = `${w} ${z * r}px ${F}`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); }, num = (s, a, d, z) => { const p = at(a, d); txt(s, p[0], p[1], z); };

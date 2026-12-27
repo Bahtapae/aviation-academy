@@ -10,7 +10,7 @@
 //   keysq    what the hands and feet do. rows: [{ k: 'yoke' | 'rudder' | 'power' | 'brake' | 'flaps' | 'eyes', t, text, now: [a, b] }]
 import { ease, seg, lerp } from './anim.js';
 import { esc, vis, span } from './wbcards.js';
-import { draw, gaugeAt, ORDER } from '../../fly/panel.js';
+import { draw, gaugeAt, asA, ORDER } from '../../fly/panel.js';
 import { HUD } from '../../fly/readout.js';
 
 const HOT = '#FF5E1A', TONES = { hot: HOT, blue: '#1D5FA8', ok: '#1E7A46', no: '#C62A1F', ink: '#14181B', gold: '#B86E00' }, tone = (c) => TONES[c] || c || HOT;
@@ -24,7 +24,9 @@ function panel(c, body, X) {
 }
 function gauge(c, body, X) {
   const w = c.box[2], P = paper(body, w, w), cx = w / 2, r = w * .44; let k = '', n = 0;
-  const up = (t) => { const q = X.w3.q, s = JSON.stringify([q.ias, q.pitch, q.bank, q.alt, q.vs, q.hdg, q.turn, q.slip].map((v) => +v.toFixed(2))) + (c.ring ? now([{ t: c.ring, k: 1 }], t) : ''); if (s === k) return; k = s; n++; P.clean(); gaugeAt(P.g, c.k, cx, cx, r, q, { ring: c.ring && now([{ t: c.ring, k: 1 }], t) }); };
+  // a mark: an arrow on the rim that points at one speed (airspeed indicator only)
+  const M = c.k === 'asi' ? (c.marks || []).map((m) => ({ ...m, s: span(m.t) })) : [], mark = (m, o) => { if (o <= 0) return; const g = P.g; g.save(); g.globalAlpha = o; g.translate(cx, cx); g.rotate(asA(m.v) * Math.PI / 180); g.fillStyle = tone(m.tone); g.strokeStyle = '#fff'; g.lineWidth = r * .022; g.lineJoin = 'round'; g.beginPath(); g.moveTo(0, -r * .86); g.lineTo(-r * .095, -r * 1.1); g.lineTo(r * .095, -r * 1.1); g.closePath(); g.fill(); g.stroke(); g.restore(); };
+  const up = (t) => { const q = X.w3.q, s = JSON.stringify([q.ias, q.pitch, q.bank, q.alt, q.vs, q.hdg, q.turn, q.slip].map((v) => +v.toFixed(2))) + (c.ring ? now([{ t: c.ring, k: 1 }], t) : '') + M.map((m) => vis(t, m.s[0], m.s[1], .3).toFixed(2)); if (s === k) return; k = s; n++; P.clean(); gaugeAt(P.g, c.k, cx, cx, r, q, { ring: c.ring && now([{ t: c.ring, k: 1 }], t) }); for (const m of M) mark(m, vis(t, m.s[0], m.s[1], .3)); };
   up.sig = () => c.type + c.k + n; return up;
 }
 function hud(c, body, X) {

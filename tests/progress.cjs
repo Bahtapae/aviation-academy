@@ -3,6 +3,8 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.vtt': 'text/vtt' };
 const res = [], ok = (c, m, x = '') => { res.push(!!c); if (!c || process.env.V) console.log((c ? 'ok   ' : 'FAIL ') + m + (c ? '' : '  got: ' + x)); };
+// how many weather videos are published now
+const WX = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/weather/videos/index.json'), 'utf8')).modules.flatMap((m) => m.videos).filter((v) => v.status === 'ready').length;
 const k = (id) => `aviation-academy-${id}-v1`, caps = (right) => Object.fromEntries([1, 2, 3, 4].map((n) => ['cap-' + n, { best: { score: right, total: 20 } }]));
 // each section's test at a share of the questions, saved the way its lesson saves it
 const TEST = {
@@ -27,8 +29,8 @@ const IDS = Object.keys(TEST), all = (r, but = []) => Object.fromEntries(IDS.fil
     await as({}, ''); await has('.start-btn', /^Start section 1$/, 'a new student starts with Section 1'); ok(await p.locator('.watch-band #home-video').count() === 1, `${T} a video on the front page`); ok(await p.locator('.sec-card.done').count() === 0, `${T} nothing is finished yet`);
     // Section 1 half done; then videos of Section 2 only
     await as(Object.fromEntries([TEST.becoming(1)]), ''); await has('.start-card', /Your next section: Section 2 of 12.*Start section 2/, 'after Section 1 comes Section 2'); await has('[data-sec=becoming]', /Complete: best test 50 of 50/, 'Section 1 shows as complete');
-    await as({ 'aviation-academy-weather-videos-v1': { watched: { 'wx-1-v1': 1, 'wx-1-v2': 1 }, last: 'wx-1-v2' } }, ''); await has('[data-sec=weather]', /2 of 25 videos/, 'watched videos show on the front page');
-    await p.goto('http://site.test/course/weather/'); await p.waitForSelector('.step3'); await has('.step3[data-step=watch]', /2 of 25 videos watched.*Continue watching/, 'and on the section page');
+    await as({ 'aviation-academy-weather-videos-v1': { watched: { 'wx-1-v1': 1, 'wx-1-v2': 1 }, last: 'wx-1-v2' } }, ''); await has('[data-sec=weather]', new RegExp(`2 of ${WX} videos`), 'watched videos show on the front page');
+    await p.goto('http://site.test/course/weather/'); await p.waitForSelector('.step3'); await has('.step3[data-step=watch]', new RegExp(`2 of ${WX} videos watched.*Continue watching`), 'and on the section page');
     // failed, just failed, just passed
     for (const id of IDS) {
       await as(Object.fromEntries([TEST[id](0.4)]), `course/${id}/`); await has('.step3[data-step=test]', /(Try again|try again|Not passed|You need|Each needs 70)/, `${id}: 40 percent is not a pass`); ok(await p.locator('.sec-done, .sec-st.done').count() === 0, `${T} ${id}: not shown as finished after 40 percent`);

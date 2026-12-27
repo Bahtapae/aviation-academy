@@ -14,7 +14,7 @@
   {
    "kind": "SCENE",
    "chapter": "The wrong runway",
-   "about": "A drawing: two runways begin close together, a long one named 22 and a short one named 26; an arrow goes to the short one",
+   "about": "A drawing: two runways begin close together, north is up, a long one named 22 and a short one named 26; an arrow goes to the short one",
    "demo": "rxf",
    "cfg": {
     "flat": "sky",
@@ -26,7 +26,7 @@
        0.05,
        "@end"
       ],
-      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A9C686\"/><path d=\"M0 760L620 1080H0ZM1500 0H1920V420ZM0 0H520L0 330Z\" fill=\"#9BBB77\"/><path d=\"M1240 1080L1920 700V1080Z\" fill=\"#C9C489\"/><g transform=\"rotate(38 700 880)\"><rect x=\"664\" y=\"140\" width=\"72\" height=\"760\" fill=\"#3A4247\"/><text x=\"700\" y=\"880\" text-anchor=\"middle\" style=\"font:800 54px Archivo;fill:#fff\">22</text></g><g transform=\"rotate(78 830 850)\"><rect x=\"800\" y=\"420\" width=\"60\" height=\"450\" fill=\"#3A4247\"/><text x=\"830\" y=\"852\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#fff\">26</text></g>"
+      "svg": "<rect width=\"1920\" height=\"1080\" fill=\"#A9C686\"/><path d=\"M0 760L620 1080H0ZM1500 0H1920V420ZM0 0H520L0 330Z\" fill=\"#9BBB77\"/><path d=\"M1240 1080L1920 700V1080Z\" fill=\"#C9C489\"/><g transform=\"translate(250 190)\"><path d=\"M0 90V-60M-26 -30L0 -66L26 -30\" stroke=\"#1d2427\" stroke-width=\"10\" fill=\"none\" stroke-linejoin=\"round\"/><text y=\"140\" text-anchor=\"middle\" style=\"font:800 44px Archivo;fill:#1d2427\">N</text></g><g transform=\"rotate(180 960 590)\"><g transform=\"rotate(38 700 880)\"><rect x=\"664\" y=\"140\" width=\"72\" height=\"760\" fill=\"#3A4247\"/><text x=\"700\" y=\"880\" text-anchor=\"middle\" style=\"font:800 54px Archivo;fill:#fff\">22</text></g><g transform=\"rotate(78 830 850)\"><rect x=\"800\" y=\"420\" width=\"60\" height=\"450\" fill=\"#3A4247\"/><text x=\"830\" y=\"852\" text-anchor=\"middle\" style=\"font:800 46px Archivo;fill:#fff\">26</text></g></g>"
      },
      {
       "type": "html",
@@ -34,7 +34,7 @@
        "@a1>In {2006|two thousand six}, an airliner was cleared for takeoff on runway ~{22|twenty-two}. But-0.06",
        "@end"
       ],
-      "svg": "<path d=\"M860 838L1180 770\" stroke=\"#FF5E1A\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M1245 756L1168 726L1188 812Z\" fill=\"#FF5E1A\"/>"
+      "svg": "<path d=\"M1060 342L740 410\" stroke=\"#FF5E1A\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M675 424L752 454L732 368Z\" fill=\"#FF5E1A\"/>"
      }
     ],
     "words": [
@@ -46,7 +46,7 @@
       "text": "Cleared: runway 22",
       "xy": [
        1400,
-       230
+       720
       ],
       "kind": "big",
       "fs": 60
@@ -59,7 +59,7 @@
       "text": "Lined up: runway 26",
       "xy": [
        1400,
-       230
+       720
       ],
       "kind": "big hot",
       "fs": 60
@@ -312,7 +312,12 @@
      ],
      "yaw": 6,
      "pitch": -13,
-     "hfov": 72
+     "hfov": 72,
+     "eye": [
+      0.12,
+      -0.13,
+      0
+     ]
     },
     "planes": {},
     "cams": [
@@ -320,7 +325,7 @@
       "t0": "@e1>Look three, inside:-0.56",
       "t1": "@e1>Look three, inside:+0.84",
       "yaw": 3,
-      "pitch": -35,
+      "pitch": -31,
       "hfov": 27
      }
     ],
@@ -331,7 +336,7 @@
        "@e1>Look three, inside: your heading. Runway ~{18|eighteen} means about {180|one hundred eighty} degrees.-0.06",
        "@end"
       ],
-      "svg": "<circle cx=\"639\" cy=\"684\" r=\"238\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\" opacity=\".85\"/><circle cx=\"639\" cy=\"684\" r=\"238\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
+      "svg": "<circle cx=\"592\" cy=\"738\" r=\"292\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\" opacity=\".85\"/><circle cx=\"592\" cy=\"738\" r=\"292\" fill=\"none\" stroke=\"#FF5E1A\" stroke-width=\"12\"/>"
      }
     ],
     "words": [

@@ -375,7 +375,7 @@ async function failCase(mode, name) {
     await p.waitForSelector('#fb3d:not([hidden])', { timeout: 30000 });
     await p.waitForSelector('#bstart [data-mode=test]', { state: 'visible', timeout: 60000 });
     await p.click('#bstart [data-mode=test]');
-    for (let k = 0; k < 2; k++) { await p.waitForSelector('#panel .qtext'); const st = await p.evaluate(() => __c172.basics.state); const a = await p.evaluate((id) => __c172.PARTS.find((x) => x.id === id).q.answer, st.card); await p.click(`#panel [data-c="${a}"]`); await p.click('#panel [data-next]'); }
+    for (let k = 0; k < 2; k++) { await p.waitForSelector('#panel [data-c]'); const st = await p.evaluate(() => __c172.basics.state); const a = await p.evaluate((id) => __c172.PARTS.find((x) => x.id === id).q.answer, st.card); await p.click(`#panel [data-c="${a}"]`); await p.click('#panel [data-next]'); }
     await p.evaluate(() => sessionStorage.removeItem('nogl'));   // the browser can draw 3D again
     const nav = p.waitForNavigation({ timeout: 30000 });
     await p.click('#fb3d .fb3d-retry'); await nav;

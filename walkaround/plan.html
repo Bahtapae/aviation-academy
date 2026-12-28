@@ -123,7 +123,7 @@ dialog#src::backdrop{background:rgba(255,255,255,0.82)}
   body{--head:48px}
   #app{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}
   #top{gap:8px;padding:6px 10px}#top h1{font-size:16px}#top .kick{display:none}#top .scn span.long{display:none}
-  @media (max-width:520px){#top .scn{display:none}}
+  @media (max-width:520px){#top .scn{display:none}#top .theme-btn{margin-left:auto}}
   #notice{font-size:11.5px;min-height:26px}
   #rail{grid-column:1;grid-row:2;flex-direction:row;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;padding:7px 10px;border-right:0;border-bottom:1px solid var(--line)}
   #rail>*{flex:none}:is(#steps,#more){display:flex;gap:2px}:is(#steps,#more) li{flex:none}:is(#steps,#more) a{padding:3px}:is(#steps,#more) .n{width:30px;height:30px;font-size:13px}
@@ -144,6 +144,7 @@ dialog#src::backdrop{background:rgba(255,255,255,0.82)}
     <div id="top">
       <a class="back" href="../course/planning/">Course</a><span class="kick">Section 11</span><h1>Plan a complete flight</h1>
       <div class="scn" aria-label="Scenario"><span class="dot" aria-hidden="true"></span><span class="long">Practice:</span> <b id="scn-name">Tekamah to Sioux City</b></div>
+      <button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button>
     </div>
     <div id="notice" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9.5v5M12 17v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Training only. Not for actual flight planning or navigation.</span></div>
   </header>

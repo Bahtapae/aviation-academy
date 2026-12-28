@@ -9,7 +9,7 @@
    COLOUR sky and ramp from the scene; charcoal panels, white paper, orange #FF5E1A for the one action, blue #1D5FA8 support
    TYPE "Archivo" (the cockpit-display face) for every label
    LAYOUT scene fills the window; title placard top left, two tools top right, one hint at the bottom centre; seated tools bottom centre */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.88)}
+:root{--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.88)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#C9D9E4;color:var(--ink);font:15px/1.45 "Archivo",system-ui,sans-serif;overflow:hidden}
@@ -68,7 +68,7 @@ kbd{font:inherit;font-size:12px;font-weight:700;display:inline-block;min-width:2
 <div id="stage" role="region" aria-label="3D view of a Cessna 172S on the ramp"></div>
 <div id="title" class="placard"><h1>Cessna 172S</h1><p>Walk up, open the door, climb in.</p></div>
 
-<div id="tools"><button id="quality">Quality: Sharp</button><button id="fullscreen">Full screen</button><button id="sound" aria-pressed="false">Sound on</button><button id="reset">Back to the door</button></div>
+<div id="tools"><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button><button id="quality">Quality: Sharp</button><button id="fullscreen">Full screen</button><button id="sound" aria-pressed="false">Sound on</button><button id="reset">Back to the door</button></div>
 <div id="hint" class="placard" role="status"></div>
 <div id="spots" role="group" aria-label="Fly to a spot"><button id="getin2" class="primary" hidden>Get in</button><button id="cowlbtn">Open the cowling</button><button id="partsbtn" hidden>Engine parts</button><span>Fly to</span><button data-spot="door">Door</button><button data-spot="nose">Nose</button><button data-spot="nosegear">Nose gear</button><button data-spot="wheel">Main wheel</button><button data-spot="wing">Wing</button><button data-spot="tail">Tail</button><button data-spot="engine">Engine</button><button data-spot="whole">Whole plane</button></div>
 <aside id="card" class="placard" hidden aria-live="polite"><button class="close" aria-label="Close">Close</button><h2></h2><p class="what"></p><p class="check"><b>On preflight</b><span></span></p></aside>

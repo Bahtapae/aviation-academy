@@ -6,7 +6,7 @@
 /* Section 4, Aircraft Systems and Manuals. Same voice and placards as Sections 2 and 3: the airplane fills the window,
    one panel on the right (a bottom sheet on a phone) holds the lesson or the question, the schematic card sits beside
    the airplane, and the handbook opens as a drawer over the panel. Nothing covers the airplane. */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.92);--muted:#46525B;--ok:#1E7A46;--no:#B3261E;
+:root{--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.92);--muted:#46525B;--ok:#1E7A46;--no:#B3261E;
   --lift:#1D5FA8;--weight:#3B4449;--thrust:#D94A0C;--drag:#C25E0C;--par:#7A4DB3;--ind:#C25E0C;--rw:#0E7C86;--chord:#1E2326;--path:#D94A0C;--hor:#5B7A2E}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -396,7 +396,7 @@ html .pred{background:rgba(16,44,68,0.048)}
 html .watch{background:rgba(255,94,26,0.1)}
 html .know{background:rgba(21,122,67,0.09)}
 html .oral{background:rgba(21,101,168,0.1)}
-html .stage-tag{color:#fff}html .stage-tag.try{color:#14181B}
+html .stage-tag{color:#fff}html .stage-tag.try{color:#14181B/*dark:keep*/}html .stage-tag:not(.try){color:#fff/*dark:#14181B*/}
 html button.primary:disabled{background:#DFE6EA;border-color:#DFE6EA;color:var(--muted)}
 html .g{background:rgba(255,255,255,0.85);border-color:var(--line)}
 html .g.alert{background:rgba(179,38,30,0.16)}
@@ -432,7 +432,7 @@ html .sys-fb .fbpic figcaption{background:rgba(255,255,255,0.9);color:var(--ink)
 <canvas id="dissolve" hidden aria-hidden="true"></canvas>
 <div id="labels" aria-hidden="true"></div>
 <div id="pip" hidden aria-hidden="true"><span></span></div>
-<header id="title" class="placard"><a class="crs" href="../course/systems/" aria-label="Back to the course">Course</a><h1>Aircraft Systems and Manuals</h1><p>Section 4 · <a href="../course/systems/">Back to the course</a></p><button id="seatbtn" type="button" aria-pressed="false">Pilot seat</button></header>
+<header id="title" class="placard"><a class="crs" href="../course/systems/" aria-label="Back to the course">Course</a><h1>Aircraft Systems and Manuals</h1><p>Section 4 · <a href="../course/systems/">Back to the course</a></p><button id="seatbtn" type="button" aria-pressed="false">Pilot seat</button><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></header>
 <div id="diagram" class="placard paper" hidden></div>
 <section id="start" class="placard" hidden aria-labelledby="start-h"></section>
 <aside id="panel" class="placard" hidden aria-live="polite"></aside>

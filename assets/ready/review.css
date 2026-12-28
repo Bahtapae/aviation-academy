@@ -1,8 +1,9 @@
+/* made by scripts/build-css.mjs from styles/review.css: do not edit by hand */
 /* The page for a flight instructor who checks the course (for-instructors/). It uses the tabs and the figures of ready.css. */
 @import url(ready.css);
 .rv-know { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); padding: 24px 0 30px; border-top: 1px solid var(--line); }
 .rv-know h2 { margin: 0 0 8px; font-size: 1.22rem; } .rv-know ol, .rv-know ul { margin: 0; padding-left: 1.15em; } .rv-know li { margin: 0 0 8px; } .rv-know p { margin: 0 0 8px; }
-.rv-top { position: sticky; top: 60px; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 8px 0; margin-bottom: 18px; }
+.rv-top { position: sticky; top: 60px; z-index: 5; background: #fff;background:light-dark(#fff,#1c1f22); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 8px 0; margin-bottom: 18px; }
 .rv-top .rd-tabs { margin: 0; border: 0; padding: 0; } .rv-top p { margin: 0; color: var(--muted); font-size: .95rem; }
 .rv-p { max-width: 74ch; } #review h2 { margin: 6px 0 4px; } #review h3 { margin: 28px 0 8px; } #review h4 { margin: 18px 0 0; font-size: 1rem; }
 .rv-g { border-top: 1px solid var(--line); } .rv-g:last-of-type { border-bottom: 1px solid var(--line); }
@@ -14,10 +15,10 @@
 .rv-i.is-ok { border-left-color: var(--green); } .rv-i.is-no { border-left-color: var(--red); } .rv-i.is-again { border-left-color: var(--orange); }
 .rv-t { max-width: 78ch; overflow-wrap: anywhere; min-width: 0; } .rv-t p { margin: 0 0 6px; } .rv-t p:last-child { margin: 0; }
 .rv-s { font-size: .92rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 16px; } .rv-s a { color: var(--blue); } .rv-s .rv-go { color: var(--magenta); }
-.rv-m { display: flex; align-items: flex-start; gap: 6px; } .rv-m button { font: 600 .95rem/1 var(--ui); min-height: 40px; padding: 0 12px; border: 1px solid #A9B4BA; background: #fff; color: var(--ink); border-radius: 6px; cursor: pointer; white-space: nowrap; }
-.rv-m button:hover { background: var(--surface-2); } .rv-m [aria-pressed=true][data-mark=ok] { background: var(--green); border-color: var(--green); color: #fff; }
-.rv-m [aria-pressed=true][data-mark=no] { background: var(--red); border-color: var(--red); color: #fff; } .rv-m [aria-pressed=true][data-mark=again] { background: var(--orange); border-color: var(--orange); }
-.rv-n, .rv-f { display: block; grid-column: 1 / -1; font-weight: 600; font-size: .95rem; margin: 4px 0; } .rv-n textarea, .rv-f textarea, .rv-f input { display: block; width: 100%; max-width: 78ch; margin-top: 4px; padding: 9px 11px; font: 500 1rem/1.45 var(--ui); color: var(--ink); background: #fff; border: 1px solid #7E8B93; border-radius: 6px; }
+.rv-m { display: flex; align-items: flex-start; gap: 6px; } .rv-m button { font: 600 .95rem/1 var(--ui); min-height: 40px; padding: 0 12px; border: 1px solid #A9B4BA;border:1px solid light-dark(#A9B4BA,#5d6367); background: #fff;background:light-dark(#fff,#1c1f22); color: var(--ink); border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.rv-m button:hover { background: var(--surface-2); } .rv-m [aria-pressed=true][data-mark=ok] { background: var(--green); border-color: var(--green); color: #fff;color:light-dark(#fff,#14181B); }
+.rv-m [aria-pressed=true][data-mark=no] { background: var(--red); border-color: var(--red); color: #fff;color:light-dark(#fff,#14181B); } .rv-m [aria-pressed=true][data-mark=again] { background: var(--orange); border-color: var(--orange); }
+.rv-n, .rv-f { display: block; grid-column: 1 / -1; font-weight: 600; font-size: .95rem; margin: 4px 0; } .rv-n textarea, .rv-f textarea, .rv-f input { display: block; width: 100%; max-width: 78ch; margin-top: 4px; padding: 9px 11px; font: 500 1rem/1.45 var(--ui); color: var(--ink); background: #fff;background:light-dark(#fff,#1c1f22); border: 1px solid #7E8B93;border:1px solid light-dark(#7E8B93,#7b8185); border-radius: 6px; }
 .rv-f { margin: 16px 0; } .rv-c { list-style: none; margin: 8px 0; padding: 0; } .rv-c li { display: grid; grid-template-columns: 24px 1fr; gap: 6px; padding: 5px 10px; border-radius: 6px; } .rv-c .yes { background: var(--green-bg); } .rv-c small { display: block; color: var(--muted); font-size: .93rem; }
 .rv-d { white-space: pre-wrap; font: 500 .95rem/1.5 ui-monospace, Consolas, monospace; background: var(--surface-2); padding: 10px 12px; border-radius: 6px; overflow-x: auto; }
 .rv-y, .rv-e { font-size: .96rem; color: var(--muted); } .rv-a { font-weight: 650; } .rv-pt { margin: 4px 0 8px; padding-left: 1.15em; }

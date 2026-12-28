@@ -35,8 +35,9 @@ async function grab(url, w, h, ss, fn) {
 (async () => {
   if (what.has('stage') || what.has('shots')) {
     // the opening view for a wide screen (about square) and for a phone (wider than tall); shots: every section's pose (proofs)
-    const jobs = what.has('stage') ? [['stage-wide', 2000, 1100, 'home', 0.02], ['stage-phone', 900, 1500, 'home', -0.03]] : [];
-    if (what.has('shots')) for (const id of ['home', 'controls', 'flaps', 'engine', 'night']) jobs.push(['shot-' + id, 900, 900, id]);
+    // each by day and by night (the dark look)
+    const jobs = what.has('stage') ? [['stage-wide', 2000, 1100, 'home', 0.02], ['stage-phone', 900, 1500, 'home', -0.1], ['stage-wide-night', 2000, 1100, 'night', 0.02], ['stage-phone-night', 900, 1500, 'night', -0.1]] : [];
+    if (what.has('shots')) for (const id of ['home', 'night']) jobs.push(['shot-' + id, 900, 900, id]);
     for (const [name, w, h, shot, lift = 0] of jobs) {
       if (ONLY && !ONLY.has(name) && !ONLY.has(shot)) continue;
       const ss = PROOF ? 1 : 1.5, t0 = Date.now();

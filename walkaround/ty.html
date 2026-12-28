@@ -7,7 +7,7 @@
    On touch screens the yoke pad and the throttle are at the two bottom corners. Stage 2: the walkaround panels.
    Stage 3: the dispatch sheet, the airport diagram panel (left, over the guide), Practice and Checkride.
    Stage 4: the debrief (six results, the timeline of key moments, practise next) and resuming an interrupted flight. */
-:root{color-scheme:light;--ink:#14181B;--mut:#4E5A63;--glass:rgba(255,255,255,.95);--glass2:rgba(255,255,255,.98);--line:rgba(20,36,52,.2);--amber:#7A5600;--green:#157A43;--red:#B3261E;--blue:#1565A8;--mag:#BF3E00;--sock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 64 40'%3E%3Cpath fill='none' stroke='%2314181B' stroke-width='4' stroke-linecap='round' d='M4 3v35'/%3E%3Cpath fill='%23FF5E1A' d='M7 4l13 1.7v15.6L7 23zM33 7.4l12 1.6v9L33 19.6z'/%3E%3Cpath fill='%23fff' stroke='%2314181B' stroke-opacity='.22' d='M20 5.7l13 1.7v12.2l-13 1.7zM45 9l11 1.4v5.8L45 18z'/%3E%3C/svg%3E")}
+:root{--ink:#14181B;--mut:#4E5A63;--glass:rgba(255,255,255,.95);--glass2:rgba(255,255,255,.98);--line:rgba(20,36,52,.2);--amber:#7A5600;--green:#157A43;--red:#B3261E;--blue:#1565A8;--mag:#BF3E00;--sock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 64 40'%3E%3Cpath fill='none' stroke='%2314181B' stroke-width='4' stroke-linecap='round' d='M4 3v35'/%3E%3Cpath fill='%23FF5E1A' d='M7 4l13 1.7v15.6L7 23zM33 7.4l12 1.6v9L33 19.6z'/%3E%3Cpath fill='%23fff' stroke='%2314181B' stroke-opacity='.22' d='M20 5.7l13 1.7v12.2l-13 1.7zM45 9l11 1.4v5.8L45 18z'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#EDF4F9;color:var(--ink);font:14px/1.4 "Archivo",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -21,6 +21,7 @@ a{color:var(--blue)}kbd{font:12px "IBM Plex Mono",monospace;background:rgba(16,4
 #veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#EDF4F9;text-align:center;padding:20px}#veil b{display:block;font-size:17px;margin-bottom:6px}
 /* top bar */
 #top{position:fixed;left:10px;top:10px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 230px)}
+#top .theme-btn.theme-btn.theme-btn{background:var(--glass);border:1px solid var(--line);color:var(--ink)}
 #top .tag{padding:6px 10px;font-weight:700}#top .tag small{font-weight:400;color:var(--mut);margin-left:6px}
 /* the guide: one step of the lap at a time */
 #guide{position:fixed;left:10px;top:52px;z-index:4;width:min(330px,calc(100vw - 210px));padding:10px 12px}
@@ -79,7 +80,7 @@ ol.checks .st{font-style:normal;font-weight:700}.st.todo{color:var(--mut)}.st.ok
 #insp{position:fixed;right:10px;top:10px;z-index:6;width:min(400px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;padding:10px 14px 14px}
 #insp .ih{display:flex;align-items:center;gap:8px}#insp h2{margin:0;font-size:17px;flex:1}#insp .x{padding:2px 9px}
 #insp .where{margin:2px 0 6px;color:var(--mut);font-size:12.5px}#insp .poh{font-size:12.5px;margin:0 0 8px;padding:5px 8px;border-left:3px solid var(--blue);background:rgba(21,101,168,0.08)}
-#insp .ev svg{display:block;width:100%;height:auto;border-radius:8px}.evwait{aspect-ratio:340/210;display:grid;place-items:center;background:#FFFFFF;border-radius:8px;color:var(--mut);font-size:13px}
+#insp .ev{color-scheme:light}#insp .ev svg{display:block;width:100%;height:auto;border-radius:8px}.evwait{aspect-ratio:340/210;display:grid;place-items:center;background:#FFFFFF;border-radius:8px;color:var(--mut);font-size:13px}
 #insp .exam{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#insp .note2{margin:4px 0;color:var(--amber);font-size:13px}#insp .facts{font-size:12.5px;color:var(--mut);margin:6px 0}
 #insp .dec{display:grid;gap:6px;margin-top:8px}#insp .dec button{text-align:left}#insp .dec button:disabled{opacity:.45;cursor:default}#insp .dec .sub{margin:0;font-size:12px}
 #insp .ifb p{margin:8px 0 0;font-size:13px;padding:6px 8px;border-radius:6px;background:rgba(16,44,68,0.048)}#insp .ifb p.good{border-left:3px solid var(--green)}#insp .ifb p.bad{border-left:3px solid var(--red)}#insp .ifb p.mid{border-left:3px solid var(--amber)}#insp .ifb p.sub{border:0;background:none;color:var(--mut);padding:2px 0}
@@ -127,7 +128,7 @@ table.disp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}t
 .mono{font-family:"IBM Plex Mono",monospace}
 ul.sumlist{margin:6px 0;padding-left:20px}ul.sumlist li{margin:3px 0}
 .starts.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-#top button[aria-pressed=true]{border-color:#14181B;background:#14181B;color:#FFFFFF}
+#top button[aria-pressed=true]:not(.theme-btn){border-color:#14181B;background:#14181B;color:#FFFFFF}
 /* Checkride (simulated assessment): no teaching overlays; the diagram and the checklists stay */
 body[data-mode=checkride] #cue,body[data-mode=checkride] #rfb,body[data-mode=checkride] .gnav #gprev,body[data-mode=checkride] .gnav #gnext{display:none}
 body[data-mode=checkride] #gp{display:block;color:var(--mut);font-size:12px}
@@ -199,7 +200,7 @@ svg.side,svg.pmap{display:block;width:100%;height:auto;border-radius:8px}svg.pma
   #toasts{top:auto;bottom:60px;width:min(420px,calc(100vw - 420px))}
 }
 /* studio look (2026-12-11): the page was already dark; the start card gets the cover the course uses for this page, and the headings the site's display type */
-.ty-cover{display:block;margin:-18px -20px 14px;aspect-ratio:16/6;overflow:hidden;border-radius:8px 8px 0 0;position:relative;background:#FF8A4C}
+.ty-cover{display:block;margin:-18px -20px 14px;aspect-ratio:16/6;overflow:hidden;border-radius:8px 8px 0 0;position:relative;background:#FF8A4C/*dark:#74371A*/}
 .ty-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 .ty-kick{display:block;margin:0 0 4px;font:700 12.5px/1.3 "Archivo",system-ui,sans-serif;color:var(--mut)}
 .card h1{font-weight:780;font-stretch:114%;letter-spacing:-.02em;font-size:26px;line-height:1.1;color:var(--ink)}
@@ -211,7 +212,7 @@ svg.side,svg.pmap{display:block;width:100%;height:auto;border-radius:8px}svg.pma
 </style>
 <div id="stage" role="region" aria-label="The view from the left seat of the Cessna 172S"></div>
 <div id="veil"><div><b>Loading the airplane and the airport…</b>About 20 MB the first time.</div></div>
-<div id="top"><a class="panel tag" href="../#/" title="Back to the course">Course</a><span class="panel tag ttl">Test Yourself<small><span id="ttlsub"></span></small></span><button id="bstart" class="panel">Start over</button><button id="bdisp" class="panel">Flight</button><button id="bdeb" class="panel" hidden>Debrief</button><button id="bdg" class="panel" aria-pressed="false">Diagram <kbd>B</kbd></button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button></div>
+<div id="top"><a class="panel tag" href="../#/" title="Back to the course">Course</a><span class="panel tag ttl">Test Yourself<small><span id="ttlsub"></span></small></span><button id="bstart" class="panel">Start over</button><button id="bdisp" class="panel">Flight</button><button id="bdeb" class="panel" hidden>Debrief</button><button id="bdg" class="panel" aria-pressed="false">Diagram <kbd>B</kbd></button><button id="bhelp" class="panel">Controls <kbd>H</kbd></button><button id="bset" class="panel">Settings</button><button id="bview" class="panel">Outside view <kbd>C</kbd></button><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
 <section id="guide" class="panel" aria-live="polite"><h2 id="gt"></h2><p id="gp"></p><div id="ckl"></div><div id="cue"></div><div class="gnav"><button id="gprev" aria-label="Previous step">‹</button><button id="gnext" aria-label="Next step">›</button><button id="gmin">Hide</button><span id="gn"></span></div></section>
 <section id="walk" class="panel" hidden aria-label="Walkaround"><h2>Walkaround</h2><div id="prelist"></div></section>
 <section id="insp" class="panel" hidden aria-label="A close look"></section>

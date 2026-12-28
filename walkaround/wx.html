@@ -7,7 +7,7 @@
    is doing (the 3D stage, top left), what the reports say (the "Report and map" desk under it), and the lesson or
    question (the panel on the right). The stage never sits under the panel. On a phone the stage stays on top and
    the report desk moves into the scrolling sheet, between the question and its answers. */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2325;--mag:#BF3E00;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--violet:#6A3FA0;--glass:rgba(255,255,255,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;
+:root{--paper:#FFFFFF;--ink:#1E2325;--mag:#BF3E00;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--violet:#6A3FA0;--glass:rgba(255,255,255,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;
   --pw:min(430px,calc(100vw - 28px));--dh:clamp(250px,42vh,400px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -223,8 +223,8 @@ html .rep .tk,html .fbb .cell{background:none;color:inherit;box-shadow:none}
 html .rep .tk.on,html .rep .ln.on,html .fbb .cell.on{background:#D6ECF0;border-color:var(--teal)}
 html .rep .tk.sel,html .rep .ln.sel,html .fbb .cell.sel{background:#FF5E1A;color:#16191B;border-color:var(--mag)}
 html .rep .tk.ev,html .rep .ln.ev,html .fbb .cell.ev{background:#FFE0D1;border-color:var(--mag)}
-html .rep .tk.right,html .rep .ln.right,html .fbb .cell.right{background:var(--ok);color:var(--ink);border-color:var(--ok)}
-html .rep .tk.wrong,html .rep .ln.wrong,html .fbb .cell.wrong{background:var(--no);color:var(--ink);border-color:var(--no)}
+html .rep .tk.right,html .rep .ln.right,html .fbb .cell.right{background:var(--ok);color:#14181B/*dark:keep*/;border-color:var(--ok)}
+html .rep .tk.wrong,html .rep .ln.wrong,html .fbb .cell.wrong{background:var(--no);color:#14181B/*dark:keep*/;border-color:var(--no)}
 html .rep .tk.chg{background:#FFF1C9;border-color:#D9A400}
 html .rep .tk.say:hover,html .rep .tk[data-opt]:hover,html .rep .ln[data-opt]:hover,html .fbb .cell[data-opt]:hover{background:#E3EEF2}
 html #vlabs span{color:#1E2325}
@@ -255,7 +255,7 @@ html .wx-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
 <div id="stage" role="region" aria-label="The view from the Cessna 172S and the atmosphere beside it"></div>
 <div id="over"><div id="vlabs"></div><div id="illus" hidden></div></div>
 <div id="veil" hidden><div><b>No picture yet</b>Work from the report, as you would on the day. The view appears with the answer.</div></div>
-<header id="title" class="placard"><a class="crs" href="../course/weather/" aria-label="Back to the course">Course</a><div><h1>Weather and Weather Reports</h1><p><span class="sec">Section 6 · </span><a href="../course/weather/">Back to the course</a></p></div><div id="views" role="group" aria-label="View"></div></header>
+<header id="title" class="placard"><a class="crs" href="../course/weather/" aria-label="Back to the course">Course</a><div><h1>Weather and Weather Reports</h1><p><span class="sec">Section 6 · </span><a href="../course/weather/">Back to the course</a></p></div><div id="views" role="group" aria-label="View"></div><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></header>
 <section id="start" class="placard" hidden aria-labelledby="start-h"></section>
 <aside id="panel" class="placard" hidden aria-live="polite"></aside>
 <section id="dock" class="placard" hidden aria-label="Report and map"></section>

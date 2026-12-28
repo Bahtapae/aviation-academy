@@ -1,7 +1,7 @@
 // The homepage's opening scene: the Cessna 172S (models/c172s.glb, the same model as Explore the Cessna and Sections 2
 // to 7) in flight over a small round world of farmland that turns under it. The canvas is see-through: the sky is the
 // page's own background, so the page can set its headline in the sky behind the airplane.
-// A "shot" moves the camera and poses the airplane (the controls moving, flaps down, the cowling off, night lights).
+// A "shot" sets the camera, the light and the airplane's switches: "home" by day, "night" for the dark look (lights on).
 // Used live by the homepage (main.js) and, unchanged, by the capture page that writes its still pictures.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -16,18 +16,15 @@ const GROUND_RATE = 5; // degrees per second the world turns under the airplane
 // The light of the day and of the night. sun: where it comes from, as seen from the opening view
 export const MOODS = {
   day:   { sun: '#fff1d8', sunI: 2.7, sky: '#bfe0ff', gnd: '#93a95c', hemiI: 0.55, env: 0.55, rim: '#ffffff', rimI: 0.35, haze: '#d6eefb', hazeI: 0.55, windows: 0, exp: 1.0 },
-  night: { sun: '#a9c4ff', sunI: 0.62, sky: '#5f7fc0', gnd: '#1a2440', hemiI: 0.42, env: 0.16, rim: '#8fb4ff', rimI: 1.2, haze: '#3f68a8', hazeI: 0.5, windows: 1, exp: 1.0 },
+  night: { sun: '#dbe4ee', sunI: 0.95, sky: '#8494a0', gnd: '#1d2226', hemiI: 0.5, env: 0.15, rim: '#d3dee8', rimI: 1.0, haze: '#3c4850', hazeI: 0.5, windows: 1, exp: 0.94 },
 };
 
 // from: where the camera stands round the airplane, degrees (0 off the nose, 90 off the right wing, 180 the tail);
 // el: how high it looks down from; span: how many metres fit across the view; at: the point it looks at, in the model's
 // own axes; side: how far right of the middle it sits on a wide screen, so the words on the left have room (x = -station: 0 at the propeller, about -8 at the tail; y = height; z toward the right wingtip)
 export const SHOTS = {
-  home:     { from: 44, el: 12, span: 13.0, at: null, bank: 13, mood: 'day', props: {} },
-  controls: { from: 142, el: 26, span: 11.8, side: 0.09, at: [-4.4, 1.3, 0], bank: 0, mood: 'day', props: {}, anim: true },
-  flaps:    { side: 0.13, from: 132, el: 10, span: 7.6, at: [-3.5, 1.6, 1.6], bank: 0, mood: 'day', props: { flaps: 30 } },
-  engine:   { side: 0.15, from: 40, el: 24, span: 6.2, at: [-1.1, 1.5, 0], bank: 0, mood: 'day', still: true, props: { cowl_lift: 1, oil_door: 1 } },
-  night:    { from: 34, el: 9, span: 12.4, side: 0.06, at: null, bank: 9, mood: 'night', props: { master: 1, beacon: 1, nav_lights: 1, strobe: 1, landing_light: 1, taxi_light: 1, avionics: 1 } },
+  home:  { from: 44, el: 12, span: 13.0, side: 0.15, at: null, bank: 13, mood: 'day', props: {} },
+  night: { from: 44, el: 12, span: 13.0, side: 0.15, at: null, bank: 13, mood: 'night', props: { master: 1, beacon: 1, nav_lights: 1, strobe: 1, landing_light: 1, taxi_light: 1, avionics: 1 } }, // the dark look
 };
 
 // What the paint and the windows reflect: open sky, a bright horizon and fields below
@@ -133,14 +130,13 @@ export async function createStage({ canvas, base = 'walkaround/models/', art = '
   const S = { from: 0, el: 0, span: 14, at: new THREE.Vector3(), bank: 0, run: 1, side: 0 }, G = { from: 0, el: 0, span: 14, at: new THREE.Vector3(), bank: 0, run: 1, side: 0 };
   const cols = ['sun', 'sky', 'gnd', 'rim', 'haze'], nums = ['sunI', 'hemiI', 'env', 'rimI', 'hazeI', 'windows', 'exp'];
   const moodOf = (n) => { const o = {}; for (const k of cols) o[k] = new THREE.Color(MOODS[n][k]); for (const k of nums) o[k] = MOODS[n][k]; return o; };
-  const now = moodOf('day'); let goal = moodOf('day'), shot = 'home', touched = new Set(), user = 0, moving = true, clock = 0, animT = 0, look = { x: 0, y: 0 }, lookNow = { x: 0, y: 0 };
+  const now = moodOf('day'); let goal = moodOf('day'), shot = 'home', touched = new Set(), user = 0, moving = true, clock = 0, look = { x: 0, y: 0 }, lookNow = { x: 0, y: 0 };
   function focus(id) {
     const s = SHOTS[id] || SHOTS.home; shot = SHOTS[id] ? id : 'home'; user = 0;
     for (const k of touched) if (!(k in s.props)) np.set(k, 0);
-    touched = new Set([...Object.keys(s.props), 'yoke_roll', 'yoke_pitch', 'rudder']);
+    touched = new Set(Object.keys(s.props));
     for (const [k, v] of Object.entries(s.props)) np.set(k, v);
-    if (!s.anim) for (const k of ['yoke_roll', 'yoke_pitch', 'rudder']) np.set(k, 0);
-    G.from = s.from + Math.round((S.from - s.from) / 360) * 360; G.el = s.el; G.span = s.span; G.bank = s.bank; G.side = s.side || 0; G.run = s.still ? 0 : 1; goal = moodOf(s.mood);
+    G.from = s.from + Math.round((S.from - s.from) / 360) * 360; G.el = s.el; G.span = s.span; G.bank = s.bank; G.side = s.side || 0; goal = moodOf(s.mood);
     if (s.at) G.at.set(...s.at).sub(mid); else G.at.set(-0.62, -0.1, 0.6); // the whole airplane, wings and all, in the middle
   }
   let W = 1, H = 1, lift = 0;
@@ -166,11 +162,10 @@ export async function createStage({ canvas, base = 'walkaround/models/', art = '
     clock += dt; if (user > 0) { user -= dt; if (user <= 0) focus(shot); }
     const k = snap ? 1 : 1 - Math.exp(-dt * 2.6), kl = snap ? 1 : 1 - Math.exp(-dt * 3);
     for (const p of ['from', 'el', 'span', 'bank', 'side']) S[p] += (G[p] - S[p]) * k; S.run += (G.run - S.run) * (snap ? 1 : 1 - Math.exp(-dt * 1.4)); S.at.lerp(G.at, k); light(k);
-    for (const p of ['x', 'y']) lookNow[p] += ((shot === 'home' || shot === 'night' ? look[p] : 0) - lookNow[p]) * kl;
+    for (const p of ['x', 'y']) lookNow[p] += (look[p] - lookNow[p]) * kl;
     const turn = moving ? S.run * dt : 0; world.rotation.z += GROUND_RATE * D2R * turn; sky.rotation.z += GROUND_RATE * 1.25 * D2R * turn;
     const air = moving ? S.run : 0; // the airplane rides the air a little
     craft.position.y = 0.09 * Math.sin(clock * 0.9) * air; craft.rotation.set((S.bank + 1.6 * Math.sin(clock * 0.62) * air) * D2R, 0, (1.0 * Math.sin(clock * 0.75 + 1) * air + 1.5) * D2R);
-    if (SHOTS[shot].anim) { animT += dt; const t = animT; np.set('yoke_roll', Math.sin(t * 1.5) * 0.95); np.set('yoke_pitch', Math.sin(t * 1.05 + 1) * 0.8); np.set('rudder', Math.sin(t * 0.8 + 2) * 0.9); }
     np.step(snap ? 30 : dt, clock); if (snap) for (let i = 0; i < 40; i++) np.step(0.25, clock);
     frame();
   }

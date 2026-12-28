@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pilot judgment and risk: in the cockpit">
 <meta name="twitter:card" content="summary_large_image">
+<script src="../assets/theme.js"></script>
 <title>Pilot judgment and risk: in the cockpit</title>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/studio-app.css">
@@ -22,7 +23,7 @@
 <style>
 /* The cockpit for Section 10, Pilot judgment and risk. The scene fills the window; a few quiet placards sit around it.
    Same voice and palette as the walkaround: charcoal panels, white paper, orange for the one action. */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.86)}
+:root{--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.86)}@supports(color:light-dark(#000,#fff)){:root{--paper:light-dark(#FFFFFF,#1c1f22);--ink:light-dark(#1E2326,#e4e9ec);--mag:light-dark(#BF3E00,#ffa081);--blue:light-dark(#1D5FA8,#8dc0fe);--glass:light-dark(rgba(255,255,255,.86),rgba(28,31,34,0.86))}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#131719;color:var(--ink);font:15px/1.45 "Archivo",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -30,17 +31,17 @@ html,body{height:100%;margin:0;background:#131719;color:var(--ink);font:15px/1.4
 #stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #stage canvas:active{cursor:grabbing}
 #stage canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
-.placard{position:fixed;background:var(--glass);border:1px solid rgba(30,35,38,.12);border-radius:8px;box-shadow:0 8px 24px -14px rgba(23,27,29,.5)}
+.placard{position:fixed;background:var(--glass);border:1px solid rgba(30,35,38,.12);border:1px solid light-dark(rgba(30,35,38,.12),rgba(255,255,255,0.156));border-radius:8px;box-shadow:0 8px 24px -14px rgba(23,27,29,.5);box-shadow:0 8px 24px -14px light-dark(rgba(23,27,29,.5),rgba(0,0,0,0.6))}
 #title{top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));padding:9px 13px 10px;max-width:min(330px,calc(100vw - 170px))}
 #title h1{margin:0;font-size:16px;line-height:1.2}
-#title p{margin:2px 0 0;font-size:12.5px;color:#46525B}
+#title p{margin:2px 0 0;font-size:12.5px;color:#46525B;color:light-dark(#46525B,#c4c9cc)}
 #tools{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-button{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--glass);border:1px solid rgba(30,35,38,.16);border-radius:8px;padding:9px 13px;min-height:40px;cursor:pointer;box-shadow:0 6px 18px -12px rgba(23,27,29,.6)}
-button:hover{background:#fff}
+button{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--glass);border:1px solid rgba(30,35,38,.16);border:1px solid light-dark(rgba(30,35,38,.16),rgba(255,255,255,0.198));border-radius:8px;padding:9px 13px;min-height:40px;cursor:pointer;box-shadow:0 6px 18px -12px rgba(23,27,29,.6);box-shadow:0 6px 18px -12px light-dark(rgba(23,27,29,.6),rgba(0,0,0,0.6))}
+button:hover{background:#fff;background:light-dark(#fff,#1c1f22)}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button.primary{background:#FF5E1A;color:#16191B;border-color:var(--mag)}
 button.primary:hover{background:#FF7A3F}
-button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);color:light-dark(var(--paper),#14181B)}
 #views{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px}
 #hint{left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:10px 15px;font-size:13.5px;max-width:min(520px,calc(100vw - 32px));text-align:center;transition:opacity .8s,transform .8s}
 #hint.gone{opacity:0;transform:translate(-50%,8px);pointer-events:none}
@@ -53,11 +54,11 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 @media (max-width:560px){#title{max-width:calc(100vw - 236px);padding:8px 10px}html #title:has(a.crs) h1,#title p{display:none}html #title a.crs{margin-right:0}#tools button{padding:8px 10px}#views button{padding:8px 11px;font-size:12.5px}}
 
 /* ---- the question panel: a side panel on wide screens, a bottom sheet on phones ---- */
-:root{--ok:#1B7046;--bad:#A8261D;--muted:#4A5762;--line:rgba(30,35,38,.16);--card:#FFFFFF;--panel-w:0px}
+:root{--ok:#1B7046;--bad:#A8261D;--muted:#4A5762;--line:rgba(30,35,38,.16);--card:#FFFFFF;--panel-w:0px}@supports(color:light-dark(#000,#fff)){:root{--ok:light-dark(#1B7046,#81d1a1);--bad:light-dark(#A8261D,#fca092);--muted:light-dark(#4A5762,#c1c6c9);--line:light-dark(rgba(30,35,38,.16),rgba(255,255,255,0.198));--card:light-dark(#FFFFFF,#1c1f22)}}
 #views,#hint{left:calc((100vw - var(--panel-w)) / 2)}
 html[data-sheet=open] #views,html[data-sheet=open] #hint{display:none}
 html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-.study{position:fixed;z-index:6;display:flex;flex-direction:column;background:rgba(255,255,255,.94);border:1px solid rgba(30,35,38,.13);box-shadow:0 20px 44px -24px rgba(23,27,29,.6);-webkit-user-select:text;user-select:text}
+.study{position:fixed;z-index:6;display:flex;flex-direction:column;background:rgba(255,255,255,.94);background:light-dark(rgba(255,255,255,.94),rgba(28,31,34,0.94));border:1px solid rgba(30,35,38,.13);border:1px solid light-dark(rgba(30,35,38,.13),rgba(255,255,255,0.167));box-shadow:0 20px 44px -24px rgba(23,27,29,.6);box-shadow:0 20px 44px -24px light-dark(rgba(23,27,29,.6),rgba(0,0,0,0.6));-webkit-user-select:text;user-select:text}
 .study[data-mode=side]{top:calc(68px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(408px,42vw);border-radius:8px}
 .study[data-mode=side][data-open=false]{bottom:auto;width:auto}
 .study[data-mode=sheet]{left:0;right:0;bottom:0;max-height:min(60vh,calc(100vh - 150px));border-radius:10px 10px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -69,7 +70,7 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .sheet-handle .hs{color:var(--blue);font-weight:700}
 .study .grip{display:none}
 .study[data-mode=sheet] .sheet-handle{flex-wrap:wrap;padding-top:6px;min-height:52px}
-.study[data-mode=sheet] .grip{display:block;flex-basis:100%;height:4px;margin:0 auto 4px;max-width:40px;border-radius:2px;background:rgba(30,35,38,.25)}
+.study[data-mode=sheet] .grip{display:block;flex-basis:100%;height:4px;margin:0 auto 4px;max-width:40px;border-radius:2px;background:rgba(30,35,38,.25);background:light-dark(rgba(30,35,38,.25),rgba(255,255,255,0.297))}
 .study-body{overflow:auto;overscroll-behavior:contain;padding:14px 18px 22px;font-size:14.5px;line-height:1.5}
 .study h2{font-size:18px;line-height:1.25;margin:2px 0 6px}
 .study h2:focus{outline:none}
@@ -84,16 +85,16 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .seg input{position:absolute;opacity:0;inset:0;margin:0}
 .study .seg span{display:block;text-align:center;padding:8px 6px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer}
 .study .seg span i{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:11.5px}
-.study .seg input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.study .seg input:checked+span{background:var(--ink);color:var(--paper);color:light-dark(var(--paper),#14181B);border-color:var(--ink)}
 .study .seg input:checked+span i{color:rgba(255,255,255,.75)}
 .study .seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-.study .note{background:#FFF7E6;border:1px solid #E9C98A;border-radius:8px;padding:9px 11px;font-size:13px}
+.study .note{background:#FFF7E6;background:light-dark(#FFF7E6,#2c2311);border:1px solid #E9C98A;border:1px solid light-dark(#E9C98A,#5a4822);border-radius:8px;padding:9px 11px;font-size:13px}
 .study .modes{display:grid;gap:8px;margin:6px 0 14px}
 .study .mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;min-height:56px;border-radius:8px;background:var(--card);font-size:15px}
 .study .mode span{font-weight:400;font-size:13px;color:var(--muted)}
 .study .mode.primary span{color:rgba(255,255,255,.88)}
 .study .mode:disabled{opacity:.55;cursor:not-allowed}
-.study .mode:not(:disabled):hover{border-color:rgba(30,35,38,.45)}
+.study .mode:not(:disabled):hover{border-color:rgba(30,35,38,.45);border-color:light-dark(rgba(30,35,38,.45),rgba(255,255,255,0.5))}
 .study .about{font-size:13px;border-top:1px solid var(--line);padding-top:10px}
 .study .about summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
 .study .about p{margin:8px 0}
@@ -104,7 +105,7 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .topics{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
 .study .topic{display:grid;grid-template-columns:1fr;gap:2px;width:100%;text-align:left;padding:11px 14px;border-radius:8px;background:var(--card);font-size:14.5px}
 .study .topic span{font-weight:400;font-size:12.5px;color:var(--muted)}
-.study .topic .bar{display:block;height:3px;border-radius:2px;background:rgba(30,35,38,.1);margin-top:5px;overflow:hidden}
+.study .topic .bar{display:block;height:3px;border-radius:2px;background:rgba(30,35,38,.1);background:light-dark(rgba(30,35,38,.1),rgba(255,255,255,0.125));margin-top:5px;overflow:hidden}
 .study .topic .bar i{display:block;height:100%;background:#FF5E1A}
 .study .report{margin:0 0 12px}
 .study .report figcaption{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:700}
@@ -112,7 +113,7 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .report small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
 .study .stem{font-size:16.5px;line-height:1.5;margin:4px 0 12px}
 .study .choices{display:grid;gap:8px}
-.study .why{margin:6px 6px 4px 42px;font-size:13.5px;color:#30373B}
+.study .why{margin:6px 6px 4px 42px;font-size:13.5px;color:#30373B;color:light-dark(#30373B,#d6dbde)}
 .study .why.in{animation:why-in .3s ease both}
 @keyframes why-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 .study .result{margin:14px 0 4px;font-size:14.5px}
@@ -120,11 +121,11 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .result:focus{outline:none}
 .study .result.ok b{color:var(--ok)}
 .study .result.no b{color:var(--bad)}
-.study .source{margin-top:12px;padding:12px 13px;border-radius:8px;background:rgba(30,35,38,.045);border:1px solid var(--line);font-size:13px}
+.study .source{margin-top:12px;padding:12px 13px;border-radius:8px;background:rgba(30,35,38,.045);background:light-dark(rgba(30,35,38,.045),rgba(255,255,255,0.062));border:1px solid var(--line);font-size:13px}
 .study .source ul{margin:0 0 8px;padding-left:18px}
 .study .source li{margin:3px 0}
 .study .source a{color:var(--blue)}
-.study .source .key{background:#FFF7E6;border-radius:6px;padding:7px 9px}
+.study .source .key{background:#FFF7E6;background:light-dark(#FFF7E6,#2c2311);border-radius:6px;padding:7px 9px}
 .study .source .small{margin:0 0 2px;color:var(--muted)}
 .study .source .acs span{display:block;color:var(--muted)}
 .study .source .qid{margin:0;color:var(--muted);font-size:12px}
@@ -143,7 +144,7 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 .study .note-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;font-size:13.5px;background:var(--card)}
 .study .note-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s ease}
 .study .note-btn[aria-expanded=true]::before{transform:rotate(45deg)}
-.study .study-note{margin-top:8px;padding:12px 14px;border-radius:8px;background:#F6F1E3;border:1px solid #E4D6AE;font-size:14px;line-height:1.5}
+.study .study-note{margin-top:8px;padding:12px 14px;border-radius:8px;background:#F6F1E3;background:light-dark(#F6F1E3,#2b2a25);border:1px solid #E4D6AE;border:1px solid light-dark(#E4D6AE,#4f421a);font-size:14px;line-height:1.5}
 .study .study-note p{margin:0 0 8px}
 .study .study-note .linkish{padding:2px 0}
 .study .score{font-size:16px}
@@ -153,37 +154,37 @@ html[data-sheet=closed] #views{bottom:calc(68px + env(safe-area-inset-bottom,0px
 @media (max-width:420px){.study .seg{grid-template-columns:repeat(2,1fr)}.study-body{padding:12px 16px 18px}.study .stem{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#fade,#hint{transition:none}.study *{transition:none!important;animation:none!important}}
 /* ---------- studio look (2026-12-11): the question panel and the buttons, light since 2026-12-25 ---------- */
-html .study .mode.primary{background:#FF5E1A;border-color:#FF5E1A;color:#16191B}html .study .mode.primary:hover{background:#FF7A3F}html .study .mode.primary span,html .study .mode.primary b{color:#16191B}html .study .seg input:checked+span i{color:#C9D1D6}
-html .study{background:rgba(255,255,255,0.92);border-color:var(--line)}
+html .study .mode.primary{background:#FF5E1A;border-color:#FF5E1A;color:#16191B}html .study .mode.primary:hover{background:#FF7A3F}html .study .mode.primary span,html .study .mode.primary b{color:#16191B}html .study .seg input:checked+span i{color:#C9D1D6/*dark:#3A434A*/;color:light-dark(#C9D1D6,#3A434A)}
+html .study{background:rgba(255,255,255,0.92);background:light-dark(rgba(255,255,255,0.92),rgba(28,31,34,0.92));border-color:var(--line)}
 html .study h2{font-family:var(--display);font-weight:600;letter-spacing:-.015em;color:var(--ink)}
-html .study .grip{background:rgba(16,44,68,0.2)}
+html .study .grip{background:rgba(16,44,68,0.2);background:light-dark(rgba(16,44,68,0.2),rgba(255,255,255,0.24))}
 html .study .ck-cover{margin:-14px -18px 12px;aspect-ratio:16/7;border-radius:8px 8px 0 0}
 html .study .ck-cover img{object-position:36% 64%}
 html .study[data-mode=sheet] .ck-cover{display:none}
 html .study .seg span{border-color:var(--line2)}
-html .study .seg input:checked+span i{color:#C9D1D6}
-html .study .note,html .study .source .key{background:rgba(232,160,0,0.1);border-color:rgba(122,86,0,0.4)}
-html .study .mode:not(:disabled):hover,html .study .choice:not(:disabled):hover{border-color:rgba(20,36,52,0.4)}
-html .study .topic .bar,html .study .prog{background:rgba(16,44,68,0.08)}
+html .study .seg input:checked+span i{color:#C9D1D6/*dark:#3A434A*/;color:light-dark(#C9D1D6,#3A434A)}
+html .study .note,html .study .source .key{background:rgba(232,160,0,0.1);border-color:rgba(122,86,0,0.4);border-color:light-dark(rgba(122,86,0,0.4),rgba(190,152,82,0.4))}
+html .study .mode:not(:disabled):hover,html .study .choice:not(:disabled):hover{border-color:rgba(20,36,52,0.4);border-color:light-dark(rgba(20,36,52,0.4),rgba(255,255,255,0.45))}
+html .study .topic .bar,html .study .prog{background:rgba(16,44,68,0.08);background:light-dark(rgba(16,44,68,0.08),rgba(255,255,255,0.102))}
 html .study .why{color:var(--muted)}
-html .study .source{background:rgba(16,44,68,0.032)}
-html .study .study-note{background:rgba(232,160,0,0.08);border-color:rgba(122,86,0,0.35)}
+html .study .source{background:rgba(16,44,68,0.032);background:light-dark(rgba(16,44,68,0.032),rgba(255,255,255,0.047))}
+html .study .study-note{background:rgba(232,160,0,0.08);border-color:rgba(122,86,0,0.35);border-color:light-dark(rgba(122,86,0,0.35),rgba(190,152,82,0.35))}
 html .study .missed li{border-color:var(--line)}
-html #fade{background:#FFFFFF}
+html #fade{background:#FFFFFF;background:light-dark(#FFFFFF,#1c1f22)}
 /* no 3D: a picture of the view, in the part of the window that the questions leave free */
-#fb3d.cp-fb{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;padding:100px 14px 14px;background:#E8F1F8;transition:none}
+#fb3d.cp-fb{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;padding:100px 14px 14px;background:#E8F1F8;background:light-dark(#E8F1F8,#272b2f);transition:none}
 #fb3d.cp-fb img{display:block;width:100%;height:auto;border-radius:10px}
 .fb3d-on #views,.fb3d-on #hint,.fb3d-on #sound{display:none!important}.fb3d-on #title{z-index:2}
 @media (max-width:760px){#fb3d.cp-fb{padding:72px 10px 8px}}
 /* ---------- the question card (assets/question.css): in front of the view, or beside it when a storm is outside ---------- */
 .study.qc-panel .sheet-handle{display:none}
-:is(.study.qc-panel,#_#_#_#_){padding:0!important;background:#fff;border-radius:12px}
+:is(.study.qc-panel,#_#_#_#_){padding:0!important;background:#fff;background:light-dark(#fff,#1c1f22);border-radius:12px}
 html .qc .qc-top .qc-snd{display:none}
 /* the way out stays clear above the veil behind a card in the middle */body:has(.study.qc-mid) :is(#title,#tools){z-index:5}
 .study.qc-panel .study-body{padding:16px 20px 0;border-radius:inherit}.study.qc-mid .study-body{padding:22px 30px 0}
 .study.qc-panel[data-mode=side]{bottom:auto;max-height:calc(100vh - 84px)}
-.study .qc .qc-sit small{display:block;margin-top:5px;font-size:13px;color:#4E5A63}
-.study .qc details summary{cursor:pointer;font-weight:600;color:#1565A8}.study .qc details p{margin:6px 0 0}
+.study .qc .qc-sit small{display:block;margin-top:5px;font-size:13px;color:#4E5A63;color:light-dark(#4E5A63,#bfc4c7)}
+.study .qc details summary{cursor:pointer;font-weight:600;color:#1565A8;color:light-dark(#1565A8,#87c1fd)}.study .qc details p{margin:6px 0 0}
 .study .qc .about-q ul{margin:4px 0 0;padding-left:18px}.study .qc .about-q .key{padding:7px 9px;border-radius:6px}
 .study .qc .lesson{margin-top:12px}.study .qc .lesson p{margin:0 0 10px;font-size:16px;line-height:1.55}.study .qc .worked ol{margin:6px 0;padding-left:20px;display:grid;gap:4px}.study .qc .worked p{margin:0}
 .study .qc .study-note p{margin:0 0 7px}.study .qc .study-note .nsrc{font-size:13px;margin:0}
@@ -198,7 +199,7 @@ html .qc .qc-top .qc-snd{display:none}
 <body>
 
 <div id="stage"></div>
-<div class="placard" id="title"><a class="crs" href="../course/judgment/" aria-label="Back to the course">Course</a><h1>Pilot judgment and risk</h1><p>Cruising at 3,500 feet, 110 knots. You’re in the left seat.</p></div>
+<div class="placard" id="title"><a class="crs" href="../course/judgment/" aria-label="Back to the course">Course</a><h1>Pilot judgment and risk</h1><p>Cruising at 3,500 feet, 110 knots. You’re in the left seat.</p><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
 <aside class="study" id="study" aria-label="Questions" data-open="true"></aside>
 <div id="tools"><button type="button" id="sound" aria-pressed="false">Sound off</button><button type="button" id="exit" class="primary">Exit cockpit</button></div>
 <div class="placard" id="hint">Drag, or use the arrow keys, to look around. Scroll or pinch to zoom in. Your seat stays put.</div>
@@ -4478,7 +4479,7 @@ float seam(float v, float period, float w){ float f = abs(fract(v / period + 0.5
       <span class="grip" aria-hidden="true"></span><span class="hl" id="sheet-label">Questions</span><span class="hs" id="sheet-action">Hide</span>
     </button>
     <div class="study-body" id="study-body"></div>`;let c=i.querySelector("#study-body"),h=i.querySelector("#sheet-handle"),u=()=>innerWidth<760;function d(H,{focus:V=!1}={}){n.ui.open=H,s(),i.dataset.open=String(H),h.setAttribute("aria-expanded",String(H)),i.querySelector("#sheet-action").textContent=H?"Hide":"Show",H&&V&&c.querySelector('h2,[tabindex="-1"]')?.focus({preventScroll:!0}),g()}function p(){let H=l(),V=o==="q"&&H&&(u()||n.ui.open===!1);i.querySelector("#sheet-label").textContent=V?`Question ${H.i+1} of ${H.ids.length}`:"Questions"}function g(){i.dataset.mode=u()?"sheet":"side",p();let H=n.ui.open!==!1,V=document.documentElement;V.style.setProperty("--panel-w",!u()&&H&&!y()?i.offsetWidth+24+"px":"0px"),V.dataset.sheet=u()?H?"open":"closed":"none",t?.()}h.addEventListener("click",()=>d(n.ui.open===!1,{focus:!0})),addEventListener("resize",g);let y=()=>i.classList.contains("qc-mid");function m(){if(y())return{right:0,bottom:0};let H=i.getBoundingClientRect();return u()?{right:0,bottom:Math.max(0,innerHeight-H.top)}:{right:n.ui.open!==!1?Math.max(0,innerWidth-H.left):0,bottom:0}}let f=H=>n.filter==="all"||Wn.get(H).source===n.filter,w=()=>Di.filter(H=>f(H.id)),v=()=>w().filter(H=>n.answers[H.id]&&!n.answers[H.id].ok).map(H=>H.id),x=H=>bo.map(V=>({...V,ids:V.ids.filter(f)})).filter(V=>V.ids.length&&H(V)),T=H=>{for(let V=H.length-1;V>0;V--){let j=Math.floor(Math.random()*(V+1));[H[V],H[j]]=[H[j],H[V]]}return H};function A(){let H=re=>{let ue=re.ids.map(be=>n.answers[be]);return ue.some(be=>!be)?0:ue.some(be=>!be.ok)?1:2+Math.min(...ue.map(be=>be.t))/1e14},V=new Map(us.map(re=>[re.id,T(bo.filter(ue=>ue.sub===re.id)).sort((ue,be)=>H(ue)-H(be))])),j=[],we=0,Z=0,Q=(re,ue)=>{let be=V.get(re),Me=be.findIndex(le=>le.ids.length<=ue&&(le.ids.length===1||Z<2));if(Me<0)return 0;let[Ve]=be.splice(Me,1);return j.push(Ve),we+=Ve.ids.length,Ve.ids.length>1&&Z++,Ve.ids.length};for(let re of T([...us])){let ue=Math.max(2,Math.floor(zl*Di.filter(be=>be.sub===re.id).length/Di.length));for(let be=0;be<ue;){let Me=Q(re.id,zl-we);if(!Me)break;be+=Me}}let ve=[...us].sort((re,ue)=>V.get(ue.id).length-V.get(re.id).length);for(let re=0,ue=0;we<zl&&ue<ve.length;re++)ue=Q(ve[re%ve.length].id,zl-we)?0:ue+1;return T(j).flatMap(re=>re.ids)}function S({fresh:H=!1}={}){a=!0,(H||!n.exam||n.exam.done)&&(n.exam={kind:"exam",label:"Section 10 test",ids:A(),i:0,pick:{},result:{},done:!1},s()),L()}let M=()=>{a=!1,s(),R()};function b(H,V){if(a=!1,H==="guided")return n.session={kind:H,arg:null,label:Ol.title,ids:Ol.ids.filter(Q=>Wn.has(Q)),i:0,pick:{},result:{},seen:{}},s(),L();let j;if(H==="short"){let Q=ue=>{let be=ue.ids.map(Me=>n.answers[Me]);return be.some(Me=>!Me)?0:be.some(Me=>!Me.ok)?1:2+Math.min(...be.map(Me=>Me.t))/1e14},ve=T(x(()=>!0)).sort((ue,be)=>Math.floor(Q(ue))-Math.floor(Q(be))||Q(ue)-Q(be));j=[];let re=0;for(let ue of ve){if(re>=Ou)break;re+ue.ids.length>Ou+3||(j.push(ue),re+=ue.ids.length)}}else if(H==="all"){let Q=ve=>{let re=ve.ids.map(ue=>n.answers[ue]);return re.some(ue=>!ue)?0:re.some(ue=>!ue.ok)?1:2};j=T(x(()=>!0)).sort((ve,re)=>Q(ve)-Q(re))}else if(H==="sub")j=T(x(Q=>Q.sub===V));else{let Q=new Set(v());j=x(ve=>ve.ids.some(re=>Q.has(re)))}let we=j.flatMap(Q=>Q.ids);if(!we.length)return;let Z=H==="short"?"Short session":H==="all"?"All questions":H==="sub"?Ax.get(V):"Review";n.session={kind:H,arg:V||null,label:Z,ids:we,i:0,pick:{},result:{}},s(),L()}function _(H,{focus:V="h2",card:j="",stay:we=!1}={}){let Z=c.scrollTop;j&&n.ui.open===!1&&d(!0),i.classList.toggle("qc-panel",!!j),i.classList.toggle("qc-mid",j==="mid"),c.innerHTML=H,c.scrollTop=we?Z:0,p(),V&&n.ui.open!==!1&&c.querySelector(V)?.focus({preventScroll:!0}),g()}function R(){o="menu",r=!1,a=!1,e("clear",null);let H=w(),V=H.filter(D=>n.answers[D.id]).length,j=H.filter(D=>n.answers[D.id]?.ok).length,we=v().length,Z=D=>Di.filter(Ie=>D==="all"||Ie.source===D).length,Q=n.session,ve=Q&&Q.i<Q.ids.length,re=n.exam&&!n.exam.done?n.exam:null,ue=n.testBest,be=!H.length,Me=!V&&!ve&&!re&&!ue,Ve=`<button type="button" class="mode test${ve||Me?"":" primary"}" data-act="test"><b>${re?"Go on with the test":ue?"Take the test again":"Take the test"}</b><span>${re?`Question ${re.i+1} of ${re.ids.length}`:`${h0("judgment")}. From all topics. It finishes the section.`}${ue?` Your best: ${ue.right} of ${ue.of}.`:""}</span></button>`,le=ve?`<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${Et(Q.label)}: question ${Q.i+1} of ${Q.ids.length}</span></button>`:"",xe=`<button type="button" class="mode guided${Me?" primary":""}" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>`;_(`
-      <figure class="app-cover ck-cover" style="--sky:#B7C2CB"><img src="../assets/home/sec-judgment-s.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w" sizes="420px" width="560" height="350" alt="The Cessna on the ramp facing a building thunderstorm"></figure>
+      <figure class="app-cover ck-cover" style="--sky:#B7C2CB;--sky-d:#404A52"><img src="../assets/home/sec-judgment-s.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w" sizes="420px" width="560" height="350" alt="The Cessna on the ramp facing a building thunderstorm"></figure>
       <span class="app-kick">Section 10 \xB7 Question bank</span>
       <h2 tabindex="-1">Pilot judgment and risk</h2>
       <p class="lede">Decisions a private pilot makes before, during and at the end of a flight, one question at a time. The view outside changes only when a question puts you near a storm.</p>

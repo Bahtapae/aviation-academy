@@ -7,7 +7,7 @@
    top of the window; the lesson or question sits in the panel on the right; the workspace dock under the airplane
    holds two figures side by side (the worksheet and the CG envelope, or the handbook table and the runway). On a
    phone the airplane stays on top and everything else scrolls in one sheet. */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.94);--muted:#46525B;--ok:#1E7A46;--no:#B3261E;--amber:#B86E00;
+:root{--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.94);--muted:#46525B;--ok:#1E7A46;--no:#B3261E;--amber:#B86E00;
   --front:#1D5FA8;--rear:#7A4DB3;--b1:#0E7F5C;--b2:#C25E0C;--fuel:#2F8FD8;--pw:min(420px,calc(100vw - 28px))}
 body:has(#panel .qc){--pw:min(480px,40vw)}
 *{box-sizing:border-box;min-width:0}
@@ -550,7 +550,7 @@ html .fb3d-on #stage{background:#FFFFFF}
 </style>
 <div id="stage" role="region" aria-label="The Cessna 172S parked on the ramp, with its loads"></div>
 <div id="labels"></div>
-<header id="title" class="placard"><a class="crs" href="../course/performance/" aria-label="Back to the course">Course</a><div><h1>Weight, Balance and Performance</h1><p>Section 5 · <a href="../course/performance/">Back to the course</a></p></div><div id="views" role="group" aria-label="Camera view"></div></header>
+<header id="title" class="placard"><a class="crs" href="../course/performance/" aria-label="Back to the course">Course</a><div><h1>Weight, Balance and Performance</h1><p>Section 5 · <a href="../course/performance/">Back to the course</a></p></div><div id="views" role="group" aria-label="Camera view"></div><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></header>
 <section id="start" class="placard" hidden aria-labelledby="start-h"></section>
 <aside id="panel" class="placard" hidden aria-live="polite"></aside>
 <section id="dock" class="placard" hidden aria-label="Workspace"></section>

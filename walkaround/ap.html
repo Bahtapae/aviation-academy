@@ -6,7 +6,7 @@
 /* Section 7, Airports and Radio Communication: the Study (thirteen activities) and the taxi warm-up. The 3D view (from the seat) fills the left; the
    panel on the right holds the task, then the radio, diagram, transcript and airport entry as tabs. Captions of every
    transmission run along the bottom of the 3D view. On a phone the 3D view stays on top and the panel scrolls below. */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2325;--mag:#BF3E00;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--glass:rgba(255,255,255,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;--pw:min(480px,40vw)}
+:root{--paper:#FFFFFF;--ink:#1E2325;--mag:#BF3E00;--blue:#1D5FA8;--teal:#0B6B7A;--amber:#9A5B00;--glass:rgba(255,255,255,.95);--muted:#45525C;--ok:#1E7A46;--no:#B3261E;--pw:min(480px,40vw)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#B9C7D2;color:var(--ink);font:15px/1.45 "Archivo",system-ui,sans-serif;overflow:hidden}
@@ -232,7 +232,7 @@ html #home,html #page{background:#FFFFFF;color:var(--ink)}
 html #home h1,html #page h1{font-family:var(--display);font-weight:600;letter-spacing:-.02em;color:var(--ink);font-size:34px}
 html #home h2,html #page h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 html .hwrap .crumb a{color:var(--muted);text-decoration:none}html .hwrap .crumb a:hover{color:var(--ink)}
-html .ap-cover{margin:6px 0 16px;aspect-ratio:16/7;overflow:hidden;border-radius:10px;position:relative;background:#FFD84D}
+html .ap-cover{margin:6px 0 16px;aspect-ratio:16/7;overflow:hidden;border-radius:10px;position:relative;background:#FFD84D/*dark:#635208*/}
 html .ap-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
 html #homeprog .bar{background:rgba(16,44,68,0.096)}
 html #actlist li,html #extlist li,html .tskills li,html .tmiss li{background:rgba(255,255,255,0.82);border-color:var(--line);border-radius:10px}
@@ -275,7 +275,7 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
   <div class="seg" id="vw" role="group" aria-label="View"><button data-vw="seat" aria-pressed="true">Seat</button><button data-vw="chase" aria-pressed="false">Outside</button></div>
   <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-tod="day" aria-pressed="true">Day</button><button data-tod="dusk" aria-pressed="false">Dusk</button><button data-tod="night" aria-pressed="false">Night</button></div>
   <button id="zoom" aria-pressed="false" title="Binoculars: a closer look from the seat (Z)">🔍 Zoom <kbd>Z</kbd></button>
-</header>
+<button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></header>
 <div id="ctx" class="placard" hidden role="status"></div>
 </div>
 <div id="hud" hidden></div>
@@ -314,7 +314,7 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
   <section class="tabp" id="tab-info" role="tabpanel" aria-labelledby="tb-info" hidden><div id="info"></div></section>
   <div class="qc qfoot"><div class="qc-foot" id="qfoot" hidden></div></div>
 </aside>
-<main id="home" hidden><div class="hwrap">
+<main id="home" hidden><button class="theme-btn alone" type="button" aria-label="Dark mode" title="Dark mode"></button><div class="hwrap">
   <p class="crumb"><a href="../course/airports/">Course</a></p>
   <figure class="ap-cover"><img src="../assets/home/sec-airports.webp" srcset="../assets/home/sec-airports-s.webp 560w, ../assets/home/sec-airports.webp 1120w, ../assets/home/sec-airports-l.webp 1600w" sizes="(max-width: 900px) 100vw, 860px" width="1120" height="700" alt="The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short"></figure>
   <span class="app-kick">Section 7</span>
@@ -329,7 +329,7 @@ html .ap-fb .fbpic figcaption{background:var(--glass-solid);color:var(--ink);bor
     <p class="fict">Both airports are FICTIONAL and made for this course: Aviationary Field (KXYZ, with a control tower) and Cedar Flats (KXYW, without one). The radio voices are computer-generated, not real controllers or pilots. Every word spoken is also shown as text.</p>
   </div>
 </div></main>
-<main id="page" hidden><div class="hwrap" id="pagebody"></div></main>
+<main id="page" hidden><button class="theme-btn alone" type="button" aria-label="Dark mode" title="Dark mode"></button><div class="hwrap" id="pagebody"></div></main>
 <div id="start" hidden><div class="box">
   <h2>Taxi and radio, from the seat</h2>
   <p>The warm-up for Section 7. You are in Cessna <b>N172AV</b> on the ramp at <b>Aviationary Field</b>, a fictional towered airport. You will:</p>

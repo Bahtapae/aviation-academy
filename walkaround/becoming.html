@@ -16,7 +16,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 h1:focus,.verdict:focus{outline:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;background:#fff;padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{top:10px}
-.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:10;background:#fff/*dark:#15181A*/;border-bottom:1px solid var(--line)}
 .bar>div{max-width:1240px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:20px;min-height:60px}
 .bar .back{font-weight:650;text-decoration:none;color:var(--ink);display:inline-flex;gap:8px;align-items:center;min-height:44px}
 .bar .back:hover{text-decoration:underline}
@@ -68,7 +68,7 @@ button.big{font-size:18px;min-height:54px;padding:12px 26px}
 .is-sort{align-content:start}.now{min-height:104px}.nr{margin:0 0 6px;font-size:15px;font-weight:650;color:#2B4B60}
 .item{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 10px 24px rgba(20,60,90,.18);display:grid;gap:4px;border:2.5px solid transparent;font-size:18px}.item b{font-size:21px;line-height:1.25}.item.ok{border-color:var(--green)}.item.no{border-color:var(--red)}
 .bins{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;align-items:stretch}.bin{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:170px;padding:12px;border-width:2px;border-radius:16px;text-align:left;font-size:16.5px;font-weight:720}
-.bin kbd{font:700 13px "Archivo";border:1.5px solid currentColor;border-radius:6px;padding:1px 6px;opacity:.6;margin-right:8px}.bin .in{display:flex;flex-direction:column;gap:5px}.in em{font-style:normal;font-weight:580;font-size:14.5px;line-height:1.3;background:rgba(255,255,255,.85);color:var(--ink);border-radius:8px;padding:5px 8px;border-left:4px solid var(--green)}.in em.no{border-left-color:var(--red)}
+.bin kbd{font:700 13px "Archivo";border:1.5px solid currentColor;border-radius:6px;padding:1px 6px;opacity:.8;margin-right:8px}.bin .in{display:flex;flex-direction:column;gap:5px}.in em{font-style:normal;font-weight:580;font-size:14.5px;line-height:1.3;background:rgba(255,255,255,.85);color:var(--ink);border-radius:8px;padding:5px 8px;border-left:4px solid var(--green)}.in em.no{border-left-color:var(--red)}
 .t-ok{background:#D5F0DF;border-color:#8ECFA7;color:#0E5A30}.t-no,.t-hot{background:#FBDDD8;border-color:#EBA79D;color:#8B1C15}.t-grey{background:#EEF1F3;border-color:#C9D1D6;color:#38424A}.t-blue{background:#D8E9FA;border-color:#97C2EA;color:#0F4A7E}.t-vio{background:#E9DDF9;border-color:#C3A5E8;color:#4E2A85}
 .bin:hover{filter:brightness(.98);border-color:currentColor}.bin.good{box-shadow:0 0 0 3px var(--green)}.bin.bad{box-shadow:0 0 0 3px var(--red)}
 /* papers */
@@ -110,7 +110,7 @@ button.big{font-size:18px;min-height:54px;padding:12px 26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <a class="skip" href="#page">Skip to the exercise</a>
-<header class="bar"><div><a class="back" href="../course/becoming/"><span aria-hidden="true">←</span> <span>Section 1</span></a><span class="name">Becoming a pilot</span><nav class="tabs" aria-label="Study or Test"><a href="#study" data-tab="study">Study</a><a href="#test" data-tab="test">Test</a></nav></div></header>
+<header class="bar"><div><a class="back" href="../course/becoming/"><span aria-hidden="true">←</span> <span>Section 1</span></a><span class="name">Becoming a pilot</span><nav class="tabs" aria-label="Study or Test"><a href="#study" data-tab="study">Study</a><a href="#test" data-tab="test">Test</a></nav><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></div></header>
 <main id="page"></main>
 <div id="live" class="sr" aria-live="polite"></div>
 <noscript><p style="padding:20px">This page needs JavaScript.</p></noscript>

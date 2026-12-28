@@ -1,7 +1,7 @@
 // The homepage's live 3D opening scene (bundled into ../assets/home3d.js by build-home.mjs). The page (assets/course.js)
 // shows a still picture of the same scene first and loads this only when it can: a wide screen with WebGL, or a tap on
 // "Fly it in 3D". The canvas fades in over the picture once its first frame is drawn. If anything fails, the picture
-// simply stays. window.AAStage: mount(host), focus('home' | 'controls' | 'flaps' | 'engine' | 'night').
+// simply stays. window.AAStage: mount(host), focus('home' | 'night').
 import { createStage } from './stage.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +15,7 @@ function loop(t) {
   if (!host.classList.contains('live')) { host.classList.add('live'); host.dispatchEvent(new CustomEvent('stage:live', { bubbles: true })); }
 }
 // how far above the middle of the picture the airplane sits, as a share of the height
-export const liftFor = (w, h) => (w / h < 1 ? -0.03 : 0.02);
+export const liftFor = (w, h) => (w / h < 1 ? -0.1 : 0.02);
 function size() { if (!st || !host) return; const r = host.querySelector('.stage-media').getBoundingClientRect(); if (r.width > 10 && r.height > 10) st.resize(Math.round(r.width), Math.round(r.height), liftFor(r.width, r.height)); }
 function watch() {
   ro?.disconnect(); io?.disconnect();

@@ -16,7 +16,8 @@ const picture = (id) => { const wide = `assets/home/sec-${id}-w.webp`, has = fs.
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   const shot = async (id, html) => { await p.setContent(base + html); await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())])); await p.screenshot({ path: path.join(OUT, id + '.jpg'), type: 'jpeg', quality: 84 }); };
-  for (const s of LIST) await shot(s.id, `<body class="${DARK.has(s.id) ? 'dark' : ''}" style="background:${SKY[s.id]}">${picture(s.id)}<div class="brand">${FLAG}Aviation Academy</div><div class="t"><p class="kick">${s.kick}</p><h1 style="font-size:${s.title.length > 24 ? 58 : 70}px">${s.title}</h1></div></body>`);
-  await shot('home', `<body style="background:linear-gradient(#2A7FCE,#6DB7EC 60%,#CDEBFA)"><h1 style="position:absolute;left:0;width:1200px;top:96px;text-align:center;font-size:190px;color:#fff">Learn to fly</h1><img src="${data('assets/home/stage-wide.webp', 'image/webp')}" style="left:0;top:0;width:1200px;height:660px;object-fit:cover"><div class="brand" style="color:#fff">${FLAG}Aviation Academy</div></body>`);
+  const only = process.argv[2]; // node capture-share.cjs home: only that one
+  for (const s of LIST) if (!only || only === s.id) await shot(s.id, `<body class="${DARK.has(s.id) ? 'dark' : ''}" style="background:${SKY[s.id]}">${picture(s.id)}<div class="brand">${FLAG}Aviation Academy</div><div class="t"><p class="kick">${s.kick}</p><h1 style="font-size:${s.title.length > 24 ? 58 : 70}px">${s.title}</h1></div></body>`);
+  if (!only || only === 'home') await shot('home', `<body style="background:linear-gradient(#2A7FCE,#6DB7EC 60%,#CDEBFA)"><img src="${data('assets/home/stage-wide.webp', 'image/webp')}" style="left:0;top:0;width:1200px;height:660px;object-fit:cover"><h1 style="position:absolute;left:56px;width:520px;top:150px;font-size:57px;color:#fff">Private pilot ground school</h1><div class="brand" style="color:#fff">${FLAG}Aviation Academy</div></body>`);
   await b.close(); console.log(LIST.length + 1, 'pictures in assets/share');
 })();

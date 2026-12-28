@@ -5,6 +5,7 @@ window.AACourse = (() => {
   const KEY = 'aviation-academy-course-v1';
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  const dark = () => !!window.AATheme?.dark;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Animations only run on attached elements; a view still being built animates on the next frame.
   const animate = (el, frames, opts) => {
@@ -171,7 +172,10 @@ window.AACourse = (() => {
   // each section's own color: the sky behind its picture, and the ink that reads on it
   const SEC_SKY = { becoming: '#FFC46B', basics: '#8CCBF2', flight: '#DCEEF8', systems: '#39454F', performance: '#FF8244', weather: '#5AA5E3', airports: '#FFD84D', airspace: '#12407A', navigation: '#F4E3A6', judgment: '#B7C2CB', planning: '#8CCBF2', maneuvers: '#63C5B5', explore: '#8CCBF2', test: '#FF8A4C' };
   const DARK_SKY = new Set(['systems', 'airspace']);
-  const skyOf = (id) => `class="on-sky${DARK_SKY.has(id) ? ' dark-sky' : ''}" style="--sky:${SEC_SKY[id] || '#8CCBF2'}"`;
+  // the same colors deep enough for white letters: the dark look
+  const SEC_NIGHT = { becoming: '#6B4A12', basics: '#1F4E70', flight: '#3A4F5C', systems: '#2C363D', performance: '#74330F', weather: '#1B4668', airports: '#635208', airspace: '#12355F', navigation: '#5A4F24', judgment: '#404A52', planning: '#1F4E70', maneuvers: '#1C544C', explore: '#1F4E70', test: '#74371A' };
+  const skyVars = (id) => `--sky:${SEC_SKY[id] || '#8CCBF2'};--sky-d:${SEC_NIGHT[id] || '#1F4E70'}`;
+  const skyOf = (id) => `class="on-sky${DARK_SKY.has(id) ? ' dark-sky' : ''}" style="${skyVars(id)}"`;
   const picHTML = (id, sizes, extra = '') => `<img src="assets/home/sec-${id}-s.webp" srcset="assets/home/sec-${id}-s.webp 560w, assets/home/sec-${id}.webp 1120w, assets/home/sec-${id}-l.webp 1600w" sizes="${sizes}" width="1120" height="700" decoding="async" ${extra}>`;
   // a section page's title block: the section's own color across the page, with its picture
   function secTop(id) {
@@ -179,14 +183,6 @@ window.AACourse = (() => {
     return `<header class="sec-top${s.built ? '' : ' is-later-top'}"><div ${skyOf(id)}><div class="st-text"><div class="crumbs"><a href="#/">Course</a> <span>Section ${s.n} of ${SECTIONS.length}</span>${st ? `<span class="sec-st${fin ? ' done' : ''}">${esc(st)}</span>` : ''}</div>
       <h1>${esc(s.title)}</h1><p class="sec-about">${esc(s.about)}</p></div><figure class="ck-cover"><picture><source media="(min-width: 1100px)" srcset="assets/home/sec-${id}-w.webp">${picHTML(id, '100vw', `alt="${esc(SEC_PIC[id] || '')}" fetchpriority="high"`)}</picture></figure></div></header>`;
   }
-  // the views of the airplane on the opening screen (the camera and the pose are set in walkaround/src/home/stage.js)
-  const VIEWS = [
-    { id: 'home', name: 'In flight' },
-    { id: 'controls', name: 'Controls', say: 'Ailerons, elevator and rudder, moving the way the controls move them.' },
-    { id: 'flaps', name: 'Flaps', say: 'Flaps down 30°: more lift and more drag, for a slower, steeper approach.' },
-    { id: 'engine', name: 'Engine', say: 'The top cowling is off. The 172S has a 180-horsepower Lycoming IO-360.' },
-    { id: 'night', name: 'At night', say: 'Position lights, beacon, strobes and landing light on.' },
-  ];
   function secCardsHTML() {
     return `<ol class="outline sec-grid">${SECTIONS.map((s, i) => {
       const open = s.built || isDev(), p = s.built ? placeOf(s) : null, fin = !!p?.done, on = p && p.started && !fin, big = i < 2;
@@ -197,8 +193,9 @@ window.AACourse = (() => {
   }
   // the next step: Section 1 for a new student, then the first section (in order) that is not finished
   function startHTML(ns) {
-    if (!ns.any) return `<div class="start-card"><p class="start-desc">Ground school for the FAA private pilot knowledge test, taught on one 3D Cessna 172 and checked against FAA sources.</p>
-          <div class="start-act"><a class="btn go start-btn" href="${secHref('becoming')}">Start section 1</a><span class="start-note"><b>Becoming a private pilot</b> Start here. No experience needed.</span></div></div>`;
+    if (!ns.any) return `<div class="start-card next-card"><div class="start-next"><span class="next-k">Start here: Section 1 of ${SECTIONS.length}</span><b class="start-h">Becoming a private pilot</b>
+            <span class="next-prog">No experience needed. Every section is open, and it is best to go in order.</span></div>
+          <div class="start-act"><a class="btn go start-btn" href="${secHref('becoming')}">Start section 1</a></div></div>`;
     if (!ns.next) return `<div class="start-card course-done"><div class="start-next"><b class="start-h">You have finished the whole course</b><p class="start-desc">All ${SECTIONS.length} sections, each test passed with 70 percent or more. Next, a flight instructor has to check you and sign you off for the FAA test.</p></div>
           <div class="start-act"><a class="btn go start-btn" href="practice-test/">Take a practice test</a><span class="start-note"><b>60 questions, 2 hours</b> Like the FAA’s own test.</span></div></div>`;
     const { s, p } = ns.next, nums = ns.done.map((x) => x.n);
@@ -249,10 +246,10 @@ window.AACourse = (() => {
     $main.innerHTML = `${extras}<div class="home4">
       <section class="hstage" id="stage" aria-labelledby="hero-h" data-shot="home">
         <div class="stage-sky">
-          <h1 id="hero-h" class="hero-title">Learn to fly</h1>
-          <div class="stage-media"><picture><source media="(max-width: 699px)" srcset="assets/home/stage-phone.webp"><img class="stage-poster" src="assets/home/stage-wide.webp" width="2000" height="1100" alt="The Cessna 172 this course is built around, flying over a small round world of farmland" decoding="async" fetchpriority="high"></picture></div>
-          <p class="stage-cap" id="stage-cap" aria-live="polite"></p>
-          <div class="stage-views"><div class="views" role="group" aria-label="Look closer at the airplane">${VIEWS.map((v) => `<button type="button" data-view="${v.id}" aria-pressed="${v.id === 'home'}">${v.name}</button>`).join('')}</div><button class="stage-3d" type="button" id="stage-3d">Fly it in 3D</button></div>
+          <div class="hero-text"><h1 id="hero-h" class="hero-title">Private pilot ground school</h1>
+            <p>Videos and 3D lessons for the FAA knowledge test, taught on one Cessna 172.</p></div>
+          <div class="stage-media"><picture><source media="(max-width: 699px)" srcset="assets/home/stage-phone${dark() ? '-night' : ''}.webp" data-day="assets/home/stage-phone.webp"><img class="stage-poster" src="assets/home/stage-wide${dark() ? '-night' : ''}.webp" data-day="assets/home/stage-wide.webp" width="2000" height="1100" alt="The Cessna 172 this course is built around, flying over a small round world of farmland" decoding="async" fetchpriority="high"></picture></div>
+          <button class="stage-3d" type="button" id="stage-3d">Fly it in 3D</button>
         </div>
         <div class="stage-bar">${startHTML(ns)}</div>
       </section>
@@ -266,8 +263,8 @@ window.AACourse = (() => {
       <section class="more" aria-labelledby="more-h">
         <div class="ahead-head"><h2 id="more-h">Get in the airplane</h2></div>
         <div class="side-cards">
-          <a href="walkaround/" class="cessna-card on-sky" style="--sky:${SEC_SKY.explore}"><span class="sc-body"><b>Explore the Cessna</b><span class="oa">Walk around it, open the doors and sit in the pilot’s seat.</span></span><span class="sc-pic">${picHTML('explore', '(min-width: 1000px) 48vw, 94vw', 'alt="" loading="lazy"')}</span></a>
-          <a href="test-yourself/" class="cessna-card ty-card on-sky" style="--sky:${SEC_SKY.test}"><span class="sc-body"><b>Test Yourself</b><span class="oa">Fly it from parking to parking: walkaround, radio, taxi, pattern and landing, then a debrief.</span></span><span class="sc-pic">${picHTML('test', '(min-width: 1000px) 48vw, 94vw', 'alt="" loading="lazy"')}</span></a>
+          <a href="walkaround/" class="cessna-card on-sky" style="${skyVars('explore')}"><span class="sc-body"><b>Explore the Cessna</b><span class="oa">Walk around it, open the doors and sit in the pilot’s seat.</span></span><span class="sc-pic">${picHTML('explore', '(min-width: 1000px) 48vw, 94vw', 'alt="" loading="lazy"')}</span></a>
+          <a href="test-yourself/" class="cessna-card ty-card on-sky" style="${skyVars('test')}"><span class="sc-body"><b>Test Yourself</b><span class="oa">Fly it from parking to parking: walkaround, radio, taxi, pattern and landing, then a debrief.</span></span><span class="sc-pic">${picHTML('test', '(min-width: 1000px) 48vw, 94vw', 'alt="" loading="lazy"')}</span></a>
         </div>
       </section>
     </div>`;
@@ -285,7 +282,7 @@ window.AACourse = (() => {
     const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
     const saver = !!(navigator.connection && navigator.connection.saveData);
     let no3d = false; try { no3d = localStorage.getItem('aa-home3d') === '0' || /[?&]no3d\b/.test(location.search); } catch { /* ignore */ }
-    const btn = stage.querySelector('#stage-3d'), cap = stage.querySelector('#stage-cap'), views = [...stage.querySelectorAll('[data-view]')];
+    const btn = stage.querySelector('#stage-3d');
     if (!gl || no3d) { stage.classList.add('no3d'); btn.hidden = true; }
     // the opening scene on the page now, if it is still the home page (Section 1 has a #stage of its own)
     const here = () => document.querySelector('.hstage');
@@ -294,7 +291,7 @@ window.AACourse = (() => {
       if (window.AAStage) { window.AAStage.mount(here()); return; }
       if (document.getElementById('home3d-js')) return;
       const sc = document.createElement('script'); sc.id = 'home3d-js'; sc.src = 'assets/home3d.js'; sc.async = true;
-      sc.onload = () => { const el = here(); if (window.AAStage && el) window.AAStage.mount(el); };
+      sc.onload = () => { const el = here(); if (window.AAStage && el) { window.AAStage.focus(dark() ? 'night' : 'home'); window.AAStage.mount(el); } };
       sc.onerror = () => here()?.classList.add('no3d');
       document.head.appendChild(sc);
     };
@@ -305,17 +302,17 @@ window.AACourse = (() => {
       const go = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1800 }) : setTimeout(load, 600));
       if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
     }
-    const show = (id) => {
-      const v = VIEWS.find((x) => x.id === id) || VIEWS[0]; stage.dataset.shot = v.id; cap.textContent = v.say || '';
-      for (const b of views) b.setAttribute('aria-pressed', String(b.dataset.view === v.id));
-      if (window.AAStage) window.AAStage.focus(v.id);
+    // the dark look shows the same scene at night, with the airplane's lights on
+    const light = () => {
+      const night = dark();
+      for (const el of stage.querySelectorAll('[data-day]')) el.setAttribute(el.tagName === 'IMG' ? 'src' : 'srcset', night ? el.dataset.day.replace('.webp', '-night.webp') : el.dataset.day);
+      window.AAStage?.focus(night ? 'night' : 'home');
     };
-    for (const b of views) b.addEventListener('click', () => show(b.dataset.view));
-    show('home');
+    document.addEventListener('aa:theme', light); light();
     // the bar at the top is clear over the sky and turns white once the page moves
     const root = document.documentElement, onScroll = () => root.classList.toggle('scrolled', scrollY > 24);
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
-    homeOff = () => { removeEventListener('scroll', onScroll); root.classList.remove('scrolled'); homeOff = null; };
+    homeOff = () => { removeEventListener('scroll', onScroll); document.removeEventListener('aa:theme', light); root.classList.remove('scrolled'); homeOff = null; };
   }
 
   // ---------- the homepage preview: "Same weight. Different balance." ----------
@@ -499,7 +496,7 @@ window.AACourse = (() => {
       if (!x) return '<span></span>';
       const open = x.built || isDev(), pic = `<span class="sn-pic"><img src="assets/home/sec-${x.id}-ws.webp" alt="" width="1000" height="359" loading="lazy" decoding="async"></span>`;
       const t = `<span class="sn-t"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b>${open ? '' : '<i>Coming later</i>'}</span>`;
-      const cls = `sec-nav-${dir}${DARK_SKY.has(x.id) ? ' dark-sky' : ''}`, sky = `style="--sky:${SEC_SKY[x.id]}"`;
+      const cls = `sec-nav-${dir}${DARK_SKY.has(x.id) ? ' dark-sky' : ''}`, sky = `style="${skyVars(x.id)}"`;
       return open ? `<a class="${cls}" ${sky} href="${secHref(x.id)}">${pic}${t}</a>` : `<span class="${cls} later" ${sky}>${pic}${t}</span>`;
     };
     return `<nav class="sec-nav" aria-label="Sections">${link(prev, 'prev')}${link(next, 'next')}</nav>`;

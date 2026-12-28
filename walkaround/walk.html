@@ -10,7 +10,7 @@
    TYPE "Archivo" (the cockpit-display face) for every label
    LAYOUT scene fills the window; title top left, settings top right, one toolbar bottom centre, one panel on the right
    (a bottom sheet on a phone) for the part, the controls, or Study and Test */
-:root{color-scheme:light;--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.97);--muted:#46525B;--ok:#1E7A46;--no:#B3261E}
+:root{--paper:#FFFFFF;--ink:#1E2326;--mag:#BF3E00;--blue:#1D5FA8;--glass:rgba(255,255,255,.97);--muted:#46525B;--ok:#1E7A46;--no:#B3261E}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#C9D9E4;color:var(--ink);font:15px/1.45 "Archivo",system-ui,sans-serif;overflow:hidden}
@@ -180,7 +180,7 @@ html #bstart h2{font-size:26px}
 @media (min-width:761px){html body #panel{bottom:auto;max-height:calc(100vh - 92px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
 </style>
 <div id="stage" role="region" aria-label="3D view of a Cessna 172S on the ramp"></div>
-<div id="title" class="placard"><h1>Cessna 172S Skyhawk</h1><p>Click any part to learn about it, or climb in.</p></div>
+<div id="title" class="placard"><h1>Cessna 172S Skyhawk</h1><p>Click any part to learn about it, or climb in.</p><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
 <div id="tools"><button id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button><div id="settings" class="placard" hidden><button id="quality">Quality: Sharp</button><button id="sound" aria-pressed="false">Sound on</button><button id="fullscreen">Full screen</button></div></div>
 <div id="hint" class="placard" role="status" hidden></div>
 <nav id="bar" aria-label="Airplane" hidden></nav>

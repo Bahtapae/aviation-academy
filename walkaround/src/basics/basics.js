@@ -57,7 +57,7 @@ export function createBasics(ctx) {
   // ---- the two choices, beside the airplane ----
   const startEl = document.createElement('section');
   startEl.id = 'bstart'; startEl.className = 'placard'; startEl.setAttribute('aria-labelledby', 'bs-h');
-  startEl.innerHTML = `<figure class="app-cover" style="--sky:#8CCBF2"><img src="../assets/home/sec-basics-s.webp" srcset="../assets/home/sec-basics-s.webp 560w, ../assets/home/sec-basics.webp 1120w" sizes="430px" width="560" height="350" alt=""></figure>
+  startEl.innerHTML = `<figure class="app-cover" style="--sky:#8CCBF2;--sky-d:#1F4E70"><img src="../assets/home/sec-basics-s.webp" srcset="../assets/home/sec-basics-s.webp 560w, ../assets/home/sec-basics.webp 1120w" sizes="430px" width="560" height="350" alt=""></figure>
     <span class="app-kick">Section 2</span><h2 id="bs-h">Airplane Basics</h2>
     <p>The ${N} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. Each one shown on the airplane itself, in a new order every time.</p>
     <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>${TF.line('basics')}</small></button></div>

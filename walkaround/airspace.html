@@ -26,7 +26,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 #veil i b{display:block;height:100%;width:0;background:#FF5E1A;transition:width .2s}
 #top{position:absolute;left:16px;top:14px;right:16px;z-index:4;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
 #top>*{pointer-events:auto}
-#title{padding:10px 14px 11px;border-radius:10px;max-width:440px}
+#title{position:relative;padding:10px 14px 11px;border-radius:10px;max-width:440px}
 #title .kick{font:700 12.5px var(--display);color:var(--muted)}
 #title h1{margin:2px 0 0;font:600 21px/1.15 var(--display);letter-spacing:-.015em;color:var(--ink)}
 #title p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
@@ -52,6 +52,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 #chart svg:not(button svg,.as-north svg,.as-key svg){display:block;width:100%;height:100%}
 #info{padding:14px 16px 16px}
 #info .chip{display:inline-flex;align-items:center;gap:7px;font:700 12.5px var(--display);color:var(--c,var(--ink))}
+html[data-theme=dark] #info .chip{color:color-mix(in srgb,var(--c,#EDF0F2) 58%,#fff)}
 #info .chip::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c,#FFFFFF);box-shadow:0 0 10px var(--c,#14181B)}
 #info h2{margin-top:6px;font-size:19px}
 #info p.idea{margin:6px 0 10px;color:var(--ink)}
@@ -238,7 +239,7 @@ body:not([data-mode=explore]) #hint{bottom:18px}
   <div id="hint">Drag to turn · scroll or pinch to zoom · click a shell</div></div>
   <div id="top">
     <div id="title" class="placard"><a class="back" href="../course/airspace/">Course</a> <span class="kick">Section 8</span><h1>Airspace and the rules of the air</h1><p id="lede">Pick a line on the chart, or a shell in 3D: the same piece lights up in both.</p>
-      <nav id="modes" aria-label="Mode"><a href="#explore" data-mode="explore" aria-current="page">Explore</a><a href="#study" data-mode="study" aria-current="false">Study</a><a href="#test" data-mode="test" aria-current="false">Test</a></nav></div>
+      <nav id="modes" aria-label="Mode"><a href="#explore" data-mode="explore" aria-current="page">Explore</a><a href="#study" data-mode="study" aria-current="false">Study</a><a href="#test" data-mode="test" aria-current="false">Test</a></nav><button class="theme-btn" type="button" aria-label="Dark mode" title="Dark mode"></button></div>
     <div id="tools">
       <div class="clock" role="group" aria-label="Time of day at Aviationary Field"><button type="button" id="t-day" aria-pressed="true">10 AM tower open</button><button type="button" id="t-night" aria-pressed="false">11 PM closed</button></div>
       <button type="button" id="tfr" aria-pressed="false">Show the TFR</button>

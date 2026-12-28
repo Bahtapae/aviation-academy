@@ -688,7 +688,7 @@ html.is-home:not(.scrolled) .topbar :is(.nav a, .nav-btn, .settings-btn, .top-se
 .hstage { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100vh; height: 100svh; min-height: 560px; max-height: 1200px; }
 .stage-sky { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(#2A7FCE, #5FB0EA 48%, #CBE9F8);background:linear-gradient(#2A7FCE, #5FB0EA 48%, light-dark(#CBE9F8,#143a4a)); }
 .stage-sky::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .9s;
-  background-image: radial-gradient(1.6px 1.6px at 12% 18%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 22% 36%, #dbe8ff 98%, transparent), radial-gradient(1.8px 1.8px at 34% 12%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 47% 27%, #dbe8ff 98%, transparent), radial-gradient(1.5px 1.5px at 58% 9%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 66% 31%, #fff 98%, transparent), radial-gradient(1.8px 1.8px at 77% 17%, #dbe8ff 98%, transparent), radial-gradient(1.3px 1.3px at 88% 38%, #fff 98%, transparent), radial-gradient(1.4px 1.4px at 93% 11%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 6% 47%, #fff 98%, transparent) /*dark:keep*/; }
+  background-image: radial-gradient(1.6px 1.6px at 12% 10%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 18% 62%, #dbe8ff 98%, transparent), radial-gradient(1.8px 1.8px at 34% 12%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 47% 27%, #dbe8ff 98%, transparent), radial-gradient(1.5px 1.5px at 58% 9%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 66% 31%, #fff 98%, transparent), radial-gradient(1.8px 1.8px at 77% 17%, #dbe8ff 98%, transparent), radial-gradient(1.3px 1.3px at 88% 38%, #fff 98%, transparent), radial-gradient(1.4px 1.4px at 93% 11%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 5% 74%, #fff 98%, transparent) /*dark:keep*/; }
 [data-theme="dark"] .stage-sky::before { opacity: .8; }
 [data-theme="dark"] .stage-sky, [data-theme="dark"] .hstage .stage-sky { background: linear-gradient(#0E1113, #1A2024 55%, #333D44); }
 .hero-text { position: absolute; z-index: 3; left: clamp(16px, 2.6vw, 40px); top: clamp(104px, 19%, 200px); width: min(38vw, 720px); color: #fff; pointer-events: none; }
@@ -778,6 +778,7 @@ a:hover .sc-pic img { transform: scale(1.035); }
   .hero-title { font-size: clamp(2.1rem, 10.6vw, 3.4rem); }
   .hero-text p { margin-top: .7em; font-size: 1.02rem; max-width: 34ch; }
   .stage-sky { background: linear-gradient(#2A7FCE, #5FB0EA 55%, #CBE9F8);background:linear-gradient(#2A7FCE, #5FB0EA 55%, light-dark(#CBE9F8,#143a4a)); }
+  .stage-sky::before { background-image: radial-gradient(1.4px 1.4px at 95% 25%, #fff 98%, transparent), radial-gradient(1.2px 1.2px at 7% 45%, #fff 98%, transparent), radial-gradient(1.4px 1.4px at 91% 47%, #dbe8ff 98%, transparent), radial-gradient(1.2px 1.2px at 13% 61%, #dbe8ff 98%, transparent), radial-gradient(1.2px 1.2px at 85% 61%, #fff 98%, transparent) /*dark:keep*/; }
   .stage-3d { bottom: 12px; }
   .stage-bar { padding: 14px 16px 18px; }
   .start-card { flex-direction: column; align-items: stretch; gap: 14px; }

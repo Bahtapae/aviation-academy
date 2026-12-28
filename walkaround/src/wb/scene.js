@@ -252,6 +252,7 @@ export function createScene({ onPick, onReady, onError, bounds, antialias = true
     const focal = R.h / 2 / Math.tan((v.fov / 2) * D2R), fov = clamp((2 * Math.atan(Hf / 2 / focal)) / D2R, 0.5, 120);
     for (const c of [farCam, nearCam]) { c.position.copy(v.eye); c.up.set(0, 1, 0); c.lookAt(v.at); c.fov = fov; c.aspect = Wf / Hf; c.setViewOffset(Wf, Hf, ox, oy, W, H); c.updateProjectionMatrix(); c.updateMatrixWorld(); }
     nearCam.near = cam.spec.ortho ? 30 : 0.05; nearCam.far = cam.spec.ortho ? 60 : 6000; nearCam.updateProjectionMatrix();
+    farCam.near = cam.spec.ortho ? 1.5 : 0.7; farCam.updateProjectionMatrix();   // low beside the airplane: the ground at the bottom of the screen is about 1 m away
     fill.position.copy(v.eye); fill.intensity = cam.spec.cutaway ? 1.6 : 0; fill.distance = cam.spec.ortho ? 60 : 9;
   }
 

@@ -1,0 +1,567 @@
+{
+ "id": "wb-6-v3",
+ "module": 6,
+ "n": 3,
+ "type": "Watch it done",
+ "title": "Your limit, and the right runway",
+ "music": 2,
+ "poster": 30.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Backwards: from the limit",
+   "about": "The graph: a line goes up from 12 knots of crosswind to the 30 degree line; the curve there is 24 knots",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "xw",
+      "box": [
+       60,
+       30,
+       1090
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "ways": [
+       {
+        "t": [
+         0,
+         null
+        ],
+        "kt": 24,
+        "ang": 30,
+        "back": true,
+        "lit": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up, until you meet",
+        "ray": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up, until you meet+0.1",
+        "nDown": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots.-0.8",
+        "down": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up,-0.3",
+        "dot": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up, until you meet the line for {30|thirty}",
+        "arc": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up, until you meet the line for {30|thirty} degrees. Then read",
+        "nArc": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up, until you meet the line for {30|thirty} degrees. Then read the curve at that point. It is {24|twenty-four} knots.-0.9",
+        "tDown": "12",
+        "tArc": "24 kt"
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1190,
+       130,
+       670
+      ],
+      "t": "@a1>You can also use the chart backwards. Say your limit-0.1",
+      "fs": 46,
+      "items": [
+       {
+        "t": "@a1>You can also use the chart backwards. Say your limit",
+        "head": "Your limit",
+        "num": "12 knots from the side",
+        "tn": "@a1>You can also use the chart backwards. Say your limit is {12|twelve} knots-0.7"
+       },
+       {
+        "t": "@a1>You can also use the chart backwards. Say your limit is {12|twelve} knots from the side. The wind is",
+        "head": "The angle",
+        "num": "30 degrees",
+        "tn": "@a1>You can also use the chart backwards. Say your limit is {12|twelve} knots from the side. The wind is {30|thirty} degrees-0.7"
+       },
+       {
+        "t": "@a1>You can also use the chart backwards. Say your limit is {12|twelve} knots from the side. The wind is {30|thirty} degrees off the runway. How strong",
+        "head": "The most wind",
+        "num": "24 knots",
+        "tn": "@a2>Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up, until you meet the line for {30|thirty} degrees. Then read the curve at that point. It is {24|twenty-four} knots.-0.9"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You can also use the chart backwards. Say your limit is {12|twelve} knots from the side. The wind is {30|thirty} degrees off the runway. How strong may it be?",
+     "cite": [
+      "fig-36",
+      "afh-9-18"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "Now you know the bottom, and you want the curve. So start at the bottom, at {12|twelve} knots. Go straight up, until you meet the line for {30|thirty} degrees. Then read the curve at that point. It is {24|twenty-four} knots. With more wind than that, you are over your limit.",
+     "cite": [
+      "fig-36"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Which runway?",
+   "about": "Left: three runways and the wind from above, north up; the angle of each is drawn in turn; right: the same angle on the graph, and its crosswind; the runway that works turns green",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "rose",
+      "box": [
+       50,
+       170,
+       750
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "rwys": [
+       {
+        "hdg": 30,
+        "name": "3",
+        "t": "@b1>Here is another question. Which runway can you use? The wind is from {360|three six zero}, at {20|twenty} knots. Your limit is still {12|twelve}. And there are three runways:+0.2",
+        "tone": [
+         {
+          "t": "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty} degrees from the wind. The chart says {10|ten} knots. That works.-0.4",
+          "k": "ok"
+         }
+        ]
+       },
+       {
+        "hdg": 90,
+        "name": "9",
+        "t": "@b1>Here is another question. Which runway can you use? The wind is from {360|three six zero}, at {20|twenty} knots. Your limit is still {12|twelve}. And there are three runways:+0.7",
+        "tone": [
+         {
+          "t": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No.-0.5",
+          "k": "no"
+         }
+        ]
+       },
+       {
+        "hdg": 300,
+        "name": "30",
+        "t": "@b1>Here is another question. Which runway can you use? The wind is from {360|three six zero}, at {20|twenty} knots. Your limit is still {12|twelve}. And there are three runways:+1.2",
+        "tone": [
+         {
+          "t": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about {17|seventeen} knots. No again.-0.6",
+          "k": "no"
+         }
+        ]
+       }
+      ],
+      "len": 104,
+      "plane": [
+       {
+        "t": [
+         "@b2>Take them one by one. Runway",
+         "@b3>Runway"
+        ],
+        "rwy": 0
+       },
+       {
+        "t": [
+         "@b3>Runway",
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway"
+        ],
+        "rwy": 1
+       },
+       {
+        "t": [
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway",
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about {17|seventeen} knots. No again. So you take"
+        ],
+        "rwy": 2
+       },
+       {
+        "t": [
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about {17|seventeen} knots. No again. So you take",
+         null
+        ],
+        "rwy": 0
+       }
+      ],
+      "wind": {
+       "from": 360,
+       "kt": 20,
+       "t": "@b1>Here is another question. Which runway can you use? The wind is from",
+       "to": 122
+      },
+      "line": [
+       {
+        "t": [
+         "@b2>Take them one by one. Runway",
+         "@b3>Runway"
+        ],
+        "rwy": 0
+       },
+       {
+        "t": [
+         "@b3>Runway",
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway"
+        ],
+        "rwy": 1
+       },
+       {
+        "t": [
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway",
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about {17|seventeen} knots. No again. So you take"
+        ],
+        "rwy": 2
+       }
+      ],
+      "arc": [
+       {
+        "t": [
+         "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty}",
+         "@b3>Runway"
+        ],
+        "rwy": 0,
+        "r": 218,
+        "text": "30°",
+        "tr": 190
+       },
+       {
+        "t": [
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind",
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway"
+        ],
+        "rwy": 1,
+        "r": 218,
+        "text": "90°",
+        "nt": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off,-0.8",
+        "tr": 150
+       },
+       {
+        "t": [
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty}",
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about {17|seventeen} knots. No again. So you take"
+        ],
+        "rwy": 2,
+        "r": 218,
+        "text": "60°",
+        "tr": 150
+       }
+      ]
+     },
+     {
+      "type": "xw",
+      "box": [
+       850,
+       96,
+       1010
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "ways": [
+       {
+        "t": [
+         "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty}",
+         "@b3>Runway"
+        ],
+        "kt": 20,
+        "ang": 30,
+        "ray": "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty}+0.1",
+        "arc": "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty} degrees from the wind. The chart",
+        "dot": "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty} degrees from the wind. The chart+0.1",
+        "down": "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty} degrees from the wind. The chart+0.3",
+        "nDown": "@b2>Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty} degrees from the wind. The chart says {10|ten} knots.-0.7"
+       },
+       {
+        "t": [
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind",
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway"
+        ],
+        "kt": 20,
+        "ang": 90,
+        "ray": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind+0.1",
+        "arc": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty}",
+        "dot": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty}+0.1",
+        "nDown": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty}"
+       },
+       {
+        "t": [
+         "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty}",
+         null
+        ],
+        "kt": 20,
+        "ang": 60,
+        "ray": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty}+0.1",
+        "arc": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about-0.3",
+        "dot": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about-0.2",
+        "down": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about",
+        "nDown": "@b3>Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about {17|seventeen} knots.-0.9"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here is another question. Which runway can you use? The wind is from {360|three six zero}, at {20|twenty} knots. Your limit is still {12|twelve}. And there are three runways: {3|three}, {9|nine}, and {30|three zero}.",
+     "cite": [
+      "phak-11-25"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Take them one by one. Runway {3|three} points to {030|zero three zero}. That is {30|thirty} degrees from the wind. The chart says {10|ten} knots. That works.",
+     "cite": [
+      "fig-36",
+      "phak-14-5"
+     ]
+    },
+    {
+     "id": "b3",
+     "text": "Runway {9|nine} points to {090|zero nine zero}. Now the wind is {90|ninety} degrees off, straight from the side. All {20|twenty} knots are crosswind. No. Runway {30|three zero} points to {300|three zero zero}. That is {60|sixty} degrees from the wind, and about {17|seventeen} knots. No again. So you take runway {3|three}.",
+     "cite": [
+      "fig-36",
+      "phak-14-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The real picture",
+   "about": "The FAA's own Figure 36 from the test book; a frame around the red example lines, then around the box that explains them",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "page",
+      "box": [
+       60,
+       30,
+       1200
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "src": "../../assets/practice/fig/36.webp",
+      "h": 990,
+      "rings": [
+       {
+        "t": [
+         "@c1>On the test, you get the FAA's own picture. It already has",
+         "@c1>On the test, you get the FAA's own picture. It already has red lines on it. They are only an example:-0.3"
+        ],
+        "r": [
+         0.05,
+         0.24,
+         0.36,
+         0.69
+        ]
+       },
+       {
+        "t": [
+         "@c1>On the test, you get the FAA's own picture. It already has red lines on it. They are only an example:-0.2",
+         "@c1>On the test, you get the FAA's own picture. It already has red lines on it. They are only an example: {40|forty} knots, at {30|thirty} degrees. Do not follow"
+        ],
+        "r": [
+         0.6,
+         0.215,
+         0.32,
+         0.2
+        ]
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1330,
+       150,
+       540
+      ],
+      "t": "@c1>On the test, you get the FAA's own picture. It already has red lines on it. They are only-0.1",
+      "fs": 41,
+      "items": [
+       {
+        "t": "@c1>On the test, you get the FAA's own picture. It already has red lines on it. They are only",
+        "head": "Red lines",
+        "body": "Only an example. Draw your own."
+       },
+       {
+        "t": "@c2>And if the wind",
+        "head": "More than 90 degrees?",
+        "body": "The wind is behind you. Use the other end of the runway."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "On the test, you get the FAA's own picture. It already has red lines on it. They are only an example: {40|forty} knots, at {30|thirty} degrees. Do not follow them. Lay your plastic sheet on top, and draw your own.",
+     "cite": [
+      "fig-36"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "And if the wind is more than {90|ninety} degrees off, it comes from behind you. Then the other end of the runway faces the wind. Work it out for that end.",
+     "cite": [
+      "phak-11-25"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model (no AI footage). The crosswind graph and the cruise table are the FAA's Figures 36 and 35 of FAA-CT-8080-2H, drawn again from the same numbers (walkaround/src/wb/faacharts.js); one shot shows the FAA's own picture."
+}

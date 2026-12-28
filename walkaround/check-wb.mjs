@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import * as D from './src/wb/data.js';
 import { BANK, COUNTS, GROUPS } from './src/wb/bank.js';
 import { LESSONS, TERMS, LOADS } from './src/wb/lessons.js';
+import { POW, xwParts } from './src/wb/faacharts.js';
 import { PASSAGES, DOCS, SECTIONS } from './src/wb/handbook.js';
 
 const out = [], fails = [];
@@ -135,7 +136,7 @@ ok(D.lookup(T2550, 4600, 45, 1).ok === false && D.lookup(T2550, 8600, 20, 1).ok 
 
 // ---------------------------------------------------------------- 3. Study: structure, links, guided and solo answers, quoted numbers
 const nSteps = LESSONS.reduce((s, L) => s + L.steps.length, 0);
-ok(LESSONS.length === 8, `8 skills, ${nSteps} steps`);
+ok(LESSONS.length === 9, `9 skills, ${nSteps} steps`);
 for (const L of LESSONS) {
   const kinds = new Set(L.steps.map((s) => s.k));
   if (!L.final) ok(kinds.has('worked') && kinds.has('guided') && kinds.has('solo'), `${L.id}: worked example, guided attempt and independent attempt`);
@@ -151,7 +152,14 @@ ok(LESSONS.find((l) => l.final)?.id === 'decide', 'the last skill is the complet
 const ctxOf = (setup) => { const Sx = setup.S ? setup.S() : LOADS.fixed(); const P = Object.assign(D.perfBlank(), setup.P || {}); const c = D.compute(Sx); return { S: Sx, P, c, p: D.perf(P, c.takeoff.w) }; };
 const GUIDED = { 'arm/2': 370 * 73, 'sheet/3': wb(S({ seats: { pilot: 200, front: 170 }, bags: [{ id: 'carryon', lb: 60, at: 'b1' }, { id: 'backpack', lb: 20, at: 'b2' }], fuelGal: 50 })).to.cg,
   'shift/2': (30 * 28) / 2451, 'air/2': 6200 + (29.92 - 29.72) * 1000, 'takeoff/2': interp(T2550, 2500, 25, 1), 'landing/1': cell(L2550, 4000, 20, 1) * windF(18),
-  'climb/2': tfdRow(6000)[4] - tfdRow(2000)[4], 'decide/3': 4500 + (29.92 - 29.82) * 1000, 'decide/4': interp(T2550, 4600, 30, 1) };
+  'climb/2': tfdRow(6000)[4] - tfdRow(2000)[4], 'faa/2': 30 * Math.sin((40 * Math.PI) / 180), 'faa/4': 30, 'faa/7': (11.5 + 10.9) / 2, 'decide/3': 4500 + (29.92 - 29.82) * 1000, 'decide/4': interp(T2550, 4600, 30, 1) };
+// the FAA's charts: the answer worked out from the words of the question alone (runway number, wind, day, altitude, trip)
+const faaAnswer = (ask) => {
+  const num = (re) => { const m = ask.match(re); return m && +m[1].replace(/,/g, ''); }, rwy = num(/Runway (\d+)\./);
+  if (rwy != null) { const from = num(/from (\d{3})/), kt = num(/at (\d+) knots/), a = ((from - rwy * 10) * Math.PI) / 180; return Math.abs(/headwind/.test(ask) ? kt * Math.cos(a) : kt * Math.sin(a)); }
+  const b = /colder/.test(ask) ? 'cold' : /warmer/.test(ask) ? 'hot' : 'std', ft = /sea level/.test(ask) ? 0 : num(/cruise at ([\d,]+) feet/), rows = POW.blocks[b].rows, at = (j) => (rows[Math.floor(ft / 2000)][j] + rows[Math.ceil(ft / 2000)][j]) / 2, nm = num(/trip is ([\d,]+) nautical/);
+  return nm ? (nm / at(6)) * at(5) : /airspeed/.test(ask) ? at(6) : at(3);
+};
 for (const L of LESSONS) L.steps.forEach((s, i) => {
   const ref = `${L.id}/${i}`;
   if (s.k === 'guided') { const got = s.ans(ctxOf(s.setup)); ok(GUIDED[ref] != null && near(got, GUIDED[ref], 1e-6), `guided ${ref}: ${+got.toFixed(4)} = independent ${GUIDED[ref] != null ? +GUIDED[ref].toFixed(4) : 'missing'}`); }
@@ -165,6 +173,7 @@ for (const L of LESSONS) L.steps.forEach((s, i) => {
       if (L.id === 'air') want = g.setup.P.elev + (29.92 - g.setup.P.altim) * 1000;
       if (L.id === 'takeoff') want = interp(T2550, g.setup.P.elev, g.setup.P.oat, /total/.test(g.ask) ? 1 : 0);
       if (L.id === 'landing') { const P = g.setup.P, gr = cell(L2550, P.elev, P.oat, 0), tot = cell(L2550, P.elev, P.oat, 1); want = (tot * windF(P.wind || 0)) + (P.grass ? 0.45 * gr * windF(P.wind || 0) : 0); }
+      if (L.id === 'faa') want = faaAnswer(g.ask);
       if (L.id === 'climb') want = (g.setup.climb[0].fpm * 60) / g.setup.climb[0].gs;
       if (want == null || !near(g.ans, want, 1e-6)) bad++;
     }
@@ -193,6 +202,11 @@ const Q = [
   ['landing: 675, 1,495, +304, 1,799', cell(L2550, 4000, 20, 0) === 675 && cell(L2550, 4000, 20, 1) === 1495 && near(0.45 * 675, 304, 0.5) && near(1495 + 303.75, 1799, 0.5)],
   ['climb: 555 fpm, 529 ft/NM, 1,586 ft at 3 NM', climbAt(4000, 20) === 555 && near((555 * 60) / 63, 529, 0.5) && near(((555 * 60) / 63) * 3, 1586, 0.5)],
   ['climb: 2,000 to 6,000 ft: 7 min, 1.4 gal, 9 NM', tfdRow(6000)[3] - tfdRow(2000)[3] === 7 && near(tfdRow(6000)[4] - tfdRow(2000)[4], 1.4, 1e-9) && tfdRow(6000)[5] - tfdRow(2000)[5] === 9],
+  ['faa: runway 17, wind 140 at 25: 13 kt crosswind, 22 kt headwind (PHAK Sample Problem 10)', Math.round(xwParts(25, 30).cross + 1e-6) === 13 && Math.round(xwParts(25, 30).head) === 22],
+  ['faa: 6,000 ft, 36 °F warmer: 2,450 RPM, 21.0 in, 11.5 gal/h, 161 kt (PHAK Sample Problem 7)', [2450, 21, null, 11.5, 161].every((v, k) => v == null || POW.blocks.hot.rows[3][k + 2] === v)],
+  ['faa: wind 270 at 25: runway 25 about 9, runway 31 about 16, runway 36 all 25', [20, 40, 90].map((a) => Math.round(25 * Math.sin((a * Math.PI) / 180))).join() === '9,16,25'],
+  ['faa: 12,000 ft standard: 18.8 in, 10.9 gal/h, 163 kt; 326 NM in 2 h, 21.8 gal', POW.blocks.std.rows[6].slice(3).join() === '18.8,6.1,10.9,163,188' && 326 / 163 === 2 && near(2 * 10.9, 21.8, 1e-9)],
+  ['faa: 10,000 ft cold: 160 kt, 11.5 gal/h; 280 NM at 140 kt: 2 h, 23 gal; without the wind about 20', POW.blocks.cold.rows[5][6] === 160 && POW.blocks.cold.rows[5][5] === 11.5 && 280 / 140 === 2 && Math.round((280 / 160) * 11.5) === 20],
   ['decide: 4,600 ft, density altitude about 7,300, chart 2,859, with margin 4,289 > 3,800', near(densityAlt(4600, 30), 7300, 120) && near(interp(T2550, 4600, 30, 1), 2859, 0.5) && near(interp(T2550, 4600, 30, 1) * 1.5, 4289, 0.6)],
   ['decide: 10 gal less fuel leaves the CG at 47.6 (still out)', near(wb({ ...core, fuelGal: 14 }).to.cg, 47.6, 0.05) && wb({ ...core, fuelGal: 14 }).to.cg > 47.3],
   ['decide: a fix exists at the same weight with every check passing', failsOf(fixed).length === 0 && wb(fixed).to.w === wb(core).to.w],

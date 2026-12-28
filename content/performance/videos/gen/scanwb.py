@@ -4,7 +4,7 @@ usage: python3 scanwb.py [id ...]       (scripts: words, big text, rulers, arms,
                                          conditions, envelope and runway cell; values from cells.mjs)
        python3 scanwb.py --flat MP4...  (rendered files: stretches of 4 s or more with a nearly blank picture)
 Times are estimated from the text (14 characters a second), so read each hit; do not treat this as pass/fail."""
-import glob, json, os, re, subprocess, sys
+import glob, json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.join(HERE, '..'))
 if '--flat' in sys.argv:
     import numpy as np
@@ -130,6 +130,16 @@ for f in sorted(glob.glob('0*/v*/video.json')):
                 for q in x['loads']: add('lever', str(q['lb']), q.get('wt', q['t'])); add('lever', str(abs(q['arm'])), q.get('at', q['t']))
             if ty == 'air':
                 for b in x['boxes']: add('air', b.get('label'), b.get('t', 0.0))
+            if ty == 'slips':
+                for it in x['items']: add('slips', it['name'], it['t']); add('slips.fix', it['fix'], it['ft'])
+            if ty == 'rose':
+                for r in x.get('arc') or []: add('rose', r.get('text'), r.get('nt', r['t']))
+                for r in [x['line']] if isinstance(x.get('line'), dict) else x.get('line') or []: add('rose', r.get('text'), r.get('nt', r.get('t')))
+            if ty == 'xw':
+                for w in x.get('ways') or []:
+                    r = math.radians(w['ang']); val = {'nDown': w.get('tDown') or str(round(w['kt'] * math.sin(r) + 1e-6)), 'nLeft': w.get('tLeft') or str(round(w['kt'] * math.cos(r) + 1e-6)), 'nArc': w.get('tArc') or f"{w['kt']} kt"}
+                    for k, q in val.items():
+                        if w.get(k) is not None: add('xw.' + k, q, w[k])
         for q in CELLS.get(j['id'], []):
             if q['shot'] == i + 1: add(q['card'] + ' ' + q['k'], q['text'], q['t'])
         for kind, s, t in strs:

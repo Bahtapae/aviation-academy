@@ -1,0 +1,710 @@
+{
+ "id": "wb-6-v2",
+ "module": 6,
+ "n": 2,
+ "type": "How it works",
+ "title": "The crosswind chart, step by step",
+ "music": 1,
+ "poster": 62.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Three things on it",
+   "about": "The crosswind graph; its angle lines, its speed curves and its two edges light up one after another, each with its name",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "xw",
+      "box": [
+       60,
+       30,
+       1090
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "show": [
+       {
+        "t": -1,
+        "k": "ang"
+       },
+       {
+        "t": -1,
+        "k": "arc"
+       },
+       {
+        "t": -1,
+        "k": "bot"
+       },
+       {
+        "t": -1,
+        "k": "left"
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@a2>The straight lines",
+         "@a3>The curves-0.1"
+        ],
+        "k": "ang"
+       },
+       {
+        "t": [
+         "@a3>The curves",
+         "@a4>And the two-0.1"
+        ],
+        "k": "arc"
+       },
+       {
+        "t": [
+         "@a4>And the two edges are your answers. Along the bottom",
+         "@a4>And the two edges are your answers. Along the bottom is the crosswind. Up the left-0.1"
+        ],
+        "k": "bot"
+       },
+       {
+        "t": [
+         "@a4>And the two edges are your answers. Along the bottom is the crosswind. Up the left",
+         "@end"
+        ],
+        "k": "left"
+       }
+      ]
+     },
+     {
+      "type": "terms",
+      "box": [
+       1190,
+       130,
+       670
+      ],
+      "t": "@a2>The straight lines-0.1",
+      "fs": 43,
+      "items": [
+       {
+        "t": "@a2>The straight lines",
+        "head": "Straight lines: the angle",
+        "body": "How far the wind is off the runway"
+       },
+       {
+        "t": "@a3>The curves",
+        "head": "Curves: the wind speed",
+        "body": "In knots"
+       },
+       {
+        "t": "@a4>And the two edges are your answers. Along the bottom",
+        "head": "Bottom: the crosswind"
+       },
+       {
+        "t": "@a4>And the two edges are your answers. Along the bottom is the crosswind. Up the left",
+        "head": "Left side: the headwind"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "This is the crosswind chart. It looks like a spider web, but there are only three things on it.",
+     "cite": [
+      "fig-36"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "The straight lines are angles: how far the wind is off the runway. {0|zero} degrees is straight on your nose. {90|ninety} degrees is straight from the side.",
+     "cite": [
+      "fig-36",
+      "phak-11-25"
+     ]
+    },
+    {
+     "id": "a3",
+     "text": "The curves are the speed of the wind. {10|ten} knots, {20|twenty} knots, {30|thirty}, and so on.",
+     "cite": [
+      "fig-36"
+     ]
+    },
+    {
+     "id": "a4",
+     "text": "And the two edges are your answers. Along the bottom is the crosswind. Up the left side is the headwind.",
+     "cite": [
+      "fig-36"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Line, curve, down, left",
+   "about": "The graph: the 30 degree line grows from the corner to the 20 knot curve, a dot, then a line down to the crosswind and a line left to the headwind; the four steps are listed",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "xw",
+      "box": [
+       60,
+       30,
+       1090
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "ways": [
+       {
+        "t": [
+         0,
+         null
+        ],
+        "kt": 20,
+        "ang": 30,
+        "lit": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line",
+        "ray": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line for {30|thirty} degrees, and follow it",
+        "arc": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line for {30|thirty} degrees, and follow it out from the corner. Step two. Stop at the curve",
+        "dot": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line for {30|thirty} degrees, and follow it out from the corner. Step two. Stop at the curve for {20|twenty} knots, and make a dot.-0.5",
+        "down": "@b2>Step three. From the dot, go straight down.-0.9",
+        "nDown": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots.-0.8",
+        "left": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots. Step four. From the dot, go straight left.-0.9",
+        "nLeft": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots. Step four. From the dot, go straight left. The headwind is about {17|seventeen} knots.-0.9"
+       }
+      ]
+     },
+     {
+      "type": "checks",
+      "box": [
+       1190,
+       130,
+       670
+      ],
+      "t": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one.-0.2",
+      "fs": 43,
+      "title": "20 knots, 30 degrees off",
+      "items": [
+       {
+        "t": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one.",
+        "name": "1. The line for the angle",
+        "vt": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line for {30|thirty} degrees, and follow it+0.8",
+        "ok": true
+       },
+       {
+        "t": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line for {30|thirty} degrees, and follow it out from the corner. Step two.",
+        "name": "2. The curve for the wind",
+        "vt": "@b1>Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line for {30|thirty} degrees, and follow it out from the corner. Step two. Stop at the curve for {20|twenty} knots, and make a dot.",
+        "ok": true
+       },
+       {
+        "t": "@b2>Step three.",
+        "name": "3. Straight down",
+        "val": "Crosswind 10 kt",
+        "valt": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots.-0.8",
+        "vt": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots.-0.4",
+        "ok": true
+       },
+       {
+        "t": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots. Step four.",
+        "name": "4. Straight left",
+        "val": "Headwind 17 kt",
+        "valt": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots. Step four. From the dot, go straight left. The headwind is about {17|seventeen} knots.-0.9",
+        "vt": "@b2>Step three. From the dot, go straight down. The crosswind is {10|ten} knots. Step four. From the dot, go straight left. The headwind is about {17|seventeen} knots.-0.4",
+        "ok": true
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now our wind: {20|twenty} knots, {30|thirty} degrees off. Step one. Find the line for {30|thirty} degrees, and follow it out from the corner. Step two. Stop at the curve for {20|twenty} knots, and make a dot.",
+     "cite": [
+      "fig-36",
+      "phak-11-25"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Step three. From the dot, go straight down. The crosswind is {10|ten} knots. Step four. From the dot, go straight left. The headwind is about {17|seventeen} knots.",
+     "cite": [
+      "fig-36",
+      "phak-11-25"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Runway 17, wind 140 at 25",
+   "about": "Left: the runway and the wind from above, north up, with the angle between them; right: the graph with the dot halfway between two curves",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "rose",
+      "box": [
+       50,
+       170,
+       750
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "rwys": [
+       {
+        "hdg": 170,
+        "name": "17"
+       }
+      ],
+      "plane": 0,
+      "wind": {
+       "from": 140,
+       "kt": 25,
+       "t": "@c1>One more, from the FAA's handbook. You use runway {17|one seven}. The wind is from"
+      },
+      "line": {
+       "t": "@c1>One more, from the FAA's handbook. You use runway {17|one seven}. The wind is from {140|one four zero}, at {25|twenty-five} knots. First, the angle. Runway {17|one seven} points to {170|one hundred seventy}-0.6",
+       "text": "170",
+       "da": 17,
+       "dr": 48,
+       "nt": "@c1>One more, from the FAA's handbook. You use runway {17|one seven}. The wind is from {140|one four zero}, at {25|twenty-five} knots. First, the angle. Runway {17|one seven} points to {170|one hundred seventy}-0.2"
+      },
+      "arc": [
+       {
+        "t": [
+         "@c1>One more, from the FAA's handbook. You use runway {17|one seven}. The wind is from {140|one four zero}, at {25|twenty-five} knots. First, the angle. Runway {17|one seven} points to {170|one hundred seventy} degrees. {170|one hundred seventy} minus",
+         null
+        ],
+        "r": 218,
+        "text": "30°",
+        "nt": "@c1>One more, from the FAA's handbook. You use runway {17|one seven}. The wind is from {140|one four zero}, at {25|twenty-five} knots. First, the angle. Runway {17|one seven} points to {170|one hundred seventy} degrees. {170|one hundred seventy} minus {140|one hundred forty} is {30|thirty} degrees.-0.8",
+        "tr": 190
+       }
+      ]
+     },
+     {
+      "type": "xw",
+      "box": [
+       850,
+       96,
+       1010
+      ],
+      "t": 0.0,
+      "fs": 32,
+      "ways": [
+       {
+        "t": [
+         0,
+         null
+        ],
+        "kt": 25,
+        "ang": 30,
+        "lit": "@c2>There is no",
+        "ray": "@c2>There is no+0.2",
+        "arc": "@c2>There is no curve for {25|twenty-five} knots. So stop halfway",
+        "dot": "@c2>There is no curve for {25|twenty-five} knots. So stop halfway+0.5",
+        "down": "@c2>There is no curve for {25|twenty-five} knots. So stop halfway between {20|twenty} and {30|thirty}. Down:-0.2",
+        "nDown": "@c2>There is no curve for {25|twenty-five} knots. So stop halfway between {20|twenty} and {30|thirty}. Down: {13|thirteen} knots-0.7",
+        "left": "@c2>There is no curve for {25|twenty-five} knots. So stop halfway between {20|twenty} and {30|thirty}. Down: {13|thirteen} knots of crosswind. Left:-0.2",
+        "nLeft": "@c2>There is no curve for {25|twenty-five} knots. So stop halfway between {20|twenty} and {30|thirty}. Down: {13|thirteen} knots of crosswind. Left: {22|twenty-two} knots-0.8",
+        "tDown": "13",
+        "tLeft": "22"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "One more, from the FAA's handbook. You use runway {17|one seven}. The wind is from {140|one four zero}, at {25|twenty-five} knots. First, the angle. Runway {17|one seven} points to {170|one hundred seventy} degrees. {170|one hundred seventy} minus {140|one hundred forty} is {30|thirty} degrees.",
+     "cite": [
+      "phak-11-25",
+      "phak-14-5"
+     ]
+    },
+    {
+     "id": "c2",
+     "text": "There is no curve for {25|twenty-five} knots. So stop halfway between {20|twenty} and {30|thirty}. Down: {13|thirteen} knots of crosswind. Left: {22|twenty-two} knots of headwind.",
+     "cite": [
+      "phak-11-25",
+      "fig-36"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Does it make sense?",
+   "about": "3D from above the runway: first a wind close to the nose, then a wind close to the side, each split into its two parts",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "world": true,
+     "place": {
+      "x": 1040,
+      "z": 0,
+      "h": 26,
+      "hdg": 3.14159
+     },
+     "prop": 1900,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        1064,
+        86,
+        0.01
+       ],
+       "at": [
+        1030,
+        12,
+        0
+       ],
+       "fov": 42
+      },
+      {
+       "t": "@end",
+       "pos": [
+        1062,
+        82,
+        0.01
+       ],
+       "at": [
+        1030,
+        12,
+        0
+       ],
+       "fov": 42
+      }
+     ]
+    },
+    "wind": {
+     "from": 210,
+     "kt": 12
+    },
+    "vec": [
+     {
+      "t": [
+       "@d1>Then ask if the answer makes sense. A wind near your nose",
+       "@d1>Then ask if the answer makes sense. A wind near your nose gives you more headwind. A wind near the side-0.1"
+      ],
+      "a": [
+       1011.89,
+       26.6,
+       -7.87
+      ],
+      "b": [
+       1032.09,
+       26.6,
+       -0.51
+      ],
+      "kind": "ink",
+      "w": 20,
+      "text": "Wind",
+      "lab": "big",
+      "dx": 130,
+      "dy": -20
+     },
+     {
+      "t": [
+       "@d1>Then ask if the answer makes sense. A wind near your nose",
+       "@d1>Then ask if the answer makes sense. A wind near your nose gives you more headwind. A wind near the side-0.1"
+      ],
+      "a": [
+       1011.89,
+       26.6,
+       0
+      ],
+      "b": [
+       1032.0,
+       26.6,
+       0
+      ],
+      "kind": "blue",
+      "w": 20,
+      "text": "Headwind",
+      "lab": "big",
+      "dx": -190,
+      "dy": -10
+     },
+     {
+      "t": [
+       "@d1>Then ask if the answer makes sense. A wind near your nose",
+       "@d1>Then ask if the answer makes sense. A wind near your nose gives you more headwind. A wind near the side-0.1"
+      ],
+      "a": [
+       1033.5,
+       26.6,
+       -7.87
+      ],
+      "b": [
+       1033.5,
+       26.6,
+       -1.0
+      ],
+      "kind": "hot",
+      "w": 20,
+      "text": "Crosswind",
+      "lab": "big",
+      "dx": 240,
+      "dy": 76
+     },
+     {
+      "t": [
+       "@d1>Then ask if the answer makes sense. A wind near your nose gives you more headwind. A wind near the side",
+       "@end"
+      ],
+      "a": [
+       1025.63,
+       26.6,
+       -21.61
+      ],
+      "b": [
+       1032.99,
+       26.6,
+       -1.41
+      ],
+      "kind": "ink",
+      "w": 20,
+      "text": "Wind",
+      "lab": "big",
+      "dx": 20,
+      "dy": -78
+     },
+     {
+      "t": [
+       "@d1>Then ask if the answer makes sense. A wind near your nose gives you more headwind. A wind near the side",
+       "@end"
+      ],
+      "a": [
+       1025.63,
+       26.6,
+       0
+      ],
+      "b": [
+       1032.9,
+       26.6,
+       0
+      ],
+      "kind": "blue",
+      "w": 20,
+      "text": "Headwind",
+      "lab": "big",
+      "dx": -190,
+      "dy": -10
+     },
+     {
+      "t": [
+       "@d1>Then ask if the answer makes sense. A wind near your nose gives you more headwind. A wind near the side",
+       "@end"
+      ],
+      "a": [
+       1033.5,
+       26.6,
+       -21.61
+      ],
+      "b": [
+       1033.5,
+       26.6,
+       -1.0
+      ],
+      "kind": "hot",
+      "w": 20,
+      "text": "Crosswind",
+      "lab": "big",
+      "dx": 60,
+      "dy": 76
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Then ask if the answer makes sense. A wind near your nose gives you more headwind. A wind near the side gives you more crosswind. If yours is the other way around, you read the wrong edge.",
+     "cite": [
+      "phak-11-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model (no AI footage). The crosswind graph and the cruise table are the FAA's Figures 36 and 35 of FAA-CT-8080-2H, drawn again from the same numbers (walkaround/src/wb/faacharts.js); one shot shows the FAA's own picture."
+}

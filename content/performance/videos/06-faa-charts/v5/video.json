@@ -1,0 +1,641 @@
+{
+ "id": "wb-6-v5",
+ "module": 6,
+ "n": 5,
+ "type": "Mistakes and recap",
+ "title": "Time, fuel, and five mistakes",
+ "music": 0,
+ "poster": 24.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "TEACH",
+   "chapter": "Time and fuel",
+   "about": "The cold-day part of the table with the row for 10,000 feet; beside it the time and the fuel of the trip are worked out",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "pow",
+      "box": [
+       60,
+       120,
+       1130
+      ],
+      "t": 0.0,
+      "fs": 39,
+      "blocks": [
+       "cold"
+      ],
+      "hi": [
+       {
+        "t": [
+         "@a1>What is the table good for? Planning. Say you fly {320|three hundred twenty} nautical miles, with no wind. You cruise at {10,000|ten thousand} feet,-0.8",
+         "@end"
+        ],
+        "i": 5
+       }
+      ],
+      "hit": [
+       {
+        "t": [
+         "@a1>What is the table good for? Planning. Say you fly {320|three hundred twenty} nautical miles, with no wind. You cruise at {10,000|ten thousand} feet, on a cold day. The table gives you {160|one hundred sixty} knots.-1.3",
+         "@end"
+        ],
+        "i": 5,
+        "j": 6
+       },
+       {
+        "t": [
+         "@a2>{320|three hundred twenty} divided by {160|one hundred sixty} is {2|two} hours. You burn {11.5|eleven point five} gallons-1.0",
+         "@end"
+        ],
+        "i": 5,
+        "j": 5
+       }
+      ]
+     },
+     {
+      "type": "calc",
+      "box": [
+       1250,
+       130,
+       620
+      ],
+      "t": "@a1>What is the table good for? Planning. Say you fly-0.1",
+      "fs": 48,
+      "lines": [
+       [
+        [
+         "@a1>What is the table good for? Planning. Say you fly {320|three hundred twenty} nautical-1.0",
+         "Trip: 320 NM"
+        ]
+       ],
+       [
+        [
+         "@a1>What is the table good for? Planning. Say you fly {320|three hundred twenty} nautical miles, with no wind. You cruise at {10,000|ten thousand} feet, on a cold day. The table gives you {160|one hundred sixty} knots.-1.2",
+         "Speed: 160 kt"
+        ]
+       ],
+       [
+        [
+         "@a2>{320|three hundred twenty} divided",
+         "320 ÷ 160 =",
+         "mut"
+        ],
+        [
+         "@a2>{320|three hundred twenty} divided by {160|one hundred sixty} is {2|two} hours.-0.7",
+         "2 hours",
+         "hot"
+        ]
+       ],
+       [
+        [
+         "@a2>{320|three hundred twenty} divided by {160|one hundred sixty} is {2|two} hours. You burn",
+         "2 × 11.5 =",
+         "mut"
+        ],
+        [
+         "@a2>{320|three hundred twenty} divided by {160|one hundred sixty} is {2|two} hours. You burn {11.5|eleven point five} gallons in one hour. So the cruise takes {23|twenty-three} gallons.-1.0",
+         "23 gallons",
+         "res"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "What is the table good for? Planning. Say you fly {320|three hundred twenty} nautical miles, with no wind. You cruise at {10,000|ten thousand} feet, on a cold day. The table gives you {160|one hundred sixty} knots.",
+     "cite": [
+      "fig-35",
+      "phak-11-24"
+     ]
+    },
+    {
+     "id": "a2",
+     "text": "{320|three hundred twenty} divided by {160|one hundred sixty} is {2|two} hours. You burn {11.5|eleven point five} gallons in one hour. So the cruise takes {23|twenty-three} gallons. The fuel for taxi, climb and your reserve comes on top. And with a wind, you divide by your ground speed instead.",
+     "cite": [
+      "fig-35",
+      "cfr-91-151"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Three on the crosswind chart",
+   "about": "Left: runway 2 and a wind from 350 from above, north up: the angle is counted across north; right: the three mistakes",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "xw",
+      "box": [
+       50,
+       150,
+       800
+      ],
+      "t": [
+       0.0,
+       "@b1>Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two:+0.1"
+      ],
+      "fs": 32,
+      "hi": [
+       {
+        "t": [
+         "@b1>Now five mistakes. One: the wrong edge. The crosswind is",
+         "@b1>Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two:+0.2"
+        ],
+        "k": "bot"
+       }
+      ]
+     },
+     {
+      "type": "rose",
+      "box": [
+       70,
+       170,
+       730
+      ],
+      "t": [
+       "@b1>Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two:-0.1",
+       "@b2>Three:+0.1"
+      ],
+      "fs": 32,
+      "rwys": [
+       {
+        "hdg": 170,
+        "name": "17"
+       }
+      ],
+      "plane": 0,
+      "line": {
+       "t": "@b1>Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two: the runway number. Runway {17|one seven} is not {17|seventeen} degrees. It is {170|one hundred seventy}.-0.8",
+       "text": "170",
+       "da": 17,
+       "dr": 48,
+       "nt": "@b1>Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two: the runway number. Runway {17|one seven} is not {17|seventeen} degrees. It is {170|one hundred seventy}.-0.6"
+      }
+     },
+     {
+      "type": "rose",
+      "box": [
+       70,
+       170,
+       730
+      ],
+      "t": "@b2>Three:-0.1",
+      "fs": 32,
+      "rwys": [
+       {
+        "hdg": 20,
+        "name": "2"
+       }
+      ],
+      "plane": 0,
+      "line": {
+       "t": "@b2>Three: across north. Runway {2|two} points to"
+      },
+      "wind": {
+       "from": 350,
+       "kt": 15,
+       "t": "@b2>Three: across north. Runway {2|two} points to {020|zero two zero}. The wind is from",
+       "to": 128
+      },
+      "arc": [
+       {
+        "t": [
+         "@b2>Three: across north. Runway {2|two} points to {020|zero two zero}. The wind is from {350|three five zero}. Do not say {350|three hundred fifty} minus {20|twenty}. Count across the top: {10|ten} degrees to north,-0.9",
+         null
+        ],
+        "a0": 350,
+        "a1": 360,
+        "r": 226
+       },
+       {
+        "t": [
+         "@b2>Three: across north. Runway {2|two} points to {020|zero two zero}. The wind is from {350|three five zero}. Do not say {350|three hundred fifty} minus {20|twenty}. Count across the top: {10|ten} degrees to north, and {20|twenty} more.-0.6",
+         null
+        ],
+        "a0": 0,
+        "a1": 20,
+        "r": 226,
+        "text": "30°",
+        "nt": "@b2>Three: across north. Runway {2|two} points to {020|zero two zero}. The wind is from {350|three five zero}. Do not say {350|three hundred fifty} minus {20|twenty}. Count across the top: {10|ten} degrees to north, and {20|twenty} more. That is {30|thirty}",
+        "tr": 196
+       }
+      ]
+     },
+     {
+      "type": "slips",
+      "box": [
+       960,
+       200,
+       860
+      ],
+      "t": "@b1>Now five mistakes. One:-0.2",
+      "fs": 48,
+      "items": [
+       {
+        "t": "@b1>Now five mistakes. One:",
+        "name": "1. The wrong edge",
+        "fix": "The crosswind is along the bottom",
+        "ft": "@b1>Now five mistakes. One: the wrong edge. The crosswind is"
+       },
+       {
+        "t": "@b1>Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two:",
+        "name": "2. The runway number",
+        "fix": "Runway 17 is 170 degrees",
+        "ft": "@b1>Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two: the runway number. Runway {17|one seven} is not {17|seventeen} degrees. It is {170|one hundred seventy}.-0.8"
+       },
+       {
+        "t": "@b2>Three:",
+        "name": "3. Across north",
+        "fix": "350 to 020 is 30 degrees",
+        "ft": "@b2>Three: across north. Runway {2|two} points to {020|zero two zero}. The wind is from {350|three five zero}. Do not say {350|three hundred fifty} minus {20|twenty}. Count across the top: {10|ten} degrees to north, and {20|twenty} more. That is {30|thirty}+0.1"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Now five mistakes. One: the wrong edge. The crosswind is along the bottom. Two: the runway number. Runway {17|one seven} is not {17|seventeen} degrees. It is {170|one hundred seventy}.",
+     "cite": [
+      "fig-36",
+      "phak-11-25",
+      "phak-14-5"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "Three: across north. Runway {2|two} points to {020|zero two zero}. The wind is from {350|three five zero}. Do not say {350|three hundred fifty} minus {20|twenty}. Count across the top: {10|ten} degrees to north, and {20|twenty} more. That is {30|thirty} degrees.",
+     "cite": [
+      "phak-14-5"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two on the cruise table",
+   "about": "The whole table: the knots column and the miles-per-hour column, then the three days, then the gray area; the two mistakes below",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "pow",
+      "box": [
+       30,
+       104,
+       1860
+      ],
+      "t": 0.0,
+      "fs": 24.6,
+      "head": true,
+      "hit": [
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots.-0.8",
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five:-0.1"
+        ],
+        "j": 6
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold-0.3",
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold and {161|one hundred sixty-one} standard, so {159|one hundred fifty-nine}. Last, a-0.1"
+        ],
+        "b": "cold",
+        "i": 4,
+        "j": 6
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold and {161|one hundred sixty-one} standard,-0.3",
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold and {161|one hundred sixty-one} standard, so {159|one hundred fifty-nine}. Last, a-0.1"
+        ],
+        "b": "std",
+        "i": 4,
+        "j": 6
+       }
+      ],
+      "hi": [
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand}",
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold and {161|one hundred sixty-one} standard, so {159|one hundred fifty-nine}. Last, a-0.1"
+        ],
+        "b": [
+         "cold",
+         "std"
+        ],
+        "i": 4,
+        "alt": true
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column",
+         "@c1>Four: miles per hour. That column has the bigger number. But for"
+        ],
+        "j": 7
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold,",
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard,-0.1"
+        ],
+        "b": "cold",
+        "head": true
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard,",
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot:-0.1"
+        ],
+        "b": "std",
+        "head": true
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot:",
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the-0.1"
+        ],
+        "b": "hot",
+        "head": true
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold and {161|one hundred sixty-one} standard, so {159|one hundred fifty-nine}. Last, a hint. In the gray",
+         "@end"
+        ],
+        "b": [
+         "cold",
+         "std"
+        ],
+        "i": [
+         6,
+         7,
+         8
+        ],
+        "alts": false
+       },
+       {
+        "t": [
+         "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold and {161|one hundred sixty-one} standard, so {159|one hundred fifty-nine}. Last, a hint. In the gray",
+         "@end"
+        ],
+        "b": "hot",
+        "i": [
+         5,
+         6,
+         7,
+         8
+        ],
+        "alts": false
+       }
+      ]
+     },
+     {
+      "type": "slips",
+      "box": [
+       30,
+       800,
+       1860
+      ],
+      "t": "@c1>Four:-0.2",
+      "fs": 42,
+      "cols": 2,
+      "items": [
+       {
+        "t": "@c1>Four:",
+        "name": "4. Miles per hour",
+        "fix": "For nautical miles you need knots",
+        "ft": "@c1>Four: miles per hour. That column has the bigger number. But for"
+       },
+       {
+        "t": "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five:",
+        "name": "5. The wrong day",
+        "fix": "Cold, standard or hot first, then the row",
+        "ft": "@c1>Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold,"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Four: miles per hour. That column has the bigger number. But for nautical miles, you need knots. Five: the wrong day. Cold, standard, or hot: choose that first, then the row. And if the day is halfway between two of them, your answer is halfway too. At {8,000|eight thousand} feet, that is {157|one hundred fifty-seven} knots cold and {161|one hundred sixty-one} standard, so {159|one hundred fifty-nine}. Last, a hint. In the gray part, your throttle is already all the way in.",
+     "cite": [
+      "fig-35"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Both charts",
+   "about": "Board: the way through each chart, then on to Study",
+   "demo": "wboard",
+   "cfg": {
+    "title": "Two charts, two ways through",
+    "items": [
+     {
+      "t": "@d1>So, the crosswind chart:-0.6",
+      "head": "Crosswind chart",
+      "body": "The angle, the curve, down, and left",
+      "big": "1"
+     },
+     {
+      "t": "@d1>So, the crosswind chart: the angle, the curve, down, and left. The cruise table:-0.1",
+      "head": "Cruise table",
+      "body": "The day, the altitude, and across",
+      "big": "2"
+     },
+     {
+      "t": "@d1>So, the crosswind chart: the angle, the curve, down, and left. The cruise table: the day, the altitude, and across. Now open Study.-0.1",
+      "head": "Next: Study",
+      "body": "The FAA's two charts, with new numbers every time",
+      "big": "▶"
+     }
+    ],
+    "cols": 2,
+    "flat": "sec"
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So, the crosswind chart: the angle, the curve, down, and left. The cruise table: the day, the altitude, and across. Now open Study. Work both charts there yourself, with new numbers every time.",
+     "cite": [
+      "fig-36",
+      "fig-35"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model (no AI footage). The crosswind graph and the cruise table are the FAA's Figures 36 and 35 of FAA-CT-8080-2H, drawn again from the same numbers (walkaround/src/wb/faacharts.js); one shot shows the FAA's own picture."
+}

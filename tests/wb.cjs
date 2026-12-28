@@ -1,7 +1,7 @@
 // Section 5, Weight, Balance and Performance (performance/), checked in the real pages with software WebGL.
 // Run: node tests/wb.cjs   (CHROME=/path/to/chrome if Playwright's own browser is not installed; QUICK=1 skips the
 // second Test run and the phone Test question; PARTS=2 or PARTS=1,4,6 runs only those, so they can run side by side). Screenshots go to test-output/wb-*.png, taken after the camera stops.
-// Parts: 1 the course page leads to Section 5; 2 Study, every step of the 8 skills as a student does it; 3 the Test,
+// Parts: 1 the course page leads to Section 5; 2 Study, every step of the 9 skills as a student does it; 3 the Test,
 // all 50 questions through the page (four answered wrong on purpose), with a reload in the middle; 4 the workspace and
 // the handbook drawer; 5 keyboard; 6 a phone.
 const { open, report, OUT } = require('./guided-lib.cjs');
@@ -46,7 +46,7 @@ function helpers(p) {
     await p.waitForSelector('.outline li', { timeout: 60000 });
     const rows = await p.$$eval('.outline li', (ls) => ls.map((l) => ({ t: l.querySelector('b')?.textContent, s: l.querySelector('.os')?.textContent, open: l.classList.contains('open') })));
     ok(rows[4].t === 'Weight, balance, and performance' && rows[4].open, `Section 5 is listed fifth and open (“${rows[4].t}”)`);
-    ok(rows[4].s === '3 of 53 Study steps', `Section 5 shows saved Study progress (“${rows[4].s}”)`);
+    ok(rows[4].s === '3 of 63 Study steps', `Section 5 shows saved Study progress (“${rows[4].s}”)`);
     // normal course navigation: Section 4, then its "Next"
     await p.goto('http://site.test/index.html#/course/4'); await p.waitForSelector('#start-systems');
     ok((await p.getAttribute('.sec-nav-next', 'href')) === 'course/performance/', 'Section 4 “Next” opens Section 5');
@@ -57,12 +57,12 @@ function helpers(p) {
     const nx = await p.textContent('.sec-nav-next');
     // Section 6 was built on Dec 7: "Next" now opens it
     ok(/Section 6/.test(nx) && /Weather/.test(nx) && !/Coming later/.test(nx) && (await p.getAttribute('.sec-nav-next', 'href')) === 'course/weather/', `Section 5 “Next” opens Section 6, now built: “${nx.replace(/\s+/g, ' ')}”`);
-    ok(/3 of 53/.test(await p.textContent('.step3[data-step=study]')), 'Section 5 page repeats the saved progress');
+    ok(/3 of 63/.test(await p.textContent('.step3[data-step=study]')), 'Section 5 page repeats the saved progress');
     await shot(p, 'course');
     await p.goto('http://site.test/performance/');
     const h = helpers(p); await h.ready(); await h.settle(800);
     ok(await p.isVisible('#start [data-go=study]') && await p.isVisible('#start [data-go=test]'), 'the link opens Section 5 beside the parked Cessna, with Study and Test');
-    ok(/3 of 53 steps done/.test(await p.textContent('#start [data-go=study]')), 'the page reads the same saved progress');
+    ok(/3 of 63 steps done/.test(await p.textContent('#start [data-go=study]')), 'the page reads the same saved progress');
     await shot(p, 'start');
     errsAll.push(...errs); await b.close();
   }
@@ -76,7 +76,7 @@ function helpers(p) {
     if (part(2)) {
       await p.click('#start [data-go=study]');
       await p.waitForSelector('#panel .lessons');
-      ok((await p.$$('#panel .lessons li')).length === 8, 'Study lists 8 skills');
+      ok((await p.$$('#panel .lessons li')).length === 9, 'Study lists 9 skills');
       await p.click(`#panel [data-open=${process.env.FROM || 'arm'}]`); await h.settle();   // FROM=landing: only from that skill on
       const stepFails = [], worked = { lines: 0, lit: 0 }, firsts = {};
       let walked = 0, typedKept = null, solo = { fresh: 0, n: 0 };
@@ -147,6 +147,7 @@ function helpers(p) {
         } else if (s.k === 'see' && s.task) {
           if (tag === 'arm/0') { await p.click('#labels .lbl.b2'); const sel = await p.evaluate(() => ({ W: __wb.W.sel, row: document.querySelector('#dock .wst tr.sel')?.dataset.st, lbl: !!document.querySelector('#labels .lbl.b2.sel') })); ok(sel.W === 'b2' && sel.row === 'b2' && sel.lbl, 'selecting Area 2 on the airplane highlights its label and its worksheet row'); }
           else if (tag === 'shift/4') { await h.setRange('#ed-burn', 25.5); const c = await p.evaluate(() => ({ to: __wb.X.c.takeoff, ld: __wb.X.c.landing, pt: !!document.querySelector('#dock [data-ev="point:landing"]') })); ok(c.to.w - c.ld.w === 153 && c.pt, `fuel used 25.5 gal: the landing point appears, 153 lb below takeoff (${c.ld.w} lb at ${c.ld.cg.toFixed(2)} in)`); await shot(p, 'study-departure-arrival'); }
+          else if (tag === 'faa/0') { await h.setRange('#ew-from', 90); const c = await p.evaluate(() => ({ tag: document.querySelector('#dock .xwg .tag.sel')?.dataset.a, say: document.querySelector('#dock [data-pane=xw]').textContent, out: document.querySelector('#o-wfrom').textContent })); ok(c.tag === '90' && /Crosswind: about 20 knots\. Headwind: about 0 knots\./.test(c.say) && c.out === '090', `the wind slider turns the wind on both pictures: 90 degrees off, 20 knots from the side, 0 along the runway (${c.out})`); await shot(p, 'study-crosswind-chart'); }
           else if (tag === 'landing/4') await p.fill('#ec-wind', '-4');
           else if (tag === 'decide/2') { const w0 = await p.evaluate(() => __wb.X.c.takeoff.w); await p.click('#panel [data-bagat="duffel:b1"]'); const c = await p.evaluate(() => ({ w: __wb.X.c.takeoff.w, ok: __wb.X.c.ok })); ok(c.ok && c.w === w0, `the departure decision: the fix keeps ${c.w} lb and passes every check`); }
           else if (tag === 'decide/6') { await p.fill('#ec-oat', '10'); const c = await p.evaluate(() => ({ fits: __wb.X.p.fits, need: __wb.X.p.need, rwy: __wb.P ? 0 : __wb.W.P.rwy })); ok(c.fits, `a cool morning (10 °C) makes the distance with margin fit (${Math.round(c.need || 0)} ft of ${c.rwy} ft)`); }
@@ -171,22 +172,22 @@ function helpers(p) {
         if (s.last && s.lastL) break;
         await p.click('#panel [data-act=next]'); await h.settle(150);
       }
-      ok(walked === 53, `Study walked every step: ${walked} of 53`);
+      ok(walked === 63, `Study walked every step: ${walked} of 63`);
       ok(!stepFails.length, `every step done the way a student does it${stepFails.length ? ': ' + stepFails.join('; ') : ''}`);
       ok(worked.lines > 30 && worked.lit === worked.lines, `worked examples: every number lights up where it comes from (${worked.lit} of ${worked.lines} lines)`);
       ok(firsts.guided && /Not quite/.test(firsts.guided.v) && firsts.guided.clues === 1, 'a wrong guided answer says which way it is off and gives a clue');
-      ok(solo.n === 7 && solo.fresh === 7, `each independent attempt offers fresh values (${solo.fresh} of ${solo.n})`);
+      ok(solo.n === 9 && solo.fresh === 9, `each independent attempt offers fresh values (${solo.fresh} of ${solo.n})`);
       ok(typedKept === true, 'opening the handbook and searching it keeps the typed answer');
       const tr = firsts.trace || {};
       ok(tr.mid && tr.mid.rows === 1 && tr.mid.cols >= 1 && tr.mid.hit === 0 && tr.mid.marks === 0 && tr.end && tr.end.right === 2 && tr.end.hit >= 1 && tr.end.marks >= 2, `the takeoff table is traced step by step: row and column first with no answer yet (${JSON.stringify(tr.mid)}), then the cells and the runway marks (${JSON.stringify(tr.end)})`);
       const total = await p.evaluate(() => Object.values(__wb.store.lessons).reduce((s, x) => s + x.done.length, 0));
-      ok(total === 53, `progress saved: ${total} of 53 steps`);
+      ok(total === 63, `progress saved: ${total} of 63 steps`);
       await p.click('#panel [data-act=next]'); await h.settle();
       ok(await p.evaluate(() => __wb.mode === 'menu'), 'finishing the last skill returns to the list of skills');
       await p.reload(); await h.ready(); await h.settle(500);
       ok(await p.evaluate(() => __wb.mode === 'study' && __wb.cur.L.id === 'decide' && __wb.cur.si === 8), 'a reload reopens the last Study step');
       await p.evaluate(() => __wb.go('')); await h.settle(300);
-      ok(/53 of 53 steps done/.test(await p.textContent('#start [data-go=study]')), 'after a reload the start card still shows 53 of 53');
+      ok(/63 of 63 steps done/.test(await p.textContent('#start [data-go=study]')), 'after a reload the start card still shows 63 of 63');
     }
 
     // ================================================================ 3. Test: all 50 through the page

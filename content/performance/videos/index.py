@@ -3,7 +3,7 @@
 
     python3 content/performance/videos/index.py
 
-Five modules of five videos. Unlike Sections 2 and 3, the video files are NOT in the repo: the GitHub Pages site is close
+Six modules of five videos. Unlike Sections 2 and 3, the video files are NOT in the repo: the GitHub Pages site is close
 to its 1 GB limit, so they are hosted on Bunny Stream (library "Aviation Academy videos"). bunny.json, written by
 gen/upload.py, maps each video id to its Bunny guid and its MP4 address. Captions (VTT), posters and transcripts stay
 here. For each module whose folder exists:
@@ -20,7 +20,8 @@ MODULES = [(1, '01-weight', 'Weight, arm and moment', 'arm/0'),
            (2, '02-balance', 'The CG envelope and moving weight', 'sheet/0'),
            (3, '03-air', 'Pressure altitude and density altitude', 'air/0'),
            (4, '04-distance', 'Takeoff and landing distance', 'takeoff/0'),
-           (5, '05-climb-decide', 'Climb, cruise and the departure decision', 'climb/0')]
+           (5, '05-climb-decide', 'Climb, cruise and the departure decision', 'climb/0'),
+           (6, '06-faa-charts', 'The FAA’s crosswind and cruise charts', 'faa/0')]
 shown = lambda t: re.sub(r'\{([^|{}]*)\|[^{}]*\}', r'\1', t)
 
 

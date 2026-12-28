@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 
 // things standing on the land fade with distance the same way as the land itself
-THREE.ShaderChunk.fog_fragment = '#ifdef USE_FOG\nfloat fogFactor = 1.0 - exp(-fogDensity * vFogDepth);\ngl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, fogFactor);\n#endif';
+THREE.ShaderChunk.fog_fragment = '#ifdef USE_FOG\n#ifdef FOG_EXP2\nfloat fogFactor = 1.0 - exp(-fogDensity * vFogDepth);\n#else\nfloat fogFactor = smoothstep(fogNear, fogFar, vFogDepth);\n#endif\ngl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, fogFactor);\n#endif';
 const MODELS = '../../walkaround/models/';
 const draco = new DRACOLoader().setDecoderPath(MODELS + 'draco/'), gltfL = new GLTFLoader().setDRACOLoader(draco), files = new Map();
 export const glb = (f) => { if (!files.has(f)) files.set(f, gltfL.loadAsync(MODELS + f).then((g) => { g.scene.updateMatrixWorld(true); return g.scene; })); return files.get(f); };

@@ -1,0 +1,544 @@
+{
+ "id": "wb-6-v1",
+ "module": 6,
+ "n": 1,
+ "type": "Why it matters",
+ "title": "How much of that wind is from the side?",
+ "music": 0,
+ "poster": 31.0,
+ "verify": [],
+ "shots": [
+  {
+   "kind": "SCENE",
+   "chapter": "Is that too much?",
+   "about": "3D: the Cessna on final to runway 36, its nose a little into the wind from the right; the wind the tower gives stands on the picture",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "world": false,
+     "place": {
+      "x": 1800,
+      "z": 0,
+      "h": 30,
+      "hdg": 3.2812
+     },
+     "fly": {
+      "v": 26,
+      "climb": -1.45,
+      "drift": [
+       0,
+       3.62
+      ]
+     },
+     "prop": 1900,
+     "scale": 0.62,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        -3.6,
+        3.3,
+        -17
+       ],
+       "at": [
+        0.4,
+        0.4,
+        9
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        -2.2,
+        2.7,
+        -14.5
+       ],
+       "at": [
+        0.6,
+        0.2,
+        9
+       ],
+       "fov": 44
+      }
+     ]
+    },
+    "train": false,
+    "wind": {
+     "from": 210,
+     "kt": 12
+    },
+    "say": [
+     {
+      "t": [
+       "@a1>You are about to land on runway {36|three six}. The tower gives you the wind:-0.1",
+       "@end"
+      ],
+      "text": "Wind 030 at 20 knots",
+      "box": [
+       90,
+       84
+      ],
+      "fs": 92
+     },
+     {
+      "t": [
+       "@a1>You are about to land on runway {36|three six}. The tower gives you the wind: {030|zero three zero}, at {20|twenty} knots. Is that a strong",
+       "@end"
+      ],
+      "text": "From the side: how much?",
+      "box": [
+       90,
+       196
+      ],
+      "fs": 64
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "a1",
+     "text": "You are about to land on runway {36|three six}. The tower gives you the wind: {030|zero three zero}, at {20|twenty} knots. Is that a strong wind from the side, or a weak one? The numbers alone do not tell you. One chart does, in a few seconds.",
+     "cite": [
+      "phak-11-25"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two parts of one wind",
+   "about": "3D from high above the runway, north up: the wind arrow comes in from 30 degrees to the right, then it is split into the part along the runway and the part across it",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "world": true,
+     "place": {
+      "x": 1040,
+      "z": 0,
+      "h": 26,
+      "hdg": 3.14159
+     },
+     "prop": 1900,
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        1064,
+        86,
+        0.01
+       ],
+       "at": [
+        1030,
+        12,
+        0
+       ],
+       "fov": 42
+      },
+      {
+       "t": "@end",
+       "pos": [
+        1062,
+        82,
+        0.01
+       ],
+       "at": [
+        1030,
+        12,
+        0
+       ],
+       "fov": 42
+      }
+     ]
+    },
+    "wind": {
+     "from": 210,
+     "kt": 12
+    },
+    "vec": [
+     {
+      "t": [
+       "@b1>Look from above. Runway {36|three six} points north. The wind comes from {030|zero three zero}, a little to the right. So the angle",
+       "@b2>A wind like this has two parts. One part-0.2"
+      ],
+      "kind": "hot",
+      "arc": {
+       "c": [
+        1033.5,
+        26.6,
+        0
+       ],
+       "r": 12,
+       "a0": 3.141592653589793,
+       "a1": 3.6651914291880923,
+       "at": 1.0
+      },
+      "text": "30°",
+      "lab": "big",
+      "nt": 0,
+      "dx": 6,
+      "dy": -58
+     },
+     {
+      "t": [
+       "@b1>Look from above. Runway {36|three six} points north. The wind comes",
+       "@end"
+      ],
+      "a": [
+       1013.58,
+       26.6,
+       -11.5
+      ],
+      "b": [
+       1032.2,
+       26.6,
+       -0.75
+      ],
+      "kind": "ink",
+      "w": 22,
+      "text": "Wind",
+      "lab": "big",
+      "dx": 150,
+      "dy": -30
+     },
+     {
+      "t": [
+       "@b2>A wind like this has two parts. One part",
+       "@end"
+      ],
+      "a": [
+       1013.5814157129579,
+       26.6,
+       0
+      ],
+      "b": [
+       1032.0,
+       26.6,
+       0
+      ],
+      "kind": "blue",
+      "w": 22,
+      "text": "Headwind component",
+      "lab": "big",
+      "dx": -290,
+      "dy": -40
+     },
+     {
+      "t": [
+       "@b2>A wind like this has two parts. One part blows along the runway, against your nose. That is the headwind component. It helps you, because you need less runway. The other part",
+       "@end"
+      ],
+      "a": [
+       1033.5,
+       26.6,
+       -11.5
+      ],
+      "b": [
+       1033.5,
+       26.6,
+       -1.5
+      ],
+      "kind": "hot",
+      "w": 22,
+      "text": "Crosswind component",
+      "lab": "big",
+      "dx": 330,
+      "dy": 78
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Look from above. Runway {36|three six} points north. The wind comes from {030|zero three zero}, a little to the right. So the angle between the runway and the wind is {30|thirty} degrees.",
+     "cite": [
+      "phak-11-25",
+      "phak-14-5"
+     ]
+    },
+    {
+     "id": "b2",
+     "text": "A wind like this has two parts. One part blows along the runway, against your nose. That is the headwind component. It helps you, because you need less runway. The other part pushes you sideways. That is the crosswind component. And that is the part you have to handle.",
+     "cite": [
+      "phak-11-25",
+      "phak-11-14"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain_db": -22,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "The part with a limit",
+   "about": "3D: the Cessna comes over the runway with its nose into the wind, seen from beside the runway; the term stands on a card",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 0,
+       "rearR": 0
+      },
+      "bags": [],
+      "fuelGal": 40
+     },
+     "world": false,
+     "place": {
+      "x": 1330,
+      "z": 0,
+      "h": 10.6,
+      "hdg": 3.2812
+     },
+     "fly": {
+      "v": 22,
+      "climb": -0.42,
+      "drift": [
+       0,
+       3.06
+      ]
+     },
+     "prop": 1900,
+     "scale": 0.62,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        5.4,
+        1.5,
+        17.5
+       ],
+       "at": [
+        -3.2,
+        0.9,
+        0
+       ],
+       "fov": 44
+      },
+      {
+       "t": "@end",
+       "pos": [
+        3.6,
+        1.1,
+        15.5
+       ],
+       "at": [
+        -3.0,
+        0.9,
+        0
+       ],
+       "fov": 44
+      }
+     ]
+    },
+    "wind": {
+     "from": 210,
+     "kt": 12
+    },
+    "cards": [
+     {
+      "type": "terms",
+      "box": [
+       80,
+       70,
+       760
+      ],
+      "t": "@c1>And that part has a limit. Every airplane type is tested in a wind from the side before it is approved. The strongest one in those tests is in your handbook. It is called",
+      "fs": 46,
+      "items": [
+       {
+        "t": "@c1>And that part has a limit. Every airplane type is tested in a wind from the side before it is approved. The strongest one in those tests is in your handbook. It is called+0.1",
+        "head": "Maximum demonstrated crosswind component",
+        "body": "The strongest side wind in the tests. It is in your handbook."
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And that part has a limit. Every airplane type is tested in a wind from the side before it is approved. The strongest one in those tests is in your handbook. It is called the maximum demonstrated crosswind component. In more wind than you or the airplane can handle, a landing can be dangerous.",
+     "cite": [
+      "phak-11-25",
+      "afh-9-18"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cruise",
+     "at": 0,
+     "gain_db": -21,
+     "duck_db": -6
+    }
+   ]
+  },
+  {
+   "kind": "TEACH",
+   "chapter": "Two charts",
+   "about": "The two charts side by side over the sky: the crosswind graph, then the cruise power table",
+   "demo": "wbf",
+   "cfg": {
+    "scene": {
+     "load": {
+      "seats": {
+       "pilot": 1,
+       "front": 0,
+       "rearL": 1,
+       "rearR": 1
+      },
+      "bags": [
+       {
+        "id": "duffel",
+        "at": "b1"
+       },
+       {
+        "id": "backpack",
+        "at": "b1"
+       }
+      ],
+      "fuelGal": 24
+     },
+     "world": true,
+     "place": {
+      "x": 9000,
+      "z": 9000,
+      "h": 300,
+      "hdg": 0.0
+     },
+     "scale": 1,
+     "cam": [
+      {
+       "t": 0,
+       "pos": [
+        900,
+        260,
+        1400
+       ],
+       "at": [
+        0,
+        500.0,
+        400
+       ],
+       "fov": 52
+      }
+     ]
+    },
+    "push": {
+     "from": 1,
+     "to": 1.05,
+     "x": 50,
+     "y": 80
+    },
+    "cards": [
+     {
+      "type": "xw",
+      "box": [
+       70,
+       120,
+       760
+      ],
+      "t": "@d1>So how big is each part? The crosswind chart-0.2",
+      "fs": 32
+     },
+     {
+      "type": "pow",
+      "box": [
+       880,
+       330,
+       980
+      ],
+      "t": "@d1>So how big is each part? The crosswind chart tells you. It is the first of two charts in this module. The second is-0.2",
+      "fs": 24,
+      "blocks": [
+       "std"
+      ],
+      "head": true
+     },
+     {
+      "type": "terms",
+      "box": [
+       880,
+       150,
+       700
+      ],
+      "t": [
+       "@d1>So how big is each part? The crosswind chart",
+       "@d1>So how big is each part? The crosswind chart tells you. It is the first of two charts in this module. The second is-0.1"
+      ],
+      "fs": 48,
+      "items": [
+       {
+        "t": "@d1>So how big is each part? The crosswind chart+0.1",
+        "head": "Chart one",
+        "body": "The wind, split into its two parts"
+       }
+      ]
+     }
+    ]
+   },
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So how big is each part? The crosswind chart tells you. It is the first of two charts in this module. The second is the cruise power table. It tells you how to set the engine, how much fuel you burn, and how fast you go.",
+     "cite": [
+      "fig-36",
+      "fig-35"
+     ]
+    },
+    {
+     "id": "d2",
+     "text": "Both are in the book of figures at the FAA knowledge test. And our wind, {20|twenty} knots at {30|thirty} degrees? In the next video, you will find both parts of it yourself.",
+     "cite": [
+      "fig-36",
+      "fig-35"
+     ]
+    }
+   ]
+  }
+ ],
+ "endcard": "Weight, Balance and Performance",
+ "enddemo": "wend",
+ "course": "performance",
+ "hold": 2.0,
+ "crf": 30,
+ "shotnote": "3D shots are drawn frame by frame from the site's own Cessna 172S model (no AI footage). The crosswind graph and the cruise table are the FAA's Figures 36 and 35 of FAA-CT-8080-2H, drawn again from the same numbers (walkaround/src/wb/faacharts.js); one shot shows the FAA's own picture."
+}

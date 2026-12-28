@@ -11,18 +11,24 @@
 //        arrows:[{ t: [a, b], at, len, dir: 'up'|'down', kind, text, side, grow: [{ t: [a, b], len }] }]
 //        cg:    [{ t: [a, b], st, y, to: [{ t: [a, b], st }] }]  the CG symbol
 //        say:   [{ t: [a, b], text, box: [x, y], fs, kind }]  big words on the picture
-//        cards: [see wbcards.js], train: false hides the small training line }
+//        vec:   [{ t: [a, b], a, b: [x, y, z] in the world, kind, w, text, num, nt, dx, dy }] an arrow on the ground from a to b;
+//               or { t, arc: { c: [x, y, z], r, a0, a1 (radians from +x toward +z) }, kind, text }: an angle
+//        cards: [see wbcards.js, faacards.js], train: false hides the small training line }
 // Section 5's page itself is not touched. Times are seconds (make.py turns the script's cues into seconds).
 import * as THREE from 'three';
 import { scene3d, V, ease, seg } from './s3d.js';
 import { lerp } from './anim.js';
 import { plane3d } from './plane3d.js';
 import { FW, IN } from '../../wb/scene.js';
-import { CARDS, esc, vis, span, setEnd } from './wbcards.js';
+import { CARDS as WBCARDS, esc, vis, span, setEnd } from './wbcards.js';
+import { FAACARDS, FAACSS } from './faacards.js';
+import { XWCSS } from '../../wb/faacharts.js';
 import { CSS } from './wbf.css.js';
 
+const CARDS = { ...WBCARDS, ...FAACARDS };
+
 const pt = (a) => (Array.isArray(a) ? a : [a.x || 0, a.y ?? 1, -(FW + IN * a.st)]);
-const style = () => { if (!document.getElementById('wbf-css')) { const s = document.createElement('style'); s.id = 'wbf-css'; s.textContent = CSS; document.head.appendChild(s); } };
+const style = () => { if (!document.getElementById('wbf-css')) { const s = document.createElement('style'); s.id = 'wbf-css'; s.textContent = CSS + XWCSS + FAACSS; document.head.appendChild(s); } };
 const el = (html, root) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstElementChild; root.appendChild(e); return e; };
 
 // when the 3D picture changes: outside these spans the last drawing stays up (it would be the same drawing)
@@ -95,6 +101,8 @@ export const wbf = {
     const rl = cfg.ruler, rmarks = (rl?.marks || []).map((m) => ({ ...m, el: el(`<div class="wl st k-${m.kind || ''}"><b>${esc(m.name)}</b>${m.num ? `<i>${esc(m.num)}</i>` : ''}</div>`, ov) }));
     const armEls = (cfg.arms || []).map((m) => ({ ...m, el: el(`<div class="wl hot"><b>${esc(m.text)}</b>${m.num ? `<i>${esc(m.num)}</i>` : ''}</div>`, ov) }));
     const arrEls = (cfg.arrows || []).map((m) => ({ ...m, el: m.text ? el(`<div class="wl ${m.lab || ''}"><b>${esc(m.text)}</b></div>`, ov) : null }));
+    const vecs = (cfg.vec || []).map((m) => ({ ...m, el: m.text ? el(`<div class="wl ${m.lab || ''}"><b>${esc(m.text)}</b>${m.num ? `<i>${esc(m.num)}</i>` : ''}</div>`, ov) : null }));
+    const imgs = [...stage.querySelectorAll('.wf-cards img')]; await Promise.all(imgs.map((i) => i.decode()));
     const put = (e, x, y, o, a = 0.5, b = 0.5) => { e.style.opacity = o.toFixed(3); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${-a * 100}%,${-b * 100}%)`; };
     const numOn = (e, t, t0) => { const i = e.querySelector('i'); if (i) { const k = ease(seg(t, t0, t0 + 0.25)); i.style.opacity = k.toFixed(3); i.style.display = k > 0 ? '' : 'none'; } };
     const TONE = { front: '#1D5FA8', rear: '#7A4DB3', b1: '#0E7F5C', b2: '#C25E0C', fuel: '#2F8FD8', empty: '#6F7A82', hot: '#FF5E1A', ok: '#1E7A46', no: '#B3261E', ink: '#14181B', blue: '#1D5FA8', white: '#FFFFFF' };
@@ -132,6 +140,18 @@ export const wbf = {
         const poly = `${p[0] - w2},${y0} ${p[0] - w2},${y1 - up * h} ${p[0] - hw},${y1 - up * h} ${p[0]},${y1} ${p[0] + hw},${y1 - up * h} ${p[0] + w2},${y1 - up * h} ${p[0] + w2},${y0}`;
         g += `<polygon points="${poly}" fill="${c}" stroke="#fff" stroke-width="6" stroke-linejoin="round" opacity="${o.toFixed(3)}"/>`;
         if (m.el) put(m.el, p[0] + (m.dx ?? 0), y1 + (m.dy ?? up * 44), o * ease(seg(t, s[0] + 0.3, s[0] + 0.6)));
+      }
+      for (const m of vecs) {
+        const s = span(m.t), o = t < s[0] ? 0 : vis(t, s[0], s[1]); if (o <= 0) { if (m.el) m.el.style.opacity = 0; continue; }
+        const c = TONE[m.kind] || '#14181B', w = m.w || 18, k = ease(seg(t, s[0], s[0] + 0.9)); let q;
+        if (m.arc) {
+          const { c: C, r, a0, a1 } = m.arc, P = (a, rr = r) => project({ world: [C[0] + rr * Math.cos(a), C[1], C[2] + rr * Math.sin(a)] }), L = Array.from({ length: 25 }, (_, i) => P(lerp(a0, a1, (i / 24) * k)).map((v) => v.toFixed(1)).join(' ')), O = project({ world: C });
+          g += `<g opacity="${o.toFixed(3)}"><path d="M${O[0].toFixed(1)} ${O[1].toFixed(1)}L${L.join('L')}Z" fill="${c}" opacity=".45"/><path d="M${L.join('L')}" fill="none" stroke="#fff" stroke-width="12"/><path d="M${L.join('L')}" fill="none" stroke="${c}" stroke-width="7"/></g>`; q = P((a0 + a1) / 2, r * (m.arc.at || 1.25));
+        } else {
+          const a = project({ world: m.a }), b = project({ world: m.b }), e = [lerp(a[0], b[0], k), lerp(a[1], b[1], k)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [-u[1], u[0]], hw = w * 1.9, hl = w * 2.7, h = [e[0] - u[0] * hl, e[1] - u[1] * hl], f = (v) => v.map((z) => z.toFixed(1)).join(','), pt2 = (p, x, y) => f([p[0] + n[0] * x + u[0] * y, p[1] + n[1] * x + u[1] * y]);
+          g += `<polygon points="${pt2(a, w / 2, 0)} ${pt2(h, w / 2, 0)} ${pt2(h, hw, -4)} ${f(e)} ${pt2(h, -hw, -4)} ${pt2(h, -w / 2, 0)} ${pt2(a, -w / 2, 0)}" fill="${c}" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke" opacity="${o.toFixed(3)}"/>`; q = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        }
+        if (m.el) { numOn(m.el, t, m.nt ?? s[0]); put(m.el, q[0] + (m.dx || 0), q[1] + (m.dy || 0), o * ease(seg(t, s[0] + 0.3, s[0] + 0.6))); }
       }
       for (const m of cfg.cg || []) {
         const s = span(m.t), o = t < s[0] ? 0 : vis(t, s[0], s[1]); if (o <= 0) continue; let st = m.st; for (const w of m.to || []) if (t >= w.t[0]) st = lerp(st, w.st, ease(seg(t, w.t[0], w.t[1])));

@@ -190,7 +190,7 @@ DEMO_SRC = {'plane3d': ['plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', 
             # Section 4's own page (systems/?rec=1)
             'sys': ['../../../../systems/index.html'],
             # Section 5's shots in the site's clear-day look: their styles live in wbf.css.js, not in the demo page
-            'wbf': ['wbf.js', 'wbcards.js', 'wbf.css.js', 'plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', '../../wb/data.js', '../../wb/lessons.js', '../../wb/charts.js', '../../plane2.js', '../../aero/world.js'],
+            'wbf': ['wbf.js', 'wbcards.js', 'faacards.js', '../../wb/faacharts.js', 'wbf.css.js', 'plane3d.js', 's3d.js', 'anim.js', '../../wb/scene.js', '../../wb/data.js', '../../wb/lessons.js', '../../wb/charts.js', '../../plane2.js', '../../aero/world.js'],
             'wboard': ['wbf.js', 'wbf.css.js', 'anim.js'], 'wend': ['wbf.js', 'wbf.css.js'],
             # Section 6's shots, second version: land, clouds (content/weather/videos/art), airplane, report cards
             'wxf': ['wxf.js', 'wxland.js', 'wx2d.js', 'wxcards.js', 'wxf.css.js', 'wbcards.js', 'wbf.css.js', 'anim.js', '../../plane2.js', '../../home/stage.js'],

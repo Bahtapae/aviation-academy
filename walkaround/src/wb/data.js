@@ -25,6 +25,8 @@ export const SRC = {
     note: 'Read by Claude in a Cessna 172N handbook (1978, Section 5); the 172S transcription gives the same notes. Not read on a 172S page.' },
   phak10: { name: 'Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 10, Weight and Balance', short: 'PHAK ch. 10', status: 'verified', link: 'https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf' },
   phak11: { name: 'Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 11, Aircraft Performance', short: 'PHAK ch. 11', status: 'verified', link: 'https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf' },
+  akts: { name: 'Airman Knowledge Testing Supplement for Sport Pilot, Recreational Pilot, Remote Pilot, and Private Pilot (FAA-CT-8080-2H), Figures 35 and 36', short: 'FAA test book, Figures 35 and 36', status: 'verified', link: 'https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/sport_rec_private_akts.pdf',
+    note: 'The airplane power setting table (p. 2-32) and the crosswind component graph (p. 2-33).' },
   cfr103: { name: '14 CFR 91.103, Preflight action', short: '14 CFR 91.103', status: 'verified', link: 'https://www.ecfr.gov/current/title-14/section-91.103' },
   cfr151: { name: '14 CFR 91.151, Fuel requirements for flight in VFR conditions', short: '14 CFR 91.151', status: 'verified', link: 'https://www.ecfr.gov/current/title-14/section-91.151' },
   isa: { name: 'International Standard Atmosphere (sea level 15 °C and 29.92 inHg, 2 °C cooler per 1,000 ft)', short: 'standard atmosphere', status: 'verified', note: 'PHAK ch. 4 and ch. 11.' },

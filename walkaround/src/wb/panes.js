@@ -2,16 +2,18 @@
 // loading and conditions drive the worksheet, the CG graph, the conditions card, the handbook table, the runway and the
 // climb picture, so a change anywhere shows up everywhere. Test hides what would give an answer away (x.hide).
 import { AC, ST, NOTES, TABLES, fmt, explainRow, where, tableFor, climbRate, isaTemp, daExact } from './data.js';
+import { roseHTML, xwHTML, powHTML } from './faapanes.js';
 import { envelopeSVG, loadingGraphSVG, tableHTML, lookupSteps, runwaySVG, climbSVG, daChartSVG, climbTableHTML, tfdTableHTML, cruiseTableHTML, esc } from './charts.js';
 
 export const PANES = {
   ws: 'Worksheet', env: 'CG envelope', lg: 'Loading graph', cond: 'Conditions', table: 'Handbook table', rwy: 'Runway',
   da: 'Density altitude', climbtab: 'Climb table', tfd: 'Time, fuel, distance', cruise: 'Cruise table', climb: 'Climb side view',
+  rose: 'Runway and wind', xw: 'Crosswind chart', pow: 'Cruise power table',
 };
 // which pane shows a thing a worked example points at
 export function paneOf(from) {
   const k = String(from || '').split(':')[0];
-  return { seat: 'ws', st: 'ws', row: 'ws', lim: 'env', point: 'env', cond: 'cond', da: 'da', tab: 'table', rowp: 'table', col: 'table', cell: 'table', note: 'table', rwy: 'rwy', ctab: 'climbtab', cruise: 'cruise' }[k] || null;
+  return { seat: 'ws', st: 'ws', row: 'ws', lim: 'env', point: 'env', cond: 'cond', da: 'da', tab: 'table', rowp: 'table', col: 'table', cell: 'table', note: 'table', rwy: 'rwy', ctab: 'climbtab', cruise: 'cruise', xw: 'xw', pow: 'pow' }[k] || null;
 }
 const COLORS = { front: 'var(--front)', rear: 'var(--rear)', b1: 'var(--b1)', b2: 'var(--b2)', fuel: 'var(--fuel)', empty: '#8A949B' };
 const FAILS = { weight: 'over the 2,550 lb takeoff weight', ramp: 'over the 2,558 lb ramp weight', cg: 'takeoff CG outside the envelope', bag1: 'Area 1 over 120 lb', bag2: 'Area 2 over 50 lb', bags: 'baggage over 120 lb combined', fuel: 'more fuel than the tanks hold', lw: 'over the landing weight', lcg: 'landing CG outside the envelope' };
@@ -188,6 +190,7 @@ export function renderPane(id, x) {
       case 'ws': return worksheetHTML(x); case 'env': return envHTML(x); case 'cond': return condHTML(x); case 'table': return tablePaneHTML(x);
       case 'rwy': return rwyHTML(x); case 'da': return daHTML(x); case 'climb': return climbHTML(x); case 'climbtab': return climbTabHTML(x);
       case 'tfd': return tfdHTML(x); case 'cruise': return cruiseHTML(x); case 'lg': return lgHTML(x);
+      case 'rose': return roseHTML(x); case 'xw': return xwHTML(x); case 'pow': return powHTML(x);
       default: return '';
     }
   } catch (e) { console.error(e); return `<p class="warnline">This figure could not be drawn (${esc(e.message)}).</p>`; }

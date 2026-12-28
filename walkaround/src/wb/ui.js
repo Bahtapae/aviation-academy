@@ -10,6 +10,7 @@ import { BANK, GROUPS, COUNTS, question } from './bank.js';
 import { DOCS, SECTIONS, PASSAGES, passage, search, LINKS } from './handbook.js';
 import { tableHTML, envelopeSVG, loadingGraphSVG, climbTableHTML, tfdTableHTML, cruiseTableHTML, envFromXY, envXY, esc } from './charts.js';
 import { renderPane, PANES, paneOf } from './panes.js';
+import { deg3 } from './faapanes.js';
 import { initFallback, isFallback, refreshFallback, fail as fail3d } from '../fallback3d.js';
 import SIDE from '../../../assets/wb/side.json';
 import { passLine } from '../passline.js';
@@ -25,10 +26,10 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const KIND = { see: 'Look and try', worked: 'Worked example', guided: 'Guided attempt', solo: 'On your own', predict: 'Predict, then try', judge: 'Decide', evidence: 'Find the evidence' };
 const STEPS_TOTAL = LESSONS.reduce((s, L) => s + L.steps.length, 0);
-const FAMS = [{ left: ['ws'], right: ['env', 'lg'] }, { left: ['cond', 'table'], right: ['rwy', 'da'] }, { left: ['climbtab', 'tfd', 'cruise'], right: ['climb'] }];
+const FAMS = [{ left: ['ws'], right: ['env', 'lg'] }, { left: ['cond', 'table'], right: ['rwy', 'da'] }, { left: ['climbtab', 'tfd', 'cruise'], right: ['climb'] }, { left: ['rose'], right: ['xw'] }];
 const WS_LEFT = ['ws', 'cond', 'table', 'climbtab', 'tfd', 'cruise'], WS_RIGHT = ['env', 'rwy', 'da', 'climb', 'lg'];
-const LESSON_SRC = { arm: ['tcds', 'phak10'], sheet: ['tcds', 's6', 'ws', 'phak10'], shift: ['phak10', 'ws'], air: ['phak11', 'isa'], takeoff: ['perf', 'notes', 'phak11'], landing: ['perf', 'notes', 'phak11'], climb: ['perf', 'phak11'], decide: ['tcds', 'perf', 'phak11', 'cfr103', 'cfr151'] };
-const LESSON_BOOK = { arm: 'phak-terms', sheet: 'cglim', shift: 'phak-shift', air: 'phak-da', takeoff: 'tab-to2550', landing: 'tab-ld2550', climb: 'tab-climb', decide: 'phak-perf' };
+const LESSON_SRC = { arm: ['tcds', 'phak10'], sheet: ['tcds', 's6', 'ws', 'phak10'], shift: ['phak10', 'ws'], air: ['phak11', 'isa'], takeoff: ['perf', 'notes', 'phak11'], landing: ['perf', 'notes', 'phak11'], climb: ['perf', 'phak11'], faa: ['akts', 'phak11'], decide: ['tcds', 'perf', 'phak11', 'cfr103', 'cfr151'] };
+const LESSON_BOOK = { arm: 'phak-terms', sheet: 'cglim', shift: 'phak-shift', air: 'phak-da', takeoff: 'tab-to2550', landing: 'tab-ld2550', climb: 'tab-climb', faa: 'phak-xw', decide: 'phak-perf' };
 const STATIONS_ON_MODEL = ['front', 'rear', 'b1', 'b2', 'fuel'];
 const COND_NAMES = { 'cond:elev': 'Field elevation', 'cond:altim': 'Altimeter setting', 'cond:pa': 'Pressure altitude', 'cond:oat': 'Outside air temperature', 'cond:isa': 'Standard temperature', 'cond:da': 'Density altitude' };
 const parseNum = (s) => { if (s == null) return null; const t = String(s).replace(/[,\s]/g, '').replace(/[−–]/g, '-').replace(/[^0-9.\-]/g, ''); if (!t || t === '-' || t === '.') return null; const v = Number(t); return Number.isFinite(v) ? v : null; };
@@ -72,7 +73,7 @@ export function createUI() {
     W.P.known = { oat: true, altim: true, wind: true, ...((su.P && su.P.known) || {}) };
     W.sel = su.sel || null; W.bagSel = null; W.emph = null;
     W.hide = isTest ? { trace: true, readouts: true, markers: true, ...(su.hide || {}) } : { ...(su.hide || {}) };
-    W.panes = su.panes || null;
+    W.panes = su.panes || null; W.XW = su.xw ? { ...su.xw } : null; W.POW = su.pow || null; W.powB = null;
     if (W.panes) W.tabs = { left: W.panes[0], right: W.panes[1] };
     W.ruler = su.ruler ?? su.view === 'side'; W.datum = !!su.datum;
     W.cmp = !!su.cmp; W.undo = []; W.flags = {}; W.lastField = null; W.emphList = null;
@@ -175,13 +176,15 @@ export function createUI() {
       return `<div class="slot ${side}"><div class="tabs" role="tablist" aria-label="${side === 'left' ? 'Numbers' : 'Pictures'}">${tabs.map((t) => `<button type="button" role="tab" aria-selected="${t === id}" data-tab="${side}:${t}">${PANES[t]}</button>`).join('')}<span class="sp"></span>${extra}<button type="button" class="mini" data-zoom="${id}" title="Open this figure large">Enlarge</button><button type="button" class="mini swap" data-swap>${side === 'left' ? 'Picture' : 'Numbers'}</button></div>
         <div class="pane" data-slot="${side}" data-pane="${id}" role="tabpanel" aria-label="${PANES[id]}">${renderPane(id, x)}</div></div>`;
     };
-    dock.innerHTML = slot('left') + slot('right');
+    dock.innerHTML = slot('left') + (W.panes[1] ? slot('right') : ''); dock.classList.toggle('one', !W.panes[1]);
     const a = mode === 'test' && test ? test.q.a : null;
     dock.classList.toggle('rfirst', !!a && (a.kind === 'env' || (a.kind === 'pick' && a.on === 'ev' && !!a.options)));
     dock.querySelectorAll('.pane').forEach((p) => { const k = p.dataset.slot + ':' + p.dataset.pane; if (keep[k] != null) p.scrollTop = keep[k]; });
     if (fk) { const el = dock.querySelector(`[data-k="${CSS.escape(fk)}"]`) || (fk.startsWith('cell:') ? dock.querySelector(`[data-cell="${fk.slice(5)}"]`) : null) || dock.querySelector(`[data-tab="${CSS.escape(fk)}"]`); el?.focus({ preventScroll: true }); }
     if (W.scrollSel) { W.scrollSel = false; const r = dock.querySelector('.wst tr.sel'); if (r) { const pn = r.closest('.pane'); if (pn && !phone()) { const top = r.offsetTop - pn.clientHeight / 2; pn.scrollTop = Math.max(0, top); } } }
     if (W.scrollEmph) { W.scrollEmph = false; const r = dock.querySelector('.wst tr.ev, .tnotes.em, .ci.em') || dock.querySelector('.ptab td.right, .ptab caption.em, .ptab tr.used')?.closest('.tabwrap'); if (r && !phone()) { const pn = r.closest('.pane'); if (pn) pn.scrollTop = Math.max(0, r.offsetTop - (r.classList.contains('tabwrap') ? 8 : 40)); } }
+    // the cruise power table on a low screen: bring the lit row into view
+    if (W.POW && !phone()) { const r = dock.querySelector('.pow td[data-u=c]') || dock.querySelector('.pow td[data-u=r]'), pn = r?.closest('.pane'); if (r) { const a = r.getBoundingClientRect(), b = pn.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom - 12) pn.scrollTop += a.top - b.top - b.height * 0.6; } }
     placeDock();
     showUsedColumns(dock);
   }
@@ -208,6 +211,8 @@ export function createUI() {
     if (t.closest('[data-envmode]')) { W.envMode = W.envMode === 'cg' ? 'moment' : 'cg'; sync(); return; }
     const z = t.closest('[data-zoom]'); if (z) return openZoom(z.dataset.zoom);
     if (t.closest('[data-swap]')) { dock.classList.toggle('solo-right'); return; }
+    const day = t.closest('[data-powb]'); if (day) { W.powB = day.dataset.powb; sync(); return; }
+    const way = t.closest('[data-xwrwy]'); if (way) { W.XW.i = +way.dataset.xwrwy; sync(); return; }
     const cell = t.closest('[data-cell]'); if (cell) return cellChoose(cell.dataset.cell.split(',').map(Number));
     const chk = t.closest('[data-check]'); if (chk) { const k = X.c.checks.find((c) => c.id === chk.dataset.check); if (k) say(`${k.name}: ${k.say}.`); return; }
     const svg = t.closest('svg.envsvg');
@@ -273,6 +278,7 @@ export function createUI() {
   }
   function editorsHTML(force) {
     if (!force && !editorsOn()) return '';
+    if (W.XW) return windEditorHTML();
     const panes = W.panes || [], wb = mode === 'ws' || panes.some((p) => ['ws', 'env', 'lg'].includes(p)), pf = mode === 'ws' || panes.some((p) => ['cond', 'table', 'rwy', 'da', 'climb'].includes(p));
     return (wb ? loadEditorHTML() : '') + (pf ? condEditorHTML() : '') + `<div class="row undorow"><button type="button" data-act="undo" ${W.undo.length ? '' : 'disabled'}>Undo</button><button type="button" data-act="pin">Compare from here</button>${mode === 'ws' ? '<button type="button" data-act="wsreset">Start again</button>' : ''}</div>`;
   }
@@ -285,6 +291,11 @@ export function createUI() {
       <h4>Bags</h4>${D.BAGS.map(bag).join('')}
       <h4>Fuel</h4><div class="row"><label for="ed-fuel">At engine start</label><input type="range" id="ed-fuel" data-fuel min="0" max="53" step="1" value="${S.fuelGal}"><output id="o-fuel">${fmt(S.fuelGal)} gal</output></div>
       <div class="row"><label for="ed-burn">Used before landing</label><input type="range" id="ed-burn" data-burn min="0" max="${burnMax()}" step="0.5" value="${S.burnGal}"><output id="o-burn">${fmt(S.burnGal, 1)} gal</output></div></div>`;
+  }
+  const windOut = () => ({ from: deg3(W.XW.from), kt: `${W.XW.kt} kt` });
+  function windEditorHTML() {
+    const o = windOut(), row = (k, name, min, max, step) => `<div class="row"><label for="ew-${k}">${name}</label><input type="range" id="ew-${k}" data-xw="${k}" min="${min}" max="${max}" step="${step}" value="${W.XW[k]}"><output id="o-w${k}">${o[k]}</output></div>`;
+    return `<div class="editor" id="ed-wind"><h4>The wind</h4>${row('from', 'Wind from', 10, 360, 10)}${row('kt', 'Wind speed', 5, 40, 5)}</div>`;
   }
   const burnMax = () => Math.max(0, W.S.fuelGal - D.AC.taxiLb / D.AC.fuelLbPerGal).toFixed(1);
   function condEditorHTML() {
@@ -307,6 +318,7 @@ export function createUI() {
     panel.querySelectorAll('[data-rec]').forEach((el) => el.setAttribute('aria-pressed', String(S.record === el.dataset.rec)));
     const f = panel.querySelector('[data-fuel]'); setv(f, S.fuelGal); const of = panel.querySelector('#o-fuel'); if (of) of.textContent = `${fmt(S.fuelGal)} gal`;
     const b = panel.querySelector('[data-burn]'); if (b) { b.max = burnMax(); setv(b, S.burnGal); } const ob = panel.querySelector('#o-burn'); if (ob) ob.textContent = `${fmt(S.burnGal, 1)} gal`;
+    if (W.XW) { const o = windOut(); panel.querySelectorAll('[data-xw]').forEach((el) => { setv(el, W.XW[el.dataset.xw]); const out = panel.querySelector(`#o-w${el.dataset.xw}`); if (out) out.textContent = o[el.dataset.xw]; }); }
     panel.querySelectorAll('[data-p]').forEach((el) => setv(el, P[el.dataset.p]));
     const pm = panel.querySelector('[data-pm]'); setv(pm, Math.round(P.margin * 100));
     panel.querySelectorAll('[data-pset]').forEach((el) => { const [k, v] = el.dataset.pset.split(':'); el.setAttribute('aria-pressed', String(String(P[k]) === v)); });
@@ -334,6 +346,7 @@ export function createUI() {
     if (d.baglb != null) { const v = parseNum(t.value); if (v != null) edit('bag:' + d.baglb, () => (W.S.bags.find((b) => b.id === d.baglb).lb = clamp(v, 0, 150))); return; }
     if (d.fuel != null) { edit('fuel', () => { W.S.fuelGal = +t.value; W.S.burnGal = Math.min(W.S.burnGal, +burnMax()); }); return; }
     if (d.burn != null) { edit('burn', () => (W.S.burnGal = +t.value)); return; }
+    if (d.xw != null) { W.XW[d.xw] = +t.value; return sync(); }
     if (d.p != null) { const v = parseNum(t.value); if (v != null) edit('p:' + d.p, () => (W.P[d.p] = v)); return; }
     if (d.pm != null) { const v = parseNum(t.value); if (v != null) edit('pm', () => (W.P.margin = clamp(v, 0, 200) / 100)); return; }
     if (d.known != null) { edit('known', () => (W.P.known = { ...W.P.known, [d.known]: t.checked })); return; }
@@ -375,7 +388,7 @@ export function createUI() {
     if (a === 'prev') return prevStep();
     if (a === 'check') return studyCheck();
     if (a === 'clue') { cur.st.clues = Math.min((cur.st.clues || 0) + 1, cur.step.clues.length); return renderStudy(); }
-    if (a === 'show') { cur.st.shown = true; return renderStudy(); }
+    if (a === 'show') { cur.st.shown = true; if (W.XW || W.POW) { W.hide = {}; sync(); } return renderStudy(); }
     if (a === 'fresh') return freshSolo();
     if (a === 'backtest') return go('test');
     if (a === 'submit') return grade();
@@ -397,7 +410,7 @@ export function createUI() {
     const done = stepsDone(), run = store.run;
     start.innerHTML = `<figure class="app-cover" style="--sky:#FF8244;--sky-d:#74330F"><img src="../assets/home/sec-performance-s.webp" srcset="../assets/home/sec-performance-s.webp 560w, ../assets/home/sec-performance.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 5</span><h2 id="start-h">Weight, Balance and Performance</h2>
       <p>The Cessna 172S is parked on the ramp with its loads beside it: four people, three bags and the fuel. Load it and check the balance, then work out whether today’s runway is long enough, and what to change when it is not.</p>
-      <div class="ch"><button type="button" class="primary" data-go="study">Study<small>8 skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `${TF.line('performance')}${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
+      <div class="ch"><button type="button" class="primary" data-go="study">Study<small>${LESSONS.length} skills · ${done} of ${STEPS_TOTAL} steps done</small></button><button type="button" data-go="test">Test<small>${run ? `continue: question ${run.i + 1} of ${run.ids.length}` : `${TF.line('performance')}${store.best?.full != null ? ` · best ${Math.round(store.best.full * 100)}%` : ''}`}</small></button></div>
       <button type="button" class="ws" data-go="workspace">Open the loading workspace</button>
       <button type="button" class="ws try" data-go="try">Try it: move the 50 lb duffel forward</button>`;
     start.hidden = false; sync();
@@ -408,7 +421,7 @@ export function createUI() {
     applySetup({ S: LOADS.core, view: 'exterior' }); W.panes = null;
     const last = store.lastStudy, nextL = LESSONS.find((L) => (store.lessons?.[L.id]?.done?.length || 0) < L.steps.length), all = !nextL;
     setPanel(`<div class="phead"><p class="eyebrow">Section 5 · Study</p><div class="pbtns"><button type="button" data-act="book">Handbook</button><button type="button" data-act="home">Home</button></div></div>
-      <h2>Eight skills, in the order a departure is planned</h2>
+      <h2>Nine skills, in the order a departure is planned</h2>
       <p>Each skill has a worked example (tap any number to see where it comes from), a guided attempt with clues, an attempt on your own with fresh values, and a question about what the answer means. The last skill puts it all together.</p>
       ${last ? `<p><button type="button" class="primary" data-ref="${last}">Continue where you left off</button></p>` : ''}
       <ol class="lessons">${LESSONS.map((L) => { const d = store.lessons?.[L.id]?.done?.length || 0, all = d >= L.steps.length; return `<li><button type="button" data-open="${L.id}" class="${all ? 'done' : ''}"><i>${L.n}</i><span>${esc(L.title)}<br><small>${esc(L.intro)}</small></span><small>${all ? 'Done' : `${d}/${L.steps.length}`}</small></button></li>`; }).join('')}</ol>
@@ -610,7 +623,7 @@ export function createUI() {
     return '';
   }
   function taskHTML(T, st, label = '') {
-    return `<div class="qc ask task" ${st.done ? 'data-done' : ''}>${TB(esc(T.ask), `Do it on the airplane or in the table${editorsOn() ? ', or with the boxes below' : ''}.`, label)}${st.done ? `<div class="know">${Q.result({ ok: true, word: 'Done.', why: esc(T.done) })}</div>` : ''}</div>`;
+    return `<div class="qc ask task" ${st.done ? 'data-done' : ''}>${TB(esc(T.ask), T.how ? esc(T.how) : `Do it on the airplane or in the table${editorsOn() ? ', or with the boxes below' : ''}.`, label)}${st.done ? `<div class="know">${Q.result({ ok: true, word: 'Done.', why: esc(T.done) })}</div>` : ''}</div>`;
   }
   function calcChoose(k) {
     const c = cur.step.calc[k]; cur.st.calc = k; W.emph = c.from || null;
@@ -618,7 +631,7 @@ export function createUI() {
     // whole reading and the runway
     if (cur.step.setup?.trace === 'steps') { W.emphList = cur.step.calc.slice(0, k + 1).map((x) => x.from).filter(Boolean); W.hide = k === cur.step.calc.length - 1 ? {} : { trace: true, markers: true }; }
     const pane = paneOf(c.from);
-    if (pane) { const side = WS_LEFT.includes(pane) ? 'left' : 'right'; W.tabs[side] = pane; }
+    if (pane) { const side = WS_LEFT.includes(pane) || pane === 'pow' ? 'left' : 'right'; W.tabs[side] = pane; }
     if (c.from && /^(seat|st|row):/.test(c.from)) { const v = c.from.split(':')[1]; W.sel = v === 'pilot' ? 'front' : v; W.scrollSel = true; }
     W.scrollEmph = true;
     renderStudy(); sync();
@@ -626,7 +639,7 @@ export function createUI() {
   function predChoose(k) { cur.st.pred = k; renderStudy(); sync(); }
   function judgeChoose(k) {
     if (cur.st.done) return; const st = cur.st, c = cur.step.choices[k]; if (!st.picked.includes(k)) st.picked.push(k);
-    if (c.ok) { st.done = true; markDone(); }
+    if (c.ok) { st.done = true; markDone(); if (W.XW) { W.hide = {}; sync(); } }
     renderStudy(); Q.reveal(panel);
   }
   function studyCheck() {

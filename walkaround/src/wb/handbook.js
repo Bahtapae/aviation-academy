@@ -103,6 +103,11 @@ add({ id: 'phak-perf', sec: 'F', doc: 'phak', page: '11-12 to 11-20', link: 'pha
     ['wind', '"A headwind that is 10 percent of the takeoff airspeed reduces the takeoff distance approximately 19 percent." (p. 11-15)'],
     ['new', 'Chart data "has been gathered from test flights conducted in a new aircraft"; compensate if the airplane or the piloting is not as good (p. 11-19).'],
     ['int', '"Some charts require interpolation to find the information for specific flight conditions." Pilots "sometimes round off values from charts to a more conservative figure." (p. 11-20)']] });
+add({ id: 'phak-xw', sec: 'F', doc: 'phak', page: '11-24 to 11-26', link: 'phak11', title: 'The crosswind chart and the cruise power table', kind: 'quote', keys: 'crosswind headwind component chart maximum demonstrated crosswind cruise power setting manifold pressure fuel flow',
+  lines: [['xw', 'The crosswind and headwind component chart "allows for figuring the headwind and crosswind component for any given wind direction and velocity." (p. 11-25)'],
+    ['max', '"The maximum demonstrated crosswind component is published in the AFM/POH." (p. 11-25)'],
+    ['ex', 'The handbook’s example: runway 17, wind from 140 at 25 knots. Headwind 22 knots, crosswind 13 knots (pp. 11-25 to 11-26).'],
+    ['cr', 'Cruise power setting tables give "the correct cruise power settings, as well as the fuel flow and airspeed performance numbers" for an altitude (p. 11-24).']] });
 add({ id: 'phak-climb', sec: 'F', doc: 'phak', page: '11-7 to 11-9', link: 'phak11', title: 'Climb, range and endurance', kind: 'quote', keys: 'rate of climb angle of climb vx vy range endurance',
   lines: [['aoc', '"AOC is a comparison of altitude gained relative to distance traveled." (p. 11-7)'],
     ['roc', '"ROC is a comparison of altitude gained relative to the time needed to reach that altitude." (p. 11-7)'],

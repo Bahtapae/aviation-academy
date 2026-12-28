@@ -1,4 +1,4 @@
-// Section 5 Study: eight skills, in the order a departure is planned. Each skill has a worked example (every number
+// Section 5 Study: nine skills, in the order a departure is planned. Each skill has a worked example (every number
 // links to where it comes from), a guided attempt (clues on demand), an independent attempt with fresh values, and a
 // question about what the answer means. The last skill is the complete departure decision.
 //
@@ -12,9 +12,11 @@
 //   evidence ask, right ['row:b2' | 'point:takeoff' | ...]: click the evidence on the worksheet, envelope or airplane
 // setup: { S (loading), P (conditions), view, panes [left, right], sel, ruler, datum, hide {...}, burn }
 // ctx (functions get it): { S, P, c: compute(S), p: perf(P, takeoff weight) }
+import { FAA_TERMS, faaSkill } from './lesson-faa.js';
 import { scenario, compute, perf, fwdLimit, fmt, pa, isaTemp, daExact, lookup, TABLES, corrected, pickInt, AC, ST, gradient } from './data.js';
 
 export const TERMS = {
+  ...FAA_TERMS,
   datum: { t: 'datum', d: 'The imaginary vertical plane every arm is measured from. In the 172S: the lower front face of the firewall (station 0).', src: 'PHAK p. 10-5; TCDS 3A12' },
   station: { t: 'station', d: 'A position along the airplane, in inches aft of the datum. Station 95 is 95 in behind the firewall.', src: 'PHAK ch. 10' },
   arm: { t: 'arm', d: 'The distance in inches from the datum to the center of a load. Aft of the datum it is positive; forward of it, negative.', src: 'PHAK p. 10-4' },
@@ -300,8 +302,10 @@ export const LESSONS = [
         choices: [{ t: 'Range drops; endurance does not.', ok: true, why: 'Fuel burns per hour; the hours do not care about the wind, but the miles covered in them do (PHAK p. 11-9).' },
           { t: 'Endurance drops; range does not.', why: 'Endurance is time: the same fuel flow gives the same hours.' }, { t: 'Both drop.', why: 'Only the distance over the ground changes.' }] },
     ] },
-  // ================================================================== 8
-  { id: 'decide', n: 8, g: 'WB8', title: 'The departure decision', mins: 15, acs: 'PA.I.F.R1, PA.I.F.R2, PA.I.F.R3, PA.I.F.S1, PA.I.F.S2',
+  // ================================================================== 8: the crosswind chart and the cruise table of the FAA's test book
+  faaSkill(LOADS),
+  // ================================================================== 9
+  { id: 'decide', n: 9, g: 'WB8', title: 'The departure decision', mins: 15, acs: 'PA.I.F.R1, PA.I.F.R2, PA.I.F.R3, PA.I.F.S1, PA.I.F.S2',
     intro: 'Load and check; find the air and the chart; compare the distance with the runway and your margin; find what limits you, change one thing, and check again.',
     final: true,
     steps: [

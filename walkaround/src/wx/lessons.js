@@ -20,13 +20,13 @@ const P6 = CASES.S6.profile, P6S = CASES.S6.profileStable, P9 = CASES.S9.profile
 function appliesTable(b) {
   const cell = (ok, t) => `<td class="${ok === true ? 'g' : ok === false ? 'b' : 'o'}">${t}</td>`, g1 = b.depTaf.prevailing, g2 = b.arrTaf.prevailing, c = caseOf('J');
   const rows = [
-    ['KXYZ forecast at take-off', g1 ? `<code>${g1.type === 'BASE' ? g1.raws.join(' ') : g1.raws.join(' ')}</code>` : 'outside the forecast', cell(g1 ? true : null, g1 ? 'within minimums' : 'get the next TAF')],
+    ['KXYZ forecast at takeoff', g1 ? `<code>${g1.type === 'BASE' ? g1.raws.join(' ') : g1.raws.join(' ')}</code>` : 'outside the forecast', cell(g1 ? true : null, g1 ? 'within minimums' : 'get the next TAF')],
     ['Cedar Flats forecast at landing', g2 ? `<code>${g2.raws.join(' ')}</code>` : 'outside the forecast', cell(g2 ? !b.destLow : null, g2 ? (b.destLow ? `ceiling ${fmtInt(b.destCeil)} ft: below 3,000` : 'within minimums') : 'get the next TAF')],
     ...b.advs.map((x) => [x.a.name, x.a.snaps.map((s) => zHM(s)).join(', ') + ' snapshots', cell(!x.hit, x.hit ? 'covers the pass during the flight' : x.part ? 'not at this time' : 'not on this route')]),
     ['Winds aloft block', b.fbK >= 0 ? 'for use 1400Z to 2100Z' : 'for use 1400Z to 2100Z', cell(b.fbK >= 0 ? true : null, b.fbK >= 0 ? 'applies' : 'expired: get the next one')],
-    ...b.obs.map((o) => [o.r.kind === 'pirep' ? 'Pilot report (pass)' : `${o.r.station} report`, `${zHM(o.r.time)}: ${durText(o.age)} old at take-off`, cell(o.age > 120 ? null : true, o.age > 120 ? 'old: update it' : 'recent')]),
+    ...b.obs.map((o) => [o.r.kind === 'pirep' ? 'Pilot report (pass)' : `${o.r.station} report`, `${zHM(o.r.time)}: ${durText(o.age)} old at takeoff`, cell(o.age > 120 ? null : true, o.age > 120 ? 'old: update it' : 'recent')]),
   ];
-  return `<div class="pcap">What applies to a ${zHM(b.dep)} departure (${local(b.dep, c.tzo).text}), arriving ${zHM(b.arr)}</div><table class="ap"><tr><th>Product</th><th>What it says for this time</th><th>For your flight</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td>${r[2]}</tr>`).join('')}</table><div class="pcap" style="margin-top:6px">“Old” here means observed more than 2 hours before take-off. That limit is this course’s rule of thumb, not an FAA rule.</div>`;
+  return `<div class="pcap">What applies to a ${zHM(b.dep)} departure (${local(b.dep, c.tzo).text}), arriving ${zHM(b.arr)}</div><table class="ap"><tr><th>Product</th><th>What it says for this time</th><th>For your flight</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td>${r[2]}</tr>`).join('')}</table><div class="pcap" style="margin-top:6px">“Old” here means observed more than 2 hours before takeoff. That limit is this course’s rule of thumb, not an FAA rule.</div>`;
 }
 const J_KEYS = ['m1353', 'w1355', 'ua', 'taf', 'taf2', 'fb', 'adv:sierra'], J_SPAN = [[16, 12, 0], [17, 3, 0]];
 const jMarks = (dep) => [{ t: [16, 14, 50], label: 'briefing 1450Z', cls: 'now' }, { t: dep, label: `depart ${zHM(dep)}` }, { t: dep + 20 * 60000, label: 'land' }];
@@ -156,13 +156,13 @@ export const LESSONS = [
         do: { ctl: [{ id: 't', type: 'range', label: 'Time', min: 0, max: 240, step: 15, val: 0, fmt: (v) => zHM(T('S5', [29, 18, 0]) + v * 60000) }],
           run: (s, x) => { const t = T('S5', [29, 18, 0]) + s.t * 60000, xf = -60 + 22 * 1.852 * (s.t / 60), r = s.t < 88 ? 'S5.m1753' : s.t < 200 ? 'S5.s1928' : 'S5.m2153';
             x.pane(0, 'map', { cid: 'S5', ext: 'region', layers: [['front', { t }]] }); x.fx({ mk: [['frontCold', { apt: Math.max(3000, Math.min(62000, 33000 - xf * 250)) }]] }); x.mark([r], 'ev');
-            x.note(xf < -4 ? `${zHM(t)}: the front is ${Math.round(-xf / 1.852)} NM west. KXYZ is in the warm air: south wind, 24 °C, dewpoint 13.` : xf < 45 ? `${zHM(t)}: the front is passing. Wind 290° gusting 35, heavy showers, temperature down to 15 °C, pressure rising rapidly.` : `${zHM(t)}: the front is ${Math.round(xf / 1.852)} NM east. North-west wind, 13 °C, dewpoint 4: cooler, drier, clearing.`); },
+            x.note(xf < -4 ? `${zHM(t)}: the front is ${Math.round(-xf / 1.852)} NM west. KXYZ is in the warm air: south wind, 24 °C, dewpoint 13.` : xf < 45 ? `${zHM(t)}: the front is passing. Wind 290° gusting 35, heavy showers, temperature down to 15 °C, pressure rising rapidly.` : `${zHM(t)}: the front is ${Math.round(xf / 1.852)} NM east. Northwest wind, 13 °C, dewpoint 4: cooler, drier, clearing.`); },
           goal: (s) => s.t >= 210, goalText: 'Drag the Time slider to the right until the front is well past KXYZ. Watch the map, the side view and the reports change together.' },
         ok: 'Cold air wedges under the warm air and throws it up steeply: a narrow band of towering cloud and showers, then a wind shift, cooler and drier air and a rising altimeter. Fast in, fast out.' },
       { k: 'guided', h: 'Find the front in the reports', rp: ['S5.m1753', 'S5.s1928', 'S5.m2153'], sc: { place: 'front', views: ['atmos'], p: { front: 'cold' }, mk: [['frontCold', { apt: 33000 }]] }, pn: [['map', { cid: 'S5', ext: 'region', layers: [['front', { t: [29, 19, 28] }]] }]],
         t: 'Three reports from the same afternoon, with no clock to help.',
-        do: { ask: { type: 'token', in: ['S5.m1753', 'S5.s1928', 'S5.m2153'], rp: ['S5.m1753', 'S5.s1928', 'S5.m2153'], stem: 'Select the group that first shows the wind has shifted behind the front.', ok: 'S5.s1928#wind', hint: 'Ahead of a cold front the wind is southerly. Behind it, north-westerly.',
-          why: { 'S5.m2153#wind': 'That report is behind the front too, but an earlier one already shows the shift.', 'S5.m1753#wind': '190° is the south wind ahead of the front.', _: 'Look for the wind direction changing from south to north-west.' },
+        do: { ask: { type: 'token', in: ['S5.m1753', 'S5.s1928', 'S5.m2153'], rp: ['S5.m1753', 'S5.s1928', 'S5.m2153'], stem: 'Select the group that first shows the wind has shifted behind the front.', ok: 'S5.s1928#wind', hint: 'Ahead of a cold front the wind is southerly. Behind it, northwesterly.',
+          why: { 'S5.m2153#wind': 'That report is behind the front too, but an earlier one already shows the shift.', 'S5.m1753#wind': '190° is the south wind ahead of the front.', _: 'Look for the wind direction changing from south to northwest.' },
           ex: '29022G35KT in the 1928Z special: the wind swung from 190° to 290° with gusts to 35 knots. The same report shows the temperature down 9 °C and PRESRR, pressure rising rapidly.',
           rv: { ev: ['S5.s1928#td', 'S5.s1928#rmk'] } } } },
       { k: 'worked', h: 'A warm front arrives slowly', rp: ['S6.m1753', 'S6.m2353', 'S6.m0553'], src: 'FAA-H-8083-28B, 11.3.1 (warm front)',
@@ -178,7 +178,7 @@ export const LESSONS = [
         t: 'Back to the cold front, before it arrived.',
         do: { ask: { type: 'choice', stem: 'The 1800Z analysis shows the cold front 32 NM west, moving east at 22 knots. You plan to leave KXYZ at 1900Z. How should you use that analysis for a 1900Z departure?', ok: 0, c: [
           { t: 'Expect the wind shift and showers at the field around 1930Z, and confirm the timing and what is on the front with newer reports and radar before deciding', w: '' },
-          { t: 'The front arrives at 1928Z exactly, so a 1900Z take-off leaves 28 minutes to spare', w: 'The analysis is a snapshot of 1800Z, and fronts speed up, slow down and send gusts ahead of themselves. The arithmetic gives an expectation, not a schedule.' },
+          { t: 'The front arrives at 1928Z exactly, so a 1900Z takeoff leaves 28 minutes to spare', w: 'The analysis is a snapshot of 1800Z, and fronts speed up, slow down and send gusts ahead of themselves. The arithmetic gives an expectation, not a schedule.' },
           { t: 'A front on the chart means thunderstorms are certain, so there is nothing more to check', w: 'Lifting is certain. Storms also need moisture and unstable air, and that part needs confirming with radar, reports and the forecast.' },
           { t: 'The surface analysis is a forecast, so it already shows where the front will be at 1900Z', w: 'A surface analysis shows where the front was at the time printed on it. Moving it forward is your own estimate.' }],
           ex: '32 NM at 22 knots is about an hour and a half: a reasonable expectation of 1930Z. What the analysis cannot give is the exact timing, or whether the line holds showers or thunderstorms. Those need a newer observation.' } } },
@@ -193,34 +193,34 @@ export const LESSONS = [
           goal: (s, seen) => seen.st.size >= 3, goalText: 'Press each of the three stages in turn.' },
         ok: 'The mature stage begins when precipitation starts to fall. That is also when the downdraft and the gust front appear, and it is the most violent stage.' },
       { k: 'worked', h: 'From the cockpit, then from the side', rp: ['S7.m2153'], sc: { place: 'storm', views: ['seat', 'side'], all: ['seat', 'side'], p: { stage: 1.5 }, mk: ['storm'] },
-        t: 'You are 20 NM south-south-east of a mature cell, at 5,500 ft. From the seat, the dark shaft under the cloud is rain, and the downdraft is inside it. The side view shows what you cannot see.',
+        t: 'You are 20 NM south-southeast of a mature cell, at 5,500 ft. From the seat, the dark shaft under the cloud is rain, and the downdraft is inside it. The side view shows what you cannot see.',
         do: { tap: [
           ['S7.m2153#sky0', 'SCT050CB: what the observer saw', null, 'CB is cumulonimbus: a thunderstorm cloud. Only a station with a person looking at the sky reports CB or TCU.'],
-          ['S7.m2153#rmk', 'The remarks: where it is and where it is going', null, 'LTG DSNT NW: lightning in the distance to the north-west. CB NW MOV E: the storm is north-west of the field and moving east.'],
+          ['S7.m2153#rmk', 'The remarks: where it is and where it is going', null, 'LTG DSNT NW: lightning in the distance to the northwest. CB NW MOV E: the storm is northwest of the field and moving east.'],
         ] },
         ok: 'From the seat you can see the rain shaft and the [[anvil]]. The cold outflow along the ground is invisible and can run miles ahead of the rain. A storm that is 5 to 10 miles from the airport appears in the report as VCTS: VC means in the vicinity.' },
       { k: 'worked', h: 'The same storm on radar, with the time', rp: ['S7.m2153'], sc: { place: 'storm', views: ['seat', 'side'], all: ['seat', 'side'], p: { stage: 1.5 }, mk: ['storm'] }, src: 'FAA-H-8083-28B, 24.6 (radar), 3.2.2 (product latency)',
         pn: [['map', { cid: 'S7', box: S7BOX, layers: [['radar']] }], ['timeline', { cid: 'S7', keys: ['m2153', 'radar'], span: [[24, 21, 0], [24, 22, 30]], marks: [{ t: [24, 21, 52], label: 'you look: 2152Z', cls: 'now' }] }]],
         t: 'The radar picture and the airport report are two observations of one storm, each with its own time.',
         do: { tap: [
-          ['map#radar', 'The radar picture', { tab: 0 }, 'Radar shows precipitation: not cloud, and not turbulence. The colours are echo strength in [[dbz]]; the magenta core is extreme. The picture is stamped 2140Z.'],
-          ['S7.m2153#time', 'The report’s time', { tab: 1 }, 'The observer’s report is from 2153Z and agrees with the radar: CB to the north-west, moving east.'],
+          ['map#radar', 'The radar picture', { tab: 0 }, 'Radar shows precipitation: not cloud, and not turbulence. The colors are echo strength in [[dbz]]; the magenta core is extreme. The picture is stamped 2140Z.'],
+          ['S7.m2153#time', 'The report’s time', { tab: 1 }, 'The observer’s report is from 2153Z and agrees with the radar: CB to the northwest, moving east.'],
         ] },
         ok: 'You read the picture at 2152Z: 12 minutes old already, and a data-link mosaic can be 15 to 20 minutes older than its stamp. At 15 knots the cell is 3 to 8 NM east of where it is drawn.' },
       { k: 'guided', h: 'How old is the picture?', sc: { place: 'storm', views: ['side'], all: ['seat', 'side'], p: { stage: 1.5 }, mk: ['storm'] },
         pn: [['map', { cid: 'S7', box: S7BOX, layers: [['radar']] }], ['timeline', { cid: 'S7', keys: ['m2153', 'radar'], span: [[24, 21, 0], [24, 22, 30]], marks: [{ t: [24, 21, 52], label: 'you look: 2152Z', cls: 'now' }] }]],
-        t: 'A radar picture is always a little old. Read its time stamp before you read its colours.',
+        t: 'A radar picture is always a little old. Read its time stamp before you read its colors.',
         do: { ask: { type: 'choice', stem: 'The mosaic is stamped 2140Z and you read it at 2152Z. The cell moves east at 15 knots. Where is the heavy core now?', ok: 1, hint: 'How far does a cell moving at 15 knots go in 12 minutes? And remember the picture was made from scans taken before the stamp.', c: [
           { t: 'Where it is drawn: the stamp is the time now', w: 'The stamp is when the mosaic was made, 12 minutes before you looked.' },
           { t: 'East of where it is drawn: at least 3 NM, perhaps 8 NM or more', w: '' },
           { t: 'West of where it is drawn', w: 'It moves from the west toward the east, so it is farther east now.' },
           { t: 'It cannot have moved in 12 minutes', w: '15 knots for 12 minutes is 3 NM, and the scan itself can be 15 to 20 minutes older than the stamp.' }],
           ex: '12 minutes at 15 knots is 3 NM. Add up to 20 minutes for the age of the scans behind the mosaic and it is about 8 NM. A radar picture shows where the storm was.', rv: { ev: ['map#radar'] } } } },
-      { k: 'see', h: 'A microburst on take-off', sc: { place: 'storm', views: ['micro'], p: { stage: 1.5 }, mk: ['micro'] }, src: 'FAA-H-8083-28B, 22.7.3 and 22.7.3.1',
+      { k: 'see', h: 'A microburst on takeoff', sc: { place: 'storm', views: ['micro'], p: { stage: 1.5 }, mk: ['micro'] }, src: 'FAA-H-8083-28B, 22.7.3 and 22.7.3.1',
         t: ['A [[microburst]] is a small, violent downdraft that spreads out when it hits the ground. It is usually less than 2.5 miles across and over in 5 to 15 minutes.', 'Follow the orange path of an airplane taking off through one.'],
         ok: 'First a headwind and a jump in airspeed, then the downdraft, then a tailwind that takes away airspeed and climb close to the ground. The gain at the start is the warning.' },
       { k: 'fresh', h: 'Pick the plan', rp: ['S7.m2153'], sc: { place: 'storm', views: ['seat'], all: ['seat', 'side'], p: { stage: 1.5 } }, pn: [['map', { cid: 'S7', box: S7BOX, layers: [['radar']] }]], src: 'FAA-H-8083-28B, 22.8.2 (thunderstorm avoidance guidance)',
-        t: 'You are 25 NM south-east of KXYZ at 5,500 ft, bound for an airport north of the storm.',
+        t: 'You are 25 NM southeast of KXYZ at 5,500 ft, bound for an airport north of the storm.',
         do: { ask: { type: 'choice', stem: 'Which plan is the safe one?', ok: 3, c: [
           { t: 'Fly under the anvil, where there is no rain', w: 'Hail and severe turbulence can come out of the anvil miles from the rain.' },
           { t: 'Stay 5 miles from the rain shaft, in clear air', w: 'The gust front and severe turbulence reach well beyond the rain. For an intense echo the guide is 20 miles.' },
@@ -277,7 +277,7 @@ export const LESSONS = [
     steps: [
       { k: 'worked', h: 'Four pieces of evidence, one at a time', rp: ['S9.m1753', 'S9.ua'], sc: { place: 'ice', views: ['wing'], all: ['wing', 'seat'], p: { ice: 0 } },
         pn: [['profile', { rows: P9, top: 10000, cloud: [4250, 6800] }], ['map', { cid: 'S9', layers: [['adv', { ids: ['zulu'] }], ['pirep', { ids: ['S9.ua', 'S9.ua2'] }]] }]],
-        t: 'A grey December morning. Open each piece of evidence and it will be sorted into one of two lists: what raises concern, and what someone has actually observed.',
+        t: 'A gray December morning. Open each piece of evidence and it will be sorted into one of two lists: what raises concern, and what someone has actually observed.',
         do: (() => { const con = [], obs = [], show = (x) => x.note(`<div class="two" style="margin:0"><div><b>Raises concern</b><ul>${con.map((c) => `<li>${c}</li>`).join('') || '<li>…</li>'}</ul></div><div><b>Actually observed</b><ul>${obs.map((c) => `<li>${c}</li>`).join('') || '<li>…</li>'}</ul></div></div>`), add = (list, text, extra) => (x) => { if (!list.includes(text)) list.push(text); show(x); return extra || null; };
           return { tap: [
             ['S9.m1753#td', '01/M02: temperature at the field', (x) => { con.length = 0; obs.length = 0; return add(obs, 'At the field: +1 °C, so the freezing level is just above the ground', { tab: 0 })(x); }],
@@ -327,7 +327,7 @@ export const LESSONS = [
           { t: '5,000 ft: pilot reports give height above the ground', w: 'Pilot reports give altitude above mean sea level, the number on the altimeter.' },
           { t: '6,450 ft', w: 'That adds the ground elevation. To get height above the ground from an MSL altitude, subtract it.' },
           { t: '50,000 ft', w: 'In a pilot report /FL is in hundreds of feet: 050 is 5,000 ft.' }],
-          ex: 'FL050 is 5,000 ft MSL, which is 3,550 ft above 1,450 ft ground. The bases and tops in the remarks (042 and 068) are MSL too. METAR and TAF cloud heights are the other way round: above the airport.', rv: { ev: ['S9.ua#fl', 'S9.ua#rm'] } } } },
+          ex: 'FL050 is 5,000 ft MSL, which is 3,550 ft above 1,450 ft ground. The bases and tops in the remarks (042 and 068) are MSL too. METAR and TAF cloud heights are the other way around: above the airport.', rv: { ev: ['S9.ua#fl', 'S9.ua#rm'] } } } },
       { k: 'worked', h: 'Radar and satellite at the same moment', sc: { place: 'storm', views: ['seat', 'side'], all: ['seat', 'side'], p: { stage: 1.5 }, mk: ['storm'] }, src: 'FAA-H-8083-28B, 24.6 and 24.7.2',
         pn: [['map', { cid: 'S7', box: S7BOX, layers: [['radar']], tab: 'Radar' }], ['map', { cid: 'S7', box: S7BOX, layers: [['sat', { mode: 'vis' }]], tab: 'Satellite, visible' }], ['map', { cid: 'S7', box: S7BOX, layers: [['sat', { mode: 'ir' }]], tab: 'Satellite, infrared' }]],
         t: 'Three pictures of the thunderstorm afternoon, taken within a minute of each other. Each has its legend and its time under it.',
@@ -345,15 +345,15 @@ export const LESSONS = [
           { t: 'Infrared satellite', w: 'It shows how cold the cloud tops are, not what is underneath them.' },
           { t: 'Radar', w: '' },
           { t: 'The KXYZ report', w: 'It covers the airport and a few miles around it, not the 20 NM between the field and the storm.' }],
-          ex: 'Radar detects precipitation. The mosaic shows echoes only around the cell north-north-west of the field: at 2140Z nothing was falling in between. Whether there is cloud there is a question for the satellite picture.', rv: { tab: 0, ev: ['map#radar'] } } } },
+          ex: 'Radar detects precipitation. The mosaic shows echoes only around the cell north-northwest of the field: at 2140Z nothing was falling in between. Whether there is cloud there is a question for the satellite picture.', rv: { tab: 0, ev: ['map#radar'] } } } },
       { k: 'fresh', h: 'What does this report establish?', rp: ['S7.m2053'], sc: { place: 'storm', views: ['seat'], all: ['seat', 'side'], p: { stage: 0.6 } }, src: 'FAA-H-8083-28B, 24.4.3.9 (sky condition group)',
         t: 'An hour before the storm matured, the KXYZ report carried a remark.',
         do: { ask: { type: 'choice', stem: 'SCT055TCU, with the remark TCU NW. What does that tell you for certain?', ok: 3, c: [
-          { t: 'A thunderstorm is over the airport', w: 'TCU is towering cumulus, the stage before a thunderstorm, and the remark puts it to the north-west. A storm at the field would be reported as TS.' },
+          { t: 'A thunderstorm is over the airport', w: 'TCU is towering cumulus, the stage before a thunderstorm, and the remark puts it to the northwest. A storm at the field would be reported as TS.' },
           { t: 'The automated sensor measured the cloud tops', w: 'Automated sensors look straight up and report cloud bases only. TCU and CB come from a person looking at the sky.' },
           { t: 'The cloud bases are 5,500 ft MSL', w: 'METAR heights are above the airport: 5,500 ft above the field is 6,950 ft MSL.' },
-          { t: 'A person at the station saw towering cumulus north-west of the field: a storm may be developing there', w: '' }],
-          ex: 'TCU can be reported only where a person adds to the automated report. It establishes what was seen, where and when: growing cumulus to the north-west at 2053Z. An hour later the remark was CB with lightning.', rv: { ev: ['S7.m2053#sky0', 'S7.m2053#rmk'], sc: { place: 'storm', views: ['seat', 'side'], all: ['seat', 'side'], p: { stage: 0.6 }, mk: ['storm'] } } } } },
+          { t: 'A person at the station saw towering cumulus northwest of the field: a storm may be developing there', w: '' }],
+          ex: 'TCU can be reported only where a person adds to the automated report. It establishes what was seen, where and when: growing cumulus to the northwest at 2053Z. An hour later the remark was CB with lightning.', rv: { ev: ['S7.m2053#sky0', 'S7.m2053#rmk'], sc: { place: 'storm', views: ['seat', 'side'], all: ['seat', 'side'], p: { stage: 0.6 }, mk: ['storm'] } } } } },
     ] },
   // ================================================================ 8
   { id: 'taf', title: 'TAFs and winds aloft', ch: [27], about: 'Find the forecast that applies when you arrive, even across midnight UTC.', src: 'FAA-H-8083-28B, 27.4 (TAF), 27.2 (winds and temperatures aloft)',
@@ -465,13 +465,13 @@ export const LESSONS = [
           ex: 'The [[gfa|GFA]] fills the gaps between stations. At 1630Z it shows LIFR around the field and the lake shore, IFR over the lake and MVFR to the west. It is built from observations and a model, so check it against the nearest reports.',
           rv: { pn: [['map', { cid: 'S4', layers: [['gfa', {}]] }]], ev: ['map#gfa-LIFR'] } } } },
       { k: 'try', h: 'Observed now, forecast later', rp: ['S4.s1631'], sc: { place: 'airport', views: ['lake'], all: ['lake', 'seat'], from: 'S4.s1631', wx: { vis: 20, layers: [], bank: { top: 160, vis: 3200, front: -4500 } }, mk: ['fogAdv'], illus: 'Illustration: the low cloud and mist drawn as one bank, with clear air above it' }, pn: [['map', { cid: 'S4', layers: [['gfa', {}]] }]],
-        t: 'The GFA has an observation side and a forecast side. Step through the times and check whether each picture is observed or forecast, and its time, before you read the colours.',
+        t: 'The GFA has an observation side and a forecast side. Step through the times and check whether each picture is observed or forecast, and its time, before you read the colors.',
         do: { ctl: [{ id: 'w', type: 'seg', label: 'Time', val: 0, opts: [[0, '1630Z now'], [1, '1800Z'], [2, '2100Z'], [3, '0000Z']] }],
           run: (s, x) => { x.pane(0, 'map', s.w === 0 ? { cid: 'S4', layers: [['gfa', {}]] } : { cid: 'S4', layers: [['gfa', { src: 'gfaF', step: s.w - 1 }]] }); x.note(s.w === 0 ? '<b>Observed.</b> What is there at 1630Z: LIFR at the field.' : s.w === 1 ? '<b>Forecast for 1800Z.</b> Expected to lift to IFR: an expectation, not a fact.' : s.w === 2 ? '<b>Forecast for 2100Z.</b> MVFR over the lake side only.' : '<b>Forecast for 0000Z.</b> VFR everywhere. Note the date: 0000Z is the 3rd in UTC, still the evening of the 2nd here.'); },
           goal: (s, seen) => seen.w.size >= 3, goalText: 'Press the observation, then at least two forecast times.' },
-        ok: 'Same map, same colours, two kinds of information. An observation tells you what is; a forecast tells you what someone expects. When they disagree, compare their times.' },
+        ok: 'Same map, same colors, two kinds of information. An observation tells you what is; a forecast tells you what someone expects. When they disagree, compare their times.' },
       { k: 'see', h: 'Question: could storms form today?', rp: ['S7.m2053'], sc: { place: 'storm', views: ['seat'], all: ['seat', 'side'], p: { stage: 0.5 } }, pn: [['map', { cid: 'S7', ext: 'region', layers: [['outlook']] }]], src: 'FAA-H-8083-28B, 27.17.1 (Convective Outlook)',
-        t: ['Hours before the first cell appears, the convective outlook shows where thunderstorms may form that day. On the thunderstorm afternoon it was issued at 1630Z, and KXYZ lay inside the area marked TSTM.', 'TSTM means general thunderstorms that are not expected to be severe. SLGT, slight risk, and the categories above it mean severe storms are possible. Any thunderstorm is a hazard to a light airplane.', 'The outlook is a forecast for an area and a day. It does not say when or exactly where: by 2053Z the KXYZ report had towering cumulus to the north-west, and radar showed the cell an hour later.'],
+        t: ['Hours before the first cell appears, the convective outlook shows where thunderstorms may form that day. On the thunderstorm afternoon it was issued at 1630Z, and KXYZ lay inside the area marked TSTM.', 'TSTM means general thunderstorms that are not expected to be severe. SLGT, slight risk, and the categories above it mean severe storms are possible. Any thunderstorm is a hazard to a light airplane.', 'The outlook is a forecast for an area and a day. It does not say when or exactly where: by 2053Z the KXYZ report had towering cumulus to the northwest, and radar showed the cell an hour later.'],
         ok: 'Outlook first, for whether storms are possible today. Then radar, satellite and reports for where they actually are.' },
       { k: 'fresh', h: 'Question: turbulence over the ridge at 2100Z?', sc: { place: 'mtn', views: ['seat'], p: { cap: 0, wave: false }, illus: 'Illustration of the ridge with no weather drawn' }, pn: [['map', { cid: 'S8', routes: ['pass'], layers: [] }]],
         t: 'The ridge again, on the windy February day. It is 1800Z and you are planning for 2100Z.',
@@ -586,7 +586,7 @@ export const LESSONS = [
           { t: VERDICT.change, w: 'Going around the north end keeps you out of the Sierra area, but the destination forecast is the same whichever way you arrive: a 2,500 ft ceiling.' },
           { t: VERDICT.update, w: 'You will want one before any departure. But no update is needed to see that the 1900Z plan fails your minimums: two forecasts already agree.' }],
           ex: 'Delay. The Cedar Flats forecast improves from 0000Z (FM170000: more than 6 miles, scattered at 5,000 ft), and Sierra’s last snapshot is 2100Z. The next step shows the other direction works too: the same briefing supports leaving much earlier.' } } },
-      { k: 'try', h: 'Same briefing, different departure time', rp: ['J.taf', 'J.taf2'], sc: { place: 'airport', views: ['seat'], fromTaf: ['J.taf', 1], illus: 'Simulated view at KXYZ of what the forecast expects at take-off' },
+      { k: 'try', h: 'Same briefing, different departure time', rp: ['J.taf', 'J.taf2'], sc: { place: 'airport', views: ['seat'], fromTaf: ['J.taf', 1], illus: 'Simulated view at KXYZ of what the forecast expects at takeoff' },
         pn: [['html', { tab: 'What applies', html: () => appliesTable(briefingAt('J', J_DEP)) }], ['timeline', { cid: 'J', keys: J_KEYS, span: J_SPAN, marks: jMarks(J_DEP) }], ['map', { cid: 'J', routes: ['pass', 'north'], on: 'pass', layers: [['adv', { t0: J_DEP, t1: J_DEP + 1200000 }]] }]],
         t: 'Keep the briefing exactly as it was at 1450Z. Slide the departure and watch which forecast groups, advisory snapshots and observations apply.',
         do: { ctl: [{ id: 'dep', type: 'range', label: 'Departure', min: 0, max: 660, step: 30, val: 240, fmt: (v) => { const t = T('J', [16, 15, 0]) + v * 60000; return `${zHM(t)}, day ${day(t)} · ${local(t, caseOf('J').tzo).text}`; } }],

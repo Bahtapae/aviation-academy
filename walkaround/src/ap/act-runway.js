@@ -18,7 +18,7 @@ const CHECKS = { parts: [{ t: '1. The red sign', key: 'sign' }, { t: ' · ' }, {
 export default {
   id: 'runway', title: 'Stay off the wrong runway', where: 'Aviationary Field',
   blurb: 'Hot spots, three checks before you add power, and a taxiway that looks like a runway.',
-  keep: ['A <b>runway incursion</b> is anything on the ground at a runway that could hit an airplane taking off or landing, or gets too close to it.',
+  keep: ['A <b>runway incursion</b> is an airplane, a vehicle or a person on a runway, or too close to it, without being allowed there.',
     'A <b>hot spot</b> (HS on the diagram) is a place where this has happened, or easily could. Finish your checklist before it and look outside.',
     'Before you add power, three things must agree: <b>the red sign, the number on the runway, and your heading</b>.',
     'On final, find the <b>number and the white stripes</b>. A taxiway beside the runway has a yellow line and no number.',

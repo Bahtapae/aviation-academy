@@ -54,7 +54,7 @@ function apFallback() {
     document.body.classList.toggle('fb-top', k === 'page');
     if (k === 'page') { box.innerHTML = ''; return; }
     if (FBH.has(k)) box.innerHTML = `<figure class="fbpic"><img src="${FBM}${k}.webp" alt="${k.startsWith('q-') ? 'The scene this question sets up, from the 3D view' : 'This part’s opening view, from the 3D view'}"><figcaption>${k.startsWith('q-') ? 'The scene the question sets up.' : 'The view as this part opens.'} The diagram, the radio and its Transcript are in the panel, and work as usual.</figcaption></figure>`;
-    else if (k === 'flight') box.innerHTML = '<div class="fb-card fb-need"><h3>The flight needs the 3D view</h3><p>Finding the airplane you are told to follow, and seeing the signs and the runway from the seat, is the point of the flight, so it waits for 3D. Retry 3D above, or practise the same calls and clearances in Study and the Test, which work with pictures.</p><p><a class="btn primary" href="#study">Go to Study</a> <a class="btn" href="#test">Go to the Test</a></p></div>';
+    else if (k === 'flight') box.innerHTML = '<div class="fb-card fb-need"><h3>The flight needs the 3D view</h3><p>Finding the airplane you are told to follow, and seeing the signs and the runway from the seat, is the point of the flight, so it waits for 3D. Retry 3D above, or practice the same calls and clearances in Study and the Test, which work with pictures.</p><p><a class="btn primary" href="#study">Go to Study</a> <a class="btn" href="#test">Go to the Test</a></p></div>';
     else if (k === 'wait') box.innerHTML = '<div class="fb-card"><p>Getting the airport ready…</p></div>';
     else if (k === 'dead') box.innerHTML = '<div class="fb-card fb-need"><h3>The airport didn’t download</h3><p>Study, the Test and the flight are all set at these airports, built from the airport files that didn’t arrive, so they can’t start without them. Check the connection and press Retry 3D, or <a href="../course/airports/">go back to the course</a>.</p></div>';
     else box.innerHTML = '<div class="fb-card"><h3>Use the diagram and the transcript</h3><p>This view’s picture isn’t available. The airport diagram, the radio and its Transcript tab are in the panel, and work as usual.</p></div>';
@@ -109,7 +109,7 @@ export async function start() {
     }
     for (const b of $$('[data-mic]', rp)) b.setAttribute('aria-pressed', String(R.mic === b.dataset.mic));
     for (const b of $$('[data-rx]', rp)) b.setAttribute('aria-pressed', String(!!R.rx[b.dataset.rx]));
-    $('#mini').innerHTML = ['com1', 'com2'].map((k) => `<span class="${R.mic === k ? 'mic' : ''} ${R.rx[k] ? 'rx' : 'off'}">${k.toUpperCase()} ${fmt(R[k].act)}${R.mic === k ? ' 🎙' : ''}${R.rx[k] ? '' : ' (not listening)'}</span>`).join('') + (R.tx ? '<span class="tx">TRANSMITTING</span>' : '');
+    $('#mini').innerHTML = ['com1', 'com2'].map((k) => `<span class="${R.mic === k ? 'mic' : ''} ${R.rx[k] ? 'rx' : 'off'}">${k.toUpperCase()} ${fmt(R[k].act)}${R.mic === k ? ' <svg class="ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>' : ''}${R.rx[k] ? '' : ' (not listening)'}</span>`).join('') + (R.tx ? '<span class="tx">TRANSMITTING</span>' : '');
     R.dirty = true;
   }
   rp.addEventListener('click', (e) => {
@@ -193,7 +193,7 @@ export async function start() {
     for (const m of marks) { const p = m.at ? m.at() : m; const q = p ? S.project(p.x, p.y, p.z || 0) : null; if (!q || !q.onScreen) { m.el.style.display = 'none'; continue; } m.el.style.display = ''; m.el.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
       const t = m.el.firstElementChild, half = (m.w ??= t.offsetWidth) / 2 + 6, W = stage.clientWidth, dx = q.x < half ? half - q.x : q.x > W - half ? W - half - q.x : 0; if (m.dx !== dx) { m.dx = dx; t.style.translate = dx ? `${dx.toFixed(0)}px 0` : ''; } }   // a name near the edge stays readable
     if (ringTol) { const r = ringTol * stage.clientWidth / (S.st.hfov || 74) * 1.08; ring.style.width = ring.style.height = (2 * r).toFixed(0) + 'px'; }
-    if (hudOn) { const p = S.pose, h = Math.round(((p.hdg % 360) + 360) % 360) || 360, card = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(h / 45) % 8]; const txt = `Heading ${String(h).padStart(3, '0')}° (${card})` + (p.z > 3 ? ` · ${(Math.round((AP[apNow].elev_ft + p.z / 0.3048) / 10) * 10).toLocaleString('en-US')} ft` : ''); if (hud.textContent !== txt) hud.textContent = txt; }
+    if (hudOn) { const p = S.pose, h = Math.round(((p.hdg % 360) + 360) % 360) || 360, card = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round(h / 45) % 8]; const txt = `Heading ${String(h).padStart(3, '0')}° (${card})` + (p.z > 3 ? ` · ${(Math.round((AP[apNow].elev_ft + p.z / 0.3048) / 10) * 10).toLocaleString('en-US')} ft` : ''); if (hud.textContent !== txt) hud.textContent = txt; }
   }
   const setRing = (tol) => { ringTol = tol || 0; ring.hidden = !ringTol; };
   const setHud = (on) => { hudOn = on; hud.hidden = !on; };
@@ -219,7 +219,7 @@ export async function start() {
     if (q || o.sit) {
       let rest = ''; if (q) { while (q.nextSibling) { const n = q.nextSibling; n.remove(); if (o.choices && n.nodeName === 'DETAILS') { q.before(n); continue; } rest += n.outerHTML || ''; } q.remove(); }
       const then = q && /\s*Then press (Check|the red bar[^.]*)\.$/.exec(q.innerHTML), ask = q ? (then && then[1] === 'Check' ? q.innerHTML.slice(0, then.index) : q.innerHTML) : '';
-      const what = o.todo || (o.choices ? Q.TODO.one : (o.buttons || []).some((b) => b.id === 'check') ? 'Then press Check.' : '');
+      const what = o.todo || (o.choices ? Q.one(ask) : (o.buttons || []).some((b) => b.id === 'check') ? 'Then press Check.' : '');
       body = `<section class="qc-sit"><h3>${esc(o.title)}</h3>${t.innerHTML}</section>${q ? Q.ask(ask, { html: true }) : ''}${q ? Q.todo(what, true) : ''}${rest}`;
     }
     card.innerHTML = `<div class="qc">${step}${body}<div class="acts" id="acts"><div id="ans"></div><div class="fb" id="fb" aria-live="polite"></div><div class="qc-more" id="more" hidden></div></div></div>`;
@@ -265,7 +265,7 @@ export async function start() {
     return `<p class="ci">${intro}</p>${Q.todo('Click the pieces in the order you say them. Then press Transmit.')}<div class="msg" id="msg" aria-live="polite"><span class="ph">Your message is empty.</span></div>
       <div class="pieces">${pcs.map(([id, t]) => `<button class="pc" data-pc="${id}">${esc(t)}</button>`).join('')}</div>
       <details class="typ"><summary>Or type it</summary><input id="typed" type="text" autocomplete="off" placeholder="Type what you would say"></details>
-      <div class="txrow"><button class="primary" id="ptt">🎙 Transmit <kbd>T</kbd></button><button id="clr">Clear</button>${extra}<span class="txon" id="txon"></span></div>`;
+      <div class="txrow"><button class="primary" id="ptt"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Transmit <kbd>T</kbd></button><button id="clr">Clear</button>${extra}<span class="txon" id="txon"></span></div>`;
   }
   let comp = null;
   radio.on((ev) => { if (ev === 'state' && comp) comp.draw(); });
@@ -313,7 +313,7 @@ export async function start() {
       else if (act && R[act].vol <= 0.02) h = `${act.toUpperCase()} is tuned and selected, but its volume is all the way down.`;
       else if (sby) h = `${fmt(khz)} is in the STANDBY window of ${sby.toUpperCase()}. A radio only receives its ACTIVE frequency: press ⇄ to swap them.`;
       else if (secs > (quick ? 0 : 12)) h = `Look up ${label} in the Airport tab (press I), then set it in a standby window with the knobs (or type it) and press ⇄.`;
-      if (h !== shown) { fb(h ? '💡 ' + h : '', 'hint'); shown = h; }
+      if (h !== shown) { fb(h ? '<b>Hint:</b> ' + h : '', 'hint'); shown = h; }
       await rawSleep(250); if (!cur || !cur.alive) return;
     }
     fb('', '');

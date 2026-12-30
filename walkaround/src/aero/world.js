@@ -24,7 +24,7 @@ import { HAZE, ZENITH, MID, SUN_DIR } from '../cockpit/sky.js';
 import { rng } from '../util.js';
 
 export const L = 48000, HALF = L / 2, K = (2 * Math.PI) / L;
-export const SUN = SUN_DIR.clone();                       // world frame: a mid-morning sun in the south-east, 46 degrees up
+export const SUN = SUN_DIR.clone();                       // world frame: a mid-morning sun in the southeast, 46 degrees up
 export const SHADOW = [-SUN.x / SUN.y, -SUN.z / SUN.y];   // metres of shadow on the ground per metre of height (x, z)
 export const RWY = { half: 1350, hw: 22.5, name: ['18', '36'] };
 export const FIELD_FT = 550;                              // field elevation shown on the altimeter
@@ -535,7 +535,7 @@ function buildClouds() {
   function step(dt, eye, cam, sunScene, shadows) {
     for (let i = 0; i < list.length; i++) {
       const c = list[i];
-      c.bx += 4.0 * dt; c.bz += 2.5 * dt;                                // a light wind carries them north-west... slowly
+      c.bx += 4.0 * dt; c.bz += 2.5 * dt;                                // a light wind carries them northwest... slowly
       const x = c.bx + CLOUD_BOX * Math.round((eye.x - c.bx) / CLOUD_BOX), z = c.bz + CLOUD_BOX * Math.round((eye.z - c.bz) / CLOUD_BOX);
       const d = Math.max(Math.abs(x - eye.x), Math.abs(z - eye.z));
       c.pos.set(x, c.y, z); c.o = 1 - THREE.MathUtils.smoothstep(d, 15000, 19400);    // gone before it reaches the seam, so none pops

@@ -243,7 +243,7 @@ export const FEEDBACK = {
   ],
   'FAA-PAR-41': [
     'Shock cooling is about engine care. With the engine stopped, the reason for a steady speed is judging where you’ll land.',
-    'It’s the other way round: a changing speed changes the glide path. A steady speed is what lets you judge it.',
+    'It’s the other way around: a changing speed changes the glide path. A steady speed is what lets you judge it.',
     'You’ve got it. A steady glide speed is what lets you judge how far you’ll glide and where you’ll land.',
   ],
   'FAA-PAR-45': [

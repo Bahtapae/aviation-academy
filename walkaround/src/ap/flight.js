@@ -46,7 +46,7 @@ const ctafSelf = (want, wrong = {}, missing) => (ids, msg) => {
   return null;
 };
 const ACTIVE = 'Say the runway number. “The active” means nothing to a pilot who does not know which runway is in use.';
-const ADVISE = '“Any traffic in the area, please advise” is not a recognised phrase, and the FAA says not to use it.';
+const ADVISE = '“Any traffic in the area, please advise” is not a recognized phrase, and the FAA says not to use it.';
 
 export async function flight(c, env) {
   const act = { id: 'flight', title: 'Flight', ap: 'KXYZ', parts: [{ k: 'own', ap: 'KXYZ', tod: 'day' }] };
@@ -275,7 +275,7 @@ export async function flight(c, env) {
   ], 1);
   radio.setBroadcast(null); radio.setRx('com2', false); bd.setWind(160, 10); c.tab('info');
   rec('Runway from the wind', rw.ok, rw.did, '“Wind one six zero at one zero.”', 'Wind from 160°: land on runway 15, into the wind.');
-  const ps = await choose('Which way round?', '<p>You will land on runway 15. The Cedar Flats entry is open in the Airport tab.</p><p class="do">Which way do you turn in the traffic pattern?</p>', [
+  const ps = await choose('Which way around?', '<p>You will land on runway 15. The Cedar Flats entry is open in the Airport tab.</p><p class="do">Which way do you turn in the traffic pattern?</p>', [
     ['Left turns', 'The entry says “RWY 15 left traffic”. Left turns are also the standard, unless an airport says otherwise.'],
     ['Right turns', 'The entry gives right traffic for runway 33. Runway 15 has left traffic.'],
     ['Either way: there is no tower', 'With no tower, the published pattern is what keeps everyone on the same side.'],
@@ -292,10 +292,10 @@ export async function flight(c, env) {
   const SL = (id, s, name) => ({ id, x: s.x, y: s.y, hdg: s.hdg, name });
   const bdr = await L.board('The traffic picture', `${quote(T.xSkyDw15)}${quote(T.xCesDep15)}<p>Put each airplane on the map where its call says it is. Runway 15 is in use, with left traffic.</p>`,
     [{ id: 'sky', label: 'Skyhawk 486LM', cls: 't1' }, { id: 'ces', label: 'Cessna 55TG', cls: 't3' }],
-    [SL('dw', PL.downwind, `North-east of the runway, beside its middle, flying ${compass(PL.downwind.hdg)}`), SL('dep', PL.departure, `South-east of the runway, past its far end, climbing out, flying ${compass(PL.departure.hdg)}`), SL('final', PL.final, `North-west of the runway, lined up with runway 15, flying ${compass(PL.final.hdg)}`), SL('wdw', P.wrong.downwind, 'South-west of the runway, alongside it')],
+    [SL('dw', PL.downwind, `Northeast of the runway, beside its middle, flying ${compass(PL.downwind.hdg)}`), SL('dep', PL.departure, `Southeast of the runway, past its far end, climbing out, flying ${compass(PL.departure.hdg)}`), SL('final', PL.final, `Northwest of the runway, lined up with runway 15, flying ${compass(PL.final.hdg)}`), SL('wdw', P.wrong.downwind, 'Southwest of the runway, alongside it')],
     { sky: 'dw', ces: 'dep' },
-    (tok, s) => (tok === 'sky' ? (s === 'wdw' ? 'Left traffic for runway 15 puts the downwind leg north-east of the runway, not south-west.' : '“Midfield left downwind”: beside the middle of the runway, flying the opposite way to landing.') : (s === 'final' ? 'That is where airplanes arrive. “Departing runway one five” means it has just taken off, flying south-east.' : '“Departing runway one five”: just past the far end of runway 15, climbing out.')),
-    { right: 'The Skyhawk is on the downwind leg, north-east of the runway. The Cessna has just taken off from runway 15 and is climbing out to the south-east.' });
+    (tok, s) => (tok === 'sky' ? (s === 'wdw' ? 'Left traffic for runway 15 puts the downwind leg northeast of the runway, not southwest.' : '“Midfield left downwind”: beside the middle of the runway, flying the opposite way to landing.') : (s === 'final' ? 'That is where airplanes arrive. “Departing runway one five” means it has just taken off, flying southeast.' : '“Departing runway one five”: just past the far end of runway 15, climbing out.')),
+    { right: 'The Skyhawk is on the downwind leg, northeast of the runway. The Cessna has just taken off from runway 15 and is climbing out to the southeast.' });
   rec('The traffic picture', bdr.ok, bdr.ok ? 'Placed both airplanes right first time.' : 'Not right first time; the map showed where they were.', `${say(T.xSkyDw15)} / ${say(T.xCesDep15)}`, '“midfield left downwind” and “departing runway one five”: each call says where that airplane is.');
   c.tab('radio');
   const c10 = await call('Your 10-mile call', 'Now tell the pilots on 122.8 that you are coming. You are 10 miles south at 3,500 ft, inbound to land. Airport name first and last.', PCS.ctaf10, ctafSelf('land', { advise: ADVISE, kilo: 'Cedar Flats has no ATIS: there is no information code to give.' }, 'Say what you intend: inbound for landing.'), { freq: 122800, freqName: 'The Cedar Flats CTAF' });
@@ -303,7 +303,7 @@ export async function flight(c, env) {
 
   // ---- the 45, the Skyhawk ahead
   phase = 'Joining the pattern';
-  await L.info('Some minutes later', '<p>You have flown round to the north-east of the field and descended to pattern altitude, 2,480 ft. The Cessna 55TG has landed and is taxiing in. The Skyhawk is still doing touch-and-goes.</p><p>You are on the 45-degree line toward the downwind leg, about half a mile from it.</p>', 'Continue');
+  await L.info('Some minutes later', '<p>You have flown around to the northeast of the field and descended to pattern altitude, 2,480 ft. The Cessna 55TG has landed and is taxiing in. The Skyhawk is still doing touch-and-goes.</p><p>You are on the 45-degree line toward the downwind leg, about half a mile from it.</p>', 'Continue');
   let me = DA.d45 - 900;
   const skyAt = (d) => { const k = Math.min(DA.end, d + GAP); return k >= DA.end ? null : { ...ARR.at(k), spin: true, light: true }; };
   const placeAll = (d) => { me = d; L.pose(ARR.at(d)); const s = skyAt(d); S.setOther('sky', s); bd.setOther && bd.setOther(s); };

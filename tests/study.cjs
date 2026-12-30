@@ -28,7 +28,7 @@ const path = require('path');
   await shot('st-01-pressure-card');
   await p.click('#jstudy details.jdeep summary'); ok(await p.locator('#jstudy details.jdeep a').count() >= 1, 'More from the FAA opens the wider reading, with links');
   await p.click('#jlib'); await p.waitForSelector('#jstudy .jlesson');
-  const stem = await txt('#jstudy #jqh'), bankId = await p.evaluate((s) => __flight.lesson.bank.find((q) => q.stem.endsWith(s))?.id, stem);
+  const stem = (await txt('#jstudy #jqh')).replace(/…$/, ''), bankId = await p.evaluate((s) => __flight.lesson.bank.find((q) => q.stem.endsWith(s))?.id, stem);
   ok(bankId && !FLIGHT_QUESTIONS.has(bankId), `the deeper lesson’s practice question (${bankId}) is not one the flight asks`);
   await p.locator('#jstudy #jq .qc-a button').first().click(); ok(/Source/.test(await txt('#jqfb')) && await p.evaluate(() => [...document.querySelectorAll('#jqfb .qc-src a')].every((a) => /faa\.gov|ecfr\.gov/.test(a.href))), 'it is answered with its objective and an official source');
   ok((await txt('#jbackc')) === 'Back to the card: External pressure', 'and leads back to the card'); await p.click('#jbackc'); await p.waitForSelector('#jstudy .jcard[data-card=pressure]');

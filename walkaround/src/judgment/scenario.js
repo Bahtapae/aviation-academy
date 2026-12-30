@@ -164,7 +164,7 @@ function late({ el, head, done }) {
 // ---------- 4. Headed for an airport you did not plan to use: what is worth checking? ----------
 const CHECKS = [
   { text: 'Cedar Flats runway length and width, against your landing distance', ok: true, why: 'Required: 14 CFR 91.103 says to know the runway lengths at airports you intend to use and your landing distance. The runway is 2,950 feet long and 60 feet wide.' },
-  { text: 'The wind at Cedar Flats, and the runway it favours', ok: true, why: 'It sets the runway, the pattern and the crosswind. 100 at 5 knots favours Runway 9, well inside Maya’s 8-knot limit.' },
+  { text: 'The wind at Cedar Flats, and the runway it favors', ok: true, why: 'It sets the runway, the pattern and the crosswind. 100 at 5 knots favors Runway 9, well inside Maya’s 8-knot limit.' },
   { text: 'Fuel remaining for the new distance, with reserve', ok: true, why: 'The legal day VFR reserve is 30 minutes (14 CFR 91.151); Maya’s own minimum is one hour. You have more than three.' },
   { text: 'Whether the restaurant will hold the table', why: 'That is the lunch, not the landing. It is the same outside pressure as before, asking for attention again.' },
   { text: 'A new route from Cedar Flats on to Ridgeview this afternoon', why: 'A good question for the ground. Planning it now takes attention from the arrival you are about to fly.' },

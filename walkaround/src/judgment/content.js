@@ -220,7 +220,7 @@ export const LESSONS = [
       'Between those points, the [[3P model|3P]] runs all the time: perceive a hazard, process what it means, perform an action, then look again. When something does change, [[DECIDE]] gives you the steps in order, so that you finish by checking whether what you did actually worked.',
     ],
     visual: { type: 'timeline', caption: 'One flight, and where each tool belongs on it.',
-      alt: 'A timeline of a flight from planning to landing. IMSAFE and PAVE sit at the planning end. Five markers along the flight show the 5P decision points: preflight, before takeoff, midpoint, before descent, before the traffic pattern. A loop labelled Perceive, Process, Perform runs the whole length. A flag labelled DECIDE marks the moment something changes.' },
+      alt: 'A timeline of a flight from planning to landing. IMSAFE and PAVE sit at the planning end. Five markers along the flight show the 5P decision points: preflight, before takeoff, midpoint, before descent, before the traffic pattern. A loop labeled Perceive, Process, Perform runs the whole length. A flag labeled DECIDE marks the moment something changes.' },
     task: { type: 'pick', prompt: 'You are level in cruise, halfway there, and everything is normal. Which tool is this moment for?',
       options: [
         { text: 'IMSAFE', why: 'IMSAFE is the pilot’s own fitness check, done before you fly. In flight, your fitness is one of the five Ps.' },

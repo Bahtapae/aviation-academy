@@ -72,7 +72,7 @@ const INFO = [
   [/^Firewall$/, 'Stainless steel wall between the engine compartment and the cabin.'],
   // engine
   [/^Cylinder_/, 'One of four air-cooled cylinders. The Lycoming IO-360-L2A makes 180 horsepower at 2,700 rpm.'],
-  [/^Rocker_Cover/, 'Covers the rocker arms that open the valves.'], [/^Pushrod_Tubes/, 'Shroud tubes round the pushrods that work the valves.'],
+  [/^Rocker_Cover/, 'Covers the rocker arms that open the valves.'], [/^Pushrod_Tubes/, 'Shroud tubes around the pushrods that work the valves.'],
   [/^Crankcase/, 'Engine case. It holds the crankshaft and camshaft.'], [/^Oil_Sump/, 'Holds the engine oil below the crankcase.'],
   [/^Magneto_(Left|Right)/, 'Engine-driven magneto. Two independent magnetos fire two spark plugs in every cylinder, so the engine runs without the battery.'],
   [/^Magneto_P_Leads/, 'P-lead. The ignition switch turns a magneto off by grounding it through this wire.'],
@@ -80,7 +80,7 @@ const INFO = [
   [/^Alternator$/, 'Belt-driven 28-volt, 60-amp alternator. It powers the electrical system and charges the battery.'], [/^Alternator_Belt/, 'Drives the alternator. Check its tension and condition.'],
   [/^Starter/, 'Electric starter motor. It turns the ring gear behind the propeller.'], [/^Battery/, '24-volt battery on the front of the firewall.'],
   [/^Oil_Filter/, 'Full-flow oil filter.'], [/^Oil_Cooler/, 'Cools the engine oil with air passing through the cowling.'],
-  [/^Exhaust|^Muffler/, 'Exhaust system. A shroud round the muffler heats the cabin air, so an exhaust leak can put carbon monoxide in the cabin.'],
+  [/^Exhaust|^Muffler/, 'Exhaust system. A shroud around the muffler heats the cabin air, so an exhaust leak can put carbon monoxide in the cabin.'],
   [/^Induction/, 'Engine air intake and filter. Alternate air opens automatically if the filter blocks.'], [/^Alternate_Air/, 'Opens automatically to feed the engine warm, unfiltered air if the main intake blocks.'],
   [/^Intake_Pipe/, 'Carries air from the fuel injection servo to a cylinder.'],
   [/^Fuel_Injector_Servo/, 'Meters fuel to match the air going into the engine. The throttle and mixture cables end here.'],
@@ -88,7 +88,7 @@ const INFO = [
   [/^Engine_Driven_Fuel_Pump/, 'Pumps fuel whenever the engine turns. The electric pump is a backup and is used for priming.'],
   [/^Vacuum_Pump/, 'Engine-driven pump that spins the gyros in the attitude and heading indicators.'], [/^Vacuum/, 'Part of the vacuum system that drives the attitude and heading indicator gyros.'],
   [/^Engine_Mount/, 'Welded steel-tube mount that carries the engine on the firewall through rubber isolators.'],
-  [/^Engine_Baffles|^Baffle_Seals/, 'Baffles and their rubber seals force cooling air down through the cylinder fins instead of letting it slip round the engine.'],
+  [/^Engine_Baffles|^Baffle_Seals/, 'Baffles and their rubber seals force cooling air down through the cylinder fins instead of letting it slip around the engine.'],
   [/^Throttle_Cable|^Mixture_Cable/, 'Push-pull control cable from the cockpit to the fuel injection servo.'],
   [/^Cabin_Heat/, 'Routes air warmed by the muffler shroud into the cabin.'],
   // cockpit

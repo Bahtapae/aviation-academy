@@ -140,7 +140,7 @@ export function createNeedleAct(api) {
   const TASKS = [
     { id: 'from', say: 'Set the course to 287 and drag the airplane until the needle centers with FROM: you are on the 287 radial (it runs out to Cedar Flats).', test: (c) => st.obs === 287 && c.flag === 'FROM' && Math.abs(c.dev) <= 2 },
     { id: 'to', say: 'Keep 287 set. Find a place where the needle centers with TO. Where is it?', test: (c) => st.obs === 287 && c.flag === 'TO' && Math.abs(c.dev) <= 2 },
-    { id: 'turn', say: 'Turn the airplane (the buttons, or Q and E on the chart’s airplane) at least halfway round. Did the needle move?', test: () => st.sumTurn >= 180 },
+    { id: 'turn', say: 'Turn the airplane (the buttons, or Q and E on the chart’s airplane) at least halfway around. Did the needle move?', test: () => st.sumTurn >= 180 },
   ];
   function update(final = true) {
     const c = cdi(st.obs, st.p[0], st.p[1]);
@@ -206,7 +206,7 @@ export function createWhichAct(api, { mode = 'guided', need = 3 } = {}) {
     html() {
       const r = right(), A = p.pts[p.answer], why = pick != null && pick !== p.answer ? whichWhy(p, pick) : null;
       return `${mode === 'own' && need > 1 ? `<p class="muted">${Math.min(need, ownN())} of ${need} done${ownN() > need ? ` (${ownN()} in all)` : ''}. Each one is new.</p>` : ''}
-        <p class="say">The instrument shows course <b>${d3(p.obs)}</b>, the flag <b>${p.shown.flag}</b>, the needle <b>${needleWords(p.shown.dev)}</b>. Four airplanes are round the XYZ VOR. <b>Which one has this reading?</b></p>
+        <p class="say">The instrument shows course <b>${d3(p.obs)}</b>, the flag <b>${p.shown.flag}</b>, the needle <b>${needleWords(p.shown.dev)}</b>. Four airplanes are around the XYZ VOR. <b>Which one has this reading?</b></p>
         <div class="np"><div class="np-cdi"></div><div class="np-side">${C.todo('Pick the letter of the airplane.')}${C.answers(p.pts.map((q, i) => ({ t: '', k: i, right: i === p.answer, say: `Airplane ${q.letter}`, ...(!r && pick === i ? { st: 'wrong', off: true } : {}) })), { at: 'data-a="pick" data-k', picked: pick, done: r, label: 'ask', cls: 'qc-tiles', letters: p.pts.map((q) => q.letter) })}</div></div>
         ${r ? result(true, `Airplane ${A.letter} is on the ${d3(A.r)} radial. ${A.c.flag === 'FROM' ? `FROM: it is on the ${d3(p.obs)} side of the station.` : `TO: it is on the other side from ${d3(p.obs)}, where flying ${d3(p.obs)} takes you to the station.`} The selected course line is ${Math.abs(A.c.dev) < 1 ? 'right under it' : `to its ${A.c.dev > 0 ? 'right' : 'left'} as it faces ${d3(p.obs)}`}. The airplanes’ headings do not matter.`)
           : why ? result(false, `Not airplane ${p.pts[pick].letter}.`, { notes: [why] }) : ''}

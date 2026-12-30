@@ -107,11 +107,11 @@ export const BANK = [
     acs: 'PA.VI.A.K5', src: [S.phak(5), S.phak(13), S.phak(11)],
     why: 'ACS PA.VI.A.K5 (plotting a course) and PA.I.D.K3a. Measuring a true course and a distance with the plotter, as on the real test.',
     scene: { chart: { view: [-26, -14, 5, 4] }, world: { pose: pose(-10.5, -5, 2200, 150, 38, 34) }, plotter: { hole: [-10.5, -5], brg: 90 } },
-    facts: [['From', 'Aviationary Field (KXYZ)'], ['To', 'Pine Hollow (KXYP), south-west'], ['Tools', 'The plotter (on the chart’s bar)']],
+    facts: [['From', 'Aviationary Field (KXYZ)'], ['To', 'Pine Hollow (KXYP), southwest'], ['Tools', 'The plotter (on the chart’s bar)']],
     ask: 'Measure it with the plotter: true course and distance from Aviationary Field to Pine Hollow?',
     choices: [
-      [`About ${d3(PH.tc)}°T, ${Math.round(PH.nm)} NM`, `Right. Course line from the center of one airport to the other; the plotter’s hole on a meridian near the middle, read the scale for south-west: ${d3(PH.tc)}°; ${f1(PH.nm)} NM on the nautical-mile scale.`],
-      [`About ${d3(PH.recip)}°T, ${Math.round(PH.nm)} NM`, `That is the reciprocal, the other number on the plotter’s scale. Flying south-west, the course is ${d3(PH.tc)}°: between 180 and 270.`],
+      [`About ${d3(PH.tc)}°T, ${Math.round(PH.nm)} NM`, `Right. Course line from the center of one airport to the other; the plotter’s hole on a meridian near the middle, read the scale for southwest: ${d3(PH.tc)}°; ${f1(PH.nm)} NM on the nautical-mile scale.`],
+      [`About ${d3(PH.recip)}°T, ${Math.round(PH.nm)} NM`, `That is the reciprocal, the other number on the plotter’s scale. Flying southwest, the course is ${d3(PH.tc)}°: between 180 and 270.`],
       [`About ${d3(PH.tc)}°T, ${Math.round(PH.sm)} NM`, `${Math.round(PH.sm)} is the distance in statute miles. Read the nautical-mile scale: ${Math.round(PH.nm)} NM.`],
     ], answer: 0, nums: { a: 'KXYZ', b: 'KXYP', tc: PH.tc, nm: PH.nm, sm: PH.sm },
     ev: { text: `Aviationary Field to Pine Hollow: ${d3(PH.tc)}°T (${d3(PH.tc + 10)}°M with 10°W), ${f1(PH.nm)} NM, ${f1(PH.sm)} SM. The plotter measures from true north, at a meridian near the middle of the line.`, feature: 'apt:KXYP', route: [[0, 0], [PH.b[0], PH.b[1]]] } },
@@ -193,7 +193,7 @@ export const BANK = [
     choices: [
       ['The forecast from true north; the ATIS from magnetic north', 'Right. Written forecasts of the winds aloft are true (AIM 7-1-5); winds on the ATIS, ASOS and AWOS voice and from the tower are magnetic.'],
       ['Both from magnetic north', 'The winds aloft forecast is true. Use it as it is with the true course.'],
-      ['The forecast from magnetic north; the ATIS from true north', 'The other way round: the forecast is true, and the wind you hear on the radio is magnetic, like the runway numbers.'],
+      ['The forecast from magnetic north; the ATIS from true north', 'The other way around: the forecast is true, and the wind you hear on the radio is magnetic, like the runway numbers.'],
     ], answer: 0, nums: {},
     ev: { text: 'The wind triangle works in true, like the chart, so the winds aloft forecast goes straight in. The ATIS wind is magnetic: it matches the runway numbers for takeoff and landing.' } },
 
@@ -453,7 +453,7 @@ export const BANK = [
   { id: 'NV-30', part: 4, step: 'Cruising altitude', skill: 'Cruising altitude', topic: 'Real chart: cruising altitude',
     acs: 'PA.VI.A.K4b', src: [S4.cfr159()],
     fig: AKTS(26, 59, 'Sectional Chart Excerpt', '2-25'),
-    why: 'ACS PA.VI.A.K4b. The cruising altitude rule on the FAA’s own chart, the other way round from Study.',
+    why: 'ACS PA.VI.A.K4b. The cruising altitude rule on the FAA’s own chart, the other way around from Study.',
     scene: REGION_SCENE,
     facts: [['Figure 26', 'From Cooperstown (area 2) to Jamestown Regional (area 4): southwest'], ['Variation there', '5°E'], ['Height', 'More than 3,000 ft above the ground']],
     ask: 'Open Figure 26. Which cruising altitude fits the rule from Cooperstown to Jamestown?',

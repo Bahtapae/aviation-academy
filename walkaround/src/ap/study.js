@@ -241,7 +241,7 @@ export function makeLesson(c, act, i, opt = {}) {
       }
     },
     // wait until something is true (checked four times a second), showing a hint after a while
-    async until(test, hint, after = 9000, need = null) { Q({ kind: 'radio', need }); const t0 = performance.now(); let shown = false; while (!test()) { if (hint && !shown && (performance.now() - t0 > after || window.__AP_FAST)) { c.fb('💡 ' + (typeof hint === 'function' ? hint() : hint), 'hint'); shown = true; } await c.sleep(250); } c.fb('', ''); },
+    async until(test, hint, after = 9000, need = null) { Q({ kind: 'radio', need }); const t0 = performance.now(); let shown = false; while (!test()) { if (hint && !shown && (performance.now() - t0 > after || window.__AP_FAST)) { c.fb('<b>Hint:</b> ' + (typeof hint === 'function' ? hint() : hint), 'hint'); shown = true; } await c.sleep(250); } c.fb('', ''); },
   };
   return L;
 }

@@ -135,7 +135,7 @@ export function render(host, ctx) {
         <div class="pltctl"><button type="button" class="btn ${s.plotterOn ? '' : 'ghost'} sm" data-act="plotter" aria-pressed="${!!s.plotterOn}">${s.plotterOn ? 'Hide the plotter' : 'Show the plotter'}</button>
           <label class="chk"><input type="checkbox" data-act="helpers" ${s.noHelp ? '' : 'checked'}> Helper ${gl('meridian', 'meridians')}</label></div>
         <ol class="how">
-          <li data-spot="read-course"><b>True course.</b> Lay the ${gl('plotter')} ruler’s left edge on the course line, pointing toward Sioux Gateway. Slide it along the line until the centre hole sits on a meridian. Read the protractor where the meridian’s <b>north</b> end crosses it. ${kindTag('guidance')} <span class="cite">PHAK 16-5: measure at a meridian near the middle of the course.</span></li>
+          <li data-spot="read-course"><b>True course.</b> Lay the ${gl('plotter')} ruler’s left edge on the course line, pointing toward Sioux Gateway. Slide it along the line until the center hole sits on a meridian. Read the protractor where the meridian’s <b>north</b> end crosses it. ${kindTag('guidance')} <span class="cite">PHAK 16-5: measure at a meridian near the middle of the course.</span></li>
           <li data-spot="read-distance"><b>Distance.</b> Slide the ruler back so its 0 mark sits on Tekamah, edge on the line, and read the <span data-spot="nm-scale">nautical-mile</span> scale at each checkpoint and at Sioux Gateway. A checkpoint off to the side (Lakeport): read where it is abeam, square across from the line.</li>
         </ol>
         <p class="small">Drag the ruler to slide it and the round knob to turn it. With the keyboard: Tab to the plotter, arrows slide it (Shift for small steps), [ and ] turn it one degree (Shift: a tenth).</p>
@@ -168,7 +168,7 @@ export function render(host, ctx) {
     airspace: () => {
       const AS = ctx.D.airspace.classes, R = (b) => (b ? '<span class="need">Needed</span>' : '<span class="noneed">Not needed</span>');
       return lesson('route-airspace', `<p>${fact('airspace-check', { short: true })} <span class="cite">PHAK 16-18</span></p>
-        <div class="astrip" role="img" aria-label="The route from 0 to ${f1(G.distNM)} NM, coloured by airspace">${G.airspace.map((a) => `<span class="c-${a.cls}${a.floorAGL === 700 ? ' v700' : ''}" style="flex:${(a.toNM - a.fromNM).toFixed(2)}" data-seg="${a.id}"></span>`).join('')}</div>
+        <div class="astrip" role="img" aria-label="The route from 0 to ${f1(G.distNM)} NM, colored by airspace">${G.airspace.map((a) => `<span class="c-${a.cls}${a.floorAGL === 700 ? ' v700' : ''}" style="flex:${(a.toNM - a.fromNM).toFixed(2)}" data-seg="${a.id}"></span>`).join('')}</div>
         <div class="astrip-l"><span>${esc(A.id)} 0</span><span>${f1(G.distNM)} NM ${esc(B.id)}</span></div>
         <ol class="segs">${G.airspace.map((a) => { const c = AS[a.cls]; return `<li class="seg" tabindex="0" data-seg="${a.id}"><p class="sh"><span class="cls c-${a.cls}${a.floorAGL === 700 ? ' v700' : ''}">${esc(c.name)}</span> <b>${f1(a.fromNM)} to ${f1(a.toNM)} NM</b></p><p>${esc(a.text)}</p>
           <dl class="req"><div><dt>Radio contact</dt><dd>${R(c.radio)}</dd></div><div><dt>Clearance</dt><dd>${R(c.clearance)}</dd></div><div><dt>${gl('transponder', 'Transponder')}</dt><dd>${R(c.transponder)}</dd></div><div><dt>ADS-B Out</dt><dd>${R(c.adsb)}</dd></div></dl>
@@ -293,7 +293,7 @@ export function render(host, ctx) {
         ctx.store.setStep(4, { plotterOn: true }); ui.placed = true; plotter.show(true); plotter.zeroOn(A.chart, B.chart);
         const m = C.toChart(sc.chart.georef, 42.1, -(96 + 15 / 60)); plotter.holeOnMeridian(m);
         const s = plotter.state(); cv.fit([s.x - 420, s.y - 420, s.x + 420, s.y + 420], 0.02); drawPanel();
-        live.textContent = 'Plotter edge on the course line, centre hole on the 96 degrees 15 minutes helper meridian. Read where the meridian’s north end crosses the protractor.';
+        live.textContent = 'Plotter edge on the course line, center hole on the 96 degrees 15 minutes helper meridian. Read where the meridian’s north end crosses the protractor.';
       });
       panel.querySelector('[data-act="show-dist"]').addEventListener('click', () => {
         if (!st().drawn) ctx.store.setStep(4, { drawn: true });

@@ -81,7 +81,7 @@ function capPage(host, ctx) {
         <p class="st ${r.best ? 'ok' : ''}">${st}</p>
         <a class="btn ${r.best ? 'ghost' : ''}" href="#/cap/${c.n}">${r.best ? 'Open again' : r.seed ? 'Continue' : 'Start'}<span class="sr"> capstone ${c.n}</span></a>${r.result ? ` <a class="btn ghost" href="#/cap/${c.n}/results">Results<span class="sr"> of capstone ${c.n}</span></a>` : ''}</li>`;
     }).join('')}</ol>
-    <div class="card crcard ${done === 4 ? '' : 'locked'}"><h3>${done === 4 ? '' : '<span aria-hidden="true">🔒</span> '}Checkride</h3>
+    <div class="card crcard ${done === 4 ? '' : 'locked'}"><h3>${done === 4 ? '' : '<svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> '}Checkride</h3>
       <p>${done === 4 ? 'All four capstones are done. The checkride is a timed flight plan on new numbers with no hints, then an examiner’s questions about your own plan.' : `Opens after all four capstones are handed in (${done} of 4 so far).`}</p>
       ${done === 4 ? '<a class="btn" href="#/checkride">Go to the checkride</a>' : ''}</div>
     <p class="small more"><a href="#/kneeboard">Kneeboard card</a> · <a href="#/logbook">Logbook</a></p>
@@ -326,7 +326,7 @@ function checkridePage(host, ctx) {
   const ready = CAPS.caps.every((c) => capRec(c.id).best), def = CAPS.caps.find((c) => c.id === CAPS.checkride.cap), CR = store.checkride();
   leaveMode();
   if (!ready) {
-    host.innerHTML = `<div class="page"><p class="kicker">After the capstones</p><h2 class="step"><span aria-hidden="true">🔒</span> Checkride</h2>
+    host.innerHTML = `<div class="page"><p class="kicker">After the capstones</p><h2 class="step"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Checkride</h2>
       <p class="lede">The checkride opens when all four capstones have been handed in.</p>
       <ul class="lockl">${CAPS.caps.map((c) => `<li class="${capRec(c.id).best ? 'ok' : ''}">${capRec(c.id).best ? '✓' : '○'} <a href="#/cap/${c.n}">${esc(c.title)}</a></li>`).join('')}</ul></div>`;
     return {};

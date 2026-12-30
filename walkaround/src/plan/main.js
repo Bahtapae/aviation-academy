@@ -62,7 +62,7 @@ function drawRail(active, extraPage) {
   }).join('');
   // after the ten steps: the capstones, the checkride (locked until all four are handed in), the kneeboard, the logbook
   const capsDone = ['cap-1', 'cap-2', 'cap-3', 'cap-4'].filter((id) => store.all().caps?.[id]?.best).length, page = extraPage;
-  const more = [['cap', 'Capstones', `${capsDone}/4`], ['checkride', 'Checkride', capsDone === 4 ? '' : '🔒'], ['kneeboard', 'Kneeboard card', ''], ['logbook', 'Logbook', '']];
+  const more = [['cap', 'Capstones', `${capsDone}/4`], ['checkride', 'Checkride', capsDone === 4 ? '' : 'Locked'], ['kneeboard', 'Kneeboard card', ''], ['logbook', 'Logbook', '']];
   $('#more').innerHTML = more.map(([k, t, tag], i) => `<li class="${k === 'cap' && capsDone === 4 ? 'done' : ''}"><a href="#/${k}" ${active === 0 && page === k ? 'aria-current="step"' : ''} title="${esc(t)}" aria-label="${esc(t)}${k === 'checkride' && capsDone < 4 ? ', locked until the four capstones are done' : k === 'cap' ? `, ${capsDone} of 4 done` : ''}">
       <span class="n" aria-hidden="true">${['◆', '★', '▤', '✎'][i]}</span><span class="t">${esc(t)}</span>${tag ? `<span class="tag" aria-hidden="true">${tag}</span>` : ''}</a></li>`).join('');
   taxi();

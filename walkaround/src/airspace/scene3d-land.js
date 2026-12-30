@@ -42,7 +42,7 @@ export function studio(renderer, scene, { shadow = 4096, sky = 'deep' } = {}) {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(1400, 96), new THREE.MeshLambertMaterial({ color: BASE.floor }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = BASE_Y - PLINTH_H - 0.02; scene.add(floor);
   const cx = (X0 + X1) / 2, cz = -(Y0 + Y1) / 2;
-  // the key light from the west-south-west, about 33 degrees up: the ridge and the hills throw soft shadows east
+  // the key light from the west-southwest, about 33 degrees up: the ridge and the hills throw soft shadows east
   const key = new THREE.DirectionalLight(BASE.key, BASE.keyI); key.position.set(cx - 80, 66, cz + 62); key.target.position.set(cx, 0, cz);
   key.castShadow = true; key.shadow.mapSize.set(shadow, shadow);
   Object.assign(key.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 330 }); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.05; key.shadow.radius = 3;

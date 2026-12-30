@@ -180,7 +180,7 @@ add({ id: 'n3-eng', sec: 7, doc: 'n3', page: '7-29 to 7-37', title: 'Engine, con
     ['oil', 'Oil from the sump is pumped by the engine through the filter and the oil cooler to the engine, then drains back to the sump (p. 7-35).'],
     ['mags', 'Two engine-driven magnetos and two spark plugs in each cylinder: the left magneto fires the upper left and lower right plugs, the right magneto the lower left and upper right (p. 7-36).'],
     ['air', 'Induction air comes in through a filter; if the filter becomes blocked, an alternate air door opens (about 10% less power) (p. 7-36).'],
-    ['exh', 'Exhaust leaves through a muffler; a shroud round the muffler heats outside air for the cabin (p. 7-37).']] });
+    ['exh', 'Exhaust leaves through a muffler; a shroud around the muffler heats outside air for the cabin (p. 7-37).']] });
 add({ id: 'n3-ctl', sec: 7, doc: 'n3', page: '7-7, 7-22, 7-46', title: 'Trim, flaps and brakes', kind: 'summary', keys: 'trim wheel nose down forward flaps lever 10 20 full motor flap circuit breaker brakes hydraulic disc master cylinder pedals parking brake',
   parts: ['Elevator_Trim_Wheel', 'Flap_Selector_Lever', 'Flap_Motor', 'Brake_Master_Cylinder_L', 'Parking_Brake_Handle'],
   lines: [['trim', 'Elevator trim: a wheel between the seats; forward is nose down (p. 7-7).'],

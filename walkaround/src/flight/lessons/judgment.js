@@ -44,7 +44,7 @@ export default {
       cue: 'Cedar Flats, Runway 9, is straight ahead, about a mile away. It is 60 feet wide; the runway you took off from is 150.',
       observe: 'Look at the runway. Does it look the way the runway at home looks from a mile out?' },
     { id: 'short-final', phase: 'landing', at: 'landing.shortFinal', question: 'FAA-SPA-32', topic: 'shortfinal', look: { yaw: 0, pitch: -6, cuePitch: -0.5, fov: 34 },
-      cue: 'Short final, 200 feet up: 65 knots, lined up with the centre line, two red and two white lights beside the runway. This approach is stable. The decision to go around is one you make before you need it.' },
+      cue: 'Short final, 200 feet up: 65 knots, lined up with the center line, two red and two white lights beside the runway. This approach is stable. The decision to go around is one you make before you need it.' },
   ],
   // where the view turns by itself at a few moments, so the student is looking at what matters (yaw and pitch in
   // degrees from the nose, fov = how wide the view is). Dragging the view takes it back; these never fight the student.
@@ -69,7 +69,7 @@ export default {
     { at: { moment: 'taxi.holdShort', after: -8 }, secs: 18, radio: 'Tower', text: '“Cessna 12345, hold short Runway 27, landing traffic.”' },
     { at: 'takeoff.lineUp', secs: 12, radio: 'Tower', text: '“Cessna 12345, Runway 27 at A2, line up and wait.”' },
     { at: { moment: 'takeoff.cleared', after: -3 }, secs: 5, radio: 'Tower', text: '“Cessna 12345, Runway 27, cleared for takeoff.”' },
-    { at: { moment: 'takeoff.cleared', after: 2 }, secs: 6, text: 'Lined up on the centre line. Full power.' },
+    { at: { moment: 'takeoff.cleared', after: 2 }, secs: 6, text: 'Lined up on the center line. Full power.' },
     { at: 'takeoff.rotate', secs: 5, text: '55 knots: rotate.' },
     { at: 'takeoff.liftoff', secs: 12, text: 'Climbing at 76 knots.' },
     { at: 'enroute.onCourse', secs: 10, text: 'On course, heading 300, climbing to 2,000 feet.' },

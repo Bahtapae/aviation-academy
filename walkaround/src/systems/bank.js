@@ -38,9 +38,9 @@ add({ id: 'bus-avn', concept: 'bus-power', kind: 'choice',
 
 add({ id: 'bus-multi', concept: 'bus-power', kind: 'multi',
   measure: 'Separates electrical loads from engine-driven and air-pressure equipment with the engine stopped.', info: 'Switch positions; what drives each item.', evidence: 'Master and BCN on, avionics off, engine stopped.',
-  q: 'The engine is stopped. The master switch and the beacon switch are on; the avionics master is off. Which of these have electrical power, or would run if you worked them?',
+  q: 'The engine is stopped. The master switch and the beacon switch are on; the avionics master is off. Which of these work now?',
   given: ['Engine stopped', 'Master ON (both halves)', 'BCN ON', 'Avionics master OFF'],
-  choices: ['The beacon', 'The fuel quantity gauges', 'The flap motor, if you move the flap lever', 'The radios', 'The attitude indicator', 'The vacuum pumps'], answer: [0, 1, 2],
+  choices: ['The beacon', 'The fuel quantity gauges', 'The flaps, if you move the flap lever', 'The radios', 'The attitude indicator', 'The vacuum pumps'], answer: [0, 1, 2],
   why: ['Yes: it is on the bus through its own switch, which is on.', 'Yes: they are electric and need only the master switch.', 'Yes: the flaps are driven by an electric motor on the bus.', 'No: the avionics master is off.', 'No: its gyro is spun by suction, and the engine is stopped.', 'No: they are driven by the engine, not by electricity.'],
   setup(A, S) { S.setup('cold', { bat: 1, alt: 1, beacon: 1 }); }, view: 'panel',
   reveal(A) { A.pip({ view: 'beaconPip', label: 'The beacon, flashing' }); mark(A, 'f', ['Fuel_Quantity_Gauge'], 'Fuel gauges: reading'); },
@@ -204,7 +204,7 @@ add({ id: 'fuel-pump', concept: 'fuel-path', kind: 'choice',
   src: ['n3-fuel'] });
 
 add({ id: 'fuel-edp', concept: 'fuel-path', kind: 'book',
-  measure: 'Recognises the sign of an engine-driven pump failure and finds the action.', info: 'Section 3, p. 3-20 (open book).', evidence: 'Fuel flow drops, then power, with fuel in both tanks.',
+  measure: 'Recognizes the sign of an engine-driven pump failure and finds the action.', info: 'Section 3, p. 3-20 (open book).', evidence: 'Fuel flow drops, then power, with fuel in both tanks.',
   q: 'In cruise the fuel flow suddenly drops and the engine loses power, though both tanks are more than half full. What is the first thing the handbook says to do? You may use the handbook.',
   choices: ['Auxiliary fuel pump ON', 'Mixture to idle cutoff', 'Fuel selector OFF', 'Master switch OFF'], answer: 0,
   why: ['Right: the handbook describes this as a failed engine-driven pump; the auxiliary pump takes over (p. 3-20).', 'That would stop the engine altogether.', 'The 172S selector has no OFF, and stopping the fuel would stop the engine.', 'The auxiliary pump needs electrical power.'],
@@ -291,7 +291,7 @@ add({ id: 'mag-numbers', concept: 'mag-check', kind: 'choice', written: true,
   src: ['n-runup'] });
 
 add({ id: 'mag-nodrop', concept: 'mag-check', kind: 'choice',
-  measure: 'Recognises “no drop” as a fault sign.', info: 'The tachometer during the check.', evidence: 'No RPM change on R.',
+  measure: 'Recognizes “no drop” as a fault sign.', info: 'The tachometer during the check.', evidence: 'No RPM change on R.',
   q: 'During the magneto check you turn the key from BOTH to R, and the RPM does not drop at all. What may this mean?',
   given: ['Run-up, 1,800 RPM', 'Key turned from BOTH to R', 'No RPM drop at all'],
   choices: ['A magneto may not be grounded, or the timing is set too far advanced', 'A perfect result: the best possible magneto check', 'The left magneto has failed', 'The mixture is too rich'], answer: 0,
@@ -473,7 +473,7 @@ add({ id: 'ip-avn', concept: 'inst-power', kind: 'choice',
   q: 'Engine running, master switch ON, avionics master OFF. Which of these is true?',
   given: ['Engine running', 'Master ON', 'Avionics master OFF'],
   choices: ['The turn coordinator works; the radios do not', 'The radios work; the turn coordinator does not', 'Both work', 'Neither works'], answer: 0,
-  why: ['Right: the turn coordinator needs only the master switch; the radios also need the avionics master.', 'It is the other way round.', 'The radios need the avionics master.', 'The turn coordinator needs only the master switch.'],
+  why: ['Right: the turn coordinator needs only the master switch; the radios also need the avionics master.', 'It is the other way around.', 'The radios need the avionics master.', 'The turn coordinator needs only the master switch.'],
   setup(A, S) { S.setup('idle', { avn: 0 }); }, view: 'panel',
   src: ['phak-gyro', 'n-cabin'] });
 
@@ -537,18 +537,18 @@ add({ id: 'co-pax', concept: 'co', kind: 'choice',
 add({ id: 'co-oral', concept: 'co', kind: 'oral',
   measure: 'Explains how CO gets in and how it is noticed.', info: 'Recall.', evidence: 'None.',
   q: 'Out loud: how can carbon monoxide get into the cabin of this airplane, and how would you notice it?',
-  model: 'Cabin heat is outside air warmed in a shroud round the muffler. A crack in the muffler lets exhaust, with its carbon monoxide, into that air and so into the cabin. CO has no color or smell, so you notice it by symptoms: headache, drowsiness or dizziness while using the heater. Then: heater off, vents open (AIM 8-1-4).',
+  model: 'Cabin heat is outside air warmed in a shroud around the muffler. A crack in the muffler lets exhaust, with its carbon monoxide, into that air and so into the cabin. CO has no color or smell, so you notice it by symptoms: headache, drowsiness or dizziness while using the heater. Then: heater off, vents open (AIM 8-1-4).',
   src: ['aim-co', 'phak-eng'] });
 
 add({ id: 'heat-trace', concept: 'co', kind: 'trace', diagram: 'heat',
-  measure: 'Follows the heated air, and knows it passes round the muffler, not through it.', info: 'The heat card.', evidence: 'Outside air, shroud, valve, cabin.',
+  measure: 'Follows the heated air, and knows it passes around the muffler, not through it.', info: 'The heat card.', evidence: 'Outside air, shroud, valve, cabin.',
   q: 'With CABIN HT pulled, choose the parts the heated air passes through, in order, from where it enters the airplane to the cabin.',
   given: ['Engine running', 'CABIN HT pulled'],
   order: ['inlet', 'shroud', 'htvalve', 'cabin'], pool: ['muffler', 'htvalve', 'fresh', 'inlet', 'tail', 'cabin', 'shroud'],
   names: { inlet: 'Outside air in', shroud: 'Heater shroud', htvalve: 'Cabin heat valve', cabin: 'Cabin outlets', muffler: 'Muffler', fresh: 'Fresh air inlet', tail: 'Tailpipe' },
   setup(A, S) { S.setup('idle', { cabinHt: 1, cowl: 1 }); }, view: 'heater',
   reveal(A) { A.hide(['Cowl_Lower']); path(A, 'i', R.heatIn, K.air, { flow: 0.4 }); path(A, 'h', R.heatOut, K.hot, { flow: 0.4 }); path(A, 'x', R.exhaust, K.exh, { flow: 0.6, w: 0.016 }); },
-  explain: 'The heated air flows round the outside of the muffler inside the shroud; it never passes through the muffler. That is why a crack in the muffler matters.', src: ['n3-eng', 'aim-co'] });
+  explain: 'The heated air flows around the outside of the muffler inside the shroud; it never passes through the muffler. That is why a crack in the muffler matters.', src: ['n3-eng', 'aim-co'] });
 
 add({ id: 'fire-book', concept: 'co', kind: 'book', target: ['e-fire:s5'],
   measure: 'Finds the cabin heat step in an emergency checklist.', info: 'Section 3, p. 3-8.', evidence: 'Step 5.',

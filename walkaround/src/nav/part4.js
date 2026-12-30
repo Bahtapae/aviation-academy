@@ -165,8 +165,8 @@ export const PART4 = {
       ask: 'Open Figure 26 of the FAA testing supplement. You will fly from Jamestown Regional (area 4) to Cooperstown (area 2), more than 3,000 ft above the ground. Which cruising altitude fits the rule?',
       figure: { label: 'FAA-CT-8080-2H, Figure 26, Sectional Chart Excerpt (page 2-25)', note: 'The FAA’s file is large (about 170 MB). It opens at the page.', ...S.akts(26, 59) },
       choices: [
-        [FT(5500), 'Right. Cooperstown is north-east of Jamestown: a magnetic course between 0 and 179°M, so odd thousands plus 500 ft. 5,500 ft is about 4,000 ft above the ground there.'],
-        [FT(6500), 'Even thousands plus 500 is for magnetic courses from 180 to 359°M. This course is north-east: odd plus 500.'],
+        [FT(5500), 'Right. Cooperstown is northeast of Jamestown: a magnetic course between 0 and 179°M, so odd thousands plus 500 ft. 5,500 ft is about 4,000 ft above the ground there.'],
+        [FT(6500), 'Even thousands plus 500 is for magnetic courses from 180 to 359°M. This course is northeast: odd plus 500.'],
         [FT(5000), 'VFR cruising altitudes end in 500 above 3,000 ft above the ground: 5,500, not 5,000.'],
       ],
       answer: 0, acs: 'PA.VI.A.K4b',

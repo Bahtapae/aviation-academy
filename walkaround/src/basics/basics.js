@@ -57,7 +57,7 @@ export function createBasics(ctx) {
   // ---- the two choices, beside the airplane ----
   const startEl = document.createElement('section');
   startEl.id = 'bstart'; startEl.className = 'placard'; startEl.setAttribute('aria-labelledby', 'bs-h');
-  startEl.innerHTML = `<figure class="app-cover" style="--sky:#8CCBF2;--sky-d:#1F4E70"><img src="../assets/home/sec-basics-s.webp" srcset="../assets/home/sec-basics-s.webp 560w, ../assets/home/sec-basics.webp 1120w" sizes="430px" width="560" height="350" alt=""></figure>
+  startEl.innerHTML = `<figure class="app-cover" style="--sky:#0046A0;--sky-d:#0046A0"><img src="../assets/home/sec-basics-s.webp" srcset="../assets/home/sec-basics-s.webp 560w, ../assets/home/sec-basics.webp 1120w" sizes="430px" width="560" height="350" alt=""></figure>
     <span class="app-kick">Section 2</span><h2 id="bs-h">Airplane Basics</h2>
     <p>The ${N} parts of the Cessna 172S a private pilot needs to know: the airframe and flight controls, landing gear and brakes, engine and propeller, fuel and electrical systems, the instruments and the cockpit controls. Each one shown on the airplane itself, in a new order every time.</p>
     <div class="choices"><button type="button" class="primary" data-mode="study">Study<small>Learn each part</small></button><button type="button" data-mode="test">Test<small>${TF.line('basics')}</small></button></div>
@@ -70,10 +70,10 @@ export function createBasics(ctx) {
   // what the two choices do for this student: continue Study, resume a paused test, the best score so far
   function placard() {
     const k = studiedSet().size, r = paused();
-    startEl.querySelector('[data-mode=study] small').textContent = k > 0 && k < N ? `Continue: ${N - k} parts to go` : k >= N ? 'Go round again' : 'Learn each part';
+    startEl.querySelector('[data-mode=study] small').textContent = k > 0 && k < N ? `Continue: ${N - k} parts to go` : k >= N ? 'Study them again' : 'Learn each part';
     startEl.querySelector('[data-mode=test] small').textContent = r ? (r.done >= N ? 'See your result' : `Resume at question ${r.done + 1}`) : TF.line('basics');
     const lines = [];
-    if (k) lines.push(k < N ? `You have studied ${k} of ${N} parts. Study continues with the ones you have not seen yet.` : `You have studied all ${N} parts. Study goes round again, in a new order.`);
+    if (k) lines.push(k < N ? `You have studied ${k} of ${N} parts. Study continues with the ones you have not seen yet.` : `You have studied all ${N} parts. Study starts again, in a new order.`);
     if (r) lines.push(`Your test is paused after ${r.done} of ${N} questions (${r.score.right} right so far). <button type="button" class="link" data-newtest>Start a new test instead</button>`);
     const miss = missedIds();
     if (!r && miss.length) lines.push(`Your last test missed ${miss.length} part${miss.length === 1 ? '' : 's'}. <button type="button" class="link" data-review>Study just ${miss.length === 1 ? 'that one' : 'those'}</button>`);

@@ -64,7 +64,8 @@ html.in-test .rd-page { padding-top: 22px; }
 /* all questions */
 .pt-grid { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; max-width: 760px; }
 .pt-grid button { width: 100%; height: 46px; font: 650 1rem/1 var(--ui); border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 6px; cursor: pointer; position: relative; }
-.pt-grid button.done { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* stronger than the plain button of a question card (.qc button) */
+:is(.pt-grid, #_#_#_) button.done { background: var(--ink); border-color: var(--ink); color: #fff/*dark:#14181B*/; }
 .pt-grid button.marked::after { content: ""; position: absolute; top: -2px; right: -2px; border: 8px solid var(--orange); border-left-color: transparent; border-bottom-color: transparent; border-top-right-radius: 5px; }
 .pt-key { display: flex; gap: 20px; font-size: .92rem; color: var(--muted); }
 .pt-key span::before { content: ""; display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-radius: 3px; margin-right: 6px; vertical-align: -2px; }

@@ -23,7 +23,7 @@ tpl = swap(tpl, '<div id="fade"></div>', `<div id="fbrief" class="placard" role=
 <div id="fade"></div>`);
 
 // the two ways in, under the section's cover (the same picture as on the course page; rendered from the site's own model).
-const COVER = `<figure class="jcover"><img src="../assets/home/sec-judgment.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w, ../assets/home/sec-judgment-l.webp 1600w" sizes="(max-width: 960px) 100vw, 920px" width="1120" height="700" alt="The Cessna on the ramp facing a building thunderstorm" fetchpriority="high"></figure>`;
+const COVER = `<figure class="jcover"><img src="../assets/home/sec-judgment.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w, ../assets/home/sec-judgment-l.webp 1600w" sizes="(max-width: 960px) 100vw, 920px" width="1120" height="700" alt="The view from the pilot’s seat toward a storm" fetchpriority="high"></figure>`;
 const START = `<div id="jstart" role="dialog" aria-modal="true" aria-labelledby="jstart-h"><button class="theme-btn alone" type="button" aria-label="Dark mode" title="Dark mode"></button><div class="jstart-in">
 ${COVER}
 <p class="jback"><a class="site-back" href="../course/judgment/">Course</a></p>

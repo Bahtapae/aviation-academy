@@ -35,7 +35,7 @@ export const PARTS = [
       S('14 CFR 91.215 (transponder)', CFR('91.215')), S('14 CFR 91.225 (ADS-B Out)', CFR('91.225')), S('14 CFR Part 71', P71)],
     intro: [
       { scene: { piece: 'eg', plane: { x: -31, y: -2, alt: 2500, hdg: 330 }, time: '10:00 AM', show: [] }, hi: 'e700',
-        say: 'Near the ground is Class G, uncontrolled airspace; above it is Class E, controlled airspace. Here Class E starts 1,200 ft above the ground, or 700 ft above it round an airport with an instrument approach (the magenta shading on the chart). For VFR, neither asks for a clearance or a radio call.',
+        say: 'Near the ground is Class G, uncontrolled airspace; above it is Class E, controlled airspace. Here Class E starts 1,200 ft above the ground, or 700 ft above it around an airport with an instrument approach (the magenta shading on the chart). For VFR, neither asks for a clearance or a radio call.',
         src: 'AIM 3-3-1; AIM 3-2-6; 14 CFR 71.71(c), (e)' },
       { scene: { piece: 'd', plane: { x: 5, y: 5.5, alt: 3000, hdg: 222 }, tower: true, time: '10:00 AM', show: [] }, hi: 'd-xyz',
         say: 'Class D surrounds an airport with a working tower: Aviationary’s goes from the surface to 4,000 ft MSL (a dashed blue circle, with 40 in a dashed box on this chart). Before you enter, you need two-way radio contact with the tower, kept while you are inside. When the tower closes at 10 PM it becomes a Class E surface area until 6 AM.',
@@ -47,7 +47,7 @@ export const PARTS = [
         say: 'Class B surrounds the busiest airports, like an upside-down wedding cake. Riverbend’s reaches 10,000 ft MSL; its floor is the surface in the middle, then 3,000 ft, then 5,000 ft farther out. To enter you need an ATC clearance (in any weather), a two-way radio, a transponder with altitude reporting and ADS-B Out.',
         src: 'AIM 3-2-3; 14 CFR 91.131(a)(1), (c), (d)' },
       { scene: { piece: 'b', plane: { x: 21, y: -4, alt: 2500, hdg: 80 }, time: '10:00 AM', show: [] }, hi: 'veil',
-        say: 'The big circle 30 NM round Riverbend is the Mode C veil. It is not a class of airspace: from the surface to 10,000 ft MSL inside it, you need a transponder with altitude reporting and ADS-B Out. It asks for no clearance and no radio call.',
+        say: 'The big circle 30 NM around Riverbend is the Mode C veil. It is not a class of airspace: from the surface to 10,000 ft MSL inside it, you need a transponder with altitude reporting and ADS-B Out. It asks for no clearance and no radio call.',
         src: '14 CFR 91.215(b)(2); 91.225(d)(2)' },
       { scene: { piece: 'a', plane: null, show: [] }, hi: 'a',
         say: 'Class A starts at 18,000 ft MSL and goes up to and including FL600 over the 48 states. Flights in it must be IFR, with an ATC clearance before entering, so VFR flights stay below 18,000 ft. It is not specifically charted.',
@@ -55,7 +55,7 @@ export const PARTS = [
     ],
     worked: {
       scene: { piece: 'c', plane: { x: -4.3, y: -19.9, alt: 3500, hdg: 121 }, route: [[-21, -10], [6, -26]], time: '2:00 PM', show: ['c'] },
-      facts: [['Flight', 'Pine Hollow to Harlow, to land'], ['Now', '12 NM north-west of Harlow, at 3,500 ft MSL'], ['Transponder', 'On, with altitude reporting'], ['ADS-B Out', 'Yes'], ['Radio', 'Not talking to anyone yet']],
+      facts: [['Flight', 'Pine Hollow to Harlow, to land'], ['Now', '12 NM northwest of Harlow, at 3,500 ft MSL'], ['Transponder', 'On, with altitude reporting'], ['ADS-B Out', 'Yes'], ['Radio', 'Not talking to anyone yet']],
       ask: 'What do you need before you fly into Harlow’s Class C?',
       steps: [
         { hi: 'c-shelf', say: 'The outer circle, 10 NM from Harlow, is the shelf: 52 over 24 means 2,400 to 5,200 ft MSL, so at 3,500 ft you are in Class C as soon as you cross it.', src: 'AIM 3-2-4' },
@@ -67,7 +67,7 @@ export const PARTS = [
       src: 'AIM 3-2-4; 14 CFR 91.130; 91.215(b)(1); 91.225(d)(1)' },
     guided: {
       scene: { piece: 'b', plane: { x: 45, y: -23, alt: 4000, hdg: 270 }, time: '3:30 PM', show: [] },
-      facts: [['Where', '18 NM south-south-east of Riverbend'], ['Altitude', '4,000 ft MSL'], ['Transponder and ADS-B Out', 'On'], ['Radio', 'Not talking to ATC']],
+      facts: [['Where', '18 NM south-southeast of Riverbend'], ['Altitude', '4,000 ft MSL'], ['Transponder and ADS-B Out', 'On'], ['Radio', 'Not talking to ATC']],
       ask: 'Are you inside Riverbend’s Class B right now?',
       choices: [
         ['No. Out here its floor is 5,000 ft, so you are under it.', 'Right. Between 15 and 22 NM the label reads 100 over 50: Class B from 5,000 to 10,000 ft MSL. At 4,000 ft you are under it, in Class E, and inside the Mode C veil.'],
@@ -80,7 +80,7 @@ export const PARTS = [
       src: 'AIM 3-2-3; 14 CFR 91.131(a); 91.215(b)(2); 91.225(d)(2)', srcUrl: [AIM(3, 2), CFR('91.131'), CFR('91.215'), CFR('91.225')] },
     own: {
       scene: { piece: 'd', ...NORTHFORK, plane: { x: -2.73, y: 21.75, alt: 2100, hdg: 20 }, time: '9:00 AM', show: [] },
-      facts: [['Where', 'Just after take-off from Northfork, runway 2'], ['Altitude', '2,100 ft MSL: about 500 ft above the ground'], ['On the chart', 'A dashed magenta circle round Northfork, inside magenta shading'], ['Northfork', 'No tower; automated weather (AWOS)']],
+      facts: [['Where', 'Just after takeoff from Northfork, runway 2'], ['Altitude', '2,100 ft MSL: about 500 ft above the ground'], ['On the chart', 'A dashed magenta circle around Northfork, inside magenta shading'], ['Northfork', 'No tower; automated weather (AWOS)']],
       ask: 'Which class of airspace are you in right now?',
       choices: [
         ['Class E.', 'Right. The dashed magenta circle is a Class E surface area: here Class E starts at the ground. Northfork has weather reporting, so it can have one without a tower.'],
@@ -88,7 +88,7 @@ export const PARTS = [
         ['Class D.', 'Class D needs a working tower, and Northfork has none. On this chart Class D is a dashed blue circle, not magenta.'],
       ],
       answer: 0,
-      ev: { hi: 'e-sfc-xyn', text: 'A Class E surface area starts at the ground round an airport with no working tower. To have one, the airport needs weather reporting and radio coverage down to the runway.' },
+      ev: { hi: 'e-sfc-xyn', text: 'A Class E surface area starts at the ground around an airport with no working tower. To have one, the airport needs weather reporting and radio coverage down to the runway.' },
       src: 'AIM 3-2-6', srcUrl: [AIM(3, 2)] } },
 
   // ================================================================ 2
@@ -131,7 +131,7 @@ export const PARTS = [
       src: '14 CFR 91.155(a)' },
     guided: {
       scene: { piece: 'c', plane: { x: 11, y: -18, alt: 4000, hdg: 212 }, route: [[11, -18], [6, -26]], clouds: [{ x: 8.95, y: -19.08, r: 1, base: 3500, top: 7000 }], vis: 10, time: '4:00 PM', show: [] },
-      facts: [['Altitude', '4,000 ft MSL'], ['Where', '9 NM north-east of Harlow, talking to Harlow Approach'], ['Visibility', '10 statute miles'], ['Ahead', 'A tall cloud, 1,000 ft to the side of your course']],
+      facts: [['Altitude', '4,000 ft MSL'], ['Where', '9 NM northeast of Harlow, talking to Harlow Approach'], ['Visibility', '10 statute miles'], ['Ahead', 'A tall cloud, 1,000 ft to the side of your course']],
       ask: 'Your course passes 1,000 ft beside this cloud. Is that far enough?',
       choices: [
         ['No. Here you must stay 2,000 ft to the side of clouds.', 'Right. You are inside Harlow’s Class C shelf, and Class C needs 2,000 ft to the side of clouds (with 500 ft below and 1,000 ft above).'],
@@ -157,7 +157,7 @@ export const PARTS = [
 
   // ================================================================ 3
   { id: 3, title: 'Special use airspace and TFRs',
-    goal: 'Tell prohibited, restricted, warning, military operations and alert areas apart, and plan round a temporary flight restriction.',
+    goal: 'Tell prohibited, restricted, warning, military operations and alert areas apart, and plan around a temporary flight restriction.',
     guess: { q: 'On the chart you see P-901, a prohibited area. May you fly through it?', c: ['Yes, when I tell them on the radio', 'Yes, but only by day', 'Not without an authorization'], a: 2 },
     skills: ['prohibited', 'restricted', 'warning', 'moa', 'alert', 'tfr'],
     srcs: [S('AIM 3-4 (Special use airspace)', AIM(3, 4)), S('AIM 3-5-3 (Temporary flight restrictions)', AIM(3, 5)), S('14 CFR 91.133 (restricted and prohibited areas)', CFR('91.133')),
@@ -179,15 +179,15 @@ export const PARTS = [
         say: 'A warning area lies off the coast: from 3 NM out, over domestic or international waters or both. It holds activity that may be hazardous to aircraft not taking part, and it is there to warn you. This region is inland, so it has none to show.',
         src: 'AIM 3-4-4' },
       { scene: { piece: 'tfr', plane: { x: -6.5, y: -3, alt: 4500, hdg: 340 }, tfr: true, time: '9:00 AM', show: [] }, hi: 'tfr-fire',
-        say: 'A temporary flight restriction (TFR) is set up by NOTAM. This one protects the aircraft fighting a wildfire on the ridge: 3 NM round the fire, from the surface to 7,500 ft MSL. You find TFRs by checking NOTAMs when you plan.',
+        say: 'A temporary flight restriction (TFR) is set up by NOTAM. This one protects the aircraft fighting a wildfire on the ridge: 3 NM around the fire, from the surface to 7,500 ft MSL. You find TFRs by checking NOTAMs when you plan.',
         src: '14 CFR 91.137(a)(2); AIM 3-5-3' },
     ],
     worked: {
       scene: { piece: 'tfr', plane: null, route: [[0, 0], [-27, 2.8]], tfr: true, time: '7:30 AM', show: [] },
-      facts: [['Plan', 'Aviationary to Cedar Flats, a training flight'], ['Your line', '276°, straight over Ridge Pass, planned at 6,500 ft MSL'], ['NOTAM', 'TFR for a wildfire on the ridge: 3 NM round the fire, surface to 7,500 ft MSL']],
+      facts: [['Plan', 'Aviationary to Cedar Flats, a training flight'], ['Your line', '276°, straight over Ridge Pass, planned at 6,500 ft MSL'], ['NOTAM', 'TFR for a wildfire on the ridge: 3 NM around the fire, surface to 7,500 ft MSL']],
       ask: 'Today’s NOTAMs show a TFR on your line. How do you change the plan?',
       steps: [
-        { hi: 'tfr-fire', say: 'The NOTAM sets up a TFR round the wildfire: 3 NM from the fire, from the surface to 7,500 ft MSL.', src: '14 CFR 91.137(a)(2)' },
+        { hi: 'tfr-fire', say: 'The NOTAM sets up a TFR around the wildfire: 3 NM from the fire, from the surface to 7,500 ft MSL.', src: '14 CFR 91.137(a)(2)' },
         { hi: 'tfr-fire', say: 'Ridge Pass is about 2 NM from the fire, so your line runs through the circle, and 6,500 ft is below its top.' },
         { hi: 'tfr-fire', say: 'A TFR for disaster relief aircraft lets in only a short list, such as the relief aircraft themselves, law enforcement and IFR flights approved by ATC, and a training flight is not on it.', src: '14 CFR 91.137(c)' },
         { hi: 'tfr-fire', say: 'So plan to stay out: cross above its 7,500 ft top (8,500 ft suits a westbound course), or draw a line that keeps clear of the circle.', src: '14 CFR 91.159(a)(2)' },
@@ -196,7 +196,7 @@ export const PARTS = [
       src: '14 CFR 91.137(a)(2), (c); AIM 3-5-3; 14 CFR 91.159(a)' },
     guided: {
       scene: { piece: 'sua', view: [-42, 8, 0, 32], plane: { x: -12, y: 14, alt: 8500, hdg: 290 }, time: 'Friday, 1:00 PM', show: [] },
-      facts: [['Where', 'North-west of Aviationary, flying toward the Coyote MOA'], ['Altitude', '8,500 ft MSL'], ['Coyote MOA', '7,000 ft MSL up to, but not including, 18,000 ft MSL; Monday to Friday 8 AM to 6 PM; other times by NOTAM']],
+      facts: [['Where', 'Northwest of Aviationary, flying toward the Coyote MOA'], ['Altitude', '8,500 ft MSL'], ['Coyote MOA', '7,000 ft MSL up to, but not including, 18,000 ft MSL; Monday to Friday 8 AM to 6 PM; other times by NOTAM']],
       ask: 'In the air, how do you find out whether the Coyote MOA is active right now?',
       choices: [
         ['Ask a flight service station within 100 miles of it.', 'Right. The AIM says to contact any flight service station within 100 miles of a MOA for real-time information on its activity.'],
@@ -261,7 +261,7 @@ export const PARTS = [
       src: '14 CFR 91.159(a)(1)' },
     guided: {
       scene: { piece: 'd', plane: { x: -1.5, y: -2.5, alt: 2800, hdg: 30 }, tower: true, time: '11:00 AM', show: [] },
-      facts: [['Where', '3 NM south-south-west of Aviationary, cleared to land by the tower'], ['Altitude', '2,800 ft MSL, about 1,400 ft above the ground']],
+      facts: [['Where', '3 NM south-southwest of Aviationary, cleared to land by the tower'], ['Altitude', '2,800 ft MSL, about 1,400 ft above the ground']],
       ask: 'What is the highest indicated airspeed allowed here, unless ATC says otherwise?',
       choices: [
         ['200 knots.', 'Right. Within 4 NM of the main airport of a Class C or Class D, at or below 2,500 ft above the surface, the limit is 200 knots indicated.'],
@@ -302,7 +302,7 @@ export const PARTS = [
         say: 'Ask first: some boundaries need ATC before you cross. Class B needs a clearance. Class C and Class D need two-way radio contact, which counts once ATC answers with your call sign.',
         src: 'AIM 3-2-3; AIM 3-2-4; AIM 3-2-5; 14 CFR 91.129(c); 91.130(c); 91.131(a)' },
       { scene: { piece: 'sua', plane: { x: -24, y: -14.2, alt: 6500, hdg: 216 }, time: 'Tuesday, 9:30 AM', show: [] }, hi: 'r-9001',
-        say: 'Ask first, too: an active restricted area needs permission from its using or controlling agency; without it, go round. Outside its times it does not restrict you, but R-9001 can be turned on at other times by NOTAM.',
+        say: 'Ask first, too: an active restricted area needs permission from its using or controlling agency; without it, go around. Outside its times it does not restrict you, but R-9001 can be turned on at other times by NOTAM.',
         src: '14 CFR 91.133(a); 73.13; AIM 3-4-9' },
       { scene: { piece: 'sua', plane: { x: -15, y: -17.5, alt: 3500, hdg: 117 }, time: '3:00 PM', show: [] }, hi: 'p-901',
         say: 'Stay out: a prohibited area, a TFR unless you are on its short list, and Class A for any VFR flight.',

@@ -134,8 +134,8 @@ export function createUI() {
   function fx(part) { if (!part || !S) return; if (part.sc) { showScene(part.sc); return; } if (part.views) { S.setViews(part.views); drawViews(); } if (part.mk) { S.st.marksFn = marksFor(part.mk); } if (part.wx) S.setWx(part.wx); if (part.p) S.setP(part.p); if (part.mk) S.refreshMarks(); if (part.tab != null) { V.tab = part.tab; drawPane(); } if (part.on) setCls('on', part.on); }
 
   // ---------------------------------------------------------------- questions (Study tasks and Test items share this)
-  const HOW = { choice: Q.TODO.one, token: 'Click the part of the report that shows it.', group: 'Click the line of the forecast that shows it.', cell: 'Click the entry in the winds aloft table.', pick: 'Click it in the picture or in the reports, or pick it here.' };
-  const howOf = (q) => (q.type !== 'pick' ? HOW[q.type] : !V.panes.length ? Q.TODO.one : V.reports.length ? HOW.pick : 'Click it in the picture, or pick it here.');
+  const HOW = { token: 'Click the part of the report that shows it.', group: 'Click the line of the forecast that shows it.', cell: 'Click the entry in the winds aloft table.', pick: 'Click it in the picture or in the reports, or pick it here.' };
+  const howOf = (q) => (q.type === 'choice' ? Q.one(q.stem) : q.type !== 'pick' ? HOW[q.type] : !V.panes.length ? Q.TODO.one : V.reports.length ? HOW.pick : 'Click it in the picture, or pick it here.');
   const okOf = (q) => [].concat(q.type === 'choice' ? 'c' + q.ok : q.ok)[0];
   // the answers of a question that has some to read: the four of a choice, or the names of what can be clicked in the picture
   function answersHTML() {
@@ -193,7 +193,7 @@ export function createUI() {
     d.run(ctlState, ctx, id); if (!stepOk && (!d.goal || d.goal(ctlState, ctlSeen))) finishStep(); }
   function taskBox(d) {
     const c = d.ctl?.[0], q = d.ask; let h = '';
-    if (q) h = `${V.card.length && q.type === 'choice' ? '<div class="inrep"></div>' : ''}${Q.ask(tx(q.stem), { id: '', html: true, tag: 'h3' })}${Q.todo(howOf(q))}${V.card.length && q.type !== 'choice' ? '<div class="inrep"></div>' : ''}`;
+    if (q) h = `${V.card.length && q.type === 'choice' ? '<div class="inrep"></div>' : ''}${Q.ask(tx(Q.stem(q.stem)), { id: '', html: true, tag: 'h3' })}${Q.todo(howOf(q))}${V.card.length && q.type !== 'choice' ? '<div class="inrep"></div>' : ''}`;
     else if (d.tap) h = `${Q.ask(`Click each of these ${d.tap.length} parts, one at a time.`, { id: '', tag: 'h3' })}${Q.todo(`${V.panes.length && !V.reports.length ? 'Click them in the figure' : 'Click them in the report'}, or here. <span id="tapn">0 of ${d.tap.length} done</span>`, true)}`;
     else if (c) h = Q.ask(d.goalText || (c.type === 'btn' || !c.type ? `Press \u201c${c.label}\u201d and watch what happens.` : `Use the ${c.label} control and watch what changes.`), { id: '', html: true, tag: 'h3' });
     return `<div class="${h ? 'qc' : ''}">${h}<div id="dockslot"></div><div id="act"></div><div id="dockslot2"></div></div>`;
@@ -243,7 +243,7 @@ export function createUI() {
     // get the room of the picture (body.figs). A figure that comes with the answer stands below the reason.
     const pic = q.sc || q.rv?.sc, figs = V.panes.length; V.card = figs ? [] : V.reports; const about = V.card.length && q.type === 'choice', slot = '<div id="dockslot"></div>';
     document.body.classList.toggle('reading', !pic && !figs); document.body.classList.toggle('figs', !pic && !!figs); document.body.classList.toggle('later', !q.sc && !!pic && !figs);
-    $panel.innerHTML = `<div class="qc">${Q.top({ n: run.i + 1, of: run.order.length, done: Object.keys(run.ans).length, facts: TF.first('weather', run.order.length), stop: 'id="stoptest"' })}${about ? '<div class="inrep"></div>' : ''}${Q.ask(q.stem)}${Q.todo(howOf(q))}${V.card.length && !about ? '<div class="inrep"></div>' : ''}${slot}<div id="act"></div><div id="dockslot2"></div>${Q.foot(Q.button(Q.WORDS.next, 'id="next"'))}</div>`;
+    $panel.innerHTML = `<div class="qc">${Q.top({ n: run.i + 1, of: run.order.length, done: Object.keys(run.ans).length, facts: TF.first('weather', run.order.length), stop: 'id="stoptest"' })}${about ? '<div class="inrep"></div>' : ''}${Q.ask(Q.stem(q.stem))}${Q.todo(howOf(q))}${V.card.length && !about ? '<div class="inrep"></div>' : ''}${slot}<div id="act"></div><div id="dockslot2"></div>${Q.foot(Q.button(Q.WORDS.next, 'id="next"'))}</div>`;
     $panel.classList.add('qc-panel'); $panel.classList.toggle('qc-mid', !pic && !figs);
     $panel.scrollTop = 0; inCard(); drawDock(); await showScene(q.sc || null, pic ? '<b>The picture comes after your answer</b>Answer from the question and its reports.' : '');
     mountQ(q, { order: run.perm[q.id], done: (ok, id) => { if (!run.ans[q.id]) mark(ok, q); run.ans[q.id] = { ok, pick: id }; save.run = run; store(); } });
@@ -265,7 +265,7 @@ export function createUI() {
   function drawStart() {
     mode = 'start'; document.body.dataset.mode = 'start'; $panel.hidden = true; V.reports = []; V.panes = []; V.card = []; document.body.classList.remove('reading'); drawDock(); $start.hidden = false; history.replaceState(null, '', location.pathname + location.search);
     const done = LESSONS.reduce((n, l) => n + lessonDone(l), 0), ls = save.lastStudy, L = ls && LESSONS.find((l) => l.id === ls.id);
-    $start.innerHTML = `<figure class="app-cover" style="--sky:#5AA5E3;--sky-d:#1B4668"><img src="../assets/home/sec-weather-s.webp" srcset="../assets/home/sec-weather-s.webp 560w, ../assets/home/sec-weather.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 6</span><h2 id="start-h">Weather and Weather Reports</h2><p>See the weather through the windshield, watch what the atmosphere is doing, read the report or chart for the same moment, and use that evidence to make the decision.</p>
+    $start.innerHTML = `<figure class="app-cover" style="--sky:#204E87;--sky-d:#204E87"><img src="../assets/home/sec-weather-s.webp" srcset="../assets/home/sec-weather-s.webp 560w, ../assets/home/sec-weather.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 6</span><h2 id="start-h">Weather and Weather Reports</h2><p>See the weather through the windshield, watch what the atmosphere is doing, read the report or chart for the same moment, and use that evidence to make the decision.</p>
       <div class="go"><button class="primary" id="gostudy">Study<small>${done ? `${done} of ${STEPS_TOTAL} steps done${L ? ' · continue with ' + esc(L.title) : ''}` : '14 lessons, each with a worked example, a guided attempt and a fresh case'}</small></button><button id="gotest">${save.run ? 'Resume the test' : 'Test'}<small>${save.run ? `Question ${save.run.i + 1} of ${save.run.order.length}` : `${TF.line('weather')}${save.best != null ? ' · best ' + Math.round(save.best * 100) + '%' : ''}`}</small></button></div>
       ${done ? '<p><button class="link" id="tolist">All lessons</button></p>' : ''}<p class="sim">Everything here is simulated for training. Aviationary Field (KXYZ), Cedar Flats (KXYW) and their weather are fictional; the formats and rules follow the FAA Aviation Weather Handbook (FAA-H-8083-28B). Never use this page to plan a real flight.</p>`;
     if (S) showScene({ place: 'airport', views: ['seat'], wx: { vis: 20, layers: [{ cover: 'SCT', base: 4500 }], wind: { dir: 250, kt: 8 }, sunEl: 35 }, illus: 'Aviationary Field (KXYZ), a fictional airport' });

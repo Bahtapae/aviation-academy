@@ -163,20 +163,19 @@ window.AACourse = (() => {
   // The opening screen: the course's Cessna 172S flying over a small round world that turns under it, with the headline in
   // the sky behind the airplane. A still picture first (assets/home/stage-*.webp), then the same scene live in 3D
   // (assets/home3d.js) when the screen can show it; on a phone, a button turns it into 3D. Under it: where the student is,
-  // and the views of the airplane. Then the twelve sections, each on its own color with a picture made from the course's
-  // own 3D models (walkaround/capture-home.cjs), the Section 5 preview, and the two flying pages.
-  const SEC_PIC = { becoming: 'The Cessna lined up on a runway in the early sun, beside an orange windsock', basics: 'The Cessna parked on a small round world, its ailerons, elevator and rudder in orange and deflected', flight: 'The Cessna flying over a small round world, with arrows for lift, weight, thrust and drag',
-    systems: 'The Cessna parked with its top cowling off, showing the engine', performance: 'The Cessna balanced on a wedge under its center of gravity, two bags beside it', weather: 'A small Cessna beside a towering cumulus cloud over farmland',
-    airports: 'The course’s towered airport on a small round world, radio rings spreading from the tower to a Cessna holding short', airspace: 'Rings of controlled airspace stacked over an airport, with a Cessna beneath the outer shelf', navigation: 'An orange course line over farmland, with a barn, a silo and a water tower as checkpoints',
-    judgment: 'The Cessna on the ramp with a thunderstorm building behind it', planning: 'A dashed route between two airports, with checkpoints along the way', maneuvers: 'The Cessna in a steep turn around a red barn, with the circle it has flown', explore: 'The Cessna parked with the pilot’s door open', test: 'The Cessna on short final for runway 36, flaps down' };
-  // each section's own color: the sky behind its picture, and the ink that reads on it
-  const SEC_SKY = { becoming: '#FFC46B', basics: '#8CCBF2', flight: '#DCEEF8', systems: '#39454F', performance: '#FF8244', weather: '#5AA5E3', airports: '#FFD84D', airspace: '#12407A', navigation: '#F4E3A6', judgment: '#B7C2CB', planning: '#8CCBF2', maneuvers: '#63C5B5', explore: '#8CCBF2', test: '#FF8A4C' };
-  const DARK_SKY = new Set(['systems', 'airspace']);
-  // the same colors deep enough for white letters: the dark look
-  const SEC_NIGHT = { becoming: '#6B4A12', basics: '#1F4E70', flight: '#3A4F5C', systems: '#2C363D', performance: '#74330F', weather: '#1B4668', airports: '#635208', airspace: '#12355F', navigation: '#5A4F24', judgment: '#404A52', planning: '#1F4E70', maneuvers: '#1C544C', explore: '#1F4E70', test: '#74371A' };
-  const skyVars = (id) => `--sky:${SEC_SKY[id] || '#8CCBF2'};--sky-d:${SEC_NIGHT[id] || '#1F4E70'}`;
-  const skyOf = (id) => `class="on-sky${DARK_SKY.has(id) ? ' dark-sky' : ''}" style="${skyVars(id)}"`;
-  const picHTML = (id, sizes, extra = '') => `<img src="assets/home/sec-${id}-s.webp" srcset="assets/home/sec-${id}-s.webp 560w, assets/home/sec-${id}.webp 1120w, assets/home/sec-${id}-l.webp 1600w" sizes="${sizes}" width="1120" height="700" decoding="async" ${extra}>`;
+  // and the views of the airplane. Then the twelve sections, each a picture of its own, made from the course's own
+  // 3D models (walkaround/covers/), the Section 5 preview, and the two flying pages.
+  const SEC_PIC = { becoming: 'The Cessna on the runway at sunrise, its shadow falling toward you', basics: 'The Cessna taken apart in the air: propeller, engine cover, wings, doors, tail and wheels, with everything that steers it in orange', flight: 'The Cessna above the clouds, with the air drawn as lines that part at the wing and leave it downward',
+    systems: 'The Cessna in a dark hangar with its engine cover off, the engine in the light', performance: 'The Cessna balanced on a wedge under its center of gravity, with bags beside it', weather: 'The Cessna in front of a huge thunderstorm cloud with lightning under it',
+    airports: 'A control tower at dusk over a wet ramp, with radio rings between the tower and the Cessna', airspace: 'The Cessna flying toward three see-through rings of controlled airspace over an airport', navigation: 'A small Cessna over an aeronautical chart, on an orange course line, beside a pencil',
+    judgment: 'The view from the pilot’s seat toward a storm', planning: 'The Cessna following an orange route with pins, toward snowy mountains', maneuvers: 'The Cessna in a steep turn, with the orange line it has flown behind it', explore: 'The Cessna in a hangar with the pilot’s door open', test: 'The Cessna on short final for runway 36, flaps down' };
+  // [the flat color before the picture is there, the shade over the picture's top on the cards, and over its left side where
+  // the picture is wide]: made with the pictures, so that white words are always easy to read (walkaround/covers/excov.py)
+  const SEC_TINT = { becoming: ['#555A6E', '#8C9BB4', '#727E92'], basics: ['#0046A0', '#DBF2FF', '#BDD0F1'], flight: ['#355C90', '#95A5BF', '#6E798C'], systems: ['#131617', '#DBF2FF', '#C1D5F7'], performance: ['#9C4121', '#A7B8D5', '#91A0B9'], weather: ['#204E87', '#B8CBEC', '#6E798C'], airports: ['#575268', '#9EAECA', '#6E798C'], airspace: ['#3C577B', '#7F8DA3', '#7B889D'], navigation: ['#394754', '#DBF2FF', '#768397'], judgment: ['#2E2F30', '#8491A8', '#8896AE'], planning: ['#3A5881', '#8896AE', '#727E92'], maneuvers: ['#4E5F78', '#697487', '#656F81'], explore: ['#303029', '#A2B3D0', '#697487'], test: ['#4D5260', '#656F81', '#606B7B'] };
+  const skyVars = (id) => { const [c, top, left] = SEC_TINT[id] || SEC_TINT.flight; return `--sky:${c};--nt:${top};--nl:${left}`; };
+  const skyOf = (id) => `class="on-sky" style="${skyVars(id)}"`;
+  // the square picture of the cards
+  const picHTML = (id, sizes, extra = '') => `<img src="assets/home/sec-${id}-cs.webp" srcset="assets/home/sec-${id}-cs.webp 640w, assets/home/sec-${id}-c.webp 1080w" sizes="${sizes}" width="1080" height="1080" decoding="async" ${extra}>`;
   // a section page's title block: the section's own color across the page, with its picture
   function secTop(id) {
     const s = byId(id), p = s.built ? placeOf(s) : null, fin = !!p?.done, st = !s.built ? 'Coming later' : fin ? 'Complete' : '';
@@ -421,7 +420,7 @@ window.AACourse = (() => {
     airspace: v1('aviation-academy-airspace-v1'), navigation: v1('aviation-academy-navigation-v1'), judgment: () => read('aviation-academy-judgment-v1'), planning: planningProgress, maneuvers: v1('aviation-academy-maneuvers-v1'),
   };
   // how much Study there is in each app (the apps count the same)
-  const BECOMING_STEPS = 50, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 11 /* the final challenge is not counted */, PERFORMANCE_STEPS = 63, WEATHER_STEPS = 85, AIRPORTS_PARTS = 39;
+  const BECOMING_STEPS = 51, BECOMING_QS = 50, BASICS_PARTS = 55, FLIGHT_LESSONS = 9, SYSTEMS_LESSONS = 11 /* the final challenge is not counted */, PERFORMANCE_STEPS = 63, WEATHER_STEPS = 85, AIRPORTS_PARTS = 39;
   const AIRSPACE_PARTS = 7, AIRSPACE_QS = 30, NAV_PARTS = 6, NAV_QS = 40, JUDGMENT_CARDS = 16, PLAN_STEPS = 10, PLAN_CAPS = 4, MANEUVER_STEPS = 168, MANEUVER_QS = 45;
   const stepsDone = (f) => Object.values(f.lessons || {}).reduce((n, x) => n + ((x && x.done && x.done.length) || 0), 0);
   const systemsDone = (f) => Object.entries(f.lessons || {}).filter(([k, x]) => x && x.done && k !== 'challenge').length;
@@ -496,7 +495,7 @@ window.AACourse = (() => {
       if (!x) return '<span></span>';
       const open = x.built || isDev(), pic = `<span class="sn-pic"><img src="assets/home/sec-${x.id}-ws.webp" alt="" width="1000" height="359" loading="lazy" decoding="async"></span>`;
       const t = `<span class="sn-t"><small>${dir === 'prev' ? 'Previous' : 'Next'}: Section ${x.n}</small><b>${esc(x.title)}</b>${open ? '' : '<i>Coming later</i>'}</span>`;
-      const cls = `sec-nav-${dir}${DARK_SKY.has(x.id) ? ' dark-sky' : ''}`, sky = `style="${skyVars(x.id)}"`;
+      const cls = `sec-nav-${dir}`, sky = `style="${skyVars(x.id)}"`;
       return open ? `<a class="${cls}" ${sky} href="${secHref(x.id)}">${pic}${t}</a>` : `<span class="${cls} later" ${sky}>${pic}${t}</span>`;
     };
     return `<nav class="sec-nav" aria-label="Sections">${link(prev, 'prev')}${link(next, 'next')}</nav>`;

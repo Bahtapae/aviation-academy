@@ -132,7 +132,7 @@ export default { id: 'airports', name: 'Airports and radio', slots: [
   { id: 'f6', name: 'Words and frequencies', acs: 'III.A.K2', v: 'ap-2-v3', q: [
     { faa: 60, q: 'The correct method of stating 5,500 feet MSL to ATC is',
       c: ['FIVE POINT FIVE.', 'FIFTY-FIVE HUNDRED FEET MSL.', 'FIVE THOUSAND FIVE HUNDRED.'], a: 2,
-      w: ['“Point” is for frequencies.', 'Nobody says “hundreds” for thousands. Say the thousands, and then the hundreds.', 'The digits of the thousands first, then the hundreds.'],
+      w: ['“Point” is for frequencies.', 'Controllers and pilots do not say “fifty-five hundred”. Say the thousands, and then the hundreds.', 'The digits of the thousands first, then the hundreds.'],
       s: 'aim4_2', e: '4,500 four thousand five hundred' },
     { faa: 37, acs: 'III.A.K1', v: 'ap-9-v5', q: 'While on a VFR cross country and not in contact with ATC, what frequency would you use in the event of an emergency?',
       c: ['121.5 MHz.', '122.5 MHz.', '128.725 MHz.'], a: 0,
@@ -140,7 +140,7 @@ export default { id: 'airports', name: 'Airports and radio', slots: [
       s: 'aim6_3', e: '121.5 MHz is guarded by' },
     { faa: 5, v: 'as-3-v2', q: 'Unless otherwise authorized, two-way radio communications with Air Traffic Control are required for landings or takeoffs at all towered airports',
       c: ['regardless of weather conditions.', 'only when weather conditions are less than VFR.', 'within Class D airspace only when weather conditions are less than VFR.'], a: 0,
-      w: ['The tower runs the traffic in every weather.', 'It counts in good weather too.', 'The weather does not matter. The tower does.'],
+      w: ['The tower directs the traffic in any weather.', 'The rule applies in good weather too.', 'The weather does not matter. The tower does.'],
       s: 'cfr_91.129', e: 'must establish and maintain two-way radio communications with the control tower' },
     { v: 'ap-2-v5', q: 'Tower says: “Hold short of runway two seven.” What must you say?',
       c: ['“Hold short of runway two seven”, with your call sign.', '“Roger, we will wait”, with your call sign.', '“Runway two seven”, without your call sign.'],

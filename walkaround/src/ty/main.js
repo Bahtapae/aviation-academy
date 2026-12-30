@@ -453,8 +453,8 @@ export async function start() {
       const past = td.y, off = td.x, side = off > 0 ? 'right' : 'left';
       const rep = { when: new Date().toISOString(), fpm: Math.round(td.fpm), kind: td.kind, ias: Math.round(td.ias), past: Math.round(past), off: +off.toFixed(1), bounce: td.bounce, noseFirst: td.noseFirst, pitch: +td.pitch.toFixed(1), onRunway: g.kind === 'runway' };
       landings.push(rep); flightTd.push(rep); save();
-      logIt('landing', `Touchdown ${rep.fpm} ft/min (${rep.kind}), ${rep.ias} kt, ${rep.onRunway ? `${fmt(rep.past * 3.281)} ft past the threshold, ${Math.abs(rep.off * 3.281).toFixed(0)} ft ${side} of the centreline` : 'not on the runway'}.`);
-      toast(`Landing: ${rep.fpm} ft/min down (${rep.kind}), ${rep.ias} knots, ${rep.onRunway ? `${fmt(rep.past * 3.281)} ft past the threshold, ${Math.abs(rep.off * 3.281).toFixed(0)} ft ${side} of the centreline` : 'NOT on the runway'}${rep.bounce ? ', bounced' : ''}${rep.noseFirst ? ', nose wheel first' : ''}.`, rep.kind === 'hard' || rep.bounce || rep.noseFirst || !rep.onRunway ? 'bad' : 'good', 9000);
+      logIt('landing', `Touchdown ${rep.fpm} ft/min (${rep.kind}), ${rep.ias} kt, ${rep.onRunway ? `${fmt(rep.past * 3.281)} ft past the threshold, ${Math.abs(rep.off * 3.281).toFixed(0)} ft ${side} of the centerline` : 'not on the runway'}.`);
+      toast(`Landing: ${rep.fpm} ft/min down (${rep.kind}), ${rep.ias} knots, ${rep.onRunway ? `${fmt(rep.past * 3.281)} ft past the threshold, ${Math.abs(rep.off * 3.281).toFixed(0)} ft ${side} of the centerline` : 'NOT on the runway'}${rep.bounce ? ', bounced' : ''}${rep.noseFirst ? ', nose wheel first' : ''}.`, rep.kind === 'hard' || rep.bounce || rep.noseFirst || !rep.onRunway ? 'bad' : 'good', 9000);
     }
   }
   // a crash or a collision ends the flight: say what happened, and offer a restart from the start of this part of the flight
@@ -544,9 +544,9 @@ export async function start() {
     add('taxi', 'runup', 'Run-up at the hold line', 'Stop short of the hold lines on A1 and set the parking brake (this field has no run-up pad). Run the before takeoff checklist (POH p. 4-15): 1,800 RPM, each magneto, back to idle, trim and flaps for takeoff. Its buttons do each item for you, or use the controls.', () => ckl.complete('runup') || A().called.twr || pastOut(), { ckl: 'runup' });
     add('depart', 'twr', 'Tell Tower you are ready', 'Tower (118.30) in the active window, then tell Tower you are ready at A1. Tower may say "hold short", "line up and wait" or "cleared for takeoff": each means something different. Read back what Tower tells you, and act only on calls with your own call sign.', () => A().called.twr || !!cl().hold36 || !!cl().luaw || !!cl().tko || pastOut());
     add('depart', 'wait', 'Hold short: wait', '"Hold short" means: stay behind the hold lines. Watch the runway and listen. Another Cessna with a call sign much like yours may be cleared to land: that call is not for you.', () => !!cl().luaw || !!cl().tko || pastOut());
-    add('depart', 'luaw', 'Line up and wait', '"Line up and wait" lets you onto the runway, not off it. Release the brake, taxi onto runway 36, line up on the centreline and stop. Wait for "cleared for takeoff" and read it back.', () => !!cl().tko || pastOut());
+    add('depart', 'luaw', 'Line up and wait', '"Line up and wait" lets you onto the runway, not off it. Release the brake, taxi onto runway 36, line up on the centerline and stop. Wait for "cleared for takeoff" and read it back.', () => !!cl().tko || pastOut());
     add('depart', 'tko', 'Take off', 'Cleared for takeoff: full power (<kbd>Shift</kbd>+<kbd>R</kbd>), keep straight with right rudder (<kbd>E</kbd>). At 55 knots ease the yoke back (<kbd>S</kbd>) and let it fly. Climb at 74 knots.', (o) => (!o.onGround && o.agl > 20) || landedNow());
-    add('pattern', 'climb', 'Climb out', 'Hold 74 knots with the nose: about 8 to 10 degrees up. Small right rudder keeps the ball centred. At 2,150 ft on the altimeter (700 ft above the field), turn left to 270.', (o) => (o.altFt > FIELD_FT + 650 && Math.abs(wrap(o.hdg - 270)) < 25) || landedNow());
+    add('pattern', 'climb', 'Climb out', 'Hold 74 knots with the nose: about 8 to 10 degrees up. Small right rudder keeps the ball centered. At 2,150 ft on the altimeter (700 ft above the field), turn left to 270.', (o) => (o.altFt > FIELD_FT + 650 && Math.abs(wrap(o.hdg - 270)) < 25) || landedNow());
     add('pattern', 'xwind', 'Crosswind', 'Keep climbing on 270. When the runway is behind your left shoulder, turn left again to 180, the downwind leg.', (o) => (Math.abs(wrap(o.hdg - 180)) < 25 && o.x < -600) || landedNow());
     add('pattern', 'downwind', 'Downwind', 'Level at 2,450 ft (1,000 above the field), about 2,200 RPM, 90 to 100 knots; trim until the nose stays put with no keys pressed. Follow the highway south. Tower may call traffic: find it (look out, <kbd>J</kbd> <kbd>L</kbd> or drag the view), then say "traffic in sight" only once you have seen it, or "negative contact". Before landing checklist. Read back the landing clearance.', (o) => (o.y < -150 && o.x < -500) || landedNow(), { ckl: 'land' });
     add('land', 'base', 'Base', 'Abeam the numbers: power to about 1,500 RPM, flaps 10 (<kbd>X</kbd>), 75 knots. Turn base when it is your turn (the traffic you follow has passed, or Tower calls your base): near the water tower, turn left to 090 and add flaps 20.', (o) => (Math.abs(wrap(o.hdg - 90)) < 30 && o.y < -300) || landedNow());
@@ -589,7 +589,7 @@ export async function start() {
       if (g.kind === 'taxiway' || g.kind === 'taxilane' || g.kind === 'runway') {
         const cl = centreline(o.x, o.y, g); const rx = Math.cos(o.hdg * D2R), ry = -Math.sin(o.hdg * D2R);
         const side = (o.x - cl.x) * rx + (o.y - cl.y) * ry;
-        cue = `${g.kind === 'runway' ? 'Runway ' + g.id : g.kind === 'taxiway' ? 'Taxiway ' + g.id : 'Ramp lane'} · ${Math.abs(side).toFixed(1)} m ${side > 0 ? 'right' : 'left'} of the centreline · ${o.gs.toFixed(0)} kt`;
+        cue = `${g.kind === 'runway' ? 'Runway ' + g.id : g.kind === 'taxiway' ? 'Taxiway ' + g.id : 'Ramp lane'} · ${Math.abs(side).toFixed(1)} m ${side > 0 ? 'right' : 'left'} of the centerline · ${o.gs.toFixed(0)} kt`;
       } else cue = `${g.kind === 'ramp' ? 'On the ramp' : 'On the grass'} · ${o.gs.toFixed(0)} kt`;
       const sid = steps[step] && steps[step].id; if (sid === 'taxiin' || sid === 'park') cue += ` · ${Math.round(parkDist())} m to ${parkSpot(mis).name}`;
     } else cue = `${fmt(o.agl / 0.3048)} ft above the ground`;
@@ -970,23 +970,23 @@ export async function start() {
       ['Look left / right / at the panel / ahead', `${k(KEYS.lookL)} ${k(KEYS.lookR)} ${k(KEYS.lookPanel)} ${k(KEYS.lookAhead)}; or drag with the right mouse button`], ['Outside view', k(KEYS.view)],
       ['Pause, controls', `${k(KEYS.pause)}, ${k(KEYS.help)}`],
     ];
-    return `<p class="sub">The yoke and rudder spring back to centre when you let go; the trim decides where the nose sits with your hands off. Throttle, trim and flaps stay where you put them.</p>
+    return `<p class="sub">The yoke and rudder spring back to center when you let go; the trim decides where the nose sits with your hands off. Throttle, trim and flaps stay where you put them.</p>
       <h2>Walkaround</h2><p>Drag (or <kbd>A</kbd> <kbd>D</kbd>, the arrow keys) to walk around the airplane, the wheel or a pinch to step closer. Click a check in the list or its label on the airplane, look at the evidence, then decide. Open the door and select Get in when you are done.</p>
       <h2>Keyboard</h2><table class="keys">${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
       <h2>Cockpit switches</h2><p>Click a switch in the 3D cockpit (master, avionics, beacon, fuel pump, lights, ignition key, mixture, fuel selector, fuel shutoff, parking brake), or use the buttons in the checklist. In the run-up, the checklist buttons set 1,800 RPM, move the controls through their travel and turn the key through the magnetos for you.</p>
-      <h2>Mouse</h2><p>Drag with the left button anywhere in the view to move the yoke (from where you pressed; let go and it centres). Wheel: throttle. Right button drag: look around.</p>
-      <h2>Gamepad</h2><p>Left stick: yoke. Triggers: rudder left and right. Right stick up and down: power. A: brakes. B: parking brake. D-pad up and down: trim nose down and nose up; left and right: flaps up and down. Y: outside view. X: look at the panel. Start: pause. Set the dead zone and centre in Settings.</p>
+      <h2>Mouse</h2><p>Drag with the left button anywhere in the view to move the yoke (from where you pressed; let go and it centers). Wheel: throttle. Right button drag: look around.</p>
+      <h2>Gamepad</h2><p>Left stick: yoke. Triggers: rudder left and right. Right stick up and down: power. A: brakes. B: parking brake. D-pad up and down: trim nose down and nose up; left and right: flaps up and down. Y: outside view. X: look at the panel. Start: pause. Set the dead zone and center in Settings.</p>
       <h2>Touch</h2><p>Left circle: yoke. Right slider: power. Buttons: rudder, flaps, trim, brakes, parking brake. Drag the view with one finger to look around. Tap a radio choice to say it.</p>`;
   }
   function drawSettings() {
     $('#setbody').innerHTML = `
       <h2>Controls</h2>
       <div class="row"><label>Sensitivity <input type="range" id="s-sens" min="0.5" max="1.5" step="0.05" value="${settings.sens}"></label><span id="s-sensv">${settings.sens.toFixed(2)}</span></div>
-      <div class="row"><label><input type="checkbox" id="s-spring" ${settings.spring ? 'checked' : ''}> Keyboard yoke and rudder spring back to centre</label></div>
+      <div class="row"><label><input type="checkbox" id="s-spring" ${settings.spring ? 'checked' : ''}> Keyboard yoke and rudder spring back to center</label></div>
       <div class="row"><label><input type="checkbox" id="s-mouse" ${settings.mouseYoke ? 'checked' : ''}> Left mouse drag moves the yoke (off: it looks around)</label></div>
       <h2>Gamepad</h2>
       <div class="row"><label>Dead zone <input type="range" id="s-dead" min="0" max="0.3" step="0.01" value="${settings.dead}"></label><span id="s-deadv">${settings.dead.toFixed(2)}</span><label>Curve <input type="range" id="s-expo" min="0" max="0.9" step="0.05" value="${settings.expo}"></label></div>
-      <div class="row"><label><input type="checkbox" id="s-inv" ${settings.invertPad ? 'checked' : ''}> Invert pitch (stick forward = nose up)</label><button id="s-cal">Set centre: let go of the sticks, then press</button></div>
+      <div class="row"><label><input type="checkbox" id="s-inv" ${settings.invertPad ? 'checked' : ''}> Invert pitch (stick forward = nose up)</label><button id="s-cal">Set center: let go of the sticks, then press</button></div>
       <p id="padinfo">No gamepad found. Press a button on it to wake it up.</p>
       <h2>Weather</h2><p class="note">The wind comes with the flight you choose (see the dispatch sheet, top bar: Flight): ${esc(WINDS[mis.wind].label)} today.</p>
       <h2>Radio</h2><div class="row"><label><input type="checkbox" id="s-tr" ${settings.transcript ? 'checked' : ''}> Show the words (transcript) as well as the voices</label></div>
@@ -1000,7 +1000,7 @@ export async function start() {
     bind('#s-inv', (t) => { settings.invertPad = t.checked; }); bind('#s-vol', (t) => { settings.sound = +t.value; audio.setVolume(settings.sound); voice.setVolume(settings.sound); });
     bind('#s-tr', (t) => { if (t.checked !== settings.transcript) tray.toggleTr(); });
     bind('#s-q', (t) => { settings.quality = t.value; applyQuality(); });
-    $('#s-cal').onclick = () => { $('#padinfo').textContent = input.calibrate() ? 'Centre set.' : 'No gamepad found.'; save(); };
+    $('#s-cal').onclick = () => { $('#padinfo').textContent = input.calibrate() ? 'Center set.' : 'No gamepad found.'; save(); };
     const tick = () => { if ($('#ovSet').hidden) return; const r = input.src.padRaw; if (r) $('#padinfo').textContent = `${r.id.slice(0, 40)} · sticks ${r.axes.slice(0, 4).map((v) => v.toFixed(2)).join(' ')} · yoke ${(input.c.ail * 100).toFixed(0)}% / ${(input.c.elev * 100).toFixed(0)}% · rudder ${(input.c.rud * 100).toFixed(0)}%`; requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   }

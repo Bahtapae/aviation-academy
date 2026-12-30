@@ -135,7 +135,7 @@ export function createUI(A, S) {
     mode = 'start'; cur = null; test = null; savedTest = null; clearAll(); S.setup('cold'); A.view('hero');
     panel.hidden = true; start.hidden = false;
     const p = load(), done = LESSONS.filter((l) => p.lessons?.[l.id]?.done).length;
-    start.innerHTML = `<figure class="app-cover" style="--sky:#39454F;--sky-d:#2C363D"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 4</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
+    start.innerHTML = `<figure class="app-cover" style="--sky:#131617;--sky-d:#131617"><img src="../assets/home/sec-systems-s.webp" srcset="../assets/home/sec-systems-s.webp 560w, ../assets/home/sec-systems.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 4</span><h2 id="start-h">Aircraft Systems and Manuals</h2>
       <p>The Cessna 172S on the ramp, with its systems working. Switch things on in the cockpit, follow what happens behind the panel, and check it in the handbook: electrical, engine, fuel, starting, oil, pitot-static, instruments, flaps and brakes, cabin heat, and the manuals themselves.</p>
       <div class="choices"><button class="primary" id="go-study">Study<small>${done ? `${done} of ${LESSONS.length} lessons done` : 'Eleven lessons and a challenge'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : TF.line('systems')}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
     $('#go-study').onclick = () => { const p2 = load(); if (!Object.keys(p2.lessons || {}).length) return openLesson('elec', 0); showMenu(); };
@@ -706,7 +706,7 @@ export function createUI(A, S) {
     // what was hidden while the question was open is shown now: values on the card, the paths, the evidence
     test.qs.revealed = true; if (q.revealDiagram) showDiagram(q.revealDiagram); if (dg) { dg.root.classList.remove('quiz'); dg.root.querySelectorAll('.wr.later').forEach((w) => w.classList.remove('later')); }
     A.pickable(null);
-    if (q.kind === 'pick') q.cands.forEach((c, i) => { A.label('pin' + i, { text: `${LETTERS[i]}: ${c.name}`, at: c.at || c.parts[0], color: i === q.answer ? '#1E7A46' : i === test.picked ? '#B3261E' : '#5B6770' }); if (i === q.answer) A.hl('ans', c.parts, { color: '#1E7A46', pulse: true }); });
+    if (q.kind === 'pick') q.cands.forEach((c, i) => { A.label('pin' + i, { text: i === q.answer || i === test.picked ? `${LETTERS[i]}: ${c.name}` : LETTERS[i], at: c.at || c.parts[0], color: i === q.answer ? '#1E7A46' : i === test.picked ? '#B3261E' : '#5B6770' }); if (i === q.answer) A.hl('ans', c.parts, { color: '#1E7A46', pulse: true }); });
     try { q.reveal?.(A, S, test.qs); } catch (e) { console.error(e); }
     renderQ(); keepRun();
     panel.querySelector('[data-act=nextq]')?.focus({ preventScroll: true }); Q.reveal(panel);
@@ -733,7 +733,7 @@ export function createUI(A, S) {
     panel.innerHTML = `<div class="phead"><p class="eyebrow">Test results</p><div class="pbtns"><button data-act="home">Exit</button></div></div>
       <p class="score">${right} of ${of}</p><p>${of ? (missed.length ? 'Work through the examples below, then test again: you will get different situations.' : 'Every idea in this test was right.') : 'No questions answered.'}</p>
       ${full ? passLine('systems', right, of) : of ? '<p class="passline no">You stopped before the end. Only a finished test counts.</p>' : ''}
-      ${missed.length ? `<h3>Ideas to practise</h3><div class="result-list">${missed.map((c) => `<button data-practise="${c}"><b>${esc(CONCEPTS[c]?.title || c)}</b><br><small>Worked example: ${esc(lessonById(CONCEPTS[c]?.at[0])?.title || '')}, ${esc(MOMENT_NAMES[lessonById(CONCEPTS[c]?.at[0])?.moments[CONCEPTS[c]?.at[1]]?.k] || '')}</small></button>`).join('')}</div>` : ''}
+      ${missed.length ? `<h3>Ideas to practice</h3><div class="result-list">${missed.map((c) => `<button data-practise="${c}"><b>${esc(CONCEPTS[c]?.title || c)}</b><br><small>Worked example: ${esc(lessonById(CONCEPTS[c]?.at[0])?.title || '')}, ${esc(MOMENT_NAMES[lessonById(CONCEPTS[c]?.at[0])?.moments[CONCEPTS[c]?.at[1]]?.k] || '')}</small></button>`).join('')}</div>` : ''}
       ${good.length ? `<h3>Right</h3><ul>${good.map((c) => `<li>${esc(CONCEPTS[c]?.title || c)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><button data-act="menu">Study</button><button class="primary" data-act="again">Take another test</button></div>`;
     panel.querySelectorAll('[data-practise]').forEach((b) => (b.onclick = () => { const at = CONCEPTS[b.dataset.practise].at; openLesson(at[0], at[1]); }));

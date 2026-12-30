@@ -33,7 +33,7 @@ export default {
   parts: [
     { k: 'look', done: 'You toured the lights of the airport from the ramp to final approach.', async run(L) {
       const { c, S, dg } = L; parked(S); L.pose({ x: -195, y: 315, hdg: 90 });
-      await L.info('The airport after dark', `<p>At night you can hardly see the paint on the pavement. The lights carry the meaning instead. <b>Each colour has one job</b>, the same at every airport.</p><p>It is dusk at Aviationary Field. The sun has set and the airport’s lights are on, but you can still make out the pavement. To compare, press the Day, Dusk and Night buttons above the view at any time.</p>`, 'Start the tour');
+      await L.info('The airport after dark', `<p>At night you can hardly see the paint on the pavement. The lights carry the meaning instead. <b>Each color has one job</b>, the same at every airport.</p><p>It is dusk at Aviationary Field. The sun has set and the airport’s lights are on, but you can still make out the pavement. To compare, press the Day, Dusk and Night buttons above the view at any time.</p>`, 'Start the tour');
       c.setView('shot', { p: [-110, 330, 3], t: [-352, 470, 27], hfov: 52 }); c.setMarks([{ x: -352, y: 470, z: 31, text: 'Beacon' }]);
       await L.info('The beacon', `<p>Look at the top of the tower, where the label points in the view. A light there turns and shows <b>white, then green</b>. This is the airport beacon.</p><p>White and green means a civil (not military) airport on land. At night, the beacon helps you find the airport from the air.</p>`);
       c.setView('seat'); L.pose({ x: -120, y: 690, hdg: 0 }); S.look(0, -5); c.setMarks([{ x: -126.5, y: 740, z: 1.2, text: 'Blue: taxiway edge' }]); c.tab('diagram'); dg.zoom({ x: -150, y: 850 }, 0.8);
@@ -47,11 +47,11 @@ export default {
       c.setZoom(true); L.lookAt(PAPI, -1); c.setMarks([]);
       await L.info('Reading the PAPI', `<p>The view is zoomed in on the PAPI. Each of its four lights is aimed at its own angle. A light shows white if you are above its angle, and red if you are below it.</p><p>Together the four lights show where you are on the approach path (the slope that leads down to the runway):</p>${PAPI_ALL}<p>Right now you see ${papiHtml(papiSeen(eyeOf(F)))}: two white and two red, so you are <b>on the path</b>.</p>`);
       c.setZoom(false); S.look(0, -5);
-      await L.info('Every colour has one job', COLOURS, 'Finish');
+      await L.info('Every color has one job', COLOURS, 'Finish');
     } },
     { k: 'try', lead: 'You read the lights yourself: where you are on the ground, and how high you are on final.', done: 'You told a runway from a taxiway by its lights, and read the PAPI three times.', async run(L) {
       const { c, S, dg } = L; dg.showYou(false); L.pose({ x: 150, y: 1000, hdg: 270 }); S.look(0, -3); c.setZoom(true, 40);
-      await L.ask('Lost while taxiing', `<p>You have been taxiing as the light fades, and you have lost track of where you are. Look at the lights along both edges of the pavement in the view. The view is zoomed in a little.</p><p class="do">What kind of pavement are you on?</p>`, [['A taxiway', 'Taxiway edge lights are blue. Look again at the colour of these lights.'], ['A runway', 'These edge lights are white, and white edge lights mean a runway. This is runway 27: the Diagram tab will show you on it.'], ['The ramp', 'The ramp (the parking area) has no rows of edge lights like these.']], 1);
+      await L.ask('Lost while taxiing', `<p>You have been taxiing as the light fades, and you have lost track of where you are. Look at the lights along both edges of the pavement in the view. The view is zoomed in a little.</p><p class="do">What kind of pavement are you on?</p>`, [['A taxiway', 'Taxiway edge lights are blue. Look again at the color of these lights.'], ['A runway', 'These edge lights are white, and white edge lights mean a runway. This is runway 27: the Diagram tab will show you on it.'], ['The ramp', 'The ramp (the parking area) has no rows of edge lights like these.']], 1);
       c.setZoom(false); dg.showYou(true);
       await papiAsk(L, 'PAPI, first look', onFinal(4.3, 1000), '<p>Now you are in the air, on final approach to runway 18: lined up with it and descending to land.</p>');
       await papiAsk(L, 'PAPI, second look', onFinal(2.67, 1000), '<p>You are still on final approach to runway 18.</p>');
@@ -73,7 +73,7 @@ export default {
       await L.ask('Start of the runway', '<p>The runway lights are on. You are lined up with runway 18, and the view is zoomed in. Look at the lights in the view.</p><p class="do">Which lights mark where the landing runway begins?</p>', [['The green lights at each side of the runway', 'Short rows of green lights at each side of the runway mark where it begins for landing. A flashing white light beside each row helps you find it.'], ['The four lights left of the runway', 'Those four lights are the PAPI. They show whether you are high or low, and they stand well past the start of the runway.'], ['The red row across the runway', 'A red row across the runway marks where it ends.']], 0);
       await papiAsk(L, 'On final', onFinal(2.67, 900), '<p>You continue down final approach to runway 18.</p>');
       L.pose({ x: -150, y: 640, hdg: 270 }); S.look(0, -3); c.setZoom(true, 40);
-      await L.ask('After landing', '<p>You have landed on runway 18 and taxied off it. Look at the edge lights of the pavement in the view.</p><p class="do">Which colour of edge lights tells you that you are now on a taxiway?</p>', [['White', 'White edge lights mean you are still on a runway.'], ['Blue', 'Blue edge lights always mean a taxiway.'], ['Green', 'A green row across a runway marks where it begins for landing, not a taxiway edge.']], 1);
+      await L.ask('After landing', '<p>You have landed on runway 18 and taxied off it. Look at the edge lights of the pavement in the view.</p><p class="do">Which color of edge lights tells you that you are now on a taxiway?</p>', [['White', 'White edge lights mean you are still on a runway.'], ['Blue', 'Blue edge lights always mean a taxiway.'], ['Green', 'A green row across a runway marks where it begins for landing, not a taxiway edge.']], 1);
       c.setZoom(false); c.lockTod(false);
     } },
   ],

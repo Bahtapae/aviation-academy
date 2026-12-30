@@ -181,7 +181,7 @@ export function createWorld(S, { onPick } = {}) {
   const showLandmarkTags = (on) => { lmOn = !!on; syncTags(); };
 
   // ---------------------------------------------------------------- Part 6: smoke from the wildfire on the Ridge (under
-  // the TFR), a leaning column of soft grey puffs drifting downwind (the wind from about 320°T carries it south-east)
+  // the TFR), a leaning column of soft grey puffs drifting downwind (the wind from about 320°T carries it southeast)
   let smoke = null, puffTex = null;
   function setSmoke(on) {
     if (!!on === !!smoke) return;

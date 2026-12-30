@@ -3,7 +3,7 @@ import AP from './airports.json';
 import { roundPath } from './path.js';
 export { AP, roundPath };
 export const K = AP.KXYZ, W = AP.KXYW;
-const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+const COMPASS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
 export const compass = (deg) => COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // a runway holding position by its id on the diagram ('hold:A:9/27:S')

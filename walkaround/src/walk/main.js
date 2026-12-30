@@ -670,7 +670,7 @@ function fbAlt(box) {
   const v = FBPICS.views.find((q) => q.id === fbView) || FBPICS.views[0];
   const sel = selected ? cardForNode(selected.name)?.id : null;
   box.innerHTML = `<div class="fb-card fbw"><div class="fbw-tabs" role="group" aria-label="Views of the airplane">${FBPICS.views.map((q) => `<button type="button" data-fbview="${q.id}" aria-pressed="${q.id === v.id}">${esc(q.name)}</button>`).join('')}</div>
-    <div class="fbw-body"><figure class="fbw-fig"><div class="fbw-pic"><img src="${FBM}views/${v.id}.webp" alt="The Cessna 172S: ${esc(v.name.toLowerCase())}, with ${v.pins.length} parts labelled" width="1040" height="650">
+    <div class="fbw-body"><figure class="fbw-fig"><div class="fbw-pic"><img src="${FBM}views/${v.id}.webp" alt="The Cessna 172S: ${esc(v.name.toLowerCase())}, with ${v.pins.length} parts labeled" width="1040" height="650">
       ${v.pins.map((q, k) => `<button type="button" class="fbpin" data-fbnode="${esc(q.node)}" data-side="${q.side || ''}" style="left:${q.x}%;top:${q.y}%" aria-pressed="${q.id === sel}" aria-label="${esc(q.name)}"><i>${k + 1}</i><span>${esc(q.name)}</span></button>`).join('')}</div>
       <figcaption>${touchFirst ? 'Tap' : 'Choose'} a number or a name in the list to read about that part. These are pictures of the same airplane, taken in 3D.</figcaption></figure>
     <ol class="fbw-key">${v.pins.map((q, k) => `<li><button type="button" data-fbnode="${esc(q.node)}" aria-pressed="${q.id === sel}"><i>${k + 1}</i>${esc(q.name)}</button></li>`).join('')}</ol></div></div>`;
@@ -693,7 +693,7 @@ document.addEventListener('click', (e) => {
   if (v) { fbView = v.dataset.fbview; refreshFallback(); return; }
   if (n) { const node = n.dataset.fbnode; selectPart({ name: node, it: items.find((i) => i.node === node) || null, obj: null }); ui.panel.querySelector('#ptitle')?.focus({ preventScroll: true }); }
 });
-initFallback({ page: PAGE, stage: ui.stage, loading: ui.loading, host: document.body, cls: 'walk-fb', what: PAGE === 'basics' ? 'a picture of each part' : 'labelled pictures of the airplane', alt: fbAlt,
+initFallback({ page: PAGE, stage: ui.stage, loading: ui.loading, host: document.body, cls: 'walk-fb', what: PAGE === 'basics' ? 'a picture of each part' : 'labeled pictures of the airplane', alt: fbAlt,
   onShow: () => { document.body.classList.add('no3d'); ui.hint.hidden = true; fbLayout(); requestAnimationFrame(fbLayout); } });
 addEventListener('resize', fbLayout);
 

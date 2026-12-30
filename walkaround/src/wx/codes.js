@@ -98,7 +98,7 @@ export function parseMetar(raw, ref) {
   if ((m = /^A(\d{4})$/.exec(parts[i] || ''))) { out.alt = +m[1] / 100; push(parts[i], 'alt', 'Altimeter', `Altimeter setting ${out.alt.toFixed(2)} inches of mercury.`, { alt: out.alt }); i++; }
   if (parts[i] === 'RMK') { const rest = parts.slice(i).join(' '); out.rmk = rest; const bits = [];
     if (/\bAO2\b/.test(rest)) bits.push('AO2: an automated station that can tell rain from snow.'); if (/\bAO1\b/.test(rest)) bits.push('AO1: an automated station without a precipitation sensor.');
-    if (/PRESRR/.test(rest)) bits.push('PRESRR: pressure rising rapidly.'); { const DIRS = { N: 'north', NE: 'north-east', E: 'east', SE: 'south-east', S: 'south', SW: 'south-west', W: 'west', NW: 'north-west' }; let q;
+    if (/PRESRR/.test(rest)) bits.push('PRESRR: pressure rising rapidly.'); { const DIRS = { N: 'north', NE: 'northeast', E: 'east', SE: 'southeast', S: 'south', SW: 'southwest', W: 'west', NW: 'northwest' }; let q;
       if ((q = /\bLTG DSNT (N|NE|E|SE|S|SW|W|NW)\b/.exec(rest))) bits.push(`LTG DSNT ${q[1]}: lightning seen in the distance (beyond 10 miles) to the ${DIRS[q[1]]}.`);
       if ((q = /\bTCU (N|NE|E|SE|S|SW|W|NW)\b/.exec(rest))) bits.push(`TCU ${q[1]}: towering cumulus to the ${DIRS[q[1]]}.`);
       if ((q = /\bCB (N|NE|E|SE|S|SW|W|NW)(?: MOV (N|NE|E|SE|S|SW|W|NW))?\b/.exec(rest))) bits.push(`CB ${q[1]}${q[2] ? ' MOV ' + q[2] : ''}: a cumulonimbus (thunderstorm cloud) to the ${DIRS[q[1]]}${q[2] ? ', moving ' + DIRS[q[2]] : ''}.`); } if (/PRESFR/.test(rest)) bits.push('PRESFR: pressure falling rapidly.');
@@ -120,7 +120,7 @@ export function parseTaf(raw, ref) {
     out.lines.push(ln); const parts = ln.split(/\s+/); let i = 0;
     for (; i < parts.length; i++) {
       const p = parts[i]; let m;
-      if (p === 'TAF' || p === 'AMD' || p === 'COR') { g = null; push(p, 'type', 'Type', p === 'TAF' ? 'Terminal aerodrome forecast: what is expected within 5 statute miles of the centre of the airport’s runways.' : p === 'AMD' ? 'An amended forecast. It replaces the earlier one at once.' : 'A corrected forecast.'); continue; }
+      if (p === 'TAF' || p === 'AMD' || p === 'COR') { g = null; push(p, 'type', 'Type', p === 'TAF' ? 'Terminal aerodrome forecast: what is expected within 5 statute miles of the center of the airport’s runways.' : p === 'AMD' ? 'An amended forecast. It replaces the earlier one at once.' : 'A corrected forecast.'); continue; }
       if (!out.station && /^[A-Z][A-Z0-9]{3}$/.test(p)) { out.station = p; push(p, 'station', 'Station', `The airport the forecast is for: ${p}.`); continue; }
       if (!out.issued && (m = /^(\d{2})(\d{2})(\d{2})Z$/.exec(p))) { out.issued = stamp(ref, +m[1], +m[2], +m[3]); push(p, 'issued', 'Issue time', `Written on day ${+m[1]} at ${m[2]}${m[3]} UTC. The forecast is older than its valid period.`, { t: out.issued }); continue; }
       if (out.from == null && (m = /^(\d{2})(\d{2})\/(\d{2})(\d{2})$/.exec(p))) { [out.from, out.to] = period(+m[1], +m[2], +m[3], +m[4]); open('BASE', out.from, out.to); push(p, 'valid', 'Valid period', `Valid from ${m[2]}00 UTC on day ${+m[1]} to ${m[4]}00 UTC on day ${+m[3]}.`, { from: out.from, to: out.to }); continue; }

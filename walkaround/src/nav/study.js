@@ -196,7 +196,7 @@ export function createStudy(ctx) {
   const unitsIn = (h) => esc(h).replace(/&lt;span class=&quot;(unit[\w -]*)&quot; title=&quot;([\w ]*)&quot;&gt;([^&]*)&lt;\/span&gt;/g, '<span class="$1" title="$2">$3</span>');
   // the first step of a part: its name, and what it teaches behind a line to open, so that the question stands on the first screen
   const introOf = (P) => `<h2 tabindex="-1">${esc(P.title)}</h2><details class="intro"><summary>What you will learn (${P.minutes} min)</summary><p class="goal">${esc(P.goal)}</p>${skillsOf(P)}</details>`;
-  const skillsOf = (P) => (P.skills ? `<p class="skills"><span class="muted">You will practise:</span> ${P.skills.map((k) => `<span class="sk">${esc(k)}</span>`).join('')}</p>` : '');
+  const skillsOf = (P) => (P.skills ? `<p class="skills"><span class="muted">You will practice:</span> ${P.skills.map((k) => `<span class="sk">${esc(k)}</span>`).join('')}</p>` : '');
   const UNIT = { T: ['°T', 'u-t'], M: ['°M', 'u-m'], C: ['°C', 'u-c'], '°': ['°', 'u-deg'], kt: ['kt', 'u-kt'], min: ['min', 'u-min'], gal: ['gal', 'u-gal'], NM: ['NM', 'u-nm'] };
   const unitTxt = (u) => (UNIT[u] || [u])[0], unitCls = (u) => (UNIT[u] || [, ''])[1];
   // a look's short questions: tap an answer, see why at once (saved, so a look comes back answered)

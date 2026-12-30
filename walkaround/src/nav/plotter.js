@@ -169,7 +169,7 @@ export function createPlotter(chart, { tools = null } = {}) {
     const m = nearestMeridian(st.hole), [la, lo] = toLatLon(st.hole[0], st.hole[1]);
     const a = alphaAt(), onScale = a > 0 && a < 180;
     return `Hole at ${fmtLat(la)}, ${fmtLon(lo)}. ${m.dist < 0.3 ? `On the ${fmtMer(m.lon)} meridian.` : `${m.dist.toFixed(1)} NM from the ${fmtMer(m.lon)} meridian.`} Edge points ${d3(st.brg)} on the chart grid.`
-      + (m.dist < 0.3 ? (onScale ? ` The meridian north of the hole crosses the scale at ${d3(a)} on the outer row and ${d3(a + 180)} on the inner row.` : ' The meridian north of the hole runs into the ruler, not the scale: turn the plotter round.') : '');
+      + (m.dist < 0.3 ? (onScale ? ` The meridian north of the hole crosses the scale at ${d3(a)} on the outer row and ${d3(a + 180)} on the inner row.` : ' The meridian north of the hole runs into the ruler, not the scale: turn the plotter around.') : '');
   }
   const fmtMer = (lon) => { const a = Math.abs(lon), d = Math.floor(a + 1e-9), mm = Math.round((a - d) * 60); return `${d}°${String(mm).padStart(2, '0')}′${lon < 0 ? 'W' : 'E'}`; };
 
@@ -201,7 +201,7 @@ export function judge({ tc, nm }, L, A, { dirWord = null } = {}) {
     if (angDiff(tc, L.recip) <= 2.5) notes.push({ kind: 'reciprocal', say: `You read the reciprocal: ${d3(tc)}° instead of ${d3(L.tc)}°. Both numbers sit where the meridian crosses the scale. Read the row whose arrow points the way you fly (${way}).` });
     else if (angDiff(tc, L.mc) <= 1.5) notes.push({ kind: 'magnetic', say: `${d3(tc)}° is the magnetic course: the true course plus the 10° West variation. The plotter measures from a meridian, which points to true north, so it reads ${d3(L.tc)}°T. Variation comes in Part 2.` });
     else if (angDiff(tc, L.tc + 90) <= 3 || angDiff(tc, L.tc - 90) <= 3) notes.push({ kind: 'parallel', say: `${d3(tc)}° is 90° off. That happens when the hole sits on a parallel (an east-west line) instead of a meridian. Put the hole on a meridian, the line that runs north and south.` });
-    else if (angDiff(tc, 360 - L.tc) <= 3 || angDiff(tc, 180 - L.tc) <= 3) notes.push({ kind: 'direction', say: `${d3(tc)}° looks like the angle counted the wrong way round. Directions are counted clockwise from north: north 360°, east 090°, south 180°, west 270°.` });
+    else if (angDiff(tc, 360 - L.tc) <= 3 || angDiff(tc, 180 - L.tc) <= 3) notes.push({ kind: 'direction', say: `${d3(tc)}° looks like the angle counted the wrong way around. Directions are counted clockwise from north: north 360°, east 090°, south 180°, west 270°.` });
   }
   if (A && A.open && (!tcOk || !nmOk)) {
     if (!A.edgeOn && A.angleOff > 1.0) notes.push({ kind: 'edge', say: `The plotter's edge is ${A.angleOff.toFixed(1)}° off the course line. Lay the edge right along the line first.` });
@@ -211,11 +211,11 @@ export function judge({ tc, nm }, L, A, { dirWord = null } = {}) {
   }
   if (nm != null && !nmOk) {
     if (Math.abs(nm - L.sm) <= 0.7) notes.push({ kind: 'sm', say: `${fmt1(nm)} is the statute-mile scale: ${fmt1(L.sm)} SM. In nautical miles the leg is ${fmt1(L.nm)} NM. Use the edge marked NAUTICAL MILES.` });
-    else if (Math.abs(nm - L.nm * 1.852) <= 1) notes.push({ kind: 'km', say: `${fmt1(nm)} looks like kilometres. Use the nautical-mile edge.` });
+    else if (Math.abs(nm - L.nm * 1.852) <= 1) notes.push({ kind: 'km', say: `${fmt1(nm)} looks like kilometers. Use the nautical-mile edge.` });
     else if (Math.abs(nm - L.nm / 2) <= 0.6) notes.push({ kind: 'half', say: `${fmt1(nm)} NM is about half the leg. Lay zero on the center of one airport and read at the center of the other.` });
   }
   return { tcRight: tc == null ? null : tcOk, nmRight: nm == null ? null : nmOk, notes };
 }
 const fmt1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
-const compass = (d) => ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(norm(d) / 45) % 8];
+const compass = (d) => ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round(norm(d) / 45) % 8];
 export { d3, angDiff };

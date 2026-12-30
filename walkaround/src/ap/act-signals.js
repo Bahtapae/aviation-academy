@@ -29,7 +29,7 @@ function show(L, pose, i) {
 // what does this light mean here? The choices are every meaning for where you are (ground or flight).
 async function askSig(L, title, pose, i, context) {
   const air = (pose.z || 0) > 3, M = air ? AIR : GROUND, W = air ? AIR_WHY : GROUND_WHY, where = air ? 'in flight' : 'on the ground', idx = M.map((m, k) => k).filter((k) => M[k]); show(L, pose, i);
-  const ch = idx.map((k) => [M[k], k === i ? W[k] : `${where.replace(/^./, (x) => x.toUpperCase())}, the ${SIG[k].name} light means “${M[k]}”.${L.own ? '' : ' Look at the light again: its colour, and whether it is steady or flashing.'}`]);
+  const ch = idx.map((k) => [M[k], k === i ? W[k] : `${where.replace(/^./, (x) => x.toUpperCase())}, the ${SIG[k].name} light means “${M[k]}”.${L.own ? '' : ' Look at the light again: its color, and whether it is steady or flashing.'}`]);
   await L.ask(title, `<p>${context}</p><p>You are <b>${where}</b>, so each answer below is what a light means ${where}. Look at the light under the “Tower” label in the view.</p><p class="do">What does this light mean ${where}?</p><details class="small"><summary>Cannot see the light? Read it instead</summary><p>The light is <b>${SIG[i].name}</b>.</p></details>`, ch, idx.indexOf(i));
 }
 
@@ -41,7 +41,7 @@ export default {
     '<b>Steady red:</b> stop, or give way and keep circling. <b>Flashing red:</b> get off the runway, or do not land here.',
     '<b>Flashing white</b> (ground only): go back to where you started. <b>Alternating red and green:</b> extreme caution.',
     'Show that you saw it: by day rock your wings in flight, or move the ailerons or rudder on the ground. At night, blink your landing or navigation lights.'],
-  src: '14 CFR 91.125 (ATC light signals); AIM 4-3-13 and table 4-3-1 (traffic control light signals), 4-2-13 (radio failure at a towered airport, acknowledging signals). The airport is fictional; the light is drawn larger than life and the view is zoomed in, so that its colour can be read on a screen.',
+  src: '14 CFR 91.125 (ATC light signals); AIM 4-3-13 and table 4-3-1 (traffic control light signals), 4-2-13 (radio failure at a towered airport, acknowledging signals). The airport is fictional; the light is drawn larger than life and the view is zoomed in, so that its color can be read on a screen.',
   parts: [
     { k: 'look', done: 'You saw three signals on the ground and the whole table of six.', async run(L) {
       const { c, S } = L; L.pose(G1); c.banner('ON THE GROUND', 'gnd'); L.lookAt(TWR); c.setZoom(true, 30); c.setMarks([{ x: TWR.x, y: TWR.y, z: 36, text: 'Tower' }]);

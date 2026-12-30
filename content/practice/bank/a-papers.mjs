@@ -40,7 +40,7 @@ export default { id: 'papers', name: 'Pilot and airplane papers', slots: [
       s: 'cfr_61.113', e: 'is operated with no more than 6 passengers on board' },
     { acs: 'I.A.K3', v: 'bc-2-v5', q: 'Your medical certificate is valid for one more year. Last week you broke your wrist, and you take a strong pain medicine. May you act as pilot in command today?',
       c: ['No, not while the injury or the medicine goes against the medical rules.', 'Yes, because the medical certificate has not expired yet.', 'Yes, if a passenger can help you with the controls and the radio.'],
-      w: ['A valid certificate is not enough. You must also be fit now.', 'The date on the certificate does not count when you know of a problem.', 'A helpful passenger does not change the rule.'],
+      w: ['A valid certificate is not enough. You must also be fit now.', 'The date on the certificate does not help when you know of a problem.', 'A helpful passenger does not change the rule.'],
       s: 'cfr_61.53', e: 'Knows or has reason to know of any medical condition that would make the person unable to meet the requirements for the medical certificate' },
   ] },
   { id: 'a3', name: 'Staying allowed to fly', acs: 'I.A.K1', v: 'bc-3-v3', q: [
@@ -123,7 +123,7 @@ export default { id: 'papers', name: 'Pilot and airplane papers', slots: [
       w: ['Helping people comes first. You may also move it to protect the public, or the wreckage itself.', 'That alone is not one of the three reasons in the rule.', 'Pictures are fine, but leave everything where it is.'],
       s: 'cfr_830.10', e: 'To remove persons injured or trapped' },
     { v: 'bc-6-v1', q: 'While taxiing, the propeller hits a wooden fence and bends. No one is hurt. For the NTSB’s rule, is this substantial damage?',
-      c: ['No, ground damage to propeller blades does not count.', 'Yes, because the propeller must be replaced.', 'Yes, every damage above $25,000 counts.'],
+      c: ['No, ground damage to propeller blades does not count.', 'Yes, because the propeller must be replaced.', 'Yes, any damage above $25,000 counts.'],
       w: ['The rule lists it among the things that are not substantial damage.', 'The cost or the replacement does not decide it. The list in the rule does.', 'The $25,000 is about damage to other people’s property, not to the airplane.'],
       s: 'cfr_830.2', e: 'ground damage to rotor or propeller blades' },
     { v: 'bc-6-v2', q: 'An airplane has not arrived, and its owner believes that it had an accident. What does the owner have to do?',

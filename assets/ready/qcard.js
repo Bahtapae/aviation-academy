@@ -4,7 +4,12 @@
 // questions, the scoring and the saved progress stay the page's own. The same words everywhere: WORDS.
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const WORDS = { wait: 'Not finished yet.', right: 'Right.', wrong: 'Not quite.', check: 'Check', next: 'Next question', last: 'See your result', stop: 'Stop for now' };
-export const TODO = { one: 'Pick one answer.', many: 'Pick every answer that is right, then press Check.', number: 'Type the number, then press Check.', order: 'Click them in the right order.', plane: 'Click the part on the airplane, or pick its letter here.', say: 'Say your answer out loud first.' };
+export const TODO = { one: 'Pick one answer.', end: 'Pick the words that finish the sentence.', many: 'Pick every answer that is right, then press Check.', number: 'Type the number, then press Check.', order: 'Click them in the right order.', plane: 'Click the part on the airplane, or pick its letter here.', say: 'Say your answer out loud first.' };
+// Many real FAA questions are a sentence without its end ("When you see a red light, you should"). The card shows that:
+// three dots after it, and "Pick the words that finish the sentence."
+export const open = (q) => !/[?.!:]["”’)]*$/.test(String(q).replace(/<[^>]*>/g, '').trim());
+export const stem = (q) => (open(q) && !/…$/.test(q) ? `${String(q).trim()}…` : q);
+export const one = (q) => (open(q) ? TODO.end : TODO.one);
 export const LETTERS = 'ABCDEFGH';
 const I = { hand: '<path d="M8 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.2a1.5 1.5 0 0 1 3 0V10m0-.6a1.5 1.5 0 0 1 3 0V14c0 3-2 5-5 5h-1.2c-1.6 0-2.7-.7-3.6-2L4.6 13.2c-.9-1.4 1-2.7 2.1-1.5L8 13"/>',
   ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', no: '<path d="M7 7l10 10M17 7 7 17"/>', book: '<path d="M5 5.5h5a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H5zM19 5.5h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z"/>' };
@@ -26,7 +31,7 @@ export function situation(facts, { title = 'The situation', html = false } = {})
 const whole = (h) => ['b', 'i', 'span'].every((t) => (h.match(new RegExp(`<${t}[ >]`, 'g')) || []).length === (h.match(new RegExp(`</${t}>`, 'g')) || []).length);
 export function split(h) {
   h = String(h).trim(); const n = /^(.*\?) \(([^()]*\d[^()]{20,})\)$/.exec(h); if (n) return [n[2], n[1]];   // the numbers in brackets after the question
-  const i = Math.max(h.lastIndexOf('. '), h.lastIndexOf('.” ') + 1); if (!/\?$/.test(h) || i < 1) return ['', h];
+  const i = Math.max(h.lastIndexOf('. '), h.lastIndexOf('.” ') + 1); if (!(/\?$/.test(h) || open(h)) || i < 1 || /\b(Ft|St|Mt|No)$/.test(h.slice(0, i))) return ['', h];   // "Dallas-Ft. Worth" is no end of a sentence
   const a = h.slice(0, i + 1), b = h.slice(i + 2).trim(); return whole(a) && whole(b) ? [a, b] : ['', h];
 }
 export const ask = (q, { id = 'qtext', html = false, tag = 'h2' } = {}) => `<${tag} class="qc-q"${id ? ` id="${id}"` : ''} tabindex="-1">${html ? q : esc(q)}</${tag}>`;

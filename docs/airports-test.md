@@ -22,7 +22,7 @@ Written by check-ap.mjs from src/ap/bank.js. All 1049 checks passed.
 | AR-SGN-02 | choice | Which sign says where you are | Panel 2: the black A with a yellow border | AIM 2-3-9 (location signs) and 2-3-10 (direction signs) |
 | AR-SGN-03 | choice | The PAPI | You are a little below the approach path | FAA Order JO 6850.2C, Figure 5-2 (PAPI visual cues); AIM 2-1-2 (visual glideslope indicators) |
 | AR-SGN-04 | choice | Solid or dashed | The solid lines, on your side | AIM 2-3-5 (holding position markings) |
-| AR-SGN-05 | choice | Dashes beside the centreline | A runway holding position is just ahead | AIM 2-3-4 (enhanced taxiway centerline) |
+| AR-SGN-05 | choice | Dashes beside the centerline | A runway holding position is just ahead | AIM 2-3-4 (enhanced taxiway centerline) |
 | AR-SGN-06 | choice | The ramp edge | The dashed line: past it is the movement area, where Ground controls the traffic | AIM 2-3-6 (non-movement area boundary markings); 14 CFR 91.129(i) |
 | AR-SGN-07 | choice | Blue lights | A taxiway | AIM 2-1-10 (taxiway edge lights) and 2-1-4 (runway edge lights) |
 | AR-SGN-08 | choice | Flashing yellow | A runway holding position is here: a runway is just ahead | AIM 2-1-10 (runway guard lights; stop bar lights) |
@@ -74,14 +74,14 @@ Written by check-ap.mjs from src/ap/bank.js. All 1049 checks passed.
 
 | ID | Kind | Title | Answer | Source |
 |---|---|---|---|---|
-| AR-NT-01 | board | Joining the pattern | You join on a 45-degree line toward the middle of the downwind leg, at pattern altitude. With right traffic for runway 33, that leg is north-east of the runway. | AC 90-66C 11.3 (45-degree entry abeam the midpoint of the runway); Cedar Flats entry (RWY 33 right traffic) |
+| AR-NT-01 | board | Joining the pattern | You join on a 45-degree line toward the middle of the downwind leg, at pattern altitude. With right traffic for runway 33, that leg is northeast of the runway. | AC 90-66C 11.3 (45-degree entry abeam the midpoint of the runway); Cedar Flats entry (RWY 33 right traffic) |
 | AR-NT-02 | choice | Pattern altitude | 2,480 ft: 1,000 ft above the airport | AC 90-66C Appendix A (pattern altitude); Cedar Flats entry |
 | AR-NT-03 | choice | When to start announcing | About 10 miles out | AC 90-66C 10.4.1; AIM 4-1-9 |
 | AR-NT-04 | choice | Entering downwind | “Cedar Flats traffic, Cessna One Seven Two Alpha Victor, on the forty-five, entering right downwind runway three three, Cedar Flats.” | AC 90-66C 9.8.1 (airport name at the start and end; the runway number, not “active runway”); Cedar Flats entry |
 | AR-NT-05 | choice | Asking who is around | No: AC 90-66C says not to use it. Listen, and announce yourself instead | AC 90-66C 9.8.1 (note) |
 | AR-NT-06 | choice | Which way the pattern turns | The traffic pattern indicators on the segmented circle | AC 90-66C 8.2 and 8.2.1.1 (segmented circle, Chart Supplement); 14 CFR 91.126(b) |
 | AR-NT-07 | choice | A quiet frequency | Not necessarily: radios are not required here, so keep looking | AC 90-66C 9.10 and 9.12.2 (see and avoid; radios not required); AIM 4-1-9 |
-| AR-NT-08 | board | Where is the Skyhawk? | The Skyhawk is turning onto right base for runway 33: south-east of the runway, flying across toward the runway’s line before it turns final. | AC 90-66C 9.11.2 (calls on downwind, base and final); AIM 4-1-9; Cedar Flats entry (RWY 33 right traffic) |
+| AR-NT-08 | board | Where is the Skyhawk? | The Skyhawk is turning onto right base for runway 33: southeast of the runway, flying across toward the runway’s line before it turns final. | AC 90-66C 9.11.2 (calls on downwind, base and final); AIM 4-1-9; Cedar Flats entry (RWY 33 right traffic) |
 
 ## UNC: Uncertain instructions, communication failures, and light signals (4)
 
@@ -96,6 +96,6 @@ Written by check-ap.mjs from src/ap/bank.js. All 1049 checks passed.
 
 | ID | Kind | Title | Answer | Source |
 |---|---|---|---|---|
-| AR-INT-01 | trace | From the T-hangars | South on Charlie and across runway 27 (cleared at Charlie), round the bend and east to Alpha, then north on Alpha to the bar before runway 27 again: there you hold short. | AIM 4-3-18; FAA Order JO 7110.65 3-7-2 (a crossing clearance for each runway the route crosses) |
+| AR-INT-01 | trace | From the T-hangars | South on Charlie and across runway 27 (cleared at Charlie), around the bend and east to Alpha, then north on Alpha to the bar before runway 27 again: there you hold short. | AIM 4-3-18; FAA Order JO 7110.65 3-7-2 (a crossing clearance for each runway the route crosses) |
 | AR-INT-02 | choice | Coming back at night | On 118.3: key the microphone 7 times within 5 seconds to light the runway, and announce your position and intentions | Aviationary Field entry (pilot-controlled lighting, CTAF); AIM 2-1-8 (pilot control of airport lighting), 4-1-9 |
-| AR-INT-03 | choice | Planning the arrival | Runway 15, left traffic: announce at 10 miles, then join on the 45 to the left downwind, north-east of the runway, at 2,480 ft | Cedar Flats entry; AC 90-66C 10.4.1, 11.3, Appendix A |
+| AR-INT-03 | choice | Planning the arrival | Runway 15, left traffic: announce at 10 miles, then join on the 45 to the left downwind, northeast of the runway, at 2,480 ft | Cedar Flats entry; AC 90-66C 10.4.1, 11.3, Appendix A |

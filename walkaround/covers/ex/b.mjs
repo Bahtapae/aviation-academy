@@ -1,0 +1,2 @@
+import { createRequire } from 'module'; const r = createRequire('/home/user/aviation-academy/walkaround/package.json'); const es = r('esbuild');
+await es.build({ entryPoints: ['/root/bl/ex/ex.js'], bundle: true, outfile: '/root/bl/ex/out.js', format: 'iife', alias: { '@d': '/home/user/aviation-academy/walkaround/src/plan/demo', '@s': '/home/user/aviation-academy/walkaround/src' }, nodePaths: ['/home/user/aviation-academy/walkaround/node_modules'], loader: { '.css': 'text' }, logLevel: 'error' });

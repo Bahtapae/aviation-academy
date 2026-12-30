@@ -1,0 +1,4 @@
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS, KHRDracoMeshCompression } from '@gltf-transform/extensions'; import draco3d from 'draco3dgltf'; import fs from 'fs'; import path from 'path';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await draco3d.createDecoderModule() });
+fs.mkdirSync('../glb', { recursive: true }); const R = '/home/user/aviation-academy/walkaround/models/';
+for (const f of ['c172s.glb', 'c172s-loading.glb', 'ap/kxyz.glb', 'ap/kxyw.glb', 'wx/wx-storm.glb', 'wx/wx-cloud.glb', 'wx/wx-mtn.glb', 'wx/wx-world.glb', 'ty/landmarks.glb']) { const d = await io.read(R + f); d.getRoot().listExtensionsUsed().filter((e) => e.extensionName === 'KHR_draco_mesh_compression').forEach((e) => e.dispose()); await io.write('../glb/' + path.basename(f), d); console.log(f, fs.statSync('../glb/' + path.basename(f)).size); }

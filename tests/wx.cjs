@@ -172,7 +172,7 @@ async function doStep(p, h, L, si, name, wrongFirst) {
       const id = order1[i], q = bank.find((x) => x.id === id), e0 = errs.length; seenTypes.add(q.type);
       await p.waitForFunction((i) => __wx.state().run && __wx.state().run.i === i && __wx.V.q, i, { timeout: 60000 }); await h.settle(450);
       const shown = await p.evaluate(() => ({ stem: document.querySelector('.qc-q').textContent, n: document.querySelector('.qc-n').textContent, marks: document.querySelectorAll(':is(#dock, .inrep) :is(.ev, .right, .wrong, .on)').length, say: document.querySelectorAll(':is(#dock, .inrep) .tk.say').length, veil: !document.querySelector('#veil').hidden, decode: (document.querySelector('#decode') || {}).textContent || '', next: document.querySelector('.qc-foot').hidden }));
-      if (shown.stem !== q.stem) bad.push(`${id}: wrong stem on the page`);
+      if (shown.stem !== q.stem + (/[?.!:]$/.test(q.stem) ? '' : '…')) bad.push(`${id}: wrong stem on the page`);
       if (shown.marks || shown.decode) bad.push(`${id}: teaching highlights are showing before the answer`);
       if (!shown.next) bad.push(`${id}: the orange button shows before anything is answered`);
       if (q.sc && shown.veil) bad.push(`${id}: its view is hidden`);

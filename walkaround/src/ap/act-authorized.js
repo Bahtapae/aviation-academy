@@ -12,7 +12,7 @@ const WORDS = tbl([
   ['“Taxi via …”', 'Taxi that route. Stop before every runway on the way until you are cleared to cross it.'],
   ['“Cross runway two seven”', 'Cross that one runway, at the place named. Nothing more.'],
   ['“Contact Tower, one one eight point three”', 'Change frequency and call. It allows no movement at all.'],
-  ['“Line up and wait”', 'Taxi onto the runway, line up on its centreline, and wait. It is not a takeoff clearance.'],
+  ['“Line up and wait”', 'Taxi onto the runway, line up on its centerline, and wait. It is not a takeoff clearance.'],
   ['“Cleared for takeoff”', 'Take off, on the runway named.'],
   ['“Number two, follow …”', 'Your place in the line to land. It is not a landing clearance.'],
   ['“Cleared to land”', 'Land, on the runway named.']], ['The words', 'What they allow']);
@@ -60,7 +60,7 @@ export default {
       L.sub('Case 3 of 3'); await L.hear(T.tLuaw);
       await L.ask('Tower’s answer', `<p>You are still at the hold line on A5. Tower answered your call:</p>${q(T.tLuaw)}<p class="do">What do you do now?</p>`, [['Stay behind the hold line until Tower calls again', 'You are allowed to move: “line up and wait” tells you to taxi onto the runway and line up.'], ['Line up on runway 18 and wait there', 'You taxi onto the runway and line up on its centreline. You do not start the takeoff: “line up and wait” is not a takeoff clearance.'], ['Line up on runway 18 and start the takeoff', 'Tower said “wait”. Another airplane may be crossing or landing. Only “cleared for takeoff” lets you go.']], 1, { then: () => L.me(T.mRbLuaw) });
       L.say('Lining up…', '<p>You taxi past the hold line onto runway 18 and line up. Then you wait.</p>'); await L.move(LINEUP, 0, LINEUP.L, 5);
-      await L.info('Lined up and waiting', '<p>You are on runway 18, on its centreline, facing south. You stay here until you hear your call sign with <b>“cleared for takeoff”</b>.</p>', 'Finish'); dg.zoom(null);
+      await L.info('Lined up and waiting', '<p>You are on runway 18, on its centerline, facing south. You stay here until you hear your call sign with <b>“cleared for takeoff”</b>.</p>', 'Finish'); dg.zoom(null);
     } },
     { k: 'own', lead: 'On the runway and in the pattern: is each clearance yours? No hints until you answer.', done: 'You held for a takeoff clearance that was not yours, and for a landing clearance that had not come yet.', async run(L) {
       const { c, S, dg, radio } = L; radio.preset({ com1: { act: 118300, sby: 121700 }, com2: { act: 125650, sby: 121500 }, rx: { com1: true, com2: false }, mic: 'com1' });

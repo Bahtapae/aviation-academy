@@ -187,14 +187,14 @@ export async function preview(c) {
   show({ step: stepNow('Holding short'), title: 'Who was that for?', html: `<p>While you hold short, Ground says:</p><p class="quote">“${esc(textOf(LINES.g3))}”</p><p class="do">What do you do now?</p>`, choices: [{ t: 'Cross runway 27 now: that clearance is yours' }, { t: 'Keep holding short: that clearance is not yours' }, { t: 'Keep holding short and ask Ground to verify' }], correct: 1 });
   { const a = await wait();
     if (a.choice === 0) {
-      record('Recognised a clearance for a similar call sign', false, 'took the other airplane’s clearance');
+      record('Recognized a clearance for a similar call sign', false, 'took the other airplane’s clearance');
       fb('<b>Not this one.</b> Listen to the call sign: “One <b>Two Seven</b> Alpha Victor”. Yours is “One <b>Seven Two</b> Alpha Victor”. You would have crossed a runway without a clearance, at the same time as the other airplane. The airplane cleared is the one holding at Charlie, on your left.', 'no');
       await radio.transmit(LINES.gStop); S.look(-88, -2); await c.replay(LINES.g3, ['cs']);
     } else if (a.choice === 2) {
-      record('Recognised a clearance for a similar call sign', true, 'asked to verify');
+      record('Recognized a clearance for a similar call sign', true, 'asked to verify');
       fb('<b>Correct.</b> When in doubt, stay where you are and ask. AIM 4-2-4 gives the words: “VERIFY CLEARANCE FOR (your complete call sign)”.', 'ok');
       const v = myLine(`Aviationary Ground, ${ME.cs}, verify clearance for ${ME.cs}`, radio.micFreq()); await radio.talk(v); await radio.transmit(LINES.gVerify);
-    } else { record('Recognised a clearance for a similar call sign', true); fb('<b>Correct.</b> The call sign was One <b>Two Seven</b> Alpha Victor: the Cessna holding at Charlie, on your left. Yours is One <b>Seven Two</b>, so you keep holding.', 'ok'); S.look(-88, -2); }
+    } else { record('Recognized a clearance for a similar call sign', true); fb('<b>Correct.</b> The call sign was One <b>Two Seven</b> Alpha Victor: the Cessna holding at Charlie, on your left. Yours is One <b>Seven Two</b>, so you keep holding.', 'ok'); S.look(-88, -2); }
     await cont(); }
   await radio.transmit(LINES.o3); othGo(DO.end, 6); await sleep(1500);
   show({ step: stepNow('Holding short'), title: 'Watch the other Cessna cross', html: '<p>On your left, at Charlie, the other Cessna (N127AV) crosses runway 9-27. You are still holding short.</p>' });

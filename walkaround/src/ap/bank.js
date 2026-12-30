@@ -26,22 +26,22 @@ export const CATS = {
 
 // what each question practises, and the Study exercise that practises it (linked from the result)
 export const SKILLS = {
-  chart: { name: 'Reading the airport entry and the diagram', act: 'locate', part: 2, good: 'You found what you needed in the airport entry and on the diagram.', work: 'Practise reading the airport entry and the diagram before you move.' },
-  orient: { name: 'Finding yourself on the airport', act: 'locate', part: 3, good: 'You worked out where you were from the signs and the diagram.', work: 'Practise using a sign, your heading and the diagram to find where you are.' },
-  signs: { name: 'Signs and pavement markings', act: 'windshield', part: 2, good: 'You read the signs and the paint correctly.', work: 'Practise telling location, direction and holding position signs apart, and reading the hold lines.' },
-  lights: { name: 'Airport lights and the PAPI', act: 'night', part: 2, good: 'You read the airport lights correctly.', work: 'Practise reading the lights at dusk: taxiway, runway, guard lights and the PAPI.' },
-  radio: { name: 'Setting up the radios', act: 'call', part: 1, good: 'You worked out why the radios did what they did.', work: 'Practise the radio panel: ACTIVE and STANDBY, MIC and LISTEN.' },
-  calls: { name: 'Making calls', act: 'call', part: 2, good: 'Your calls had what they need, in the right words.', work: 'Practise building a first call: who you call, who you are, where you are, what you want.' },
-  restrict: { name: 'Hold-short instructions and readbacks', act: 'clearance', part: 3, good: 'You picked out the restrictions and where to stop.', work: 'Practise picking out the restriction in a taxi clearance, especially when the route changes.' },
-  authority: { name: 'What each instruction allows', act: 'authorized', part: 2, good: 'You kept each instruction to exactly what it allows.', work: 'Practise what each instruction allows: taxi, cross, contact Tower, line up and wait, takeoff, landing.' },
-  addressee: { name: 'Whose clearance it is', act: 'authorized', part: 3, good: 'You recognised which calls were yours.', work: 'Practise checking the call sign before you act on a clearance.' },
-  traffic: { name: 'Building a traffic picture', act: 'traffic', part: 2, good: 'You placed the traffic from the calls and kept looking.', work: 'Practise placing airplanes from their calls, and looking for the ones that do not call.' },
-  pattern: { name: 'Non-towered arrivals and calls', act: 'nontowered', part: 2, good: 'You picked the runway, the pattern side and the calls correctly.', work: 'Practise the non-towered arrival: weather, runway, pattern side, the 45-degree entry and the calls.' },
-  unclear: { name: 'When something is unclear or the radio fails', act: 'unclear', part: 3, good: 'You asked when something was unclear.', work: 'Practise what to do with a clipped call, a doubtful clearance or a failed radio.' },
-  wrongrwy: { name: 'Staying off the wrong runway', act: 'runway', part: 2, good: 'You checked the runway before you used it.', work: 'Practise the three checks before power, and telling a runway from the taxiway beside it.' },
-  lahso: { name: 'Land and hold short', act: 'lahso', part: 2, good: 'You knew when to accept land and hold short, and when not.', work: 'Practise when to say yes to land and hold short, when to say “unable”, and what to do if it does not work.' },
-  wet: { name: 'Wet runways', act: 'wet', part: 2, good: 'You knew how to land and brake on water.', work: 'Practise what to do when the brakes do nothing on a wet runway.' },
-  signals: { name: 'Light signals', act: 'signals', part: 2, good: 'You read the light signals for where you were.', work: 'Practise the light signals, on the ground and in flight.' },
+  chart: { name: 'Reading the airport entry and the diagram', act: 'locate', part: 2, good: 'You found what you needed in the airport entry and on the diagram.', work: 'Practice reading the airport entry and the diagram before you move.' },
+  orient: { name: 'Finding yourself on the airport', act: 'locate', part: 3, good: 'You worked out where you were from the signs and the diagram.', work: 'Practice using a sign, your heading and the diagram to find where you are.' },
+  signs: { name: 'Signs and pavement markings', act: 'windshield', part: 2, good: 'You read the signs and the paint correctly.', work: 'Practice telling location, direction and holding position signs apart, and reading the hold lines.' },
+  lights: { name: 'Airport lights and the PAPI', act: 'night', part: 2, good: 'You read the airport lights correctly.', work: 'Practice reading the lights at dusk: taxiway, runway, guard lights and the PAPI.' },
+  radio: { name: 'Setting up the radios', act: 'call', part: 1, good: 'You worked out why the radios did what they did.', work: 'Practice the radio panel: ACTIVE and STANDBY, MIC and LISTEN.' },
+  calls: { name: 'Making calls', act: 'call', part: 2, good: 'Your calls had what they need, in the right words.', work: 'Practice building a first call: who you call, who you are, where you are, what you want.' },
+  restrict: { name: 'Hold-short instructions and readbacks', act: 'clearance', part: 3, good: 'You picked out the restrictions and where to stop.', work: 'Practice picking out the restriction in a taxi clearance, especially when the route changes.' },
+  authority: { name: 'What each instruction allows', act: 'authorized', part: 2, good: 'You kept each instruction to exactly what it allows.', work: 'Practice what each instruction allows: taxi, cross, contact Tower, line up and wait, takeoff, landing.' },
+  addressee: { name: 'Whose clearance it is', act: 'authorized', part: 3, good: 'You recognized which calls were yours.', work: 'Practice checking the call sign before you act on a clearance.' },
+  traffic: { name: 'Building a traffic picture', act: 'traffic', part: 2, good: 'You placed the traffic from the calls and kept looking.', work: 'Practice placing airplanes from their calls, and looking for the ones that do not call.' },
+  pattern: { name: 'Non-towered arrivals and calls', act: 'nontowered', part: 2, good: 'You picked the runway, the pattern side and the calls correctly.', work: 'Practice the non-towered arrival: weather, runway, pattern side, the 45-degree entry and the calls.' },
+  unclear: { name: 'When something is unclear or the radio fails', act: 'unclear', part: 3, good: 'You asked when something was unclear.', work: 'Practice what to do with a clipped call, a doubtful clearance or a failed radio.' },
+  wrongrwy: { name: 'Staying off the wrong runway', act: 'runway', part: 2, good: 'You checked the runway before you used it.', work: 'Practice the three checks before power, and telling a runway from the taxiway beside it.' },
+  lahso: { name: 'Land and hold short', act: 'lahso', part: 2, good: 'You knew when to accept land and hold short, and when not.', work: 'Practice when to say yes to land and hold short, when to say “unable”, and what to do if it does not work.' },
+  wet: { name: 'Wet runways', act: 'wet', part: 2, good: 'You knew how to land and brake on water.', work: 'Practice what to do when the brakes do nothing on a wet runway.' },
+  signals: { name: 'Light signals', act: 'signals', part: 2, good: 'You read the light signals for where you were.', work: 'Practice the light signals, on the ground and in flight.' },
 };
 
 // ---------------- shared scene pieces ----------------
@@ -93,7 +93,7 @@ export const BANK = [
     html: '<p>The view from outside shows the north end of runway 18. Its landing threshold is displaced: it starts 600 ft from the end of the pavement, at the white bar across the runway. White arrows are painted on the part before the bar.</p>',
     ask: 'May you use the part with the arrows for your takeoff roll?',
     choices: [['No: you must start your takeoff at the white bar', 'The bar is where landings toward the south begin. A takeoff may start before it.'], ['No: that part is only for taxiing', 'You may taxi on it, and you may also use it for takeoff.'], ['Yes: it may be used for takeoff', 'The part before a displaced threshold is available for takeoff in either direction. It gives you 600 ft more runway for the takeoff roll.'], ['Only for landing in this direction', 'Landings in this direction touch down beyond the bar. The arrowed part is for takeoffs, and for landing from the other direction.']], ans: 2,
-    ev: 'The arrows and the threshold bar, labelled in the view. AIM 2-3-3: the area before a displaced threshold is available for takeoff in either direction and for landing from the opposite direction.',
+    ev: 'The arrows and the threshold bar, labeled in the view. AIM 2-3-3: the area before a displaced threshold is available for takeoff in either direction and for landing from the opposite direction.',
     show(L, E) { E.marks([{ x: 0, y: 1341, z: 0.6, text: 'Threshold bar: landings toward the south start here' }, { x: 0, y: 1445, z: 0.6, text: 'Arrows: usable for your takeoff roll' }]); } },
 
   { id: 'AR-DIA-03', cat: 'DIA', title: 'HS 1 on the diagram', skill: 'chart', obj: 'PA.II.D.K6a', ap: 'KXYZ', tower: 'open',
@@ -139,7 +139,7 @@ export const BANK = [
     set(L) { seat(L, { x: -120, y: 895, hdg: 0 }, { x: -124, y: 962, z: 0.9 }, 30); },
     html: '<p>The view is zoomed in on the sign ahead, left of the taxiway: white numbers on red.</p>', ask: 'What does this sign tell you?',
     choices: [['You are on runway 9-27', 'A sign that says where you are is black with yellow letters.'], ['Runway 9-27 is just ahead: you may not pass it without a clearance', 'A red sign with white numbers is a holding position sign. The runway it names begins just beyond it.'], ['Taxiway 9-27 goes off from here', 'Taxiways are named with letters (A, C, A3). A direction sign is yellow with black letters and an arrow.'], ['Runway 9-27 is closed', 'A red sign does not mean closed. It marks where you stop before entering the runway.']], ans: 1,
-    ev: 'The red holding position sign, labelled in the view, beside the yellow holding position marking.',
+    ev: 'The red holding position sign, labeled in the view, beside the yellow holding position marking.',
     show(L, E) { E.marks([{ ...panel(L.S, 'Sign_Hold_A_9-27_S', '9-27', 1.3), text: 'Holding position sign: runway 9-27 ahead' }]); } },
 
   { id: 'AR-SGN-02', cat: 'SGN', title: 'Which sign says where you are', skill: 'signs', obj: 'PA.II.D.K3', ap: 'KXYZ', tower: 'open',
@@ -147,7 +147,7 @@ export const BANK = [
     set(L) { seat(L, { x: -120, y: 540, hdg: 0 }, panel(L.S, 'Sign_Array_A-north-at-C', 'A', 0.3), 16); L.c.setMarks([{ ...panel(L.S, 'Sign_Array_A-north-at-C', 'C'), text: '1', cls: 'num' }, { ...panel(L.S, 'Sign_Array_A-north-at-C', 'A'), text: '2', cls: 'num' }, { ...panel(L.S, 'Sign_Array_A-north-at-C', 'A3'), text: '3', cls: 'num' }]); },
     html: '<p>The view is zoomed in on the signs ahead, left of the taxiway. Each panel has a number over it.</p>', ask: 'Which panel tells you that you are already on Alpha?',
     choices: [['Panel 1: the yellow C with an arrow', 'A yellow panel with an arrow is a direction sign. It shows where another taxiway (Charlie) goes, not where you are.'], ['Panel 2: the black A with a yellow border', 'A black panel with a yellow letter is a location sign: it names the taxiway you are on.'], ['Panel 3: the yellow A3 with an arrow', 'That is a direction sign for the connector A3, which goes off to the right.'], ['None of them: the signs show only turns', 'An array at an intersection also has a location sign for the taxiway you are on.']], ans: 1,
-    ev: 'Each panel, labelled by its kind: the black location sign says where you are; the yellow direction signs say where the other taxiways go.',
+    ev: 'Each panel, labeled by its kind: the black location sign says where you are; the yellow direction signs say where the other taxiways go.',
     show(L, E) { const S = L.S; E.marks([{ ...panel(S, 'Sign_Array_A-north-at-C', 'C', 2.8), text: 'Direction: Charlie, to the left' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A', 2.0), text: 'Location: you are on A' }, { ...panel(S, 'Sign_Array_A-north-at-C', 'A3', 1.2), text: 'Direction: A3, to the right' }]); } },
 
   { id: 'AR-SGN-03', cat: 'SGN', title: 'The PAPI', skill: 'lights', obj: 'PA.III.B.S1', ap: 'KXYZ', tod: 'dusk', tower: 'open',
@@ -166,20 +166,20 @@ export const BANK = [
     ev: 'The view from outside: the airplane stopped behind the solid lines. AIM 2-3-5: the solid lines are always on the side where the aircraft must hold.',
     show(L, E) { L.pose({ x: -120, y: 960, hdg: 0 }); E.shot(HOLD_OUT); E.marks([{ x: -126, y: 962.4, z: 0.2, text: 'Solid: hold behind these' }, { x: -114, y: 963.9, z: 0.2, text: 'Dashed: the runway side' }]); } },
 
-  { id: 'AR-SGN-05', cat: 'SGN', title: 'Dashes beside the centreline', skill: 'signs', obj: 'PA.II.D.K3', ap: 'KXYZ', tower: 'open',
+  { id: 'AR-SGN-05', cat: 'SGN', title: 'Dashes beside the centerline', skill: 'signs', obj: 'PA.II.D.K3', ap: 'KXYZ', tower: 'open',
     src: 'AIM 2-3-4 (enhanced taxiway centerline)', where: 'On Alpha, taxiing north', radio: 'Ground, 121.7', before: 'Ground cleared you to taxi via Alpha.',
     set(L) { seat(L, { x: -120, y: 896, hdg: 0 }, { x: -120, y: 930, z: 0 }, 32); },
-    html: '<p>The view is zoomed in on the taxiway centreline ahead. Short yellow dashes now run along both sides of it.</p>', ask: 'What do these dashes warn you of?',
-    choices: [['The taxiway ends ahead', 'These dashes warn of a runway holding position ahead, not of the end of the taxiway.'], ['A second taxiway runs alongside', 'They are painted right beside the centreline: a warning, not another taxiway.'], ['The edge of the ramp', 'The ramp edge is a solid and a dashed line across the pavement, at the ramp exits.'], ['A runway holding position is just ahead', 'This is an enhanced taxiway centreline. It starts up to 150 ft before a runway holding position marking.']], ans: 3,
+    html: '<p>The view is zoomed in on the taxiway centerline ahead. Short yellow dashes now run along both sides of it.</p>', ask: 'What do these dashes warn you of?',
+    choices: [['The taxiway ends ahead', 'These dashes warn of a runway holding position ahead, not of the end of the taxiway.'], ['A second taxiway runs alongside', 'They are painted right beside the centerline: a warning, not another taxiway.'], ['The edge of the ramp', 'The ramp edge is a solid and a dashed line across the pavement, at the ramp exits.'], ['A runway holding position is just ahead', 'This is an enhanced taxiway centreline. It starts up to 150 ft before a runway holding position marking.']], ans: 3,
     ev: 'The view from outside: the dashes lead up to the holding position marking. AIM 2-3-4: the enhanced taxiway centerline extends up to 150 feet before a runway holding position marking.',
-    show(L, E) { E.shot({ p: [-104, 898, 14], t: [-120, 945, 0], hfov: 50 }); E.marks([{ x: -119.5, y: 935, z: 0.3, text: 'Enhanced centreline' }, { x: -120, y: 962.5, z: 0.3, text: 'Holding position marking' }]); } },
+    show(L, E) { E.shot({ p: [-104, 898, 14], t: [-120, 945, 0], hfov: 50 }); E.marks([{ x: -119.5, y: 935, z: 0.3, text: 'Enhanced centerline' }, { x: -120, y: 962.5, z: 0.3, text: 'Holding position marking' }]); } },
 
   { id: 'AR-SGN-06', cat: 'SGN', title: 'The ramp edge', skill: 'signs', obj: 'PA.II.D.K3', ap: 'KXYZ', tower: 'open',
     src: 'AIM 2-3-6 (non-movement area boundary markings); 14 CFR 91.129(i)', where: 'At the north exit of the main ramp', radio: 'Ground, 121.7', before: 'You have not called Ground yet.',
     set(L) { L.pose({ x: -160, y: 380, hdg: 90 }); L.c.setView('shot', NMAB); },
     html: '<p>The view from outside shows the edge of the main ramp: a solid yellow line on the ramp side and a dashed yellow line on the taxiway side.</p>', ask: 'Beyond which line do you need a clearance from Ground?',
     choices: [['The dashed line: past it is the movement area, where Ground controls the traffic', 'The solid line is on the non-movement side (the ramp), the dashed line on the movement area side. With the tower open, you need a clearance to taxi onto the movement area.'], ['The solid line: past it is the ramp', 'You are already on the ramp. The ramp is the non-movement area, on the solid side.'], ['Neither: the lines only show where the paint ends', 'They are the non-movement area boundary: they show where air traffic control begins.'], ['Both: you need a clearance even on the ramp', 'Taxiing on the ramp needs no clearance from Ground. Crossing onto the taxiway does.']], ans: 0,
-    ev: 'The two lines, labelled. AIM 2-3-6: the solid line is on the non-movement area side, the dashed line on the movement area side.',
+    ev: 'The two lines, labeled. AIM 2-3-6: the solid line is on the non-movement area side, the dashed line on the movement area side.',
     show(L, E) { E.marks([{ x: -143.5, y: 381, z: 0.25, text: 'Solid: ramp side' }, { x: -136.5, y: 381, z: 0.25, text: 'Dashed: movement area' }]); } },
 
   { id: 'AR-SGN-07', cat: 'SGN', title: 'Blue lights', skill: 'lights', obj: 'PA.II.D.K6d', ap: 'KXYZ', tod: 'night', tower: 'open',
@@ -187,7 +187,7 @@ export const BANK = [
     set(L) { seat(L, { x: -120, y: 690, hdg: 0 }, null); L.S.look(0, -5); },
     html: '<p>It is night. Lights line both edges of the pavement ahead of you.</p>', ask: 'The edge lights are blue. What are you on?',
     choices: [['A runway', 'Runway edge lights are white.'], ['The ramp', 'This ramp is lit by floodlights, not by edge lights.'], ['A taxiway', 'Taxiway edge lights are blue.'], ['The approach end of a runway', 'The start of a runway shows a row of green lights across it.']], ans: 2,
-    ev: 'The blue taxiway edge lights, labelled. AIM 2-1-10: taxiway edge lights emit blue light.',
+    ev: 'The blue taxiway edge lights, labeled. AIM 2-1-10: taxiway edge lights emit blue light.',
     show(L, E) { E.marks([{ x: -126.5, y: 737.7, z: 1.2, text: 'Blue: taxiway edge' }]); } },
 
   { id: 'AR-SGN-08', cat: 'SGN', title: 'Flashing yellow', skill: 'lights', obj: 'PA.II.D.K3', ap: 'KXYZ', tod: 'dusk', tower: 'open',
@@ -195,7 +195,7 @@ export const BANK = [
     set(L) { seat(L, { x: -120, y: 918, hdg: 0 }, { x: -112, y: 960.8, z: 0.8 }, 30); },
     html: '<p>The view is zoomed in. Beside the taxiway ahead, a pair of yellow lights flashes, one light and then the other.</p>', ask: 'What do these lights tell you?',
     choices: [['Stop until they go out', 'That describes a stop bar: a row of steady red lights across the taxiway. These are flashing yellow, at the side.'], ['A runway holding position is here: a runway is just ahead', 'These are runway guard lights. They stand at a runway holding position.'], ['An intersection with another taxiway', 'Intersections have signs. Flashing yellow pairs warn of a runway.'], ['The end of the taxiway lights', 'They are runway guard lights, not the end of the taxiway.']], ans: 1,
-    ev: 'The runway guard lights and the holding position marking beside them, labelled.',
+    ev: 'The runway guard lights and the holding position marking beside them, labeled.',
     show(L, E) { E.marks([{ x: -111.8, y: 960.8, z: 1.5, text: 'Runway guard lights' }, { x: -120, y: 962.5, z: 0.3, text: 'Holding position marking' }]); } },
 
   // ======================= RAD: radio setup, frequencies, listening, first calls (6) =======================
@@ -203,7 +203,7 @@ export const BANK = [
     src: 'Course radio panel (a simplified 172S audio panel, illustrative); AIM 4-1-13 (ATIS)', where: 'Parking spot 6 on the main ramp', radio: 'COM2 set to the ATIS, 125.65', before: '',
     set(L) { parked(L.S); L.pose(SPOT6); L.radio.preset(RAD.gnd); L.radio.setBroadcast(L.radio.atisLine); L.c.tab('radio'); },
     html: '<p>You want the ATIS. Look at the radio panel (Radio tab, below): COM2 has 125.65 in its ACTIVE window, but you hear nothing.</p>', ask: 'Why do you hear nothing?',
-    choices: [['125.65 has to be in the STANDBY window', 'It is the other way round: a radio receives its ACTIVE frequency only.'], ['The ATIS plays only after you call it', 'The ATIS is a recording that plays all the time.'], ['MIC has to be on COM2 to hear COM2', 'MIC chooses the radio you talk on. LISTEN chooses the radios you hear.'], ['LISTEN is off for COM2 on the audio panel', 'A radio you are not listening to stays silent, even when it is tuned right. Press COM2 under LISTEN.']], ans: 3,
+    choices: [['125.65 has to be in the STANDBY window', 'It is the other way around: a radio receives its ACTIVE frequency only.'], ['The ATIS plays only after you call it', 'The ATIS is a recording that plays all the time.'], ['MIC has to be on COM2 to hear COM2', 'MIC chooses the radio you talk on. LISTEN chooses the radios you hear.'], ['LISTEN is off for COM2 on the audio panel', 'A radio you are not listening to stays silent, even when it is tuned right. Press COM2 under LISTEN.']], ans: 3,
     ev: 'The audio panel: under LISTEN, COM2 is off (outlined now).', show(L, E) { L.c.tab('radio'); E.hi('[data-rx="com2"]'); } },
 
   { id: 'AR-RAD-02', cat: 'RAD', title: 'Nobody answers', skill: 'radio', obj: 'PA.III.A.S1', ap: 'KXYZ', tower: 'open',
@@ -271,7 +271,7 @@ export const BANK = [
     set(L) { L.pose({ x: -120, y: 966.5, hdg: 0 }); L.c.setView('shot', HOLD_OUT); },
     html: '<p>The view from outside shows your airplane where you stopped.</p>', ask: 'Did you stop where “hold short of runway two seven” requires?',
     choices: [['Yes: the wheels are behind the dashed lines', 'The wheels do not decide it: no part of the airplane may pass the solid lines.'], ['Yes: the airplane is still on the taxiway, not the runway', 'Holding short means behind the marking, not only off the runway.'], ['No: the nose is past the solid lines', 'No part of the airplane may extend past the solid lines. Here the nose is over the marking.'], ['Yes, because the red sign is beside you', 'The sign is beside the marking. The lines on the pavement decide where you stop.']], ans: 2,
-    ev: 'The solid lines and your airplane’s nose, labelled. AIM 2-3-5: stop so that no part of the aircraft extends beyond the holding position marking.',
+    ev: 'The solid lines and your airplane’s nose, labeled. AIM 2-3-5: stop so that no part of the aircraft extends beyond the holding position marking.',
     show(L, E) { E.marks([{ x: -127, y: 962.4, z: 0.2, text: 'Solid lines' }, { x: -120, y: 966.5, z: 1.4, text: 'Your nose: past them' }]); } },
 
   { id: 'AR-TWT-05', cat: 'TWT', title: 'Off the runway', skill: 'restrict', obj: 'PA.II.D.S8', ap: 'KXYZ', tower: 'open',
@@ -279,7 +279,7 @@ export const BANK = [
     set(L) { L.pose({ x: -42, y: 640, hdg: 270 }); L.radio.preset(RAD.twr); L.c.setView('shot', { p: [-20, 612, 13], t: [-37, 640, 0], hfov: 52 }); },
     html: '<p>The view from outside shows your airplane on A3, and the holding position marking across A3.</p>', ask: 'Is your airplane clear of runway 18-36 now?',
     choices: [['Yes: the nose is past the marking', 'The whole airplane counts, not only the nose.'], ['No: the whole airplane must be past the holding position marking', 'Your tail has not passed the marking yet. Taxi on until all of the airplane is beyond it.'], ['Yes: the airplane is off the runway pavement', 'Off the pavement is not enough. You are clear only beyond the holding position marking.'], ['Yes: Tower has not said otherwise', 'Clear of the runway is a matter of where the airplane is, not of what Tower says.']], ans: 1,
-    ev: 'The marking and your tail, labelled. AIM 4-3-21 and 2-3-5: after landing you are clear of the runway when all of the aircraft is past the runway holding position marking.',
+    ev: 'The marking and your tail, labeled. AIM 4-3-21 and 2-3-5: after landing you are clear of the runway when all of the aircraft is past the runway holding position marking.',
     show(L, E) { E.marks([{ x: -37.4, y: 646, z: 0.2, text: 'Holding position marking' }, { x: -34.5, y: 640, z: 2.4, text: 'Tail: not past it yet' }]); } },
 
   { id: 'AR-TWT-06', cat: 'TWT', title: 'A clearance on the frequency', skill: 'addressee', obj: 'PA.II.D.R2', ap: 'KXYZ', tower: 'open',
@@ -287,7 +287,7 @@ export const BANK = [
     set(L) { seat(L, { x: -120, y: 958, hdg: 0 }, null); L.S.look(-62, -2); L.S.setOther('n127', { x: -470, y: 958, hdg: 0 }); L.dg.setOther({ x: -470, y: 958, hdg: 0 }); L.radio.preset(RAD.gnd); }, hear: ['g3'],
     html: '', ask: 'What do you do?',
     choices: [['Keep holding: the clearance is for N127AV, at Charlie', 'The call sign was One Two Seven, not yours (One Seven Two), and the place was Charlie, not Alpha.'], ['Cross runway 27 at Alpha', 'The call sign was One Two Seven Alpha Victor, and it named Charlie.'], ['Read it back and cross', 'Reading back someone else’s clearance does not make it yours.'], ['Taxi to Charlie and cross there', 'The clearance is not yours, wherever you cross.']], ans: 0,
-    ev: 'The call sign and the place in the clearance, highlighted, and N127AV at Charlie, labelled.', evLine: 'g3', evKeys: ['cs', 'cross'],
+    ev: 'The call sign and the place in the clearance, highlighted, and N127AV at Charlie, labeled.', evLine: 'g3', evKeys: ['cs', 'cross'],
     show(L, E) { E.marks([{ x: -470, y: 958, z: 4, text: 'N127AV, at Charlie' }]); } },
 
   { id: 'AR-TWT-07', cat: 'TWT', title: 'Ground asks again', skill: 'restrict', obj: 'PA.II.D.S1', ap: 'KXYZ', tower: 'open',
@@ -310,7 +310,7 @@ export const BANK = [
     set(L) { parked(L.S); L.pose(SPOT6); L.radio.preset(RAD.gnd); },
     html: '<p>The way from the ramp to Alpha is clear.</p>', ask: 'May you taxi out onto Alpha and call Ground on the way?',
     choices: [['Yes, if you stop before every runway', 'Even the taxiways need a clearance while the tower is open.'], ['No: with the tower open, you need a clearance before you taxi onto the movement area', 'The taxiways are part of the movement area. You wait on the ramp until Ground clears you.'], ['Yes: taxiways need no clearance', 'At an airport with an operating tower, they do.'], ['Yes, if you announce it on UNICOM', 'UNICOM gives no clearances.']], ans: 1,
-    ev: 'The ramp boundary, labelled. 14 CFR 91.129(i): at an airport with an operating control tower, no person may operate an aircraft on a runway or taxiway without an appropriate clearance from ATC.',
+    ev: 'The ramp boundary, labeled. 14 CFR 91.129(i): at an airport with an operating control tower, no person may operate an aircraft on a runway or taxiway without an appropriate clearance from ATC.',
     show(L, E) { L.pose({ x: -160, y: 380, hdg: 90 }); E.shot(NMAB); E.marks([{ x: -140, y: 381, z: 0.4, text: 'Ramp boundary: clearance needed beyond it' }]); } },
 
   // ======================= TWD: towered departures, arrivals, sequencing (6) =======================
@@ -347,7 +347,7 @@ export const BANK = [
     set(L) { L.radio.preset(RAD.twr); L.pose({ ...P18.places.downwind }); L.c.setView('seat'); L.S.look(0, -6); L.S.setOther('base', { ...P18.places.base, spin: true, light: true }); }, hear: ['tNum2'],
     html: '', ask: 'What does this instruction allow you to do?',
     choices: [['Land: Tower has given you your turn', '“Number two” is your place in line, not a landing clearance.'], ['Turn base now, ahead of the Cessna', 'The Cessna is number one. You follow it.'], ['Follow that Cessna, and land after it once Tower clears you to land', 'You are second in line. You still need “cleared to land”.'], ['Leave the pattern and call again', 'You are in the sequence. Stay in it and follow the Cessna.']], ans: 2,
-    ev: 'Tower’s words, highlighted, and the Cessna on left base, labelled. In FAA Order JO 7110.65BB 3-8-1, “number (sequence), follow (traffic)” sets the order; “cleared to land” is a separate instruction.', evLine: 'tNum2', evKeys: ['what'],
+    ev: 'Tower’s words, highlighted, and the Cessna on left base, labeled. In FAA Order JO 7110.65BB 3-8-1, “number (sequence), follow (traffic)” sets the order; “cleared to land” is a separate instruction.', evLine: 'tNum2', evKeys: ['what'],
     show(L, E) { L.lookAt(L.S.others.base.p); E.marks([{ x: L.S.others.base.p.x, y: L.S.others.base.p.y, z: L.S.others.base.p.z + 30, text: 'The Cessna on left base: follow it' }]); } },
 
   { id: 'AR-TWD-06', cat: 'TWD', title: 'After the tower closes', skill: 'calls', obj: 'PA.III.A.K1', ap: 'KXYZ', tod: 'night', tower: 'closed',
@@ -426,10 +426,10 @@ export const BANK = [
     html: '<p>Each circle on the map (Diagram tab, below) is a place you could join the pattern from. Put your airplane on the circle where you join the standard way.</p>',
     tokens: [{ id: 'you', label: 'N172AV (you)', cls: 'you' }],
     slots: () => { const pl = P33.places, mir = { x: 2 * P33.MID.x - pl.entry45.x, y: 2 * P33.MID.y - pl.entry45.y, hdg: (pl.entry45.hdg + 180) % 360 }, st = { x: P33.T.x - P33.U.x * 2300, y: P33.T.y - P33.U.y * 2300, hdg: P33.T.hdg };
-      return [slot('str', st, 'South-east of the airport, lined up with runway 33, about 1.2 nautical miles out'), slot('e45', pl.entry45, `North-east of the airport, flying ${compass(pl.entry45.hdg)} toward the middle of the runway’s north-east side`), slot('mir', mir, `South-west of the airport, flying ${compass(mir.hdg)} toward the middle of the runway’s south-west side`), slot('dw', P33.wrong.downwind, 'South-west of the runway, alongside it')]; },
+      return [slot('str', st, 'Southeast of the airport, lined up with runway 33, about 1.2 nautical miles out'), slot('e45', pl.entry45, `Northeast of the airport, flying ${compass(pl.entry45.hdg)} toward the middle of the runway’s northeast side`), slot('mir', mir, `Southwest of the airport, flying ${compass(mir.hdg)} toward the middle of the runway’s southwest side`), slot('dw', P33.wrong.downwind, 'Southwest of the runway, alongside it')]; },
     want: { you: 'e45' },
-    why: (tok, s) => (s === 'str' ? 'A long straight-in final cuts in front of airplanes already in the pattern. The standard entry is at 45 degrees to the downwind leg.' : 'That is the south-west side of the runway. With right traffic for runway 33, the downwind leg is on the north-east side.'),
-    right: 'You join on a 45-degree line toward the middle of the downwind leg, at pattern altitude. With right traffic for runway 33, that leg is north-east of the runway.',
+    why: (tok, s) => (s === 'str' ? 'A long straight-in final cuts in front of airplanes already in the pattern. The standard entry is at 45 degrees to the downwind leg.' : 'That is the southwest side of the runway. With right traffic for runway 33, the downwind leg is on the northeast side.'),
+    right: 'You join on a 45-degree line toward the middle of the downwind leg, at pattern altitude. With right traffic for runway 33, that leg is northeast of the runway.',
     ev: 'The pattern for runway 33, drawn on the map. AC 90-66C 11.3: enter the downwind leg at a 45-degree angle, abeam the midpoint of the runway.',
     show(L) { L.bd.setSlots([]); L.bd.setPattern(P33, { showTrack: true }); } },
 
@@ -467,7 +467,7 @@ export const BANK = [
     set(L) { L.radio.preset(RAD.ctaf); L.pose({ x: 600, y: -900, z: 500, hdg: 330 }); L.c.setView('shot', { p: [190, 40, 70], t: [120, 140, 0], hfov: 38 }); },
     html: '<p>The view from outside shows the segmented circle on the field, with the windsock in its middle.</p>', ask: 'Without the airport entry, what on the field shows which way the pattern turns for each runway?',
     choices: [['The windsock', 'The windsock shows the wind, which picks the runway. It does not show the pattern side.'], ['The runway numbers', 'They give the runway’s direction, not the pattern side.'], ['The traffic pattern indicators on the segmented circle', 'The L-shaped indicators at the circle show the turn to final for each runway.'], ['The AWOS broadcast', 'The AWOS gives the weather, not the pattern direction.']], ans: 2,
-    ev: 'The segmented circle, labelled. AC 90-66C 8.2: the pattern turns left unless the airport’s segmented circle (or the Chart Supplement) shows a different flow. 14 CFR 91.126(b): left turns unless approved light signals or visual markings show right turns.',
+    ev: 'The segmented circle, labeled. AC 90-66C 8.2: the pattern turns left unless the airport’s segmented circle (or the Chart Supplement) shows a different flow. 14 CFR 91.126(b): left turns unless approved light signals or visual markings show right turns.',
     show(L, E) { E.marks([{ x: 120, y: 140, z: 6, text: 'Segmented circle with traffic pattern indicators' }]); } },
 
   { id: 'AR-NT-07', cat: 'NT', title: 'A quiet frequency', skill: 'traffic', obj: 'PA.III.B.R1', ap: 'KXYW', tower: null,
@@ -475,7 +475,7 @@ export const BANK = [
     set(L) { const p = P33, dw = { x: p.ABEAM.x + Math.sin(p.dwHdg * Math.PI / 180) * 650, y: p.ABEAM.y + Math.cos(p.dwHdg * Math.PI / 180) * 650, z: TPA, hdg: p.dwHdg }; L.radio.preset(RAD.ctaf); L.pose(ahead(p.places.entry45, -700)); L.c.setView('seat'); L.S.look(0, -6); L.S.setOther('nordo', { ...dw, spin: true, light: true }); },
     html: '', ask: 'Nobody has called on 122.8 for two minutes. Is the pattern empty?',
     choices: [['Not necessarily: radios are not required here, so keep looking', 'At a non-towered airport, pilots do not have to have a radio. Seeing and avoiding comes first.'], ['Yes: every airplane must announce itself', 'Radio calls are recommended, not required, at a non-towered airport.'], ['Yes, if the AWOS is working', 'The AWOS reports the weather, not the traffic.'], ['Yes, in daylight', 'Daylight does not make airplanes call.']], ans: 0,
-    ev: 'An airplane on the downwind leg, labelled in the view: it never called. AC 90-66C 9.12.2: these procedures generally do not require two-way radios; 9.10: the pilot’s primary responsibility is to see and avoid other aircraft.',
+    ev: 'An airplane on the downwind leg, labeled in the view: it never called. AC 90-66C 9.12.2: these procedures generally do not require two-way radios; 9.10: the pilot’s primary responsibility is to see and avoid other aircraft.',
     show(L, E) { const o = L.S.others.nordo.p; L.lookAt(o); E.marks([{ x: o.x, y: o.y, z: o.z + 35, text: 'On the downwind leg: it never called' }]); } },
 
   { id: 'AR-NT-08', cat: 'NT', kind: 'board', title: 'Where is the Skyhawk?', skill: 'traffic', obj: 'PA.III.B.S4', ap: 'KXYW', tower: null,
@@ -484,11 +484,11 @@ export const BANK = [
     set(L) { L.radio.preset(RAD.ctaf); L.pose(ahead(P33.places.entryFar, -1500)); L.c.tab('diagram'); }, hear: ['xSkyBase33'],
     html: '<p>Put the Skyhawk on the map (Diagram tab, below) where its call says it is.</p>',
     tokens: [{ id: 'sky', label: 'Skyhawk 486LM', cls: 't1' }],
-    slots: () => { const pl = P33.places; return [slot('dw', pl.downwind, `North-east of the runway, alongside it, flying ${compass(pl.downwind.hdg)}`), slot('base', pl.base, `South-east of the runway, flying ${compass(pl.base.hdg)} across toward the runway’s line`), slot('wbase', P33.wrong.base, `South-west of the runway, flying ${compass(P33.wrong.base.hdg)} across toward the runway’s line`), slot('final', pl.final, `South-east of the field, lined up with runway 33, flying ${compass(pl.final.hdg)}`)]; },
+    slots: () => { const pl = P33.places; return [slot('dw', pl.downwind, `Northeast of the runway, alongside it, flying ${compass(pl.downwind.hdg)}`), slot('base', pl.base, `Southeast of the runway, flying ${compass(pl.base.hdg)} across toward the runway’s line`), slot('wbase', P33.wrong.base, `Southwest of the runway, flying ${compass(P33.wrong.base.hdg)} across toward the runway’s line`), slot('final', pl.final, `Southeast of the field, lined up with runway 33, flying ${compass(pl.final.hdg)}`)]; },
     want: { sky: 'base' },
-    why: (tok, s) => (s === 'wbase' ? 'That is a base leg on the wrong side. Right traffic for runway 33 keeps the whole pattern north-east of the runway.' : s === 'dw' ? 'That is the downwind leg. “Turning right base” means turning off the downwind, across toward the runway’s line.' : 'Not yet: base comes before final.'),
-    right: 'The Skyhawk is turning onto right base for runway 33: south-east of the runway, flying across toward the runway’s line before it turns final.',
-    ev: 'The Skyhawk’s words, highlighted, and the Skyhawk itself, labelled in the view from your seat (zoomed in).', evLine: 'xSkyBase33', evKeys: ['pos'],
+    why: (tok, s) => (s === 'wbase' ? 'That is a base leg on the wrong side. Right traffic for runway 33 keeps the whole pattern northeast of the runway.' : s === 'dw' ? 'That is the downwind leg. “Turning right base” means turning off the downwind, across toward the runway’s line.' : 'Not yet: base comes before final.'),
+    right: 'The Skyhawk is turning onto right base for runway 33: southeast of the runway, flying across toward the runway’s line before it turns final.',
+    ev: 'The Skyhawk’s words, highlighted, and the Skyhawk itself, labeled in the view from your seat (zoomed in).', evLine: 'xSkyBase33', evKeys: ['pos'],
     show(L, E) { L.S.setOther('sky', { ...P33.places.base, spin: true, light: true }); L.c.setView('seat'); L.lookAt(P33.places.base); L.c.setZoom(true, 22); E.marks([{ x: P33.places.base.x, y: P33.places.base.y, z: P33.places.base.z + 35, text: 'Skyhawk 486LM, right base' }]); } },
 
   // ======================= UNC: unclear instructions, comm failure, light signals (4) =======================
@@ -526,8 +526,8 @@ export const BANK = [
     set(L) { L.pose({ x: -470, y: 1200, hdg: 180 }); L.radio.preset(RAD.gnd); L.c.tab('diagram'); }, hear: ['gInt'],
     html: '<p>Your route crosses runway 9-27 twice. Trace it on the diagram (Diagram tab, below).</p>',
     spec: { good: [['C:1038-end', 'C:962-1038', 'C:bend-962', 'C:A-bend', 'A:640-962']], stop: 'hold:A:9/27:S', starts: { 'C:1038-end': 'b' }, startWhy: 'Start at your airplane: the first piece is Charlie, leaving the T-hangars.',
-      right: 'South on Charlie and across runway 27 (cleared at Charlie), round the bend and east to Alpha, then north on Alpha to the bar before runway 27 again: there you hold short.',
-      why: (rt, st) => (st === 'hold:C:9/27:N' ? 'Ground cleared you to cross runway 27 at Charlie, so that bar is not your stop.' : rt.some((id) => /^A:(962|1038|1180)/.test(id)) ? 'At Alpha you must hold short of runway 27: your route ends at the bar before it.' : !rt.length ? 'Start with the piece of Charlie that leaves the T-hangars.' : rt[rt.length - 1] !== 'A:640-962' ? 'Your route does not reach the place to stop yet. Charlie south across the runway, round the bend to Alpha, then Alpha north.' : 'Your route is right, but press the bar where you must stop: before runway 27, on Alpha.') },
+      right: 'South on Charlie and across runway 27 (cleared at Charlie), around the bend and east to Alpha, then north on Alpha to the bar before runway 27 again: there you hold short.',
+      why: (rt, st) => (st === 'hold:C:9/27:N' ? 'Ground cleared you to cross runway 27 at Charlie, so that bar is not your stop.' : rt.some((id) => /^A:(962|1038|1180)/.test(id)) ? 'At Alpha you must hold short of runway 27: your route ends at the bar before it.' : !rt.length ? 'Start with the piece of Charlie that leaves the T-hangars.' : rt[rt.length - 1] !== 'A:640-962' ? 'Your route does not reach the place to stop yet. Charlie south across the runway, around the bend to Alpha, then Alpha north.' : 'Your route is right, but press the bar where you must stop: before runway 27, on Alpha.') },
     ev: 'Ground’s words, with the crossing and the hold-short instruction highlighted, and your route drawn on the diagram.', evLine: 'gInt', evKeys: ['cross', 'hold'] },
 
   { id: 'AR-INT-02', cat: 'INT', title: 'Coming back at night', skill: 'lights', obj: 'PA.III.A.K1', ap: 'KXYZ', tod: 'night', tower: 'closed',
@@ -542,7 +542,7 @@ export const BANK = [
     src: 'Cedar Flats entry; AC 90-66C 10.4.1, 11.3, Appendix A', where: '10 miles east of Cedar Flats at 3,500 ft', radio: 'COM2 on the Cedar Flats AWOS, 119.025', before: 'You are flying in to land.',
     set(L) { seat(L, { x: 18520, y: 0, z: 616, hdg: 270 }, null); L.radio.preset({ ...RAD.ctaf, rx: { com1: false, com2: true } }); }, hear: ['awos15'],
     html: '<p>The Airport tab has the Cedar Flats entry.</p>', ask: 'Which plan fits this airport and this weather?',
-    choices: [['Runway 33, right traffic: announce at 10 miles, then join on the 45 to the right downwind, north-east of the runway, at 2,480 ft', 'The wind is from 160°. Runway 33 would give you a tailwind.'], ['Runway 15, left traffic: announce at 10 miles, then join on the 45 to the left downwind, north-east of the runway, at 2,480 ft', 'Wind 160° picks runway 15, the entry gives left traffic for it, and the pattern is at 2,480 ft.'], ['Runway 15, right traffic: join the downwind south-west of the runway', 'The entry says “RWY 15 left traffic”, and that downwind is on the north-east side.'], ['Runway 15: fly straight in to final without calls, to keep out of the pattern', 'Nobody would know you are there, and the recommended way in is the 45-degree entry.']], ans: 1,
+    choices: [['Runway 33, right traffic: announce at 10 miles, then join on the 45 to the right downwind, northeast of the runway, at 2,480 ft', 'The wind is from 160°. Runway 33 would give you a tailwind.'], ['Runway 15, left traffic: announce at 10 miles, then join on the 45 to the left downwind, northeast of the runway, at 2,480 ft', 'Wind 160° picks runway 15, the entry gives left traffic for it, and the pattern is at 2,480 ft.'], ['Runway 15, right traffic: join the downwind southwest of the runway', 'The entry says “RWY 15 left traffic”, and that downwind is on the northeast side.'], ['Runway 15: fly straight in to final without calls, to keep out of the pattern', 'Nobody would know you are there, and the recommended way in is the 45-degree entry.']], ans: 1,
     ev: 'The wind in the AWOS, highlighted, and the entry line “RWY 15 left traffic; RWY 33 right traffic. Traffic pattern altitude 2,480 ft MSL.”', evLine: 'awos15', evKeys: ['wind'],
     show(L, E) { E.info('RWY 15 left traffic'); } },
 ];

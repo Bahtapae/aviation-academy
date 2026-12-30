@@ -88,7 +88,7 @@ export function divCheck(p, inp) {
   return { ok, notes, right: ['tc', 'nm', 'mh', 'min', 'gal'].every((k) => ok[k]) };
 }
 const FIELDS6 = [{ k: 'tc', label: 'True course', unit: 'T', deg: true }, { k: 'nm', label: 'Distance', unit: 'NM' }, { k: 'mh', label: 'Magnetic heading', unit: 'M', deg: true }, { k: 'min', label: 'Time', unit: 'min' }, { k: 'gal', label: 'Fuel', unit: 'gal' }];
-const eyeOf = (tc) => { const n = ['north', 'north-north-east', 'north-east', 'east-north-east', 'east', 'east-south-east', 'south-east', 'south-south-east', 'south', 'south-south-west', 'south-west', 'west-south-west', 'west', 'west-north-west', 'north-west', 'north-north-west']; return `${n[Math.round(norm360(tc) / 22.5) % 16]}, about ${d3(Math.round(norm360(tc) / 5) * 5)}°T`; };
+const eyeOf = (tc) => { const n = ['north', 'north-northeast', 'northeast', 'east-northeast', 'east', 'east-southeast', 'southeast', 'south-southeast', 'south', 'south-southwest', 'southwest', 'west-southwest', 'west', 'west-northwest', 'northwest', 'north-northwest']; return `${n[Math.round(norm360(tc) / 22.5) % 16]}, about ${d3(Math.round(norm360(tc) / 5) * 5)}°T`; };
 
 // the guided one: Northfork, from over Highway 26
 const DIV_SCENE = (from, to, id, view) => ({ chart: { view, route: [L.a, from, to], mark: [{ x: from[0], y: from[1], text: 'You', tone: 'warn' }], feature: 'apt:' + id, tfr: true }, world: { pose: { target: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, 3000], az: 200, el: 55, dist: 40 }, smoke: id === 'KXYN' } });
@@ -229,7 +229,7 @@ export const PART6 = {
       figure: { label: 'FAA-CT-8080-2H, Figure 26, Sectional Chart Excerpt (page 2-25)', note: 'The FAA’s file is large (about 170 MB). It opens at the page.', ...S.akts(26, 59) },
       choices: [
         ['114.5 on the VOR radio (check the Morse code for JMS); 122.2 to talk to Flight Service', `Right. 114.5 is the VOR; identify it by its code, ${MO('JMS')}. The frequencies above the box, 122.2 and 123.6, reach the Flight Service station named under it, Grand Forks, through a radio at the VOR (Chart Users' Guide p.26).`],
-        ['122.2 on the VOR radio; 114.5 to talk', 'The other way round: 114.5 MHz is the VOR. 122.2 above the box is a Flight Service frequency.'],
+        ['122.2 on the VOR radio; 114.5 to talk', 'The other way around: 114.5 MHz is the VOR. 122.2 above the box is a Flight Service frequency.'],
         ['Ch 92 on the VOR radio', 'Ch 92 is the TACAN channel number (Chart Users’ Guide p.13). On the VOR radio you set the frequency, 114.5.'],
       ],
       answer: 0, acs: 'PA.VI.D.S2 (use all available means)',

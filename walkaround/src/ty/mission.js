@@ -58,6 +58,6 @@ export function dispatchHTML(m, mode, part) {
     ['Notes', `${route} Hot spot HS 1: Taxiways Alpha and Charlie cross runway 27; read back all hold short instructions. Runway 18 has a displaced threshold.`],
   ];
   const modeTxt = mode === 'checkride' ? '<b>Checkride (simulated assessment).</b> No hints, no step guide and no right or wrong on the radio while you fly: the airport diagram and the checklists stay available. Everything is recorded for the debrief.' : '<b>Practice.</b> The guide shows each step, the diagram shows your route, and the radio tells you right away what was right or wrong.';
-  const partTxt = part ? `<p class="note">Practising one part: <b>${esc(PARTS.find((p) => p.id === part)?.label || part)}</b>. The flight goes on from there to the shutdown.</p>` : '';
+  const partTxt = part ? `<p class="note">Practicing one part: <b>${esc(PARTS.find((p) => p.id === part)?.label || part)}</b>. The flight goes on from there to the shutdown.</p>` : '';
   return `<table class="disp">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table><p class="note">${modeTxt}</p>${partTxt}`;
 }

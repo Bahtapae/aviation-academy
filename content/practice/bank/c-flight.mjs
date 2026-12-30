@@ -2,7 +2,7 @@ export default { id: 'flight', name: 'How an airplane flies', slots: [
   { id: 'c1', name: 'Lift and angle of attack', acs: 'I.F.K3', v: 'hf-3-v2', q: [
     { faa: 26, q: 'The term “angle of attack” is defined as the angle between the',
       c: ['chord line of the wing and the relative wind.', 'airplane’s longitudinal axis and that of the air striking the airfoil.', 'airplane’s center line and the relative wind.'], a: 0,
-      w: ['The chord line goes straight from the front edge of the wing to the back edge. The relative wind comes from where the airplane is going.', 'The wing counts, not the body of the airplane.', 'The center line belongs to the body. The angle is measured at the wing.'],
+      w: ['The chord line goes straight from the front edge of the wing to the back edge. The relative wind comes from where the airplane is going.', 'The angle is measured at the wing, not at the body of the airplane.', 'The center line belongs to the body. The angle is measured at the wing.'],
       s: 'phak5', e: 'The AOA is defined as the acute angle between the chord line of the' },
     { faa: 39, v: 'hf-1-v2', q: 'Which statement relates to Bernoulli’s principle?',
       c: ['For every action there is an equal and opposite reaction.', 'An additional upward force is generated as the lower surface of the airfoil deflects air downward.', 'Air traveling faster over the curved upper surface of an airfoil causes lower pressure on the top surface.'], a: 2,
@@ -23,7 +23,7 @@ export default { id: 'flight', name: 'How an airplane flies', slots: [
   ] },
   { id: 'c2', name: 'Stalls and spins', acs: 'VII.B.K1', v: 'hf-3-v3', q: [
     { q: 'At which speed can an airplane stall?',
-      c: ['At any speed, when the wing goes past its critical angle of attack.', 'Only at the stall speed that stands in the airplane’s handbook, or below.', 'Only when the engine gives too little power to hold the height.'],
+      c: ['At any speed, when the wing goes past its critical angle of attack.', 'Only at or below the stall speed in the airplane’s handbook.', 'Only when the engine gives too little power to hold the height.'],
       w: ['The angle decides, not the speed. A hard pull at high speed can stall the wing.', 'That speed is for level wings. In a steep turn or a hard pull the wing stalls at a higher speed.', 'A stall has nothing to do with the engine.'],
       s: 'phak5', e: 'An airplane can stall at any speed' },
     { v: 'hf-3-v4', q: 'What is the first and most important thing to do in a stall?',
@@ -73,7 +73,7 @@ export default { id: 'flight', name: 'How an airplane flies', slots: [
       w: ['It is the never-exceed speed: the end of the yellow range.', 'That is the line from D to G, the maximum structural cruising speed.', 'The figure shows an airplane without flaps. The white arc is for flaps.'],
       s: 'phak8', e: 'Red line (VNE)—never exceed speed' },
   ] },
-  { id: 'c4', name: 'Left turns by themselves, and ground effect', acs: 'I.F.K3', v: 'hf-2-v5', q: [
+  { id: 'c4', name: 'Why the nose pulls left, and ground effect', acs: 'I.F.K3', v: 'hf-2-v5', q: [
     { faa: 54, v: 'hf-2-v3', q: 'In what flight condition are torque effects more pronounced in a single-engine airplane?',
       c: ['Low airspeed, high power, high angle of attack.', 'Low airspeed, low power, low angle of attack.', 'High airspeed, high power, high angle of attack.'], a: 0,
       w: ['This is the takeoff and the climb: much power, little air over the tail. You need right rudder.', 'With low power the propeller twists the airplane only a little.', 'At high speed the tail holds the nose straight much better.'],

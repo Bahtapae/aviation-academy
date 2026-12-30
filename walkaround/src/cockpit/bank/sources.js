@@ -62,7 +62,7 @@ export const GFH_CH = { 5: 'Glider Performance' };
 // so the bank holds no published questions. Editions checked 2 December 2026.
 export const BOOKS = [
   { title: 'Private Pilot Test Prep 2027–2028 (ASA Test Prep Series)', publisher: 'Aviation Supplies & Academics (ASA)', edition: '2027–2028 edition, released November 2026', permission: 'Written permission from ASA to reproduce question wording, answer choices and explanations on a public website. ASA lists no permissions address on its site; the route is its general contact form (asa2fly.com/contact-us).' },
-  { title: 'Private Pilot FAA Knowledge Test Prep (Gleim Aviation)', publisher: 'Gleim Publications, Gainesville, FL', edition: '2026 edition', permission: "Written permission or a content licence from Gleim Publications. Gleim's site gives no permissions process; contact is 800-874-5346 or gleim.com/support/contact." },
+  { title: 'Private Pilot FAA Knowledge Test Prep (Gleim Aviation)', publisher: 'Gleim Publications, Gainesville, FL', edition: '2026 edition', permission: "Written permission or a content license from Gleim Publications. Gleim's site gives no permissions process; contact is 800-874-5346 or gleim.com/support/contact." },
 ];
 
 // Section headings inside those chapters that questions may cite, as they appear in the FAA chapter files.

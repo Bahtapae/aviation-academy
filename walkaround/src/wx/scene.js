@@ -8,6 +8,7 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { loadPlane2 } from '../plane2.js';
 import { SM, FT } from './codes.js';
 import { makeRenderer, trackLoads } from '../fallback3d.js';
+import { createPuffs, SCENES, layerSheets } from './puffs.js';
 
 const MODELS = window.__AA_MODELS || '../walkaround/models/';
 const B = (e, n, z = 0) => new THREE.Vector3(e, z, -n);
@@ -43,19 +44,6 @@ THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG
 #endif`;
 function fogPatch(m) { const prev = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => { if (prev) prev(sh, r); sh.uniforms.wxSlab = SH.slab; sh.uniforms.wxSlabColor = SH.slabColor; }; return m; }
 
-// ---- clouds: lit lumps with soft, see-through edges (hashed alpha on the facing ratio) and a far fade
-function cloudMat(tint = 1) {
-  const m = new THREE.MeshLambertMaterial({ vertexColors: true, alphaHash: true, side: THREE.FrontSide });
-  m.userData.tint = { value: new THREE.Color(tint, tint, tint) }; m.userData.soft = { value: 0.5 }; m.userData.fade = { value: new THREE.Vector2(1e9, 2e9) };
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.wxSlab = SH.slab; sh.uniforms.wxSlabColor = SH.slabColor; sh.uniforms.wxFade = m.userData.fade; sh.uniforms.wxTint = m.userData.tint; sh.uniforms.wxSoft = m.userData.soft;
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 wxFade; uniform vec3 wxTint; uniform float wxSoft;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= wxTint;')
-      .replace('#include <alphahash_fragment>', ' { float fr = abs( dot( normalize( vNormal ), normalize( vViewPosition ) ) ); diffuseColor.a *= smoothstep( 0.02, wxSoft, fr ) * ( 1.0 - smoothstep( wxFade.x, wxFade.y, length( vViewPosition ) ) ); }\n#include <alphahash_fragment>');
-  };
-  m.customProgramCacheKey = () => 'wxcloud'; return m;
-}
-
 export async function createScene({ stage, over }) {
   // the real renderer, or (no WebGL here) a stand-in that draws nothing while the page shows pictures (ui.js, fbAlt)
   trackLoads();
@@ -63,7 +51,7 @@ export async function createScene({ stage, over }) {
   renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = false; renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   stage.appendChild(renderer.domElement);
-  const scene = new THREE.Scene(); const HAZE = lin(0.50, 0.53, 0.58); scene.fog = new THREE.FogExp2(HAZE.clone(), 3.912 / (30 * SM));
+  const scene = new THREE.Scene(); const HAZE = lin(0.53, 0.63, 0.76); scene.fog = new THREE.FogExp2(HAZE.clone(), 3.912 / (30 * SM));
   const meta = await fetch(MODELS + 'wx/wx-meta.json').then((r) => { if (!r.ok) throw new Error('weather data ' + r.status); return r.json(); });
 
   // ---- terrain heights (for sections, labels and the map)
@@ -71,7 +59,7 @@ export async function createScene({ stage, over }) {
   const hgrid = (e, n) => { const fx = clamp((e - G.x0) / G.step, 0, G.nx - 1.001), fy = clamp((n - G.y0) / G.step, 0, G.ny - 1.001), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, at = (a, b) => G.h[b * G.nx + a] / 10; return lerp(lerp(at(i, j), at(i + 1, j), u), lerp(at(i, j + 1), at(i + 1, j + 1), u), v); };
 
   // ---- sky dome (perspective views): horizon in the haze colour, so the land fades into it
-  const skyU = { hor: { value: HAZE.clone() }, zen: { value: lin(0.10, 0.22, 0.55) }, wxSlab: SH.slab, slabLin: { value: lin(0.6, 0.62, 0.65) }, cam: { value: new THREE.Vector3() }, haze: { value: 0.0 } };
+  const skyU = { hor: { value: HAZE.clone() }, zen: { value: lin(0.07, 0.21, 0.58) }, wxSlab: SH.slab, slabLin: { value: lin(0.6, 0.62, 0.65) }, cam: { value: new THREE.Vector3() }, haze: { value: 0.0 } };
   const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: skyU,
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 0.0); gl_Position = p.xyww; }',
     fragmentShader: `uniform vec3 hor, zen, cam, slabLin; uniform vec4 wxSlab; uniform float haze; varying vec3 vD;
@@ -86,21 +74,12 @@ export async function createScene({ stage, over }) {
 
   // ---- loading
   const draco = new DRACOLoader().setDecoderPath(MODELS + 'draco/'); const loader = new GLTFLoader().setDRACOLoader(draco);
-  const fam = {}, cloudMats = new Set(), lightMats = [];
-  const isCloud = (n) => /Deck_|Cloud_|Storm_|Micro_Base|Mtn_|Front(Warm|Cold)_(Ci|Cs|As|Ns|Cb|Anvil|Cu|Sc)/.test(n);
-  // the cloud lumps come out of the export facing inward: turn them so their tops catch the light
-  function outward(g) { const p = g.attributes.position, nm = g.attributes.normal, ix = g.index; g.computeBoundingBox(); const ym = (g.boundingBox.min.y + g.boundingBox.max.y) / 2; let s = 0; for (let i = 0; i < p.count; i += 3) s += nm.getY(i) * (p.getY(i) - ym); if (s >= 0 || !ix) return; const a = ix.array; for (let i = 0; i < a.length; i += 3) { const t = a[i + 1]; a[i + 1] = a[i + 2]; a[i + 2] = t; } ix.needsUpdate = true; g.computeVertexNormals(); }
-  // one lump = one connected piece of the mesh; a slice keeps the lumps whose centre lies between two east-west limits
-  function lumps(g) { if (g.userData.lumps) return g.userData.lumps; const p = g.attributes.position, a = g.index.array, par = new Int32Array(p.count); for (let i = 0; i < par.length; i++) par[i] = i; const fd = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
-    for (let i = 0; i < a.length; i += 3) { const r0 = fd(a[i]), r1 = fd(a[i + 1]), r2 = fd(a[i + 2]); if (r1 !== r0) par[r1] = r0; if (r2 !== r0) par[fd(r2)] = r0; }
-    const sx = new Float64Array(p.count), cn = new Int32Array(p.count); for (let i = 0; i < p.count; i++) { const r = fd(i); sx[r] += p.getX(i); cn[r]++; } return (g.userData.lumps = { fd, sx, cn }); }
-  const sliceCache = new Map();
-  function sliceGeo(g, x0, x1) { const key = g.uuid + ':' + x0 + ':' + x1; if (sliceCache.has(key)) return sliceCache.get(key); const { fd, sx, cn } = lumps(g), a = g.index.array, out = []; for (let i = 0; i < a.length; i += 3) { const r = fd(a[i]), c = sx[r] / cn[r]; if (c >= x0 && c <= x1) out.push(a[i], a[i + 1], a[i + 2]); }
-    const s2 = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) s2.setAttribute(k, g.attributes[k]); s2.setIndex(out); sliceCache.set(key, s2); return s2; }
+  const fam = {}, lightMats = [];
+  const isCloud = (n) => /Front(Warm|Cold)_(Ci|Cs|As|Ns|Cb|Anvil|Cu|Sc)/.test(n);
   function prep(name, root) {
     root.traverse((o) => {
       if (!o.isMesh) return; o.geometry.computeVertexNormals(); const n = o.name || (o.parent && o.parent.name) || '';
-      if (isCloud(n)) { outward(o.geometry); o.material = cloudMat(1); cloudMats.add(o.material); o.userData.cloud = true; }
+      if (isCloud(n)) o.userData.cloud = true;   // the clouds are drawn by puffs.js
       else { const src = o.material, c = src.color ? src.color.clone() : new THREE.Color(0.6, 0.6, 0.6), em = src.emissive && (src.emissive.r + src.emissive.g + src.emissive.b) > 0.01;
         const m = new THREE.MeshLambertMaterial({ color: o.geometry.attributes.color ? 0xffffff : c, vertexColors: !!o.geometry.attributes.color, transparent: src.opacity < 0.99, opacity: src.opacity, side: /Air$|Surface|Rain/.test(n) ? THREE.DoubleSide : THREE.FrontSide });
         if (em || /Lights|Beacon/.test(n)) { m.emissive = (em ? src.emissive : c).clone(); m.userData.light = true; lightMats.push(m); }
@@ -138,14 +117,11 @@ export async function createScene({ stage, over }) {
     sock.rotation.set(0, (90 - (dir + 180)) * D2R + (kt ? Math.sin(t * 1.3) * 0.06 : 0), -droop, 'YZX'); }
 
   // ---- cloud layers from a report
-  const layerGroup = new THREE.Group(); scene.add(layerGroup); let deckGeo = null;
+  const puffs = createPuffs({ scene, B, redraw: () => { dirty = true; } });
   const fogBox = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xdfe4e8, transparent: true, opacity: 0.72, depthWrite: false, fog: false })); fogBox.layers.set(2); fogBox.visible = false; scene.add(fogBox);
-  function setLayers(layers, hi) {
-    for (const m of layerGroup.children) { cloudMats.delete(m.material); m.material.dispose(); } layerGroup.clear(); if (!deckGeo || !layers) return;
-    const nAbove = (i) => layers.slice(i + 1).some((l) => l.cover === 'BKN' || l.cover === 'OVC');
-    layers.forEach((l, i) => { const g = deckGeo[l.cover]; if (!g) return; const tint = (l.cover === 'OVC' ? 0.62 : l.cover === 'BKN' ? 0.74 : 0.95) * (nAbove(i) ? 0.82 : 1) * (l.cb ? 0.7 : 1);
-      const m = new THREE.Mesh(g, cloudMat(tint)); cloudMats.add(m.material); if (hi === i) m.material.userData.tint.value.setRGB(1.0, 0.56, 0.34);
-      m.position.y = l.base * FT; m.scale.y = l.thick || (l.cb ? 2.4 : 0.55); m.rotation.y = i % 2 ? Math.PI : 0; m.userData.layer = i; layerGroup.add(m); });
+  function setPuffs() {
+    const P = st.place, side = st.views.find((v) => VIEWS[P] && VIEWS[P][v] && VIEWS[P][v].ortho), bx = P === 'airport' && side ? api.box(side) : null;
+    puffs.set([...(P === 'airport' || P === 'mtn' ? layerSheets(st.wx.layers, st.wx.hi, bx, FT) : []), ...(SCENES[P] ? SCENES[P](st.p, st.views[0]) : [])]);
   }
 
   // ---- lighting, haze and fog for the current weather
@@ -156,7 +132,7 @@ export async function createScene({ stage, over }) {
     hemi.intensity = lerp(0.16, 1.15, day) * (1 - 0.22 * oc);
     const hz = HAZE.clone().lerp(lin(0.40, 0.42, 0.45), oc * 0.8).lerp(lin(0.62, 0.64, 0.67), inFog || w.inCloud ? 0.55 : 0).multiplyScalar(lerp(0.05, 1, day));
     const sl = lin(0.66, 0.68, 0.71).multiplyScalar(lerp(0.06, 1, day) * (1 - 0.25 * cov)); skyU.slabLin.value.copy(sl); { const c = sl.clone().convertLinearToSRGB(); SH.slabColor.value.set(c.r, c.g, c.b); } if (day < 0.5) hz.lerp(lin(0.012, 0.016, 0.03), 1 - day * 2);
-    scene.fog.color.copy(hz); skyU.hor.value.copy(hz); skyU.zen.value.copy(lin(0.10, 0.22, 0.55)).lerp(lin(0.36, 0.38, 0.42), oc * 0.9).multiplyScalar(lerp(0.03, 1, day)); skyU.haze.value = clamp(1 - (w.vis || 30) / 12, 0, 0.85);
+    scene.fog.color.copy(hz); skyU.hor.value.copy(hz); skyU.zen.value.copy(lin(0.07, 0.21, 0.58)).lerp(lin(0.36, 0.38, 0.42), oc * 0.9).multiplyScalar(lerp(0.03, 1, day)); skyU.haze.value = clamp(1 - (w.vis || 30) / 9, 0, 0.85);
     for (const m of lightMats) m.emissiveIntensity = lerp(3.5, 0.15, day);
     stage.classList.toggle('rain1', w.rain === 1); stage.classList.toggle('rain2', w.rain >= 2); stage.dataset.night = day < 0.3 ? '1' : '';
   }
@@ -173,6 +149,7 @@ export async function createScene({ stage, over }) {
 
   // ---- sections: a cut face of the ground for the side views
   const cuts = new THREE.Group(); scene.add(cuts);
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying float y; void main() { y = uv.y; gl_Position = vec4(position.xy, 1.0, 1.0); }', fragmentShader: 'varying float y; void main() { gl_FragColor = vec4(mix(mix(vec3(.875, .935, .975), vec3(.60, .775, .925), smoothstep(.0, .55, y)), vec3(.385, .605, .835), smoothstep(.45, 1.0, y)), 1.0); }' })); m.renderOrder = -1000; m.frustumCulled = false; m.layers.set(2); scene.add(m); }
   function soilCut(dir, at, u0, u1) {
     const key = `${dir}${at}:${u0}:${u1}`; let m = cuts.children.find((c) => c.userData.key === key); cuts.children.forEach((c) => { c.visible = false; }); if (m) { m.visible = true; return; }
     const N = 260, pos = [], idx = []; for (let i = 0; i <= N; i++) { const u = lerp(u0, u1, i / N), h = dir === 'W' ? hgrid(at, u) : hgrid(u, at), a = dir === 'W' ? B(at, u, Math.max(h, -2) + 0.5) : B(u, at, Math.max(h, -2) + 0.5), b = dir === 'W' ? B(at, u, -900) : B(u, at, -900); pos.push(a.x, a.y, a.z, b.x, b.y, b.z); if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } }
@@ -186,8 +163,8 @@ export async function createScene({ stage, over }) {
   const VIEWS = {
     airport: {
       seat: { name: 'Pilot', seat: { at: [0, 12.72, 0, 0], yaw: -3, pitch: 1.5 }, hfov: 58 },
-      side: { name: 'From the side', ortho: { dir: 'W', at: 300, u: [-500, 4700], z: [-120, 1500], slice: [-300, 1300], fit: true } },
-      hill: { name: 'From the side', ortho: { dir: 'W', at: 1900, u: [-600, 8600], z: [-120, 1200], slice: [-400, 1200] } },
+      side: { name: 'From the side', ortho: { dir: 'W', at: 300, u: [-500, 4700], z: [-120, 1500], fit: true } },
+      hill: { name: 'From the side', ortho: { dir: 'W', at: 1900, u: [-600, 8600], z: [-120, 1200] } },
       air: { name: 'From the air', persp: { p: [1100, -3300, 380], d: [-0.2971, 0.9506, -0.0903], hfov: 62 } },
       lake: { name: 'From the air', persp: { p: [-2600, -11500, 1900], d: [0.7113, 0.6912, -0.1275], hfov: 74 } },
       ramp: { name: 'Outside', persp: { p: [16, -4, 3.2], t: [0, 12.5, 1.5], hfov: 50 } },
@@ -243,18 +220,15 @@ export async function createScene({ stage, over }) {
     const id = st.views[i], v = VIEWS[st.place][id], r = rects[i] || rects[0], H = stage.clientHeight, c = camFor(i); if (api.camHook) api.camHook(c, v, id, i); v.diagram = !!v.ortho; v.cam = c; v.rect = r;
     renderer.setViewport(r.x, H - r.y - r.h, r.w, r.h); renderer.setScissor(r.x, H - r.y - r.h, r.w, r.h); renderer.setScissorTest(true);
     st.eyeY = c.position.y; st.eyeX = c.position.x; applyWx(); envFor(v); renderer.setClearColor(v.diagram ? 0xcfe0ee : scene.fog.color, 1); renderer.clear(true, true, true);
-    for (const m of cloudMats) m.userData.soft.value = v.diagram ? 0.16 : 0.5;
-    for (const m of layerGroup.children) m.material.userData.fade.value.set(v.diagram ? 1e9 : 15500, v.diagram ? 2e9 : 19500);
-    const swapped = [];
-    if (v.ortho && v.ortho.slice) { const o = v.ortho; for (const m of layerGroup.children) { const x0 = o.at + o.slice[0], x1 = o.at + o.slice[1], g = m.geometry; swapped.push([m, g]); m.geometry = m.rotation.y ? sliceGeo(g, -x1, -x0) : sliceGeo(g, x0, x1); } }
+    { const w = st.wx, el = w.sunEl == null ? 45 : w.sunEl, day = sstep(-6, 8, el), oc = (w.layers || []).some((l) => l.cover === 'OVC') ? 1 : 0;
+      puffs.view({ ortho: !!v.ortho, cam: c, fog: scene.fog, light: v.ortho ? 1 : lerp(0.09, 1, day) * (1 - 0.1 * oc), hide: !!w.inCloud || (w.fog && st.eyeY < w.fog.top) || !!(w.bank && st.eyeY < w.bank.top && st.eyeX > w.bank.front) }); }
     if (v.ortho) soilCut(v.ortho.dir, v.ortho.dir === 'W' ? v.ortho.at : (st.place === 'mtn' ? 3000 : st.place === 'storm' ? (id === 'micro' ? 32000 : 36000) : st.place === 'cloud' ? 12200 : -1e7), v.ortho.u[0] - 4000, v.ortho.u[1] + 4000);
     cuts.visible = !!v.ortho && st.place !== 'front'; fogBox.visible = !!v.ortho && st.place === 'airport' && !!(st.wx.fog || st.wx.bank);
     if (fogBox.visible) { const f = st.wx.fog || st.wx.bank, top = f.top, e0 = st.wx.bank ? st.wx.bank.front : -8000; fogBox.scale.set(Math.max(1, 20000 - e0), Math.max(0.5, top + 30), 26000); fogBox.position.set((e0 + 20000) / 2, (top - 30) / 2, -5000); }
     sky.position.copy(c.position); skyU.cam.value.copy(c.position);
     craft.visible = st.place !== 'cloud' && st.place !== 'front' && !(st.place === 'storm' && id !== 'seat') && !(st.place === 'mtn' && id === 'side' && false);
-    if (v.seat || v.wing) { c.layers.set(0); c.layers.enable(3); c.near = 4; c.far = 170000; c.updateProjectionMatrix(); renderer.render(scene, c); renderer.clearDepth(); c.layers.set(1); c.near = 0.06; c.far = 90; c.updateProjectionMatrix(); const d0 = scene.fog.density, s0 = SH.slab.value.w, h0 = hemi.intensity; scene.fog.density = 0; SH.slab.value.w = 0; hemi.intensity = Math.max(h0 * 1.9, 0.5); renderer.render(scene, c); scene.fog.density = d0; SH.slab.value.w = s0; hemi.intensity = h0; }
+    if (v.seat || v.wing) { c.layers.set(0); c.layers.enable(3); c.near = 4; c.far = 170000; c.updateProjectionMatrix(); renderer.render(scene, c); renderer.clearDepth(); c.layers.set(1); c.near = 0.06; c.far = 90; c.updateProjectionMatrix(); const d0 = scene.fog.density, s0 = SH.slab.value.w, h0 = hemi.intensity; scene.fog.density = 0; SH.slab.value.w = 0; hemi.intensity = Math.max(h0 * 2.9, 0.6); renderer.render(scene, c); scene.fog.density = d0; SH.slab.value.w = s0; hemi.intensity = h0; }
     else { c.layers.set(0); c.layers.enable(1); c.layers.enable(v.ortho ? 2 : 3); renderer.render(scene, c); }
-    for (const [m, g] of swapped) m.geometry = g;
   }
 
   // ---- overlay marks: labels and lines pinned to places in the world
@@ -286,10 +260,9 @@ export async function createScene({ stage, over }) {
   // ---- places
   let world = null;
   async function need(place) {
-    const todo = [load('world')]; if (place === 'airport') todo.push(load('decks')); if (place === 'cloud') todo.push(load('cloud')); if (place === 'front') todo.push(load('fronts')); if (place === 'storm') todo.push(load('storm')); if (place === 'mtn') todo.push(load('mtn'), load('decks')); if (place === 'ice') todo.push(load('ice'));
+    const todo = [load('world')]; if (place === 'front') todo.push(load('fronts')); if (place === 'ice') todo.push(load('ice'));
     const got = await Promise.all([...todo, planeReady]);
     world = got[0];
-    if (fam.decks && !deckGeo) { const d = await fam.decks; deckGeo = {}; for (const c of ['FEW', 'SCT', 'BKN', 'OVC']) { const o = find(d, 'Deck_' + c); let mesh = null; o.traverse((x) => { if (x.isMesh && !mesh) mesh = x; }); deckGeo[c] = mesh.geometry; } d.visible = false; }
     if (place === 'ice' && !iceRoot) { iceRoot = await fam.ice; iceRoot.traverse((o) => { o.layers.set(1); if (o.isMesh) { o.material = new THREE.MeshLambertMaterial({ color: 0xe9f3ff, emissive: 0x2a3440 }); o.frustumCulled = false; } });
       // Stage 1 airplane frame (nose -y, left wing +x, z up) -> this model's frame (nose +x, up +y, left wing -z); line the ice up with the wing
       craft.position.set(0, 0, 0); craft.rotation.set(0, 0, 0); craft.updateMatrixWorld(true); const bb = np.partBox('Wing_L'); st.iceOff = new THREE.Vector3(bb.max.x + meta.ice.wing_min[1], bb.min.y - meta.ice.wing_min[2], 0);
@@ -297,62 +270,48 @@ export async function createScene({ stage, over }) {
   }
   function applyPlace() {
     const P = st.place, p = st.p; if (!world) return;
-    world.visible = P !== 'front'; sock.visible = P === 'airport'; layerGroup.visible = P === 'airport' || P === 'mtn';
-    for (const k of ['cloud', 'fronts', 'storm', 'mtn']) if (fam[k] && fam[k].root) fam[k].root.visible = false;
+    world.visible = P !== 'front'; sock.visible = P === 'airport';
+    if (fam.fronts && fam.fronts.root) fam.fronts.root.visible = false;
     if (iceRoot) iceRoot.visible = P === 'ice';
     if (np) { const prop = np.byName('Propeller'); if (prop) prop.visible = P === 'airport'; }
-    if (P === 'cloud' && fam.cloud.root) { const r = fam.cloud.root; r.visible = true; r.position.y = (p.baseM == null ? 1219 : p.baseM) - 1219; const g = p.grow || 0, names = ['Humilis', 'Mediocris', 'Congestus', 'Towering'];
-      names.forEach((nm, k) => { const o = find(r, 'Cu_' + nm); if (!o) return; const on = !p.stable && g > k && (g <= k + 1 || k === 3); o.visible = on; const s = lerp(0.8, 1, clamp(g - k, 0, 1)); o.scale.setScalar(1); if (on) { const c = B(9500, 12200, 1219); o.position.set(c.x * (1 - s), c.y * (1 - s), c.z * (1 - s)); o.scale.setScalar(s); } });
-      const sc = find(r, 'Cloud_Sc'); if (sc) { sc.visible = !!p.stable && (p.spread || 0) > 0.02; const s = clamp(p.spread || 0, 0.02, 1); sc.scale.set(s, 0.5 + 0.5 * s, s); } parcel.visible = true; parcel.position.copy(B(9500, 11600, p.parcel == null ? 150 : p.parcel)); }
-    else parcel.visible = false;
-    if (P === 'front' && fam.fronts.root) { const r = fam.fronts.root; r.visible = true; r.traverse((o) => { if (!o.name) return; if (/FrontWarm_/.test(o.name)) o.visible = p.front !== 'cold'; if (/FrontCold_/.test(o.name)) o.visible = p.front === 'cold'; if (o.userData.hide) o.visible = false; }); }
-    if (P === 'storm' && fam.storm.root) { const r = fam.storm.root, s = p.stage == null ? 1.5 : p.stage, micro = st.views[0] === 'micro'; r.visible = true;
-      const set = (part, on, sc = 1) => { const o = find(r, part); if (o) { o.userData.p0 ||= o.position.clone(); o.visible = on; o.scale.setScalar(1); o.position.copy(o.userData.p0); if (on && sc !== 1) { const c = B(-15000, 36000, 1500); o.scale.set(sc, sc, sc); o.position.set(c.x * (1 - sc), 0, c.z * (1 - sc)); } } };
-      set('Storm_Dev', !micro && s < 1, lerp(0.75, 1, clamp(s, 0, 1))); set('Mature_Tower', !micro && s >= 1 && s < 2); set('Mature_Anvil', !micro && s >= 1 && s < 2); set('Diss_Body', !micro && s >= 2); set('Diss_Anvil', !micro && s >= 2); set('Micro_Base', micro);
-      rain.visible = !micro && s >= 1; rain.material.uniforms.dens.value = s >= 2 ? 0.4 : 0.9; rainM.visible = micro; }
-    else { rain.visible = false; rainM.visible = false; }
-    if (P === 'mtn' && fam.mtn.root) { const r = fam.mtn.root, cap = p.cap == null ? 0 : p.cap; r.visible = true; const c = find(r, 'CapCloud'); if (c) { c.visible = cap >= 0.03; c.position.y = (1 - cap) * 1550; c.scale.y = 0.1 + 0.9 * cap; } for (const o of all(r, /Lent_|Rotor/)) { o.visible = !!p.wave && !p.dry; if (/Lent_2/.test(o.name)) o.position.z = -2200; } }
+    parcel.visible = P === 'cloud'; if (P === 'cloud') parcel.position.copy(B(9500, 11600, p.parcel == null ? 150 : p.parcel));
+    if (P === 'front' && fam.fronts.root) { const r = fam.fronts.root; r.visible = true; r.traverse((o) => { if (!o.name) return; if (/FrontWarm_/.test(o.name)) o.visible = p.front !== 'cold'; if (/FrontCold_/.test(o.name)) o.visible = p.front === 'cold'; if (o.userData.hide || o.userData.cloud) o.visible = false; }); }
+    setPuffs();
     if (iceRoot && P === 'ice') iceRoot.traverse((o) => { if (o.isMesh && o.morphTargetInfluences) o.morphTargetInfluences[0] = clamp(p.ice || 0, 0, 1); });
   }
-  // the air parcel of the cloud scene, and the rain shafts of the storm
+  // the air parcel of the cloud scene
   const parcel = new THREE.Mesh(new THREE.SphereGeometry(230, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff5e1a, transparent: true, opacity: 0.85, fog: false })); parcel.visible = false; scene.add(parcel);
-  const rainMat = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide, uniforms: { dens: { value: 0.9 }, t: { value: 0 } },
-    vertexShader: 'varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){ vU = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform float dens, t; varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){ float s = 0.72 + 0.28 * sin(vU.x * 150.0 + sin(vU.y * 5.0 + t) * 1.5); float f = abs(dot(normalize(vN), normalize(vV))); float a = dens * s * smoothstep(0.0, 0.5, f) * smoothstep(1.0, 0.86, vU.y) * (0.75 + 0.25 * vU.y); gl_FragColor = vec4(0.20, 0.25, 0.33, a * 0.85);\n#include <colorspace_fragment>\n }' });
-  const mkShaft = (cx, cy, r, top) => { const g = new THREE.CylinderGeometry(r, r * 1.2, top, 40, 1, true); const m = new THREE.Mesh(g, rainMat()); m.position.copy(B(cx, cy, top / 2)); m.visible = false; m.renderOrder = 3; scene.add(m); return m; };
-  const rain = mkShaft(-17400, 32600, 2500, 1750), rainM = mkShaft(-15000, 32000, 560, 1500);
-
   async function show(spec) {
     st.spec = spec; const P = spec.place || 'airport'; await need(P); if (st.spec !== spec) return;
     for (const k of Object.keys(fam)) { const r = await fam[k]; fam[k].root = r; }
     st.place = P; st.views = (spec.views || [Object.keys(VIEWS[P])[0]]).filter((v) => VIEWS[P][v]); if (!st.views.length) st.views = [Object.keys(VIEWS[P])[0]];
     st.wx = { ...wxDefault, ...(spec.wx || {}) }; st.p = { ...(spec.p || {}) }; st.marksFn = spec.marks || null;
     if (P === 'ice') placeCraft(0, -20000, 1800, 0, 3);
-    setLayers(st.wx.layers, st.wx.hi); applyWx(); applyPlace(); layout(); refreshMarks(); dirty = true; frame(true);
+    applyWx(); layout(); applyPlace(); refreshMarks(); dirty = true; frame(true);
   }
   function refreshMarks() { setMarks(st.marksFn ? st.marksFn(st, api) : []); }
-  function setWx(part, keepLayers) { const hadLayers = JSON.stringify([st.wx.layers, st.wx.hi]); Object.assign(st.wx, part); if (!keepLayers && JSON.stringify([st.wx.layers, st.wx.hi]) !== hadLayers) setLayers(st.wx.layers, st.wx.hi); else if (part.layers) layerGroup.children.forEach((m, i) => { const l = st.wx.layers[i]; if (l) m.position.y = l.base * FT; }); applyWx(); refreshMarks(); dirty = true; }
+  function setWx(part) { Object.assign(st.wx, part); setPuffs(); applyWx(); refreshMarks(); dirty = true; }
   function setP(part) { Object.assign(st.p, part); applyPlace(); refreshMarks(); dirty = true; }
-  function setViews(v) { st.views = v.filter((x) => VIEWS[st.place][x]); layout(); refreshMarks(); dirty = true; }
+  function setViews(v) { st.views = v.filter((x) => VIEWS[st.place][x]); layout(); setPuffs(); refreshMarks(); dirty = true; }
   // tweens: move parameters or weather numbers over time
   const tweens = [];
   function tween(target, to, secs, done) { const from = {}; for (const k of Object.keys(to)) from[k] = (target === 'wx' ? st.wx : st.p)[k] ?? 0; tweens.push({ target, from, to, t0: performance.now(), dur: Math.max(0.05, secs) * 1000, done }); live++; }
   const stopTweens = () => { live -= tweens.length; tweens.length = 0; };
-  let last = 0;
+  let last = 0, raining = false;
   function frame(force) {
     const now = performance.now();
     if (tweens.length) { for (let i = tweens.length - 1; i >= 0; i--) { const tw = tweens[i], k = clamp((now - tw.t0) / tw.dur, 0, 1), o = {}; for (const key of Object.keys(tw.to)) { const a = tw.from[key], b = tw.to[key]; o[key] = typeof b === 'number' ? lerp(a, b, k) : b; } if (tw.target === 'wx') { Object.assign(st.wx, o); applyWx(); } else { Object.assign(st.p, o); applyPlace(); } if (k >= 1) { tweens.splice(i, 1); live--; if (tw.done) tw.done(); } } refreshMarks(); dirty = true; }
     const windy = st.place === 'airport' && st.wx.wind && st.wx.wind.kt > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!(dirty || force || (windy && now - last > 66) || (rain.visible && now - last > 66))) return;
+    if (!(dirty || force || (windy && now - last > 66) || (raining && now - last > 66))) return;
     last = now; dirty = false; if (!st.place || !rects.length) return;
     if (np && craft.visible) np.step(0.033);
-    setSock(st.wx.wind, now / 1000); rain.material.uniforms.t.value = now / 600; rainM.material.uniforms.t.value = now / 600;
+    setSock(st.wx.wind, now / 1000); raining = puffs.rain(now / 1000) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     renderer.setScissorTest(false); renderer.setClearColor(0xcfe0ee, 1); renderer.clear(true, true, true);
     for (let i = 0; i < st.views.length; i++) renderView(i);
     drawMarks(); stage.dataset.frames = String((+stage.dataset.frames || 0) + 1);
   }
   renderer.setAnimationLoop(() => frame(false));
-  new ResizeObserver(() => { layout(); if (st.place) refreshMarks(); frame(true); }).observe(stage);
+  new ResizeObserver(() => { layout(); if (st.place) { setPuffs(); refreshMarks(); } frame(true); }).observe(stage);
   const api = { show, setWx, setP, setViews, tween, stopTweens, refreshMarks, kick: () => { dirty = true; }, camHook: null, hgrid, meta, VIEWS, st, B, renderer, viewName: (id) => (VIEWS[st.place] && VIEWS[st.place][id] ? VIEWS[st.place][id].name : id), viewIds: (place) => Object.keys(VIEWS[place] || {}),
     exag: (i = 0) => { const pv = st.place && VIEWS[st.place], v = pv && st.views && pv[st.views[i]]; return v && v.cam && v.cam.userData.exag || 1; }, rectOf: (i) => rects[i],
     box: (id) => { const i = st.views.indexOf(id), v = VIEWS[st.place] && VIEWS[st.place][id]; if (i < 0 || !v || !v.ortho) return null; const r = rects[i] || rects[0]; return r ? orthoBox(v.ortho, r.w / r.h) : null; } };

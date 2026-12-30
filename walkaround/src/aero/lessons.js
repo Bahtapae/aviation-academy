@@ -93,7 +93,7 @@ export const LESSONS = [
           run(A, st, i) { st.n = i + 1; forces(A, { show: ['lift', 'weight', 'thrust', 'drag'].slice(0, st.n) }); },
           notes: [
             '<b>Lift</b> acts upward, at right angles to the flight path. The wing makes it from the air flowing over it.',
-            '<b>Weight</b> pulls straight down, toward the centre of the earth, whatever the airplane’s attitude.',
+            '<b>Weight</b> pulls straight down, toward the center of the earth, whatever the airplane’s attitude.',
             '<b>Thrust</b> pulls the airplane forward. In the 172 the propeller makes it.',
             '<b>Drag</b> acts backward, along the flight path, opposing the motion.',
           ],
@@ -146,7 +146,7 @@ export const LESSONS = [
           why: ['Right. Drag is now greater than thrust, so the airplane decelerates, and drag falls with the airspeed until the forces balance again.', 'Once thrust is reduced, thrust and drag are no longer equal, so the speed must change.', 'It settles at a new, slower speed. (Very low power could leave it too slow, but a small reduction finds a new balance.)'] },
         control: { kind: 'slider', label: 'Throttle', min: 0.42, max: 0.6, step: 0.01, value: 0.6, rev: true, fmt: (v) => (v >= 0.6 ? 'Cruise' : r0((0.6 - v) / 0.18 * 100) + '% less'), ends: ['Less', 'Cruise'], input(A, st, v) { A.set({ thr: v }); }, done: (A, st) => A.sim.thr < 0.47 && Math.abs(st.diff) < 0.03 && A.sim.ias < 90 },
         watch: 'Bring the power back. Drag is now bigger than thrust: watch the airspeed and the nose.',
-        why: '<p>With drag greater than thrust, the airplane slowed. As it slowed, drag shrank until it equalled the smaller thrust, and the airspeed steadied. The nose came up because a slower wing needs a larger angle of attack to keep making enough lift to hold altitude.</p>',
+        why: '<p>With drag greater than thrust, the airplane slowed. As it slowed, drag shrank until it equaled the smaller thrust, and the airspeed steadied. The nose came up because a slower wing needs a larger angle of attack to keep making enough lift to hold altitude.</p>',
         remember: 'Unbalanced forces change the airplane’s speed or path; balanced forces keep them steady.',
         src: [s('PHAK5', 'Forces Acting on the Aircraft'), s('PHAK5', 'Thrust')],
       },
@@ -156,8 +156,8 @@ export const LESSONS = [
   {
     id: 'controls', title: 'Pitch, roll, yaw and coordination', short: 'Controls and coordination', acs: 'PA.I.G.K1a, PA.V.A.K2a, PA.IV.C.K6',
     oral: [
-      { q: 'Explain adverse yaw and what the pilot does about it.', a: 'When I roll with the ailerons, the down-going aileron on the rising wing makes more lift and more induced drag, so that wing is pulled back and the nose yaws away from the turn. I add rudder in the direction of the turn, at the same time as the aileron, to keep the ball centred.' },
-      { q: 'Why does a single-engine airplane like the 172 tend to turn left at high power and low airspeed, and what do you do?', a: 'Four effects: torque reaction from the engine and propeller, the corkscrewing slipstream hitting the left side of the tail, gyroscopic precession, and P-factor, where the descending blade on the right takes a bigger bite at a high angle of attack. They are strongest at high power, low airspeed and high angle of attack, as on takeoff and climb. I hold right rudder to keep the nose straight and the ball centred.' },
+      { q: 'Explain adverse yaw and what the pilot does about it.', a: 'When I roll with the ailerons, the down-going aileron on the rising wing makes more lift and more induced drag, so that wing is pulled back and the nose yaws away from the turn. I add rudder in the direction of the turn, at the same time as the aileron, to keep the ball centered.' },
+      { q: 'Why does a single-engine airplane like the 172 tend to turn left at high power and low airspeed, and what do you do?', a: 'Four effects: torque reaction from the engine and propeller, the corkscrewing slipstream hitting the left side of the tail, gyroscopic precession, and P-factor, where the descending blade on the right takes a bigger bite at a high angle of attack. They are strongest at high power, low airspeed and high angle of attack, as on takeoff and climb. I hold right rudder to keep the nose straight and the ball centered.' },
       { q: 'What does the elevator trim do, and which way does the trim tab move?', a: 'Trim relieves the control pressure I would otherwise have to hold. The tab moves opposite to the way the elevator needs to go: for nose-up trim the tab moves down, and the air pushing on it holds the elevator trailing edge up.' },
     ],
     steps: [
@@ -165,12 +165,12 @@ export const LESSONS = [
         id: 'controls-pitch', title: 'Elevator: pitch about the lateral axis', view: 'tail', cond: ['Speed held'],
         setup(A, st) { A.pip({ from: [2.68, 1.6, 0.0], at: [2.0, 1.3, -0.29], fov: 46, label: 'Control wheel' }); A.set({ ias: 100, pitch: 2, path: 0 }); st.p0 = 2; axisRod(A, 'lat'); A.label('elev', { text: 'Elevator', color: C.thrust, at: () => A.box.elevator ? A.box.elevator.clone().applyQuaternion(A.attitude()).add(V(0, 0.5, 0)) : null });
           A.tick((dt, m) => { const e = A.np ? A.np.P.yoke_pitch : m.yoke; m.pitch = clamp(m.pitch + e * 9 * dt, -10, 16); m.path += ((m.pitch - 2) - m.path) * dt * 0.8; }); },
-        gauges: (m) => [{ l: 'Pitch attitude', v: m.pitch.toFixed(0), u: '°' }, { l: 'Control wheel', v: m.yoke > 0.05 ? 'Pulled' : m.yoke < -0.05 ? 'Pushed' : 'Centred' }],
+        gauges: (m) => [{ l: 'Pitch attitude', v: m.pitch.toFixed(0), u: '°' }, { l: 'Control wheel', v: m.yoke > 0.05 ? 'Pulled' : m.yoke < -0.05 ? 'Pushed' : 'Centered' }],
         predict: { q: 'You pull the control wheel back. Which way does the elevator’s back edge (trailing edge) move?', choices: ['Up', 'Down', 'It doesn’t move; the whole tail tilts'], answer: 0,
           why: ['Right: pulling back raises the elevator’s trailing edge. The tail is pushed down and the nose pitches up.', 'Down is what pushing forward does.', 'The horizontal stabilizer is fixed in the 172; only the hinged elevator moves.'] },
-        control: { kind: 'slider', label: 'Control wheel', min: -1, max: 1, step: 0.05, value: 0, fmt: (v) => (v > 0.05 ? 'Pull ' + r0(v * 100) + '%' : v < -0.05 ? 'Push ' + r0(-v * 100) + '%' : 'Centred'), ends: ['Push', 'Pull'], input(A, st, v) { A.set({ yoke: v }); }, done: (A, st) => Math.abs(A.sim.pitch - st.p0) > 5 },
+        control: { kind: 'slider', label: 'Control wheel', min: -1, max: 1, step: 0.05, value: 0, fmt: (v) => (v > 0.05 ? 'Pull ' + r0(v * 100) + '%' : v < -0.05 ? 'Push ' + r0(-v * 100) + '%' : 'Centered'), ends: ['Push', 'Pull'], input(A, st, v) { A.set({ yoke: v }); }, done: (A, st) => Math.abs(A.sim.pitch - st.p0) > 5 },
         watch: 'Pull the wheel back and hold it. First the elevator moves, then the whole airplane pitches about the lateral axis (the dashed line from wingtip to wingtip).',
-        why: '<p>Pulling back moved the elevator’s trailing edge up. The air pushed the tail down, and the airplane rotated nose-up about its lateral axis, the line through the centre of gravity from wingtip to wingtip. Pushing does the opposite.</p>',
+        why: '<p>Pulling back moved the elevator’s trailing edge up. The air pushed the tail down, and the airplane rotated nose-up about its lateral axis, the line through the center of gravity from wingtip to wingtip. Pushing does the opposite.</p>',
         remember: 'Control wheel back → elevator trailing edge up → tail down → nose up (pitch, lateral axis).',
         src: [s('PHAK6', 'Elevator'), s('PHAK5', 'Axes of an Aircraft')],
       },
@@ -200,7 +200,7 @@ export const LESSONS = [
           why: ['Right. The left aileron rises (less lift on the left wing) and the right one lowers (more lift), so the airplane rolls left.', 'That is the right aileron, on the rising wing.', 'Both move, in opposite directions.'] },
         control: { kind: 'slider', label: 'Control wheel', min: -1, max: 1, step: 0.05, value: 0, fmt: (v) => (v < -0.05 ? 'Left ' + r0(-v * 100) + '%' : v > 0.05 ? 'Right ' + r0(v * 100) + '%' : 'Level'), ends: ['Turn left', 'Turn right'], input(A, st, v) { A.set({ roll: v }); }, done: (A) => Math.abs(A.sim.bank) > 12 },
         watch: 'Turn the wheel. First the ailerons move in opposite directions, then the airplane rolls about the longitudinal axis (the dashed line from nose to tail).',
-        why: '<p>Turning the wheel left raised the left aileron and lowered the right one. The right wing made more lift, the left wing less, and the airplane rolled left about its longitudinal axis, the line from nose to tail through the centre of gravity.</p>',
+        why: '<p>Turning the wheel left raised the left aileron and lowered the right one. The right wing made more lift, the left wing less, and the airplane rolled left about its longitudinal axis, the line from nose to tail through the center of gravity.</p>',
         remember: 'Wheel left → left aileron up, right aileron down → roll left (longitudinal axis).',
         src: [s('PHAK6', 'Ailerons'), s('PHAK5', 'Axes of an Aircraft')],
       },
@@ -236,11 +236,11 @@ export const LESSONS = [
           why: ['Right. That is adverse yaw: the rising right wing has more lift and more induced drag, so it is pulled back and the nose swings right for a moment.', 'With the rudder used too, the nose swings left with the roll. Without it, the drag on the rising wing swings it the other way first.', 'The yaw starts with the aileron deflection, as the roll begins.'] },
         control: { kind: 'steps', labels: ['Roll left, ailerons only', 'Roll left with left rudder'],
           run(A, st, i) { A.set({ bank: 0, yaw: 0, ball: 0 }); st.run = { t: 0, rudder: i === 1 }; },
-          notes: ['Watch the magenta line: the nose swings right as you roll left, and the ball slides off centre.', 'Now the rudder goes in with the aileron: the nose leads into the turn and the ball stays centred.'],
+          notes: ['Watch the magenta line: the nose swings right as you roll left, and the ball slides off center.', 'Now the rudder goes in with the aileron: the nose leads into the turn and the ball stays centered.'],
           busy: (A, st) => !!st.run, done: (A, st) => st.seen === 3 },
         watch: 'Roll left twice: once with ailerons only, once with left rudder added at the same time.',
-        why: '<p>With ailerons alone, the nose first swung right, away from the turn. The lowered right aileron makes more lift and more induced drag, and the extra drag pulls the right wing back. That is <b>adverse yaw</b>. The ball in the turn coordinator slid off centre, showing the airplane was not coordinated.</p><p>Adding left rudder with the aileron cancelled the adverse yaw. The nose led into the turn and the ball stayed in the middle. That is a coordinated turn.</p>',
-        remember: 'Use rudder with aileron in the direction of the turn. Ball centred = coordinated.',
+        why: '<p>With ailerons alone, the nose first swung right, away from the turn. The lowered right aileron makes more lift and more induced drag, and the extra drag pulls the right wing back. That is <b>adverse yaw</b>. The ball in the turn coordinator slid off center, showing the airplane was not coordinated.</p><p>Adding left rudder with the aileron canceled the adverse yaw. The nose led into the turn and the ball stayed in the middle. That is a coordinated turn.</p>',
+        remember: 'Use rudder with aileron in the direction of the turn. Ball centered = coordinated.',
         src: [s('PHAK6', 'Adverse Yaw'), s('AFH5', 'Coordinated Flight')],
       },
       {
@@ -253,16 +253,16 @@ export const LESSONS = [
         predict: { q: 'Full power, low airspeed and a high nose, like the climb after takeoff. With your feet off the pedals, which way does the nose want to go?', choices: ['Left', 'Right', 'Straight; the propeller has no effect'], answer: 0,
           why: ['Right. Torque, the corkscrewing slipstream, gyroscopic effect and P-factor all pull the nose left in a single-engine airplane whose propeller turns clockwise as seen from the seat.', 'The effects in the 172 all act to the left; you correct with right rudder.', 'They are strongest at exactly this moment: high power, low airspeed, high angle of attack.'] },
         control: { kind: 'slider', label: 'Right rudder', min: 0, max: 0.8, step: 0.02, value: 0, fmt: (v) => r0(v * 100) + '%', ends: ['None', 'Lots'], input(A, st, v) { A.set({ rud: v }); }, done: (A, st) => st.ok > 1.2 },
-        watch: 'The nose is creeping left of the dashed line. Add right rudder until it holds straight and the ball centres.',
-        why: '<p>Four things push the nose left at high power and low speed:</p><ul><li><b>Torque reaction</b>: the engine turns the propeller one way, and the airplane is pushed the other way.</li><li><b>Corkscrew (spiralling slipstream)</b>: the propeller’s twisting slipstream strikes the left side of the vertical tail.</li><li><b>Gyroscopic action</b> of the spinning propeller when the nose pitches or yaws.</li><li><b>P-factor</b>: at a high angle of attack the descending blade, on the right, takes a bigger bite of air than the rising one.</li></ul><p>They are strongest at high power, low airspeed and high angle of attack: takeoff, climb and power-on stalls. Right rudder keeps the airplane straight and coordinated.</p>',
+        watch: 'The nose is creeping left of the dashed line. Add right rudder until it holds straight and the ball centers.',
+        why: '<p>Four things push the nose left at high power and low speed:</p><ul><li><b>Torque reaction</b>: the engine turns the propeller one way, and the airplane is pushed the other way.</li><li><b>Corkscrew (spiraling slipstream)</b>: the propeller’s twisting slipstream strikes the left side of the vertical tail.</li><li><b>Gyroscopic action</b> of the spinning propeller when the nose pitches or yaws.</li><li><b>P-factor</b>: at a high angle of attack the descending blade, on the right, takes a bigger bite of air than the rising one.</li></ul><p>They are strongest at high power, low airspeed and high angle of attack: takeoff, climb and power-on stalls. Right rudder keeps the airplane straight and coordinated.</p>',
         remember: 'High power, low speed, high angle of attack: expect the nose to go left, and hold right rudder.',
         src: [s('PHAK5', 'Torque and P-Factor'), s('AFH6', 'Normal Takeoff')],
       },
       {
         id: 'controls-stability', title: 'Stability: the airplane returns to trim', view: 'side', cond: ['Trimmed for level flight', 'Hands off the controls after the gust', 'Time sped up'],
         setup(A, st) { A.set({ ias: 100, pitch: 2.5, path: 0 }); st.t = -1;
-          A.label('cg', { text: 'Centre of gravity', color: C.weight, at: () => A.onPlane(2.75, 1.45, 0), dy: 18 });
-          A.label('cl', { text: 'Centre of lift', color: C.lift, at: () => A.onPlane(3.3, 2.15, 0), dy: -16 });
+          A.label('cg', { text: 'Center of gravity', color: C.weight, at: () => A.onPlane(2.75, 1.45, 0), dy: 18 });
+          A.label('cl', { text: 'Center of lift', color: C.lift, at: () => A.onPlane(3.3, 2.15, 0), dy: -16 });
           A.arrow('tail', { color: C.drag, label: 'Tail-down force', from: () => A.onPlane(7.6, 1.9, 0), dir: () => A.axes().up.clone().negate(), len: () => 1.1, w: 0.05, dy: 14 });
           A.tick((dt, m) => { if (st.t < 0) return; st.t += dt; const t = st.t; m.pitch = 2.5 + 9 * Math.exp(-t / 3.2) * Math.cos(t * 1.25); m.path = (m.pitch - 2.5) * 0.65; m.ias = 100 - 14 * Math.exp(-t / 3.2) * Math.sin(t * 1.25); m.alt = 3500 + 40 * Math.exp(-t / 3.2) * (1 - Math.cos(t * 1.25)); if (t > 9) { st.t = -2; m.pitch = 2.5; m.path = 0; m.ias = 100; m.alt = 3500; } }); },
         gauges: (m) => [{ l: 'Pitch attitude', v: m.pitch.toFixed(0), u: '°' }, { l: 'Airspeed', v: r0(m.ias), u: 'kt' }],
@@ -270,8 +270,8 @@ export const LESSONS = [
           why: ['Right. That is positive stability: the initial tendency is back toward where it was trimmed (static stability), and the swings get smaller over time (dynamic stability).', 'That would be an unstable airplane. Trainers are designed to be stable about the lateral axis.', 'That would be neutral stability: no tendency either way.'] },
         control: { kind: 'steps', labels: ['Let a gust pitch the nose up'], run(A, st) { st.t = 0; }, notes: ['Hands off. The nose rises, speed falls, the nose drops back, and each swing is smaller.'], busy: (A, st) => st.t >= 0, done: (A, st) => st.t === -2 },
         watch: 'Press the button, then watch the nose and the airspeed with nobody touching the controls.',
-        why: '<p>The 172 is built nose-heavy: its centre of gravity is ahead of the wing’s centre of lift, and the horizontal tail pushes down to balance it. When the gust pitched the nose up, the airplane slowed; with less airspeed the tail pushed down less, and the nose dropped back. It overshot a little, then each swing got smaller. That is longitudinal stability.</p><p>The 172 is stable in roll as well (dihedral: the wingtips are higher than the roots) and in yaw (the fin and the fuselage behind the centre of gravity act like a weathervane).</p>',
-        remember: 'Centre of gravity ahead of the centre of lift plus a tail-down force makes the airplane want to return to its trimmed attitude.',
+        why: '<p>The 172 is built nose-heavy: its center of gravity is ahead of the wing’s center of lift, and the horizontal tail pushes down to balance it. When the gust pitched the nose up, the airplane slowed; with less airspeed the tail pushed down less, and the nose dropped back. It overshot a little, then each swing got smaller. That is longitudinal stability.</p><p>The 172 is stable in roll as well (dihedral: the wingtips are higher than the roots) and in yaw (the fin and the fuselage behind the center of gravity act like a weathervane).</p>',
+        remember: 'Center of gravity ahead of the center of lift plus a tail-down force makes the airplane want to return to its trimmed attitude.',
         src: [s('PHAK5', 'Longitudinal Stability (Pitching)'), s('PHAK5', 'Static Stability')],
       },
     ],
@@ -401,7 +401,7 @@ export const LESSONS = [
         src: [s('PHAK5', 'Forces in Turns')],
       },
       {
-        id: 'turns-level', title: 'A level, coordinated turn', view: 'rear', cond: ['Altitude held', 'Coordinated (ball centred)', 'Airspeed held with power'], liveInset: true,
+        id: 'turns-level', title: 'A level, coordinated turn', view: 'rear', cond: ['Altitude held', 'Coordinated (ball centered)', 'Airspeed held with power'], liveInset: true,
         setup(A, st) { A.set({ ias: 95, pitch: 3, path: 0, bank: 0, vsi: 0, alt: 3500 }); turnScene(A, st, () => 1 / Math.cos(A.sim.bank * D2R), () => st.parts); st.parts = false;
           A.tick((dt, m) => { m.g = 1 / Math.cos(m.bank * D2R); m.vsi = 0; m.pitch = 3 + (m.g - 1) * 2.5; }); },
         onTry(A, st) { st.parts = true; A.emph('vert', 2.4); },
@@ -411,7 +411,7 @@ export const LESSONS = [
           why: ['Right. At 60° the vertical part is half of the total, so total lift must be twice the weight: a load factor of 2 G.', 'Then the vertical part would be only half the weight and the airplane would descend.', '1.2 times is about right for 35°, not 60°.'] },
         control: { kind: 'slider', label: 'Bank', min: 0, max: 60, step: 1, value: 0, fmt: (v) => v + '°', ends: ['Level', '60°'], input(A, st, v) { A.set({ bank: v }); }, done: (A) => A.sim.bank >= 55 },
         watch: 'Bank steeper while the airplane holds altitude. Watch the lift arrow grow and the load factor climb.',
-        why: '<p>To hold altitude the lift had to grow until its vertical part equalled the weight again. The pilot does this by increasing the angle of attack with back pressure, and adds power to hold the airspeed. The extra lift is felt as load factor: 1.15 G at 30°, 1.41 G at 45°, 2 G at 60°. The load factor in a level turn is 1 divided by the cosine of the bank angle.</p><p>Load factor is also why maneuvering speed matters. The 172S POH gives V<sub>A</sub> as 105 KIAS at 2,550 lb, but only 90 KIAS at 1,900 lb: a lighter airplane has a lower maneuvering speed.</p>',
+        why: '<p>To hold altitude the lift had to grow until its vertical part equaled the weight again. The pilot does this by increasing the angle of attack with back pressure, and adds power to hold the airspeed. The extra lift is felt as load factor: 1.15 G at 30°, 1.41 G at 45°, 2 G at 60°. The load factor in a level turn is 1 divided by the cosine of the bank angle.</p><p>Load factor is also why maneuvering speed matters. The 172S POH gives V<sub>A</sub> as 105 KIAS at 2,550 lb, but only 90 KIAS at 1,900 lb: a lighter airplane has a lower maneuvering speed.</p>',
         remember: 'Level turn: more bank needs more lift. 60° bank = 2 G.',
         src: [s('PHAK5', 'Forces in Turns'), s('AFH5', 'Angle of Attack'), s('POH', 'Section 2, Airspeed Limitations')],
       },

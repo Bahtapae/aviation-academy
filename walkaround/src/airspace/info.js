@@ -11,23 +11,23 @@ const src = (label, url) => ({ label, url });
 
 // by kind: a one-line idea, what a VFR pilot needs, how the chart shows it, and the sources
 export const KIND = {
-  B: { idea: 'The airspace round the busiest airports, shaped like an upside-down wedding cake: a surface area and shelves whose floors step up away from the airport. Generally up to 10,000 ft MSL.',
+  B: { idea: 'The airspace around the busiest airports, shaped like an upside-down wedding cake: a surface area and shelves whose floors step up away from the airport. Generally up to 10,000 ft MSL.',
     need: ['A clearance from ATC before you enter ("cleared into the Class B"). Radio contact alone is not enough.', 'A two-way radio, a transponder with altitude reporting, and ADS-B Out.', 'At least a private pilot certificate, or a student pilot with the training and endorsement the rules ask for.'],
     chart: 'Solid blue lines. Each layer has its ceiling over its floor in hundreds of feet MSL: 100 over 30 means 3,000 to 10,000 ft MSL.',
     srcs: [src('AIM 3-2-3', AIM(2)), src('14 CFR 91.131', CFR('91.131'))] },
-  C: { idea: 'The airspace round a busy airport with a tower and radar approach control: usually a 5 NM core from the surface and a 10 NM shelf, both up to about 4,000 ft above the airport.',
+  C: { idea: 'The airspace around a busy airport with a tower and radar approach control: usually a 5 NM core from the surface and a 10 NM shelf, both up to about 4,000 ft above the airport.',
     need: ['Two-way radio contact with ATC before you enter. It counts once the controller answers with your call sign, even if only "standby".', 'A transponder with altitude reporting and ADS-B Out, also above the Class C up to 10,000 ft MSL.'],
     chart: 'Solid magenta lines, ceiling over floor in hundreds of feet MSL: 52 over 24 means 2,400 to 5,200 ft MSL.',
     srcs: [src('AIM 3-2-4', AIM(2)), src('14 CFR 91.130', CFR('91.130')), src('14 CFR 91.215', CFR('91.215')), src('14 CFR 91.225', CFR('91.225'))] },
-  D: { idea: 'The airspace round an airport with a working control tower: generally from the surface to about 2,500 ft above the airport.',
+  D: { idea: 'The airspace around an airport with a working control tower: generally from the surface to about 2,500 ft above the airport.',
     need: ['Two-way radio contact with the tower before you enter, kept while you are inside. It counts once the tower answers with your call sign.', 'No transponder rule of its own (other rules can still apply).'],
     chart: 'A dashed blue line, with the ceiling in hundreds of feet MSL in a dashed box: 40 means up to 4,000 ft MSL.',
     srcs: [src('AIM 3-2-5', AIM(2)), src('14 CFR 91.129', CFR('91.129'))] },
-  ESFC: { idea: 'Controlled airspace from the ground up, round an airport that has weather reports and radio coverage down to the runway but no working tower.',
+  ESFC: { idea: 'Controlled airspace from the ground up, around an airport that has weather reports and radio coverage down to the runway but no working tower.',
     need: ['No clearance and no radio contact needed for VFR.', 'Weather rule: no VFR under a ceiling lower than 1,000 ft, and 3 statute miles of visibility to take off, land or enter the pattern (or a special VFR clearance).'],
     chart: 'A dashed magenta line.',
     srcs: [src('AIM 3-2-6', AIM(2)), src('14 CFR 91.155', 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-B')] },
-  E700: { idea: 'Controlled airspace that starts 700 ft above the ground round an airport with an instrument approach, so airplanes flying the approach stay in controlled airspace.',
+  E700: { idea: 'Controlled airspace that starts 700 ft above the ground around an airport with an instrument approach, so airplanes flying the approach stay in controlled airspace.',
     need: ['No clearance and no radio contact needed for VFR.', 'Below its floor is Class G.'],
     chart: 'A magenta shaded band (a vignette) along its edge.',
     srcs: [src('14 CFR 71.71', P71), src('AIM 3-2-6', AIM(2))] },
@@ -45,15 +45,15 @@ export const KIND = {
     srcs: [src('AIM 3-2-2', AIM(2)), src('14 CFR 91.135', CFR('91.135')), src('14 CFR 71.33', P71)] },
   VEIL: { idea: 'Not a class of airspace but an equipment rule: within 30 NM of the Class B airport, from the surface to 10,000 ft MSL.',
     need: ['A transponder with altitude reporting and ADS-B Out (aircraft built without an engine-driven electrical system are exempt).', 'No clearance and no radio contact needed.'],
-    chart: 'A thin magenta circle labelled MODE C & ADS-B OUT.',
+    chart: 'A thin magenta circle labeled MODE C & ADS-B OUT.',
     srcs: [src('14 CFR 91.215(b)(2)', CFR('91.215')), src('14 CFR 91.225(d)(2)', CFR('91.225'))] },
   R: { idea: 'An area of unusual, often invisible, hazards to aircraft.',
     need: ['While it is active: permission from the using or controlling agency. Without it, stay out.', 'Check its hours and NOTAMs for when it is active.'],
-    chart: 'A blue hatched border, labelled with an R and a number.',
+    chart: 'A blue hatched border, labeled with an R and a number.',
     srcs: [src('AIM 3-4-3', AIM(4)), src('14 CFR 91.133', CFR('91.133')), src('14 CFR Part 73', P73)] },
   P: { idea: 'Flight is not allowed here, for security or national welfare.',
     need: ['Stay out: no flight without authorization from the using agency.'],
-    chart: 'A blue hatched border, labelled with a P and a number.',
+    chart: 'A blue hatched border, labeled with a P and a number.',
     srcs: [src('AIM 3-4-2', AIM(4)), src('14 CFR 91.133', CFR('91.133')), src('14 CFR 73.83', P73)] },
   MOA: { idea: 'A military operations area: it keeps military training apart from IFR traffic.',
     need: ['VFR may fly through without a clearance, but use extreme caution while it is active.', 'Ask a flight service station within 100 miles whether it is active.'],
@@ -61,7 +61,7 @@ export const KIND = {
     srcs: [src('AIM 3-4-5', AIM(4))] },
   ALERT: { idea: 'An area with a lot of pilot training or unusual flying.',
     need: ['No permission needed. Everyone in it shares the job of seeing and avoiding traffic.'],
-    chart: 'A magenta hatched border, labelled with an A and a number.',
+    chart: 'A magenta hatched border, labeled with an A and a number.',
     srcs: [src('AIM 3-4-6', AIM(4))] },
   TFR: { idea: 'A temporary flight restriction. This one protects the aircraft fighting a wildfire (14 CFR 91.137(a)(2)).',
     need: ['Stay out unless you are one of the few the rule lets in (relief aircraft, for example).', 'You learn of a TFR from NOTAMs when you plan the flight. It is not printed on the chart.'],
@@ -97,7 +97,7 @@ export function infoFor(id, { towerOpen = true } = {}) {
     if (a.partTime) rows.push(['Hours', a.partTime.note]);
     if (a.times) rows.push(['Active', a.times + (a.agency ? `. Controlling agency: ${a.agency}.` : '.')]);
     if (a.activity) rows.push(['What goes on', a.activity + '.']);
-    if (a.kind === 'TFR') rows.push(['Size', `${a.shape.r} NM round the fire, up to ${fmt(a.ceil.ft)} ft MSL (about 2,000 ft above the highest ground in it). Wildfire TFRs are normally within 3 NM and 2,000 ft above the surface.`]);
+    if (a.kind === 'TFR') rows.push(['Size', `${a.shape.r} NM around the fire, up to ${fmt(a.ceil.ft)} ft MSL (about 2,000 ft above the highest ground in it). Wildfire TFRs are normally within 3 NM and 2,000 ft above the surface.`]);
     return { id, kind, color: STYLE[kind].glow, said: STYLE[kind].said, name, idea: K.idea, rows, need: K.need, chart: K.chart, srcs: K.srcs };
   }
   if (id === 'sua') {

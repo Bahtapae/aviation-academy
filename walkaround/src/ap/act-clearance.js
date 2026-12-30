@@ -40,11 +40,11 @@ export default {
       L.say('Listen…', '<p>First your request, then Ground’s answer.</p>'); await L.me(T.mReqRamp); await L.hear(T.gT1);
       const again = async () => { await L.me(T.mSayAgainG); await L.hear(T.gT1); };
       await L.trace('Trace the clearance', `${q(T.gT1)}<p>Your airplane is at the T-hangars, at the north end of Charlie. Use the Diagram tab below. If you missed a word, press “Ask Ground to say again”.</p>`, { good: [R1, R2, R0], stop: STOP_C, starts: { 'C:1038-end': 'b' }, startWhy: 'Start at your airplane: the first piece is Charlie, leaving the T-hangars.',
-        right: 'The route is Charlie south, round the bend onto Alpha, then Alpha south to the ramp. The stop is the bar on Charlie north of runway 9-27: the first bar you meet.',
+        right: 'The route is Charlie south, around the bend onto Alpha, then Alpha south to the ramp. The stop is the bar on Charlie north of runway 9-27: the first bar you meet.',
         why: (rt, st) => {
           if (!rt.length) return 'Start with the piece of Charlie that leaves the T-hangars.';
           if (rt.some((id) => /^A:(640|962|1038|1180|1516)/.test(id) || /^A\d$/.test(id))) return 'Your route goes north on Alpha or onto a runway connector. “Via Charlie, Alpha” to the main ramp means Charlie first, then south on Alpha.';
-          if (![R1, R2, R0].some((g) => g.join() === rt.join())) return 'Your route does not reach the main ramp yet. Follow Charlie south across the runway and round the bend to Alpha, then Alpha south to a ramp entrance. You may also end your route at the bar where you must stop.';
+          if (![R1, R2, R0].some((g) => g.join() === rt.join())) return 'Your route does not reach the main ramp yet. Follow Charlie south across the runway and around the bend to Alpha, then Alpha south to a ramp entrance. You may also end your route at the bar where you must stop.';
           if (!st) return 'Your route is good. Now press the red bar where “hold short of runway two seven” makes you stop.';
           if (st === 'hold:C:9/27:S') return 'That bar is on the far side of the runway: to reach it, you would already have crossed runway 27. Coming from the north, you meet the bar north of the runway first.';
           return 'That bar is not on Charlie. Your route meets runway 9-27 on Charlie, coming from the north.';

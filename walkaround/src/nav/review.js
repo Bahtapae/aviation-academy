@@ -26,7 +26,7 @@ const IDEA = {
   th: ['The heading ladder, in order', 2, 'Worked example', 'NV-11'], mh: ['The heading ladder, in order', 2, 'Worked example', 'NV-11'], ch: ['The heading ladder, in order', 2, 'Worked example', 'NV-11'], mc: ['The magnetic course', 2, 'Variation', 'NV-08'],
   reciprocal: ['Read the plotter’s scale for the way you fly', 1, 'Worked example', 'NV-04'], direction: ['Read the plotter’s scale for the way you fly', 1, 'Worked example', 'NV-04'], meridian: ['Measure at a meridian near the middle', 1, 'Worked example', 'NV-04'],
   parallel: ['Measure at a meridian near the middle', 1, 'Worked example', 'NV-04'], half: ['Measure the whole line', 1, 'Worked example', 'NV-04'], edge: ['The plotter’s edge on the course line', 1, 'Worked example', 'NV-04'], far: ['Measure at a meridian near the middle', 1, 'Worked example', 'NV-04'],
-  sm: ['Nautical miles, not statute miles', 1, 'Scale', 'NV-04'], km: ['Nautical miles, not kilometres', 1, 'Scale', 'NV-04'],
+  sm: ['Nautical miles, not statute miles', 1, 'Scale', 'NV-04'], km: ['Nautical miles, not kilometers', 1, 'Scale', 'NV-04'],
   'tas-gs': ['Time comes from the groundspeed', 3, 'Time en route', 'NV-17'], hours: ['Hours to minutes: times 60', 3, 'Time en route', 'NV-22'], decimal: ['Hours to minutes: times 60', 3, 'Time en route', 'NV-22'],
   min: ['Hours to minutes: times 60', 3, 'Time en route', 'NV-22'], 'sec-decimal': ['Minutes and seconds are not decimals', 4, 'Worked example', 'NV-28'],
   gal: ['Fuel = fuel flow × hours', 3, 'Fuel', 'NV-18'], 'fuel-min': ['Fuel = fuel flow × hours, not minutes', 3, 'Fuel', 'NV-18'], 'gph-min': ['Fuel = fuel flow × hours, not minutes', 3, 'Fuel', 'NV-18'],
@@ -97,7 +97,7 @@ export function createReview(ctx) {
     body.innerHTML = `<div class="phead"><span class="chip">Review</span><span class="count">${c.cleared} cleared</span></div>
       <h2 tabindex="-1">${c.all ? 'Done for this visit' : 'Nothing to review yet'}</h2>
       <p class="lede">${c.all ? `${c.all} idea${c.all > 1 ? 's' : ''} you missed ${c.all > 1 ? 'are' : 'is'} waiting for your next visit (the next time you open this page in a new browser session). Each one comes back until you get it right twice, on two different visits.` : 'When you miss a question in the Test, or make a mistake in a Study “Try it”, the idea comes back here, in a fresh question, on a later visit.'}</p>
-      ${extra.length ? `<h3>Also worth practising</h3><ul class="missed">${extra.map((i) => `<li><div><b>${esc(i.say)}</b></div><a class="study-link" href="${esc(ctx.stepHref(i.part, i.step))}">Part ${i.part}, ${esc(i.step)}</a>${/where|haze/.test(i.kind) ? ' <a class="study-link" href="#explore/where">Practise in Explore</a>' : ''}</li>`).join('')}</ul>` : ''}
+      ${extra.length ? `<h3>Also worth practicing</h3><ul class="missed">${extra.map((i) => `<li><div><b>${esc(i.say)}</b></div><a class="study-link" href="${esc(ctx.stepHref(i.part, i.step))}">Part ${i.part}, ${esc(i.step)}</a>${/where|haze/.test(i.kind) ? ' <a class="study-link" href="#explore/where">Practice in Explore</a>' : ''}</li>`).join('')}</ul>` : ''}
       <div class="pfoot"><a class="btn" href="#study">Study</a><a class="btn primary" href="#test" data-primary>The Test</a></div>`;
     ctx.sheetTitle?.('Review', c.all ? `${c.all} waiting` : 'Nothing yet');
     focusQuiet(body.querySelector('h2')); ctx.top();

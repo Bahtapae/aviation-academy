@@ -68,6 +68,7 @@
   const partNote = (m) => { const seen = m.videos.filter((v) => watchedAt(v.id)).length, n = m.videos.length; return seen === n ? 'Watched' : seen ? `${seen} of ${n} watched` : `${n} videos`; };
 
   function fill(box, body, ix) {
+    ix.modules.forEach((m, i) => { m.no = i + 1; }); // the number a student sees is the place in the list (a part added later keeps its own n)
     box.querySelector('.bv-count').textContent = count(ix);
     const S = short(), ready = flat(ix).filter((x) => isReady(x.v)), all = Math.round(ready.reduce((t, x) => t + x.v.length, 0) / 60);
     const way = (k, name, text) => `<button type="button" data-way="${k}" aria-pressed="${(k === 'short') === S.on}"><b>${name}</b><small>${text}</small></button>`;
@@ -76,9 +77,9 @@
     // a part with no video yet is only named at the end of the list
     const has = (m) => m.videos.some((v) => isReady(v)), coming = [...ix.modules.filter((m) => !has(m)), ...(ix.coming || [])];
     const parts = ix.modules.filter(has).map((m) => ({ ...m, videos: S.on ? m.videos.filter(onWay) : m.videos })).filter((m) => m.videos.length);
-    body.innerHTML = ways + parts.map((m) => `<details class="bv-mod" data-m="${m.n}" ${m.n === cur?.m.n ? 'open' : ''}><summary><h3 id="bv-m${m.n}"><span>Part ${m.n}</span> ${esc(m.name)}</h3><span class="bv-mn">${dots(m)}<span class="bv-ms">${partNote(m)}</span></span></summary>
+    body.innerHTML = ways + parts.map((m) => `<details class="bv-mod" data-m="${m.n}" ${m.n === cur?.m.n ? 'open' : ''}><summary><h3 id="bv-m${m.n}"><span>Part ${m.no}</span> ${esc(m.name)}</h3><span class="bv-mn">${dots(m)}<span class="bv-ms">${partNote(m)}</span></span></summary>
       <ol class="bv-list" aria-labelledby="bv-m${m.n}">${m.videos.map((v) => card(v)).join('')}</ol></details>`).join('')
-      + (coming.length ? `<p class="small bv-coming">Still being made: ${coming.map((m) => `Part ${m.n}, ${esc(m.name)}`).join('; ')}.</p>` : '') + '<div class="bv-player" hidden></div>';
+      + (coming.length ? `<p class="small bv-coming">Still being made: ${coming.map((m) => `Part ${m.no ?? m.n}, ${esc(m.name)}`).join('; ')}.</p>` : '') + '<div class="bv-player" hidden></div>';
     body.querySelectorAll('.bv-card').forEach((b) => b.addEventListener('click', () => { const x = flat(ix).find((y) => y.v.id === b.dataset.v); open(box, ix, x.v, b, x.m); }));
     body.querySelectorAll('[data-way]').forEach((b) => b.addEventListener('click', () => { stop(box); setPrefs({ way: b.dataset.way }); fill(box, body, ix); body.querySelector(`[data-way=${b.dataset.way}]`).focus(); opts.onWay?.(); }));
     // a part that is closed takes its player with it: pause
@@ -125,7 +126,7 @@
     det.after(pl); pl.hidden = false;
     const try3d = `<a class="btn ghost bv-try" href="${esc(v.try || mod.try || cfg.tryOf?.(mod) || cfg.tryHref)}">${esc(cfg.tryText)}</a>`;
     if (!isReady(v)) {
-      pl.innerHTML = `<div class="bv-vp bv-soon"><div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.title)}</h4><span class="small">Part ${mod.n}, ${esc(v.type)}</span></div>
+      pl.innerHTML = `<div class="bv-vp bv-soon"><div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.title)}</h4><span class="small">Part ${mod.no}, ${esc(v.type)}</span></div>
         <div class="bv-script"><p class="small">The video is being made. Here is its script, so you can read it now.</p>${v.script.map((s) => `<div class="bv-shot"><span class="bv-k ${s.kind === 'SCENE' ? 'scene' : 'teach'}">${esc(s.chapter)}</span>${s.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>`).join('')}</div>
         <div class="bv-bar">${try3d}</div></div>`;
       pl.querySelector('h4').focus({ preventScroll: true }); toTop(pl); return;
@@ -135,7 +136,7 @@
     const from = !watchedAt(v.id) || posOf(v.id) < 0.9 * v.length ? posOf(v.id) : 0, resumeAt = at0 != null ? Math.max(0, Math.min(at0, v.length - 6)) : from > 3 && from < v.length - 6 ? from : 0;
     const nextBtn = (cls) => (nx ? `<button type="button" class="btn ${cls} bv-next"><span>Next video</span><small>${esc(nx.v.title)}</small></button>` : `<a class="btn ${cls} bv-next last" href="${esc(opts.study || cfg.tryHref)}"><span>Go to Study</span><small>${onShort() ? 'That was the last one of the short way' : 'That was the last video'}</small></a>`);
     pl.innerHTML = `<div class="bv-vp">
-      <div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.title)}</h4><span class="small">Part ${mod.n}, ${esc(v.type)}. ${mmss(v.length)}</span></div>
+      <div class="bv-hd2"><h4 tabindex="-1">${v.n}. ${esc(v.title)}</h4><span class="small">Part ${mod.no}, ${esc(v.type)}. ${mmss(v.length)}</span></div>
       <div class="bv-stage"><video controls playsinline preload="none" poster="${src}poster.jpg" width="1920" height="1080">
         <source src="${v.url ? esc(v.url) : src + esc(v.mp4)}" type="video/mp4"><track kind="captions" src="${src + esc(v.vtt)}" srclang="en" label="English captions" default></video>
         <div class="bv-end" hidden><div><button type="button" class="btn ghost bv-again">Watch again</button>${nextBtn('go')}</div></div>

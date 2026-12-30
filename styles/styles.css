@@ -670,11 +670,13 @@ html.dev-mode .settings-btn::after { content: " · Dev"; font-weight: 700; }
    standing on them, big wide lettering, and orange only for what to do next.
    ===================================================================== */
 .hero-title, .ahead-head h2, .wbp-head h2, .sec-top h1, .start-h, .ck-body h2, .ck-flight h3, .ck-sources h2, .bv-hd h2, .part > h2, .sec-nav b, .on-sky b { font-family: var(--ui); font-weight: 800; font-stretch: 118%; letter-spacing: -0.028em; }
-.on-sky { background: var(--sky); color: #14181B /*dark:#fff*/; }
-[data-theme="dark"] .on-sky { background: var(--sky-d, #1F4A66); }
-[data-theme="dark"] .on-sky img { filter: brightness(.86); }
-.dark-sky { color: #fff; }
-.sc-pic img, .ck-cover img, .sn-pic img { display: block; width: 100%; height: auto; }
+/* a picture with white words on it. The shade over the picture (--nt from the top, --nl from the left) belongs to each
+   picture and keeps the words easy to read (walkaround/covers/excov.py) */
+.on-sky { background: var(--sky) /*dark:keep*/; color: #fff /*dark:keep*/; }
+[data-theme="dark"] .on-sky img { filter: brightness(.88); }
+.sc-pic, .ck-cover, .sn-pic { position: absolute; inset: 0; margin: 0; isolation: isolate; }
+.sc-pic img, .ck-cover img, .sn-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+:is(.sc-pic, .ck-cover, .sn-pic)::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; background: linear-gradient(180deg, var(--nt) 0, var(--nt) 34%, #fff /*dark:keep*/ 76%); }
 
 /* ---- the opening screen: the sky, the headline, the Cessna in front of it, and the next step ---- */
 html.is-home main { max-width: none; padding: 0; }
@@ -729,22 +731,21 @@ html.is-home:not(.scrolled) .topbar :is(.nav a, .nav-btn, .settings-btn, .top-se
 .sec-grid > li > .on-sky, .cessna-card { display: block; position: relative; height: 100%; padding: 0; aspect-ratio: 1 / 1.02; min-height: 100%; border-radius: 8px; overflow: hidden; text-decoration: none; }
 .sec-grid > li:nth-child(-n + 2) > .on-sky, .cessna-card { aspect-ratio: 4 / 3.15; }
 .sec-grid > li:last-child > .on-sky { aspect-ratio: 2200 / 760; }
-.sec-grid > li > a:hover, .cessna-card:hover { background: var(--sky); }
-[data-theme="dark"] :is(.sec-grid > li > a, .cessna-card):hover { background: var(--sky-d); }
-.sec-grid > li > .on-sky { color: #14181B /*dark:#fff*/; } .sec-grid > li > .dark-sky { color: #fff; }
+.sec-grid > li > :is(.on-sky, a:hover), .cessna-card:is(*, :hover) { background: var(--sky) /*dark:keep*/; color: #fff /*dark:keep*/; }
 .sc-body { display: grid; gap: 8px; position: relative; z-index: 2; padding: clamp(16px, 1.6vw, 26px); }
 .sec-grid .ot, .cessna-card b { display: flex; gap: .42em; font-size: clamp(1.35rem, .95rem + .95vw, 2rem); line-height: 1.04; max-width: 15ch; text-wrap: balance; }
 .sec-grid > li:nth-child(-n + 2) .ot, .sec-grid > li:last-child .ot, .cessna-card b { font-size: clamp(1.5rem, 1rem + 1.7vw, 2.9rem); }
 .sec-grid .ot b { font-weight: 800 !important; color: inherit !important; }
 .outline.sec-grid li .wp, .outline.sec-grid li.open.done .wp { display: inline; width: auto; height: auto; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; position: static; }
 .sec-grid .oa, .cessna-card .oa { font-size: 1rem; line-height: 1.36; color: inherit; max-width: 34ch; text-wrap: pretty; }
+@media (min-width: 640px) { .sec-grid > li:last-child .oa { max-width: 44ch; } }
 .sec-grid .os { display: inline-flex; align-items: center; gap: 10px; font-size: .92rem; font-weight: 700; color: inherit !important; }
-.sc-bar { display: inline-block; width: 90px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .6); overflow: hidden; }
+.sc-bar { display: inline-block; width: 90px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .34) /*dark:keep*/; overflow: hidden; }
 .sc-bar i { display: block; height: 100%; background: currentColor; }
-.dark-sky .sc-bar { background: rgba(255, 255, 255, .25); }
 .sec-grid .done .os::before { content: ""; width: 15px; height: 9px; border: solid currentColor; border-width: 0 0 3px 3px; transform: rotate(-45deg) translate(2px, -2px); box-sizing: border-box; }
-.sec-grid .sc-pic, .cessna-card .sc-pic { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; }
-.sc-pic img { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.sec-grid .sc-pic, .cessna-card .sc-pic { z-index: 1; }
+@media (min-width: 640px) { .sec-grid > li:last-child .sc-pic::after { background: linear-gradient(90deg, var(--nl) 0, var(--nl) 34%, #fff /*dark:keep*/ 68%); } }
+.sc-pic img { transform-origin: 50% 80%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 a:hover .sc-pic img { transform: scale(1.035); }
 .sec-card.later .sc-pic img { filter: grayscale(.7); opacity: .7; }
 
@@ -785,7 +786,7 @@ a:hover .sc-pic img { transform: scale(1.035); }
   .start-act .btn { flex: 1; justify-content: center; }
   .sec-grid, .side-cards { grid-template-columns: 1fr; }
   .sec-grid > li, .sec-grid > li:nth-child(n), .side-cards > a { grid-column: 1; }
-  .sec-grid > li > .on-sky, .sec-grid > li:nth-child(n) > .on-sky, .cessna-card { aspect-ratio: 1 / .98; }
+  .sec-grid > li > .on-sky, .sec-grid > li:nth-child(n) > .on-sky, .cessna-card { aspect-ratio: 1 / 1.06; }
   .sec-grid .ot, .sec-grid > li:nth-child(n) .ot, .cessna-card b { font-size: 1.6rem; }
 }
 
@@ -806,20 +807,19 @@ a:hover .sc-pic img { transform: scale(1.035); }
   .sec-top h1 { font-size: clamp(2.9rem, 4.5vw, 4.7rem); }
   .sec-top > .on-sky { height: clamp(380px, 35.9vw, 690px); }
   .st-text { padding: clamp(28px, 3vw, 52px) max(24px, 50vw - 620px); }
-  .ck-cover { position: absolute; inset: 0; }
-  .ck-cover img { height: 100%; object-fit: cover; object-position: 100% 100%; }
+  .ck-cover img { object-position: 100% 60%; }
+  .ck-cover::after { background: linear-gradient(90deg, var(--nl) 0, var(--nl) 36%, #fff /*dark:keep*/ 66%); }
 }
+/* on a small screen the words stand on the picture's own sky color, and the picture comes out of it below them */
 @media (max-width: 1099px) {
   .st-text { padding: 20px 24px 0; }
-  .sec-top h1 { max-width: 14ch; }
-  .sec-about { max-width: 40ch; }
-  .ck-cover { margin-top: -6%; }
-}
-@media (min-width: 641px) and (max-width: 1099px) {
   .sec-top h1 { max-width: none; }
-  .ck-cover { margin-top: -3%; }
-  .ck-cover img { width: 100%; aspect-ratio: 1.75; object-fit: cover; object-position: 50% 100%; }
+  .sec-about { max-width: 40ch; }
+  .ck-cover { position: relative; inset: auto; margin-top: -9%; }
+  .ck-cover img { aspect-ratio: 1.45; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+  .ck-cover::after { background: none; }
 }
+@media (max-width: 640px) { .ck-cover { margin-top: -24%; } .ck-cover img { aspect-ratio: 1; } }
 @media (max-width: 640px) { .sec-top { margin-top: -20px; } .st-text { padding: 18px 16px 0; } }
 .is-later-top .ck-cover img { filter: grayscale(.6); }
 
@@ -860,16 +860,13 @@ a:hover .sc-pic img { transform: scale(1.035); }
 
 /* previous and next, each on its own color */
 .sec-nav { gap: 14px; margin: clamp(48px, 6vw, 84px) 0 24px; }
-.sec-nav > a, .sec-nav > span { display: block; position: relative; aspect-ratio: 2.785; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--sky); color: #14181B /*dark:#fff*/; }
-[data-theme="dark"] .sec-nav > :is(a, .later) { background: var(--sky-d); }
-[data-theme="dark"] .sec-nav img { filter: brightness(.86); }
-.sec-nav > .dark-sky { color: #fff; }
+.sec-nav > a, .sec-nav > span { display: block; position: relative; aspect-ratio: 2.785; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--sky) /*dark:keep*/; color: #fff /*dark:keep*/; }
+[data-theme="dark"] .sec-nav img { filter: brightness(.88); }
 .sec-nav > span:empty { background: none; }
-.sn-pic { position: absolute; inset: 0; } .sn-pic img { height: 100%; object-fit: cover; object-position: 100% 100%; transform-origin: 70% 100%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.sn-pic::after { background: linear-gradient(90deg, var(--nl) 0, var(--nl) 40%, #fff /*dark:keep*/ 74%); } .sn-pic img { object-position: 100% 60%; transform-origin: 70% 80%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .sec-nav a:hover .sn-pic img { transform: scale(1.035); }
 .sn-t { display: grid; gap: 4px; position: relative; z-index: 1; padding: 18px 20px; max-width: 58%; }
-/* on a phone the words stand above the picture, not on it */
-@media (max-width: 700px) { .sec-nav > a, .sec-nav > .later { aspect-ratio: auto; min-height: 178px; } .sn-pic { top: auto; } .sn-pic img { height: auto; } .sn-t { max-width: 76%; padding: 14px 18px; } }
+@media (max-width: 700px) { .sec-nav > a, .sec-nav > .later { aspect-ratio: 2.3; } .sn-t { max-width: 62%; padding: 16px 18px; } .sn-pic img { object-position: 38% 60%; } }
 .sec-nav small, .sec-nav i { color: inherit; font-size: .92rem; font-weight: 600; font-style: normal; }
 .sec-nav b { font-size: clamp(1.1rem, .8rem + 1vw, 1.7rem); line-height: 1.02; text-wrap: balance; }
 .sec-nav .sec-nav-next { text-align: left; }
@@ -1067,7 +1064,9 @@ a:hover .sc-pic img { transform: scale(1.035); }
 .todo b { font-size: .92rem; color: #6B4B00; }
 .todo p { margin: 2px 0 0; }
 .src-note { margin-top: 28px; color: var(--muted); }
-.set-block { padding: 18px 0; border-top: 1px solid var(--line); }
+.set-block { padding: 18px 20px; border-top: 1px solid var(--line); }
+.set-block .dlg-sub { margin: 0 0 12px; padding: 0; }
+.settings-dlg .dlg-head { padding-bottom: 14px; }
 .set-block h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .set-block > summary { cursor: pointer; color: var(--muted); font-size: .95rem; }
 noscript { display: block; max-width: 720px; margin: 0 auto; padding: 24px; }

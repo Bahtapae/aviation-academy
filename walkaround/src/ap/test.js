@@ -132,7 +132,7 @@ export function createTest(env) {
     if (kind === 'choice') {
       perm = permOf(q, mode === 'test' ? t.seed : Date.now());
       correct = perm.indexOf(q.ans);
-      await L.ask(q.title, `${top}<p class="do">${esc(q.ask)}</p>`, perm.map((k) => q.choices[k]), correct, { then, next: nextLabel });
+      await L.ask(q.title, `${top}<p class="do">${esc(Q.stem(q.ask))}</p>`, perm.map((k) => q.choices[k]), correct, { then, next: nextLabel });
     } else if (kind === 'locate') {
       await L.locate(q.title, top, q.places, q.want, q.why, { right: q.right, then });
     } else if (kind === 'hold') {
@@ -155,7 +155,7 @@ export function createTest(env) {
       <p class="lead">50 questions, in a new order each time you start a new test. Each one puts you in a real situation from the seat of Cessna N172AV, at one of the two fictional airports, and tells you what you need: the airport, whether the tower is open, where you are, what the radio is set to and what was said before.</p>
       ${TF.html('airports')}
       <div class="tbtns">${left ? `<a class="btn primary" href="#test/run" data-go="resume">Resume: question ${a + 1} of ${t.order.length}</a><a class="btn" href="#test/new" data-go="new">Start a new test</a>` : `<a class="btn primary" href="#test/new" data-go="new">Start the test</a>`}${t && t.done ? '<a class="btn" href="#test/result">Your last result</a>' : ''}</div>
-      <ul class="tinfo"><li><b>One answer per question.</b> It is checked at once. Then the page shows the evidence that decides it: the words played again with the key words marked, the sign or marking labelled, or the place on the diagram.</li><li><b>Your answers are saved</b> as you go. You can leave and come back to the same question.</li><li><b>Sound on</b> helps (radio calls play aloud), but every word is also written out.</li><li>At the end you get a score for each topic, and a link to the Study part for each skill you missed.</li></ul>
+      <ul class="tinfo"><li><b>One answer per question.</b> It is checked at once. Then the page shows the evidence that decides it: the words played again with the key words marked, the sign or marking labeled, or the place on the diagram.</li><li><b>Your answers are saved</b> as you go. You can leave and come back to the same question.</li><li><b>Sound on</b> helps (radio calls play aloud), but every word is also written out.</li><li>At the end you get a score for each topic, and a link to the Study part for each skill you missed.</li></ul>
       <h3 aria-level="2">The 50 questions</h3><ol class="tcats">${cats}</ol>
       ${store.testBest != null ? `<p class="small">Your best score so far: ${store.testBest} of 50.</p>` : ''}
       <p class="fict">Both airports are fictional and made for this course. Three questions are FAA sample knowledge-test questions, used word for word and marked as such; the others were written for this course from the FAA sources named under each answer.</p>`);
@@ -176,7 +176,7 @@ export function createTest(env) {
       <h1>Your result: ${ok} of ${qs.length} (${pct}%)</h1>
       ${passLine('airports', ok, qs.length)}
       <div class="tgrid"><section><h2>By topic</h2><table class="kv tcat"><tr><th>Topic</th><th>Right</th></tr>${byCat.map((b) => `<tr class="${b.ok === b.n ? 'ok' : b.ok / b.n < 0.7 ? 'no' : ''}"><td>${esc(b.name)}</td><td>${b.ok} of ${b.n}</td></tr>`).join('')}</table></section>
-      <section><h2>Your skills</h2><ul class="tskills">${bySkill.map((s) => `<li class="${s.ok === s.n ? 'ok' : 'no'}"><b>${esc(s.name)}</b> <span>${s.ok} of ${s.n}</span><br>${s.ok === s.n ? esc(s.good) : `${esc(s.work)} <a href="#study/${s.act}/${s.part}">Practise it in the Study ›</a>`}</li>`).join('')}</ul></section></div>
+      <section><h2>Your skills</h2><ul class="tskills">${bySkill.map((s) => `<li class="${s.ok === s.n ? 'ok' : 'no'}"><b>${esc(s.name)}</b> <span>${s.ok} of ${s.n}</span><br>${s.ok === s.n ? esc(s.good) : `${esc(s.work)} <a href="#study/${s.act}/${s.part}">Practice it in the Study ›</a>`}</li>`).join('')}</ul></section></div>
       <h2>${missed.length ? `The ${missed.length} you missed` : 'You missed none'}</h2>
       ${missed.length ? `<ol class="tmiss">${missed.map((q) => `<li><b>${esc(q.title)}</b><span class="small"> · ${esc(CATS[q.cat].name)}</span><p>${esc(q.ask || '')}</p><p class="no">${yours(q)}</p><p class="okp">${rightOf(q)}</p><p><a href="#test/review/${q.id}">Look at it again, with the evidence ›</a> · <a href="#study/${SKILLS[q.skill].act}/${SKILLS[q.skill].part}">Study: ${esc(SKILLS[q.skill].name)} ›</a></p></li>`).join('')}</ol>` : ''}
       <div class="tbtns"><a class="btn primary" href="#test/new" data-go="new">Take a new test (new order)</a><a class="btn" href="#study">All activities</a></div>

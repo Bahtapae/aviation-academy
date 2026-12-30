@@ -30,7 +30,7 @@ export const SRC = {
   cfr103: { name: '14 CFR 91.103, Preflight action', short: '14 CFR 91.103', status: 'verified', link: 'https://www.ecfr.gov/current/title-14/section-91.103' },
   cfr151: { name: '14 CFR 91.151, Fuel requirements for flight in VFR conditions', short: '14 CFR 91.151', status: 'verified', link: 'https://www.ecfr.gov/current/title-14/section-91.151' },
   isa: { name: 'International Standard Atmosphere (sea level 15 °C and 29.92 inHg, 2 °C cooler per 1,000 ft)', short: 'standard atmosphere', status: 'verified', note: 'PHAK ch. 4 and ch. 11.' },
-  course: { name: 'Course figure, worked out by this course', short: 'course', status: 'course', note: 'A fictional airplane record or a course rule of thumb; labelled wherever it is used.' },
+  course: { name: 'Course figure, worked out by this course', short: 'course', status: 'course', note: 'A fictional airplane record or a course rule of thumb; labeled wherever it is used.' },
 };
 // Cross-checks the transcriptions pass (the checker repeats them): the transcribed 2,550 lb tables at sea level, 15 °C
 // (halfway between the 10 and 20 °C columns) give exactly the Information Manual's summary figures.

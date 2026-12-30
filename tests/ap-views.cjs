@@ -36,7 +36,7 @@ const path = require('path');
   // 4. runway 18 from its north end: displaced threshold, threshold bar, PAPI on the left, REIL
   await p.evaluate(() => { __ap.S.setPose({ x: -195, y: 315, hdg: 90 }); });
   for (const t of ['day', 'night']) { await tod(t); await shotAt({ p: [0, 1620, 14], t: [0, 1250, 0], hfov: 44 }); await snap(`rwy18-${t}`); }
-  // 5. the whole field from above, south-west
+  // 5. the whole field from above, southwest
   await tod('day'); await shotAt({ p: [-900, -500, 700], t: [-120, 700, 0], hfov: 50 }); await snap('field-day', 2500);
   console.log(errs.length ? 'page errors: ' + errs.slice(0, 3).join(' | ') : 'no page errors');
   await b.close();

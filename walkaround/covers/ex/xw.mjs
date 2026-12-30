@@ -1,0 +1,2 @@
+import { createRequire } from 'module'; const r = createRequire('/home/user/aviation-academy/walkaround/package.json'); const es = r('esbuild');
+await es.build({ stdin: { contents: "import * as f from '/home/user/aviation-academy/walkaround/src/wb/faacharts.js'; window.F = f;", resolveDir: '/home/user/aviation-academy/walkaround' }, bundle: true, outfile: '/root/bl/ex/xw.out.js', format: 'iife', logLevel: 'error' });

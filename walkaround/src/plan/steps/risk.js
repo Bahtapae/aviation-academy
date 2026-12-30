@@ -79,7 +79,7 @@ const PARTS = {
     return lesson('risk-minimums', `<p class="intro">${fact('personal-minimums')}</p>
       <p class="small">${fact('personal-minimums-checklist')} ${fact('legal-vs-smart', { short: true })}</p>
       <form class="mins card" id="mins" novalidate>
-        <p class="small">Nothing is filled in for you. The grey mark on each scale is the legal floor at ${esc(dest.name)} (${dest.id}), a Class D surface area while the tower is open. Your limit can't be lower than the law, and it is usually higher.</p>
+        <p class="small">Nothing is filled in for you. The gray mark on each scale is the legal floor at ${esc(dest.name)} (${dest.id}), a Class D surface area while the tower is open. Your limit can't be lower than the law, and it is usually higher.</p>
         ${M.fields.map((f) => minField(f, saved[f.id])).join('')}
         <fieldset class="mf night"><legend>${esc(M.night.label)}</legend>
           <div class="seg">${M.night.options.map(([v, t]) => `<label><input type="radio" name="night" value="${v}" ${saved.night === v ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>

@@ -62,7 +62,7 @@ export function buildEngine() {
     const base = cyl(0.09, 0.09, 0.02, M.case, 32); base.rotation.x = Math.PI / 2; base.position.set(zc, Y, c.side * 0.165); g.add(base);
     q.setFromAxisAngle(V(1, 0, 0), Math.PI / 2);
     for (let i = 0; i < 18; i++) { mtx.compose(V(zc, Y, z0 + c.side * (0.012 + i * 0.0078)), q, one); barrelFins.setMatrixAt(bi++, mtx); }
-    // head: a deep-finned aluminium block with the rocker box on top
+    // head: a deep-finned aluminum block with the rocker box on top
     const hz = c.side * 0.37, headCore = rbox(0.16, 0.2, 0.12, 0.03, M.head); headCore.position.set(zc, Y, hz); g.add(headCore);
     for (let i = 0; i < 12; i++) { mtx.compose(V(zc, Y - 0.09 + i * 0.0165, hz), new THREE.Quaternion(), one); headFins.setMatrixAt(hi++, mtx); }
     const rocker = rbox(0.18, 0.045, 0.1, 0.018, M.head); rocker.position.set(zc, Y + 0.12, hz + c.side * 0.01); g.add(rocker);
@@ -70,10 +70,10 @@ export function buildEngine() {
     // pushrod tubes under the barrel
     for (const dx of [-0.035, 0.035]) g.add(rod(V(zc + dx, Y - 0.075, c.side * 0.17), V(zc + dx, Y - 0.085, c.side * 0.33), 0.009, M.steel));
     heads[c.n] = { x: zc, z: hz, side: c.side };
-    add('cyl' + c.n, `Cylinder ${c.n}`, g, `One of four cylinders, ${c.side > 0 ? 'right' : 'left'} side. The steel barrel's thin fins and the deep fins on the aluminium head shed heat into the cooling air the baffles force past them. Numbering starts at the right front, so 1 and 3 are on the right, 2 and 4 on the left.`, 'Check for cracked or broken cooling fins, oil streaks, and exhaust stains around the head.');
+    add('cyl' + c.n, `Cylinder ${c.n}`, g, `One of four cylinders, ${c.side > 0 ? 'right' : 'left'} side. The steel barrel's thin fins and the deep fins on the aluminum head shed heat into the cooling air the baffles force past them. Numbering starts at the right front, so 1 and 3 are on the right, 2 and 4 on the left.`, 'Check for cracked or broken cooling fins, oil streaks, and exhaust stains around the head.');
   }
   const fins = grp(); fins.add(barrelFins, headFins);
-  add('fins', 'Cylinder cooling fins', fins, 'Thin fins cast into the steel cylinder barrels and the aluminium heads. They multiply the surface area so the air forced down by the baffles can carry heat away. An air-cooled engine depends on them.', 'Look for cracked or missing fins, especially on the heads.');
+  add('fins', 'Cylinder cooling fins', fins, 'Thin fins cast into the steel cylinder barrels and the aluminum heads. They multiply the surface area so the air forced down by the baffles can carry heat away. An air-cooled engine depends on them.', 'Look for cracked or missing fins, especially on the heads.');
 
   // ---- spark plugs (two per cylinder) and the ignition harness ----
   const ign = grp();
@@ -182,7 +182,7 @@ export function buildEngine() {
   const rs = new THREE.Shape(); rs.moveTo(-0.42, 0); rs.lineTo(-0.42, 0.19); rs.quadraticCurveTo(-0.3, 0.31, 0, 0.32); rs.quadraticCurveTo(0.3, 0.31, 0.42, 0.19); rs.lineTo(0.42, 0); rs.closePath();
   const rear = sh(new THREE.Mesh(new THREE.ShapeGeometry(rs, 16), M.baffle)); rear.rotation.y = Math.PI / 2; rear.position.copy(P(1.0, Y + 0.02, 0)); baffles.add(rear);
   baffles.add(pipe([P(1.0, Y + 0.21, -0.42), P(1.0, Y + 0.31, -0.3), P(1.0, Y + 0.345, 0), P(1.0, Y + 0.31, 0.3), P(1.0, Y + 0.21, 0.42)], 0.009, M.seal, 40, 6));
-  add('baffles', 'Cooling baffles and seals', baffles, 'Aluminium walls with rubber seals that pressurize the space above the cylinders. Air from the two nose inlets is forced down through the cylinder fins and out the bottom of the cowling.', 'Seals should be in place and not folded over; a gap lets cooling air bypass the cylinders.');
+  add('baffles', 'Cooling baffles and seals', baffles, 'Aluminum walls with rubber seals that pressurize the space above the cylinders. Air from the two nose inlets is forced down through the cylinder fins and out the bottom of the cowling.', 'Seals should be in place and not folded over; a gap lets cooling air bypass the cylinders.');
 
   // ---- firewall: battery, contactors, fuel strainer ----
   const fwall = sh(new THREE.Mesh(crossPanel(1.535, 0.7, 1.57, { inset: 0.01, facing: 1 }), M.firewall)); add('firewall', 'Firewall', fwall, 'The stainless-steel wall between the engine and the cabin. It keeps fire, heat and fumes out of the cockpit.');

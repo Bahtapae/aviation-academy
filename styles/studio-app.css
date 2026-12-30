@@ -132,7 +132,9 @@ html #title a.back::before, html #top a.back::before, html .hwrap .crumb a[href*
   html #title a.crs:hover { background-color: #CFE6F7; }
 }
 @media (max-width: 760px) {
-  html #title a.crs { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 34px; padding: 0 10px 0 7px; margin: 0 8px 0 0; border-radius: 8px; background: #E4F1FB; color: #14181B; font: 700 13px/1 var(--display, var(--ui, inherit)); text-decoration: none; vertical-align: middle; }
+  html #title a.crs { display: inline-flex; align-items: center; gap: 5px; flex: none; min-height: 36px; padding: 0 9px 0 11px; margin: 0 8px 0 0; border-radius: 8px; background: #E4F1FB; color: #14181B; font: 700 0/1 var(--display, var(--ui, inherit)); text-decoration: none; vertical-align: middle; }
+  /* an arrow and the windsock, no word (it has an aria-label): the title keeps the line */
+  html #title a.crs::after { content: ""; order: -1; width: 7px; height: 7px; margin-right: -1px; border: solid currentColor; border-width: 0 0 2.2px 2.2px; rotate: 45deg; }
   html #title a.crs::before { content: ""; width: 26px; height: 17px; background: var(--sock) center / contain no-repeat; }
   html #title:has(a.crs) { display: flex; flex-wrap: nowrap; align-items: center; }
   html #title:has(a.crs) p { display: none; }

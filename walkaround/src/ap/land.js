@@ -23,7 +23,7 @@ function ridged(x, y, s, oct = 6) {
 const angDiff = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 
 // Aviationary Field: green farmland in a wide valley, mountains along the west from about 11 km out, lower hills far
-// to the north-east. Cedar Flats: dry plains, a long low range far off to the north-west. Every pose of the lessons
+// to the northeast. Cedar Flats: dry plains, a long low range far off to the northwest. Every pose of the lessons
 // that is far from a field (29 km north of KXYZ at 930 m, 18.5 km south of KXYW at 616 m) is over low ground.
 export const LANDS = {
   KXYZ: { cu: 0.32, c: [-100, 760], box: [-140, 760, 580, 840], flat: 5200, roll: 34, foot: 140, seed: 3, dry: 0, snow: 1750,

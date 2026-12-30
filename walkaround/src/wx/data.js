@@ -29,7 +29,7 @@ const TANGO = poly([-40, -20], [-40, 30], [-4, 30], [-4, -20]);              // 
 const ZULU = poly([-60, -20], [-60, 30], [22, 30], [22, -20]);               // icing: the whole map
 export const CASES = {
   // ------------------------------------------------ Test days (the question plan's cases A to H)
-  A: { title: 'Fog in the valley', date: [2026, 10, 13], tz: 'MDT', what: 'A clear, calm autumn night, then fog at sunrise.',
+  A: { title: 'Fog in the valley', date: [2026, 10, 13], tz: 'MDT', what: 'A clear, calm fall night, then fog at sunrise.',
     reports: { m0153: ['metar', 'METAR KXYZ 130153Z 00000KT 10SM CLR 11/09 A3024 RMK AO2'], m1153: ['metar', 'METAR KXYZ 131153Z AUTO 00000KT 1/4SM FG VV002 05/05 A3027 RMK AO2'],
       taf: ['taf', 'TAF KXYZ 131120Z 1312/1412 00000KT 1/4SM FG VV002 WS015/22035KT\nFM131500 18005KT 3SM BR BKN005\nFM131700 18008KT P6SM SKC'],
       s1512: ['metar', 'SPECI KXYZ 131512Z 18004KT 2SM BR BKN004 08/06 A3028 RMK AO2'], m1653: ['metar', 'METAR KXYZ 131653Z 18006KT 10SM FEW008 13/06 A3026 RMK AO2'] },
@@ -68,7 +68,7 @@ export const CASES = {
     profile: [[1450, 25, 15], [5450, 13, 13], [8000, 4, -2], [12000, -8, -20]], profileAM: [[1450, 16, 12], [2450, 15, 10], [4450, 19, 4], [8000, 9, -5], [12000, -3, -18]] },
 
   // ------------------------------------------------ Study days (worked examples, guided attempts and fresh cases)
-  S1: { title: 'A wet Sunday', date: [2026, 11, 8], tz: 'MST', what: 'Rain under two cloud layers, with a gusty north-west wind.',
+  S1: { title: 'A wet Sunday', date: [2026, 11, 8], tz: 'MST', what: 'Rain under two cloud layers, with a gusty northwest wind.',
     reports: { m1753: ['metar', 'METAR KXYZ 081753Z 32012G20KT 5SM -RA BKN030 OVC050 09/06 A2985 RMK AO2'], s1826: ['metar', 'SPECI KXYZ 081826Z 33015G25KT 3SM RA BR BKN012 OVC030 08/07 A2987 RMK AO2'],
       m1853: ['metar', 'METAR KXYZ 081853Z 33014G22KT 4SM -RA BR SCT010 BKN018 OVC035 08/06 A2988 RMK AO2'], w1855: ['metar', 'METAR KXYW 081855Z AUTO 30008KT 10SM SCT045 11/02 A2990 RMK AO2'] } },
   S2: { title: 'Layers over the field', date: [2026, 11, 14], tz: 'MST', what: 'Cloud in layers, with good visibility underneath.',
@@ -87,7 +87,7 @@ export const CASES = {
     reports: { m1753: ['metar', 'METAR KXYZ 251753Z 13008KT 10SM BKN150 OVC220 07/M01 A3008 RMK AO2'], m2353: ['metar', 'METAR KXYZ 252353Z 12010KT 5SM -RA BKN035 OVC060 06/03 A2996 RMK AO2'], m0553: ['metar', 'METAR KXYZ 260553Z AUTO 11009KT 2SM -RA BR OVC009 06/05 A2987 RMK AO2'] },
     fronts: [{ type: 'warm', t: [25, 18, 0], x: -200, tilt: -0.2, kt: 8, toward: 80 }],
     profile: [[1450, 20, 15], [3450, 14, 14], [6000, 8, 2], [9000, 0, -8], [12000, -8, -20]], profileStable: [[1450, 12, 10], [2450, 11, 8], [4000, 15, 2], [8000, 7, -8], [12000, -2, -20]] },
-  S7: { title: 'An afternoon thunderstorm', date: [2026, 7, 24], tz: 'MDT', what: 'One storm cell grows north-north-west of the field.',
+  S7: { title: 'An afternoon thunderstorm', date: [2026, 7, 24], tz: 'MDT', what: 'One storm cell grows north-northwest of the field.',
     reports: { m2053: ['metar', 'METAR KXYZ 242053Z 16008KT 10SM SCT055TCU 31/13 A2996 RMK AO2 TCU NW'], m2153: ['metar', 'METAR KXYZ 242153Z 15010KT 10SM SCT050CB 30/14 A2994 RMK AO2 LTG DSNT NW CB NW MOV E'] },
     radar: { t: [24, 21, 40], seen: [24, 21, 52], motion: { from: 270, kt: 15 }, cells: [[-15, 36, 5.2, 55], [-11, 37.5, 3.4, 44], [-19, 34, 3.2, 33], [-15, 36, 9, 24]] },
     sat: { vis: { t: [24, 21, 41], cells: [[-15, 36, 8, 1], [-4, 37, 14, 0.75], [-30, 20, 4, 0.5], [12, 18, 3, 0.45], [-36, 2, 5, 0.5]] }, ir: { t: [24, 21, 41], cells: [[-15, 36, 8, 1], [-4, 37, 14, 0.9], [-30, 20, 4, 0.3], [12, 18, 3, 0.25], [-36, 2, 5, 0.3]] } },

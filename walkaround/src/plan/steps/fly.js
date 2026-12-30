@@ -83,7 +83,7 @@ export function render(host, ctx) {
       <div class="fp-row"><span class="fpn">15</span>${box('speed', { w: 5, label: 'Cruising speed', ph: 'N0000' })}${box('level', { w: 4, label: 'Level', ph: 'A000' })}${box('route', { w: 8, label: 'Route', ph: '' })}</div>
       <div class="fp-row"><span class="fpn">16</span>${box('dest', { w: 5, label: 'Destination aerodrome', ph: 'XXXX' })}${box('eet', { w: 4, label: 'Total EET', ph: 'HHMM' })}${box('altn', { w: 5, label: 'Altn aerodrome', ph: 'XXXX' })}</div>
       <div class="fp-row"><span class="fpn">18</span>${given('Other information', F.type18, 14)}</div>
-      <div class="fp-row"><span class="fpn">19</span>${box('endurance', { w: 4, label: 'Endurance E/', ph: 'HHMM' })}${box('pob', { w: 3, label: 'Persons on board P/', ph: '000' })}${given('Aircraft colour', F.color, 6)}${given('Pilot in command', F.pilot, 8)}</div>
+      <div class="fp-row"><span class="fpn">19</span>${box('endurance', { w: 4, label: 'Endurance E/', ph: 'HHMM' })}${box('pob', { w: 3, label: 'Persons on board P/', ph: '000' })}${given('Aircraft color', F.color, 6)}${given('Pilot in command', F.pilot, 8)}</div>
     </form>
     <div class="wsact"><button type="button" class="btn" id="fp-check">Check my flight plan</button><button type="button" class="btn ghost" id="fp-clear">Clear</button></div>
     ${hintLadder(10)}
@@ -228,7 +228,7 @@ export function render(host, ctx) {
           <p data-spot="item13"><b>Item 13:</b> the departure airport’s four-letter identifier (a U.S. three-letter one takes a K: TQE is KTQE) and the departure time in UTC, four digits.</p>
           <p data-spot="item15"><b>Item 15:</b> the cruising speed as true airspeed, N and four digits in knots (158 knots is N0158); the altitude as A and three digits in hundreds of feet (5,500 ft is A055); the route, DCT for direct.</p>
           <p data-spot="item16"><b>Item 16:</b> the destination, the total ${gl('eet', 'estimated elapsed time')} as HHMM (the PHAK’s example adds the climb), and the alternate if you have one.</p>
-          <p data-spot="item19"><b>Item 19:</b> at least E/ (how long the usable fuel lasts, HHMM), P/ (everyone on board), the colour of the airplane, and the pilot’s name and phone number.</p>
+          <p data-spot="item19"><b>Item 19:</b> at least E/ (how long the usable fuel lasts, HHMM), P/ (everyone on board), the color of the airplane, and the pilot’s name and phone number.</p>
           <p class="cite">${esc('AIM Appendix 4, Items 7 to 19; PHAK p. 16-21')}</p></details>
         <p class="small">${fact('fp-ete-climb', { short: true })} <span class="cite">PHAK 16-21</span></p>
         <p class="small">${fact('scenario-file', { short: true })} ${esc(sc.file.note)} ${esc(sc.file.fssNote)}</p>

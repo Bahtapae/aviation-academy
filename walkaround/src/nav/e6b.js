@@ -147,7 +147,7 @@ export function createE6B(host, { live, onChange } = {}) {
       ['1', 'Turn the ring so the wind direction is under the true index. Slide the grid so the grommet sits on a round number, then mark the wind dot that many knots above the grommet.'],
       ['2', 'Turn the ring so the true course is under the true index.'],
       ['3', 'Slide the grid until the dot sits on the true airspeed arc.'],
-      ['4', 'Read the wind correction angle: the dot’s line, left or right of the centre line. Read the groundspeed under the grommet.'],
+      ['4', 'Read the wind correction angle: the dot’s line, left or right of the center line. Read the groundspeed under the grommet.'],
     ],
   };
   function render() {

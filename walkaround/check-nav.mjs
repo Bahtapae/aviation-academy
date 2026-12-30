@@ -364,9 +364,9 @@ out.push('', '15. Part 4: altitude, drift, the 1-in-60 idea, groundspeed and the
   const mc = norm(L.tc + 10);
   ok(rule(mc, 6500) && rule(mc, 4500) && !rule(mc, 5500) && NUM4.ALTS.join() === [3500, 4500, 5500, 6500, 7500, 8500, 9500].filter((a) => rule(mc, a)).join(), `the practice leg, ${d3(mc)}°M: even thousands + 500 (${NUM4.ALTS.join(', ')})`);
   ok(rule(175, 5500) && !rule(185, 5500) && F.vfrAltOk(175, 5500) && !F.vfrAltOk(175, 6500), 'course 175°M (heading 185°M): 5,500 ft, by the course, not the heading');
-  // Figure 26: Jamestown (area 4) to Cooperstown (area 2) is north-east: odd + 500
+  // Figure 26: Jamestown (area 4) to Cooperstown (area 2) is northeast: odd + 500
   const s26 = PART4.steps.find((s) => s.kind === 'real');
-  ok(strip3(s26.choices[s26.answer][0]).startsWith('5,500'), 'Figure 26: north-east, odd thousands + 500 = 5,500 ft');
+  ok(strip3(s26.choices[s26.answer][0]).startsWith('5,500'), 'Figure 26: northeast, odd thousands + 500 = 5,500 ft');
   // the highest ground under the course and the clearance at 6,500
   let hi = 0; for (let i = 0; i <= 4000; i++) { const t = i / 4000; hi = Math.max(hi, G.elevFt(L.a[0] + (L.b[0] - L.a[0]) * t, L.a[1] + (L.b[1] - L.a[1]) * t)); }
   ok(near(hi, F.PASS_FT, 40), 'the highest ground under the course (at Ridge Pass), sampled 4,000 times', `${Math.round(hi)} ft; the page says ${F.PASS_FT}`);

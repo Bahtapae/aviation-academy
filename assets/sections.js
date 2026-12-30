@@ -32,7 +32,7 @@ window.AA_PAGES = {
     test: { text: 'Fresh situations, plus one more on each idea you miss. The evidence stays hidden until you answer.', id: 'test-flight-aero', href: 'aero/#test', label: 'Test' },
     sources: ['<b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C): aerodynamics (PA.I.F.K3), steep-turn aerodynamics (PA.V.A.K2), slow flight, stalls and spin awareness (Area VII), ground effect and left-turning tendencies (PA.IV.C.K4, K6) and wake turbulence (the takeoff and landing risk elements).',
       '<b>Explanations</b> come from the FAA’s <i>Pilot’s Handbook of Aeronautical Knowledge</i> (chapters 4, 5 and 6), the <i>Airplane Flying Handbook</i> (chapters 5, 6 and 9) and the <i>Aeronautical Information Manual</i> section 7-4 on wake turbulence. Every explanation links its source.',
-      '<b>Numbers for this airplane</b> (flap limits, approach speeds, stall speeds at the arcs) come from the Cessna Model 172S Information Manual, revision 5 (2004). Curves and arrows that only show a shape are labelled as illustrations.'],
+      '<b>Numbers for this airplane</b> (flap limits, approach speeds, stall speeds at the arcs) come from the Cessna Model 172S Information Manual, revision 5 (2004). Curves and arrows that only show a shape are labeled as illustrations.'],
   },
   systems: {
     lead: 'Switch it on, and follow it behind the panel',
@@ -68,7 +68,7 @@ window.AA_PAGES = {
       '<b>How weather works and how each product is read</b> come from the FAA <i>Aviation Weather Handbook</i> (FAA-H-8083-28B): chapters 3, 11 to 13, 16, 18 to 20, 22 and 24 to 28. Every lesson and every question names the section it rests on.',
       '<b>The 50 questions:</b> 6 are FAA sample questions for the Private Pilot Airplane test, used word for word. The FAA publishes no answer key, so each answer is checked against the handbook. 1 is adapted from an FAA sample question with this course’s own forecast. 43 are written for this course.',
       '<b>Everything else is simulated.</b> Aviationary Field (KXYZ), Cedar Flats (KXYW), the ridge between them and all their reports, forecasts, advisories and charts are made up for practice. Never use this section to plan a real flight.',
-      '<b>Rules of thumb</b> are labelled where they appear: treating an airport report older than about two hours as stale is this course’s own rule, not an FAA one.'],
+      '<b>Rules of thumb</b> are labeled where they appear: treating an airport report older than about two hours as stale is this course’s own rule, not an FAA one.'],
   },
   airports: {
     lead: 'Hear it on the radio, find it on the airport',

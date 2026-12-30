@@ -294,7 +294,7 @@ export const DIAGRAMS = {
   // ---- cabin heat and fresh air, and the exhaust they must stay apart from ----
   heat: {
     title: 'Cabin heat, fresh air and exhaust', w: 380, h: 246, legend: ['air', 'hot', 'exh', 'ctl'],
-    note: 'Simplified. Heated air is outside air warmed in a shroud round the muffler; exhaust must never reach it.',
+    note: 'Simplified. Heated air is outside air warmed in a shroud around the muffler; exhaust must never reach it.',
     nodes: [
       node('cyl', 8, 172, 'Cylinders', { w: 74, h: 26, part: ['Cylinder_1', 'Cylinder_2', 'Cylinder_3', 'Cylinder_4'] }),
       node('muffler', 112, 168, 'Muffler', { w: 92, h: 34, sub: 'inside the shroud', part: ['Muffler', 'Exhaust_Riser_1', 'Exhaust_Riser_2', 'Exhaust_Riser_3', 'Exhaust_Riser_4'] }),

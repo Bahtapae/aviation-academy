@@ -177,7 +177,7 @@ export const LESSONS = [
         body: 'A field’s elevation is not what the airplane feels. {pa} corrects the elevation for the day’s pressure; {da} corrects that for temperature against the {isa}. The chart on the right is computed from the standard atmosphere: find the temperature, go up to the pressure altitude line, then across.' },
       { k: 'worked', title: 'A hot afternoon at 5,000 ft',
         setup: { S: LOADS.fixed, P: { elev: 5000, altim: 30.12, oat: 30, kind: 'takeoff' }, view: 'exterior', panes: ['cond', 'da'] },
-        calc: [{ t: 'Pressure altitude = 5,000 + (29.92 − 30.12) × 1,000', v: '4,800 ft', from: 'cond:pa', small: 'A higher altimeter setting than 29.92 means denser-than-standard pressure: the pressure altitude is lower than the elevation.' },
+        calc: [{ t: 'Pressure altitude = 5,000 + (29.92 − 30.12) × 1,000', v: '4,800 ft', from: 'cond:pa', small: 'A higher altimeter setting than 29.92 means higher-than-standard pressure: the pressure altitude is lower than the elevation.' },
           { t: 'Standard temperature at 4,800 ft = 15 − 2 × 4.8', v: '5.4 °C', from: 'cond:isa' }, { t: 'Today: 30 °C', v: '24.6 °C above standard', from: 'cond:oat' },
           { t: 'Density altitude, from the chart', v: 'about 7,560 ft', from: 'da:trace', small: 'A common rule of thumb, 120 ft for each °C above standard, gives 7,750 ft: close, but the chart is better.', res: true }] },
       { k: 'guided', title: 'Your turn: pressure altitude',

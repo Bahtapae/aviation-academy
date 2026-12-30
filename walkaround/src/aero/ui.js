@@ -36,8 +36,8 @@ export function createUI(A) {
     const phone = innerWidth <= 760, title = $('#title').getBoundingClientRect();
     const pr = panel.hidden ? null : panel.getBoundingClientRect();
     if (phone) {
-      // on a phone the "held the same" line moves into the lesson sheet (see .cond-in), and the card sits beside the title
-      if (!inset.hidden) Object.assign(inset.style, { left: 'auto', right: '8px', top: title.top + 'px', bottom: 'auto' });
+      // on a phone the "held the same" line moves into the lesson sheet (see .cond-in), and the card sits beside the title, or under it where the title needs the whole line
+      if (!inset.hidden) Object.assign(inset.style, { left: 'auto', right: '8px', top: (title.right > innerWidth - 16 - inset.offsetWidth ? title.bottom + 6 : title.top) + 'px', bottom: 'auto' });
       const bottom = pr ? innerHeight - pr.top + 6 : 12;
       Object.assign(gauges.style, { left: '8px', right: 'auto', bottom: bottom + 'px', top: 'auto' });
     } else {
@@ -67,7 +67,7 @@ export function createUI(A) {
     const list = f ? (cur ? f(A.sim, cur.st) : f(A.sim, test.qs)) : [];
     if (!list || !list.length) { if (!gauges.hidden) { gauges.hidden = true; lastGauges = ''; layout(); } return; }
     const html = list.map((g) => (g.ball !== undefined
-      ? `<div class="g"><small>${esc(g.l)}</small><div class="ball" role="img" aria-label="Ball ${Math.abs(g.ball) < 0.15 ? 'centred' : g.ball < 0 ? 'left of centre' : 'right of centre'}"><i style="left:calc(50% - 6px + ${(g.ball * 30).toFixed(1)}px)"></i></div></div>`
+      ? `<div class="g"><small>${esc(g.l)}</small><div class="ball" role="img" aria-label="Ball ${Math.abs(g.ball) < 0.15 ? 'centered' : g.ball < 0 ? 'left of center' : 'right of center'}"><i style="left:calc(50% - 6px + ${(g.ball * 30).toFixed(1)}px)"></i></div></div>`
       : `<div class="g${g.alert ? ' alert' : ''}"><small>${esc(g.l)}</small><b>${esc(g.v)}${g.u ? `<em>${esc(g.u)}</em>` : ''}</b></div>`)).join('');
     if (html === lastGauges) return;
     const wasHidden = gauges.hidden; gauges.hidden = false; gauges.innerHTML = html; lastGauges = html;
@@ -83,7 +83,7 @@ export function createUI(A) {
     clearScene(); A.set({ ias: 105, thr: 0.62, pitch: 2.5, path: 0 }); A.view('hero');
     panel.hidden = true; start.hidden = false;
     const p = load(), d = Object.keys(p.studied || {}).length;
-    start.innerHTML = `<figure class="app-cover" style="--sky:#DCEEF8;--sky-d:#3A4F5C"><img src="../assets/home/sec-flight-s.webp" srcset="../assets/home/sec-flight-s.webp 560w, ../assets/home/sec-flight.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 3</span><h2 id="start-h">How Airplanes Fly</h2>
+    start.innerHTML = `<figure class="app-cover" style="--sky:#355C90;--sky-d:#355C90"><img src="../assets/home/sec-flight-s.webp" srcset="../assets/home/sec-flight-s.webp 560w, ../assets/home/sec-flight.webp 1120w" sizes="440px" width="560" height="350" alt=""></figure><span class="app-kick">Section 3</span><h2 id="start-h">How Airplanes Fly</h2>
       <p>The Cessna 172S in steady flight. Nine short lessons show what the airplane does and why: forces, controls, angle of attack, drag, turns, stalls, flaps, ground effect and wake turbulence.</p>
       <div class="choices"><button class="primary" id="go-study">Study<small>${d ? `${d} of ${LESSONS.length} lessons studied` : 'Nine lessons, in order'}</small></button><button id="go-test">Test<small>${p.run ? `Go on with question ${p.run.i + 1} of ${p.run.ids.length}` : p.best ? `Best ${p.best.right} of ${p.best.of}` : TF.line('flight')}</small></button></div>${p.run ? '<p><button type="button" id="new-test">Start a new test</button></p>' : ''}`;
     $('#go-study').onclick = () => showMenu();
@@ -279,7 +279,7 @@ export function createUI(A) {
   }
   function renderTest() {
     const { q, order, picked, checked } = test, n = test.queue.length, ok = picked === q.answer, last = test.i === n - 1, step = CONCEPTS[q.concept]?.step;
-    const body = Q.situation(q.cond) + Q.ask(q.q) + Q.todo(q.pick ? q.pickHint || 'Click the airplane in the picture, or pick its answer here.' : wordsOnly(q) ? Q.TODO.one : 'Look at the picture. Then pick one answer.')
+    const body = Q.situation(q.cond) + Q.ask(q.q) + Q.todo(q.pick ? q.pickHint || 'Click the airplane in the picture, or pick its answer here.' : wordsOnly(q) ? Q.one(q.q) : 'Look at the picture. Then pick one answer.')
       + Q.answers(order.map((i) => ({ t: q.choices[i], k: i, right: i === q.answer })), { picked, done: checked, letters: q.pick ? '123' : true })
       + (checked ? Q.result({ ok, mine: esc(q.why[picked]), letter: (q.pick ? 'Answer ' : '') + (q.pick ? '123' : Q.LETTERS)[order.indexOf(q.answer)], why: esc(q.why[q.answer]),
         more: (q.explain || '') + (q.revealNote ? `<p>${esc(q.revealNote)}</p>` : '') + (!ok && test.followNote ? `<p>${esc(test.followNote)}</p>` : '') })
@@ -340,9 +340,9 @@ export function createUI(A) {
     clearScene(); A.set({ ias: 105, thr: 0.62, pitch: 2.5, path: 0 }); A.view('hero');
     start.hidden = true; panel.hidden = false;
     panel.innerHTML = `<div class="phead"><p class="eyebrow">Test results</p><div class="pbtns"><button data-act="home">Exit</button></div></div>
-      <p class="score">${right} of ${of}</p><p>${of ? (missed.length ? 'Practise the ideas below, then test again: you will get different situations.' : 'Every idea in this test was right.') : 'No questions answered.'}</p>
+      <p class="score">${right} of ${of}</p><p>${of ? (missed.length ? 'Practice the ideas below, then test again: you will get different situations.' : 'Every idea in this test was right.') : 'No questions answered.'}</p>
       ${full ? passLine('flight', right, of) : of ? '<p class="passline no">You stopped before the end. Only a finished test counts.</p>' : ''}
-      ${missed.length ? `<h3>Concepts to practise</h3><div class="result-list">${missed.map((c) => `<button data-practise="${c}"><b>${esc(CONCEPTS[c]?.title || c)}</b><br><small>Practise: ${esc(find(CONCEPTS[c]?.step)?.s.title || '')}</small></button>`).join('')}</div>` : ''}
+      ${missed.length ? `<h3>Concepts to practice</h3><div class="result-list">${missed.map((c) => `<button data-practise="${c}"><b>${esc(CONCEPTS[c]?.title || c)}</b><br><small>Practice: ${esc(find(CONCEPTS[c]?.step)?.s.title || '')}</small></button>`).join('')}</div>` : ''}
       ${good.length ? `<h3>Right</h3><ul>${good.map((c) => `<li>${esc(CONCEPTS[c]?.title || c)}</li>`).join('')}</ul>` : ''}
       <div class="foot"><button data-act="menu">Study</button><button class="primary" data-act="again">Take another test</button></div>`;
     panel.scrollTop = 0;

@@ -44,10 +44,10 @@ export const PRESSURE = { id: 'pressure', title: 'High and low pressure, and why
     { k: 'guided', fig: true, h: 'Which way does it blow at your airport?', pn: [PAIR({})], src: 'FAA-H-8083-28B, 10.4 and 10.5 (wind around highs and lows)',
       t: 'Your airport, KXYZ, is the star. The high is to the west of it and the low is to the east.',
       do: { ask: { type: 'choice', stem: 'Where does the wind on the ground at KXYZ come from?', ok: 1, hint: 'Follow the circle around the high with your finger: clockwise. Which way do you move on its east side?', c: [
-        { t: 'From the south-east', w: 'That is the wrong way around. It would be clockwise around the low and counterclockwise around the high.' },
-        { t: 'From the north-west', w: '' },
+        { t: 'From the southeast', w: 'That is the wrong way around. It would be clockwise around the low and counterclockwise around the high.' },
+        { t: 'From the northwest', w: '' },
         { t: 'Straight from the west, from the high to the low', w: 'The pressure pushes it that way, but the turning earth bends it to the right.' }],
-        ex: 'Clockwise around the high means southward on its east side. Counterclockwise around the low means southward on its west side. Both agree: the wind comes from the north. The ground lets it slip a little toward the low, so it comes from the north-west.', rv: { pn: [PAIR({ mode: 'ground' })] } } } },
+        ex: 'Clockwise around the high means southward on its east side. Counterclockwise around the low means southward on its west side. Both agree: the wind comes from the north. The ground lets it slip a little toward the low, so it comes from the northwest.', rv: { pn: [PAIR({ mode: 'ground' })] } } } },
     { k: 'try', fig: true, h: 'From a high to a low, look out below', pn: [['hilo', { k: 0 }]], src: 'FAA-H-8083-28B, 8.4 (altimetry); PHAK FAA-H-8083-25C, chapter 8',
       t: 'You leave in the high with your altimeter set to 30.20. You hold exactly 3,500 ft on it, all the way to the low.',
       do: { ctl: [{ id: 'd', type: 'range', label: 'How far you have flown', min: 0, max: 100, step: 5, val: 0, fmt: (v) => `${v} of 100 NM` }, { id: 'set', type: 'seg', label: 'Your altimeter', val: 0, opts: [[0, 'Still set to 30.20'], [1, 'Set to the pressure here']] }],
@@ -81,7 +81,7 @@ export const MAPS = { id: 'maps', title: 'The big weather maps and the full brie
       do: { tap: [
         ['pc#L', 'The low', null, 'The center of the bad weather. The fronts turn around it.'],
         ['pc#cold', 'The blue line with triangles', null, '<b>Cold front.</b> Cold air pushes in behind it. The triangles point the way it moves: here, east.'],
-        ['pc#warm', 'The red line with half circles', null, '<b>Warm front.</b> Warm air follows it. The half circles point the way it moves: here, north-east.'],
+        ['pc#warm', 'The red line with half circles', null, '<b>Warm front.</b> Warm air follows it. The half circles point the way it moves: here, northeast.'],
         ['pc#H', 'The high', null, 'Fair weather, moving away to the east.'],
         ['pc#KXYZ', 'Your airport', null, 'KXYZ is south of the warm front and east of the cold front: in the warm air. The cold front is still about 300 NM to the west.'],
       ] },

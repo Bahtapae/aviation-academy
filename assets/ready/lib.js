@@ -36,7 +36,7 @@ export function questionHTML(q, { tag = 'h2', id = 'qtext', pic = '', under = ''
   const m = /^(\(Refer to [^)]*\))\s*/.exec(q.q), [sit, ask] = Q.split(esc(m ? q.q.slice(m[0].length) : q.q)), d = (Array.isArray(q.d) ? q.d : String(q.d || '').split('\n')).filter((x) => x.trim());
   const pairs = d.length && d.every((x) => /^[^:]{2,44}: /.test(x)) && !d.some((x) => CODED.test(x));
   const facts = !d.length ? '' : d.some((x) => CODED.test(x)) ? `<pre class="pt-data">${esc(d.join('\n'))}</pre>` : Q.situation(pairs ? d.map((x) => [x.slice(0, x.indexOf(': ')), x.slice(x.indexOf(': ') + 2)]) : d, { title: sit ? 'What you know' : 'The situation' });
-  return !whole ? `${facts}${pic}` : `${sit ? Q.situation([sit], { html: true }) : ''}${facts}${pic}${m ? `<p class="qc-ref">${esc(m[1])}</p>` : ''}${Q.ask(ask, { id, tag, html: true })}${under}`;
+  return !whole ? `${facts}${pic}` : `${sit ? Q.situation([sit], { html: true }) : ''}${facts}${pic}${m ? `<p class="qc-ref">${esc(m[1])}</p>` : ''}${Q.ask(Q.stem(ask), { id, tag, html: true })}${under}`;
 }
 // The FAA's figure stands beside the card. Where there is no room for two columns it stands in the card, under the question,
 // so that the question is on the first screen. redraw: what the page does when the window gets narrow or wide

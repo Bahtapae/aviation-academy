@@ -68,7 +68,7 @@ function show(focus = true) {
   const r = S.run, id = r.ids[r.at], q = B.byId[id], f = figPlace(q.fig && figHTML(B, q.fig));
   box.innerHTML = `<div class="pt-q${f.cls}">
       <section class="qc rd-card pt-ask" aria-labelledby="qtext">${Q.top({ n: r.at + 1, of: N, done: Object.keys(r.ans).length, extra: `${time(r)}<button type="button" data-go="over">All questions</button>`, stop: 'data-go="hand"', word: 'Hand in' })}
-        ${questionHTML(q, { under: f.under })}${Q.todo('Pick one answer. You can change it until you hand in.')}
+        ${questionHTML(q, { under: f.under })}${Q.todo(`${Q.one(q.q)} You can change it until you hand in.`)}
         ${Q.answers(r.perm[id].map((c) => ({ k: c, t: q.c[c] })), { at: 'data-a', picked: r.ans[id] ?? null })}
         ${Q.foot(`${Q.button('Back', 'data-go="prev"', { off: !r.at, main: false })}<button type="button" class="pt-mark" data-go="mark" aria-pressed="${!!r.mark[id]}">${markWord(r.mark[id])}</button>${Q.button(r.at === N - 1 ? 'To the end' : Q.WORDS.next, 'data-go="next"')}`)}</section>
       ${f.beside}</div>`;

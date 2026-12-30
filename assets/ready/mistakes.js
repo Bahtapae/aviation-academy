@@ -53,7 +53,7 @@ function ask() {
   const x = round.a[round.i]; if (!x) return end(); quiet(true); round.order = picks(x) ? (x.faa ? x.c.map((_, i) => i) : shuffle(x.c.map((_, i) => i))) : [];
   const f = figPlace(x.fig && figHTML(B, x.fig));
   box.innerHTML = `<div class="pt-q${f.cls}"><section class="qc rd-card ms-card" aria-labelledby="qtext">${Q.top({ n: round.i + 1, of: round.a.length, extra: `<span class="qc-from">${esc(x.from)}</span>`, stop: 'data-go="stop"' })}
-      ${questionHTML(x, { pic: picNote(x), under: f.under })}${Q.todo(picks(x) ? Q.TODO.one : Q.TODO.say)}<div class="ms-picks">${picks(x) ? choices(x) : ''}</div><div class="ms-fb"></div>
+      ${questionHTML(x, { pic: picNote(x), under: f.under })}${Q.todo(picks(x) ? Q.one(x.q) : Q.TODO.say)}<div class="ms-picks">${picks(x) ? choices(x) : ''}</div><div class="ms-fb"></div>
       ${picks(x) ? '<div class="qc-foot" hidden></div>' : Q.foot(Q.button('Show the answer', 'data-go="look"'))}</section>${f.beside}</div>`;
   $('.qc-q', box).focus({ preventScroll: true }); scrollTo(0, 0);
 }

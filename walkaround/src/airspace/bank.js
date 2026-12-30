@@ -339,7 +339,7 @@ export const BANK = [
     why: 'ACS PA.I.E.K3 and S3 name TFRs directly; 91.137 disaster-relief TFRs are commonly tested. The FAA sample set has no TFR question.',
     scene: { piece: 'tfr', plane: { x: -8, y: 1, alt: 6500, hdg: 262 }, tfr: true, route: [[-8, 1], [-13.1, 1.6], [-27, 2.8]], time: '11:05 AM', show: ['tfr-fire'] },
     facts: [['Altitude', '6,500 ft MSL, heading 272° magnetic, toward Ridge Pass'], ['NOTAM', 'Wildfire TFR (14 CFR 91.137(a)(2)): 3 NM around the fire, surface to 7,500 ft MSL. Ridge Pass is inside it'],
-      ['You', 'A private pilot, VFR, flying to Cedar Flats'], ['Weather', 'Clear, visibility 30 miles: you could go over the top or round it'], ['Radio', 'Flight following with Riverbend Center']],
+      ['You', 'A private pilot, VFR, flying to Cedar Flats'], ['Weather', 'Clear, visibility 30 miles: you could go over the top or around it'], ['Radio', 'Flight following with Riverbend Center']],
     ask: 'May you fly through Ridge Pass today?',
     choices: [
       ['No. You are not one of the flights this TFR lets in. Go around it, or over its top.', 'Right. Relief aircraft, law enforcement, ATC-approved IFR flights and a few others may enter. A VFR trip may not.'],
@@ -504,7 +504,7 @@ export const BANK = [
     why: 'Not named in the ACS. The two numbers, 60 and 30 degrees, are easy to mix up.',
     scene: { piece: 'eg', view: [-40, -16, -20, 6], pose: { target: [-33, -8, 5200], az: 180, el: 6, dist: 5.2 }, plane: null, calm: true, things: [{ stunt: 'bank', big: true, x: -33, y: -8, alt: 5200, hdg: 90, tag: 'You, with a friend' }], time: '1:00 PM', show: [] },
     facts: [['Your airplane', 'Made for aerobatics'], ['With you', 'A friend who is not a part of the crew'], ['Parachutes', 'None on board']],
-    ask: 'What is the steepest you may fly on purpose today?',
+    ask: 'How steeply may you fly on purpose today?',
     choices: [
       ['A bank of 60 degrees, and the nose 30 degrees up or down.', 'Right. Beyond that, everybody on board must wear an approved parachute.'],
       ['A bank of 30 degrees, and the nose 60 degrees up or down.', 'The two numbers are mixed up: 60 is the bank, 30 is the nose.'],
@@ -519,9 +519,9 @@ export const BANK = [
     facts: [['Your plan', 'A small bag of candy on a little parachute, for a friend who waits at the house'], ['Below you', 'A large empty field, 1 mile from the house']],
     ask: 'May you drop it over this field?',
     choices: [
-      ['No. Nothing may ever be dropped from an airplane.', 'The rule does not forbid it. It forbids to drop something that is a danger to people or things.'],
+      ['No. Nothing may ever be dropped from an airplane.', 'The rule does not forbid it. It forbids dropping anything that could hurt people or damage property.'],
       ['Yes, if you take care that it cannot hurt anybody or break anything.', 'Right. An empty field, nobody near, and a light thing that falls slowly: those are good precautions.'],
-      ['Yes, always. Small things are free.', 'Not always. Also a small thing can hurt somebody. What counts is that you take care.']],
+      ['Yes, always. The rule is only about large things.', 'Not always. A small thing can hurt somebody, too. What counts is that you take care.']],
     answer: 1,
     ev: { hi: null, text: 'Nothing may be dropped that creates a hazard to persons or property. Dropping is allowed if reasonable precautions are taken to avoid injury or damage (14 CFR 91.15).' } },
 ];

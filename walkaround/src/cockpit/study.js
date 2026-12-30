@@ -163,7 +163,7 @@ export function createStudy({ root, onEnv, onLayout }) {
     const resumeBtn = resumable ? `<button type="button" class="mode primary" data-act="resume"><b>Continue</b><span>${esc(s.label)}: question ${s.i + 1} of ${s.ids.length}</span></button>` : '';
     const guidedBtn = `<button type="button" class="mode guided${fresh ? ' primary' : ''}" data-act="guided"><b>Start here: the first 10 questions</b><span>New to flying? A short lesson comes before each new idea.</span></button>`;
     render(`
-      <figure class="app-cover ck-cover" style="--sky:#B7C2CB;--sky-d:#404A52"><img src="../assets/home/sec-judgment-s.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w" sizes="420px" width="560" height="350" alt="The Cessna on the ramp facing a building thunderstorm"></figure>
+      <figure class="app-cover ck-cover" style="--sky:#2E2F30;--sky-d:#2E2F30"><img src="../assets/home/sec-judgment-s.webp" srcset="../assets/home/sec-judgment-s.webp 560w, ../assets/home/sec-judgment.webp 1120w" sizes="420px" width="560" height="350" alt="The view from the pilot’s seat toward a storm"></figure>
       <span class="app-kick">Section 10 · Question bank</span>
       <h2 tabindex="-1">Pilot judgment and risk</h2>
       <p class="lede">Decisions a private pilot makes before, during and at the end of a flight, one question at a time. The view outside changes only when a question puts you near a storm.</p>
@@ -263,8 +263,8 @@ export function createStudy({ root, onEnv, onLayout }) {
     render(`<div class="qc${storm ? ' has-pic' : ''}" ${checked ? 'data-done' : ''} data-qid="${esc(q.id)}">
       ${Q.top({ n: s.i + 1, of: s.ids.length, done: s.i + (checked ? 1 : 0), facts: s.kind === 'exam' ? TF.first('judgment', s.ids.length) : '', stop: 'data-act="end"', extra: '<button type="button" class="qc-snd" data-act="sound">Sound on</button>' })}
       ${Q.situation([sit])}${fig}
-      ${Q.ask(ask, { id: 'stem' })}
-      ${Q.todo(storm ? 'Look at the storm outside. Then pick one answer.' : Q.TODO.one)}
+      ${Q.ask(Q.stem(ask), { id: 'stem' })}
+      ${Q.todo(storm ? 'Look at the storm outside. Then pick one answer.' : Q.one(ask))}
       ${Q.answers(q.choices.map((c) => ({ t: c.text, k: c.key, right: c.key === q.answer })), { at: 'data-key', picked: pick, done: checked, label: 'stem' })}
       ${why}${note}
       ${checked ? Q.foot(Q.button(last(s) ? Q.WORDS.last : Q.WORDS.next, 'id="next"')) : ''}</div>`, { focus: fresh ? null : '#stem', card: storm ? 'side' : 'mid', stay: fresh });

@@ -58,16 +58,16 @@ export const TIPS = {
   gp: 'Keep the aim point (the numbers) still in the windshield: if it moves up, you are getting low (add power); if it moves down, you are high.',
   sink: 'Power to idle over the threshold, then raise the nose a little at a time and hold the airplane just off the runway until it settles.',
   point: 'Aim at the numbers and start the flare about 15 ft up; floating far down the runway usually means too much speed on final.',
-  tdcl: 'Line up early on final and keep the centreline under you with small rudder and aileron inputs all the way down.',
+  tdcl: 'Line up early on final and keep the centerline under you with small rudder and aileron inputs all the way down.',
   nose: 'Hold the nose up through the touchdown: the main wheels first, then lower the nose gently.',
   drift: 'In a crosswind, lower the wing on the wind side and hold the nose straight down the runway with the opposite rudder.',
   rollout: 'After touchdown keep working the rudder: the airplane is still flying until it slows.',
-  tko: 'Add power smoothly and keep the nose on the centreline with right rudder as the speed builds; ease the yoke back at 55 knots.',
+  tko: 'Add power smoothly and keep the nose on the centerline with right rudder as the speed builds; ease the yoke back at 55 knots.',
   climb: 'Pitch for 74 knots (about 8 to 10 degrees nose up) and trim: the airspeed follows the nose.',
   alt: 'Level off at 2,450 ft, set about 2,200 RPM, then trim until the nose stays put by itself.',
   bank: 'Keep pattern turns at 20 to 30 degrees of bank: steeper turns near the ground raise the stall speed.',
   stall: 'If the stall horn sounds, lower the nose first, then add power.',
-  coord: 'In turns, keep the ball centred with the rudder (Q and E): step on the ball.',
+  coord: 'In turns, keep the ball centered with the rudder (Q and E): step on the ball.',
   trim: 'Trim (T and G) until the nose stays where you want it with your hands off.',
   limit: 'Watch the speed limits: flaps 10 below 110 knots, more flaps below 85, never above 163 knots.',
   trf: 'Say "traffic in sight" only when you can point at it; "negative contact" is a normal, honest answer.',
@@ -262,7 +262,7 @@ export function score(R) {
     const cl = taxiRows.filter((r, i) => /^(A\d?|C)$/.test(r.wh) && r.gs > 3 && r.cl != null && i > 0 && Math.abs(wrap(r.hdg - taxiRows[i - 1].hdg)) < 2);
     if (cl.length > 20) {
       const rms = Math.sqrt(cl.reduce((s, r) => s + r.cl * r.cl, 0) / cl.length), res2 = rms <= 3 ? 'ok' : rms <= 5 ? 'note' : 'wrong';
-      add({ cat: 'gnd', id: 'taxi-cl', t: cl[0].t, title: 'Taxiway centreline', res: res2, w: 1, tip: 'cl', mom: 'taxi', note: `On average ${ft(rms)} ft from the yellow centreline on the straight parts (this course: within 10 ft is good).` });
+      add({ cat: 'gnd', id: 'taxi-cl', t: cl[0].t, title: 'Taxiway centerline', res: res2, w: 1, tip: 'cl', mom: 'taxi', note: `On average ${ft(rms)} ft from the yellow centerline on the straight parts (this course: within 10 ft is good).` });
     }
   }
   const es = dec('exit-stop'); if (es) add({ cat: 'gnd', id: 'exit-stop', t: es.t, title: 'Leaving the runway', res: 'wrong', w: 2, tip: 'exit', mom: 'taxi', note: es.notes[0] || '' });
@@ -290,7 +290,7 @@ export function score(R) {
     const roll = before.slice(j, i + 1).filter((r) => r.wh === 'R18/36' && r.gs > 15);
     if (roll.length > 3) {
       const mx = Math.max(...roll.map((r) => Math.abs(r.x))), res = mx <= 4 ? 'ok' : mx <= 8 ? 'note' : 'wrong';
-      add({ cat: 'ctl', id: 'tko-cl', t: roll[0].t, title: 'Takeoff roll: centreline', res, w: 2, tip: 'tko', mom: 'takeoff', note: `At most ${ft(mx)} ft from the centreline during the roll (the runway is 100 ft wide).` });
+      add({ cat: 'ctl', id: 'tko-cl', t: roll[0].t, title: 'Takeoff roll: centerline', res, w: 2, tip: 'tko', mom: 'takeoff', note: `At most ${ft(mx)} ft from the centerline during the roll (the runway is 100 ft wide).` });
     }
     if (rollEnd && lift) {
       const v = lift.ias, res = v >= 50 && v <= 68 ? 'ok' : v >= 45 && v <= 75 ? 'note' : 'wrong';
@@ -319,7 +319,7 @@ export function score(R) {
     const mb = air.reduce((m, r) => (Math.abs(r.bank) > Math.abs(m.bank) ? r : m), air[0]), b = Math.abs(mb.bank);
     add({ cat: 'ctl', id: 'bank', t: mb.t, title: 'Bank angle', res: b <= 35 ? 'ok' : b <= 45 ? 'note' : 'wrong', w: 2, tip: 'bank', mom: 'air', note: `Steepest bank ${r0(b)}° (this course: 35° at most in the pattern).` });
     const turns = air.filter((r) => Math.abs(r.bank) > 10 && r.agl > 30);
-    if (turns.length > 10) { const s = turns.reduce((a, r) => a + Math.abs(r.slip || 0), 0) / turns.length; add({ cat: 'ctl', id: 'coord', t: turns[0].t, title: 'Coordination in turns', res: s <= 0.05 ? 'ok' : 'note', w: 1, tip: 'coord', mom: 'air', note: s <= 0.05 ? 'The ball stayed near the centre in your turns.' : `The ball was off centre in your turns (on average ${r0(s / 0.15 * 100)}% of the way to the edge).` }); }
+    if (turns.length > 10) { const s = turns.reduce((a, r) => a + Math.abs(r.slip || 0), 0) / turns.length; add({ cat: 'ctl', id: 'coord', t: turns[0].t, title: 'Coordination in turns', res: s <= 0.05 ? 'ok' : 'note', w: 1, tip: 'coord', mom: 'air', note: s <= 0.05 ? 'The ball stayed near the center in your turns.' : `The ball was off center in your turns (on average ${r0(s / 0.15 * 100)}% of the way to the edge).` }); }
     let horn = 0, ht = null; for (let i = 1; i < air.length; i++) if (air[i].stall && air[i].t - air[i - 1].t < 1) { horn += air[i].t - air[i - 1].t; if (ht == null) ht = air[i].t; }
     add({ cat: 'ctl', id: 'stall', t: ht ?? air[0].t, title: 'Stall warning', res: horn < 0.3 ? 'ok' : horn <= 2 ? 'note' : 'wrong', w: 2, tip: 'stall', mom: 'air', note: horn < 0.3 ? 'The stall horn stayed quiet in the air (above 50 ft).' : `The stall horn sounded for ${horn.toFixed(1)} s in the air, above 50 ft.` });
   }
@@ -339,13 +339,13 @@ export function score(R) {
   apps.forEach((ap, k) => {
     const r = ap.r, fails = [];
     if (r.ias < 55 || r.ias > 75) fails.push(`${r0(r.ias)} kt (55 to 75)`);
-    if (Math.abs(r.x) > 25) fails.push(`${ft(r.x)} ft ${r.x > 0 ? 'right' : 'left'} of the centreline`);
+    if (Math.abs(r.x) > 25) fails.push(`${ft(r.x)} ft ${r.x > 0 ? 'right' : 'left'} of the centerline`);
     if (r.vs < -1000) fails.push(`${r0(-r.vs)} ft/min down (1,000 at most)`);
     if (r.flaps < 19) fails.push(`flaps ${r0(r.flaps)}° (20 or 30)`);
     ap.fails = fails; ap.td = landedAfter(ap.t); ap.ga = gaEv.find((e) => e.t > ap.t - 20 && e.t < ap.t + 60 && (!ap.td || e.t < ap.td.t));
     ap.res = fails.length === 0 ? 'ok' : fails.length === 1 ? 'note' : 'wrong';
     add({ cat: 'app', id: 'gate' + k, t: ap.t, title: `Stable at 300 ft${apps.length > 1 ? ` (approach ${k + 1})` : ''}`, res: ap.res, w: 3, tip: 'gate', mom: 'landing', app: k,
-      note: fails.length ? `At 300 ft above the field: ${fails.join(', ')}.` : `At 300 ft: ${r0(r.ias)} kt, ${ft(r.x)} ft ${r.x >= 0 ? 'right' : 'left'} of the centreline, ${r0(-r.vs)} ft/min down, flaps ${r0(r.flaps)}°.` });
+      note: fails.length ? `At 300 ft above the field: ${fails.join(', ')}.` : `At 300 ft: ${r0(r.ias)} kt, ${ft(r.x)} ft ${r.x >= 0 ? 'right' : 'left'} of the centerline, ${r0(-r.vs)} ft/min down, flaps ${r0(r.flaps)}°.` });
     // the glide path: against a 3° line to a point 500 ft past the threshold, from 500 ft down to 100 ft
     const seg = T.range(ap.t - 60, ap.t + 60).filter((q) => !q.gnd && q.agl < 152 && q.agl > 30 && q.y < 0 && Math.abs(wrap(q.hdg)) < 40);
     if (seg.length > 6) {
@@ -364,7 +364,7 @@ export function score(R) {
     const pres = !onR || past < 0 ? 'wrong' : past <= 457 ? 'ok' : past <= 762 ? 'note' : 'wrong';
     add({ ...base, id: 'td-point' + k, title: 'Touchdown: where' + nm, res: pres, w: 2, crit: !onR || past < 0, tip: 'point', note: !onR ? 'The airplane touched down off the runway.' : past < 0 ? `${ft(past)} ft short of the runway.` : `${ft(past)} ft past the threshold (this course: within the first 1,500 ft is good, 2,500 at most).` });
     const ax = Math.abs(d.x), cres = ax <= 3 ? 'ok' : ax <= 7 ? 'note' : 'wrong';
-    add({ ...base, id: 'td-cl' + k, title: 'Touchdown: centreline' + nm, res: cres, w: 2, tip: 'tdcl', note: `${ft(d.x)} ft ${d.x >= 0 ? 'right' : 'left'} of the centreline (this course: within 10 ft is good).` });
+    add({ ...base, id: 'td-cl' + k, title: 'Touchdown: centerline' + nm, res: cres, w: 2, tip: 'tdcl', note: `${ft(d.x)} ft ${d.x >= 0 ? 'right' : 'left'} of the centerline (this course: within 10 ft is good).` });
     add({ ...base, id: 'td-att' + k, title: 'Touchdown: attitude' + nm, res: d.noseFirst ? 'wrong' : d.bounce ? 'note' : 'ok', w: 2, tip: 'nose', note: d.noseFirst ? 'The nose wheel touched first.' : d.bounce ? `Main wheels first, but the airplane bounced (nose ${r0(d.pitch)}° up).` : `Main wheels first, nose ${r0(d.pitch)}° up.` });
     // sideways drift: the track over the ground against the heading, just before touchdown
     const a = T.at(d.t - 0.8), b = T.at(d.t);
@@ -374,7 +374,7 @@ export function score(R) {
     }
     // the rollout, until 15 kt
     const ro = []; for (const r of T.range(d.t, d.t + 90)) { if (!r.gnd) break; if (r.gs < 15) break; ro.push(r); }
-    if (ro.length > 3) { const mx = Math.max(...ro.map((r) => Math.abs(r.x))); add({ ...base, id: 'rollout' + k, title: 'Rollout' + nm, res: mx <= 5 ? 'ok' : mx <= 10 ? 'note' : 'wrong', w: 2, tip: 'rollout', note: `At most ${ft(mx)} ft from the centreline until you slowed to 15 kt.` }); }
+    if (ro.length > 3) { const mx = Math.max(...ro.map((r) => Math.abs(r.x))); add({ ...base, id: 'rollout' + k, title: 'Rollout' + nm, res: mx <= 5 ? 'ok' : mx <= 10 ? 'note' : 'wrong', w: 2, tip: 'rollout', note: `At most ${ft(mx)} ft from the centerline until you slowed to 15 kt.` }); }
   });
   for (const s of (R.fev || []).filter((e) => e.kind === 'strike')) add({ cat: 'app', id: 'strike' + s.t, t: s.t, title: 'Part of the airplane touched the runway', res: 'wrong', w: 2, tip: 'nose', mom: 'landing', note: s.text });
   // go-arounds: flown well? (full power, climbing, flaps to 20, no stall warning)

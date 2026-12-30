@@ -126,7 +126,7 @@ v('mn-7-v5', '*Hands off*|the brakes', 'gnd', pl='grass', az=30, el=3, d=12, yok
 v('mn-8-v1', 'Your body|*lies*', 'air', az=30, el=2, d=14, b=26, sky_='fog', landing_light=1)
 v('mn-8-v2', 'Back to|the *middle*', 'pit', t='Attitude_Indicator', d=.28, sky_='fog')
 v('mn-8-v3', '*3* degrees|a second', 'pit', t='Turn_Coordinator', d=.3, b=15, turn_rate=1, sky_='fog')
-v('mn-8-v4', '*Up,* down,|level', 'pit', t='Vertical_Speed_Indicator', vertical_speed=500, d=.3, sky_='fog')
+v('mn-8-v4', '*Up,* down,|level', 'pit', t='Vertical_Speed_Indicator', vspeed=500, d=.3, sky_='fog')
 v('mn-8-v5', 'Get *out*', 'air', az=165, el=6, d=15, b=20, sky_='grey', ex='deck=-30,26,650', landing_light=1)
 v('mn-9-v1', '*What* is|happening?', 'pit', t='out', b=50, p=-14, alt=900, sky_='gold')
 v('mn-9-v2', '*One* needle', 'pit', t='Airspeed_Indicator', airspeed=145, p=-12, b=20, d=.3, alt=900)

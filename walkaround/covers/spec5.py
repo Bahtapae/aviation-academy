@@ -83,7 +83,7 @@ v('mn-15-v2', '*Soft*|controls', 'air', az=160, el=8, d=15, p=12, flaps=30, b=8,
 v('mn-15-v3', 'The *horn*', 'pit', t='Airspeed_Indicator', airspeed=48, p=12, d=.32, alt=900)
 v('mn-16-v1', 'A *spin*', 'air', az=30, el=14, d=16, p=-52, b=35, alt=900, sky_='day', ex='helix')
 v('mn-16-v2', 'What it|*costs*', 'pit', t='Altimeter', altitude=2500, d=.3, b=40, p=-30)
-v('mn-16-v3', '*P A R E*', 'studio', bg=ORG, items='!P,-.45,.2,.95,.95,8 !A,.42,.2,.95,.95,-6 !R,-.45,0,0,.95,8 !E,.42,0,0,.95,-6')
+v('mn-16-v3', 'The way|*out*', 'studio', bg=ORG, items='!P,-.45,.2,.95,.95,8 !A,.42,.2,.95,.95,-6 !R,-.45,0,0,.95,8 !E,.42,0,0,.95,-6')
 v('mn-16-v4', 'The *last*|turn', 'gnd', pl=(-120, -560, 30), z=95, az=160, el=12, d=16, b=-46, p=-4, flaps=20, sky_='storm')
 v('mn-17-v1', '*Down,*|fast', 'air', az=45, el=6, d=15, p=-14, b=36, flaps=0, sky_='gold', alt=1200)
 v('mn-17-v2', '*Fire!*', 'air', az=35, el=6, d=13, p=-12, prop=False, sky_='storm', ex='fire smoke', prop_angle=40)

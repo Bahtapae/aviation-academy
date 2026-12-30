@@ -229,7 +229,7 @@ window.AACourse = (() => {
       ['words/', 'Word list', 'The words of flying in plain English.', ''],
     ];
     return `<section class="ready-band" aria-labelledby="ready-h">
-        <figure class="rb-fig"><a href="oral-exam/"><img src="assets/home/ready-l.webp" srcset="assets/home/ready-s.webp 800w, assets/home/ready-l.webp 1600w" sizes="(min-width: 1000px) 57vw, 94vw" width="1600" height="850" alt="The examiner of the oral exam at a desk, with a checklist" loading="lazy" decoding="async"><span class="rb-say">“You are at 3,500 feet, and the engine stops. Go.”</span></a></figure>
+        <figure class="rb-fig"><a href="oral-exam/"><img src="assets/home/ready-l.webp" srcset="assets/home/ready-s.webp 800w, assets/home/ready-l.webp 1600w" sizes="(min-width: 1000px) 57vw, 94vw" width="1600" height="850" alt="An examiner at a table with a chart and a checklist, a Cessna in the hangar behind" loading="lazy" decoding="async"><span class="rb-say">“You are at 3,500 feet, and the engine stops. Go.”</span></a></figure>
         <div class="rb-text"><h2 id="ready-h">Ready for the real test?</h2>
           <ul>${rows.map(([u, n, d, now]) => `<li><a href="${u}"><b>${n}</b><span>${d}</span>${now ? `<em>${now}</em>` : ''}</a></li>`).join('')}</ul></div>
       </section>`;

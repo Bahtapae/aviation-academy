@@ -16,6 +16,7 @@ The scripts work in one folder outside the repo, `/root/bl`. Copy this folder th
 - `python3 excov.py` writes `assets/home/sec-<id>*.webp` and prints three colors per section: put them into `SEC_TINT`
   in `assets/course.js`. The shade that lies on a picture is as light as it can be with white words at 5.4 : 1.
 - Then `node walkaround/capture-share.cjs` (share pictures) and all `walkaround/build*.mjs` (the lessons start with the cover).
+- `ready.py <out.png> 1600 60 point` is the examiner beside "Ready for the real test?" (`assets/home/ready-l.webp`, `ready-s.webp`).
 
 ## Video thumbnails
 - `spec1.py` to `spec5.py`: one line per video: id, the words (`*orange*`, `|` = new line), the scene and its settings.

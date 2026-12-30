@@ -27,7 +27,7 @@ const imgSrc = (p) => p.evaluate(() => document.querySelector('#fb3d .fb3d-alt i
 
 // ---------------------------------------------------------------- the pages and one activity each without 3D
 const PAGES = {
-  walkaround: { url: 'walkaround/', what: 'labelled pictures of the airplane',
+  walkaround: { url: 'walkaround/', what: 'labeled pictures of the airplane',
     async act(p) {
       await p.waitForSelector('#fb3d .fbpin', { timeout: 30000 });
       ok(await imgOK(p, 'views/whole.webp'), 'Explore: the labelled picture of the whole airplane loads where the 3D was');

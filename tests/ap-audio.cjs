@@ -28,7 +28,7 @@ const res = []; const ok = (c, m) => { res.push((c ? 'ok   ' : 'FAIL ') + m); co
   }, ids.filter((id) => id !== 'gSayAgain').map((id) => [id, man.clips[id].f]));
   const bad = Object.entries(meas).filter(([id, d]) => !(Math.abs(d - man.clips[id].d) < 0.12));
   ok(bad.length === 0 && Object.keys(meas).length === ids.length - 1, `all ${ids.length - 1} clips load and match their listed length` + (bad.length ? ' — bad: ' + JSON.stringify(bad.slice(0, 5)) : ''));
-  ok(Object.keys(man.pieces).length === 61, 'a clip for each of the 61 call pieces (warm-up and Study)');
+  ok(Object.keys(man.pieces).length === 70, 'a clip for each of the 70 call pieces (warm-up and Study)');
 
   // helper: play a line and record the caption events
   const play = (expr, opts = { sidetone: true }, stopAfter = 0) => p.evaluate(async ([expr, opts, stopAfter]) => {

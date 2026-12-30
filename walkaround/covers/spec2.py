@@ -49,7 +49,7 @@ v('wx-6-v5', 'Get a|*briefing*', 'studio', bg=GRN, items='p_jordan_clip,-.05,0,0
 v('wx-3-v1', '*Where*|storms start', 'air', az=150, el=5, d=17, sky_='day', ex='cum=-500')
 v('wx-3-v2', '*Cold* front', 'air', az=165, el=4, d=17, sky_='storm', ex='storm=900,9000,-560,1.1', land='hills')
 v('wx-3-v3', 'Birth of|a *storm*', 'air', az=95, el=3, d=17, sky_='gold', ex='cloud1=900,-500,4300,1700,3')
-v('wx-3-v4', '*Two* fronts', 'studio', bg=NAV, items='tablet_radar,0,0,1.2,6.5,-8')
+v('wx-3-v4', '*Two* fronts', 'studio', bg=NAV, items='fronts,0,0,1.2,1.9,-9')
 v('wx-3-v5', 'Too *close*', 'air', az=160, el=4, d=16, sky_='storm', ex='storm=500,6200,-560,1.1,200,-40', b=14)
 v('wx-4-v1', '*Between*|the airports', 'air', az=150, el=7, d=17, sky_='grey', land='mtn', alt=1500, ex='deck=250,24,900')
 v('wx-4-v2', '*Ice*', 'studio', bg=SKY_, items='pitotice,0,0,0,1,-24')

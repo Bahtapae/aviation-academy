@@ -41,6 +41,7 @@ Where things are:
 - **One look:** the course pages and the lesson pages share light panels, black text, one orange button for the next step, blue links. Colors: `:root` in `styles/styles.css`; the lesson pages take the same values in `styles/studio-app.css`, `walkaround/flight-studio.css`, `walkaround/src/plan/css/` and in the `:root` of their own page.
 - **Light and dark:** the styles are written in light colors only. `scripts/dark-css.mjs` puts a dark color beside each one (`light-dark()`), and `assets/theme.js`, loaded first on every page, says which look is on (the button in the bar, kept in this browser as `aa-theme`; a new visitor gets the light look). The shared style sheets are in `styles/` and are made into `assets/` by `scripts/build-css.mjs`; the lesson pages get theirs in `walkaround/build*.mjs`. A dark color of your own: write it in a comment after the value, `#fff /*dark:#000*/`, or `/*dark:keep*/`. A chart or a page of a handbook stays light with `color-scheme: light`. On the front page the dark look shows the same scene at night.
 - Share pictures (`assets/share/`) come from `node walkaround/capture-share.cjs`.
+- The section covers (`assets/home/sec-*.webp`) and the thumbnails of the 598 videos (`poster.jpg`) are Blender pictures of the course's own Cessna: `walkaround/covers/README.md` says how to make a new one.
 
 ### The Section 10 cockpit (`cockpit/`)
 

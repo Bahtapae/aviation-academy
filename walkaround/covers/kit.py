@@ -334,7 +334,7 @@ def pin(x, y, z, h, m, m2, r=20): tube([(x, y, z), (x, y, z + h)], r * .16, m2);
 def fill(P, eye, e=60, col=(1, .9, .8), size=6): c = P.root.matrix_world @ Vector((0, 2.7, 1.4)); v = Vector(eye) - c; return lamp('AREA', tuple(c + v.normalized() * max(9, v.length * .9) + Vector((0, 0, 3))), e, col, size, tuple(c), 'fill')
 def box(x0, y0, z0, x1, y1, z1, m, bev=.02):
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)) @ Matrix.Diagonal((x1 - x0, y1 - y0, z1 - z0, 1))); me = D.meshes.new('box'); bm.to_mesh(me); bm.free(); o = obj('box', me, m)
-    if bev: b = o.modifiers.new('b', 'BEVEL'); b.width = bev; b.segments = 3
+    if bev: b = o.modifiers.new('b', 'BEVEL'); b.width = bev; b.segments = 3 if bev < .04 else 8
     return o
 def toolchest(x, y, rot=0, col='#FF5A14'):
     m = mat('tc', col, .35, coat=.8); d = mat('td', '#1B1E21', .5); h = mat('th', '#C9CDD1', .3, .9); q = [box(-.6, -.3, .12, .6, .3, 1.15, m)]; z = .17

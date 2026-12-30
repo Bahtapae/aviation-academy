@@ -123,7 +123,7 @@ def trophy(): cyl((0, 0, 0), (0, 0, .16), .26, M_(DK), .22); cyl((0, 0, .16), (0
 def bike(): pass
 ALL = {k: v for k, v in list(globals().items()) if callable(v) and k in ('globe thermo eye dice chain chainb domino magnet boat balloon tlr tly tlg stopsign padlock flame smokef barrier fence mic tower vor sat compass seesaw seesaw2 target hourglass door shield tick cross tire bulb pitot pitotice mast tri windside puzzle bubble5 flagc trophy lamp_g lamp_r lamp_w cake can cshelf'.split())}
 ALL['mail'] = letter_; ALL['e6b'] = lambda: disc('e6b'); ALL['rose'] = lambda: disc('rose')
-ALL['env'] = lambda: slab_('env', 1.05); ALL['wxmap'] = lambda: slab_('wxmap', 1.5); ALL['xwc'] = lambda: slab_('xwc', 1.1); ALL['matrix'] = lambda: slab_('matrix', 1.2); ALL['speed'] = speedsign
+ALL['env'] = lambda: slab_('env', 1.05); ALL['wxmap'] = lambda: slab_('wxmap', 1.5); ALL['fronts'] = lambda: slab_('fronts', 1.5); ALL['xwc'] = lambda: slab_('xwc', 1.1); ALL['matrix'] = lambda: slab_('matrix', 1.2); ALL['speed'] = speedsign
 for d_ in ('dial_f', 'dial_e', 'dial_h'): ALL[d_] = (lambda d=d_: dial(d))
 def build(n):
     if n in ALL: return ALL[n]()

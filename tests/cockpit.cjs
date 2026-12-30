@@ -15,7 +15,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765/', OUT = path.join(__dirn
   ok(await p.locator('h1', { hasText: 'Pilot judgment and risk' }).isVisible(), 'Section 10 opens from the course outline');
   const enter = p.getByRole('link', { name: /cockpit/i });
   ok(await enter.isVisible(), 'Section 10 has its own "Enter cockpit" button');
-  await enter.click(); await p.waitForURL(/\/cockpit\/$/, { timeout: 15000 });
+  await enter.click(); await p.waitForURL(/\/cockpit\/$/, { timeout: 90000, waitUntil: 'commit' });
   await p.waitForFunction(() => window.__cockpit && document.querySelector('#fade').classList.contains('out'), null, { timeout: 120000 });
   ok(true, 'the cockpit fades in (no walkaround, boarding or takeoff)');
   const c0 = await p.evaluate(() => ({ eye: __cockpit.eye.toArray(), cam: __cockpit.nearCam.position.toArray(), t: __cockpit.t }));

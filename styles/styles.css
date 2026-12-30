@@ -674,7 +674,7 @@ html.dev-mode .settings-btn::after { content: " · Dev"; font-weight: 700; }
    picture and keeps the words easy to read (walkaround/covers/excov.py) */
 .on-sky { background: var(--sky) /*dark:keep*/; color: #fff /*dark:keep*/; }
 [data-theme="dark"] .on-sky img { filter: brightness(.88); }
-.sc-pic, .ck-cover, .sn-pic { position: absolute; inset: 0; margin: 0; isolation: isolate; }
+.sc-pic, .ck-cover, .sn-pic { position: absolute; inset: 0; margin: 0; isolation: isolate; background: var(--sky); } /* the color is there until the picture has loaded */
 .sc-pic img, .ck-cover img, .sn-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 :is(.sc-pic, .ck-cover, .sn-pic)::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; background: linear-gradient(180deg, var(--nt) 0, var(--nt) 34%, #fff /*dark:keep*/ 76%); }
 

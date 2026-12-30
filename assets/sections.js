@@ -5,7 +5,7 @@ window.AA_PAGES = {
     lead: 'What you may do, and which papers and dates keep you allowed to fly',
     videos: { mount: 'AABecomingVideos', id: 'bc-videos', h: 'Videos: becoming a private pilot, from zero' },
     watch: { text: 'What a private pilot may do, your papers, your dates, the airplane’s papers and inspections, small repairs, and what to do after an accident.', none: 'The videos of this section are being added now, one part after the other.' },
-    study: { text: 'Six parts with 50 short exercises. You sort papers, count months, read a logbook, and decide if a flight may go.', id: 'study-becoming', href: 'becoming/#study', label: 'Study' },
+    study: { text: 'Six parts with 51 short exercises. You sort papers, count months, read a logbook, and decide if a flight may go.', id: 'study-becoming', href: 'becoming/#study', label: 'Study' },
     test: { text: 'Three answers each, in a new order every time. Every answer shows the reason and the rule.', id: 'test-becoming', href: 'becoming/#test', label: 'Test' },
     sources: ['<b>What to cover</b> follows the Private Pilot Airplane ACS (FAA-S-ACS-6C), Area I: Task A (pilot qualifications), Task B (airworthiness requirements), and the accident reporting part of Area III, Task A.',
       '<b>The pilot’s rules</b> come from 14 CFR part 61 (certificates, medical certificates, flight review, recent experience, privileges and cost sharing), part 67 (medical standards) and part 68 (BasicMed).',

@@ -1,13 +1,14 @@
 // Captures the homepage's pictures from its own 3D (build-home.mjs --dev first):
 //   the opening scene's still pictures (assets/home/stage-*.webp): the first view, exactly as the live scene draws it;
-//   each section's picture (assets/home/sec-<id>.webp, -s small, -l large for the section's own page), from the dioramas page.
+//   cards: the old section pictures from the dioramas page. Since December 30, 2026 the section pictures are the Blender
+//   covers of walkaround/covers/, so "cards" would write over them: only use it with OUT=dir.
 // The sky in all of them is see-through (WebP with alpha): the page's own color shows behind.
 // CHROME=/usr/bin/google-chrome node capture-home.cjs [stage|shots|cards] [ONLY=id,id]  (OUT=dir writes PNG proofs there instead)
 // Pictures are drawn at twice their size and scaled down (Pillow, Lanczos) for clean edges.
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const L = require('../tests/guided-lib.cjs');
 const ROOT = path.join(__dirname, '..'), DST = path.join(ROOT, 'assets', 'home'); fs.mkdirSync(DST, { recursive: true });
-const what = new Set((process.argv[2] || 'stage,cards').split(','));
+const what = new Set((process.argv[2] || 'stage').split(','));
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
 const PROOF = process.env.OUT || null;
 const shrink = (src, outs) => execFileSync('python3', ['-c', `

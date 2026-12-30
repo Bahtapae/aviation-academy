@@ -20,7 +20,7 @@ The scripts work in one folder outside the repo, `/root/bl`. Copy this folder th
 ## Video thumbnails
 - `spec1.py` to `spec5.py`: one line per video: id, the words (`*orange*`, `|` = new line), the scene and its settings.
   Scenes are in `plk.py`, things in `props.py`, light and airplane in `kit.py`.
-- `./run.sh all 12 1024x576 /root/bl/pl/` renders the pictures with four workers (about two hours on 4 cores).
+- `./run.sh all 7 1024x576 /root/bl/pl/` renders the pictures with four workers (about two hours on 4 cores).
   `plates.py <ids>` does single ones; a picture that is there already is skipped unless `FORCE=1`.
 - `env/bin/python hooks.py`, then `Q=76 node comp.cjs /root/bl/pl /root/bl/out 1120` puts the words on.
 - `python3 posters.py` copies them to `content/<section>/videos/<module>/v<n>/poster.jpg`.
